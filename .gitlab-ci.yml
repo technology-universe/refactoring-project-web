@@ -1,7 +1,7 @@
 trigger_build:
   stage: build
   script:
-        - export project="gisplatform-webadmin"
+        - export project="doitbd-frontend"
         - if [ -f "deploy.sh" ]; then
             if [ ! -z "$deploy" ]; then
                 awk -v deploy="$deploy" '/^rancherServers=/ {f=1} !f; /^)/ {print "rancherServers=(\n"deploy"\n)"; f=0}' > deploy.sh;

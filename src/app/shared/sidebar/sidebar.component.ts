@@ -89,7 +89,7 @@ export class SidebarComponent implements OnInit {
       }, {
         name: "Danh mục", //"sidebar-menu-category",
         routerLink: "/category",
-        icon: "mdi-folder-multiple",
+        icon: "mdi-format-list-bulleted",
         isExpand: false,
         child: []
       }, {

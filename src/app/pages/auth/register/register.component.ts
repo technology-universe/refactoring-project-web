@@ -32,7 +32,7 @@ export class RegisterComponent implements OnInit {
       'Reg_Email': new FormControl(this.registerForm.email, [Validators.required, Validators.pattern('[A-Za-z0-9\-]+[\@]+[A-Za-z0-9]+[\.]+[A-Za-z]{1,}$')]),
       'Reg_Orgid': new FormControl(this.registerForm.org_id),
     });
-    this.checkLang();
+    //this.checkLang();
   }
 
   get Reg_Username(){

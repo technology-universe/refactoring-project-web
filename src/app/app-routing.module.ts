@@ -6,6 +6,7 @@ const routes: Routes = [
   { path: 'auth', loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },
   { path: 'error', loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
   { path: 'data-management', loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
+  { path: 'system-management', loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: '**', redirectTo: 'error'},
 ];
 

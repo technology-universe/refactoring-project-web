@@ -2,13 +2,18 @@
     <div class="row w-100 mx-0">
       <div class="col-lg-4 mx-auto pr-0 pl-0">
         <div class="auth-form-light text-left py-5 px-4 px-sm-5">
-            <div class="brand-logo ">
-                <img class="mx-auto d-block" src="assets/images/logo/logo-sct-mini.png" alt="logo">
+            <div class="brand-logo">
+                <img class="mx-auto d-block" src="assets/images/logo/logo-sct.png" height="70" width="250" alt="logo">
             </div>
             <h3 class="text-center text-primary">{{'auth_login' | translate}}</h3>
             <form class="form pt-3" [formGroup]='loginFormGroup'>
                 <div class="form-group">
-                    <input type="text" class="form-control form-control-lg" formControlName="Username"  placeholder="{{'auth_username' | translate}}">
+                    <div class="app-search nav-profile-text">
+                        <div class="position-relative">
+                            <input type="text" class="form-control form-control-lg border-solid" formControlName="Username" placeholder="{{'auth_username' | translate}}">
+                            <span class="mdi mdi-account-outline"></span>
+                        </div>
+                    </div>
                     <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
                         <div *ngIf="Username.errors.required">
                           {{'auth_username-require' | translate}}
@@ -16,7 +21,12 @@
                     </div> 
                 </div>
                 <div class="form-group">
-                    <input type="password" class="form-control form-control-lg" formControlName="Password" placeholder="{{'auth_password' | translate}}">
+                    <div class="app-search nav-profile-text">
+                        <div class="position-relative">
+                            <input type="password" class="form-control form-control-lg border-solid" formControlName="Password" placeholder="{{'auth_password' | translate}}">
+                            <span class="mdi mdi-lock-outline "></span>
+                        </div>
+                    </div>
                     <div *ngIf="Password.invalid && (Password.dirty || Password.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
                         <div *ngIf="Password.errors.required">
                           {{'auth_password-require' | translate}}
@@ -24,17 +34,17 @@
                     </div> 
                 </div>
                 <div id="loginStatus"></div>
-                <div class="mt-3">
+                <div class="mt-5">
                     <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" [disabled]='loginFormGroup.invalid || isDisabledLogin' (click)="submitLogin()">{{'auth_signin' | translate}}</button>
                 </div>
                 <div class="my-2 d-flex justify-content-between align-items-center">
-                    <div class="form-check">
+                    <!-- <div class="form-check">
                         <label class="form-check-label text-muted">
                         <input type="checkbox" class="form-check-input">
                         <i class="input-helper"></i>
                         {{'auth_keep-signin' | translate}}
                         </label>
-                    </div>
+                    </div> -->
                     <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' | translate}}</a>
                 </div>
                 <div class="text-center mt-4 font-weight-light">

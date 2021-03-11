@@ -29,7 +29,7 @@ export class LoginComponent implements OnInit {
   constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
 
   ngOnInit() {
-    this.checkLang();
+    //this.checkLang();
     Cache.deleteCacheUser();
     this.loginForm = new LoginModel;
     this.loginFormGroup = new FormGroup({

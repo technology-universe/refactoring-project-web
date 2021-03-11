@@ -12,7 +12,7 @@ export class ForgetPasswordComponent implements OnInit {
   constructor(public translate: TranslateService) { }
 
   ngOnInit() {
-    this.checkLang();
+    //this.checkLang();
   }
 
   //change language
