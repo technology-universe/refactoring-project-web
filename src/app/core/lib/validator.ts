@@ -1,0 +1,157 @@
+import {AbstractControl, ValidatorFn} from '@angular/forms';
+
+export class VnptMapValidator{
+    public static TrimValidator: ValidatorFn = (control: AbstractControl) => {
+      if (control.value !=null && control.value.startsWith(' ')) {
+        return {
+          'trimError': { value: 'control has leading whitespace' }
+        };
+      }
+      if (control.value !=null && control.value.endsWith(' ')) {
+        return {
+          'trimError': { value: 'control has trailing whitespace' }
+        };
+      }
+      return null;
+  };
+
+  public static PhoneValidator: ValidatorFn = (control: AbstractControl) => {
+      
+      let phone = control.value;
+      let pattern = new RegExp(/(\+843|\+847|\+848|\+849|\+841|03|07|08|09|01[2|6|8|9])+([0-9]{8})\b/);
+      let valid =  pattern.test(phone);
+      if (!valid) {
+        return  {
+          'invalidPhone': { value: 'Invalid Phone number' }
+        }
+      }
+      else return null;
+  };
+
+  public static LowcaseValidator: ValidatorFn = (control: AbstractControl) => {
+      let char = control.value;
+      let pattern = new RegExp(/^[a-z]+$/);
+      let valid =  pattern.test(char);
+      if (!valid) {
+        return  {
+          'invalidLowercase': { value: 'Invalid Lowercase Characters' }
+        }
+      }
+      else return null;
+  };
+
+  public static UpcaseValidator: ValidatorFn = (control: AbstractControl) => {
+      let char = control.value;
+      let pattern = new RegExp(/^[A-Z]+$/);
+      let valid =  pattern.test(char);
+      if (!valid) {
+        return  {
+          'invalidUppercase': { value: 'Invalid Uppercase Characters' }
+        }
+      }
+      else return null;
+  };
+
+  public static EmailValidator: ValidatorFn = (control: AbstractControl) => {
+      
+      let email = control.value;
+      let pattern = new RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/);
+      let valid =  pattern.test(email);
+      if (!valid) {
+        return  {
+          'invalidMail': { value: 'Invalid Email' }
+        }
+      }
+      else return null;
+  };
+
+  public static anphanumeric: ValidatorFn = (control: AbstractControl) => {
+      let char = control.value;
+      let pattern = new RegExp(/^[a-zA-Z0-9]+$/);
+      let valid =  pattern.test(char);
+      if (!valid) {
+        return  {
+          'invalidAnphanumeric': { value: 'Invalid Anphanumeric' }
+        }
+      }
+      else return null;
+  }
+
+  public static IntegerValidator: ValidatorFn = (control: AbstractControl) => {
+      let char = control.value;
+      let pattern = new RegExp(/^[0-9]+$/);
+      let valid =  pattern.test(char);
+      if (!valid) {
+        return  {
+          'invalidInteger': { value: 'Not an integer' }
+        }
+      }
+      else return null;
+  }
+
+  public static NameLowercase: ValidatorFn = (control: AbstractControl) => {
+      let char = control.value;
+      if (char.length > 50) {
+        return  {
+          'invalidMaxLength': { value: 'MaxLenght is 50' }
+        }
+      }
+
+      if (char.endsWith('-')) {
+        return  {
+          'invalidEndsWith': { value: 'Name cannot ends with "-"' }
+        }
+      }
+
+      let pattern = new RegExp(/^[a-z][a-z0-9\-]*$/);
+      let valid =  pattern.test(char);
+      if (!valid) {
+        return  {
+          'invalidNameLowercase': { value: 'Invalid Name Lowercase' }
+        }
+      }
+      else return null;
+  }
+
+  public static ServiceName: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    if (char.length > 50) {
+      return  {
+        'invalidMaxLength': { value: 'MaxLenght is 50' }
+      }
+    }
+
+    let pattern = new RegExp(/^[a-z][a-z0-9]*$/);
+    let valid =  pattern.test(char);
+    if (!valid) {
+      return  {
+        'invalidNameLowercase': { value: 'Invalid Service Name' }
+      }
+    }
+    else return null;
+  }
+
+  public static Username: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    if (char.length > 50) {
+      return  {
+        'invalidMaxLength': { value: 'MaxLenght is 50' }
+      }
+    }
+
+    if (char.endsWith('-') || char.endsWith('_')) {
+      return  {
+        'invalidEndsWith': { value: 'Username cannot ends with "-" or "_"' }
+      }
+    }
+
+    let pattern = new RegExp(/^[a-zA-Z][a-zA-Z0-9-_]*$/);
+    let valid =  pattern.test(char);
+    if (!valid) {
+      return  {
+        'invalidUsername': { value: 'Invalid Username' }
+      }
+    }
+    else return null;
+  }
+}

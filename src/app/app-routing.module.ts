@@ -1,0 +1,16 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'auth', pathMatch: 'full' },
+  { path: 'auth', loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },
+  { path: 'error', loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
+  { path: 'data-management', loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
+  { path: '**', redirectTo: 'error'},
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }

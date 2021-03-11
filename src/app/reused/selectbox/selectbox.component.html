@@ -1,0 +1,6 @@
+<div class="form-group optionbox">
+    <select class="form-control custom-select" (change)="onChange($event)">
+        <option [attr.ser_id]="'all'">{{'overview_all-api' | translate}}</option>
+        <option *ngFor="let item of data" [attr.ser_id]="item.id">{{item.name}}</option>
+    </select>
+</div>

@@ -1,0 +1,13 @@
+.optionbox select {
+    color: #111;
+    padding: .2rem;
+    font-size: 1rem;
+    height: 40px;
+    cursor: pointer;
+    border: 1px #eee solid;
+    border-radius: 5px;
+}
+  
+select.form-control{
+    outline: none;
+}

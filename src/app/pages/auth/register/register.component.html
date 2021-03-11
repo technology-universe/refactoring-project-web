@@ -1,0 +1,107 @@
+<div class="d-flex align-items-center auth px-0">
+    <div class="row w-100 mx-0">
+      <div class="col-lg-4 mx-auto pr-0 pl-0">
+        <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+          <div class="brand-logo">
+            <img class="mx-auto d-block" src="assets/images/logo/logo-sct-mini.png" alt="logo">
+          </div>
+          <h4>{{'auth_register' | translate}}</h4>
+          <h6 class="font-weight-light" style="border-bottom: 1px solid #198ae3; padding-bottom: 0.3rem;"><i>{{'auth_register-desc' | translate}}</i></h6>
+          <form class="pt-3" [formGroup]='registerFormGroup'>
+            <div class="form-group">
+              <label for="registerUsername">{{'auth_username' | translate}}</label>
+              <input type="text" class="form-control form-control-lg" formControlName="Reg_Username" required="required" placeholder="{{'auth_username' | translate}}">
+              <div *ngIf="Reg_Username.invalid && (Reg_Username.dirty || Reg_Username.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
+                <div *ngIf="Reg_Username.errors.required">
+                  {{'auth_username-require' | translate}}
+                </div>
+                <div *ngIf="Reg_Username.invalid && !Reg_Username.errors.required">
+                  {{'auth_username-invalid' | translate}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="registerPassword">{{'auth_password' | translate}}</label>
+              <input type="password" class="form-control form-control-lg" formControlName="Reg_Password" required="required" placeholder="{{'auth_password' | translate}}">
+              <div *ngIf="Reg_Password.invalid && (Reg_Password.dirty || Reg_Password.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
+                <div *ngIf="Reg_Password.errors.required">
+                  {{'auth_password-require' | translate}}
+                </div>
+                <div *ngIf="!Reg_Password.errors.required && Reg_Password.invalid">
+                  {{'auth_password-invalid' | translate}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="registerFullname">{{'auth_fullname' | translate}}</label>
+              <input type="text" class="form-control form-control-lg" formControlName="Reg_Fullname" required="required" placeholder="{{'auth_fullname' | translate}}">
+              <div *ngIf="Reg_Fullname.invalid && (Reg_Fullname.dirty || Reg_Fullname.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
+                <div *ngIf="Reg_Fullname.errors.required">
+                  {{'auth_fullname-require' | translate}}
+                </div>
+              </div>
+            </div> 
+            <div class="form-group">
+              <label for="registerEmail">{{'auth_email' | translate}}</label>
+              <input type="email" class="form-control form-control-lg" formControlName="Reg_Email" required="required" placeholder="{{'auth_email' | translate}}">
+              <div *ngIf="Reg_Email.invalid && (Reg_Email.dirty || Reg_Email.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
+                <div *ngIf="Reg_Email.errors.required">
+                  {{'auth_email-require' | translate}}
+                </div>
+                <div *ngIf="!Reg_Email.errors.required && Reg_Email.invalid">
+                  {{'auth_email-invalid' | translate}}
+                </div>
+              </div>
+            </div> 
+            <div class="form-group">
+              <label for="registerPhone">{{'auth_phone' | translate}}</label>
+              <input type="text" class="form-control form-control-lg" formControlName="Reg_Phone" required="required" placeholder="{{'auth_phone' | translate}}">
+              <div *ngIf="Reg_Phone.invalid && (Reg_Phone.dirty || Reg_Phone.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
+                <div *ngIf="Reg_Phone.errors.required">
+                  {{'auth_phone-require' | translate}}
+                </div>
+                <div *ngIf="!Reg_Phone.errors.required && Reg_Phone.invalid">
+                  {{'auth_phone-invalid' | translate}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="registerDateOfBirth">{{'auth_date-of-birth' | translate}}</label>
+              <input type="date" class="form-control form-control-lg" formControlName="Reg_Dateofbirth" required="required" id="registerDateOfBirth">
+              <div *ngIf="Reg_Dateofbirth.invalid && (Reg_Dateofbirth.dirty || Reg_Dateofbirth.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
+                <div *ngIf="Reg_Dateofbirth.errors.required">
+                  {{'auth_dateofbirth-require' | translate}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="registerOrganization">{{'auth_org' | translate}}</label>
+              <select class="form-control form-control-lg" formControlName="Reg_Orgid">
+                <option value="">{{'auth_org-none' | translate}}</option>
+              </select>
+            </div>
+            <!-- <div class="mb-4">
+              <div class="form-check">
+                <label class="form-check-label text-muted">
+                  <input type="checkbox" class="form-check-input">
+                  <i class="input-helper"></i>
+                  {{'auth_agree-term' | translate}}
+                </label>
+              </div>
+            </div> -->
+            <div class="mt-3">
+              <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" [disabled]='registerFormGroup.invalid' (click)="submitRegister()">{{'auth_signup' | translate}}</button>
+            </div>
+            <div class="text-center mt-4 font-weight-light">
+              {{'auth_have-account' | translate}} <a routerLink="/auth/login" class="text-primary">{{'auth_login' | translate}}</a>
+            </div>
+            <!-- <div class="text-center mt-4 font-weight-light">
+              <a class="nav-link" id="languageToggle" (click)="changeLanguage()" style="cursor: pointer;" title="{{'global_translate' | translate}}">
+                  <img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17"> 
+              </a>
+            </div> -->
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,204 @@
+import { Component, OnInit } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
+import { SidebarParent } from '../models/sidebar.model';
+
+@Component({
+  selector: 'app-sidebar',
+  templateUrl: './sidebar.component.html',
+  styleUrls: ['./sidebar.component.scss']
+})
+export class SidebarComponent implements OnInit {
+  public uiBasicCollapsed = false;
+  public samplePagesCollapsed = false;
+  username: string = "Admin";
+  activeUrl: string = "";
+  sidebarData: SidebarParent[];
+  showMenuData: SidebarParent[];
+
+  constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService) { 
+    this.routerService.events.subscribe((val) => {
+      if(val instanceof NavigationEnd){
+        //this.activeUrl = val.url;
+        this.activeUrl = location.pathname;
+      }
+    })
+  }
+
+  ngOnInit() {
+    this.activeUrl = location.pathname;    
+    this.checkLang();
+    this.initSidebarData();
+    this.initSearchMenu("searchMenuInput");
+  }
+
+  ngAfterViewInit(){
+    const body = document.querySelector('body');
+    // add class 'hover-open' to sidebar navitem while hover in sidebar-icon-only menu
+    document.querySelectorAll('.sidebar .nav-item').forEach(function (el) {
+      el.addEventListener('mouseover', function() {
+        if(body.classList.contains('sidebar-icon-only')) {
+          el.classList.add('hover-open');
+        }
+      });
+      el.addEventListener('mouseout', function() {
+        if(body.classList.contains('sidebar-icon-only')) {
+          el.classList.remove('hover-open');
+        }
+      });
+    });
+  }
+
+  checkLang(){
+    let langCode = localStorage.getItem("webLang");
+    if (langCode === "en"){
+      this.translate.use("en");
+      localStorage.setItem("webLang","en");
+    } else {
+      this.translate.use("vi");
+      localStorage.setItem("webLang","vi");
+    }
+  }
+
+  submitLogout(){
+    this.routerService.navigate(['auth'], {queryParams: {}});
+  }
+
+  hiddenSidebar(){
+    this.pubSubService.onSidebarClick();
+  }
+
+  initSidebarData(){
+    this.sidebarData = [
+      {
+        name: "Quản trị hệ thống",//"sidebar-menu-system_management",
+        routerLink: "/system-management",
+        icon: "mdi-cogs",
+        isExpand: false,
+        child: [
+          {
+            name: "Người dùng",//"sidebar-menu-system_management_user",
+            routerLink: "/system-management/user",
+          },
+          {
+            name: "Cấu hình", //"sidebar-menu-system_management_config",
+            routerLink: "/system-management/config",
+          }
+        ]
+      }, {
+        name: "Danh mục", //"sidebar-menu-category",
+        routerLink: "/category",
+        icon: "mdi-folder-multiple",
+        isExpand: false,
+        child: []
+      }, {
+        name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
+        routerLink: "/data-management",
+        icon: "mdi-layers",
+        isExpand: false,
+        child: []
+      }, {
+        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+        routerLink: "/major-handling",
+        icon: "mdi-checkbox-multiple-marked-outline",
+        isExpand: false,
+        child: []
+      }, {
+        name: "Quản lý quy hoạch", //"sidebar-menu-zoning",
+        routerLink: "/zoning-management",
+        icon: "mdi-map",
+        isExpand: false,
+        child: []
+      }, {
+        name: "Quản lý chỉ tiêu", //"sidebar-menu-indicators",
+        routerLink: "/indicators",
+        icon: "mdi-gauge",
+        isExpand: false,
+        child: [
+          {
+            name: "Kế hoạch", //"sidebar-menu-indicators_planning",
+            routerLink: "/indicators/planning",
+          },
+          {
+            name: "Báo cáo", //"sidebar-menu-indicators_report",
+            routerLink: "/indicators/report",
+          }
+        ]
+      }, {
+        name: "Báo cáo thống kê", //"sidebar-menu-statistic",
+        routerLink: "/statistic",
+        icon: " mdi-chart-areaspline",
+        isExpand: false,
+        child: []
+      }, {
+        name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
+        routerLink: "/business-report",
+        icon: "mdi-office-building",
+        isExpand: false,
+        child: [
+          {
+            name: "Mẫu báo cáo", //"sidebar-menu-business_report_form",
+            routerLink: "/business-report/form",
+          },
+          {
+            name: "Cung cấp thông tin", //"sidebar-menu-business_report_provide_infor",
+            routerLink: "/business-report/provide-infor",
+          },
+          {
+            name: "Tổng hợp số liệu", //"sidebar-menu-business_report_data_synthesis",
+            routerLink: "/business-report/data-synthesis",
+          }
+        ]
+      }, {
+        name: "Chia sẻ dữ liệu", //"sidebar-menu-share",
+        routerLink: "/share-data",
+        icon: "mdi-share-variant",
+        isExpand: false,
+        child: []
+      }
+    ];
+    this.showMenuData = this.sidebarData;
+  }
+
+  searchMenuLocal(str: string){
+    str = str.toLowerCase();
+    let returnData = [] as SidebarParent[];
+    for (let data of this.sidebarData) {
+      if (data.name.toLowerCase().includes(str)) returnData.push(data);
+      else if (data.child.length >0) {
+        for (let child of data.child){
+          if (child.name.toLowerCase().includes(str)) {
+            data.isExpand = true;
+            returnData.push(data);
+            break;
+          };
+        }
+      }
+    }
+    return returnData;
+  }
+
+  initSearchMenu(divId){
+    let searchDom = document.getElementById(divId) as HTMLInputElement;
+    searchDom.addEventListener("keydown", this.delay(function (e) {
+      if (searchDom.value){
+        this.showMenuData = this.searchMenuLocal(searchDom.value);
+        return;
+      } else {
+        this.showMenuData = this.sidebarData;
+      }
+    }, 300).bind(this));
+  }
+
+  delay(callback, ms) {
+    var timer;
+    return function() {
+        var context = this, args = arguments;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          callback.apply(context, args);
+        }, ms || 0);
+    };
+  }
+}
