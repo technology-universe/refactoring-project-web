@@ -57,7 +57,9 @@
                     </a>
                     <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
                         <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                            <li class="nav-item"> <a class="nav-link" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a></li>
+                            <li class="nav-item"> 
+                                <a class="nav-link" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

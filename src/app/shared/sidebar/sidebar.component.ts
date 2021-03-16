@@ -84,6 +84,10 @@ export class SidebarComponent implements OnInit {
           {
             name: "Cấu hình", //"sidebar-menu-system_management_config",
             routerLink: "/system-management/config",
+          },
+          {
+            name: "Phân quyền", //"sidebar-menu-system_management_config",
+            routerLink: "/system-management/permission",
           }
         ]
       }, {

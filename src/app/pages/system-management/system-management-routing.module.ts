@@ -5,6 +5,7 @@ import { ConfigComponent } from './config/config.component';
 const routes: Routes = [
   { path: '', redirectTo: 'user', pathMatch: 'full' },
   { path: 'user', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
+  { path: 'permission', loadChildren: () => import('./permission/permission.module').then(m => m.PermissionModule) },
   { path: 'config', component: ConfigComponent }
 ];
 

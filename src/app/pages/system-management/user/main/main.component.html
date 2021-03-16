@@ -1,1 +1,70 @@
-<p>{{'sidebar-menu-system_management_user' | translate}} Page</p>
+<div class="page-header">
+    <h3 class="page-title text-uppercase">
+        <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account"></i></span> 
+        {{'user-title' | translate}}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-system_management_user" | translate}}</li>
+      </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <input type="text" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
+                            <span class="mdi mdi-magnify"></span>
+                        </div>
+                    </form>
+                    <button class="btn btn-primary"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover fixed-width">
+                        <thead>
+                            <tr >
+                                <th>#</th>                            
+                                <th>{{'user-name' | translate}}</th>
+                                <th>{{'user-username' | translate}}</th>
+                                <th>{{'user-organization' | translate}}</th>
+                                <th>{{'user-authorize' | translate}}</th>
+                                <th>{{'user-late_updated' | translate}}</th>
+                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="allUsers.length > 0">
+                            <tr *ngFor="let user of allUsers | slice: (page-1) * pageSize : page * pageSize">
+                                <td><img src="{{user.img_url}}" class="rounded-circle" alt="" width="30" height="30"></td>
+                                <td>{{user.name}}</td>
+                                <td>{{user.username}}</td>
+                                <td>{{user.organization}}</td>
+                                <td *ngIf="user.authorize === 1"><label class="badge badge-warning">{{'user-permission_admin' | translate}}</label></td>
+                                <td *ngIf="user.authorize === 0"><label class="badge badge-primary">{{'user-permission_user' | translate}}</label></td>
+                                <td>{{user.last_updated}}</td>                                         
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>          
+                        </tbody> 
+                    </table>
+                    <div class="mt-2" *ngIf="allUsers.length == 0">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
+                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allUsers.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

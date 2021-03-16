@@ -57,6 +57,7 @@
     "auth_keep-signin": "Keep me signed in",
     "auth_forget-password": "Forgot password?",
     "auth_not-have-account": "Don't have an account?",
+    "auth_contact-admin": "To request an account, please contact your administrator",
     "auth_create": "Create",
     "auth_reset-pass": "Reset Password",
     "auth_back-to": "Back to",

@@ -70,9 +70,11 @@
             }
             color: $sidebar-menu-arrow-color;
             &:before{
-              content: "\f141";
-              font-size: inherit;
+              font-family: FontAwesome;
+              content: "\f107";
+              font-size: .8rem;
               color: inherit;
+              font-weight: 100;
             }
             + .menu-icon {
               margin-left: .25rem;
@@ -101,7 +103,9 @@
         &[aria-expanded="true"]{
           .menu-arrow{
             &:before{
-              content: "\f140";
+              font-family: FontAwesome;
+              content: "\f106";
+              font-size: .8rem;
             }
           }
         }
@@ -199,8 +203,8 @@
           height: auto;
           border-top: 0;
           &:before {
-            content: "\F054";
-            font-family: "Material Design Icons";
+            font-family: FontAwesome;
+            content: "\F101";
             display: block;
             position: absolute;
             left:0px;

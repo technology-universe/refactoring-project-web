@@ -1,0 +1,57 @@
+import { Injectable } from '@angular/core';
+import {UserModel} from '../models/user.model';
+import {environment} from '../../../../../environments/environment';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {Constant} from '../../../../core/Constant';
+import {ApiReturn} from '../../../../shared/models/global.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+  //auth
+  apiUrl = environment.backEndApiURL;
+  token: string;
+  
+  sampleData: UserModel = {
+    id: 1,
+    name : "Nguyễn Văn A",
+    username : "nguyenvana",
+    password : "Nguyenvana@123",
+    organization : "Phòng QLCN",
+    authorize : 0,
+    last_updated: "2021/03/15",
+    created_date : "2021/03/15",
+    img_url: "assets/images/faces-clipart/pic-4.png"
+  }
+
+  sampleDataD: UserModel = {
+    id: 1,
+    name : "Lê Thị D",
+    username : "lethid",
+    password : "Lethid@123",
+    organization : "Lãnh đạo Sở",
+    authorize : 1,
+    last_updated: "2021/03/15",
+    created_date : "2021/03/15",
+    img_url: "assets/images/faces-clipart/pic-3.png"
+  }
+
+  listUser: UserModel[] = [];
+
+  //truyền thêm token xác thực khi gọi api ở comp
+  constructor( private http: HttpClient) {
+    for (let i = 0; i < 10; i++){
+      this.listUser.push(this.sampleData)
+      this.listUser.push(this.sampleDataD)
+    }
+  }
+
+  getAllUsers() {
+    return this.listUser;
+  }
+
+  getUserDetail(id: string) {
+    return this.sampleData;
+  }
+}

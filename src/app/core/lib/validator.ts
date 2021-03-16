@@ -1,6 +1,6 @@
 import {AbstractControl, ValidatorFn} from '@angular/forms';
 
-export class VnptMapValidator{
+export class Validator{
     public static TrimValidator: ValidatorFn = (control: AbstractControl) => {
       if (control.value !=null && control.value.startsWith(' ')) {
         return {

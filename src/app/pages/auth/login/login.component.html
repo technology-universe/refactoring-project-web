@@ -38,17 +38,10 @@
                     <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" [disabled]='loginFormGroup.invalid || isDisabledLogin' (click)="submitLogin()">{{'auth_signin' | translate}}</button>
                 </div>
                 <div class="my-2 d-flex justify-content-between align-items-center">
-                    <!-- <div class="form-check">
-                        <label class="form-check-label text-muted">
-                        <input type="checkbox" class="form-check-input">
-                        <i class="input-helper"></i>
-                        {{'auth_keep-signin' | translate}}
-                        </label>
-                    </div> -->
                     <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' | translate}}</a>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
-                    {{'auth_not-have-account' | translate}} <a routerLink="/auth/register" class="text-primary">{{'auth_create' | translate}}</a>
+                    <p style="font-size: .9rem; color: #aaa; word-wrap: break-word;">{{'auth_not-have-account' | translate}}<br> {{'auth_contact-admin' | translate}}</p>
                 </div>
                 <div class="text-center mt-4 font-weight-light">
                     <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>
