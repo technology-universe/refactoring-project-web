@@ -1,1 +1,80 @@
-<p>detail works!</p>
+<div class="page-header">
+    <h3 class="page-title text-uppercase">
+        <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account"></i></span> 
+        {{'user-detail-title' | translate}}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+        <li class="breadcrumb-item"><a routerLink="/system-management/user">{{"sidebar-menu-system_management_user" | translate}}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{"user-detail-title" | translate}}</li>
+      </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="detail-page">
+            <div *ngIf="userDetail" class="pr-5 pl-5">
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'user-name' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span class="font-weight-bold">{{userDetail.name}}</span>
+                    </div>
+                </div> 
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'user-username' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span >{{userDetail.username}}</span>
+                    </div>
+                </div>  
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'user-password' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span>{{userDetail.password}}</span>
+                    </div>
+                </div>
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'global_avatar' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <img src="{{userDetail.img_url}}" class="rounded-circle" alt="" width="80" height="80">
+                    </div>
+                </div> 
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'user-organization' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span >{{userDetail.organization}}</span>
+                    </div>
+                </div>      
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'user-authorize' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span *ngIf="userDetail.authorize === 0" class="badge badge-primary">{{'user-permission_user' | translate}}</span>
+                        <span *ngIf="userDetail.authorize === 1" class="badge badge-warning">{{'user-permission_admin' | translate}}</span>
+                    </div>
+                </div>              
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'global_created-date' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span >{{userDetail.created_date}}</span>
+                    </div>
+                </div>    
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4">{{'global_last-updated' | translate}}</p>
+                    <div class="col-lg-9 col-md-8">
+                        <span >{{userDetail.last_updated}}</span>
+                    </div>
+                </div>
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4"></p>
+                    <div class="col-lg-9 col-md-8">
+                        <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_back' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

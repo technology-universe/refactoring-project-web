@@ -28,7 +28,6 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
-    this.checkLang();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -48,17 +47,6 @@ export class SidebarComponent implements OnInit {
         }
       });
     });
-  }
-
-  checkLang(){
-    let langCode = localStorage.getItem("webLang");
-    if (langCode === "en"){
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    } else {
-      this.translate.use("vi");
-      localStorage.setItem("webLang","vi");
-    }
   }
 
   submitLogout(){
@@ -99,7 +87,7 @@ export class SidebarComponent implements OnInit {
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
         routerLink: "/data-management",
-        icon: "mdi-layers",
+        icon: "mdi-layers-outline",
         isExpand: false,
         child: []
       }, {
@@ -132,13 +120,13 @@ export class SidebarComponent implements OnInit {
       }, {
         name: "Báo cáo thống kê", //"sidebar-menu-statistic",
         routerLink: "/statistic",
-        icon: " mdi-chart-areaspline",
+        icon: "mdi-chart-line",
         isExpand: false,
         child: []
       }, {
         name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
         routerLink: "/business-report",
-        icon: "mdi-office-building",
+        icon: "mdi-office-building-outline",
         isExpand: false,
         child: [
           {

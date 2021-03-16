@@ -136,3 +136,28 @@ html {
   padding-bottom: .2rem; 
   padding-top: .2rem;
 }
+
+// detail/create/update page
+
+.detail-page {
+
+  margin-top: 1rem;
+
+  .title {
+    margin-bottom: 2rem;
+    span {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  }
+
+  p, span, button {
+    font-size: .8rem;
+  }
+
+  span.badge {
+    font-size: .7rem;
+    padding: .4rem;
+  }
+
+}

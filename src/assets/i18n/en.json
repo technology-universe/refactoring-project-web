@@ -33,6 +33,9 @@
     "global_not-found": "No data found",
     "global_collapse": "Collapse",
     "global_expand": "Expand",
+    "global_last-updated": "Last updated",
+    "global_created-date": "Created date",
+    "global_avatar": "Avatar",
 
     "footer_copyright": "Copyright",
     "footer_company-name": "VNPT Information Technology Center - Area 2",

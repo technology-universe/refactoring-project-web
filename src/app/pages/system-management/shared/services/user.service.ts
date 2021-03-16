@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import {UserModel} from '../models/user.model';
-import {environment} from '../../../../../environments/environment';
+import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {Constant} from '../../../../core/Constant';
-import {ApiReturn} from '../../../../shared/models/global.model';
+import {Constant} from '@core/Constant';
+import {ApiReturn} from '@shared/models/global.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,7 +26,7 @@ export class UserService {
   }
 
   sampleDataD: UserModel = {
-    id: 1,
+    id: 2,
     name : "Lê Thị D",
     username : "lethid",
     password : "Lethid@123",
@@ -51,7 +51,9 @@ export class UserService {
     return this.listUser;
   }
 
-  getUserDetail(id: string) {
-    return this.sampleData;
+  getUserDetail(id: number) {
+    if (id == 1) return this.sampleData;
+    else return this.sampleDataD;
+    
   }
 }
