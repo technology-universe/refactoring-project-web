@@ -26,7 +26,15 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "aot": true,
+            "allowedCommonJsDependencies": [
+              "moment"
+            ],
             "assets": [
+              {
+                "glob": "**/*",
+                "input": "node_modules/@arcgis/core/assets",
+                "output": "/assets/"
+              },
               "src/favicon.ico",
               "src/assets"
             ],
@@ -126,6 +134,7 @@
           }
         }
       }
-    }},
+    }
+  },
   "defaultProject": "demo1"
 }
