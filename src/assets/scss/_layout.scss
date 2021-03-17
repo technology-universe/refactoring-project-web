@@ -81,6 +81,23 @@ html {
   &.btn-action{
     height: 40px;
     width: 25px;
+    opacity: .8;
+  }
+
+  &.btn-action:hover{
+    opacity: 1;
+  }
+
+  &.btn-exit {
+    background-color: #ddd; 
+    color: black; 
+    border-radius: 2px; 
+    padding: .7rem; 
+    opacity: .7;
+  }
+
+  &.btn-exit:hover {
+    opacity: 1;
   }
 }
 
@@ -111,6 +128,17 @@ html {
   color: #74788d;
 }
 
+select.form-control {
+  padding: .4375rem .75rem;
+  border: 0;
+  outline: 1px solid #ebedf2;
+  color: #495057;
+  option.title {
+    color: #ccc;
+  }
+}
+
+
 //cursor
 .cursor-pointer {
   cursor: pointer;
@@ -130,7 +158,7 @@ html {
 }
 
 .warning-status {
-  color:rgb(238, 255, 0); 
+  color:rgb(151, 161, 0); 
   font-size:0.7rem; 
   margin-left: 1.5rem; 
   padding-bottom: .2rem; 
@@ -151,7 +179,7 @@ html {
     }
   }
 
-  p, span, button {
+  p, span, button, i, label {
     font-size: .8rem;
   }
 

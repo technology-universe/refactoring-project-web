@@ -1,4 +1,4 @@
-export class ApiReturn {
+export class ApiReturnModel {
     constructor() {
     }
     msg: string;

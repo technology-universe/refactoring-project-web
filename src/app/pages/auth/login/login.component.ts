@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
-import {LoginModel} from '../../../shared/models/auth.model';
-import {ApiReturn} from '../../../shared/models/global.model';
-import { AuthService } from '../../../core/services/auth/auth.service';
+import {LoginModel} from '@shared/models/auth.model';
+import {ApiReturnModel} from '@shared/models/global.model';
+import { AuthService } from '@core/services/auth/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import {Cache} from '../../../core/lib/cache';
+import {Cache} from '@core/lib/cache';
 
 @Component({
   selector: 'app-login',
@@ -68,7 +68,7 @@ export class LoginComponent implements OnInit {
 
   //     this.authService.userLogin(this.loginData).subscribe(rs => {
   //       this.isShowLoading = false;
-  //       let result = rs as ApiReturn;
+  //       let result = rs as ApiReturnModel;
   //       if(result.status){
   //         this.toast.success(this.translate.instant('auth_login-success'));
   //         //reset login failed & cache data

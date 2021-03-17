@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
-import { Validator } from '../../../core/lib/validator';
+import { Validator } from '@core/lib/validator';
 
 @Component({
   selector: 'app-forget-password',

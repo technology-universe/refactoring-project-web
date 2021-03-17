@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import {environment} from '../../../../environments/environment';
+import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {Constant} from '../../Constant';
-import {ApiReturn} from '../../../shared/models/global.model';
-import {LoginModel, RegisterModel} from '../../../shared/models/auth.model';
+import {Constant} from '@core/Constant';
+import {ApiReturnModel} from '@shared/models/global.model';
+import {LoginModel, RegisterModel} from '@shared/models/auth.model';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {TranslateService} from '@ngx-translate/core';
@@ -82,7 +82,7 @@ export class AuthService {
       this.redirectToLoginPage()
     } else {
       this.checkValidToken(token).subscribe(rs => {
-        let result = rs as ApiReturn;
+        let result = rs as ApiReturnModel;
         if (result.error == 401){
           localStorage.removeItem("token");
           this.redirectToLoginPage();

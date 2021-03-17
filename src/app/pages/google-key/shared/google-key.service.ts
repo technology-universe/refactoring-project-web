@@ -3,7 +3,7 @@ import {DomainManagementModel} from './google-key.model';
 import {environment} from '../../../../environments/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Constant} from '../../../core/Constant';
-import {ApiReturn} from '../../../shared/models/global.model';
+import {ApiReturnModel} from '../../../shared/models/global.model';
 import { AuthService } from '../../../core/services/auth/auth.service';
 
 @Injectable({

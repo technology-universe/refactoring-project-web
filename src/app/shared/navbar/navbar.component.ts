@@ -2,9 +2,9 @@ import { Component, OnInit  } from '@angular/core';
 import { NgbDropdownConfig } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {ToastrService} from 'ngx-toastr';
-import {ApiReturn} from '../../shared/models/global.model';
+import {ApiReturnModel} from '@shared/models/global.model';
 import {Router} from '@angular/router';
-import { AuthService } from '../../core/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'app-navbar',

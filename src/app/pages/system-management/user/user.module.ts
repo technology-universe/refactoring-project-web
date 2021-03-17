@@ -5,8 +5,8 @@ import { UserRoutingModule } from './user-routing.module';
 import { MainComponent } from './main/main.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
-import { SharedModule } from '../../../shared/shared.module';
-import { ReusedModule } from '../../../reused/reused.module';
+import { SharedModule } from '@shared/shared.module';
+import { ReusedModule } from '@reused/reused.module';
 
 
 @NgModule({
