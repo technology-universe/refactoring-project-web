@@ -18,13 +18,17 @@ export class ArcgisComponent implements OnInit {
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
 
   constructor(private zone: NgZone) { }
-
-  initializeMap(): Promise<any> {
-    const container = this.mapViewEl.nativeElement;
+  setConfigArcgis() {
+    esriConfig.apiKey = "YOUR-API-KEY";
+  }
+  initializeMap() {
     const map = new Map({
       basemap: "arcgis-topographic" // Basemap layer service
     });
-
+    return map
+  }
+  initializedView(map): Promise<any> {
+    const container = this.mapViewEl.nativeElement;
     const view = new MapView({
       container,
       map: map,
@@ -32,48 +36,48 @@ export class ArcgisComponent implements OnInit {
       zoom: 13, // Zoom level
     });
 
-    // const graphicsLayer = new GraphicsLayer();
-    // map.add(graphicsLayer);
-
-    // const point = new Point({ //Create a point
-    //   longitude: -118.80657463861,
-    //   latitude: 34.0005930608889
-    // });
-    // const simpleMarkerSymbol = {
-    //   type: "simple-marker",
-    //   color: [226, 119, 40],  // Orange
-    //   outline: {
-    //     color: [255, 255, 255], // White
-    //     width: 1
-    //   }
-    // };
-
-    // const pointGraphic = new Graphic({
-    //   geometry: point,
-    //   symbol: simpleMarkerSymbol
-    // });
-    // graphicsLayer.add(pointGraphic);
-
     this.view = view;
     return this.view.when();
   }
+  addFeature(map) {
+    const graphicsLayer = new GraphicsLayer();
+    map.add(graphicsLayer);
+
+    const point = new Point({ //Create a point
+      longitude: -118.80657463861,
+      latitude: 34.0005930608889
+    });
+    const simpleMarkerSymbol = {
+      type: "simple-marker",
+      color: [226, 119, 40],  // Orange
+      outline: {
+        color: [255, 255, 255], // White
+        width: 1
+      }
+    };
+
+    const pointGraphic = new Graphic({
+      geometry: point,
+      symbol: simpleMarkerSymbol
+    });
+    graphicsLayer.add(pointGraphic);
+  }
 
   ngOnInit(): any {
+    this.setConfigArcgis()
+    const map = this.initializeMap()
+    this.initializedView(map)
+    this.addFeature(map)
+    // this.zone.runOutsideAngular(() => {
+    //   // Initialize MapView and return an instance of MapView
+    //   this.initializeMap().then(() => {
+    //     // The map has been initialized
+    //     this.zone.run(() => {
+    //       console.log('mapView ready: ');
+    //     });
+    //   });
 
-    // Required: Set this property to insure assets resolve correctly.
-    // IMPORTANT: the directory path may be different between your production app and your dev app
-    esriConfig.apiKey = "YOUR-API-KEY";
-
-    this.zone.runOutsideAngular(() => {
-      // Initialize MapView and return an instance of MapView
-      this.initializeMap().then(() => {
-        // The map has been initialized
-        this.zone.run(() => {
-          console.log('mapView ready: ');
-        });
-      });
-
-    });
+    // });
   }
 
   ngOnDestroy(): void {
