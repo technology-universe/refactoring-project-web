@@ -10,7 +10,7 @@ import {PubSubService} from './core/services/pub-sub/pub-sub.service';
 })
 export class AppComponent implements OnInit{
   title = 'demo1';
-
+  showMap: boolean = true;
   showSidebar: boolean = true;
   showNavbar: boolean = false;
   showFooter: boolean = false;
@@ -59,6 +59,11 @@ export class AppComponent implements OnInit{
           document.querySelector('.page-body-wrapper').classList.remove('full-page-wrapper');
           document.querySelector('.content-wrapper').classList.remove('auth', 'auth-img-bg');
           document.querySelector('.content-wrapper').classList.remove('p-0');
+        }
+        if(event['url'].includes('/data-management/map')){
+          this.showMap = true;
+        } else {
+          this.showMap = false;
         }
         this.ref.detectChanges();
       }

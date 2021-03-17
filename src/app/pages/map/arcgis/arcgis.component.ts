@@ -17,8 +17,6 @@ export class ArcgisComponent implements OnInit {
   // The <div> where we will place the map
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
 
-  title = 'ng-cli';
-
   constructor(private zone: NgZone) { }
 
   initializeMap(): Promise<any> {

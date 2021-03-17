@@ -10,7 +10,7 @@
         </button>
         <app-sidebar *ngIf="showSidebar"></app-sidebar>
         <div class="main-panel" [ngClass]="{ 'main-panel-only' : !showSidebar }">
-            <div class="content-wrapper">
+            <div [ngClass] ="showMap?'content-wrapper arcgis-map':'content-wrapper'">
                 <app-spinner *ngIf="isLoading"></app-spinner>
                 <div contentAnimate *ngIf="!isLoading" class="h-100">
                     <router-outlet></router-outlet>
