@@ -7,9 +7,9 @@ import { ReusedModule } from '../../reused/reused.module';
 import { MapRoutingModule } from './map-routing.module';
 import { MainComponent } from './main/main.component';
 import { ArcgisComponent } from './arcgis/arcgis.component';
-
+import { TextEditorComponent } from './text-editor/text-editor.component';
 @NgModule({
-  declarations: [MainComponent, ArcgisComponent],
+  declarations: [MainComponent, ArcgisComponent, TextEditorComponent],
   imports: [
     CommonModule,
     MapRoutingModule,
