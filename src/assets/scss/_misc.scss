@@ -45,10 +45,8 @@ body {
   }
 }
 
-.content-wrapper {
+.main-content {
   background: $content-bg;
-  // padding: 2.75rem 2.25rem;
-  padding: 1.25rem 1.25rem;
   width: 100%;
   @include flex-grow(1);
 }

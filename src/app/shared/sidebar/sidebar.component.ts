@@ -3,6 +3,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-sidebar',
@@ -16,6 +17,7 @@ export class SidebarComponent implements OnInit {
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService) { 
     this.routerService.events.subscribe((val) => {
@@ -126,7 +128,7 @@ export class SidebarComponent implements OnInit {
       }, {
         name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
         routerLink: "/business-report",
-        icon: "mdi-office-building-outline",
+        icon: "mdi-office-building",
         isExpand: false,
         child: [
           {

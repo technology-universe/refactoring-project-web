@@ -10,7 +10,6 @@ import {PubSubService} from './core/services/pub-sub/pub-sub.service';
 })
 export class AppComponent implements OnInit{
   title = 'demo1';
-  showMap: boolean = true;
   showSidebar: boolean = true;
   showNavbar: boolean = false;
   showFooter: boolean = false;
@@ -46,10 +45,10 @@ export class AppComponent implements OnInit{
           // this.showFooter = false;
           document.querySelector('.main-panel').classList.add('w-100');
           document.querySelector('.page-body-wrapper').classList.add('full-page-wrapper');
-          document.querySelector('.content-wrapper').classList.remove('auth', 'auth-img-bg', );
-          document.querySelector('.content-wrapper').classList.remove('auth', 'lock-full-bg');
+          document.querySelector('.main-content').classList.remove('auth', 'auth-img-bg', );
+          document.querySelector('.main-content').classList.remove('auth', 'lock-full-bg');
           if((event['url'] == '/error-pages/404') || (event['url'] == '/error-pages/500')|| (event['url'] == '/404-not-found')|| (event['url'] == '/error')) {
-            document.querySelector('.content-wrapper').classList.add('p-0');
+            document.querySelector('.main-content').classList.add('p-0');
           }
         } else {
           this.showSidebar = true;
@@ -57,13 +56,8 @@ export class AppComponent implements OnInit{
           // this.showFooter = true;
           document.querySelector('.main-panel').classList.remove('w-100');
           document.querySelector('.page-body-wrapper').classList.remove('full-page-wrapper');
-          document.querySelector('.content-wrapper').classList.remove('auth', 'auth-img-bg');
-          document.querySelector('.content-wrapper').classList.remove('p-0');
-        }
-        if(event['url'].includes('/data-management/map')){
-          this.showMap = true;
-        } else {
-          this.showMap = false;
+          document.querySelector('.main-content').classList.remove('auth', 'auth-img-bg');
+          document.querySelector('.main-content').classList.remove('p-0');
         }
         this.ref.detectChanges();
       }

@@ -43,6 +43,8 @@ export class CreateComponent implements OnInit {
       name: new FormControl('', [Validators.required]),
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
+      mail: new FormControl('', [Validators.required, Validator.EmailValidator]),
+      phone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
       img_url: new FormControl('', [Validators.required]),
       organization: new FormControl('', [Validators.required]),
       authorize: new FormControl('', [Validators.required])
@@ -61,6 +63,12 @@ export class CreateComponent implements OnInit {
   }
   get password() {
     return this.actionFormGroup.get('password');
+  }
+  get phone() {
+    return this.actionFormGroup.get('phone');
+  }
+  get mail() {
+    return this.actionFormGroup.get('mail');
   }
   get img_url() {
     return this.actionFormGroup.get('img_url');
@@ -84,6 +92,8 @@ export class CreateComponent implements OnInit {
       "name":this.userDetail.name,
       "username":this.userDetail.username,
       "password":this.userDetail.password,
+      "mail":this.userDetail.mail,
+      "phone":this.userDetail.phone,
       "img_url":this.userDetail.img_url,
       "organization":this.userDetail.organization,
       "authorize":this.userDetail.authorize

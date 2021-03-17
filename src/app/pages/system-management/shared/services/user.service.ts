@@ -22,7 +22,9 @@ export class UserService {
     authorize : 0,
     last_updated: "2021/03/15",
     created_date : "2021/03/15",
-    img_url: "assets/images/faces-clipart/pic-4.png"
+    img_url: "assets/images/faces-clipart/pic-4.png",
+    phone: "0987654321",
+    mail: "nguyenvana@gmail.com"
   }
 
   sampleDataD: UserModel = {
@@ -34,7 +36,9 @@ export class UserService {
     authorize : 1,
     last_updated: "2021/03/15",
     created_date : "2021/03/15",
-    img_url: "assets/images/faces-clipart/pic-3.png"
+    img_url: "assets/images/faces-clipart/pic-3.png",
+    phone: "0987654322",
+    mail: "lethid@sctbd.vn"
   }
 
   listUser: UserModel[] = [];

@@ -8,4 +8,6 @@ export class UserModel {
   last_updated: string;
   created_date : string;
   img_url: string;
+  phone: string;
+  mail: string;
 }

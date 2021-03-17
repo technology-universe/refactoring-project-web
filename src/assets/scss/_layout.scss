@@ -19,11 +19,12 @@ html {
   font-size: 1rem;
 }
 
-.content-wrapper {
-  padding: .5rem 1rem;
-}
-.arcgis-map {
+.main-content {
   padding: 0;
+
+  .content-wrapper {
+    padding: .5rem 1rem;
+  }
 }
 
 .page-header {
@@ -65,7 +66,7 @@ html {
 
 .card {
 
-  min-height: calc(95% - 1rem);
+  // min-height: calc(95% - 1rem);
 
   .card-body{
     padding: 1rem;

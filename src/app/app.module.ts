@@ -8,23 +8,20 @@ import { HighchartsChartModule } from 'highcharts-angular';
 import { ToastrModule } from 'ngx-toastr';
 
 import { AppComponent } from './app.component';
-import { NavbarComponent } from './shared/navbar/navbar.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
-import { FooterComponent } from './shared/footer/footer.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SpinnerComponent } from './shared/spinner/spinner.component';
 import { ContentAnimateDirective } from './shared/directives/content-animate.directive';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { ReusedModule } from './reused/reused.module';
+import { ReusedModule } from '@reused/reused.module';
+import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
   declarations: [
     AppComponent,
-    NavbarComponent,
     SidebarComponent,
-    FooterComponent,
     SpinnerComponent,
     ContentAnimateDirective,
   ],
@@ -48,7 +45,8 @@ import { ReusedModule } from './reused/reused.module';
         deps: [HttpClient]
       }
     }),
-    ReusedModule
+    ReusedModule,
+    SharedModule
   ],
   providers: [],
   bootstrap: [AppComponent]
