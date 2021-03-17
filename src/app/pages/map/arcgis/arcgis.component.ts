@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, NgZone, OnDestroy } from '@angular/core';
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
 import esriConfig from '@arcgis/core/config.js';
@@ -11,24 +11,25 @@ import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
   templateUrl: './arcgis.component.html',
   styleUrls: ['./arcgis.component.scss']
 })
-export class ArcgisComponent implements OnInit {
+export class ArcgisComponent implements OnInit, OnDestroy {
   private view: any = null;
-
   // The <div> where we will place the map
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
 
   constructor(private zone: NgZone) { }
   setConfigArcgis() {
     esriConfig.apiKey = "YOUR-API-KEY";
+    esriConfig.assetsPath = "../assets";
   }
-  initializeMap() {
+  initializeMap(feature: boolean ): Promise<any>  {
+    const container = this.mapViewEl.nativeElement;
+
     const map = new Map({
       basemap: "arcgis-topographic" // Basemap layer service
     });
-    return map
-  }
-  initializedView(map): Promise<any> {
-    const container = this.mapViewEl.nativeElement;
+    if(feature){
+      this.addFeature(map)
+    }
     const view = new MapView({
       container,
       map: map,
@@ -39,6 +40,18 @@ export class ArcgisComponent implements OnInit {
     this.view = view;
     return this.view.when();
   }
+  // initializedView(map): Promise<any> {
+  //   const container = this.mapViewEl.nativeElement;
+  //   const view = new MapView({
+  //     container,
+  //     map: map,
+  //     center: [-118.805, 34.027], // Longitude, latitude
+  //     zoom: 13, // Zoom level
+  //   });
+
+  //   this.view = view;
+  //   return this.view.when();
+  // }
   addFeature(map) {
     const graphicsLayer = new GraphicsLayer();
     map.add(graphicsLayer);
@@ -65,9 +78,19 @@ export class ArcgisComponent implements OnInit {
 
   ngOnInit(): any {
     this.setConfigArcgis()
-    const map = this.initializeMap()
-    this.initializedView(map)
-    this.addFeature(map)
+    this.zone.runOutsideAngular(() => {
+      // Initialize MapView and return an instance of MapView
+      this.initializeMap(true).then(() => {
+        // The map has been initialized
+        this.zone.run(() => {
+          console.log('mapView ready: ');
+        });
+      });
+
+    });
+    // const map = this.initializeMap()
+    // this.initializedView(map)
+    // this.addFeature(map)
     // this.zone.runOutsideAngular(() => {
     //   // Initialize MapView and return an instance of MapView
     //   this.initializeMap().then(() => {
