@@ -4,7 +4,7 @@ import {DomainManagementModel} from '../shared/google-key.model';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
-import { ApiReturn } from '../../../shared/models/global.model';
+import { ApiReturnModel } from '../../../shared/models/global.model';
 import { AuthService } from '../../../core/services/auth/auth.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '../../../core/lib/basic';

@@ -3,7 +3,7 @@ import {UserModel} from '../models/user.model';
 import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Constant} from '@core/Constant';
-import {ApiReturn} from '@shared/models/global.model';
+import {ApiReturnModel} from '@shared/models/global.model';
 
 @Injectable({
   providedIn: 'root'

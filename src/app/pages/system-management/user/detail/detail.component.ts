@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'app-detail',
@@ -14,6 +15,8 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 export class DetailComponent implements OnInit {
   userId: number;
   userDetail: UserModel;
+  //show/hide pass
+  isShowPassword: boolean = false;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
@@ -53,6 +56,14 @@ export class DetailComponent implements OnInit {
 
   submit($event){
     console.log($event)
+  }
+
+  togglePassword(){
+    this.isShowPassword = !this.isShowPassword;
+  }
+
+  maskPassword(password: string){
+    return Basic.maskPassword(password);
   }
 
 }

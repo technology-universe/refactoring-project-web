@@ -36,5 +36,19 @@ export class Basic {
 
         return [year, month, day].join('-');
     }
+
+    public static generatePassword() {
+        var length = 8,
+            charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*",
+            retVal = "";
+        for (var i = 0, n = charset.length; i < length; ++i) {
+            retVal += charset.charAt(Math.floor(Math.random() * n));
+        }
+        return retVal;
+    }
+
+    public static maskPassword(password) {
+        return Array(password.length + 1).join("*");
+    }
 }
 

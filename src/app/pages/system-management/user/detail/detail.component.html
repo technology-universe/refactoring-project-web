@@ -1,7 +1,8 @@
 <div class="page-header">
     <h3 class="page-title text-uppercase">
-        <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account"></i></span> 
-        {{'user-detail-title' | translate}}
+        <!--<span class="page-title-icon bg-secondary text-white mr-2"><i class="mdi mdi-exit-to-app"></i></span> 
+         {{'user-detail-title' | translate}} -->
+         <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
     </h3>
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -15,6 +16,9 @@
 <div class="card">
     <div class="card-body">
         <div class="detail-page">
+            <div class="title">
+                <span>{{'user-detail-title' | translate}}</span>
+            </div> 
             <div *ngIf="userDetail" class="pr-5 pl-5">
                 <div class="row mb-4">
                     <p class="col-form-p col-lg-3 col-md-4">{{'user-name' | translate}}</p>
@@ -30,9 +34,20 @@
                 </div>  
                 <div class="row mb-4">
                     <p class="col-form-p col-lg-3 col-md-4">{{'user-password' | translate}}</p>
-                    <div class="col-lg-9 col-md-8">
+                    <div *ngIf="isShowPassword;else hiddenPassword" class="col-lg-9 col-md-8">
                         <span>{{userDetail.password}}</span>
+                        <button class="btn" (click)="togglePassword()">
+                            <i class="mdi mdi-eye"></i>
+                        </button>
                     </div>
+                    <ng-template #hiddenPassword>
+                        <div class="col-lg-9 col-md-8">
+                            <span>{{maskPassword(userDetail.password)}}</span>
+                            <button class="btn" (click)="togglePassword()">
+                                <i class="mdi mdi-eye-off"></i>
+                            </button>
+                        </div>
+                    </ng-template>
                 </div>
                 <div class="row mb-4">
                     <p class="col-form-p col-lg-3 col-md-4">{{'global_avatar' | translate}}</p>
@@ -70,7 +85,6 @@
                     <div class="col-lg-9 col-md-8">
                         <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
                         <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
-                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_back' | translate}}</button>
                     </div>
                 </div>
             </div>

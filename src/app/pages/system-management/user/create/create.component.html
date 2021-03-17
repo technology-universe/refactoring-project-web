@@ -1,1 +1,116 @@
-<p>create works!</p>
+<div class="page-header">
+    <h3 class="page-title text-uppercase">
+         <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+        <li class="breadcrumb-item"><a routerLink="/system-management/user">{{"sidebar-menu-system_management_user" | translate}}</a></li>
+        <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">{{"user-create-title" | translate}}</li>
+        <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{"user-edit-title" | translate}}</li>
+      </ol>
+    </nav>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span *ngIf="isCreatePage">{{'user-create-title' | translate}}</span>
+                <span *ngIf="!isCreatePage">{{'user-edit-title' | translate}}</span>
+            </div>  
+            <div class="pr-5 pl-5">
+                <form class="form" [formGroup]='actionFormGroup'>
+                    <div class="row mb-4">
+                        <label for="username" class="col-form-p col-lg-3 col-md-4">{{'user-username' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="username" formControlName="username" placeholder="{{'user-username' | translate}}">
+                            <div *ngIf="username.invalid && (username.dirty || username.touched)" class="warning-status">
+                                <div *ngIf="username.errors.required">
+                                    {{'user-username_require' | translate}}
+                                </div>
+                                <div *ngIf="!username.errors.required && username.invalid">
+                                    {{'user-username_invalid' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div> 
+                    <div class="row mb-4">
+                        <label for="password" autocomplete="off" class="col-form-p col-lg-3 col-md-4">{{'user-password' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input [type]="isShowPassword ? 'text' : 'password'" autocomplete="new-password" class="form-control form-control-lg" id="password" formControlName="password" placeholder="{{'user-password' | translate}}">                           
+                            <div *ngIf="password.invalid && (password.dirty || password.touched)" class="warning-status">
+                                <div *ngIf="password.errors.required">
+                                    {{'user-password_require' | translate}}
+                                </div>
+                                <div *ngIf="password.invalid && !password.errors.required">
+                                    {{'user-password_invalid' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                        <div class="col-lg-1">
+                            <button class="btn" (click)="togglePassword()">
+                                <i *ngIf="!isShowPassword" class="mdi mdi-eye-off"></i>
+                                <i *ngIf="isShowPassword" class="mdi mdi-eye"></i>
+                            </button>
+                        </div>
+                    </div>  
+                    <div class="row mb-4">
+                        <label for="name" class="col-form-p col-lg-3 col-md-4">{{'user-name' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'user-name' | translate}}">
+                            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="warning-status">
+                                <div *ngIf="name.errors.required">
+                                    {{'user-name_require' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>  
+                    <div class="row mb-4">
+                        <label for="img_url" class="col-form-p col-lg-3 col-md-4">{{'user-img_url' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="img_url" formControlName="img_url" placeholder="{{'user-img_url' | translate}}">
+                            <div *ngIf="img_url.invalid && (img_url.dirty || img_url.touched)" class="warning-status">
+                                <div *ngIf="img_url.errors.required">
+                                    {{'user-img_url_require' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <label for="organization" class="col-form-p col-lg-3 col-md-4">{{'user-password' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="organization" formControlName="organization" placeholder="{{'user-organization' | translate}}">
+                            <div *ngIf="organization.invalid && (organization.dirty || organization.touched)" class="warning-status">
+                                <div *ngIf="organization.errors.required">
+                                    {{'user-organization_require' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <label for="authorize" class="col-form-p col-lg-3 col-md-4">{{'user-authorize' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <select formControlName="authorize" class="form-control custom-select" name="authorize">
+                                <option class="title" value="">{{'user-select_user_authorize' | translate}}</option> 
+                                <option value="0">{{'user-permission_user' | translate}}</option>
+                                <option value="1">{{'user-permission_admin' | translate}}</option>
+                            </select>
+                            <div *ngIf="authorize.invalid && (authorize.dirty || authorize.touched)" class="warning-status">
+                                <div *ngIf="authorize.errors.required">
+                                    {{'user-authorize_require' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>  
+                </form>
+                <div class="row mb-4">
+                    <p class="col-form-p col-lg-3 col-md-4"></p>
+                    <div class="col-lg-8 col-md-7">
+                        <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
