@@ -60,4 +60,9 @@ export class UserService {
     else return this.sampleDataD;
     
   }
+
+  getUserForPermission(){
+    let data = [this.sampleData, this.sampleDataD] as UserModel[]
+    return data
+  }
 }

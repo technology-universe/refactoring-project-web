@@ -1,0 +1,11 @@
+.hover-show{
+  display: none;
+}
+
+td:hover + .hover-show{
+  display: block;
+}
+
+tr:hover .hover-show {
+  display: inline;
+}
