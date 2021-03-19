@@ -139,7 +139,7 @@
     "user-img_url": "Đường dẫn ảnh đại diện",
     "user-organization": "Đơn vị",
     "user-authorize": "Quyền",
-    "user-late_updated": "Ngày cập nhật",
+    "user-last_updated": "Ngày cập nhật",
     "user-permission_admin": "Quản trị viên",
     "user-permission_user": "Người dùng",
     "user-confirmdelete_title": "Chắc chắn xóa người dùng?",
@@ -160,6 +160,8 @@
     "user-img_url_require": "Vui lòng nhập vào Đường dẫn ảnh đại diện",
     "user-organization_require": "Vui lòng chọn Đơn vị cho người dùng",
     "user-authorize_require": "Vui lòng chọn Quyền cho người dùng",
+
+    "permission-title": "Phân quyền",
 
     "404_sorry": "Xin lỗi!",
     "404_sorry-desc": "Không tìm thấy trang bạn đang tìm.",

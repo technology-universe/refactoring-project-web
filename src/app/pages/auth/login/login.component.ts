@@ -51,7 +51,7 @@ export class LoginComponent implements OnInit {
   
   //login & disabled login
   submitLogin(){
-    this.routerService.navigate(['data-management']);
+    this.routerService.navigate(['system-management']);
   }
   // submitLogin(){
   //   try {

@@ -38,7 +38,7 @@
                                     <th>{{'user-username' | translate}}</th>
                                     <th>{{'user-organization' | translate}}</th>
                                     <th>{{'user-authorize' | translate}}</th>
-                                    <th>{{'user-late_updated' | translate}}</th>
+                                    <th>{{'user-last_updated' | translate}}</th>
                                     <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
@@ -48,8 +48,8 @@
                                     <td>{{user.name}}</td>
                                     <td>{{user.username}}</td>
                                     <td>{{user.organization}}</td>
-                                    <td *ngIf="user.authorize === 1"><label class="badge badge-warning">{{'user-permission_admin' | translate}}</label></td>
-                                    <td *ngIf="user.authorize === 0"><label class="badge badge-primary">{{'user-permission_user' | translate}}</label></td>
+                                    <td *ngIf="user.authorize === 1"><label class="badge badge-pill badge-warning">{{'user-permission_admin' | translate}}</label></td>
+                                    <td *ngIf="user.authorize === 0"><label class="badge badge-pill badge-primary">{{'user-permission_user' | translate}}</label></td>
                                     <td>{{user.last_updated}}</td>                                         
                                     <td class="text-center">
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>

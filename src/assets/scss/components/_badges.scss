@@ -20,6 +20,13 @@
   }
 }
 
+/*Badge variations*/
+@each $color, $value in $theme-colors {
+  .badge-bg-#{$color} {
+    @include badge-bg($value);
+  }
+}
+
 /*Badge gradient variations*/
 @each $color, $value in $theme-gradient-colors {
   .badge-gradient-#{$color} {
