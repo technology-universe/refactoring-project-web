@@ -1,1 +1,104 @@
-<p>main works!</p>
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account-group-outline"></i></span> 
+            {{'permission-title' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-system_management_permission" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="row pr-2 pl-2">
+        <div class="col-4 p-1 stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <span>{{'permission-group' | translate}}</span>
+                        </div> 
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <tbody *ngIf="groupPermissionData.length > 0">
+                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (page-1) * pageSize : page * pageSize">
+                                        <td>{{groupPerm.group_permission_alias}}</td>                                     
+                                        <td class="row justify-content-center">
+                                            <input type="radio" class="form-check-input my-auto" (change)="changeGroupPermission(groupPerm)" name="permissionGroupRadio" id='{{"permissionGroup" + groupPerm.id}}'>
+                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                            <div class="mt-2" *ngIf="groupPermissionData.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="groupPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="groupPermissionId" class="col-4 p-1 stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <span>{{'permission-group-member' | translate}}</span>
+                        </div> 
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <tbody *ngIf="permissionData.length > 0">
+                                    <tr *ngFor="let perm of permissionData | slice: (page-1) * pageSize : page * pageSize">
+                                        <td>{{perm.permission_alias}}</td>                                     
+                                        <td class="row justify-content-center" style="height: 40px!important;">
+                                            <input type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm)" (change)="changePermission(perm)" name="permissionCheckbox">
+                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                            <div class="mt-2" *ngIf="permissionData.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="permissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="groupPermissionId" class="col-4 p-1 stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <span>{{'sidebar-menu-system_management_user' | translate}}</span>
+                        </div> 
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <tbody *ngIf="usersData.length > 0">
+                                    <tr *ngFor="let user of usersData | slice: (page-1) * pageSize : page * pageSize">
+                                        <td>{{user.name}}</td>                                     
+                                        <td class="row justify-content-center">
+                                            <input type="checkbox" class="form-check-input my-auto" [checked]="checkBoxUser(user)" (change)="changeUser(user)" name="userCheckbox">
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                            <div class="mt-2" *ngIf="usersData.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="usersData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
