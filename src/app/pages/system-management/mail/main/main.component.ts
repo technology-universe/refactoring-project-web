@@ -1,5 +1,7 @@
 import { Component, OnInit, ViewChild,  } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Router } from '@angular/router'
+
 import { MailService } from '../../shared/services/mail.service'
 import { Email } from '../../shared/models/email.model'
 
@@ -18,11 +20,27 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  constructor(private mailSer: MailService) { }
+  constructor(private mailSer: MailService, private router: Router) { }
 
   ngOnInit(): void {
     this.listMail = this.mailSer.getListMail()
-    console.log(this.listMail)
   }
-
+  detail(id: string): void {
+    this.router.navigate(['system-management/mail/detail'], {queryParams: {id: id}});
+  }
+  create(): void {
+    this.router.navigate(['system-management/mail/create'], {queryParams: {}});
+  }
+  update(id: string): void {
+    this.router.navigate(['system-management/mail/update'], {queryParams: {id: id}});
+  }
+  delete(id: string): void {
+    this.title = "Delete"
+    this.subTitle = "Dlete"
+    this.modalType = "delete"
+    this.deleteModal.open(id)
+  }
+  submit(event) {
+    console.log(event)
+  }
 }

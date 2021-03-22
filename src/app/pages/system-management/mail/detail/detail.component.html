@@ -1,1 +1,78 @@
-<p>detail works!</p>
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">System Management</li>
+                <li class="breadcrumb-item">Email</li>
+                <li class="breadcrumb-item">Detail</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span>Email detail</span>
+                </div>
+                <div class="pr-5 pl-5">
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Hệ thống mail:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.systemEmail}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Email:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.email}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">id:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.id}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Method:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.method}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Port:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.port}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Created date:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.createDate}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Last update:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span class="font-weight-bold">{{emailInfo.lastUpdate}}</span>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold"></p>
+                        <div class="col-lg-9 col-md-8">
+                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                                {{'global_edit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span
+                                    class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

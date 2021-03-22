@@ -4,7 +4,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">System Management</li>
-                <li class="breadcrumb-item">Mail</li>
+                <li class="breadcrumb-item">Email</li>
             </ol>
         </nav>
     </div>
@@ -13,7 +13,7 @@
             <nav class="navbar navbar-expand-lg">
                 <ul class="nav nav-tabs mr-auto my-2 my-lg-0" style="max-height: 100px; border: 0;">
                     <li class="nav-item">
-                        <a class="nav-link"  href="#">Quy trình</a>
+                        <a class="nav-link" href="#">Quy trình</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="#">Email</a>
@@ -55,13 +55,16 @@
                                     <td class="text-center">{{email.email}}</td>
                                     <td class="text-center">{{email.method}}</td>
                                     <td class="text-center">{{email.port}}</td>
-                                    <td class="text-center">{{email.date}}</td>
+                                    <td class="text-center">{{email.lastUpdate}}</td>
                                     <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_detail' | translate}}"><span
+                                        <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                            (click)="detail(email.id)"><span
                                                 class="mdi mdi-eye text-success"></span></button>
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                            (click)="update(email.id)"><span
                                                 class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}"><span
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                            (click)="delete(email.id)"><span
                                                 class="mdi mdi-delete text-danger"></span></button>
                                     </td>
                                 </tr>
@@ -70,10 +73,14 @@
                         <div class="mt-2" *ngIf="listMail.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMail.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMail.length"
+                            [boundaryLinks]="true" aria-label="Default pagination"
+                            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="10" [rotate]="true"
+                            [ellipses]="false"></ngb-pagination>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

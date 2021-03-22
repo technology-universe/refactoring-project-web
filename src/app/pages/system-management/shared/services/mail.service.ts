@@ -5,23 +5,33 @@ import { Email } from '../models/email.model'
 })
 export class MailService {
   sample:Email = {
+    id: "1",
     systemEmail: "meme",
     email:"go@gmail.com",
     method: "get",
-    date: "20/10/2020",
+    lastUpdate: "20/10/2020",
     port: 4200
   }
   listMail = []
   constructor() { 
     for(let i = 0; i < 1000; i++){
-      this.listMail.push(this.sample)
+      this.listMail.push({
+        id: `${i}`,
+        systemEmail: "meme" + i,
+        email:"go@gmail.com",
+        method: "get",
+        lastUpdate: "20/10/2020",
+        port: 4200
+      })
     }
   }
 
   getListMail() {
     return this.listMail
   }
-  getMailDetail() {
-    return {}
+  getMailDetail(id: string) {
+    let result = this.listMail[parseInt(id)]
+    result["createDate"] = "01/01/1900"
+    return result
   }
 }

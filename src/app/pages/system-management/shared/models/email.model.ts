@@ -1,7 +1,17 @@
 export class Email {
+    id: string;
     systemEmail: string;
     email: string;
     method: string;
     port: number;
-    date: string;
+    lastUpdate: string;
+}
+export class EmailDetail {
+    id: string;
+    systemEmail: string;
+    email: string;
+    method: string;
+    port: number;
+    createDate: string;
+    lastUpdate: string;
 }
