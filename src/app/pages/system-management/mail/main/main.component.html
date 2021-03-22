@@ -1,1 +1,79 @@
-<p>main works!</p>
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>Cấu hình</h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">System Management</li>
+                <li class="breadcrumb-item">Mail</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <nav class="navbar navbar-expand-lg">
+                <ul class="nav nav-tabs mr-auto my-2 my-lg-0" style="max-height: 100px; border: 0;">
+                    <li class="nav-item">
+                        <a class="nav-link"  href="#">Quy trình</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Email</a>
+                    </li>
+                </ul>
+                <form class="d-flex app-search">
+                    <div class="position-relative">
+                        <input class="form-control mr-2" type="search"
+                            placeholder="{{'global_search-placeholder' | translate}}" aria-label="Search">
+                        <span class="mdi mdi-magnify"></span>
+                    </div>
+                    <button class="btn btn-primary"><i class="mdi mdi-plus"></i> {{"global_create" |
+                        translate}}</button>
+                </form>
+            </nav>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover fixed-width">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">
+                                        <input type="checkbox">
+                                    </th>
+                                    <th scope="col" class="text-center">Hệ thống mail</th>
+                                    <th scope="col" class="text-center">Email</th>
+                                    <th scope="col" class="text-center">Giao thức</th>
+                                    <th scope="col" class="text-center">Port</th>
+                                    <th scope="col" class="text-center">Ngày cập nhật</th>
+                                    <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
+                                    <td class="text-center">
+                                        <input type="checkbox">
+                                    </td>
+                                    <td class="text-center">{{email.systemEmail}}</td>
+                                    <td class="text-center">{{email.email}}</td>
+                                    <td class="text-center">{{email.method}}</td>
+                                    <td class="text-center">{{email.port}}</td>
+                                    <td class="text-center">{{email.date}}</td>
+                                    <td class="text-center">
+                                        <button class="btn btn-action" title="{{'global_detail' | translate}}"><span
+                                                class="mdi mdi-eye text-success"></span></button>
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
+                                                class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}"><span
+                                                class="mdi mdi-delete text-danger"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2" *ngIf="listMail.length == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMail.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
