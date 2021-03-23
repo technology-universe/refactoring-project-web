@@ -35,9 +35,7 @@
                         <table class="table table-hover fixed-width">
                             <thead>
                                 <tr>
-                                    <th class="text-center">
-                                        <input type="checkbox">
-                                    </th>
+                                    <th scope="col" class="text-center">ID</th>
                                     <th scope="col" class="text-center">Hệ thống mail</th>
                                     <th scope="col" class="text-center">Email</th>
                                     <th scope="col" class="text-center">Giao thức</th>
@@ -48,9 +46,7 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
-                                    <td class="text-center">
-                                        <input type="checkbox">
-                                    </td>
+                                    <td class="text-center">{{email.id}}</td>
                                     <td class="text-center">{{email.systemEmail}}</td>
                                     <td class="text-center">{{email.email}}</td>
                                     <td class="text-center">{{email.method}}</td>

@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router'
+import { Router, ActivatedRoute } from '@angular/router'
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 import { EmailDetail } from '../../shared/models/email.model'
@@ -15,13 +15,16 @@ export class DetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  idEmail: string = "1";
+  idEmail: string;
   emailInfo: EmailDetail;
-  constructor(private router: Router, private mailSer: MailService) { }
+  constructor(private router: Router, private mailSer: MailService, private activeRouter: ActivatedRoute) {
+    this.activeRouter.queryParams.subscribe(data =>{
+      this.idEmail = data.id;
+    })
+   }
 
   ngOnInit(): void {
     this.emailInfo = this.mailSer.getMailDetail(this.idEmail)
-    console.log(this.emailInfo)
   }
   delete(): void {
     this.title = "Delete"
