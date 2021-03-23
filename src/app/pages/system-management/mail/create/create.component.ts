@@ -3,6 +3,9 @@ import { Router, ActivatedRoute, NavigationEnd } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 
 import { Validator } from '@core/lib/validator'
+
+import { EmailDetail } from '../../shared/models/email.model'
+import { MailService } from '../../shared/services/mail.service'
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -13,17 +16,11 @@ export class CreateComponent implements OnInit {
   actionFormGroup: FormGroup;
   activeUrl: string;
   idEmail: string;
-
-  constructor(private router: Router, private activeRouter: ActivatedRoute) { 
+  private emailInfo: EmailDetail;
+  emailData: object;
+  constructor(private router: Router, private activeRouter: ActivatedRoute, private mailSer: MailService) { 
     this.activeRouter.queryParams.subscribe(data =>{
       this.idEmail = data.id;
-    })
-    this.router.events.subscribe((val) => {
-      if(val instanceof NavigationEnd){
-        this.activeUrl = val.url;
-        if (this.activeUrl.includes("/create")) this.createNewEmailAccount = true;
-        else this.createNewEmailAccount = false;
-      }
     })
   }
 
@@ -34,6 +31,8 @@ export class CreateComponent implements OnInit {
       method: new FormControl('', [Validators.required]),
       port: new FormControl('', [Validators.required])
     })
+    this.checkUrl()
+    if (!this.createNewEmailAccount && this.idEmail) this.loadData();
   }
 
   get email() {
@@ -51,5 +50,22 @@ export class CreateComponent implements OnInit {
 
   back(): void {
     this.router.navigate(['system-management/mail'], {queryParams: {}});
+  }
+  submit(): void {
+    console.log("submit!!");
+  }
+  checkUrl(){
+    this.activeUrl = this.router.url;
+    if (this.activeUrl.includes("/create")) this.createNewEmailAccount = true;
+    else this.createNewEmailAccount = false;
+  }
+  loadData() {
+    this.emailInfo = this.mailSer.getMailDetail(this.idEmail);
+    this.actionFormGroup.setValue({
+      "systemEmail": this.emailInfo.systemEmail,
+      "email": this.emailInfo.email,
+      "method": this.emailInfo.method,
+      "port": this.emailInfo.port
+    })
   }
 }

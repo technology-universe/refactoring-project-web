@@ -19,7 +19,7 @@ export class MailService {
         id: `${i}`,
         systemEmail: "meme" + i,
         email:"go@gmail.com",
-        method: "get",
+        method: "GET",
         lastUpdate: "20/10/2020",
         port: 4200
       })
