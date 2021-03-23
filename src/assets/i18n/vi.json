@@ -13,6 +13,7 @@
     "global_true": "Có",
     "global_false": "Không",
     "global_action": "Thao tác",
+    "global_update" : "Cập nhật",
     "global_detail": "Chi tiết",
     "global_edit": "Chỉnh sửa",
     "global_delete": "Xóa",
@@ -138,6 +139,11 @@
     "user-authorize_require": "Vui lòng chọn Quyền cho người dùng",
 
     "mail-title": "Cấu hình Mail",
+    "mail-port": "Cổng",
+    "mail-email": "Thư điện tử",
+    "mail-systemMail": "Hệ thống mail",
+    "mail-method": "Phương thức",
+    "mail-detail": "Thông tin chi tiết",
 
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",

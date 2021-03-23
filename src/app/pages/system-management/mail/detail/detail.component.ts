@@ -28,7 +28,7 @@ export class DetailComponent implements OnInit {
   }
   delete(): void {
     this.title = "Delete"
-    this.subTitle = "Dlete"
+    this.subTitle = "Bạn chắc chắn xóa, sau khi xóa dữ liệu sẽ không khôi phục lại được!!"
     this.modalType = "delete"
     this.deleteModal.open(this.idEmail)
   }

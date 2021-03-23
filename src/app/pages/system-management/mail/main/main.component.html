@@ -1,34 +1,31 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <h3>{{'mail-title' | translate}}</h3>
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email"></i></span> 
+            {{'mail-title' | translate}}
+        </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">Config</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Email</li>
             </ol>
         </nav>
     </div>
     <div class="card">
         <div class="card-body">
-            <nav class="navbar navbar-expand-lg">
-                <ul class="nav nav-tabs mr-auto my-2 my-lg-0" style="max-height: 100px; border: 0;">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Quy trình</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">Email</a>
-                    </li>
-                </ul>
-                <form class="d-flex app-search">
-                    <div class="position-relative">
-                        <input class="form-control mr-2" type="search"
-                            placeholder="{{'global_search-placeholder' | translate}}" aria-label="Search">
-                        <span class="mdi mdi-magnify"></span>
+            <div class="row">
+                <div class="col-12">
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <searchbox [id]='"searchPermissionId"'></searchbox>
+                            </div>
+                        </form>
+                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>
-                    <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" |
-                        translate}}</button>
-                </form>
-            </nav>
+                </div>
+            </div>
+            
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="table-responsive">
@@ -36,11 +33,11 @@
                             <thead>
                                 <tr>
                                     <th scope="col" class="text-center">ID</th>
-                                    <th scope="col" class="text-center">Hệ thống mail</th>
-                                    <th scope="col" class="text-center">Email</th>
-                                    <th scope="col" class="text-center">Giao thức</th>
-                                    <th scope="col" class="text-center">Port</th>
-                                    <th scope="col" class="text-center">Ngày cập nhật</th>
+                                    <th scope="col" class="text-center">{{'mail-systemMail' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'global_last-updated' | translate}}</th>
                                     <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
@@ -49,7 +46,11 @@
                                     <td class="text-center">{{email.id}}</td>
                                     <td class="text-center">{{email.systemEmail}}</td>
                                     <td class="text-center">{{email.email}}</td>
-                                    <td class="text-center">{{email.method}}</td>
+                                    <td *ngIf="email.method === 'GET'" class="text-center"><label class="badge badge-pill badge-success">GET</label></td>
+                                    <td *ngIf="email.method === 'POST'" class="text-center"><label class="badge badge-pill badge-primary">POST</label></td>
+                                    <td *ngIf="email.method === 'PUT'" class="text-center"><label class="badge badge-pill badge-warning">PUT</label></td>
+                                    <td *ngIf="email.method === 'DELETE'" class="text-center"><label class="badge badge-pill badge-danger">DELETE</label></td>
+                                    <!-- <td class="text-center">{{email.method}}</td> -->
                                     <td class="text-center">{{email.port}}</td>
                                     <td class="text-center">{{email.lastUpdate}}</td>
                                     <td class="text-center">
@@ -71,7 +72,7 @@
                         </div>
                         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMail.length"
                             [boundaryLinks]="true" aria-label="Default pagination"
-                            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="10" [rotate]="true"
+                            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                             [ellipses]="false"></ngb-pagination>
                     </div>
                 </div>

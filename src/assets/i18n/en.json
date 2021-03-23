@@ -14,6 +14,7 @@
     "global_false": "False",
     "global_action": "Action",
     "global_detail": "Detail",
+    "global_update" : "Update",
     "global_edit": "Edit",
     "global_delete": "Delete",
     "global_delete-all": "Delete all",
@@ -104,6 +105,13 @@
     "sidebar-menu-business_report_provide_infor": "Provide Information",
     "sidebar-menu-business_report_data_synthesis": "Data Synthesis",
     "sidebar-menu-share": "Share Data",
+
+    "mail-title": "Config mail",
+    "mail-port": "Port",
+    "mail-email": "Email",
+    "mail-systemMail": "System mail",
+    "mail-method": "Method",
+    "mail-detail": "Detailed information",
 
     "404_sorry": "Sorry!",
     "404_sorry-desc": "The page you’re looking for was not found.",

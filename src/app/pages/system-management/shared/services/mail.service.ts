@@ -15,11 +15,25 @@ export class MailService {
   listMail = []
   constructor() { 
     for(let i = 0; i < 1000; i++){
+      let curMethod: string;
+      switch(i%4){
+        case 1: 
+          curMethod = 'GET'
+          break
+        case 2:
+          curMethod = 'POST'
+          break
+        case 3:
+          curMethod = 'PUT'
+          break
+        default:
+          curMethod = 'DELETE'
+      }
       this.listMail.push({
         id: `${i}`,
         systemEmail: "meme" + i,
         email:"go@gmail.com",
-        method: "GET",
+        method: curMethod,
         lastUpdate: "20/10/2020",
         port: 4200
       })

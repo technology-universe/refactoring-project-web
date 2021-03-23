@@ -6,9 +6,9 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">Config</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">Email</a></li>
-                <li class="breadcrumb-item active">Detail</li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{'mail-email' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -16,49 +16,43 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
-                    <span>Email detail</span>
+                    <span>{{'mail-detail' | translate}}</span>
                 </div>
                 <div class="pr-5 pl-5">
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Hệ thống mail:</p>
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-systemMail' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.systemEmail}}</span>
+                            <span>{{emailInfo.systemEmail}}</span>
                         </div>
                     </div>
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Email:</p>
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-email' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.email}}</span>
+                            <span>{{emailInfo.email}}</span>
                         </div>
                     </div>
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">id:</p>
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-method' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.id}}</span>
+                            <span>{{emailInfo.method}}</span>
                         </div>
                     </div>
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Method:</p>
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-port' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.method}}</span>
+                            <span>{{emailInfo.port}}</span>
                         </div>
                     </div>
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Port:</p>
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'global_created-date' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.port}}</span>
+                            <span>{{emailInfo.createDate}}</span>
                         </div>
                     </div>
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Created date:</p>
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'global_last-updated' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.createDate}}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">Last update:</p>
-                        <div class="col-lg-9 col-md-8">
-                            <span class="font-weight-bold">{{emailInfo.lastUpdate}}</span>
+                            <span>{{emailInfo.lastUpdate}}</span>
                         </div>
                     </div>
                     <div class="row mt-3">
