@@ -9,3 +9,8 @@ td:hover + .hover-show{
 tr:hover .hover-show {
   display: inline;
 }
+
+tr.active-row {
+  background-color: #198ae3;
+  color: white;
+}

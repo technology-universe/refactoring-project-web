@@ -16,6 +16,8 @@
     "global_detail": "Chi tiết",
     "global_edit": "Chỉnh sửa",
     "global_delete": "Xóa",
+    "global_delete-all": "Xóa tất cả lựa chọn",
+    "global_toogle-select-all": "Chọn/Bỏ chọn tất cả",
     "global_copy": "Sao chép",
     "global_copy-success": "Sao chép thành công",
     "global_search-placeholder": "Tìm kiếm...",
@@ -134,6 +136,8 @@
     "user-img_url_require": "Vui lòng nhập vào Đường dẫn ảnh đại diện",
     "user-organization_require": "Vui lòng chọn Đơn vị cho người dùng",
     "user-authorize_require": "Vui lòng chọn Quyền cho người dùng",
+
+    "mail-title": "Cấu hình Mail",
 
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",

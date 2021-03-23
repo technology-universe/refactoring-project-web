@@ -50,5 +50,31 @@ export class Basic {
     public static maskPassword(password) {
         return Array(password.length + 1).join("*");
     }
+
+    public static pushObj(array, obj) {
+        if (array.some(data => data.id === obj.id)) {
+            return array;
+        } else {
+            array.push(obj);
+            return array;
+        }
+    }
+
+    public static removeObj(array, obj) {
+        return array.filter(item => item.id != obj.id);
+    }
+
+    public static pushData(array, data) {
+        if (array.includes(data)) {
+            return array;
+        } else {
+            array.push(data);
+            return array;
+        }
+    }
+
+    public static removeData(array, data) {
+        return array.filter(item => item != data);
+    }
 }
 

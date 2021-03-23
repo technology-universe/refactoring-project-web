@@ -5,6 +5,7 @@ import { UserService } from '../../shared/services/user.service';
 import { UserModel } from '../../shared/models/user.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Router } from '@angular/router';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'app-main',
@@ -15,17 +16,23 @@ export class MainComponent implements OnInit {
 
   groupPermissionData : GroupPermissionModel[];
   permissionData: PermissionModel[];
-  usersData: UserModel[];
-
+  usersData: UserModel[]; 
+  // còn vướng chỗ hiển thị user theo từng group permission 
+  // ==> đợi có api sẽ giải quyết 
+  // ==> chọn nhóm quyền sau đó lấy danh sách chức năng của nhóm và lấy danh sách user của nhóm để đồng bộ hiển thị 
   groupPermissionId: number;
   selectionGroupPermissionData: GroupPermissionModel;
+
   //check permissions on group select
-  permissionsSelection: number[] = [];
+  selectedPermissions: number[] = [];
+
   //check users on group select
-  usersSelection: number[] = [];
-   //pagination
-   page: number = 1;
-   pageSize: number = 10;
+  selectedUser: number[] = [];
+  isCheckAll: boolean = false;
+
+  //pagination
+  page: number = 1;
+  pageSize: number = 10;
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router) { }
 
@@ -35,6 +42,7 @@ export class MainComponent implements OnInit {
     this.loadUserData();
   }
 
+  // load data
   loadGroupPermissionData(){
     this.groupPermissionData = this.permService.getAllGroupPermission();
   }
@@ -47,28 +55,13 @@ export class MainComponent implements OnInit {
     this.usersData = this.userService.getUserForPermission();
   }
 
-  changeGroupPermission(data: GroupPermissionModel){
-    this.groupPermissionId = data.id;
-    this.selectionGroupPermissionData = data;
-    this.permissionsSelection = data.group_permission_members;
-    this.usersSelection = data.group_permission_usersId;
-    console.log(this.selectionGroupPermissionData)
-  }
-
-  changePermission(data: PermissionModel){
-    console.log(data)
-  }
-
-  changeUser(data: UserModel){
-    console.log(data)
-  }
-
+  //generate checkbox
   checkBoxPermission(permission: PermissionModel){
-    if (this.permissionsSelection.length <= 0 ) return false
+    if (this.selectedPermissions.length <= 0 ) return false
 
     let check = false;
       
-    for (let permSelId of this.permissionsSelection){
+    for (let permSelId of this.selectedPermissions){
       if (permission.id === permSelId) check = true;
     }
     
@@ -76,14 +69,75 @@ export class MainComponent implements OnInit {
   }
 
   checkBoxUser(user: UserModel){
-    if (this.usersSelection.length <= 0 ) return false
-
-    let check = false;
-      
-    for (let userSel of this.usersSelection){
-      if (user.id === userSel) check = true;
+    if (this.selectedUser.some(data => data === user.id)) {
+      return true;
+    } else {
+      return false;
     }
-    
-    return check;
+  }
+
+  // on change data
+  changeGroupPermission(data: GroupPermissionModel){
+    this.groupPermissionId = data.id;
+    this.selectionGroupPermissionData = data;
+    this.selectedPermissions = data.group_permission_members;
+    console.log(this.selectionGroupPermissionData)
+  }
+
+  onCheckPermission(data: PermissionModel){
+    console.log(data)
+  }
+
+  onCheckUser(data: UserModel, $event: boolean){
+    if ($event) {
+      this.selectedUser = Basic.pushData(this.selectedUser, data.id);
+      if (this.selectedUser.length === this.usersData.length) this.isCheckAll = true;
+    } else {
+      this.selectedUser = Basic.removeData(this.selectedUser, data.id);
+      this.isCheckAll = false;
+    }
+    console.log(this.selectedUser)
+  }
+
+  onCheckAllUser(){
+    if (this.isCheckAll) {
+      this.selectedUser = []
+      for (let user of this.usersData){
+        this.selectedUser.push(user.id)
+      }
+    } else {
+      this.selectedUser = []
+    }
+    console.log(this.selectedUser)
+  }
+
+  // search
+  searchPermission($event){
+    console.log($event)
+  }
+
+  searchPermissionGroup($event){
+    console.log($event)
+  }
+
+  searchUser($event){
+    console.log($event)
+  }
+
+  // create
+  createPermission(){
+
+  }
+
+  createPermissionGroup(){
+
+  }
+
+  createUser(){
+
+  }
+
+  deleteSelectedUser(){
+
   }
 }

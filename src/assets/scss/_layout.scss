@@ -105,6 +105,11 @@ html {
   padding: 0 1.5rem;
 }
 
+table span.pathname{
+  font-size: .7rem;
+  color: #aaa;
+}
+
 .card-table {
   word-break: break-all;
 }
@@ -125,6 +130,11 @@ html {
     .row {
       margin: 0;
     }
+  }
+
+  .card-footer {
+    background-color: white;
+    border-top: unset;
   }
 }
 
@@ -174,12 +184,12 @@ select.form-control {
 
 .detail-page {
 
-  margin-top: 1rem;
+  margin-top: 0rem;
 
   .title {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     span {
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: bold;
     }
   }
