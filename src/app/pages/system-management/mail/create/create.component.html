@@ -6,10 +6,10 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item">System Management</li>
-                <li class="breadcrumb-item">Email</li>
-                <li *ngIf="createNewEmailAccount" class="breadcrumb-item">Create</li>
-                <li *ngIf="!createNewEmailAccount" class="breadcrumb-item">Update</li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">Config</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">Email</a></li>
+                <li *ngIf="createNewEmailAccount" class="breadcrumb-item active">Create</li>
+                <li *ngIf="!createNewEmailAccount" class="breadcrumb-item active">Update</li>
             </ol>
         </nav>
     </div>
