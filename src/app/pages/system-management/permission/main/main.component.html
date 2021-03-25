@@ -29,7 +29,7 @@
                         <div class="table-responsive">
                             <table class="table table-borderless  table-hover">
                                 <tbody *ngIf="groupPermissionData.length > 0">
-                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (page-1) * pageSize : page * pageSize" [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" (click)="changeGroupPermission(groupPerm)">
+                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (page-1) * pageSize : page * pageSize" [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" style="cursor: pointer;" (click)="changeGroupPermission(groupPerm)">
                                         <td style="height: 45px;">{{groupPerm.group_permission_alias}}</td>                                     
                                         <td class="float-right">
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>

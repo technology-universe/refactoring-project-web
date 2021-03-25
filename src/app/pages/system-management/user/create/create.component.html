@@ -27,10 +27,10 @@
                                 <input type="text" class="form-control form-control-lg" id="username" formControlName="username" placeholder="{{'user-username' | translate}}">
                                 <div *ngIf="username.invalid && (username.dirty || username.touched)" class="error-status">
                                     <div *ngIf="username.errors.required">
-                                        {{'user-username_require' | translate}}
+                                        {{'validate-username_require' | translate}}
                                     </div>
                                     <div *ngIf="!username.errors.required && username.invalid">
-                                        {{'user-username_invalid' | translate}}
+                                        {{'validate-username_invalid' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -41,10 +41,10 @@
                                 <input [type]="isShowPassword ? 'text' : 'password'" autocomplete="new-password" class="form-control form-control-lg" id="password" formControlName="password" placeholder="{{'user-password' | translate}}">                           
                                 <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error-status">
                                     <div *ngIf="password.errors.required">
-                                        {{'user-password_require' | translate}}
+                                        {{'validate-password_require' | translate}}
                                     </div>
                                     <div *ngIf="password.invalid && !password.errors.required">
-                                        {{'user-password_invalid' | translate}}
+                                        {{'validate-password_invalid' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -61,7 +61,7 @@
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'user-name' | translate}}">
                                 <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                                     <div *ngIf="name.errors.required">
-                                        {{'user-name_require' | translate}}
+                                        {{'validate-name_require' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -72,10 +72,10 @@
                                 <input type="text" class="form-control form-control-lg" id="mail" formControlName="mail" placeholder="{{'user-mail' | translate}}">
                                 <div *ngIf="mail.invalid && (mail.dirty || mail.touched)" class="error-status">
                                     <div *ngIf="mail.errors.required">
-                                        {{'user-mail_require' | translate}}
+                                        {{'validate-mail_require' | translate}}
                                     </div>
                                     <div *ngIf="!mail.errors.required && mail.invalid">
-                                        {{'user-mail_invalid' | translate}}
+                                        {{'validate-mail_invalid' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -86,10 +86,10 @@
                                 <input type="text" class="form-control form-control-lg" id="phone" formControlName="phone" placeholder="{{'user-phone' | translate}}">
                                 <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error-status">
                                     <div *ngIf="phone.errors.required">
-                                        {{'user-phone_require' | translate}}
+                                        {{'validate-phone_require' | translate}}
                                     </div>
                                     <div *ngIf="!phone.errors.required && phone.invalid">
-                                        {{'user-phone_invalid' | translate}}
+                                        {{'validate-phone_invalid' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -100,7 +100,7 @@
                                 <input type="text" class="form-control form-control-lg" id="img_url" formControlName="img_url" placeholder="{{'user-img_url' | translate}}">
                                 <div *ngIf="img_url.invalid && (img_url.dirty || img_url.touched)" class="error-status">
                                     <div *ngIf="img_url.errors.required">
-                                        {{'user-img_url_require' | translate}}
+                                        {{'validate-img_url_require' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -111,7 +111,7 @@
                                 <input type="text" class="form-control form-control-lg" id="organization" formControlName="organization" placeholder="{{'user-organization' | translate}}">
                                 <div *ngIf="organization.invalid && (organization.dirty || organization.touched)" class="error-status">
                                     <div *ngIf="organization.errors.required">
-                                        {{'user-organization_require' | translate}}
+                                        {{'validate-organization_require' | translate}}
                                     </div>
                                 </div> 
                             </div>
@@ -126,7 +126,7 @@
                                 </select>
                                 <div *ngIf="authorize.invalid && (authorize.dirty || authorize.touched)" class="error-status">
                                     <div *ngIf="authorize.errors.required">
-                                        {{'user-authorize_require' | translate}}
+                                        {{'validate-authorize_require' | translate}}
                                     </div>
                                 </div> 
                             </div>

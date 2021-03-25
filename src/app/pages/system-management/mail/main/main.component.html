@@ -7,7 +7,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Email</li>
+                <li class="breadcrumb-item active" aria-current="page">{{'mail-title' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -50,7 +50,6 @@
                                     <td *ngIf="email.method === 'POST'" class="text-center"><label class="badge badge-pill badge-primary">POST</label></td>
                                     <td *ngIf="email.method === 'PUT'" class="text-center"><label class="badge badge-pill badge-warning">PUT</label></td>
                                     <td *ngIf="email.method === 'DELETE'" class="text-center"><label class="badge badge-pill badge-danger">DELETE</label></td>
-                                    <!-- <td class="text-center">{{email.method}}</td> -->
                                     <td class="text-center">{{email.port}}</td>
                                     <td class="text-center">{{email.lastUpdate}}</td>
                                     <td class="text-center">

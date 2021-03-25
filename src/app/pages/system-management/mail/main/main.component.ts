@@ -35,10 +35,10 @@ export class MainComponent implements OnInit {
     this.router.navigate(['system-management/mail/update'], {queryParams: {id: id}});
   }
   delete(id: string): void {
-    this.title = "Delete"
-    this.subTitle = "Bạn chắc chắn xóa, sau khi xóa dữ liệu sẽ không khôi phục lại được!!"
-    this.modalType = "delete"
-    this.deleteModal.open(id)
+    this.title = "mail-confirmdelete_title";
+    this.subTitle = "mail-confirmdelete_subtitle";
+    this.modalType = "delete";
+    this.deleteModal.open(id);
   }
   submit(event) {
     console.log(event)

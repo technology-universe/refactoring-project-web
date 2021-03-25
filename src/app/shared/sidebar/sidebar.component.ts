@@ -80,7 +80,7 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/permission",
           },
           {
-            name: "Mail", //"sider-menu-system_management_mail"
+            name: "Cấu hình Mail", //"sider-menu-system_management_mail"
             routerLink: "/system-management/mail"
           }
         ]

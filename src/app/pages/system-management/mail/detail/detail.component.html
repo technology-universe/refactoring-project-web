@@ -7,7 +7,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{'mail-email' | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{'mail-title' | translate}}</a></li>
                 <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
             </ol>
         </nav>
@@ -34,7 +34,10 @@
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-method' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span>{{emailInfo.method}}</span>
+                            <span *ngIf="emailInfo.method === 'GET'"  class="badge badge-pill badge-success">GET</span>
+                            <span *ngIf="emailInfo.method === 'POST'" class="badge badge-pill badge-primary">POST</span>
+                            <span *ngIf="emailInfo.method === 'PUT'" class="badge badge-pill badge-warning">PUT</span>
+                            <span *ngIf="emailInfo.method === 'DELETE'" class="badge badge-pill badge-danger">DELETE</span>
                         </div>
                     </div>
                     <div class="row mb-3">

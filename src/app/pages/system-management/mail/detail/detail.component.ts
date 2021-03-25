@@ -24,21 +24,29 @@ export class DetailComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData() {
     this.emailInfo = this.mailSer.getMailDetail(this.idEmail)
   }
-  delete(): void {
-    this.title = "Delete"
-    this.subTitle = "Bạn chắc chắn xóa, sau khi xóa dữ liệu sẽ không khôi phục lại được!!"
-    this.modalType = "delete"
-    this.deleteModal.open(this.idEmail)
+
+  delete() {
+    this.title = "mail-confirmdelete_title";
+    this.subTitle = "mail-confirmdelete_subtitle";
+    this.modalType = "delete";
+    this.deleteModal.open(this.idEmail);
   }
-  edit(): void {
+
+  edit() {
     this.router.navigate(['system-management/mail/update'], {queryParams: {id: this.idEmail}});
   }
+
   submit(event) {
     console.log(event)
   }
-  back(): void {
+
+  back() {
     this.router.navigate(['system-management/mail'], {queryParams: {}});
   }
 }
