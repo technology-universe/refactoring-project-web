@@ -84,6 +84,8 @@
     "sidebar-menu-system_management_config": "Cấu hình",
     "sidebar-menu-system_management_permission": "Phân quyền",
     "sidebar-menu-category": "Danh mục",
+    "sidebar-menu-category_shared": "Dùng chung",
+    "sidebar-menu-category_iat": "Công thương",
     "sidebar-menu-data_management": "Quản lý dữ liệu",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
@@ -129,6 +131,9 @@
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",
     "permission-group-member": "Chức năng",
+
+    "category-shared_category_title": "Danh mục dùng chung",
+    "category-iat_category_title": "Danh mục công thương",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào Mail",

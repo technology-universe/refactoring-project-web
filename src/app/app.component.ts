@@ -14,17 +14,17 @@ export class AppComponent implements OnInit{
   showNavbar: boolean = false;
   showFooter: boolean = false;
   isLoading: boolean;
-  public iconOnlyToggled = true;
+  public iconOnlyToggled = false; //hiddenSidebar =>  add class="sidebar-icon-only" to index.html body, iconOnlyToggled -> true
   public sidebarToggled = true;
 
   constructor(private router: Router, public translate: TranslateService, private ref: ChangeDetectorRef, private pubSubService: PubSubService) {
     translate.addLangs(['en', 'vi']);
     translate.setDefaultLang('vi');
-    if (localStorage.getItem("webLang") == "vi" || localStorage.getItem("webLang") == "en"){
-      translate.setDefaultLang(localStorage.getItem("webLang"));
-    } else {
-      translate.setDefaultLang("vi");
-    }
+    // if (localStorage.getItem("webLang") == "vi" || localStorage.getItem("webLang") == "en"){
+    //   translate.setDefaultLang(localStorage.getItem("webLang"));
+    // } else {
+    //   translate.setDefaultLang("vi");
+    // }
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     router.events.forEach((event) => {
       if(event instanceof NavigationStart) {

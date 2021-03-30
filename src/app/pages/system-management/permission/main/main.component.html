@@ -11,8 +11,7 @@
           </ol>
         </nav>
     </div>
-    
-    <div class="row pr-2 pl-2">
+    <div class="row">
         <div class="col-lg-4 col-md-12 col-12 p-1 stretch-card">
             <div class="card">
                 <div class="card-body">
@@ -109,17 +108,16 @@
                             <table class="table table-borderless table-hover">
                                 <tbody *ngIf="usersData.length > 0">
                                     <tr>
-                                        <td style="height: 45px;">
+                                        <td></td>
+                                        <td class="row" style="height: 45px!important; float: right;">
                                             <input type="checkbox" class="form-check-input my-auto" [(ngModel)]="isCheckAll" (change)="onCheckAllUser()" name="userAllCheckbox">
                                         </td> 
                                     </tr>
-                                    <tr *ngFor="let user of usersData | slice: (page-1) * pageSize : page * pageSize">
-                                        <td style="height: 45px;">
+                                    <tr *ngFor="let user of usersData | slice: (page-1) * pageSize : page * pageSize">           
+                                        <td style="height: 45px;">{{user.name}}</td>                                     
+                                        <td class="row" style="height: 45px!important; float: right;">
+                                            <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
                                             <input type="checkbox" class="form-check-input my-auto" [checked]="checkBoxUser(user)" #checkUser (change)="onCheckUser(user, checkUser.checked)" name="userCheckbox">
-                                        </td>  
-                                        <td>{{user.name}}</td>                                     
-                                        <td class="row float-right">
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 

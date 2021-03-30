@@ -1,0 +1,18 @@
+<div class="custom-nav">
+    <ul class="nav">
+        <li class="nav-item">
+            <a class="nav-link" (click)="toggleCollapse()" [attr.aria-expanded]="!isCollapse" attr.aria-controls="{{id}}">
+                <i class="menu-arrow"></i>
+                <span class="menu-title">{{listName | translate}}</span>
+              <!-- <i class="mdi {{data.icon}} menu-icon"></i> -->
+            </a>
+            <div class="collapse" id="{{id}}" [ngbCollapse]="isCollapse">
+                <ul class="nav flex-column sub-menu" *ngFor="let child of listData">
+                    <li class="nav-item"> 
+                        <a class="nav-link" (click)="routingToURL(child)" [ngClass]="{'active': checkActive(child)}">{{child.name | translate}}</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    </ul>
+</div>
