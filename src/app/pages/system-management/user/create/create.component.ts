@@ -26,8 +26,8 @@ export class CreateComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
-    this.activatedRoute.queryParams.subscribe(data => {
-      this.userId = data.id;
+    this.activatedRoute.params.subscribe(params => {
+      this.userId = parseInt(params.id) 
     })
     this.routerService.events.subscribe((val) => {
       if(val instanceof NavigationEnd){

@@ -1,1 +1,21 @@
-<p>iat-category works!</p>
+<div class="detail-page">
+    <div class="title">
+        <span>{{data.name | translate}}</span>
+    </div> 
+    <!-- <div class="table-responsive">
+        <table class="table table-borderless  table-hover">
+            <tbody *ngIf="groupPermissionData.length > 0">
+                <tr *ngFor="let groupPerm of groupPermissionData | slice: (page-1) * pageSize : page * pageSize" [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" style="cursor: pointer;" (click)="changeGroupPermission(groupPerm)">
+                    <td style="height: 45px;">{{groupPerm.group_permission_alias}}</td>                                     
+                    <td class="float-right">
+                        <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
+                        <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                    </td>
+                </tr>
+            </tbody> 
+        </table>
+        <div class="mt-2" *ngIf="groupPermissionData.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+    </div> -->
+</div>

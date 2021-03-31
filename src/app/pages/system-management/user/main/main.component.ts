@@ -31,7 +31,7 @@ export class MainComponent implements OnInit {
   }
 
   detail(id: number){
-    this.routerService.navigate(['system-management/user/detail'], {queryParams: {id: id}});
+    this.routerService.navigate(['system-management/user/detail', id], {queryParams: {}});
   }
 
   create(){
@@ -39,7 +39,7 @@ export class MainComponent implements OnInit {
   }
 
   edit(id: number){
-    this.routerService.navigate(['system-management/user/update'], {queryParams: {id: id}});
+    this.routerService.navigate(['system-management/user/update', id], {queryParams: {}});
   }
 
   delete(id: number){

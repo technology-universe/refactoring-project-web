@@ -26,13 +26,13 @@ export class MainComponent implements OnInit {
     this.listMail = this.mailSer.getListMail()
   }
   detail(id: string): void {
-    this.router.navigate(['system-management/mail/detail'], {queryParams: {id: id}});
+    this.router.navigate(['system-management/mail/detail', id], {queryParams: {}});
   }
   create(): void {
     this.router.navigate(['system-management/mail/create'], {queryParams: {}});
   }
   update(id: string): void {
-    this.router.navigate(['system-management/mail/update'], {queryParams: {id: id}});
+    this.router.navigate(['system-management/mail/update', id], {queryParams: {}});
   }
   delete(id: string): void {
     this.title = "mail-confirmdelete_title";

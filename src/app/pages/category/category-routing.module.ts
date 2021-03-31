@@ -9,8 +9,8 @@ const routes: Routes = [
       path: '',
       component: CategoryComponent,
       children: [
-        { path: 'shared', component: SharedCategoryComponent },
-        { path: 'industry-and-trade', component: IatCategoryComponent },
+        { path: 'shared/:id', component: SharedCategoryComponent },
+        { path: 'industry-and-trade/:id', component: IatCategoryComponent },
       ]
   }
 ];

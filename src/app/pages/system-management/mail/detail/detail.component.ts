@@ -15,11 +15,11 @@ export class DetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  idEmail: string;
+  idEmail: number;
   emailInfo: EmailDetail;
-  constructor(private router: Router, private mailSer: MailService, private activeRouter: ActivatedRoute) {
-    this.activeRouter.queryParams.subscribe(data =>{
-      this.idEmail = data.id;
+  constructor(private router: Router, private mailSer: MailService, private activatedRoute: ActivatedRoute) {
+    this.activatedRoute.params.subscribe(params => {
+      this.idEmail = parseInt(params.id) 
     })
    }
 
@@ -39,7 +39,7 @@ export class DetailComponent implements OnInit {
   }
 
   edit() {
-    this.router.navigate(['system-management/mail/update'], {queryParams: {id: this.idEmail}});
+    this.router.navigate(['system-management/mail/update', this.idEmail], {queryParams: {}});
   }
 
   submit(event) {

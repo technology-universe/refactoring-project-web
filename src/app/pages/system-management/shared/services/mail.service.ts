@@ -43,8 +43,8 @@ export class MailService {
   getListMail() {
     return this.listMail
   }
-  getMailDetail(id: string) {
-    let result = this.listMail[parseInt(id)]
+  getMailDetail(id: number) {
+    let result = this.listMail[(id)]
     result["createDate"] = "01/01/1900"
     return result
   }

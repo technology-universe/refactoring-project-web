@@ -15,12 +15,12 @@ export class CreateComponent implements OnInit {
   createNewEmailAccount: boolean = true;
   actionFormGroup: FormGroup;
   activeUrl: string;
-  idEmail: string;
+  idEmail: number;
   private emailInfo: EmailDetail;
   emailData: object;
-  constructor(private router: Router, private activeRouter: ActivatedRoute, private mailSer: MailService) { 
-    this.activeRouter.queryParams.subscribe(data =>{
-      this.idEmail = data.id;
+  constructor(private router: Router, private activatedRoute: ActivatedRoute, private mailSer: MailService) { 
+    this.activatedRoute.params.subscribe(params => {
+      this.idEmail = parseInt(params.id);
     })
   }
 

@@ -1,4 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { CategoryService } from '../shared/services/category.service';
+import { CategoryMenuModel } from '../shared/models/category.model';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-iat-category',
@@ -7,9 +12,24 @@ import { Component, OnInit } from '@angular/core';
 })
 export class IatCategoryComponent implements OnInit {
 
-  constructor() { }
+  categoryId: number;
+  data: CategoryMenuModel;
 
-  ngOnInit(): void {
-  }
+  constructor(public toast: ToastrService, public translate: TranslateService, private routerService: Router, public activatedRoute: ActivatedRoute,
+    private categoryService: CategoryService) { 
+      this.activatedRoute.params.subscribe(params => {
+        this.categoryId = parseInt(params.id) 
+        this.loadData();
+      })
+    }
+
+    ngOnInit(): void {
+      this.loadData()
+    }
+  
+    loadData(){
+      this.data = this.categoryService.getMenuItem("iat", this.categoryId);
+      console.log(this.data)
+    }
 
 }

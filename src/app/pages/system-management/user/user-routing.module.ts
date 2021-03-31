@@ -7,9 +7,9 @@ import { CreateComponent } from './create/create.component';
 const routes: Routes = [
   { path: '', component: MainComponent },
   { path: 'main', component: MainComponent },
-  { path: 'detail', component: DetailComponent },
+  { path: 'detail/:id', component: DetailComponent },
   { path: 'create', component: CreateComponent },
-  { path: 'update', component: CreateComponent }
+  { path: 'update/:id', component: CreateComponent }
 ];
 
 @NgModule({

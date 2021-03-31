@@ -25,8 +25,8 @@ export class DetailComponent implements OnInit {
 
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
-      this.activatedRoute.queryParams.subscribe(data => {
-        this.userId = data.id;
+      this.activatedRoute.params.subscribe(params => {
+        this.userId = parseInt(params.id) 
       })
   }
 
@@ -40,7 +40,7 @@ export class DetailComponent implements OnInit {
   }
 
   edit(){
-    this.routerService.navigate(['system-management/user/update'], {queryParams: {id: this.userId}});
+    this.routerService.navigate(['system-management/user/update', this.userId], {queryParams: {}});
   }
 
   delete(){

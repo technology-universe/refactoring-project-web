@@ -20,7 +20,6 @@ export class CollapseListComponent implements OnInit {
     this.routerService.events.subscribe((val) => {
       if(val instanceof NavigationEnd){
         this.activeUrl = val.url;
-        console.log(this.activeUrl)
       }
     })
   }
@@ -37,11 +36,11 @@ export class CollapseListComponent implements OnInit {
 
   routingToURL(data: any){
     console.log(data)
-    this.routerService.navigate([data.url], {queryParams: {id: data.id}});
+    this.routerService.navigate([data.url , data.id], {queryParams: {}});
   }
 
   checkActive(data: any){
-    let url = "/" + data.url + "?id=" + data.id
+    let url = "/" + data.url + "/" + data.id
     if (this.activeUrl === url) return true;
     else return false;
   }

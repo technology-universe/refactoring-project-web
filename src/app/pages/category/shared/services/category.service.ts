@@ -113,13 +113,17 @@ export class CategoryService {
   }
 
   getMenuItem(id, item_id){
+    let dataReturn;
     for (let submenu of this.menu){
       if (submenu.id === id){
         for (let item of submenu.data){
-          if (item.id === item_id) return item;
+          if (item.id === item_id) {
+            dataReturn = item;
+          }
         }
       }
     }
+    return dataReturn;
   }
 
 }
