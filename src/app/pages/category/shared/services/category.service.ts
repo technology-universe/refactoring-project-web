@@ -1,0 +1,129 @@
+import { Injectable } from '@angular/core';
+import {environment} from '@env/environment';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {Constant} from '@core/Constant';
+import {ApiReturnModel} from '@shared/models/global.model';
+import { CategoryMenuModel, MenuModel } from '../models/category.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CategoryService {
+  //truyền thêm token xác thực khi gọi api ở comp
+  dataSharedCategoryMenu: CategoryMenuModel[];
+  dataIatCategoryMenu: CategoryMenuModel[];
+  menu: MenuModel[];
+
+  constructor( private http: HttpClient) {
+    this.dataIatCategoryMenu = [{
+      id: 1,
+      name: "Ngành kinh tế",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 2,
+      name: "Ngành sản phẩm",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 3,
+      name: "Hàng hóa xuất khẩu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 4,
+      name: "Đơn vị kinh tế, HCSN",
+      url: "category/industry-and-trade",
+      category: ""
+    }];
+
+    this.dataSharedCategoryMenu = [{
+      id: 1,
+      name: "Đơn vị hành chính",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 2,
+      name: "Dân tộc",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 3,
+      name: "Tôn giáo",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 4,
+      name: "Giới tính",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 5,
+      name: "Quốc gia",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 6,
+      name: "Tổ chức",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 7,
+      name: "Phòng ban",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 8,
+      name: "Chức vụ",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 9,
+      name: "Doanh nghiệp",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 10,
+      name: "Tình trạng hồ sơ",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 11,
+      name: "Thủ tục hành chính",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 12,
+      name: "Loại văn bản",
+      url: "category/shared",
+      category: ""
+    }];
+
+    this.menu = [{
+      id: "shared",
+      data: this.dataSharedCategoryMenu
+    },{
+      id: "iat",
+      data: this.dataIatCategoryMenu
+    }] as MenuModel[];
+  }
+
+  getMenu(){
+    return this.menu;
+  }
+
+  getMenuItem(id, item_id){
+    let dataReturn;
+    for (let submenu of this.menu){
+      if (submenu.id === id){
+        for (let item of submenu.data){
+          if (item.id === item_id) {
+            dataReturn = item;
+          }
+        }
+      }
+    }
+    return dataReturn;
+  }
+
+}

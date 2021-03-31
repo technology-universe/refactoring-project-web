@@ -1,0 +1,22 @@
+.esri-view {
+    padding: 0;
+    margin : 0;
+    height : 100%;
+    width  : 100%;
+}
+
+#mapViewNode {
+    padding: 0;
+    margin : 0;
+    height : 100%;
+    width  : 100%;
+}
+
+:host {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-size: 14px;
+    color: #333;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
-import {RegisterModel} from '../../../shared/models/auth.model';
-import {ApiReturn} from '../../../shared/models/global.model';
-import {AuthService} from '../../../core/services/auth/auth.service';
+import {RegisterModel} from '@shared/models/auth.model';
+import {ApiReturnModel} from '@shared/models/global.model';
+import {AuthService} from '@core/services/auth/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {TranslateService} from '@ngx-translate/core';
 
@@ -32,7 +32,7 @@ export class RegisterComponent implements OnInit {
       'Reg_Email': new FormControl(this.registerForm.email, [Validators.required, Validators.pattern('[A-Za-z0-9\-]+[\@]+[A-Za-z0-9]+[\.]+[A-Za-z]{1,}$')]),
       'Reg_Orgid': new FormControl(this.registerForm.org_id),
     });
-    this.checkLang();
+    //this.checkLang();
   }
 
   get Reg_Username(){
@@ -78,7 +78,7 @@ export class RegisterComponent implements OnInit {
 
   try {
     this.authService.userRegister(this.registerData).subscribe(rs => {
-      let result = rs as ApiReturn;
+      let result = rs as ApiReturnModel;
       console.log(result)
       if (result.status){
         this.toast.success(this.translate.instant('auth_register-success'));

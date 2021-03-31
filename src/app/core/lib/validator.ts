@@ -1,7 +1,7 @@
 import {AbstractControl, ValidatorFn} from '@angular/forms';
 
-export class VnptMapValidator{
-    public static TrimValidator: ValidatorFn = (control: AbstractControl) => {
+export class Validator{
+  public static TrimValidator: ValidatorFn = (control: AbstractControl) => {
       if (control.value !=null && control.value.startsWith(' ')) {
         return {
           'trimError': { value: 'control has leading whitespace' }
@@ -65,7 +65,7 @@ export class VnptMapValidator{
       else return null;
   };
 
-  public static anphanumeric: ValidatorFn = (control: AbstractControl) => {
+  public static Anphanumeric: ValidatorFn = (control: AbstractControl) => {
       let char = control.value;
       let pattern = new RegExp(/^[a-zA-Z0-9]+$/);
       let valid =  pattern.test(char);
@@ -113,29 +113,17 @@ export class VnptMapValidator{
       else return null;
   }
 
-  public static ServiceName: ValidatorFn = (control: AbstractControl) => {
-    let char = control.value;
-    if (char.length > 50) {
-      return  {
-        'invalidMaxLength': { value: 'MaxLenght is 50' }
-      }
-    }
-
-    let pattern = new RegExp(/^[a-z][a-z0-9]*$/);
-    let valid =  pattern.test(char);
-    if (!valid) {
-      return  {
-        'invalidNameLowercase': { value: 'Invalid Service Name' }
-      }
-    }
-    else return null;
-  }
-
   public static Username: ValidatorFn = (control: AbstractControl) => {
     let char = control.value;
     if (char.length > 50) {
       return  {
-        'invalidMaxLength': { value: 'MaxLenght is 50' }
+        'invalidMaxLength': { value: 'MaxLength is 50' }
+      }
+    }
+
+    if (char.length < 6) {
+      return  {
+        'invalidMinLength': { value: 'MinLength is 6' }
       }
     }
 
@@ -150,6 +138,18 @@ export class VnptMapValidator{
     if (!valid) {
       return  {
         'invalidUsername': { value: 'Invalid Username' }
+      }
+    }
+    else return null;
+  }
+
+  public static Password: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    let pattern = new RegExp(/(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&]).{8,}/);
+    let valid =  pattern.test(char);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid Password' }
       }
     }
     else return null;

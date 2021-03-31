@@ -1,0 +1,82 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email"></i></span> 
+            {{'mail-title' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'mail-title' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <searchbox [id]='"searchPermissionId"'></searchbox>
+                            </div>
+                        </form>
+                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover fixed-width">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="text-center">ID</th>
+                                    <th scope="col" class="text-center">{{'mail-systemMail' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'global_last-updated' | translate}}</th>
+                                    <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
+                                    <td class="text-center">{{email.id}}</td>
+                                    <td class="text-center">{{email.systemEmail}}</td>
+                                    <td class="text-center">{{email.email}}</td>
+                                    <td *ngIf="email.method === 'GET'" class="text-center"><label class="badge badge-pill badge-success">GET</label></td>
+                                    <td *ngIf="email.method === 'POST'" class="text-center"><label class="badge badge-pill badge-primary">POST</label></td>
+                                    <td *ngIf="email.method === 'PUT'" class="text-center"><label class="badge badge-pill badge-warning">PUT</label></td>
+                                    <td *ngIf="email.method === 'DELETE'" class="text-center"><label class="badge badge-pill badge-danger">DELETE</label></td>
+                                    <td class="text-center">{{email.port}}</td>
+                                    <td class="text-center">{{email.lastUpdate}}</td>
+                                    <td class="text-center">
+                                        <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                            (click)="detail(email.id)"><span
+                                                class="mdi mdi-eye text-success"></span></button>
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                            (click)="update(email.id)"><span
+                                                class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                            (click)="delete(email.id)"><span
+                                                class="mdi mdi-delete text-danger"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2" *ngIf="listMail.length == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMail.length"
+                            [boundaryLinks]="true" aria-label="Default pagination"
+                            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                            [ellipses]="false"></ngb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

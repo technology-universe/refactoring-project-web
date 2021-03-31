@@ -3,6 +3,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'app-sidebar',
@@ -16,6 +17,7 @@ export class SidebarComponent implements OnInit {
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService) { 
     this.routerService.events.subscribe((val) => {
@@ -28,7 +30,6 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
-    this.checkLang();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -48,17 +49,6 @@ export class SidebarComponent implements OnInit {
         }
       });
     });
-  }
-
-  checkLang(){
-    let langCode = localStorage.getItem("webLang");
-    if (langCode === "en"){
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    } else {
-      this.translate.use("vi");
-      localStorage.setItem("webLang","vi");
-    }
   }
 
   submitLogout(){
@@ -84,18 +74,26 @@ export class SidebarComponent implements OnInit {
           {
             name: "Cấu hình", //"sidebar-menu-system_management_config",
             routerLink: "/system-management/config",
+          },
+          {
+            name: "Phân quyền", //"sidebar-menu-system_management_config",
+            routerLink: "/system-management/permission",
+          },
+          {
+            name: "Cấu hình Mail", //"sider-menu-system_management_mail"
+            routerLink: "/system-management/mail"
           }
         ]
       }, {
         name: "Danh mục", //"sidebar-menu-category",
         routerLink: "/category",
-        icon: "mdi-folder-multiple",
+        icon: "mdi-format-list-bulleted",
         isExpand: false,
         child: []
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
         routerLink: "/data-management",
-        icon: "mdi-layers",
+        icon: "mdi-layers-outline",
         isExpand: false,
         child: []
       }, {
@@ -128,7 +126,7 @@ export class SidebarComponent implements OnInit {
       }, {
         name: "Báo cáo thống kê", //"sidebar-menu-statistic",
         routerLink: "/statistic",
-        icon: " mdi-chart-areaspline",
+        icon: "mdi-chart-line",
         isExpand: false,
         child: []
       }, {

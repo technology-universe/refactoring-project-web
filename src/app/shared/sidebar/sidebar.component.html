@@ -9,11 +9,6 @@
     <ul class="nav">
         <li class="nav-item nav-profile" ngbDropdown style="border-bottom: 1px #eee solid; padding: 0;">
             <a href="javascript:;" class="nav-link pt-2 pb-2" >
-                <!-- <div class="nav-profile-text">
-                    <span class="font-weight-bold mb-2">{{username}}</span>
-                    <span class="text-secondary text-small">{{'global_admin' | translate}}</span>
-                </div>
-                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i> -->
                 <div class="nav-profile-image pl-2" ngbDropdownToggle>
                     <img src="assets/images/icons/user.jpg" alt="profile">
                     <span class="login-status online"></span>
@@ -62,7 +57,9 @@
                     </a>
                     <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
                         <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                            <li class="nav-item"> <a class="nav-link" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a></li>
+                            <li class="nav-item"> 
+                                <a class="nav-link" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

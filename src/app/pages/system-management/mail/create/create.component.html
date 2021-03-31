@@ -1,0 +1,97 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{'mail-title' | translate}}</a></li>
+                <li *ngIf="createNewEmailAccount" class="breadcrumb-item active">{{'global_create' | translate}}</li>
+                <li *ngIf="!createNewEmailAccount" class="breadcrumb-item active">{{'global_update' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="createNewEmailAccount">{{'global_create' | translate}}</span>
+                    <span *ngIf="!createNewEmailAccount">{{'global_update' | translate}}</span>
+                </div>
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+                        <div class="row mb-3">
+                            <label for="systemEmail" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-systemMail' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="systemEmail" formControlName="systemEmail" placeholder="{{'mail-systemMail' | translate}}">
+                                <div *ngIf="systemEmail.invalid && (systemEmail.dirty || systemEmail.touched)"
+                                    class="error-status">
+                                    <div *ngIf="systemEmail.errors.required">
+                                        {{'validate-system_mail_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-email' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="email"
+                                    formControlName="email" placeholder="example@gmail.com">
+                                <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-status">
+                                    <div *ngIf="email.errors.required">
+                                        {{'validate-mail_require' | translate}}
+                                    </div>
+                                    <div *ngIf="!email.errors.required && email.invalid">
+                                        {{'validate-mail_invalid' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="port" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-port' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="number" class="form-control form-control-lg" id="port" formControlName="port"
+                                    placeholder="8080">
+                                <div *ngIf="port.invalid && (port.dirty || port.touched)" class="error-status">
+                                    <div *ngIf="port.errors.required">
+                                        {{'validate-port_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="method" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-method' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select formControlName="method" class="form-control custom-select" name="method">
+                                    <option class="title" value="">{{'mail-select_method' | translate}}</option>
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="DELETE">DELETE</option>
+                                </select>
+                                <div *ngIf="method.invalid && (method.dirty || method.touched)" class="error-status">
+                                    <div *ngIf="method.errors.required">
+                                        {{'validate-method_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-primary p-2" (click)="submit()" [disabled]="actionFormGroup.invalid">
+                                <span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}
+                            </button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="back()">
+                                <span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

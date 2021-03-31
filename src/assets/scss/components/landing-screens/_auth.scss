@@ -1,13 +1,21 @@
 /* Auth */
 
 .auth {
+	background-image: url("../../../images/background/SmartCity_3.jpg");
+	height: 100%;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+
 	.lock-profile-img {
 		width: 90px;
 		height: 90px;
 		border-radius: 100%;
 	}
 	.auth-form-light {
-		background: $white;
+		// background: $white;
+		background: rgba(255,255,255, .95);
+		border-radius: 10px;
 		select {
 			color: $input-placeholder-color;
 		}
@@ -23,7 +31,7 @@
 	.brand-logo {
 		margin-bottom: 2rem;
 		img {
-			width: 150px;
+			width: 250px;
 		}
 	}
 	form {
