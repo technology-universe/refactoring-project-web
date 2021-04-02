@@ -77,18 +77,18 @@ export class RegisterComponent implements OnInit {
     }
 
   try {
-    this.authService.userRegister(this.registerData).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      console.log(result)
-      if (result.status){
-        this.toast.success(this.translate.instant('auth_register-success'));
-        this.routerService.navigate(['auth/login'], {})
-      } else {
-        this.toast.error(result.msg);
-      }
-    }, error => {
-        this.toast.error(error);
-    })
+    // this.authService.userRegister(this.registerData).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   console.log(result)
+    //   if (result.status){
+    //     this.toast.success(this.translate.instant('auth_register-success'));
+    //     this.routerService.navigate(['auth/login'], {})
+    //   } else {
+    //     this.toast.error(result.msg);
+    //   }
+    // }, error => {
+    //     this.toast.error(error);
+    // })
   } catch (error) {
     throw new Error(error);
   }

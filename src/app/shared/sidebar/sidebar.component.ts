@@ -4,6 +4,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { Cache } from '@core/lib/cache';
+
 
 @Component({
   selector: 'app-sidebar',
@@ -52,6 +54,7 @@ export class SidebarComponent implements OnInit {
   }
 
   submitLogout(){
+    Cache.clearCache("currentUser");
     this.routerService.navigate(['auth'], {queryParams: {}});
   }
 

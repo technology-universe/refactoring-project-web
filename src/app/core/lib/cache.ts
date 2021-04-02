@@ -104,6 +104,10 @@ export class Cache {
         localStorage.removeItem("selectedProjectId");
     }
 
+    public static clearCache(item){
+        localStorage.removeItem(item);
+    }
+
     public static cache(key, value){
         localStorage.setItem(key, value);
     }

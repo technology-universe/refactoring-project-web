@@ -3,13 +3,13 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main/main.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
+import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', component: MainComponent },
-  { path: 'main', component: MainComponent },
-  { path: 'detail/:id', component: DetailComponent },
-  { path: 'create', component: CreateComponent },
-  { path: 'update/:id', component: CreateComponent }
+  { path: '', canActivate: [AuthGuard], component: MainComponent },
+  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
+  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
+  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent }
 ];
 
 @NgModule({

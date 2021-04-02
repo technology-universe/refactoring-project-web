@@ -16,7 +16,7 @@
                     </div>
                     <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
                         <div *ngIf="Username.errors.required">
-                          {{'auth_username-require' | translate}}
+                          {{'validate-username_require' | translate}}
                         </div>
                     </div> 
                 </div>
@@ -29,7 +29,7 @@
                     </div>
                     <div *ngIf="Password.invalid && (Password.dirty || Password.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
                         <div *ngIf="Password.errors.required">
-                          {{'auth_password-require' | translate}}
+                          {{'validate-password_require' | translate}}
                         </div>
                     </div> 
                 </div>

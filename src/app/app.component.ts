@@ -18,16 +18,12 @@ export class AppComponent implements OnInit{
   public sidebarToggled = true;
 
   constructor(private router: Router, public translate: TranslateService, private ref: ChangeDetectorRef, private pubSubService: PubSubService) {
-    translate.addLangs(['en', 'vi']);
+    translate.addLangs(['vi']);
     translate.setDefaultLang('vi');
-    // if (localStorage.getItem("webLang") == "vi" || localStorage.getItem("webLang") == "en"){
-    //   translate.setDefaultLang(localStorage.getItem("webLang"));
-    // } else {
-    //   translate.setDefaultLang("vi");
-    // }
+
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
-    router.events.forEach((event) => {
-      if(event instanceof NavigationStart) {
+    this.router.events.subscribe((event) => {
+      if(event instanceof NavigationEnd){
         if(
           (!event['url'].includes('/data-management')) &&
           (!event['url'].includes('/system-management')) &&
@@ -61,7 +57,43 @@ export class AppComponent implements OnInit{
         }
         this.ref.detectChanges();
       }
-    });
+    })
+    // router.events.forEach((event) => {
+    //   if(event instanceof NavigationStart) {
+    //     if(
+    //       (!event['url'].includes('/data-management')) &&
+    //       (!event['url'].includes('/system-management')) &&
+    //       (!event['url'].includes('/category')) &&
+    //       (!event['url'].includes('/major-handling')) &&
+    //       (!event['url'].includes('/zoning-management')) &&
+    //       (!event['url'].includes('/indicators')) &&
+    //       (!event['url'].includes('/statistic')) &&
+    //       (!event['url'].includes('/business-report')) &&
+    //       (!event['url'].includes('/share-data')) 
+    //     )
+    //     {
+    //       this.showSidebar = false;
+    //       // this.showNavbar = false;
+    //       // this.showFooter = false;
+    //       document.querySelector('.main-panel').classList.add('w-100');
+    //       document.querySelector('.page-body-wrapper').classList.add('full-page-wrapper');
+    //       document.querySelector('.main-content').classList.remove('auth', 'auth-img-bg', );
+    //       document.querySelector('.main-content').classList.remove('auth', 'lock-full-bg');
+    //       if((event['url'] == '/error-pages/404') || (event['url'] == '/error-pages/500')|| (event['url'] == '/404-not-found')|| (event['url'] == '/error')) {
+    //         document.querySelector('.main-content').classList.add('p-0');
+    //       }
+    //     } else {
+    //       this.showSidebar = true;
+    //       // this.showNavbar = true;
+    //       // this.showFooter = true;
+    //       document.querySelector('.main-panel').classList.remove('w-100');
+    //       document.querySelector('.page-body-wrapper').classList.remove('full-page-wrapper');
+    //       document.querySelector('.main-content').classList.remove('auth', 'auth-img-bg');
+    //       document.querySelector('.main-content').classList.remove('p-0');
+    //     }
+    //     this.ref.detectChanges();
+    //   }
+    // });
 
     // Spinner for lazyload modules
     router.events.forEach((event) => {
