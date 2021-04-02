@@ -255,6 +255,7 @@ select.form-control {
       --b: var(--disabled);
       cursor: not-allowed;
       opacity: .9;
+      background-color: #ddd;
       &:checked {
         --b: var(--disabled-inner);
         --bc: var(--border);

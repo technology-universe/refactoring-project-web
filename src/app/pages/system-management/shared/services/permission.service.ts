@@ -282,7 +282,7 @@ export class PermissionService {
         create : 1,
         edit : 1,
         delete : 1,
-        sync : 1
+        sync : 2
       }
     },{
       id: 6,
@@ -295,7 +295,7 @@ export class PermissionService {
         create : 1,
         edit : 1,
         delete : 1,
-        sync : 1
+        sync : 2
       }
     },{
       id: 7,
@@ -565,5 +565,22 @@ export class PermissionService {
       if (item.id === groupId) data = item;
     }
     return data;
+  }
+
+  getPermissionByGroup(groupId: number) {
+    switch (groupId) {
+      case 1:
+        return this.samplePermissionForAdmin;
+      case 2:
+        return this.samplePermissionForQTHT;
+      case 3:
+        return this.samplePermissionForQLDMC;
+      case 4:
+        return this.samplePermissionForQLDMNCT;
+      case 5:
+        return this.samplePermissionForQLDLNL;
+      default:
+        return this.allPermission;
+    }
   }
 }
