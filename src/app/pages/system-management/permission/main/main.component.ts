@@ -15,7 +15,7 @@ import { Basic } from '@core/lib/basic';
 export class MainComponent implements OnInit {
 
   groupPermissionData : GroupPermissionModel[];
-  permissionData: PermissionModel[];
+  allPermissionData: PermissionModel[];
   usersData: UserModel[]; 
   // còn vướng chỗ hiển thị user theo từng group permission 
   // ==> đợi có api sẽ giải quyết 
@@ -31,15 +31,18 @@ export class MainComponent implements OnInit {
   isCheckAll: boolean = false;
 
   //pagination
-  page: number = 1;
+  pageGroupPermission: number = 1;
+  pagePermission: number = 1;
+  pageUser: number = 1;
   pageSize: number = 10;
+
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router) { }
 
   ngOnInit(): void {
     this.loadGroupPermissionData();
-    this.loadPermissionData();
-    this.loadUserData();
+    this.loadAllPermissionData();
+    // this.loadUserData();
   }
 
   // load data
@@ -47,40 +50,44 @@ export class MainComponent implements OnInit {
     this.groupPermissionData = this.permService.getAllGroupPermission();
   }
 
-  loadPermissionData(){
-    this.permissionData = this.permService.getAllPermission();
+  loadAllPermissionData(){
+    this.allPermissionData = this.permService.getAllPermission();
   }
 
-  loadUserData(){
-    this.usersData = this.userService.getUserForPermission();
-  }
+  // loadPermissionData(){
+  //   this.permissionData = this.permService.getAllPermission();
+  // }
 
-  //generate checkbox
-  checkBoxPermission(permission: PermissionModel){
-    if (this.selectedPermissions.length <= 0 ) return false
+  // loadUserData(){
+  //   this.usersData = this.userService.getUserForPermission();
+  // }
 
-    let check = false;
+  // //generate checkbox
+  // checkBoxPermission(permission: PermissionModel){
+  //   if (this.selectedPermissions.length <= 0 ) return false
+
+  //   let check = false;
       
-    for (let permSelId of this.selectedPermissions){
-      if (permission.id === permSelId) check = true;
-    }
+  //   for (let permSelId of this.selectedPermissions){
+  //     if (permission.id === permSelId) check = true;
+  //   }
     
-    return check;
-  }
+  //   return check;
+  // }
 
-  checkBoxUser(user: UserModel){
-    if (this.selectedUser.some(data => data === user.id)) {
-      return true;
-    } else {
-      return false;
-    }
-  }
+  // checkBoxUser(user: UserModel){
+  //   if (this.selectedUser.some(data => data === user.id)) {
+  //     return true;
+  //   } else {
+  //     return false;
+  //   }
+  // }
 
   // on change data
   changeGroupPermission(data: GroupPermissionModel){
     this.groupPermissionId = data.id;
     this.selectionGroupPermissionData = data;
-    this.selectedPermissions = data.group_permission_members;
+    //this.selectedPermissions = data.group_permission_members;
     console.log(this.selectionGroupPermissionData)
   }
 
@@ -88,28 +95,28 @@ export class MainComponent implements OnInit {
     console.log(data)
   }
 
-  onCheckUser(data: UserModel, $event: boolean){
-    if ($event) {
-      this.selectedUser = Basic.pushData(this.selectedUser, data.id);
-      if (this.selectedUser.length === this.usersData.length) this.isCheckAll = true;
-    } else {
-      this.selectedUser = Basic.removeData(this.selectedUser, data.id);
-      this.isCheckAll = false;
-    }
-    console.log(this.selectedUser)
-  }
+  // onCheckUser(data: UserModel, $event: boolean){
+  //   if ($event) {
+  //     this.selectedUser = Basic.pushData(this.selectedUser, data.id);
+  //     if (this.selectedUser.length === this.usersData.length) this.isCheckAll = true;
+  //   } else {
+  //     this.selectedUser = Basic.removeData(this.selectedUser, data.id);
+  //     this.isCheckAll = false;
+  //   }
+  //   console.log(this.selectedUser)
+  // }
 
-  onCheckAllUser(){
-    if (this.isCheckAll) {
-      this.selectedUser = []
-      for (let user of this.usersData){
-        this.selectedUser.push(user.id)
-      }
-    } else {
-      this.selectedUser = []
-    }
-    console.log(this.selectedUser)
-  }
+  // onCheckAllUser(){
+  //   if (this.isCheckAll) {
+  //     this.selectedUser = []
+  //     for (let user of this.usersData){
+  //       this.selectedUser.push(user.id)
+  //     }
+  //   } else {
+  //     this.selectedUser = []
+  //   }
+  //   console.log(this.selectedUser)
+  // }
 
   // search
   searchPermission($event){
