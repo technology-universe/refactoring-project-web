@@ -41,7 +41,21 @@ export class UserService {
     mail: "lethid@sctbd.vn"
   }
 
-  listUser: UserModel[] = [];
+  sampleDataAdmin: UserModel = {
+    id: 99,
+    name : "Administrator",
+    username : "admin",
+    password : "Vnpt@123",
+    organization : "Quản trị hệ thống",
+    authorize : 1,
+    last_updated: "2021/03/15",
+    created_date : "2021/03/15",
+    img_url: "assets/images/icons/avatar.jpg",
+    phone: "0919911991",
+    mail: "admin@sctbd.vn"
+  }
+
+  listUser: UserModel[] = [this.sampleDataAdmin];
 
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
@@ -57,6 +71,7 @@ export class UserService {
 
   getUserDetail(id: number) {
     if (id == 1) return this.sampleData;
+    else if (id == 99) return this.sampleDataAdmin;
     else return this.sampleDataD;
     
   }

@@ -25,6 +25,7 @@ export class AppComponent implements OnInit{
     this.router.events.subscribe((event) => {
       if(event instanceof NavigationEnd){
         if(
+          (!event['url'].includes('/user')) &&
           (!event['url'].includes('/data-management')) &&
           (!event['url'].includes('/system-management')) &&
           (!event['url'].includes('/category')) &&

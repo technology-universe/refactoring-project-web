@@ -49,8 +49,9 @@
 
     "auth_logout": "Đăng xuất",
     "auth_act-log": "Nhật ký hoạt động",
-    "auth_user-detail": "Quản lý người dùng",
-    "auth_user-settings": "Thiết lập",
+    "auth_user-detail": "Thông tin người dùng",
+    "auth_user-settings": "Cập nhật thông tin",
+    "auth_user-change_pass": "Đổi mật khẩu",
     "auth_login": "Đăng nhập",
     "auth_username": "Tên đăng nhập",
     "auth_password": "Mật khẩu",
@@ -117,6 +118,9 @@
     "user-create-title": "Tạo mới người dùng",
     "user-edit-title": "Chỉnh sửa người dùng",
     "user-select_user_authorize": "-- Chọn quyền người dùng --",
+    "user-old_password": "Mật khẩu cũ",
+    "user-new_password": "Mật khẩu mới",
+    "user-confirm_password": "Xác nhận mật khẩu",
 
     "mail-title": "Cấu hình Mail",
     "mail-port": "Cổng",
@@ -154,6 +158,10 @@
     "validate-authorize_require": "Vui lòng chọn Quyền",
     "validate-fullname_require": "Vui lòng nhập đầy đủ họ và tên của bạn",
     "validate-birthday_require": "Vui lòng nhập ngày sinh",
+    "validate-old_password_require": "Vui lòng nhập vào Mật khẩu cũ",
+    "validate-new_password_require": "Vui lòng nhập vào Mật khẩu mới",
+    "validate-confirm_password_require": "Vui lòng xác nhận lại mật khẩu",
+    "validate-confirm_password_invalid": "Mật khẩu xác nhận không trùng khớp với mật khẩu mới",
 
     "404_sorry": "Xin lỗi!",
     "404_sorry-desc": "Không tìm thấy trang bạn đang tìm.",
