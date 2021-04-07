@@ -86,8 +86,11 @@
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Người dùng",
-    "sidebar-menu-system_management_config": "Cấu hình",
+    "sidebar-menu-system_management_config": "Cấu hình hệ thống",
     "sidebar-menu-system_management_permission": "Phân quyền",
+    "sidebar-menu-system_management_mail": "Hệ thống Mail",
+    "sidebar-menu-system_management_log": "Nhật ký",
+    "sidebar-menu-system_management_backup": "Cấu hình sao lưu",
     "sidebar-menu-category": "Danh mục",
     "sidebar-menu-category_shared": "Dùng chung",
     "sidebar-menu-category_iat": "Công thương",
@@ -126,7 +129,7 @@
     "user-new_password": "Mật khẩu mới",
     "user-confirm_password": "Xác nhận mật khẩu",
 
-    "mail-title": "Cấu hình Mail",
+    "mail-title": "Hệ thống Mail",
     "mail-port": "Cổng",
     "mail-email": "Thư điện tử",
     "mail-systemMail": "Hệ thống Mail",

@@ -75,16 +75,24 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/user",
           },
           {
-            name: "Cấu hình", //"sidebar-menu-system_management_config",
-            routerLink: "/system-management/config",
-          },
-          {
             name: "Phân quyền", //"sidebar-menu-system_management_config",
             routerLink: "/system-management/permission",
           },
           {
-            name: "Cấu hình Mail", //"sider-menu-system_management_mail"
+            name: "Hệ thống Mail", //"sider-menu-system_management_mail"
             routerLink: "/system-management/mail"
+          },
+          {
+            name: "Cấu hình hệ thống", //"sidebar-menu-system_management_config",
+            routerLink: "/system-management/config",
+          },
+          {
+            name: "Cấu hình sao lưu", //"sider-menu-system_management_backup"
+            routerLink: "/system-management/backup"
+          },
+          {
+            name: "Nhật ký", //"sider-menu-system_management_log"mdi-history
+            routerLink: "/system-management/log"
           }
         ]
       }, {
