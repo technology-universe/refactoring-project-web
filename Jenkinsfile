@@ -29,7 +29,7 @@ pipeline {
             steps {
                 script {
                     sh '''
-						docker run --rm -v /var/tmp/vnptit.kv2.doit.web:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --build-optimizer"
+						docker run --rm -v ${WORKSPACE}:/app node:12-alpine /bin/sh -c "cd /app;npm install;npm run build --build-optimizer"
 					'''
                 }
             }
