@@ -4,12 +4,15 @@ import { Routes, RouterModule } from '@angular/router';
 import {LoginComponent} from './login/login.component';
 import {RegisterComponent} from './register/register.component';
 import {ForgetPasswordComponent} from './forget-password/forget-password.component';
+import { VerifyAccountComponent } from './verify-account/verify-account.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'forget-password', component: ForgetPasswordComponent }];
+  { path: 'forget-password', component: ForgetPasswordComponent },
+  { path: 'verify-account', component: VerifyAccountComponent }
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

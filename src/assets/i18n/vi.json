@@ -79,6 +79,10 @@
     "auth_out-of-session": "Hết phiên đăng nhập, vui lòng đăng nhập lại!",
     "auth_register-success": "Tạo tài khoản thành công. Hãy đăng nhập và trải nghiệm dịch vụ của chúng tôi!",
     "auth_login-success": "Đăng nhập thành công",
+    "auth_otp-title": "Xác thực hai yếu tố",
+    "auth_otp-content": "Vui lòng nhập vào 6 ký tự được gởi tự động đến địa chỉ mail ",
+    "auth_otp-not-receive": "Không nhận được mã xác thực?",
+    "auth_otp-resend": "Gởi lại",
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Người dùng",
