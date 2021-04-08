@@ -11,5 +11,50 @@
           </ol>
         </nav>
     </div>
-    
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                        <ngb-tab id="system">
+                            <ng-template ngbTabTitle>
+                                {{"log_system-system" | translate}}
+                                <i class="mdi mdi-cog-outline text-info ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <tabs-system></tabs-system>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="database">
+                            <ng-template ngbTabTitle>
+                                {{"log_system-database" | translate}}
+                                <i class="mdi mdi-database-outline text-danger ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <tabs-database></tabs-database>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="file">
+                            <ng-template ngbTabTitle>
+                                {{"log_system-file" | translate}}
+                                <i class="mdi mdi-file-outline text-success ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <tabs-file></tabs-file>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="sync">
+                            <ng-template ngbTabTitle>
+                                {{"log_system-sync" | translate}}
+                                <i class="mdi mdi-sync text-primary ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <tabs-sync></tabs-sync>
+                            </ng-template>
+                        </ngb-tab>
+                    </ngb-tabset>
+                </div>   
+            </div>
+        </div>
+    </div>
 </div>

@@ -92,7 +92,7 @@ export class SidebarComponent implements OnInit {
           },
           {
             name: "Nhật ký", //"sider-menu-system_management_log"mdi-history
-            routerLink: "/system-management/log"
+            routerLink: "/system-management/log/system"
           }
         ]
       }, {

@@ -39,6 +39,8 @@
     "global_last-updated": "Ngày cập nhật",
     "global_created-date": "Ngày tạo",
     "global_avatar": "Ảnh đại diện",
+    "global_authorize": "Quyền",
+    "global_mail": "Email",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -146,6 +148,17 @@
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",
+
+    "log_system-system": "Hệ thống",
+    "log_system-file": "Hồ sơ",
+    "log_system-database": "Dữ liệu",
+    "log_system-sync": "Đồng bộ",
+    "log_system-last_login": "Đăng nhập lần cuối",
+    "log_system-last_logout": "Đăng xuất lần cuối",
+    "log_system-layer": "Lớp dữ liệu",
+    "log_system-last_update": "Cập nhật lần cuối",
+    "log_system-last_upload": "Tải lên lần cuối",
+    "log_system-file_id": "Mã hồ sơ",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào Mail",

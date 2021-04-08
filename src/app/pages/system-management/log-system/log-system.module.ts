@@ -6,9 +6,13 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 
 import { LogSystemComponent } from './log-system.component';
+import { SystemComponent } from './tabs/system/system.component';
+import { DatabaseComponent } from './tabs/database/database.component';
+import { FileComponent } from './tabs/file/file.component';
+import { SyncComponent } from './tabs/sync/sync.component';
 
 @NgModule({
-  declarations: [LogSystemComponent],
+  declarations: [LogSystemComponent, SystemComponent, DatabaseComponent, FileComponent, SyncComponent],
   imports: [
     CommonModule,
     LogSystemRoutingModule,
