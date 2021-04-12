@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Email } from '../models/email.model'
+import { Email } from '../models/email.model';
+import {Constant} from '@core/constant/api-system/Constant';
+
 @Injectable({
   providedIn: 'root'
 })

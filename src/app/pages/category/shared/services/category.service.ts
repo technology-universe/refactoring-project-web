@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {Constant} from '@core/Constant';
+import {Constant} from '@core/constant/api-main/Constant';
 import {ApiReturnModel} from '@shared/models/global.model';
 import { CategoryMenuModel, MenuModel } from '../models/category.model';
 

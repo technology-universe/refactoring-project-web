@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/Constant';
+import { Constant } from '@core/constant/api-system/Constant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LoginModel, RegisterModel } from '@shared/models/auth.model';
 import { Router } from '@angular/router';
@@ -15,7 +15,6 @@ import { Cache } from '@core/lib/cache';
 })
 export class AuthService {
   //global config
-  apiUrl = environment.backEndApiURL;
   private loginUrl: string = '/auth';
   private redirectUrl: string = '/';
 

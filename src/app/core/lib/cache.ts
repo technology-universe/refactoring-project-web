@@ -1,5 +1,3 @@
-import { Constant } from '../Constant';
-
 export class CacheAll {
 
     public static COOKIE:number = 1;

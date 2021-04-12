@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { SystemLogModel, DatabaseLogModel, FileLogModel, SyncLogModel } from '../models/log.model';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/Constant';
+import {Constant} from '@core/constant/api-system/Constant';
 import { ApiReturnModel } from '@shared/models/global.model';
 
 @Injectable({
@@ -10,7 +10,6 @@ import { ApiReturnModel } from '@shared/models/global.model';
 })
 export class LogService {
   //auth
-  apiUrl = environment.backEndApiURL;
   token: string;
   
   listSystemLog: SystemLogModel[] = [];

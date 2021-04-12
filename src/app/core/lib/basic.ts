@@ -1,5 +1,3 @@
-import { Constant } from '../Constant';
-
 export class Basic {
     public static addDays (date, daysToAdd) {
         var _24HoursInMilliseconds = 86400000;
