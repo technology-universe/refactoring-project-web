@@ -202,6 +202,14 @@ select.form-control {
     }
   }
 
+  .content {
+    margin-bottom: 1rem;
+    span {
+      font-weight: normal;
+      color: #aaa;
+    }
+  }
+
   p, span, button, i, label {
     font-size: .8rem;
   }

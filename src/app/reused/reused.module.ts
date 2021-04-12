@@ -7,6 +7,7 @@ import { SelectboxComponent } from './selectbox/selectbox.component';
 import { NotifyModalComponent } from './notify-modal/notify-modal.component';
 import { SearchboxComponent } from './searchbox/searchbox.component';
 import { CollapseListComponent } from './collapse-list/collapse-list.component';
+import { ConfirmInputModalComponent } from './confirm-input-modal/confirm-input-modal.component';
 
 @NgModule({
   declarations: [
@@ -14,7 +15,8 @@ import { CollapseListComponent } from './collapse-list/collapse-list.component';
     SelectboxComponent, 
     NotifyModalComponent, 
     SearchboxComponent, 
-    CollapseListComponent
+    CollapseListComponent, 
+    ConfirmInputModalComponent
   ],
   imports: [
     CommonModule,
@@ -25,7 +27,8 @@ import { CollapseListComponent } from './collapse-list/collapse-list.component';
     SelectboxComponent,
     NotifyModalComponent,
     SearchboxComponent,
-    CollapseListComponent
+    CollapseListComponent,
+    ConfirmInputModalComponent
   ]
 })
 export class ReusedModule { }
