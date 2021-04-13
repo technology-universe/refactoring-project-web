@@ -1,0 +1,83 @@
+import { Component, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { FormGroup, Validators, FormBuilder } from '@angular/forms';
+import { Validator, MustMatch } from '@core/lib/validator';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { ResetPassModel } from '@shared/models/auth.model';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { CacheAll } from '@core/lib/cache';
+import { AuthService } from '@core/services/auth/auth.service';
+
+@Component({
+  selector: 'app-reset-password',
+  templateUrl: './reset-password.component.html',
+  styleUrls: ['./reset-password.component.scss']
+})
+export class ResetPasswordComponent implements OnInit {
+  securedId: string;
+  email: string;
+  resetData: ResetPassModel;
+  //show/hide pass
+  isShowNewPassword: boolean = false;
+  isShowConfirmPassword: boolean = false;
+  //form
+  resetPassFormGroup: FormGroup;
+
+  constructor(public authService: AuthService, public translate: TranslateService, public toast: ToastrService, private routerService: Router, 
+    public activatedRoute: ActivatedRoute, private formBuilder: FormBuilder) { 
+
+    this.activatedRoute.params.subscribe(params => {
+      this.securedId = params.id;
+    })
+    this.email = CacheAll.getCookie("reset_password_email");
+    
+    if (!this.email || !this.securedId) {
+      this.routerService.navigate(['auth/forget-password'], {queryParams: {}})
+    }
+  }
+
+  ngOnInit() {
+    this.resetPassFormGroup = this.formBuilder.group({
+      newPassword: ['', [Validators.required, Validator.Password]],
+      confirmPassword: ['', [Validators.required]],
+    },{
+      validator: MustMatch('newPassword', 'confirmPassword')
+    });
+  }
+
+  get f() { return this.resetPassFormGroup.controls; }
+
+  toggleNewPassword(){
+    this.isShowNewPassword = !this.isShowNewPassword;
+  }
+
+  toggleConfirmPassword(){
+    this.isShowConfirmPassword = !this.isShowConfirmPassword;
+  }
+
+  submit(){
+    const form = this.resetPassFormGroup.value;
+    
+    this.resetData = {
+      email: this.email,
+      secretCode: this.securedId,
+      newPassword: form.newPassword
+    }
+    try {
+      this.authService.resetPassword(this.resetData).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.toast.success(this.translate.instant('auth_reset-pass-success'));
+          this.routerService.navigate(['auth'], {queryParams: {}})
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+}

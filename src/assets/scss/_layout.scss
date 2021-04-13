@@ -188,8 +188,25 @@ select.form-control {
   padding-top: .2rem;
 }
 
-// detail/create/update page
+span.title {
+  font-size: 1rem;
+  color: black;
+  font-weight: 500;
+}
 
+span.subtitle {
+  font-size: .8rem;
+  color: #aaa;
+  font-weight: normal;
+}
+
+span.content {
+  font-size: .8rem;
+  color: black;
+  font-weight: normal;
+}
+
+// detail/create/update page
 .detail-page {
 
   margin-top: 0rem;

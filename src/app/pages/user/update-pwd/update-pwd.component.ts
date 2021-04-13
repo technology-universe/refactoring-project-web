@@ -33,6 +33,7 @@ export class UpdatePwdComponent implements OnInit {
       validator: MustMatch('newPassword', 'confirmPassword')
     });
   }
+  
   get f() { return this.actionFormGroup.controls; }
 
   back(){
