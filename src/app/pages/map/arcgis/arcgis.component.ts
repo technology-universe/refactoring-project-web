@@ -6,19 +6,23 @@ import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline } from "@arcgis/core/geometry";
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
-
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 @Component({
   selector: 'app-arcgis',
   templateUrl: './arcgis.component.html',
   styleUrls: ['./arcgis.component.scss']
 })
 export class ArcgisComponent implements OnInit, OnDestroy {
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
   private view: any = null;
-  map: any;
 
+  listBaseMap =  ["Bản đồ nền đường phố", "Bản đồ nền vệ tinh"]
+  listLayer = ["Trung tâm thương mại", "Chợ", "Siêu thị"]
+
+  map: any;
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
 
-  constructor() { 
+  constructor() {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
   }
@@ -33,7 +37,7 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     }
   }
 
-  initMap(){
+  initMap() {
     const container = this.mapViewEl.nativeElement;
 
     this.map = new Map({
@@ -47,14 +51,14 @@ export class ArcgisComponent implements OnInit, OnDestroy {
       zoom: 10,
     });
 
-    this.view.ui._removeComponents(["attribution"]);
+    this.view.ui._removeComponents(["zoom"]);
 
     this.addFeature(this.map)
   }
-  
+
   addFeature(map) {
     // const graphicsLayer = new GraphicsLayer();
-    
+
     // const point = new Point({ 
     //   longitude: 106.66900634765626,
     //   latitude: 11.168971058888856
@@ -75,6 +79,8 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     // });
     // graphicsLayer.add(pointGraphic);
     // map.add(graphicsLayer);
+    // this.view.ui.add(["attribution", "zoom"], "bottom-right");
+    this.view.ui.add(["compass"], "bottom-left");
     var layer = new MapImageLayer({
       url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
     });

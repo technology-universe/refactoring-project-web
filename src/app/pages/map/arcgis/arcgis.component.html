@@ -1,2 +1,115 @@
-<!-- Map Div -->
-<div #mapViewNode></div>
+<div class="esri-view">
+    <perfect-scrollbar
+        style="position: absolute; z-index: 1; margin: 1em; max-height: calc(100vh - 90px); max-width: 20%;"
+        [config]="scrollbarConfig">
+        <div class="card">
+            <h3 class="card-header">Lớp bản đồ</h3>
+            <div class="card-body">
+                <div>
+                    <h4>Lớp bản đồ nền</h4>
+                    <ol class="list-group list-group-flush">
+                        <li *ngFor="let item of listBaseMap"
+                            class="list-group-item d-flex justify-content-between align-items-start"
+                            style="padding-right: 0;">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold"><span><i class="mdi mdi-plus"></i></span>{{item}}</div>
+                            </div>
+                            <span class="rounded-pill">
+                                <button class="btn"><i class="mdi mdi-eye-off-outline"></i></button>
+                            </span>
+                        </li>
+                    </ol>
+                </div>
+                <div>
+                    <h4>Lớp bản đồ chuyên đề</h4>
+                    <ol class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-start"
+                            style="padding-right: 0;">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold"><span><i class="mdi mdi-plus"></i></span> Tất cả lớp</div>
+                            </div>
+                            <span class="rounded-pill">
+                                <button class="btn"><i class="mdi mdi-eye-off-outline"></i></button>
+                            </span>
+                        </li>
+                        <li *ngFor="let item of listLayer"
+                            class="list-group-item d-flex justify-content-between align-items-start"
+                            style="padding-right: 0;">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold"><span><i class="mdi mdi-plus"></i></span> {{item}}
+                                </div>
+                            </div>
+                            <span class="rounded-pill">
+                                <button class="btn btn-primary"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn"><i class="mdi mdi-eye-off-outline"></i></button>
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Subheading</div>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">14</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+    <div class="d-flex flex-row-reverse" style="position: absolute; width: 100%; padding: 1em;">
+        <!-- <div class="p-2" style="z-index: 1; background-color: crimson;">Flex item 1</div>
+        <div class="p-2" style="z-index: 1; background-color: crimson;">Flex item 2</div>
+        <div class="p-2" style="z-index: 1; background-color: crimson;">Flex item 3</div> -->
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-pencil-square-o" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+        
+
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-pencil" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+        
+
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-map" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+        
+
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-search" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+
+
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-window-restore" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-end flex-column-reverse"
+        style="position: absolute; width: 100%; height: 100%; padding-right: 1em; padding-bottom: 3em;">
+        <div class="p-2" style="z-index: 1; background-color: white;">
+            Distance
+        </div>
+
+        <div style="padding: 0.5em;"></div>
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-minus" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-plus" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+
+        <div style="padding: 0.5em;"></div>
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-info-circle" aria-hidden="true" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-home" aria-hidden="true" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+        
+        <div style="padding: 0.5em;"></div>
+        <div class="p-2" style="z-index: 1;">
+            <button class="btn btn-light"><i class="fa fa-map-marker" aria-hidden="true" style="height: 1.5em; width: 1.5em;"></i></button>
+        </div>
+    </div>
+    <div #mapViewNode></div>
+</div>
