@@ -1,6 +1,7 @@
 export const Constant = {
     AUTH_LOGIN: 'login',
     AUTH_RESET_PASS: 'resetPassword',
+    AUTH_LOGOUT: 'logout/{user_id}',
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',

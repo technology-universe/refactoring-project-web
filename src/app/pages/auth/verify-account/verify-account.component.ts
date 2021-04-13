@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { Cache } from '@core/lib/cache';
+import { CacheAll } from '@core/lib/cache';
+import { TTL } from '@core/constant/ttl';
 
 @Component({
   selector: 'app-verify-account',
@@ -12,6 +14,7 @@ import { Cache } from '@core/lib/cache';
   styleUrls: ['./verify-account.component.scss']
 })
 export class VerifyAccountComponent implements OnInit {
+  loginData: LoginModel;
   digitOne: string;
   digitTwo: string;
   digitThree: string;
@@ -20,12 +23,13 @@ export class VerifyAccountComponent implements OnInit {
   digitSix: string;
   otp: string;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
+  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) {
+    if (this.authService.loginData) this.loginData = this.authService.loginData;
+    else this.routerService.navigate(['auth']);
+  }
 
   ngOnInit(): void {
-    setTimeout(function () {
-      document.addEventListener('deviceready', this.onDeviceReady, false);
-    }, 1000);
+    console.log(this.loginData);
   }
 
   moveToNext(current, id) {  
@@ -68,8 +72,29 @@ export class VerifyAccountComponent implements OnInit {
 
   checkOTP(){
     this.otp = this.digitOne + this.digitTwo + this.digitThree + this.digitFour + this.digitFive + this.digitSix;
-    console.log(this.otp)
-    this.routerService.navigate(['system-management/user']);
+    this.loginData.otpCode = this.otp;
+    try {
+      this.authService.login(this.loginData).subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        // redirect to user if deviceid  
+        if (result.code === 0 && result.data) {
+          let data = result.data as LoginSuccessDataModel;
+          let userId = data.user.id;
+          CacheAll.setCookie("user_id", userId, TTL.TOKEN);
+          CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
+          //notify and redirect
+          this.toast.success(this.translate.instant('auth_login-success'));
+          this.routerService.navigate(['user']);
+        } 
+        else {
+          this.toast.error(this.translate.instant('auth_incorrect-otp'));
+        }
+      }, (error) => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   resendOTP(){

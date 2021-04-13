@@ -10,13 +10,13 @@
                 <div class="form-group">
                     <div class="app-search nav-profile-text">
                         <div class="position-relative">
-                            <input type="text" class="form-control form-control-lg border-solid" formControlName="Username" placeholder="{{'auth_username' | translate}}">
+                            <input type="text" class="form-control form-control-lg border-solid" formControlName="Username" placeholder="{{'auth_username_placeholder' | translate}}">
                             <span class="mdi mdi-account-outline"></span>
                         </div>
                     </div>
                     <div *ngIf="Username.invalid && (Username.dirty || Username.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .2rem; padding-top: .2rem;">
                         <div *ngIf="Username.errors.required">
-                          {{'validate-username_require' | translate}}
+                          {{'validate-username-mail-phone_require' | translate}}
                         </div>
                     </div> 
                 </div>
@@ -45,9 +45,6 @@
                 </div>
                 <div class="text-center mt-4 font-weight-light">
                     <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>
-                    <!--<a class="nav-link" id="languageToggle" (click)="changeLanguage()" style="cursor: pointer;" title="{{'global_translate' | translate}}">
-                         <img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17"> 
-                    </a> -->
                 </div>
             </form>
         </div>
