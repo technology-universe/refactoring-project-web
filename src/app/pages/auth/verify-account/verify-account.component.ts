@@ -1,0 +1,107 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
+import { AuthService } from '@core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { CacheAll } from '@core/lib/cache';
+import { TTL } from '@core/constant/ttl';
+
+@Component({
+  selector: 'app-verify-account',
+  templateUrl: './verify-account.component.html',
+  styleUrls: ['./verify-account.component.scss']
+})
+export class VerifyAccountComponent implements OnInit {
+  loginData: LoginModel;
+  digitOne: string;
+  digitTwo: string;
+  digitThree: string;
+  digitFour: string;
+  digitFive: string;
+  digitSix: string;
+  otp: string;
+
+  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) {
+    if (this.authService.loginData) this.loginData = this.authService.loginData;
+    else this.routerService.navigate(['auth']);
+  }
+
+  ngOnInit(): void {
+    console.log(this.loginData);
+  }
+
+  moveToNext(current, id) {  
+    let nextFieldID = "digit" + id + "-input";
+    if (current.value) {
+      switch (id) {
+        case 2:
+          this.digitOne = current.value;
+          break;
+        case 3:
+          this.digitTwo = current.value;
+          break;
+        case 4:
+          this.digitThree = current.value;
+          break;
+        case 5:
+          this.digitFour = current.value;
+          break;
+        case 6:
+          this.digitFive = current.value;
+          break;
+        default:
+          break;
+      }
+      if (this.digitOne && this.digitTwo && this.digitThree && this.digitFour && this.digitFive && this.digitSix){
+        this.checkOTP();
+      }
+      if (current.value.length >= current.maxLength) {  
+        document.getElementById(nextFieldID).focus();  
+      }
+    }
+  } 
+
+  lastInput(current){
+    this.digitSix = current.value;
+    if (this.digitOne && this.digitTwo && this.digitThree && this.digitFour && this.digitFive && this.digitSix){
+      this.checkOTP();
+    }
+  }
+
+  checkOTP(){
+    this.otp = this.digitOne + this.digitTwo + this.digitThree + this.digitFour + this.digitFive + this.digitSix;
+    this.loginData.otpCode = this.otp;
+    try {
+      this.authService.login(this.loginData).subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        // redirect to user if deviceid  
+        if (result.code === 0 && result.data) {
+          let data = result.data as LoginSuccessDataModel;
+          let userId = data.user.id;
+          CacheAll.setCookie("user_id", userId, TTL.TOKEN);
+          CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
+          //notify and redirect
+          this.toast.success(this.translate.instant('auth_login-success'));
+          this.routerService.navigate(['user']);
+        } 
+        else {
+          this.toast.error(this.translate.instant('auth_incorrect-otp'));
+        }
+      }, (error) => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  resendOTP(){
+    console.log("resend");
+  }
+
+  onDeviceReady(device){
+    console.log(device)
+  }
+}

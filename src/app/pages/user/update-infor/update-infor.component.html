@@ -1,0 +1,84 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/user">{{"auth_user-detail" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"auth_user-settings" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+          <div class="detail-page">
+              <div class="title">
+                  <span>{{'auth_user-settings' | translate}}</span>
+              </div>  
+              <div class="pr-5 pl-5">
+                  <form class="form" [formGroup]='actionFormGroup'>  
+                      <div class="row mb-3">
+                          <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-name' | translate}}:</label>
+                          <div class="col-lg-8 col-md-7">
+                              <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'user-name' | translate}}">
+                              <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                                  <div *ngIf="name.errors.required">
+                                      {{'validate-name_require' | translate}}
+                                  </div>
+                              </div> 
+                          </div>
+                      </div>  
+                      <div class="row mb-3">
+                          <label for="mail" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-mail' | translate}}:</label>
+                          <div class="col-lg-8 col-md-7">
+                              <input type="text" class="form-control form-control-lg" id="mail" formControlName="mail" placeholder="{{'user-mail' | translate}}">
+                              <div *ngIf="mail.invalid && (mail.dirty || mail.touched)" class="error-status">
+                                  <div *ngIf="mail.errors.required">
+                                      {{'validate-mail_require' | translate}}
+                                  </div>
+                                  <div *ngIf="!mail.errors.required && mail.invalid">
+                                      {{'validate-mail_invalid' | translate}}
+                                  </div>
+                              </div> 
+                          </div>
+                      </div> 
+                      <div class="row mb-3">
+                          <label for="phone" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-phone' | translate}}:</label>
+                          <div class="col-lg-8 col-md-7">
+                              <input type="text" class="form-control form-control-lg" id="phone" formControlName="phone" placeholder="{{'user-phone' | translate}}">
+                              <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error-status">
+                                  <div *ngIf="phone.errors.required">
+                                      {{'validate-phone_require' | translate}}
+                                  </div>
+                                  <div *ngIf="!phone.errors.required && phone.invalid">
+                                      {{'validate-phone_invalid' | translate}}
+                                  </div>
+                              </div> 
+                          </div>
+                      </div> 
+                      <div class="row mb-3">
+                          <label for="img_url" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-img_url' | translate}}:</label>
+                          <div class="col-lg-8 col-md-7">
+                              <input type="text" class="form-control form-control-lg" id="img_url" formControlName="img_url" placeholder="{{'user-img_url' | translate}}">
+                              <div *ngIf="img_url.invalid && (img_url.dirty || img_url.touched)" class="error-status">
+                                  <div *ngIf="img_url.errors.required">
+                                      {{'validate-img_url_require' | translate}}
+                                  </div>
+                              </div> 
+                          </div>
+                      </div>
+                  </form>
+                  <div class="row mb-3">
+                      <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                      <div class="col-lg-8 col-md-7">
+                          <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                          <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

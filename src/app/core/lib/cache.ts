@@ -1,5 +1,3 @@
-import { Constant } from '../Constant';
-
 export class CacheAll {
 
     public static COOKIE:number = 1;
@@ -29,7 +27,7 @@ export class CacheAll {
   
     public static setCookie(name: string, value: string, expiresTime: number, path: string = '/') {
         let d:Date = new Date();
-        d.setTime(d.getTime() + expiresTime);
+        d.setTime(d.getTime() + expiresTime); //in ms
         let expires:string = `expires=${d.toUTCString()}`;
         let cpath:string = path ? `; path=${path}` : '';
         document.cookie = `${name}=${value}; ${expires}${cpath}`;
@@ -104,12 +102,41 @@ export class Cache {
         localStorage.removeItem("selectedProjectId");
     }
 
+    public static clearCache(item){
+        localStorage.removeItem(item);
+    }
+
     public static cache(key, value){
         localStorage.setItem(key, value);
     }
 
     public static getCache(key){
         return localStorage.getItem(key);
+    }
+    
+    public static setCacheWithExpiry(key, value, ttl) {
+        const now = new Date()
+        const item = {
+            value: value,
+            expiry: now.getTime() + ttl,
+        }
+        window.localStorage.setItem(key, JSON.stringify(item))
+    }
+
+    public static getCacheWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+            return null
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+            localStorage.removeItem(key)
+            return null
+        }
+        return item.value
     }
 }
 

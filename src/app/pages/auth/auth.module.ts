@@ -7,10 +7,11 @@ import { SharedModule } from '@shared/shared.module';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
+import { VerifyAccountComponent } from './verify-account/verify-account.component';
 
 
 @NgModule({
-  declarations: [LoginComponent, RegisterComponent, ForgetPasswordComponent],
+  declarations: [LoginComponent, RegisterComponent, ForgetPasswordComponent, VerifyAccountComponent],
   imports: [
     CommonModule,
     AuthRoutingModule,

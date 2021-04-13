@@ -11,8 +11,15 @@
           </ol>
         </nav>
     </div>
+    <div *ngIf="isShowGroupBtn" class="row text-right">
+        <div class="col-12 float-right">
+            <button class="btn btn-primary" (click)="saveAllChanges()"><i class="mdi mdi-content-save-outline"></i> Lưu thay đổi</button>
+            <button class="btn btn-secondary" (click)="discardAllChanges()"><i class="mdi mdi-reload"></i> Tải lại</button>
+        </div>
+        <!-- <button class="btn btn-primary"><i class="mdi mdi-save"></i> Lưu thay đổi</button> -->
+    </div>
     <div class="row">
-        <div class="col-lg-4 col-md-12 col-12 p-1 stretch-card">
+        <div class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
             <div class="card">
                 <div class="card-body">
                     <div class="detail-page">
@@ -26,9 +33,13 @@
                             <searchbox [id]='"searchPermissionGroupId"' (onSearch)="searchPermissionGroup($event)"></searchbox>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-borderless  table-hover">
+                            <table class="table table-borderless table-hover">
                                 <tbody *ngIf="groupPermissionData.length > 0">
-                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (page-1) * pageSize : page * pageSize" [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" style="cursor: pointer;" (click)="changeGroupPermission(groupPerm)">
+                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (pageGroupPermission-1) * pageSize : pageGroupPermission * pageSize" 
+                                        [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" 
+                                        style="cursor: pointer;" 
+                                        (click)="changeGroupPermission(groupPerm)">
+                                        
                                         <td style="height: 45px;">{{groupPerm.group_permission_alias}}</td>                                     
                                         <td class="float-right">
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
@@ -44,12 +55,12 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="groupPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="pageGroupPermission" [pageSize]="pageSize" [collectionSize]="groupPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+        <div class="col-lg-6 col-md-12 col-12 p-1 stretch-card">
             <div class="card">
                 <div class="card-body">
                     <div class="detail-page">
@@ -64,38 +75,65 @@
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <tbody *ngIf="permissionData.length > 0">
-                                    <tr *ngFor="let perm of permissionData | slice: (page-1) * pageSize : page * pageSize">
-                                        <td>
-                                            {{perm.permission_alias}}<br>
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th class="w-80px"></th>
+                                        <th class="w-60px">Xem</th>
+                                        <th class="w-60px">Thêm</th>
+                                        <th class="w-60px">Sửa</th>
+                                        <th class="w-60px">Xóa</th>
+                                        <th class="w-80px">Đồng bộ</th>                        
+                                    </tr>
+                                  </thead>
+                                <tbody *ngIf="showingPermissionData.length > 0">
+                                    <tr style="height: 45px!important;" *ngFor="let perm of showingPermissionData | slice: (pagePermission-1) * pageSize : pagePermission * pageSize">
+                                        <td >
+                                            {{perm.permission_alias}} 
+                                            <br>
                                             <span class="pathname">{{perm.permission_url}}</span>
-                                        </td>                                     
-                                        <td class="row" style="height: 45px!important; float: right;">
+                                        </td>   
+                                        <td class="row">
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
-                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm)" (change)="onCheckPermission(perm)" name="permissionCheckbox">
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>                                  
+                                        <!-- <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm)" (change)="onCheckPermission(perm)" name="permissionCheckbox"> -->              
+                                        <td>
+                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.view)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.view)" #perm_view (change)="onCheckPermission(perm, 'view', perm_view.checked)" name="permissionCheckbox">
+                                        </td>
+                                        <td>
+                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.create)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.create)" #perm_create (change)="onCheckPermission(perm, 'create', perm_create.checked)" name="permissionCheckbox">
+                                        </td>
+                                        <td>
+                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.edit)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.edit)" #perm_edit (change)="onCheckPermission(perm, 'edit', perm_edit.checked)" name="permissionCheckbox">
+                                        </td>
+                                        <td>
+                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.delete)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.delete)" #perm_delete (change)="onCheckPermission(perm, 'delete', perm_delete.checked)" name="permissionCheckbox">
+                                        </td>
+                                        <td>
+                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.sync)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.sync)" #perm_sync (change)="onCheckPermission(perm, 'sync', perm_sync.checked)" name="permissionCheckbox">
                                         </td>
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="permissionData.length == 0">
+                            <div class="mt-2" *ngIf="showingPermissionData.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="permissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="pagePermission" [pageSize]="pageSize" [collectionSize]="showingPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div>
 
-        <div *ngIf="groupPermissionId" class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+        <!-- <div *ngIf="groupPermissionId" class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
             <div class="card">
                 <div class="card-body">
                     <div class="detail-page">
                         <div class="title">
-                            <span>{{'sidebar-menu-system_management_user' | translate}}</span>
+                            <span>{{'permission-user' | translate}}</span>
                             <div class="group-right-items">
                                 <button class="btn btn-primary" (click)="createUser()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                                 <button class="btn btn-danger" [disabled]="selectedUser.length === 0" (click)="deleteSelectedUser()" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
@@ -113,7 +151,7 @@
                                             <input type="checkbox" class="form-check-input my-auto" [(ngModel)]="isCheckAll" (change)="onCheckAllUser()" name="userAllCheckbox">
                                         </td> 
                                     </tr>
-                                    <tr *ngFor="let user of usersData | slice: (page-1) * pageSize : page * pageSize">           
+                                    <tr *ngFor="let user of usersData | slice: (pageUser-1) * pageSize : pageUser * pageSize">           
                                         <td style="height: 45px;">{{user.name}}</td>                                     
                                         <td class="row" style="height: 45px!important; float: right;">
                                             <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
@@ -129,9 +167,9 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="usersData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="10" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="pageUser" [pageSize]="pageSize" [collectionSize]="usersData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>

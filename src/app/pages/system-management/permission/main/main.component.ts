@@ -15,13 +15,14 @@ import { Basic } from '@core/lib/basic';
 export class MainComponent implements OnInit {
 
   groupPermissionData : GroupPermissionModel[];
-  permissionData: PermissionModel[];
+  allPermissionData: PermissionModel[];
+  showingPermissionData: PermissionModel[];
+  selectionPermissionDataByGroup: PermissionModel[];
   usersData: UserModel[]; 
   // còn vướng chỗ hiển thị user theo từng group permission 
   // ==> đợi có api sẽ giải quyết 
   // ==> chọn nhóm quyền sau đó lấy danh sách chức năng của nhóm và lấy danh sách user của nhóm để đồng bộ hiển thị 
   groupPermissionId: number;
-  selectionGroupPermissionData: GroupPermissionModel;
 
   //check permissions on group select
   selectedPermissions: number[] = [];
@@ -30,16 +31,21 @@ export class MainComponent implements OnInit {
   selectedUser: number[] = [];
   isCheckAll: boolean = false;
 
+  isShowGroupBtn: boolean = false;
+
   //pagination
-  page: number = 1;
+  pageGroupPermission: number = 1;
+  pagePermission: number = 1;
+  pageUser: number = 1;
   pageSize: number = 10;
+
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router) { }
 
   ngOnInit(): void {
     this.loadGroupPermissionData();
-    this.loadPermissionData();
-    this.loadUserData();
+    this.loadAllPermissionData();
+    // this.loadUserData();
   }
 
   // load data
@@ -47,69 +53,87 @@ export class MainComponent implements OnInit {
     this.groupPermissionData = this.permService.getAllGroupPermission();
   }
 
-  loadPermissionData(){
-    this.permissionData = this.permService.getAllPermission();
+  loadAllPermissionData(){
+    this.allPermissionData = this.permService.getAllPermission();
+    this.showingPermissionData = this.permService.getAllPermission();
   }
 
-  loadUserData(){
-    this.usersData = this.userService.getUserForPermission();
-  }
+  // loadPermissionData(){
+  //   this.permissionData = this.permService.getAllPermission();
+  // }
 
-  //generate checkbox
-  checkBoxPermission(permission: PermissionModel){
-    if (this.selectedPermissions.length <= 0 ) return false
+  // loadUserData(){
+  //   this.usersData = this.userService.getUserForPermission();
+  // }
 
+  // generate checkbox
+  checkBoxPermission(value: number){
     let check = false;
       
-    for (let permSelId of this.selectedPermissions){
-      if (permission.id === permSelId) check = true;
-    }
+    if (value === 1) check = true;
     
     return check;
   }
 
-  checkBoxUser(user: UserModel){
-    if (this.selectedUser.some(data => data === user.id)) {
-      return true;
-    } else {
-      return false;
-    }
+  disabledPermission(value: number){
+    let disabled = false;
+      
+    if (value === 2) disabled = true;
+    
+    return disabled;
   }
+
+  // checkBoxUser(user: UserModel){
+  //   if (this.selectedUser.some(data => data === user.id)) {
+  //     return true;
+  //   } else {
+  //     return false;
+  //   }
+  // }
 
   // on change data
   changeGroupPermission(data: GroupPermissionModel){
     this.groupPermissionId = data.id;
-    this.selectionGroupPermissionData = data;
-    this.selectedPermissions = data.group_permission_members;
-    console.log(this.selectionGroupPermissionData)
+    
+    this.selectionPermissionDataByGroup = this.permService.getPermissionByGroup(this.groupPermissionId);
+    //set default value for permission data to show
+    this.showingPermissionData = this.permService.getAllPermission();
+    
+    this.showingPermissionData = Basic.replaceArrayWithArrayById(this.showingPermissionData, this.selectionPermissionDataByGroup);
   }
 
-  onCheckPermission(data: PermissionModel){
-    console.log(data)
+  onCheckPermission(data: PermissionModel, type:string, check: boolean){
+    // show group button
+    this.isShowGroupBtn = true;
+    //check and replace data
+    let number = check ? 1 : 0;
+    data.permission_action[type] = number;
+    this.selectionPermissionDataByGroup = Basic.replaceOrAddObjectToArrayById(this.selectionPermissionDataByGroup, data);
+    console.log(this.selectionPermissionDataByGroup)
   }
 
-  onCheckUser(data: UserModel, $event: boolean){
-    if ($event) {
-      this.selectedUser = Basic.pushData(this.selectedUser, data.id);
-      if (this.selectedUser.length === this.usersData.length) this.isCheckAll = true;
-    } else {
-      this.selectedUser = Basic.removeData(this.selectedUser, data.id);
-      this.isCheckAll = false;
-    }
-    console.log(this.selectedUser)
-  }
+  // onCheckUser(data: UserModel, $event: boolean){
+  //   if ($event) {
+  //     this.selectedUser = Basic.pushData(this.selectedUser, data.id);
+  //     if (this.selectedUser.length === this.usersData.length) this.isCheckAll = true;
+  //   } else {
+  //     this.selectedUser = Basic.removeData(this.selectedUser, data.id);
+  //     this.isCheckAll = false;
+  //   }
+  //   console.log(this.selectedUser)
+  // }
 
-  onCheckAllUser(){
-    if (this.isCheckAll) {
-      this.selectedUser = []
-      for (let user of this.usersData){
-        this.selectedUser.push(user.id)
-      }
-    } else {
-      this.selectedUser = []
-    }
-    console.log(this.selectedUser)
-  }
+  // onCheckAllUser(){
+  //   if (this.isCheckAll) {
+  //     this.selectedUser = []
+  //     for (let user of this.usersData){
+  //       this.selectedUser.push(user.id)
+  //     }
+  //   } else {
+  //     this.selectedUser = []
+  //   }
+  //   console.log(this.selectedUser)
+  // }
 
   // search
   searchPermission($event){
@@ -139,5 +163,17 @@ export class MainComponent implements OnInit {
 
   deleteSelectedUser(){
 
+  }
+
+  //group button action
+  saveAllChanges(){
+
+  }
+
+  discardAllChanges(){
+    this.loadGroupPermissionData();
+    this.loadAllPermissionData();
+    this.groupPermissionId = null;
+    this.isShowGroupBtn = false;
   }
 }

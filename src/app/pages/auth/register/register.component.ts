@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
-import {RegisterModel} from '@shared/models/auth.model';
 import {ApiReturnModel} from '@shared/models/global.model';
 import {AuthService} from '@core/services/auth/auth.service';
 import {ToastrService} from 'ngx-toastr';
@@ -14,23 +13,23 @@ import {TranslateService} from '@ngx-translate/core';
 })
 export class RegisterComponent implements OnInit {
   //form register
-  registerForm: RegisterModel;
+  //registerForm: RegisterModel;
   registerFormGroup: FormGroup;
-  registerData: RegisterModel;
+  registerData: any;
 
   constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
 
   ngOnInit() {
     window.localStorage.clear();
-    this.registerForm = new RegisterModel;
+    //this.registerForm = new RegisterModel;
     this.registerFormGroup = new FormGroup({
-      'Reg_Username': new FormControl(this.registerForm.user_name, [Validators.required, Validators.minLength(6), Validators.maxLength(12), Validators.pattern('^[A-Za-z][A-Za-z0-9_-]*')]),
-      'Reg_Password': new FormControl(this.registerForm.password, [Validators.required, Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&]).{8,}')]),
-      'Reg_Fullname': new FormControl(this.registerForm.full_name, [Validators.required]),
-      'Reg_Dateofbirth': new FormControl(this.registerForm.dateofbirth, [Validators.required]),
-      'Reg_Phone': new FormControl(this.registerForm.phone, [Validators.pattern('^((\\+84-?)|0)?[0-9]{10}$'), Validators.required]),
-      'Reg_Email': new FormControl(this.registerForm.email, [Validators.required, Validators.pattern('[A-Za-z0-9\-]+[\@]+[A-Za-z0-9]+[\.]+[A-Za-z]{1,}$')]),
-      'Reg_Orgid': new FormControl(this.registerForm.org_id),
+      'Reg_Username': new FormControl("", [Validators.required, Validators.minLength(6), Validators.maxLength(12), Validators.pattern('^[A-Za-z][A-Za-z0-9_-]*')]),
+      'Reg_Password': new FormControl("", [Validators.required, Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&]).{8,}')]),
+      'Reg_Fullname': new FormControl("", [Validators.required]),
+      'Reg_Dateofbirth': new FormControl("", [Validators.required]),
+      'Reg_Phone': new FormControl("", [Validators.pattern('^((\\+84-?)|0)?[0-9]{10}$'), Validators.required]),
+      'Reg_Email': new FormControl("", [Validators.required, Validators.pattern('[A-Za-z0-9\-]+[\@]+[A-Za-z0-9]+[\.]+[A-Za-z]{1,}$')]),
+      'Reg_Orgid': new FormControl(""),
     });
     //this.checkLang();
   }
@@ -77,18 +76,18 @@ export class RegisterComponent implements OnInit {
     }
 
   try {
-    this.authService.userRegister(this.registerData).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      console.log(result)
-      if (result.status){
-        this.toast.success(this.translate.instant('auth_register-success'));
-        this.routerService.navigate(['auth/login'], {})
-      } else {
-        this.toast.error(result.msg);
-      }
-    }, error => {
-        this.toast.error(error);
-    })
+    // this.authService.userRegister(this.registerData).subscribe(rs => {
+    //   let result = rs as ApiReturnModel;
+    //   console.log(result)
+    //   if (result.status){
+    //     this.toast.success(this.translate.instant('auth_register-success'));
+    //     this.routerService.navigate(['auth/login'], {})
+    //   } else {
+    //     this.toast.error(result.msg);
+    //   }
+    // }, error => {
+    //     this.toast.error(error);
+    // })
   } catch (error) {
     throw new Error(error);
   }

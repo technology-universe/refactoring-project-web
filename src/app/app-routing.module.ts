@@ -1,13 +1,15 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
-  { path: 'auth', loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },
+  { path: 'auth', loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule) },  
+  { path: 'user', loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
   { path: 'error', loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
-  { path: 'data-management', loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
-  { path: 'system-management', loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
-  { path: 'category', loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
+  { path: 'data-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
+  { path: 'system-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
+  { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
   { path: '**', redirectTo: 'error'},
 ];
 

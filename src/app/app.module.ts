@@ -18,6 +18,8 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { ReusedModule } from '@reused/reused.module';
 import { SharedModule } from '@shared/shared.module';
 
+import { AuthService } from '@core/services/auth/auth.service';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -48,7 +50,7 @@ import { SharedModule } from '@shared/shared.module';
     ReusedModule,
     SharedModule
   ],
-  providers: [],
+  providers: [AuthService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

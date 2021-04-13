@@ -1,0 +1,35 @@
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover fixed-width">
+                <thead>
+                    <tr >
+                        <th>#</th>                            
+                        <th>{{'global_name' | translate}}</th>
+                        <th>{{'global_authorize' | translate}}</th>
+                        <th>{{'global_action' | translate}}</th>
+                        <th>{{'log_system-layer' | translate}}</th>
+                        <th>{{'log_system-last_update' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="data.length > 0">
+                    <tr class="pt-2" *ngFor="let item of data | slice: (page-1) * pageSize : page * pageSize">
+                        <td style="height: 45px;">{{item.id}}</td>
+                        <td>{{item.name}}</td>
+                        <td *ngIf="item.authorize === 1"><label class="badge badge-pill badge-warning">{{'user-permission_admin' | translate}}</label></td>
+                        <td *ngIf="item.authorize === 0"><label class="badge badge-pill badge-primary">{{'user-permission_user' | translate}}</label></td>
+                        <td>{{item.action}}</td>
+                        <td>{{item.layer}}</td>    
+                        <td>{{item.last_update}}</td>                                                                              
+                    </tr>
+                </tbody> 
+            </table>
+            <div class="mt-2" *ngIf="data.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="data.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+    </div>
+</div>

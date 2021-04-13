@@ -42,8 +42,8 @@
               </div>
             </div> 
             <div class="form-group">
-              <label for="registerEmail">{{'auth_email' | translate}}</label>
-              <input type="email" class="form-control form-control-lg" formControlName="Reg_Email" required="required" placeholder="{{'auth_email' | translate}}">
+              <label for="registerEmail">{{'global_mail' | translate}}</label>
+              <input type="email" class="form-control form-control-lg" formControlName="Reg_Email" required="required" placeholder="{{'global_mail' | translate}}">
               <div *ngIf="Reg_Email.invalid && (Reg_Email.dirty || Reg_Email.touched)" style="color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;">
                 <div *ngIf="Reg_Email.errors.required">
                   {{'auth_email-require' | translate}}

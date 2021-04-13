@@ -1,26 +1,48 @@
 export class LoginModel {
     constructor() {
     }
-    uname: string;
-    upassword: string;
-    isRefresh: boolean;
+    username: string
+    phone: string
+    email: string
+    password: string
+    deviceId: string
+    otpCode: string
 }
 
-export class RegisterModel {
+export class LoginSuccessDataModel {
     constructor() {
     }
-    user_name: string;
-    password: string;
-    full_name: string;
-    dateofbirth: Date;
-    phone: string;
-    email: string;
-    org_id: string;
+    accessToken: string
+    user: UserDataModel
 }
 
-export class ForgetPassModel {
+export class UserDataModel {
     constructor() {
     }
-    user_name: string;
+        firstName: string
+        lastName: string
+        username: string
+        email: string
+        role: RoleModel
+        updatedAt: string
+        status: number
+        statusUpdAt: string
+        id: string
+        createdAt: string
+}
+
+export class RoleModel {
+    constructor() {
+    }
+    code: string
+    name: string
+    id: string
+}
+
+export class ResetPassModel {
+    constructor() {
+    }
     email: string;
+    newPassword: string;
+    secretCode: string;
 }

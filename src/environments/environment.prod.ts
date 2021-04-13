@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  backEndApiURL: 'http://203.162.141.27:8912/api/v1/gismanage/',
-  //backEndApiURL: 'http://10.159.131.28:8912/api/v1/gismanage/', 
+  SYSTEM_API_URL: 'http://113.161.160.168:9977/',
+  MAIN_API_URL: 'http://113.161.160.168:9978/doit-api-main/v1/',
 };

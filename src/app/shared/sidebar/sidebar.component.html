@@ -10,7 +10,7 @@
         <li class="nav-item nav-profile" ngbDropdown style="border-bottom: 1px #eee solid; padding: 0;">
             <a href="javascript:;" class="nav-link pt-2 pb-2" >
                 <div class="nav-profile-image pl-2" ngbDropdownToggle>
-                    <img src="assets/images/icons/user.jpg" alt="profile">
+                    <img src="assets/images/icons/avatar.jpg" alt="profile">
                     <span class="login-status online"></span>
                 </div>
                 <form class="app-search nav-profile-text">
@@ -24,14 +24,18 @@
                 </button> 
             </a>
             <div class="dropdown-menu navbar-dropdown dropdown-config" ngbDropdownMenu aria-labelledby="profileDropdown">
-                <a class="dropdown-item" [routerLink]="['/']">
+                <a class="dropdown-item" [routerLink]="['/user']">
                   <i class="mdi mdi-account-circle-outline mr-2 text-success"></i>
                   {{'auth_user-detail' | translate}}
                 </a>
-                <a class="dropdown-item" [routerLink]="['/']">
-                    <i class="mdi  mdi mdi-account-settings mr-2 text-primary"></i>
+                <a class="dropdown-item" [routerLink]="['/user/update-information']">
+                    <i class="mdi mdi mdi-account-settings mr-2 text-primary"></i>
                     {{'auth_user-settings' | translate}}
-                  </a>
+                </a>
+                <a class="dropdown-item" [routerLink]="['/user/change-password']">
+                    <i class="mdi mdi-shield-key-outline mr-2 text-warning"></i>
+                    {{'auth_user-change_pass' | translate}}
+                </a>
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" (click)="submitLogout()">
                   <i class="mdi mdi-logout mr-2 text-danger"></i>

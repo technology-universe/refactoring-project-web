@@ -3,14 +3,15 @@ import { RouterModule, Routes } from '@angular/router';
 import { CategoryComponent } from './category.component';
 import { SharedCategoryComponent } from './shared-category/shared-category.component';
 import { IatCategoryComponent } from './iat-category/iat-category.component';
+import { AuthGuard } from '@core/guard/auth.guard';
 
 const routes: Routes = [
   {
       path: '',
       component: CategoryComponent,
       children: [
-        { path: 'shared/:id', component: SharedCategoryComponent },
-        { path: 'industry-and-trade/:id', component: IatCategoryComponent },
+        { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
+        { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]
   }
 ];

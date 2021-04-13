@@ -1,5 +1,3 @@
-import { Constant } from '../Constant';
-
 export class Basic {
     public static addDays (date, daysToAdd) {
         var _24HoursInMilliseconds = 86400000;
@@ -75,6 +73,33 @@ export class Basic {
 
     public static removeData(array, data) {
         return array.filter(item => item != data);
+    }
+
+    public static replaceArrayWithArrayById(target_arr, replace_arr) {
+        target_arr = target_arr.map(a => {
+            let obj = replace_arr.find(a2=> a2.id == a.id);
+            if (obj) return obj;
+            return a;
+        })
+        return target_arr;
+    }
+
+    public static replaceOrAddObjectToArrayById(target_arr, object) {
+        if (this.isArrayIncludesObject(target_arr, object)) {
+            target_arr = target_arr.map(a => {
+                if (a.id === object.id) return object
+                else return a;
+            })
+        } else {
+            target_arr.push(object);
+        }
+        return target_arr;
+    }
+
+    public static isArrayIncludesObject(arr, object){
+        return arr.some(function(el) {
+            return el.id === object.id;
+        }); 
     }
 }
 

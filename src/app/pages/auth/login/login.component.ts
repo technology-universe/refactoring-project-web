@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import {Router} from '@angular/router';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
-import {LoginModel} from '@shared/models/auth.model';
-import {ApiReturnModel} from '@shared/models/global.model';
+import { Router } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
-import {ToastrService} from 'ngx-toastr';
+import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import {Cache} from '@core/lib/cache';
+import { Cache, CacheAll } from '@core/lib/cache';
+import { Basic } from '@core/lib/basic';
+import { TTL } from '@core/constant/ttl';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +22,7 @@ export class LoginComponent implements OnInit {
   loginData: LoginModel;
   numberOfLoginFailed: number = 5;
   token: string;
+  deviceId: string;
   //disable login
   isDisabledLogin: boolean = false;
   timeout: number = 0;
@@ -29,16 +32,15 @@ export class LoginComponent implements OnInit {
   constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
 
   ngOnInit() {
-    //this.checkLang();
-    Cache.deleteCacheUser();
     this.loginForm = new LoginModel;
     this.loginFormGroup = new FormGroup({
-      'Username': new FormControl(this.loginForm.uname, [Validators.required]),
-      'Password': new FormControl(this.loginForm.upassword, [Validators.required])
+      'Username': new FormControl('', [Validators.required]),
+      'Password': new FormControl('', [Validators.required])
     });
-    this.token = this.authService.getWithExpiry("token");
-    if (this.token) this.routerService.navigate(['/domain-management']);
-    this.checkDisabledLogin();
+    // this.token = this.authService.getWithExpiry("token");
+    // if (this.token) this.routerService.navigate(['/domain-management']);
+    // this.checkDisabledLogin();
+    this.checkDeviceId();
   }
 
   get Username() {
@@ -51,70 +53,67 @@ export class LoginComponent implements OnInit {
   
   //login & disabled login
   submitLogin(){
-    this.routerService.navigate(['system-management']);
+    const form = this.loginFormGroup.value;
+    this.loginData = {
+      "username": null,
+      "phone": null,
+      "email": null,
+      "password": form.Password,
+      "deviceId": this.deviceId,
+      "otpCode": null
   }
-  // submitLogin(){
-  //   try {
-  //     const form = this.loginFormGroup.value;
-  //     this.isShowLoading = true;
-  //     this.loginData = {
-  //       uname: form.Username,
-  //       upassword: form.Password,
-  //       isRefresh: false
-  //     }
+    let loginType = this.authService.checkLoginType(form.Username);
+    switch (loginType) {
+      case 'mail':
+        this.loginData.email = form.Username;
+        break;
+      case 'phone':
+        this.loginData.phone = form.Username;
+        break;
+      default:
+        this.loginData.username = form.Username;
+        break;
+    }
+    this.isShowLoading = true;
+    try {
+      this.authService.login(this.loginData).subscribe((rs) => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        console.log(result)
+        // redirect to user if deviceid  
+        if (result.code === 0 && result.data) {
+          let data = result.data as LoginSuccessDataModel;
+          let userId = data.user.id;
+          CacheAll.setCookie("user_id", userId, TTL.TOKEN);
+          CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
+          //notify and redirect
+          this.toast.success(this.translate.instant('auth_login-success'));
+          this.routerService.navigate(['user']);
+        } 
+        // redirect to OTP if !deviceid  
+        else if (result.code === 0 && !result.data){
+          this.routerService.navigate(['auth/verify-account']);
+        } 
+        else {
+          this.toast.error(this.translate.instant('auth_incorrect-user-pass'));
+        }
+      }, (error) => {
+        this.isShowLoading = false;
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 
-  //     var statusTag = document.getElementById("loginStatus") as HTMLElement;
-  //     statusTag.innerHTML = "";
-
-  //     this.authService.userLogin(this.loginData).subscribe(rs => {
-  //       this.isShowLoading = false;
-  //       let result = rs as ApiReturnModel;
-  //       if(result.status){
-  //         this.toast.success(this.translate.instant('auth_login-success'));
-  //         //reset login failed & cache data
-  //         this.numberOfLoginFailed = 5;
-  //         Cache.cache("userId", result.result.user_id);
-  //         this.authService.setWithExpiry("token", result.result.token, 86400000);
-  //         //check 1st login
-  //         if(!result.result.LastProjectID) {
-  //           this.routerService.navigate(['projects/create']);
-  //         } else {
-  //           Cache.cache("selectedProjectId", result.result.LastProjectID);
-  //           //redirect to Overview & Reload
-  //           this.routerService.navigate(['/domain-management'])
-  //           .then(() => {
-  //             window.location.reload();
-  //           });
-  //         }
-  //       } else if (!result.status && result.error == 401) {
-  //         this.numberOfLoginFailed--;
-  //         if (this.numberOfLoginFailed > 0){
-  //           statusTag.innerHTML = "<p style='color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;'>" + this.translate.instant('auth_incorrect-user-pass') + "</p>";
-  //         } else {
-  //           statusTag.innerHTML = "<p style='color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;'>" + this.translate.instant('auth_incorrect-warning').replace('{time}',60+'') + "</p>";
-  //           this.startTimeOutOfLogin(60);
-  //         }
-  //       }
-  //     }, error => {
-  //       this.isShowLoading = false;
-  //       if (error.status == 401){
-  //         this.numberOfLoginFailed--;
-  //         if (this.numberOfLoginFailed > 0){
-  //           statusTag.innerHTML = "<p style='color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;'>" + this.translate.instant('auth_incorrect-user-pass') + "</p>";
-  //         } else {
-  //           statusTag.innerHTML = "<p style='color:red; font-size:0.7rem; margin-left: 1.5rem; padding-bottom: .5rem;'>" + this.translate.instant('auth_incorrect-warning').replace('{time}',60+'') + "</p>";      
-  //           Cache.cache("_deny_time_out", "60");
-  //           this.startTimeOutOfLogin(60);
-  //         }
-  //       } else {
-  //         this.toast.error(this.translate.instant('error_system'));
-  //       }
-  //     })
-  //   } catch (error) {
-  //     throw new Error(error);
-  //   }
-  // }
-
+  checkDeviceId(){
+    this.deviceId = CacheAll.getCookie("deviceId");
+    if (!this.deviceId) {
+      this.deviceId = Basic.uuidGenerator()
+      CacheAll.setCookie("deviceId", this.deviceId, TTL.DEVICEID);
+    }
+  }
+  
   startTimeOutOfLogin(timeout:number){
     this.isDisabledLogin = true;
     if (timeout <= 0){
@@ -140,27 +139,5 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  //change language
-  changeLanguage(){
-    let currentLang = document.getElementById("languageToggle") as HTMLAnchorElement;
-    if (currentLang.innerHTML.includes("england.png")){
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/vietnam.png" alt="VI" width="29" height="17">';
-      this.translate.use("vi");
-      localStorage.setItem("webLang","vi");
-    } else {
-      currentLang.innerHTML = '<img src="../../../assets/images/flags/england.png" alt="EN" width="29" height="17">';
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    }
-  }
-
-  checkLang(){
-    let langCode = localStorage.getItem("webLang");
-    if (langCode === "vi"){
-      this.translate.use("vi");
-    } else {
-      this.translate.use("en");
-      localStorage.setItem("webLang","en");
-    }
-  }
+  
 }

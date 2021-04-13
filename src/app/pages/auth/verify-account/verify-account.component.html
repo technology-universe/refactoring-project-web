@@ -1,0 +1,69 @@
+<div class="d-flex align-items-center auth px-0">
+    <div class="row w-100 mx-0">
+      <div class="col-lg-4 mx-auto pr-0 pl-0">
+        <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+            <div class="brand-logo">
+                <img class="mx-auto d-block" src="assets/images/logo/logo-sct.png" height="70" width="250" alt="logo">
+            </div>
+            <h3 class="text-center text-primary">{{'auth_otp-title' | translate}}</h3>
+            <p class="text-center">{{'auth_otp-content' | translate}}</p>
+
+            <div class="p-2 mt-2 mb-2">
+                <!-- <div class="avatar-md mx-auto">
+                    <div class="avatar-title rounded-circle bg-primary">
+                        <i class="mdi mdi-email h1 mb-0 text-white"></i>
+                    </div>
+                </div> -->
+                <form>
+                    <div class="row">
+                        <div class="col-2 p-2">
+                            <div class="mb-3">
+                                <label for="digit1-input" class="visually-hidden">Digit 1</label>
+                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 2)" maxlength="1" id="digit1-input">
+                            </div>
+                        </div>
+
+                        <div class="col-2 p-2">
+                            <div class="mb-3">
+                                <label for="digit2-input" class="visually-hidden">Digit 2</label>
+                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 3)" maxlength="1" id="digit2-input">
+                            </div>
+                        </div>
+
+                        <div class="col-2 p-2">
+                            <div class="mb-3">
+                                <label for="digit3-input" class="visually-hidden">Digit 3</label>
+                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 4)" maxlength="1" id="digit3-input">
+                            </div>
+                        </div>
+
+                        <div class="col-2 p-2">
+                            <div class="mb-3">
+                                <label for="digit2-input" class="visually-hidden">Digit 4</label>
+                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 5)" maxlength="1" id="digit4-input">
+                            </div>
+                        </div>
+
+                        <div class="col-2 p-2">
+                            <div class="mb-3">
+                                <label for="digit3-input" class="visually-hidden">Digit 5</label>
+                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 6)" maxlength="1" id="digit5-input">
+                            </div>
+                        </div>
+
+                        <div class="col-2 p-2">
+                            <div class="mb-3">
+                                <label for="digit4-input" class="visually-hidden">Digit 6</label>
+                                <input type="text" class="form-control form-control-lg text-center" (keyup)="lastInput($event.target)" maxlength="1" id="digit6-input">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="text-center">
+                    <p>{{'auth_otp-not-receive' | translate}} <a (click)="resendOTP()" class="text-primary cursor-pointer"> {{'auth_otp-resend' | translate}}</a> </p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+</div>  
