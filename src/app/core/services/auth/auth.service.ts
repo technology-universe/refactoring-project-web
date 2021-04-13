@@ -62,34 +62,4 @@ export class AuthService {
       this.routerService.navigate(['auth/login'], {});
     }
   }
-
-  // checkValidToken(token){
-  //   const headers = new HttpHeaders({
-  //     'Content-Type': 'application/json',
-  //     'Authorization': token
-  //   });
-  //   const url = this.apiUrl.concat(Constant.PROJECT_GET_ALL);
-  //   return this.http.get(url, {headers: headers});
-  // }
-
-  // checkToken(){
-  //   let token  = this.getWithExpiry("token");
-  //   if (!token) {
-  //     this.redirectToLoginPage()
-  //   } else {
-  //     this.checkValidToken(token).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.error == 401){
-  //         localStorage.removeItem("token");
-  //         this.redirectToLoginPage();
-  //       }
-  //     }, error => {
-  //       if (error.status == 401){
-  //         localStorage.removeItem("token");
-  //         this.redirectToLoginPage();
-  //       }
-  //     })
-  //   }
-  // }
-
 }
