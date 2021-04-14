@@ -1,13 +1,13 @@
-export class UserModel {
-  id: number;
-  name : string;
-  username : string;
-  password : string;
-  organization : string;
-  authorize : number;
-  last_updated: string;
-  created_date : string;
-  img_url: string;
-  phone: string;
-  mail: string;
+export class UpdateUserModel {
+  firstName: string;
+  lastName: string;
+  email: string;
+  avatarUrl: string;
+  secondPhone: string;
+  address: string;
+}
+
+export class ChangePassUserModel {
+  password: string;
+  newPassword: string;
 }

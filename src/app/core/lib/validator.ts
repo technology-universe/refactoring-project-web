@@ -28,6 +28,19 @@ export class Validator{
       else return null;
   };
 
+  public static TextValidator: ValidatorFn = (control: AbstractControl) => {
+      
+    let text = control.value;
+    let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ\s;,.\/\-_'\()]+$/);
+    let valid =  pattern.test(text);
+    if (!valid) {
+      return  {
+        'invalidText': { value: 'Invalid text' }
+      }
+    }
+    else return null;
+  };
+
   public static LowcaseValidator: ValidatorFn = (control: AbstractControl) => {
       let char = control.value;
       let pattern = new RegExp(/^[a-z]+$/);

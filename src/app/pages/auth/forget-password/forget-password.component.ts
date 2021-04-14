@@ -8,7 +8,7 @@ import { ResetPassModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Validator } from '@core/lib/validator';
 import { CacheAll } from '@core/lib/cache';
-import { TTL } from '@core/constant/ttl';
+import { TTL } from '@app/core/constant/AnyConstant';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 
 @Component({
