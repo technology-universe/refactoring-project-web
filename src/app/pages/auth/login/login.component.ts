@@ -85,6 +85,7 @@ export class LoginComponent implements OnInit {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
           CacheAll.setCookie("user_id", userId, TTL.TOKEN);
+          CacheAll.setCookie("user_image_url", data.user.avatarUrl, TTL.TOKEN);
           CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));

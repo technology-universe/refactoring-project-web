@@ -4,8 +4,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { Cache } from '@core/lib/cache';
-
+import { CacheAll } from '@core/lib/cache';
+import { AuthService } from '@core/services/auth/auth.service';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-sidebar',
@@ -20,14 +22,16 @@ export class SidebarComponent implements OnInit {
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  avatarUrl: string;
 
-  constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService) { 
+  constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService, 
+    private authService: AuthService, public toast: ToastrService) { 
     this.routerService.events.subscribe((val) => {
       if(val instanceof NavigationEnd){
-        //this.activeUrl = val.url;
         this.activeUrl = location.pathname;
       }
     })
+    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg"
   }
 
   ngOnInit() {
@@ -54,7 +58,18 @@ export class SidebarComponent implements OnInit {
   }
 
   submitLogout(){
-    Cache.clearCache("currentUser");
+    //clear old cookie
+    this.authService.logout().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code != 0){
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.statusText);
+    })
+    CacheAll.deleteCookie("token");
+    CacheAll.deleteCookie("user_id");
+    CacheAll.deleteCookie("user_image_url");
     this.routerService.navigate(['auth'], {queryParams: {}});
   }
 

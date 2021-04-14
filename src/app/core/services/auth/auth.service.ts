@@ -16,6 +16,7 @@ import { CacheAll } from '@core/lib/cache';
 export class AuthService {
   systemApiUrl = environment.SYSTEM_API_URL;
   loginData: LoginModel;
+  userId = CacheAll.getCookie("user_id");
 
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { }
 
@@ -42,17 +43,15 @@ export class AuthService {
     
     const url = this.systemApiUrl.concat(Constant.AUTH_LOGIN);
     this.loginData = data;
-
     return this.http.post(url, data, {headers: headers});
   }
 
-  logout(userId: string){
+  logout(){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
     });
     
-    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT).replace('{user_id}', userId);
-
+    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT).replace('{user_id}', this.userId);
     return this.http.post(url, {headers: headers});
   }
 
@@ -62,7 +61,6 @@ export class AuthService {
     });
 
     const url = this.systemApiUrl.concat(Constant.AUTH_RESET_PASS);
-
     return this.http.post(url, data, {headers: headers});
   }
 
