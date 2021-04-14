@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import {environment} from '@env/environment';
-import {UserModel} from '../models/user.model';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
 import { AuthService } from '@core/services/auth/auth.service';
 import { CacheAll } from '@core/lib/cache';
+import { UserDataModel } from '@shared/models/auth.model';
+import { UpdateUserModel, ChangePassUserModel } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -13,39 +14,70 @@ export class UserService {
   systemApiUrl = environment.SYSTEM_API_URL;
   //auth
   token: string;
+  userId: string;
   
-  sampleData: UserModel = {
-    id: 99,
-    name : "Administrator",
-    username : "admin",
-    password : "Vnpt@123",
-    organization : "Quản trị hệ thống",
-    authorize : 1,
-    last_updated: "2021/03/15",
-    created_date : "2021/03/15",
-    img_url: "assets/images/icons/avatar.jpg",
-    phone: "0919911991",
-    mail: "admin@sctbd.vn"
+  userSample: UserDataModel = {
+    address: "",
+    firstName: "",
+    lastName: "",
+    username: "",
+    email: "",
+    role: {
+        code: "",
+        name: "",
+        id: ""
+    },
+    updatedAt: "",
+    status: 1,
+    statusUpdAt: "",
+    id: "",
+    createdAt: "",
+    unit: {
+      code: "",
+      name: "",
+      id: ""
+    },
+    position: {
+      code: "",
+      name: "",
+      id: ""
+    }, 
+    avatarUrl: "",
+    secondPhone: ""
   }
 
-  //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient, private authService: AuthService) {
     this.token = CacheAll.getCookie("token");
+    this.userId = CacheAll.getCookie("user_id")
   }
 
-  getUserDetail() {
-     return this.sampleData;
-  }
-
-  _getUserDetail(user_id: string){
+  getUserDetail(){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.USER_DETAIL).replace('{user_id}', user_id);
-
+    const url = this.systemApiUrl.concat(Constant.USER_DETAIL).replace('{user_id}', this.userId);
     return this.http.get(url, {headers: headers});
   }
 
+  updateUser(data: UpdateUserModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.USER_UPDATE).replace('{user_id}', this.userId);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  changePassUser(data: ChangePassUserModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.USER_CHANGE_PASS).replace('{user_id}', this.userId);
+    return this.http.post(url, data, {headers: headers});
+  }
 }
