@@ -218,5 +218,12 @@
 
     "404_sorry": "Xin lỗi!",
     "404_sorry-desc": "Không tìm thấy trang bạn đang tìm.",
-    "404_back-to-home": "Trở về trang chủ"
+    "404_back-to-home": "Trở về trang chủ",
+
+    "administrative-unit": "Đơn vị hành chính",
+    
+    "auto-update": "Tự động cấp nhật",
+    "every-day": "Hằng ngày",
+    "every-week": "Hằng tuần",
+    "every-month": "Hằng tháng"
 }
