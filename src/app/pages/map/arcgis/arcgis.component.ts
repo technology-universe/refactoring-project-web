@@ -29,32 +29,24 @@ export class ArcgisComponent implements OnInit, OnDestroy {
   ]
   listLayer = [
     {
-      id: "0",
       name: "Khu công nghiệp",
       icon: "assets/icon-layer/khu_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      show: false
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
     },
     {
-      id: "1",
       name: "Cụm công nghiệp",
       icon: "assets/icon-layer/cum_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      show: false
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
     },
     {
-      id: "2",
       name: "Chợ",
       icon: "assets/icon-layer/cho.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      show: false
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
     },
     {
-      id: "3",
       name: "Cơ sở sản xuất nhỏ lẻ",
       icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      show: false
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
     }
   ]
   listLayerIdShow = {}
@@ -64,6 +56,10 @@ export class ArcgisComponent implements OnInit, OnDestroy {
   constructor() {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
+    for(let id in this.listLayer){
+      this.listLayer[id]["id"] = id;
+      this.listLayer[id]["show"] = false
+    }
   }
 
   ngOnInit(): any {
@@ -98,7 +94,7 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     if (id === -1) {
       this.showAll = !this.showAll;
       if (!this.showAll) {
-        for (let item in this.listLayer) {
+        for (let item in this.listLayerIdShow) {
           this.map.remove(this.listLayerIdShow[item])
           delete this.listLayerIdShow[item]
           this.listLayer[item]["show"] = false
