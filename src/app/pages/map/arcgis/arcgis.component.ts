@@ -16,8 +16,34 @@ export class ArcgisComponent implements OnInit, OnDestroy {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   private view: any = null;
 
-  listBaseMap =  ["Bản đồ nền đường phố", "Bản đồ nền vệ tinh"]
-  listLayer = ["Trung tâm thương mại", "Chợ", "Siêu thị"]
+  listBaseMap =  [
+    {
+      name: "Bản đồ nền đường phố",
+      icon: "assets/icon-layer/road-map.svg"
+    }, 
+    {
+      name: "Bản đồ nền vệ tinh",
+      icon: "assets/icon-layer/base-map.svg"
+    }
+  ]
+  listLayer = [
+    {
+      name: "Khu công nghiệp",
+      icon: "assets/icon-layer/khu_cong_nghiep.svg"
+    },
+    {
+      name: "Cụm công nghiệp",
+      icon: "assets/icon-layer/cum_cong_nghiep.svg"
+    },
+    {
+      name: "Chợ",
+      icon: "assets/icon-layer/cho.svg"
+    },
+    {
+      name: "Cơ sở sản xuất nhỏ lẻ",
+      icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg"
+    }
+  ]
 
   map: any;
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
@@ -53,7 +79,7 @@ export class ArcgisComponent implements OnInit, OnDestroy {
 
     this.view.ui._removeComponents(["zoom"]);
 
-    this.addFeature(this.map)
+    this.addFeature(this.map);
   }
 
   addFeature(map) {
@@ -86,5 +112,23 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     });
     map.add(layer);
   }
-
+  returnCenter() {
+    this.view.goTo({
+      center: [106.66900634765626, 11.168971058888856]
+    })
+  }
+  returnHome() {
+    this.view.goTo({
+      center: [106.66900634765626, 11.168971058888856],
+      zoom: 10,
+      rotation: 0
+    })
+  }
+  setZoomMap(unit) {
+    if(unit === "up") {
+      this.view.zoom = this.view.zoom + 1;
+    } else if (unit === "down") {
+      this.view.zoom = this.view.zoom - 1;
+    }
+  }
 }
