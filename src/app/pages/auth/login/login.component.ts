@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 import { Basic } from '@core/lib/basic';
-import { TTL } from '@core/constant/ttl';
+import { TTL } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-login',

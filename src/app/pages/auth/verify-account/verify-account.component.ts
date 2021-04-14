@@ -6,7 +6,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
-import { TTL } from '@core/constant/ttl';
+import { TTL } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-verify-account',

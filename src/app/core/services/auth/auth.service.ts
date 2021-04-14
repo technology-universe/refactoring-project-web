@@ -46,6 +46,16 @@ export class AuthService {
     return this.http.post(url, data, {headers: headers});
   }
 
+  logout(userId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT).replace('{user_id}', userId);
+
+    return this.http.post(url, {headers: headers});
+  }
+
   resetPassword(data: ResetPassModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

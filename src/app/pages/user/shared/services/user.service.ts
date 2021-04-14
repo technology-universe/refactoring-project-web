@@ -1,14 +1,16 @@
 import { Injectable } from '@angular/core';
-import {UserModel} from '../models/user.model';
 import {environment} from '@env/environment';
+import {UserModel} from '../models/user.model';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
-import {ApiReturnModel} from '@shared/models/global.model';
+import { AuthService } from '@core/services/auth/auth.service';
+import { CacheAll } from '@core/lib/cache';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
+  systemApiUrl = environment.SYSTEM_API_URL;
   //auth
   token: string;
   
@@ -27,12 +29,23 @@ export class UserService {
   }
 
   //truyền thêm token xác thực khi gọi api ở comp
-  constructor( private http: HttpClient) {
-   
+  constructor( private http: HttpClient, private authService: AuthService) {
+    this.token = CacheAll.getCookie("token");
   }
 
   getUserDetail() {
      return this.sampleData;
+  }
+
+  _getUserDetail(user_id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.USER_DETAIL).replace('{user_id}', user_id);
+
+    return this.http.get(url, {headers: headers});
   }
 
 }
