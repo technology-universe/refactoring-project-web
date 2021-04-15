@@ -6,10 +6,10 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Basic } from '@core/lib/basic';
 import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
+import { TTL } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-update-infor',
@@ -93,6 +93,7 @@ export class UpdateInforComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("user-edit-success"));
+          CacheAll.setCookie("user_image_url", data.avatarUrl, TTL.TOKEN);
           this.routerService.navigate(['/user'], {});
         } else {
           this.toast.error(result.message);
