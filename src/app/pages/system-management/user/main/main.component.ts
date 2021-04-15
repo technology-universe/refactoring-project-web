@@ -1,8 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../../shared/services/user.service';
-import { UserModel } from '../../shared/models/user.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { UserDataModel } from '@shared/models/auth.model';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { UsersModel } from '../../shared/models/user.model';
 
 @Component({
   selector: 'app-main',
@@ -10,7 +14,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-  allUsers: UserModel[];
+  listUsers: UsersModel[] = [];
   //pagination
   page: number = 1;
   pageSize: number = 10;
@@ -20,14 +24,28 @@ export class MainComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  constructor(public userService: UserService, private routerService: Router) { }
+  constructor(public userService: UserService, private routerService: Router, public toast: ToastrService, public translate: TranslateService) { }
 
   ngOnInit(): void {
     this.loadData();
   }
 
   loadData(){
-    this.allUsers = this.userService.getAllUsers();
+    try {
+      this.userService.getListUsers().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listUsers = result.data;
+          console.log(this.listUsers)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   detail(id: number){

@@ -27,9 +27,12 @@ export class UpdateInforComponent implements OnInit {
         firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
         lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
         email: new FormControl('', [Validators.required, Validator.EmailValidator]),
+        phone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
         secondPhone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
         avatarUrl: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
-        address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator])
+        address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
+        birthday: new FormControl('', [Validators.required]),
+        gender: new FormControl('', [Validators.required]),
       });
     }
 
@@ -43,17 +46,26 @@ export class UpdateInforComponent implements OnInit {
   get lastName() {
     return this.actionFormGroup.get('lastName');
   }
-  get secondPhone() {
-    return this.actionFormGroup.get('secondPhone');
-  }
   get email() {
     return this.actionFormGroup.get('email');
+  }
+  get phone() {
+    return this.actionFormGroup.get('phone');
+  }
+  get secondPhone() {
+    return this.actionFormGroup.get('secondPhone');
   }
   get avatarUrl() {
     return this.actionFormGroup.get('avatarUrl');
   }
   get address() {
     return this.actionFormGroup.get('address');
+  }
+  get birthday() {
+    return this.actionFormGroup.get('birthday');
+  }
+  get gender() {
+    return this.actionFormGroup.get('gender');
   }
 
   loadData(){
@@ -63,12 +75,15 @@ export class UpdateInforComponent implements OnInit {
         if (result.code == 0) {
           this.userDetail = result.data;
           this.actionFormGroup.setValue({
-            "firstName":this.userDetail.firstName,
-            "lastName":this.userDetail.lastName,
-            "secondPhone":this.userDetail.secondPhone,
-            "email":this.userDetail.email,
-            "avatarUrl":this.userDetail.avatarUrl,
-            "address":this.userDetail.address
+            "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
+            "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
+            "phone":this.userDetail.phone ? this.userDetail.phone : "",
+            "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
+            "email":this.userDetail.email ? this.userDetail.email : "",
+            "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
+            "address":this.userDetail.address ? this.userDetail.address : "",
+            "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
+            "gender":this.userDetail.gender ? this.userDetail.gender : ""
           });
         } else {
           this.toast.error(result.message);

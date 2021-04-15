@@ -1,3 +1,28 @@
+import { RoleModel } from "@shared/models/auth.model";
+
+export class UsersModel {
+  constructor() {
+  }
+  birthday: string;
+  firstName: string;
+  lastName: string;
+  username: string;
+  email: string;
+  gender: string;
+  role: RoleModel;
+  updatedAt: string;
+  status: number;
+  statusUpdAt: string;
+  id: string;
+  createdAt: string;
+  unit: RoleModel;
+  position: RoleModel;
+  avatarUrl: string;
+  phone: string;
+  secondPhone: string;
+  address: string;
+}
+
 export class UserModel {
   id: number;
   name : string;

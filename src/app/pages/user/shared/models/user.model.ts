@@ -3,8 +3,11 @@ export class UpdateUserModel {
   lastName: string;
   email: string;
   avatarUrl: string;
-  secondPhone: string;
+  phone: string;
   address: string;
+  birthday: string;
+  gender: string;
+  secondPhone: string;
 }
 
 export class ChangePassUserModel {

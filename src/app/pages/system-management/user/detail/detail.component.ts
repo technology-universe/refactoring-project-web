@@ -1,11 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../../shared/services/user.service';
-import { UserModel } from '../../shared/models/user.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Basic } from '@core/lib/basic';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { UsersModel } from '../../shared/models/user.model';
 
 @Component({
   selector: 'app-detail',
@@ -13,8 +14,8 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
-  userId: number;
-  userDetail: UserModel;
+  userId: string;
+  userDetail: UsersModel = this.userService.userSample;
   //show/hide pass
   isShowPassword: boolean = false;
   //delete modal
@@ -26,7 +27,7 @@ export class DetailComponent implements OnInit {
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
       this.activatedRoute.params.subscribe(params => {
-        this.userId = parseInt(params.id) 
+        this.userId = params.id;
       })
   }
 
@@ -35,8 +36,20 @@ export class DetailComponent implements OnInit {
   }
 
   loadData(){
-    this.userDetail = this.userService.getUserDetail(this.userId);
-    console.log(this.userDetail);
+    try {
+      this.userService._getUserDetail(this.userId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.userDetail = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   edit(){

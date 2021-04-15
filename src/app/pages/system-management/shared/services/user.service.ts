@@ -1,15 +1,19 @@
 import { Injectable } from '@angular/core';
-import {UserModel} from '../models/user.model';
-import {environment} from '@env/environment';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {Constant} from '@core/constant/api-system/Constant';
-import {ApiReturnModel} from '@shared/models/global.model';
+import { UserModel } from '../models/user.model';
+import { environment } from '@env/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Constant } from '@core/constant/api-system/Constant';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { UserDataModel } from '@shared/models/auth.model';
+import { CacheAll } from '@core/lib/cache';
+import { UsersModel } from '../../shared/models/user.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
   //auth
+  systemApiUrl = environment.SYSTEM_API_URL;
   token: string;
   
   sampleData: UserModel = {
@@ -56,16 +60,66 @@ export class UserService {
 
   listUser: UserModel[] = [this.sampleDataAdmin];
 
+  userSample: UsersModel = {
+    birthday: "",
+    address: "",
+    firstName: "",
+    lastName: "",
+    username: "",
+    email: "",
+    role: {
+        code: "",
+        name: "",
+        id: ""
+    },
+    updatedAt: "",
+    status: 1,
+    statusUpdAt: "",
+    id: "",
+    createdAt: "",
+    unit: {
+      code: "",
+      name: "",
+      id: ""
+    },
+    position: {
+      code: "",
+      name: "",
+      id: ""
+    }, 
+    avatarUrl: "",
+    phone: "",
+    secondPhone: "",
+    gender: ""
+  }
+
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
+    this.token = CacheAll.getCookie("token");
     for (let i = 0; i < 10; i++){
       this.listUser.push(this.sampleData)
       this.listUser.push(this.sampleDataD)
     }
   }
 
-  getAllUsers() {
-    return this.listUser;
+  getListUsers(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST);
+    return this.http.get(url, {headers: headers});
+  }
+
+  _getUserDetail(user_id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_USER_DETAIL).replace('{user_id}', user_id);
+    return this.http.get(url, {headers: headers});
   }
 
   getUserDetail(id: number) {

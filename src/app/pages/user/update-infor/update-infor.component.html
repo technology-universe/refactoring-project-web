@@ -62,18 +62,32 @@
                           </div>
                       </div> 
                       <div class="row mb-3">
-                          <label for="secondPhone" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-phone' | translate}}:</label>
+                          <label for="phone" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-phone' | translate}}:</label>
                           <div class="col-lg-8 col-md-7">
-                              <input type="text" class="form-control form-control-lg" id="secondPhone" formControlName="secondPhone" placeholder="{{'user-phone' | translate}}">
-                              <div *ngIf="secondPhone.invalid && (secondPhone.dirty || secondPhone.touched)" class="error-status">
-                                  <div *ngIf="secondPhone.errors.required">
+                              <input type="text" class="form-control form-control-lg" id="phone" formControlName="phone" placeholder="{{'user-phone' | translate}}">
+                              <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error-status">
+                                  <div *ngIf="phone.errors.required">
                                       {{'validate-phone_require' | translate}}
                                   </div>
-                                  <div *ngIf="!secondPhone.errors.required && secondPhone.invalid">
+                                  <div *ngIf="!phone.errors.required && phone.invalid">
                                       {{'validate-phone_invalid' | translate}}
                                   </div>
                               </div> 
                           </div>
+                      </div> 
+                      <div class="row mb-3">
+                        <label for="secondPhone" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-secondphone' | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="secondPhone" formControlName="secondPhone" placeholder="{{'user-secondphone' | translate}}">
+                            <div *ngIf="secondPhone.invalid && (secondPhone.dirty || secondPhone.touched)" class="error-status">
+                                <div *ngIf="secondPhone.errors.required">
+                                    {{'validate-secondphone_require' | translate}}
+                                </div>
+                                <div *ngIf="!secondPhone.errors.required && secondPhone.invalid">
+                                    {{'validate-phone_invalid' | translate}}
+                                </div>
+                            </div> 
+                        </div>
                       </div> 
                       <div class="row mb-3">
                         <label for="address" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-address' | translate}}:</label>
@@ -88,7 +102,7 @@
                                 </div>
                             </div> 
                         </div>
-                    </div>
+                      </div>
                       <div class="row mb-3">
                           <label for="avatarUrl" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-avatar_url' | translate}}:</label>
                           <div class="col-lg-8 col-md-7">
@@ -103,6 +117,35 @@
                               </div> 
                           </div>
                       </div>
+                      <div class="row mb-3">
+                        <label for="birthday" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-birthday' | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="date" class="form-control form-control-lg" id="birthday" formControlName="birthday" placeholder="{{'user-birthday' | translate}}">
+                            <div *ngIf="birthday.invalid && (birthday.dirty || birthday.touched)" class="error-status">
+                                  <div *ngIf="birthday.errors.required">
+                                      {{'validate-birthday_require' | translate}}
+                                  </div>
+                                  <div *ngIf="!birthday.errors.required && avatarUrl.invalid">
+                                      {{'validate-birthday_invalid' | translate}}
+                                  </div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label for="status" class="col-form-p col-lg-3 col-md-4">{{'user-gender' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <select formControlName="gender" class="form-control custom-select" name="gender">
+                                <option value="">{{'user-select_gender' | translate}}</option> 
+                                <option value="M">{{'user-gender_m' | translate}}</option>
+                                <option value="F">{{'user-gender_f' | translate}}</option>                           
+                            </select>
+                            <div *ngIf="gender.invalid && (gender.dirty || gender.touched)" class="error-status">
+                                <div *ngIf="gender.errors.required">
+                                    {{'validate-gender_require' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>  
                   </form>
                   <div class="row mb-3">
                       <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
