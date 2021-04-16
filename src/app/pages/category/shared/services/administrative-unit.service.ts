@@ -15,14 +15,17 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class AdministrativeUnitService {
     systemApiUrl = environment.MAIN_API_URL_LOCAL;
+    token: string
 
-    constructor(private http: HttpClient, public translate: TranslateService) { }
+    constructor(private http: HttpClient, public translate: TranslateService) { 
+        this.token = CacheAll.getCache("token")
+    }
 
     getProvince() {
         const url = this.systemApiUrl.concat(environment.PROVINCE)
-        const bearer = "Bearer "
         const headers = new HttpHeaders({
-            'Authorization': bearer.concat(CacheAll.getCache("token"))
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
         });
 
         return this.http.get(url, {headers: headers})
@@ -33,7 +36,7 @@ export class AdministrativeUnitService {
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + CacheAll.getCache("token")
+            'Authorization': 'Bearer ' + this.token
         });
 
         return this.http.get(url, {headers: headers})
@@ -44,9 +47,8 @@ export class AdministrativeUnitService {
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + CacheAll.getCache("token")
+            'Authorization': 'Bearer ' + this.token
         });
-
         return this.http.get(url, {headers: headers})
     }
 }
