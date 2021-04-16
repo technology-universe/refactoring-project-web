@@ -1,0 +1,31 @@
+<div class="card">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover fixed-width">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-center">{{'province-code' | translate}}</th>
+                        <th scope="col" class="text-center">{{'province-name' | translate}}</th>
+                        <th scope="col" class="text-center">{{'level' | translate}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let province of listProvince | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center" style="height: 45px;">{{province.code}}</td>
+                        <td class="text-center">{{province.name}}</td>
+                        <td class="text-center">{{province.level}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mt-2" *ngIf="listProvince.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listProvince.length"
+                [boundaryLinks]="true" aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                [ellipses]="false"></ngb-pagination>
+        </div>
+    </div>
+</div>

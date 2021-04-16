@@ -225,5 +225,16 @@
     "auto-update": "Tự động cấp nhật",
     "every-day": "Hằng ngày",
     "every-week": "Hằng tuần",
-    "every-month": "Hằng tháng"
+    "every-month": "Hằng tháng",
+
+    "province-name": "Tên tỉnh/thành phố",
+    "district-name": "Tên quận/huyện",
+    "ward-name": "Tên phường/xã",
+    "province-code": "Mã tỉnh/thành phố",
+    "district-code": "Mã quận/huyện",
+    "ward-code": "Mã phường/xã",
+    "level": "Cấp",
+    "level-1": "Cấp 1",
+    "level-2": "Cấp 2",
+    "level-3": "Cấp 3"
 }

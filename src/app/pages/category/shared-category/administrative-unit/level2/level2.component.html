@@ -1,0 +1,41 @@
+<div class="card">
+    <div class="card-body">
+
+        <div class="row">
+            <select (change)="getDistrict($event.target.value)" class="mdb-select md-form">
+                <option value="" disabled selected>{{"province-name" | translate}}</option>
+                <option *ngFor="let province of listProvince" [value]="province.code">
+                    {{province.name}}
+                </option>
+            </select>
+        </div>
+        <br><br>
+
+        <div *ngIf="condition" class="table-responsive">
+            <table class="table table-hover fixed-width">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-center">{{'district-code' | translate}}</th>
+                        <th scope="col" class="text-center">{{'district-name' | translate}}</th>
+                        <th scope="col" class="text-center">{{'level' | translate}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let district of listDistrict | slice: (page-1) * pageSize : page * pageSize">
+                        <td class="text-center" style="height: 45px;">{{district.code}}</td>
+                        <td class="text-center">{{district.name}}</td>
+                        <td class="text-center">{{district.level}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mt-2" *ngIf="listDistrict.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listDistrict.length"
+                [boundaryLinks]="true" aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                [ellipses]="false"></ngb-pagination>
+        </div>
+    </div>
+</div>

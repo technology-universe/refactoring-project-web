@@ -9,212 +9,46 @@
                                 <searchbox [id]='"searchPermissionId"'></searchbox>
                             </div>
                         </form>
-                        <button class="btn btn-primary" >
+                        <button class="btn btn-primary">
                             {{"log_system-sync" | translate}}</button>
                     </div>
                 </div>
             </div>
-
-            <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
-                <li [ngbNavItem]="1">
-                    <a ngbNavLink>Cấp 1</a>
-                    <ng-template ngbNavContent>
-                        <div class="row mt-4">
-                            <div class="col-12">
-                                <div class="table-responsive">
-                                    <table class="table table-hover fixed-width">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col" class="text-center">ID</th>
-                                           
-                                                <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'global_last-updated' |
-                                                    translate}}</th>
-                                                <th style="width: 15%" class="text-center">{{'global_action' |
-                                                    translate}}</th>
-                                            </tr>
-                                        </thead>
-                                        <!-- <tbody>
-                                            <tr
-                                                *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
-                                                <td class="text-center">{{email.id}}</td>
-                                                <td class="text-center">{{email.systemEmail}}</td>
-                                                <td class="text-center">{{email.email}}</td>
-                                                <td *ngIf="email.method === 'GET'" class="text-center"><label
-                                                        class="badge badge-pill badge-success">GET</label></td>
-                                                <td *ngIf="email.method === 'POST'" class="text-center"><label
-                                                        class="badge badge-pill badge-primary">POST</label></td>
-                                                <td *ngIf="email.method === 'PUT'" class="text-center"><label
-                                                        class="badge badge-pill badge-warning">PUT</label></td>
-                                                <td *ngIf="email.method === 'DELETE'" class="text-center"><label
-                                                        class="badge badge-pill badge-danger">DELETE</label></td>
-                                                <td class="text-center">{{email.port}}</td>
-                                                <td class="text-center">{{email.lastUpdate}}</td>
-                                                <td class="text-center">
-                                                    <button class="btn btn-action"
-                                                        title="{{'global_detail' | translate}}"
-                                                        (click)="detail(email.id)"><span
-                                                            class="mdi mdi-eye text-success"></span></button>
-                                                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                        (click)="update(email.id)"><span
-                                                            class="mdi mdi-pencil text-primary"></span></button>
-                                                    <button class="btn btn-action"
-                                                        title="{{'global_delete' | translate}}"
-                                                        (click)="delete(email.id)"><span
-                                                            class="mdi mdi-delete text-danger"></span></button>
-                                                </td>
-                                            </tr>
-                                        </tbody> -->
-                                    </table>
-                                    <!-- <div class="mt-2" *ngIf="listMail.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                                    </div>
-                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                        [collectionSize]="listMail.length" [boundaryLinks]="true"
-                                        aria-label="Default pagination"
-                                        class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-                                        [rotate]="true" [ellipses]="false"></ngb-pagination> -->
-                                </div>
-                            </div>
-                        </div>
-                    </ng-template>
-                </li>
-                <li [ngbNavItem]="2">
-                    <a ngbNavLink>Cấp 2</a>
-                    <ng-template ngbNavContent>
-                        <div class="row mt-4">
-                            <div class="col-12">
-                                <div class="table-responsive">
-                                    <table class="table table-hover fixed-width">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col" class="text-center">ID</th>
-                                                <th scope="col" class="text-center">{{'mail-systemMail' | translate}}
-                                                </th>
-                                                <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'global_last-updated' |
-                                                    translate}}</th>
-                                                <th style="width: 15%" class="text-center">{{'global_action' |
-                                                    translate}}</th>
-                                            </tr>
-                                        </thead>
-                                        <!-- <tbody>
-                                            <tr
-                                                *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
-                                                <td class="text-center">{{email.id}}</td>
-                                                <td class="text-center">{{email.systemEmail}}</td>
-                                                <td class="text-center">{{email.email}}</td>
-                                                <td *ngIf="email.method === 'GET'" class="text-center"><label
-                                                        class="badge badge-pill badge-success">GET</label></td>
-                                                <td *ngIf="email.method === 'POST'" class="text-center"><label
-                                                        class="badge badge-pill badge-primary">POST</label></td>
-                                                <td *ngIf="email.method === 'PUT'" class="text-center"><label
-                                                        class="badge badge-pill badge-warning">PUT</label></td>
-                                                <td *ngIf="email.method === 'DELETE'" class="text-center"><label
-                                                        class="badge badge-pill badge-danger">DELETE</label></td>
-                                                <td class="text-center">{{email.port}}</td>
-                                                <td class="text-center">{{email.lastUpdate}}</td>
-                                                <td class="text-center">
-                                                    <button class="btn btn-action"
-                                                        title="{{'global_detail' | translate}}"
-                                                        (click)="detail(email.id)"><span
-                                                            class="mdi mdi-eye text-success"></span></button>
-                                                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                        (click)="update(email.id)"><span
-                                                            class="mdi mdi-pencil text-primary"></span></button>
-                                                    <button class="btn btn-action"
-                                                        title="{{'global_delete' | translate}}"
-                                                        (click)="delete(email.id)"><span
-                                                            class="mdi mdi-delete text-danger"></span></button>
-                                                </td>
-                                            </tr>
-                                        </tbody> -->
-                                    </table>
-                                    <!-- <div class="mt-2" *ngIf="listMail.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                                    </div>
-                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                        [collectionSize]="listMail.length" [boundaryLinks]="true"
-                                        aria-label="Default pagination"
-                                        class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-                                        [rotate]="true" [ellipses]="false"></ngb-pagination> -->
-                                </div>
-                            </div>
-                        </div>
-                    </ng-template>
-                </li>
-                <li [ngbNavItem]="3">
-                    <a ngbNavLink>Cấp 3</a>
-                    <ng-template ngbNavContent>
-                        <div class="row mt-4">
-                            <div class="col-12">
-                                <div class="table-responsive">
-                                    <table class="table table-hover fixed-width">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col" class="text-center">ID</th>
-                                                <th scope="col" class="text-center">{{'mail-systemMail' | translate}}
-                                                </th>
-                                                <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
-                                                <th scope="col" class="text-center">{{'global_last-updated' |
-                                                    translate}}</th>
-                                                <th style="width: 15%" class="text-center">{{'global_action' |
-                                                    translate}}</th>
-                                            </tr>
-                                        </thead>
-                                        <!-- <tbody>
-                                            <tr
-                                                *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
-                                                <td class="text-center">{{email.id}}</td>
-                                                <td class="text-center">{{email.systemEmail}}</td>
-                                                <td class="text-center">{{email.email}}</td>
-                                                <td *ngIf="email.method === 'GET'" class="text-center"><label
-                                                        class="badge badge-pill badge-success">GET</label></td>
-                                                <td *ngIf="email.method === 'POST'" class="text-center"><label
-                                                        class="badge badge-pill badge-primary">POST</label></td>
-                                                <td *ngIf="email.method === 'PUT'" class="text-center"><label
-                                                        class="badge badge-pill badge-warning">PUT</label></td>
-                                                <td *ngIf="email.method === 'DELETE'" class="text-center"><label
-                                                        class="badge badge-pill badge-danger">DELETE</label></td>
-                                                <td class="text-center">{{email.port}}</td>
-                                                <td class="text-center">{{email.lastUpdate}}</td>
-                                                <td class="text-center">
-                                                    <button class="btn btn-action"
-                                                        title="{{'global_detail' | translate}}"
-                                                        (click)="detail(email.id)"><span
-                                                            class="mdi mdi-eye text-success"></span></button>
-                                                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                        (click)="update(email.id)"><span
-                                                            class="mdi mdi-pencil text-primary"></span></button>
-                                                    <button class="btn btn-action"
-                                                        title="{{'global_delete' | translate}}"
-                                                        (click)="delete(email.id)"><span
-                                                            class="mdi mdi-delete text-danger"></span></button>
-                                                </td>
-                                            </tr>
-                                        </tbody> -->
-                                    </table>
-                                    <!-- <div class="mt-2" *ngIf="listMail.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                                    </div>
-                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                        [collectionSize]="listMail.length" [boundaryLinks]="true"
-                                        aria-label="Default pagination"
-                                        class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-                                        [rotate]="true" [ellipses]="false"></ngb-pagination> -->
-                                </div>
-                            </div>
-                        </div>
-                    </ng-template>
-                </li>
-            </ul>
-            <div [ngbNavOutlet]="nav" class="mt-2"></div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                        <ngb-tab id="province">
+                            <ng-template ngbTabTitle>
+                                {{"level-1" | translate}}
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-level1></app-level1>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="district">
+                            <ng-template ngbTabTitle>
+                                {{"level-2" | translate}}
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-level2></app-level2>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="ward">
+                            <ng-template ngbTabTitle>
+                                {{"level-3" | translate}}
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-level3></app-level3>
+                            </ng-template>
+                        </ngb-tab>
+                        
+                    </ngb-tabset>
+                </div>   
+            </div>
+            
+        
+        
         </div>
     </div>
 </div>
