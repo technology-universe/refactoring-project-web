@@ -82,6 +82,7 @@ export class VerifyAccountComponent implements OnInit {
           let userId = data.user.id;
           CacheAll.setCookie("user_id", userId, TTL.TOKEN);
           CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
+          CacheAll.setCookie("user_img_url", data.accessToken, TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
           this.routerService.navigate(['user']);

@@ -58,11 +58,25 @@
                                     <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-primary">{{user.role.code}}</label></td>
                                     <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-success">{{user.role.code}}</label></td>
                                     <td>{{user.updatedAt}}</td>                                         
-                                    <td class="text-center">
+                                    <td class="text-center" ngbDropdown display="static">
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        <button class="btn btn-action" title="{{'global_more' | translate}}"><span class="mdi mdi-dots-vertical"></span></button>
+                                        <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
+                                        <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
+                                            <a *ngIf="user.status === 1" class="dropdown-item" (click)="toogleActiveUser(false, user.id)">
+                                                <i class="mdi mdi-account-cancel-outline mr-2 text-danger"></i>
+                                                {{'user-lock' | translate}}
+                                            </a>
+                                            <a *ngIf="user.status === 0" class="dropdown-item" (click)="toogleActiveUser(true, user.id)">
+                                                <i class="mdi mdi-account-check-outline mr-2 text-success"></i>
+                                                {{'user-unlock' | translate}}
+                                            </a>
+                                            <a class="dropdown-item"(click)="resetPassword(user.id)">
+                                                <i class="mdi mdi-lock-reset mr-2 text-primary"></i>
+                                                {{'user-reset_password' | translate}}
+                                            </a>
+                                        </div>  
                                     </td>
                                 </tr>
                             </tbody> 

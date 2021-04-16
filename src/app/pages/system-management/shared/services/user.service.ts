@@ -122,6 +122,19 @@ export class UserService {
     return this.http.get(url, {headers: headers});
   }
 
+  changeStatusUser(user_id: string, status: boolean){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let data = {
+      "newStatus": status ? 1 : 0
+    }
+    const url = this.systemApiUrl.concat(Constant.SM_USER_CHANGE_STATUS).replace('{user_id}', user_id);
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  //OLD API
   getUserDetail(id: number) {
     if (id == 1) return this.sampleData;
     else if (id == 99) return this.sampleDataAdmin;

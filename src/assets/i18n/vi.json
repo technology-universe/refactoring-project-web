@@ -156,6 +156,11 @@
     "user-new_password": "Mật khẩu mới",
     "user-confirm_password": "Xác nhận mật khẩu",
     "user-change-pass-success": "Đổi mật khẩu thành công",
+    "user-lock": "Khóa người dùng",
+    "user-unlock": "Mở khóa người dùng",
+    "user-lock_success": "Khóa người dùng thành công",
+    "user-unlock_success": "Mở khóa người dùng thành công",
+    "user-reset_password": "Đặt lại mật khẩu",
 
     "mail-title": "Hệ thống Mail",
     "mail-port": "Cổng",

@@ -48,7 +48,7 @@ export class MainComponent implements OnInit {
     }
   }
 
-  detail(id: number){
+  detail(id: string){
     this.routerService.navigate(['system-management/user/detail', id], {queryParams: {}});
   }
 
@@ -56,11 +56,11 @@ export class MainComponent implements OnInit {
     this.routerService.navigate(['system-management/user/create'], {queryParams: {}});
   }
 
-  edit(id: number){
+  edit(id: string){
     this.routerService.navigate(['system-management/user/update', id], {queryParams: {}});
   }
 
-  delete(id: number){
+  delete(id: string){
     this.title = "user-confirmdelete_title";
     this.subTitle = "user-confirmdelete_subtitle";
     this.modalType = "delete";
@@ -69,5 +69,28 @@ export class MainComponent implements OnInit {
 
   submit($event){
     console.log($event)
+  }
+
+  toogleActiveUser(bool: boolean, id: string){
+    try {
+      this.userService.changeStatusUser(id, bool).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.loadData();
+          if (bool) this.toast.success(this.translate.instant("user-unlock_success"))
+          else this.toast.success(this.translate.instant("user-lock_success"))
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  resetPassword(id: string){
+    console.log(id)
   }
 }
