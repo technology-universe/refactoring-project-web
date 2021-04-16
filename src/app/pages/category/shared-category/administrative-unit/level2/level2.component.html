@@ -1,8 +1,8 @@
 <div class="card">
     <div class="card-body">
 
-        <div class="row">
-            <select (change)="getDistrict($event.target.value)" class="mdb-select md-form">
+        <div class="row col-3">
+            <select (change)="getDistrict($event.target.value)" class="custom-select">
                 <option value="" disabled selected>{{"province-name" | translate}}</option>
                 <option *ngFor="let province of listProvince" [value]="province.code">
                     {{province.name}}
@@ -11,17 +11,17 @@
         </div>
         <br><br>
 
-        <div *ngIf="condition" class="table-responsive">
-            <table class="table table-hover fixed-width">
+        <div class="table-responsive">
+            <table class="table table-hover">
                 <thead>
                     <tr>
-                        <th scope="col" class="text-center">{{'district-code' | translate}}</th>
+                        <th scope="col" class="text-center" style="width: 20%;">{{'district-code' | translate}}</th>
                         <th scope="col" class="text-center">{{'district-name' | translate}}</th>
-                        <th scope="col" class="text-center">{{'level' | translate}}
+                        <th scope="col" class="text-center" style="width: 30%;">{{'level' | translate}}
                         </th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody *ngIf="condition" >
                     <tr *ngFor="let district of listDistrict | slice: (page-1) * pageSize : page * pageSize">
                         <td class="text-center" style="height: 45px;">{{district.code}}</td>
                         <td class="text-center">{{district.name}}</td>
