@@ -52,6 +52,7 @@ export class ArcgisComponent implements OnInit, OnDestroy {
   listLayerIdShow = {}
   showAll = false
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
+  @ViewChild('Menu', { static: true }) private menu: ElementRef;
 
   constructor() {
     esriConfig.apiKey = "YOUR-API-KEY";
@@ -174,6 +175,13 @@ export class ArcgisComponent implements OnInit, OnDestroy {
       this.view.zoom = this.view.zoom + 1;
     } else if (unit === "down") {
       this.view.zoom = this.view.zoom - 1;
+    }
+  }
+  changeShowMenu(){
+    if(this.menu.nativeElement.style.zIndex == 2){
+      this.menu.nativeElement.style.zIndex = 0
+    } else {
+      this.menu.nativeElement.style.zIndex = 2
     }
   }
 }

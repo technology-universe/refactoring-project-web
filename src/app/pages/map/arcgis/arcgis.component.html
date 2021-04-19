@@ -1,75 +1,85 @@
 <div class="esri-view">
-    <perfect-scrollbar
-        style="position: absolute; z-index: 1; margin: 1em; max-height: calc(100vh - 90px); max-width: 20%;"
-        [config]="scrollbarConfig">
-        <div class="card">
-            <h3 class="card-header">Lớp bản đồ</h3>
-            <div class="card-body">
-                <div>
-                    <h4>Lớp bản đồ nền</h4>
-                    <ol class="list-group list-group-flush">
-                        <li *ngFor="let item of listBaseMap"
-                            class="list-group-item d-flex justify-content-between align-items-start"
-                            style="padding-right: 0;">
-                            <div class="ms-2 me-auto">
-                                <div class="fw-bold"><span><img src="{{item.icon}}" alt="ts"
-                                            style="width: 17px; height: 16px;"></span> {{item.name}}</div>
-                            </div>
-                            <span class="rounded-pill">
-                                <button class="btn btn-light" style="padding: 0.25em;"><i
-                                        class="fa fa-eye"></i></button>
-                            </span>
-                        </li>
-                    </ol>
+    <div #Menu style="z-index: 2;">
+        <perfect-scrollbar style="position: absolute; margin: 0.1em; max-height: calc(100vh - 90px); max-width: 20rem;"
+            [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h3>Lớp bản đồ</h3>
+                    <span class="rounded-pill">
+                        <i (click)="changeShowMenu()" class="fa fa-times" aria-hidden="true" style="padding: 0.25em; cursor: pointer;"></i>
+                    </span>
                 </div>
-                <div>
-                    <h4>Lớp bản đồ chuyên đề</h4>
-                    <div class="d-flex justify-content-end">
-                        <span class="rounded-pill">
-                            <button class="btn btn-success" style="padding: 0.25em;"><i class="fa fa-plus"></i></button>
-                            <button class="btn btn-danger" style="padding: 0.25em;"><i class="fa fa-minus"></i></button>
-                            <button class="btn btn-light" style="padding: 0.25em;"><i
-                                    class="fa fa-refresh"></i></button>
-                        </span>
-                    </div>
-                    <ol class="list-group list-group-flush">
-                        <li class="list-group-item d-flex justify-content-between align-items-start"
-                            style="padding-right: 0;">
-                            <div class="ms-2 me-auto">
-                                <div class="fw-bold"><span><img src="assets/icon-layer/layer1.svg" alt="layer"></span>
-                                    Tất cả lớp</div>
-                            </div>
-                            <span class="rounded-pill">
-                                <button class="btn btn-light" (click)="showLayer(-1)" style="padding: 0.25em;"><i
-                                        [ngClass]="{'fa fa-eye': showAll, 'mdi mdi-eye-off-outline': !showAll}"></i></button>
-                            </span>
-                        </li>
-                        <li *ngFor="let item of listLayer"
-                            class="list-group-item d-flex justify-content-between align-items-start"
-                            style="padding-right: 0;">
-                            <div class="ms-2 me-auto">
-                                <div class="fw-bold"><span><img src="{{item.icon}}" alt="ts"
-                                            style="width: 17px; height: 16px;"></span> {{item.name}}
+                <div class="card-body">
+                    <div>
+                        <h4>Lớp bản đồ nền</h4>
+                        <ol class="list-group list-group-flush">
+                            <li *ngFor="let item of listBaseMap"
+                                class="list-group-item d-flex justify-content-between align-items-start"
+                                style="padding-right: 0;">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold"><span><img src="{{item.icon}}" alt="ts"
+                                                style="width: 17px; height: 16px;"></span> {{item.name}}</div>
                                 </div>
-                            </div>
+                                <span class="rounded-pill">
+                                    <button class="btn btn-light" style="padding: 0.25em;"><i
+                                            class="fa fa-eye"></i></button>
+                                </span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4>Lớp bản đồ chuyên đề</h4>
+                        <div class="d-flex justify-content-end">
                             <span class="rounded-pill">
-                                <button class="btn btn-primary" style="padding: 0.25em;"><i
-                                        class="mdi mdi-plus"></i></button>
-                                <button class="btn btn-light" (click)="showLayer(item.id)" style="padding: 0.25em;"><i
-                                        [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
+                                <button class="btn btn-success" style="padding: 0.25em;"><i
+                                        class="fa fa-plus"></i></button>
+                                <button class="btn btn-danger" style="padding: 0.25em;"><i
+                                        class="fa fa-minus"></i></button>
+                                <button class="btn btn-light" style="padding: 0.25em;"><i
+                                        class="fa fa-refresh"></i></button>
                             </span>
-                        </li>
-                        <!-- <li class="list-group-item d-flex justify-content-between align-items-start">
+                        </div>
+                        <ol class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-start"
+                                style="padding-right: 0;">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold"><span><img src="assets/icon-layer/layer1.svg"
+                                                alt="layer"></span>
+                                        Tất cả lớp</div>
+                                </div>
+                                <span class="rounded-pill">
+                                    <button class="btn btn-light" (click)="showLayer(-1)" style="padding: 0.25em;"><i
+                                            [ngClass]="{'fa fa-eye': showAll, 'mdi mdi-eye-off-outline': !showAll}"></i></button>
+                                </span>
+                            </li>
+                            <li *ngFor="let item of listLayer"
+                                class="list-group-item d-flex justify-content-between align-items-start"
+                                style="padding-right: 0;">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold"><span><img src="{{item.icon}}" alt="ts"
+                                                style="width: 17px; height: 16px;"></span> {{item.name}}
+                                    </div>
+                                </div>
+                                <span class="rounded-pill">
+                                    <button class="btn btn-primary" style="padding: 0.25em;"><i
+                                            class="mdi mdi-plus"></i></button>
+                                    <button class="btn btn-light" (click)="showLayer(item.id)"
+                                        style="padding: 0.25em;"><i
+                                            [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
+                                </span>
+                            </li>
+                            <!-- <li class="list-group-item d-flex justify-content-between align-items-start">
                             <div class="ms-2 me-auto">
                                 <div class="fw-bold">Subheading</div>
                             </div>
                             <span class="badge bg-primary rounded-pill">14</span>
                         </li> -->
-                    </ol>
+                        </ol>
+                    </div>
                 </div>
             </div>
-        </div>
-    </perfect-scrollbar>
+        </perfect-scrollbar>
+    </div>
     <div class="d-flex flex-row-reverse" style="position: absolute; width: 100%; padding: 1em;">
         <!-- <div class="p-2" style="z-index: 1; background-color: crimson;">Flex item 1</div>
         <div class="p-2" style="z-index: 1; background-color: crimson;">Flex item 2</div>
@@ -99,8 +109,8 @@
 
 
         <div class="p-2" style="z-index: 1;">
-            <button class="btn btn-light" style="border-radius: 50%;"><i class="fa fa-window-restore"
-                    style="height: 1.5em; width: 1.5em;"></i></button>
+            <button (click)="changeShowMenu()" class="btn btn-light" style="border-radius: 50%;"><i
+                    class="mdi mdi-layers mdi-18px" style="height: 1.5em; width: 1.5em;"></i></button>
         </div>
     </div>
 
