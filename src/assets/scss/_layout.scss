@@ -25,8 +25,7 @@ html {
     }
   
     &.btn-action{
-      height: 40px;
-      width: 25px;
+      padding: 10px 0 10px 0;
       opacity: .8;
     }
   
@@ -373,6 +372,12 @@ span.content {
       --s: .5;
     }
   }  
+}
+
+@media screen and (min-width: 1024px) {
+  html {
+    font-size: .8rem;
+  }
 }
 
 @media screen and (min-width: 1280px) {

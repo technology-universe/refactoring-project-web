@@ -3,24 +3,65 @@ import { RoleModel } from "@shared/models/auth.model";
 export class UsersModel {
   constructor() {
   }
-  birthday: string;
+  id: string;
+  username: string;
   firstName: string;
   lastName: string;
-  username: string;
   email: string;
-  gender: string;
-  role: RoleModel;
-  updatedAt: string;
-  status: number;
-  statusUpdAt: string;
-  id: string;
-  createdAt: string;
-  unit: RoleModel;
-  position: RoleModel;
-  avatarUrl: string;
   phone: string;
   secondPhone: string;
   address: string;
+  birthday: string;
+  gender: string;
+  status: number;
+  updatedAt: string;
+  statusUpdAt: string;
+  createdAt: string;
+  avatarUrl: string;
+  role: RoleModel;
+  unit: RoleModel;
+  position: RoleModel;
+}
+
+export class CreateUserModel {
+  username: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  secondPhone: string;
+  address: string;
+  birthday: string;
+  gender: string;
+  avatarUrl: string;
+  role: {
+    code: string
+  };
+  unit: {
+    code: string
+  };
+  position: {
+    code: string
+  };
+}
+
+export class UpdateUserModel {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  secondPhone: string;
+  address: string;
+  birthday: string;
+  gender: string;
+  avatarUrl: string;
+  unit: {
+    code: string
+  };
+  position: {
+    code: string
+  };
 }
 
 export class UserModel {

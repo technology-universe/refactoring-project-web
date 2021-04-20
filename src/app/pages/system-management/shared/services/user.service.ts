@@ -6,7 +6,7 @@ import { Constant } from '@core/constant/api-system/Constant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UserDataModel } from '@shared/models/auth.model';
 import { CacheAll } from '@core/lib/cache';
-import { UsersModel } from '../../shared/models/user.model';
+import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,51 +15,6 @@ export class UserService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
   token: string;
-  
-  sampleData: UserModel = {
-    id: 1,
-    name : "Nguyễn Văn A",
-    username : "nguyenvana",
-    password : "Nguyenvana@123",
-    organization : "Phòng QLCN",
-    authorize : 0,
-    last_updated: "2021/03/15",
-    created_date : "2021/03/15",
-    img_url: "assets/images/faces-clipart/pic-4.png",
-    phone: "0987654321",
-    mail: "nguyenvana@gmail.com"
-  }
-
-  sampleDataD: UserModel = {
-    id: 2,
-    name : "Lê Thị D",
-    username : "lethid",
-    password : "Lethid@123",
-    organization : "Lãnh đạo Sở",
-    authorize : 1,
-    last_updated: "2021/03/15",
-    created_date : "2021/03/15",
-    img_url: "assets/images/faces-clipart/pic-3.png",
-    phone: "0987654322",
-    mail: "lethid@sctbd.vn"
-  }
-
-  sampleDataAdmin: UserModel = {
-    id: 99,
-    name : "Administrator",
-    username : "admin",
-    password : "Vnpt@123",
-    organization : "Quản trị hệ thống",
-    authorize : 1,
-    last_updated: "2021/03/15",
-    created_date : "2021/03/15",
-    img_url: "assets/images/icons/avatar.jpg",
-    phone: "0919911991",
-    mail: "admin@sctbd.vn"
-  }
-
-  listUser: UserModel[] = [this.sampleDataAdmin];
-
   userSample: UsersModel = {
     birthday: "",
     address: "",
@@ -96,10 +51,6 @@ export class UserService {
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
-    for (let i = 0; i < 10; i++){
-      this.listUser.push(this.sampleData)
-      this.listUser.push(this.sampleDataD)
-    }
   }
 
   getListUsers(){
@@ -112,7 +63,7 @@ export class UserService {
     return this.http.get(url, {headers: headers});
   }
 
-  _getUserDetail(user_id: string){
+  getUserDetail(user_id: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -120,6 +71,36 @@ export class UserService {
     
     const url = this.systemApiUrl.concat(Constant.SM_USER_DETAIL).replace('{user_id}', user_id);
     return this.http.get(url, {headers: headers});
+  }
+
+  createUser(data: CreateUserModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_USER_CREATE);
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  updateUser(user_id: string, data: UpdateUserModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_USER_UPDATE).replace('{user_id}', user_id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  deleteUser(user_id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_USER_DELETE).replace('{user_id}', user_id);
+    return this.http.delete(url, {headers: headers});
   }
 
   changeStatusUser(user_id: string, status: boolean){
@@ -134,16 +115,37 @@ export class UserService {
     return this.http.post(url, data, {headers: headers});
   }
 
-  //OLD API
-  getUserDetail(id: number) {
-    if (id == 1) return this.sampleData;
-    else if (id == 99) return this.sampleDataAdmin;
-    else return this.sampleDataD;
-    
+  resetPassUser(user_id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_USER_RESET_PASS).replace('{user_id}', user_id);
+    return this.http.post(url, {headers: headers});
   }
 
-  getUserForPermission(){
-    let data = [this.sampleData, this.sampleDataD] as UserModel[]
-    return data
+  getListRoles(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.ROLE_GET_LIST);
+    return this.http.get(url, {headers: headers});
+  }
+  getListPositions(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.POSITION_GET_LIST);
+    return this.http.get(url, {headers: headers});
+  }
+  getListUnits(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.UNIT_GET_LIST);
+    return this.http.get(url, {headers: headers});
   }
 }

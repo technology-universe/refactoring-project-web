@@ -31,11 +31,11 @@ export class SidebarComponent implements OnInit {
         this.activeUrl = location.pathname;
       }
     })
-    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg"
   }
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
+    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg";
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }

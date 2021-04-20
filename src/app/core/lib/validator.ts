@@ -128,15 +128,15 @@ export class Validator{
 
   public static Username: ValidatorFn = (control: AbstractControl) => {
     let char = control.value;
-    if (char.length > 50) {
+    if (char.length > 30) {
       return  {
-        'invalidMaxLength': { value: 'MaxLength is 50' }
+        'invalidMaxLength': { value: 'MaxLength is 30' }
       }
     }
 
-    if (char.length < 6) {
+    if (char.length < 3) {
       return  {
-        'invalidMinLength': { value: 'MinLength is 6' }
+        'invalidMinLength': { value: 'MinLength is 3' }
       }
     }
 

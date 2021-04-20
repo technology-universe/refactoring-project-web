@@ -20,10 +20,12 @@ export class MainComponent implements OnInit {
   pageSize: number = 10;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
+  //confirm reset modal
+  @ViewChild(ConfirmModalComponent) resetPassModal;
   title: string;
   subTitle: string;
   modalType: string;
-
+  
   constructor(public userService: UserService, private routerService: Router, public toast: ToastrService, public translate: TranslateService) { }
 
   ngOnInit(): void {
@@ -64,11 +66,11 @@ export class MainComponent implements OnInit {
     this.title = "user-confirmdelete_title";
     this.subTitle = "user-confirmdelete_subtitle";
     this.modalType = "delete";
-    this.deleteModal.open(id);
-  }
-
-  submit($event){
-    console.log($event)
+    let data = {
+      type: "delete",
+      id: id
+    }
+    this.deleteModal.open(data);
   }
 
   toogleActiveUser(bool: boolean, id: string){
@@ -91,6 +93,65 @@ export class MainComponent implements OnInit {
   }
 
   resetPassword(id: string){
-    console.log(id)
+    this.title = "user-confirm_resetpass_title";
+    this.subTitle = "user-confirm_resetpass_subtitle";
+    this.modalType = "normal";
+    let data = {
+      type: "reset-password",
+      id: id
+    }
+    this.resetPassModal.open(data);
   }
+
+  submit($event){
+    if ($event.type === "delete"){
+      this.deleteModal.close();
+      this._deleteUser($event.id);
+    } else if ($event.type === "reset-password") {
+      this.resetPassModal.close();
+      this._resetPassUser($event.id);
+    }
+  }
+
+  checkAvatarUrl(str: string){
+    if (str) return str;
+    else return "assets/images/icons/unknown_user.jpg";
+  }
+
+  //delete and reset pass
+  _deleteUser(id: string){
+    try {
+      this.userService.deleteUser(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('user-delete-success'));
+          this.loadData();
+          this.page = 1;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  _resetPassUser(id:string){
+    try {
+      this.userService.resetPassUser(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('user-reset_password-success'));
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
 }

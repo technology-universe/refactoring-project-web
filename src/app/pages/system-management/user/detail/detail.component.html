@@ -87,7 +87,7 @@
                                 </div>
                             </div>
                             <div class="row mb-3">
-                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-authorize' | translate}}:</p>
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-role' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="!userDetail.role; else roleUser" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                                     <ng-template #roleUser>
@@ -97,7 +97,6 @@
                                     </ng-template>
                                 </div>
                             </div>
-        
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-organization' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">

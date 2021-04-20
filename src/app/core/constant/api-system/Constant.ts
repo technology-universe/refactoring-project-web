@@ -16,4 +16,12 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
+    SM_USER_RESET_PASS: 'user/resetPassword/{user_id}',
+
+    //ROLE
+    ROLE_GET_LIST: "role",
+    //UNIT
+    UNIT_GET_LIST: "unit",
+    //POSITION
+    POSITION_GET_LIST: "position",
 }

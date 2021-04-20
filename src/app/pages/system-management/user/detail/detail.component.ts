@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { Basic } from '@core/lib/basic';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UsersModel } from '../../shared/models/user.model';
 
@@ -16,8 +15,6 @@ import { UsersModel } from '../../shared/models/user.model';
 export class DetailComponent implements OnInit {
   userId: string;
   userDetail: UsersModel = this.userService.userSample;
-  //show/hide pass
-  isShowPassword: boolean = false;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
@@ -37,7 +34,7 @@ export class DetailComponent implements OnInit {
 
   loadData(){
     try {
-      this.userService._getUserDetail(this.userId).subscribe(rs => {
+      this.userService.getUserDetail(this.userId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.userDetail = result.data;
@@ -68,15 +65,25 @@ export class DetailComponent implements OnInit {
   }
 
   submit($event){
-    console.log($event)
+    this.deleteModal.close();
+    this._deleteUser($event);
   }
 
-  togglePassword(){
-    this.isShowPassword = !this.isShowPassword;
+  _deleteUser(id: string){
+    try {
+      this.userService.deleteUser(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('user-delete-success'));
+          this.routerService.navigate(['system-management/user'], {queryParams: {}});
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
-
-  maskPassword(password: string){
-    return Basic.maskPassword(password);
-  }
-
 }
