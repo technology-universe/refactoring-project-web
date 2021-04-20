@@ -17,6 +17,7 @@ export class UserService {
   userId: string;
   
   userSample: UserDataModel = {
+    birthday: "",
     address: "",
     firstName: "",
     lastName: "",
@@ -43,7 +44,9 @@ export class UserService {
       id: ""
     }, 
     avatarUrl: "",
-    secondPhone: ""
+    phone: "",
+    secondPhone: "",
+    gender: ""
   }
 
   constructor( private http: HttpClient, private authService: AuthService) {

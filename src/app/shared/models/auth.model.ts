@@ -16,26 +16,6 @@ export class LoginSuccessDataModel {
     user: UserDataModel;
 }
 
-export class UserDataModel {
-    constructor() {
-    }
-        firstName: string;
-        lastName: string;
-        username: string;
-        email: string;
-        role: RoleModel;
-        updatedAt: string;
-        status: number;
-        statusUpdAt: string;
-        id: string;
-        createdAt: string;
-        unit: RoleModel;
-        position: RoleModel;
-        avatarUrl: string;
-        secondPhone: string;
-        address: string;
-}
-
 export class ResetPassModel {
     constructor() {
     }
@@ -50,4 +30,27 @@ export class RoleModel {
     code: string
     name: string
     id: string
+}
+
+export class UserDataModel {
+    constructor() {
+    }
+    birthday: string;
+    firstName: string;
+    lastName: string;
+    username: string;
+    email: string;
+    gender: string;
+    role: RoleModel;
+    updatedAt: string;
+    status: number;
+    statusUpdAt: string;
+    id: string;
+    createdAt: string;
+    unit: RoleModel;
+    position: RoleModel;
+    avatarUrl: string;
+    phone: string;
+    secondPhone: string;
+    address: string;
 }
