@@ -25,8 +25,7 @@ html {
     }
   
     &.btn-action{
-      height: 40px;
-      width: 25px;
+      padding: 10px 0 10px 0;
       opacity: .8;
     }
   
@@ -188,8 +187,25 @@ select.form-control {
   padding-top: .2rem;
 }
 
-// detail/create/update page
+span.title {
+  font-size: 1rem;
+  color: black;
+  font-weight: 500;
+}
 
+span.subtitle {
+  font-size: .8rem;
+  color: #aaa;
+  font-weight: normal;
+}
+
+span.content {
+  font-size: .8rem;
+  color: black;
+  font-weight: normal;
+}
+
+// detail/create/update page
 .detail-page {
 
   margin-top: 0rem;
@@ -356,6 +372,12 @@ select.form-control {
       --s: .5;
     }
   }  
+}
+
+@media screen and (min-width: 1024px) {
+  html {
+    font-size: .8rem;
+  }
 }
 
 @media screen and (min-width: 1280px) {

@@ -16,6 +16,7 @@ export class AuthGuard implements CanActivate, CanLoad {
 
   canActivate() :boolean {
     //get current user and check valid token
+    //check token if need
     if (this.authService.isLoginUser()) return true;
     else {
       this.routerService.navigate(["auth"]);

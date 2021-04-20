@@ -35,7 +35,7 @@
                 </div>
                 <div id="loginStatus"></div>
                 <div class="mt-5">
-                    <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" [disabled]='loginFormGroup.invalid || isDisabledLogin' (click)="submitLogin()">{{'auth_signin' | translate}}</button>
+                    <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" [disabled]='loginFormGroup.invalid' (click)="submitLogin()">{{'auth_signin' | translate}}</button>
                 </div>
                 <div class="my-2 d-flex justify-content-between align-items-center">
                     <a routerLink="/auth/forget-password" class="auth-link text-black">{{'auth_forget-password' | translate}}</a>
