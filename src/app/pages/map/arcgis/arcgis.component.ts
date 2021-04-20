@@ -5,6 +5,7 @@ import esriConfig from '@arcgis/core/config.js';
 import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline } from "@arcgis/core/geometry";
+import ScaleBar from '@arcgis/core/widgets/ScaleBar'
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 @Component({
@@ -87,8 +88,17 @@ export class ArcgisComponent implements OnInit, OnDestroy {
       zoom: 10,
     });
 
+    var scaleBar = new ScaleBar({
+      view: this.view,
+      unit: "dual",
+      style: "ruler"
+    });
+
     this.view.ui._removeComponents(["zoom"]);
     this.view.ui.add(["compass"], "bottom-left");
+    this.view.ui.add(scaleBar, {
+      position: "bottom-right"
+    });
     // this.addFeature();
   }
   showLayer(id) {
