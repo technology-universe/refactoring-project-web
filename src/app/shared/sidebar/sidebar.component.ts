@@ -118,7 +118,7 @@ export class SidebarComponent implements OnInit {
         child: []
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
-        routerLink: "/data-management",
+        routerLink: "/data-management/map",
         icon: "mdi-layers-outline",
         isExpand: false,
         child: []
