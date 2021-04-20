@@ -16,7 +16,6 @@ import { AdministrativeUnitService } from '../../../shared/services/administrati
     styleUrls: ['./level2.component.scss']
 })
 export class Level2Component implements OnInit {
-    condition = false
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
 
@@ -43,7 +42,6 @@ export class Level2Component implements OnInit {
     }
 
     getDistrict(code: string) {
-        this.condition = true
         this.service.getDistrictWithProviceCode(code).subscribe(data => {
             let result = data as ApiReturnModel
             if(result.code === 0){

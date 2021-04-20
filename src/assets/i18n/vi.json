@@ -228,7 +228,7 @@
     "every-month": "Hằng tháng",
 
     "province-name": "Tên tỉnh/thành phố",
-    "district-name": "Tên quận/huyện",
+    "district-name": "Tên quận / huyện",
     "ward-name": "Tên phường/xã",
     "province-code": "Mã tỉnh/thành phố",
     "district-code": "Mã quận/huyện",
@@ -236,5 +236,11 @@
     "level": "Cấp",
     "level-1": "Cấp 1",
     "level-2": "Cấp 2",
-    "level-3": "Cấp 3"
+    "level-3": "Cấp 3",
+
+    "ethnic-name": "Tên dân tộc",
+    "ethnic-code": "Mã dân tộc",
+
+    "religion-name": "Tên tôn giáo",
+    "religion-code": "Mã tôn giáo"
 }

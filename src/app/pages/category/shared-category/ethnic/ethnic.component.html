@@ -14,7 +14,20 @@
                     </div>
                 </div>
             </div>
-            
+
+            <div class="row">
+                <div class="col">
+                    <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'auto-update' |
+                        translate}}:</label>
+                    <select id="se-option" class="custom-select" style="width: 25%;">
+                        <option>{{'every-day' | translate}}</option>
+                        <option>{{'every-week' | translate}}</option>
+                        <option>{{'every-month' | translate}}</option>
+                    </select>
+                    <button class="btn btn-primary group-right-items" style="height: 100%;">
+                        {{"global_submit" | translate}}</button>
+                </div>
+            </div>
 
             <div class="row mt-4">
                 <div class="col-12">
@@ -22,58 +35,31 @@
                         <table class="table table-hover fixed-width">
                             <thead>
                                 <tr>
-                                    <th scope="col" class="text-center">ID</th>
-                                    <th scope="col" class="text-center">{{'mail-systemMail' | translate}}
+                                    <th scope="col" class="text-center" style="width: 30%;">{{'ethnic-code' | translate}}
                                     </th>
-                                    <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'global_last-updated' |
-                                        translate}}</th>
-                                    <th style="width: 15%" class="text-center">{{'global_action' |
-                                        translate}}</th>
+                                    <th scope="col" class="text-center">{{'ethnic-name' | translate}}</th>
+                                    <!-- <th scope="col" class="text-center">{{'global_last-updated' |
+                                        translate}}</th> -->
                                 </tr>
                             </thead>
-                            <!-- <tbody>
+                            <tbody>
                                 <tr
-                                    *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
-                                    <td class="text-center">{{email.id}}</td>
-                                    <td class="text-center">{{email.systemEmail}}</td>
-                                    <td class="text-center">{{email.email}}</td>
-                                    <td *ngIf="email.method === 'GET'" class="text-center"><label
-                                            class="badge badge-pill badge-success">GET</label></td>
-                                    <td *ngIf="email.method === 'POST'" class="text-center"><label
-                                            class="badge badge-pill badge-primary">POST</label></td>
-                                    <td *ngIf="email.method === 'PUT'" class="text-center"><label
-                                            class="badge badge-pill badge-warning">PUT</label></td>
-                                    <td *ngIf="email.method === 'DELETE'" class="text-center"><label
-                                            class="badge badge-pill badge-danger">DELETE</label></td>
-                                    <td class="text-center">{{email.port}}</td>
-                                    <td class="text-center">{{email.lastUpdate}}</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-action"
-                                            title="{{'global_detail' | translate}}"
-                                            (click)="detail(email.id)"><span
-                                                class="mdi mdi-eye text-success"></span></button>
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                            (click)="update(email.id)"><span
-                                                class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action"
-                                            title="{{'global_delete' | translate}}"
-                                            (click)="delete(email.id)"><span
-                                                class="mdi mdi-delete text-danger"></span></button>
-                                    </td>
+                                    *ngFor="let ethnic of listEthnic | slice: (page-1) * pageSize : page * pageSize">
+                                    <td class="text-center" style="height: 45px;">{{ethnic.code}}</td>
+                                    <td class="text-center">{{ethnic.name}}</td>
+                                    
+                                    
                                 </tr>
-                            </tbody> -->
+                            </tbody>
                         </table>
-                        <!-- <div class="mt-2" *ngIf="listMail.length == 0">
+                        <div class="mt-2" *ngIf="listEthnic.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
                         <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                            [collectionSize]="listMail.length" [boundaryLinks]="true"
+                            [collectionSize]="listEthnic.length" [boundaryLinks]="true"
                             aria-label="Default pagination"
                             class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-                            [rotate]="true" [ellipses]="false"></ngb-pagination> -->
+                            [rotate]="true" [ellipses]="false"></ngb-pagination>
                     </div>
                 </div>
             </div>

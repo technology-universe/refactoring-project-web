@@ -1,19 +1,37 @@
 <div class="card">
     <div class="card-body">
-
         <div class="row">
-            <div class="col-3">
+            <div class="col">
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'auto-update' |
+                    translate}}:</label>
+                <select id="se-option" class="custom-select" style="width: 25%;">
+                    <option>{{'every-day' | translate}}</option>
+                    <option>{{'every-week' | translate}}</option>
+                    <option>{{'every-month' | translate}}</option>
+                </select>
+                <button class="btn btn-primary group-right-items" style="height: 100%;">
+                    {{"global_submit" | translate}}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'province-name' |
+                    translate}}:</label>
+
                 <select (change)="getDistrict($event.target.value)" class="custom-select">
-                    <option value="" disabled selected>{{"province-name" | translate}}</option>
+                    <option value="" disabled selected></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
                     </option>
                 </select>
             </div>
 
-            <div class="col-3" style="padding-left: 10px;">
+            <div class="col" style="padding-left: 10px;">
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'district-name' |
+                    translate}}:</label>
+
                 <select (change)="getWard($event.target.value)" class="custom-select">
-                    <option value="" disabled selected>{{"district-name" | translate}}</option>
+                    <option value="" disabled selected></option>
                     <option *ngFor="let district of listDistrict" [value]="district.code">
                         {{district.name}}
                     </option>
@@ -21,7 +39,7 @@
             </div>
         </div>
     </div>
-    <br><br>
+    <br>
 
     <div class="table-responsive">
         <table class="table table-hover fixed-width">
@@ -33,7 +51,7 @@
                     </th>
                 </tr>
             </thead>
-            <tbody *ngIf="condition">
+            <tbody>
                 <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize">
                     <td class="text-center" style="height: 45px;">{{ward.code}}</td>
                     <td class="text-center">{{ward.name}}</td>

@@ -17,7 +17,6 @@ import { AdministrativeUnitService } from '../../../shared/services/administrati
 })
 export class Level3Component implements OnInit {
 
-    condition = false
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     listWard: WardModel[] = []
@@ -56,7 +55,6 @@ export class Level3Component implements OnInit {
     }
 
     getWard(districtCode: string) {
-        this.condition = true
         this.service.getWardWithDistrictCode(districtCode).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
