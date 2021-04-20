@@ -38,7 +38,6 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listUsers = result.data;
-          console.log(this.listUsers)
         } else {
           this.toast.error(result.message);
         }

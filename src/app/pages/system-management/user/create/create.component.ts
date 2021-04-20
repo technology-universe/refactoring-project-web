@@ -168,7 +168,6 @@ export class CreateComponent implements OnInit {
 
   submit(){
     const form = this.actionFormGroup.value;
-    console.log(form);
     if (this.isCreatePage){
       let data: CreateUserModel;
       data = {
@@ -227,7 +226,6 @@ export class CreateComponent implements OnInit {
       this.userService.getListRoles().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result)
           this.listRoles = result.data as RoleModel[];
         } else {
           this.toast.error(result.message);
@@ -244,7 +242,6 @@ export class CreateComponent implements OnInit {
       this.userService.getListPositions().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result)
           this.listPositions = result.data as RoleModel[];
         } else {
           this.toast.error(result.message);
@@ -261,7 +258,6 @@ export class CreateComponent implements OnInit {
       this.userService.getListUnits().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result)
           this.listUnits = result.data as RoleModel[];
         } else {
           this.toast.error(result.message);
