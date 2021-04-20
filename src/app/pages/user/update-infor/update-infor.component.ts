@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../shared/services/user.service';
-import { UserModel } from '../shared/models/user.model';
+import { UpdateUserModel } from '../shared/models/user.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
-
+import { UserDataModel } from  '@shared/models/auth.model';
+import { TTL } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-update-infor',
@@ -15,17 +17,22 @@ import { Validator } from '@core/lib/validator';
   styleUrls: ['./update-infor.component.scss']
 })
 export class UpdateInforComponent implements OnInit {
-  userDetail: UserModel;
+  userDetail: UserDataModel = this.userService.userSample;
   //form
   actionFormGroup: FormGroup;
 
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute) {
       this.actionFormGroup = new FormGroup({
-        name: new FormControl('', [Validators.required]),
-        mail: new FormControl('', [Validators.required, Validator.EmailValidator]),
+        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+        email: new FormControl('', [Validators.required, Validator.EmailValidator]),
         phone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
-        img_url: new FormControl('', [Validators.required]),
+        secondPhone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
+        avatarUrl: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
+        address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
+        birthday: new FormControl('', [Validators.required]),
+        gender: new FormControl('', [Validators.required]),
       });
     }
 
@@ -33,27 +40,60 @@ export class UpdateInforComponent implements OnInit {
     this.loadData();
   }
 
-  get name() {
-    return this.actionFormGroup.get('name');
+  get firstName() {
+    return this.actionFormGroup.get('firstName');
+  }
+  get lastName() {
+    return this.actionFormGroup.get('lastName');
+  }
+  get email() {
+    return this.actionFormGroup.get('email');
   }
   get phone() {
     return this.actionFormGroup.get('phone');
   }
-  get mail() {
-    return this.actionFormGroup.get('mail');
+  get secondPhone() {
+    return this.actionFormGroup.get('secondPhone');
   }
-  get img_url() {
-    return this.actionFormGroup.get('img_url');
+  get avatarUrl() {
+    return this.actionFormGroup.get('avatarUrl');
+  }
+  get address() {
+    return this.actionFormGroup.get('address');
+  }
+  get birthday() {
+    return this.actionFormGroup.get('birthday');
+  }
+  get gender() {
+    return this.actionFormGroup.get('gender');
   }
 
   loadData(){
-    this.userDetail = this.userService.getUserDetail();
-    this.actionFormGroup.setValue({
-      "name":this.userDetail.name,
-      "mail":this.userDetail.mail,
-      "phone":this.userDetail.phone,
-      "img_url":this.userDetail.img_url
-    });
+    try {
+      this.userService.getUserDetail().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.userDetail = result.data;
+          this.actionFormGroup.setValue({
+            "firstName":this.userDetail.firstName ? this.userDetail.firstName : "",
+            "lastName":this.userDetail.lastName ? this.userDetail.lastName : "",
+            "phone":this.userDetail.phone ? this.userDetail.phone : "",
+            "secondPhone":this.userDetail.secondPhone ? this.userDetail.secondPhone : "",
+            "email":this.userDetail.email ? this.userDetail.email : "",
+            "avatarUrl":this.userDetail.avatarUrl ? this.userDetail.avatarUrl : "",
+            "address":this.userDetail.address ? this.userDetail.address : "",
+            "birthday":this.userDetail.birthday ? this.userDetail.birthday : "",
+            "gender":this.userDetail.gender ? this.userDetail.gender : ""
+          });
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   back(){
@@ -62,6 +102,22 @@ export class UpdateInforComponent implements OnInit {
 
   submit(){
     const form = this.actionFormGroup.value;
-    console.log(form);
+    let data = form as UpdateUserModel;
+    try {
+      this.userService.updateUser(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("user-edit-success"));
+          CacheAll.setCookie("user_image_url", data.avatarUrl, TTL.TOKEN);
+          this.routerService.navigate(['/user'], {});
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 }

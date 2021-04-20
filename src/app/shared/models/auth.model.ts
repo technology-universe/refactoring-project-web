@@ -12,23 +12,16 @@ export class LoginModel {
 export class LoginSuccessDataModel {
     constructor() {
     }
-    accessToken: string
-    user: UserDataModel
+    accessToken: string;
+    user: UserDataModel;
 }
 
-export class UserDataModel {
+export class ResetPassModel {
     constructor() {
     }
-        firstName: string
-        lastName: string
-        username: string
-        email: string
-        role: RoleModel
-        updatedAt: string
-        status: number
-        statusUpdAt: string
-        id: string
-        createdAt: string
+    email: string;
+    newPassword: string;
+    secretCode: string;
 }
 
 export class RoleModel {
@@ -39,10 +32,25 @@ export class RoleModel {
     id: string
 }
 
-export class ResetPassModel {
+export class UserDataModel {
     constructor() {
     }
+    birthday: string;
+    firstName: string;
+    lastName: string;
+    username: string;
     email: string;
-    newPassword: string;
-    secretCode: string;
+    gender: string;
+    role: RoleModel;
+    updatedAt: string;
+    status: number;
+    statusUpdAt: string;
+    id: string;
+    createdAt: string;
+    unit: RoleModel;
+    position: RoleModel;
+    avatarUrl: string;
+    phone: string;
+    secondPhone: string;
+    address: string;
 }

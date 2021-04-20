@@ -7,6 +7,7 @@ import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
+import { NgbModule} from '@ng-bootstrap/ng-bootstrap';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { ReusedModule } from '@reused/reused.module';
     CommonModule,
     UserRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    NgbModule
   ]
 })
 export class UserModule { }
