@@ -32,7 +32,6 @@ export class Level2Component implements OnInit {
         this.service.getProvince().subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
-                // this.listDistrict = result['data']
                 this.listProvince = result['data']
             }
             else {
@@ -46,7 +45,6 @@ export class Level2Component implements OnInit {
             let result = data as ApiReturnModel
             if(result.code === 0){
                 this.listDistrict = result['data']
-                console.log(this.listDistrict)
             }
         })
     }

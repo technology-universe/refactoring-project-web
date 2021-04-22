@@ -27,7 +27,6 @@ export class Level1Component implements OnInit {
         this.getProvince()
     }
     getProvince() {
-        console.log("1")
         this.service.getProvince().subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
