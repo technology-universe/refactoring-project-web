@@ -1,0 +1,69 @@
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'auto-update' |
+                    translate}}:</label>
+                <select id="se-option" class="custom-select" style="width: 25%;">
+                    <option>{{'every-day' | translate}}</option>
+                    <option>{{'every-week' | translate}}</option>
+                    <option>{{'every-month' | translate}}</option>
+                </select>
+                <button class="btn btn-primary group-right-items" style="height: 100%;">
+                    {{"global_submit" | translate}}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'province-name' |
+                    translate}}:</label>
+
+                <select (change)="getDistrict($event.target.value)" class="custom-select">
+                    <option value="" disabled selected></option>
+                    <option *ngFor="let province of listProvince" [value]="province.code">
+                        {{province.name}}
+                    </option>
+                </select>
+            </div>
+
+            <div class="col" style="padding-left: 10px;">
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'district-name' |
+                    translate}}:</label>
+
+                <select (change)="getWard($event.target.value)" class="custom-select">
+                    <option value="" disabled selected></option>
+                    <option *ngFor="let district of listDistrict" [value]="district.code">
+                        {{district.name}}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <div class="table-responsive">
+        <table class="table table-hover fixed-width">
+            <thead>
+                <tr>
+                    <th scope="col" class="text-center" style="width: 20%;">{{'ward-code' | translate}}</th>
+                    <th scope="col" class="text-center">{{'ward-name' | translate}}</th>
+                    <th scope="col" class="text-center" style="width: 30%;">{{'level' | translate}}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize">
+                    <td class="text-center" style="height: 45px;">{{ward.code}}</td>
+                    <td class="text-center">{{ward.name}}</td>
+                    <td class="text-center">{{ward.level}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="mt-2" *ngIf="listWard.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listWard.length" [boundaryLinks]="true"
+            aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+            [rotate]="true" [ellipses]="false"></ngb-pagination>
+    </div>
+</div>

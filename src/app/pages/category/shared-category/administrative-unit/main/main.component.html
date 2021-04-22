@@ -1,0 +1,55 @@
+<div class="content-wrapper">
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <searchbox [id]='"searchPermissionId"'></searchbox>
+                            </div>
+                        </form>
+                        <button class="btn btn-primary">
+                            {{"log_system-sync" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                        <ngb-tab id="province">
+                            <ng-template ngbTabTitle>
+                                {{"level-1" | translate}}
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-level1></app-level1>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="district">
+                            <ng-template ngbTabTitle>
+                                {{"level-2" | translate}}
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-level2></app-level2>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="ward">
+                            <ng-template ngbTabTitle>
+                                {{"level-3" | translate}}
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-level3></app-level3>
+                            </ng-template>
+                        </ngb-tab>
+                        
+                    </ngb-tabset>
+                </div>   
+            </div>
+            
+        
+        
+        </div>
+    </div>
+</div>
+<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->

@@ -9,4 +9,21 @@ export const Constant = {
     SM_USER_GET_LIST: 'user',
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+
+    // ADMINISTRATIVE UNIT CATEGORY
+    PROVINCE: 'Province',
+    DISTRICT: 'District',
+    DISTRICT_OF: 'District/of/{code}',
+    WARD: 'Ward',
+    WARD_OF: 'Ward/of/{code}',
+    
+    // ETHNIC CATEGORY
+    ETH_GET_LIST: "EthnicCategory",
+    ETH_GET_BY_ID: "EthnicCategory/{id}",
+    ETH_LIST_PAGING: "EthnicCategory/listPaging",
+    
+    // RELIGION CATEGORY
+    RC_GET_LIST: "ReligionCategory",
+    RC_GET_BY_ID: "Religioncategory/{id}",
+    RC_LIST_PAGING: "ReligionCategory/listPaging"
 }
