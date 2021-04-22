@@ -1,2 +1,130 @@
-<!-- Map Div -->
-<div #mapViewNode></div>
+<div class="esri-view">
+    <div #Menu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div (dblclick)="changeShowMenu()" class="card-header d-flex justify-content-between align-items-start">
+                    <h3>
+                        <i (click)="changeShowMenu()" class="fa fa-angle-double-up closeMenuButton"
+                            aria-hidden="true"></i>
+                        Lớp bản đồ
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h4>Lớp bản đồ nền</h4>
+                        <ol class="list-group list-group-flush">
+                            <li *ngFor="let item of listBaseMap"
+                                class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold"><span><img src="{{item.icon}}" class="iconItem"></span>
+                                        {{item.name}}
+                                    </div>
+                                </div>
+                                <span class="rounded-pill">
+                                    <button class="btn btn-light fixPaddingButton"><i class="fa fa-eye"></i></button>
+                                </span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4>Lớp bản đồ chuyên đề</h4>
+                        <div class="d-flex justify-content-end">
+                            <span class="rounded-pill">
+                                <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
+                                <button class="btn btn-danger fixPaddingButton"><i
+                                        class="fa fa-minus fixPaddingButton"></i></button>
+                                <button class="btn btn-light fixPaddingButton"><i class="fa fa-refresh"></i></button>
+                            </span>
+                        </div>
+                        <ol class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">
+                                        <span><img src="assets/icon-layer/layer1.svg" class="iconItem"></span>
+                                        Tất cả lớp
+                                    </div>
+                                </div>
+                                <span class="rounded-pill">
+                                    <button class="btn btn-light fixPaddingButton" (click)="showLayer(-1)"><i
+                                            [ngClass]="{'fa fa-eye': showAll, 'mdi mdi-eye-off-outline': !showAll}"></i></button>
+                                </span>
+                            </li>
+                            <li *ngFor="let item of listLayer"
+                                class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold"><span><img src="{{item.icon}}" class="iconItem"></span>
+                                        {{item.name}}
+                                    </div>
+                                </div>
+                                <span class="rounded-pill">
+                                    <button class="btn btn-primary fixPaddingButton"><i
+                                            class="mdi mdi-plus"></i></button>
+                                    <button class="btn btn-light fixPaddingButton" (click)="showLayer(item.id)"><i
+                                            [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
+                                </span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="d-inline-flex flex-md-row-reverse flex-column-reverse editTools">
+
+        <div class="p-2 tool">
+            <button class="btn btn-danger customButton"><i class="fa fa-pencil-square-o customIcon"></i></button>
+        </div>
+
+        <div class="p-2 tool">
+            <button class="btn btn-warning customButton"><i class="fa fa-pencil customIcon"></i></button>
+        </div>
+
+        <div class="p-2 tool">
+            <button class="btn btn-success customButton"><i class="fa fa-map customIcon"></i></button>
+        </div>
+
+        <div class="p-2 tool">
+            <button class="btn btn-primary customButton"><i class="fa fa-search customIcon"></i></button>
+        </div>
+
+        <div class="p-2 tool">
+            <button (click)="changeShowMenu()" class="btn btn-light customButton"><i
+                    class="mdi mdi-layers mdi-18px customIcon"></i></button>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-end flex-column-reverse configTools">
+        <div class="p-2 distance">
+            Distance
+        </div>
+
+        <div style="padding: 0.5em;"></div>
+        <div class="p-2 tool">
+            <button class="btn btn-light customButton" (click)="setZoomMap('down')">
+                <i class="fa fa-minus customIcon"></i>
+            </button>
+        </div>
+        <div class="p-2 tool">
+            <button class="btn btn-light customButton" (click)="setZoomMap('up')">
+                <i class="fa fa-plus customIcon"></i></button>
+        </div>
+
+        <div style="padding: 0.5em;"></div>
+        <div class="p-2 tool">
+            <button class="btn btn-light customButton">
+                <i class="fa fa-info-circle customIcon" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="p-2 tool">
+            <button class="btn btn-light customButton" (click)="returnHome()">
+                <i class="fa fa-home customIcon" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="p-2 tool">
+            <button class="btn btn-light customButton" (click)="returnCenter()">
+                <i class="fa fa-map-marker customIcon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+    <div #mapViewNode></div>
+</div>

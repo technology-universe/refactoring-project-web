@@ -6,6 +6,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { Basic } from '@core/lib/basic';
 import { Validator, MustMatch } from '@core/lib/validator';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ChangePassUserModel } from '../shared/models/user.model';
 
 @Component({
   selector: 'app-update-pwd',
@@ -40,14 +42,27 @@ export class UpdatePwdComponent implements OnInit {
     this.routerService.navigate(['/user'], {});
   }
 
-  checkPassword(){
-    const form = this.actionFormGroup.value;
-    console.log(form);
-  }
-
   submit(){
     const form = this.actionFormGroup.value;
-    console.log(form);
+    let data = {
+      password: form.oldPassword,
+      newPassword: form.newPassword
+    } as ChangePassUserModel;
+    try {
+      this.userService.changePassUser(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("user-change-pass-success"));
+          this.routerService.navigate(['/user'], {})
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   toggleOldPassword(){

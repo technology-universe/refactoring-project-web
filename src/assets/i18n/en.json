@@ -119,8 +119,8 @@
 
     "administrative-unit": "Administrative Unit",
 
-    "auto-update": "Auto updated",
-    "every-day": "Every day",
-    "every-week": "Every week",
-    "every-month": "Every month"
+    "category-auto-update": "Auto updated",
+    "category-every-day": "Every day",
+    "category-every-week": "Every week",
+    "category-every-month": "Every month"
 }
