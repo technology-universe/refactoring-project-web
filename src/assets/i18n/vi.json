@@ -218,9 +218,6 @@
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
     "backup_data-quick_backup_subtitle": "Sau khi dữ liệu sao lưu thành công sẽ được lưu trữ vào đường dẫn bên dưới (có thể thay đổi tùy mục đích sử dụng)",
 
-    "category-shared_category_title": "Danh mục dùng chung",
-    "category-iat_category_title": "Danh mục công thương",
-
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào email",
     "validate-mail_invalid": "Email không hợp lệ",
@@ -259,27 +256,27 @@
     "404_sorry-desc": "Không tìm thấy trang bạn đang tìm.",
     "404_back-to-home": "Trở về trang chủ",
 
-    "administrative-unit": "Đơn vị hành chính",
-    
-    "auto-update": "Tự động cấp nhật",
-    "every-day": "Hằng ngày",
-    "every-week": "Hằng tuần",
-    "every-month": "Hằng tháng",
+    "category-shared_category_title": "Danh mục dùng chung",
+    "category-iat_category_title": "Danh mục công thương",
+    "category-administrative-unit": "Đơn vị hành chính",
+    "category-auto-update": "Tự động cập nhật",
+    "category-every-day": "Hằng ngày",
+    "category-every-week": "Hằng tuần",
+    "category-every-month": "Hằng tháng",
+    "category-province-name": "Tên tỉnh/thành phố",
+    "category-district-name": "Tên quận/huyện",
+    "category-ward-name": "Tên phường/xã",
+    "category-province-code": "Mã tỉnh/thành phố",
+    "category-district-code": "Mã quận/huyện",
+    "category-ward-code": "Mã phường/xã",
+    "category-level": "Cấp",
+    "category-level-1": "Cấp 1",
+    "category-level-2": "Cấp 2",
+    "category-level-3": "Cấp 3",
 
-    "province-name": "Tên tỉnh/thành phố",
-    "district-name": "Tên quận/huyện",
-    "ward-name": "Tên phường/xã",
-    "province-code": "Mã tỉnh/thành phố",
-    "district-code": "Mã quận/huyện",
-    "ward-code": "Mã phường/xã",
-    "level": "Cấp",
-    "level-1": "Cấp 1",
-    "level-2": "Cấp 2",
-    "level-3": "Cấp 3",
+    "category-ethnic-name": "Tên dân tộc",
+    "category-ethnic-code": "Mã dân tộc",
 
-    "ethnic-name": "Tên dân tộc",
-    "ethnic-code": "Mã dân tộc",
-
-    "religion-name": "Tên tôn giáo",
-    "religion-code": "Mã tôn giáo"
+    "category-religion-name": "Tên tôn giáo",
+    "category-religion-code": "Mã tôn giáo"
 }

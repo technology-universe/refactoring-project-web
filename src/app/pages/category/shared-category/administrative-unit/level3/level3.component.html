@@ -2,12 +2,12 @@
     <div class="card-body">
         <div class="row">
             <div class="col">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'auto-update' |
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
                     translate}}:</label>
                 <select id="se-option" class="custom-select" style="width: 25%;">
-                    <option>{{'every-day' | translate}}</option>
-                    <option>{{'every-week' | translate}}</option>
-                    <option>{{'every-month' | translate}}</option>
+                    <option>{{'category-every-day' | translate}}</option>
+                    <option>{{'category-every-week' | translate}}</option>
+                    <option>{{'category-every-month' | translate}}</option>
                 </select>
                 <button class="btn btn-primary group-right-items" style="height: 100%;">
                     {{"global_submit" | translate}}</button>
@@ -15,7 +15,7 @@
         </div>
         <div class="row">
             <div class="col">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'province-name' |
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-province-name' |
                     translate}}:</label>
 
                 <select (change)="getDistrict($event.target.value)" class="custom-select">
@@ -27,7 +27,7 @@
             </div>
 
             <div class="col" style="padding-left: 10px;">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'district-name' |
+                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-district-name' |
                     translate}}:</label>
 
                 <select (change)="getWard($event.target.value)" class="custom-select">
@@ -45,9 +45,9 @@
         <table class="table table-hover fixed-width">
             <thead>
                 <tr>
-                    <th scope="col" class="text-center" style="width: 20%;">{{'ward-code' | translate}}</th>
-                    <th scope="col" class="text-center">{{'ward-name' | translate}}</th>
-                    <th scope="col" class="text-center" style="width: 30%;">{{'level' | translate}}
+                    <th scope="col" class="text-center" style="width: 20%;">{{'category-ward-code' | translate}}</th>
+                    <th scope="col" class="text-center">{{'category-ward-name' | translate}}</th>
+                    <th scope="col" class="text-center" style="width: 30%;">{{'category-level' | translate}}
                     </th>
                 </tr>
             </thead>
