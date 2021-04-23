@@ -12,6 +12,11 @@ const routes: Routes = [
       path: '',
       component: CategoryComponent,
       children: [
+        { path: 'shared/4', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/gender-category/gender-category.module').then(m => m.GenderCategoryModule)},
+        { path: 'shared/gender', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/gender-category/gender-category.module').then(m => m.GenderCategoryModule)},
+
+        { path: 'shared/unit', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/gender-category/gender-category.module').then(m => m.GenderCategoryModule)},
+
         { path: 'shared/1', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-unit/administrative-unit.module').then(m => m.AdministrativeUnitModule)},
         
         { path: 'shared/2', canActivate: [AuthGuard], component: EthnicComponent },

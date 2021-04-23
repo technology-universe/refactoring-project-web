@@ -278,5 +278,11 @@
     "category-ethnic-code": "Mã dân tộc",
 
     "category-religion-name": "Tên tôn giáo",
-    "category-religion-code": "Mã tôn giáo"
+    "category-religion-code": "Mã tôn giáo",
+
+    "category-gender_category_title": "Danh mục giới tính",
+    "gender-category" : "Danh mục giới tính",
+    "gender-id" : "Id giới tính",
+    "gender-code" : "Mã giới tính",
+    "gender-name" : "Tên giới tính"
 }
