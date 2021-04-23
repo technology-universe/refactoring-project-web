@@ -9,7 +9,7 @@ import {Constant} from '@core/constant/api-system/Constant';
   providedIn: 'root'
 })
 export class NationalityService {
-  systemApiUrl = environment.SYSTEM_API_URL;
+  systemApiUrl = environment.MAIN_API_URL_LOCAL;
   //auth
   token: string;
   userId: string;
