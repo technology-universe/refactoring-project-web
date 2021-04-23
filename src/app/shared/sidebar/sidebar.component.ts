@@ -31,11 +31,11 @@ export class SidebarComponent implements OnInit {
         this.activeUrl = location.pathname;
       }
     })
-    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg"
   }
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
+    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg";
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -118,7 +118,7 @@ export class SidebarComponent implements OnInit {
         child: []
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
-        routerLink: "/data-management",
+        routerLink: "/data-management/map",
         icon: "mdi-layers-outline",
         isExpand: false,
         child: []

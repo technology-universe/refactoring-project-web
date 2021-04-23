@@ -2,7 +2,7 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account"></i></span> 
-            {{'nationality-category' | translate}}
+            {{'category-nationality-category' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -15,15 +15,34 @@
     <div class="card">
         <div class="card-body">
             <div class="row">
-                <div class="col-12">
-                    <div class="group-right-items row">
+                <div class="col-2">
+                    <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' | translate}}:</label>
+                </div>
+                <div class="col-4">
+                    <select id="se-option" class="custom-select">
+                        <option>{{'category-every-day' | translate}}</option>
+                        <option>{{'category-every-week' | translate}}</option>
+                        <option>{{'category-every-month' | translate}}</option>
+                    </select>
+                </div>
+
+                <div class="col-2">
+                    <button class="btn btn-primary">{{"global_submit" | translate}}</button>
+                </div>
+
+                <div class="col-2">
+                    <button class="btn btn-primary" >{{"category-nationality-sync" | translate}}</button>
+                </div>
+
+                <div class="col-2">
+                    <div class="group-right-items">
                         <form class="app-search mr-2">
                             <div class="position-relative">
                                 <input type="text" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
                                 <span class="mdi mdi-magnify"></span>
                             </div>
                         </form>
-                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        
                     </div>
                 </div>
             </div>
@@ -33,9 +52,9 @@
                         <table class="table table-hover fixed-width">
                             <thead>
                                 <tr >
-                                    <th>{{'nationality-code2' | translate}}</th>
-                                    <th>{{'nationality-code3' | translate}}</th>
-                                    <th>{{'nationality-name' | translate}}</th>
+                                    <th>{{'category-nationality-code2' | translate}}</th>
+                                    <th>{{'category-nationality-code3' | translate}}</th>
+                                    <th>{{'category-nationality-name' | translate}}</th>
                                     <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>

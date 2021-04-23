@@ -1,22 +1,98 @@
 .esri-view {
-    padding: 0;
-    margin : 0;
-    height : 100%;
-    width  : 100%;
+    position: relative;
+    padding : 0;
+    margin  : 0;
+    height  : 100%;
+    width   : 100%;
 }
 
 #mapViewNode {
-    padding: 0;
-    margin : 0;
-    height : 100%;
-    width  : 100%;
+    position: absolute;
+    padding : 0;
+    margin  : 0;
+    height  : 100%;
+    width   : 100%;
+}
+
+.menu {
+    z-index: 2;
+
+    .scrollView {
+        position  : absolute;
+        margin    : 0.1em;
+        max-height: calc(100vh - 90px);
+        max-width : 20rem;
+    }
+
+    .iconItem {
+        width : 17px;
+        height: 16px;
+    }
+
+    .fixPaddingButton {
+        padding: 0.25em;
+    }
+
+    .fixLiPadding {
+        padding-right: 0;
+    }
+
+    .closeMenuButton {
+        cursor : pointer;
+    }
+}
+
+.editTools {
+    position: absolute;
+    width   : 100%;
+    padding : 1em;
+
+    .tool {
+        z-index: 1;
+
+        .customIcon {
+            height: 1.5em;
+            width : 1.5em;
+        }
+
+        .customButton {
+            border-radius: 50%;
+        }
+    }
+}
+
+.configTools {
+    position      : absolute;
+    width         : 100%;
+    height        : 100%;
+    padding-right : 1em;
+    padding-bottom: 3em;
+
+    .tool {
+        z-index: 1;
+        padding: 0 !important;
+
+        .customIcon {
+            height: 1.5em;
+            width : 1.5em;
+        }
+
+        .customButton {
+            border-radius: 0;
+        }
+    }
+
+    .distance {
+        z-index         : 1;
+        background-color: white;
+    }
 }
 
 :host {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    font-size: 14px;
-    color: #333;
-    box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
+    font-family            : -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-size              : 14px;
+    color                  : #333;
+    box-sizing             : border-box;
+    -webkit-font-smoothing : antialiased;
     -moz-osx-font-smoothing: grayscale;
 }

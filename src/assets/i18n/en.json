@@ -115,5 +115,12 @@
 
     "404_sorry": "Sorry!",
     "404_sorry-desc": "The page you’re looking for was not found.",
-    "404_back-to-home": "Back to home"
+    "404_back-to-home": "Back to home",
+
+    "administrative-unit": "Administrative Unit",
+
+    "category-auto-update": "Auto updated",
+    "category-every-day": "Every day",
+    "category-every-week": "Every week",
+    "category-every-month": "Every month"
 }
