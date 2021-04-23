@@ -197,6 +197,14 @@
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",
+    "category-nationality_category_title": "Danh mục quốc tịch",
+
+    "nationality-category" : "Danh mục quốc tịch",
+    "nationality-id" : "Id quốc tịch",
+    "nationality-code" : "Mã quốc tịch",
+    "nationality-code2" : "Mã quốc tịch 2",
+    "nationality-code3" : "Mã quốc tịch 3",
+    "nationality-name" : "Tên quốc tịch",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào email",

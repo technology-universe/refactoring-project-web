@@ -10,6 +10,9 @@ const routes: Routes = [
       path: '',
       component: CategoryComponent,
       children: [
+        { path: 'shared/5', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/nationality-category/nationality-category.module').then(m => m.NationalityCategoryModule)},
+        { path: 'shared/nationality', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/nationality-category/nationality-category.module').then(m => m.NationalityCategoryModule)},
+        
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

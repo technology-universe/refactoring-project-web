@@ -1,0 +1,62 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account"></i></span> 
+            {{'nationality-category' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"category-shared_category_title" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"category-nationality_category_title" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <input type="text" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
+                                <span class="mdi mdi-magnify"></span>
+                            </div>
+                        </form>
+                        <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover fixed-width">
+                            <thead>
+                                <tr >
+                                    <th>{{'nationality-code2' | translate}}</th>
+                                    <th>{{'nationality-code3' | translate}}</th>
+                                    <th>{{'nationality-name' | translate}}</th>
+                                    <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody *ngIf="allNationalitys.length > 0">
+                                <tr *ngFor="let nationality of allNationalitys | slice: (page-1) * pageSize : page * pageSize">
+                                    <td>{{nationality.code2}}</td>
+                                    <td>{{nationality.code3}}</td>
+                                    <td>{{nationality.name}}</td>                                       
+                                    <td class="text-center">
+                                        <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(nationality.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody> 
+                        </table>
+                        <div class="mt-2" *ngIf="allNationalitys.length == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allNationalitys.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
