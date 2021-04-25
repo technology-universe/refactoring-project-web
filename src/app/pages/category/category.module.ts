@@ -8,12 +8,14 @@ import { ReusedModule } from '@reused/reused.module';
 import { CategoryComponent } from './category.component';
 import { SharedCategoryComponent } from './shared-category/shared-category.component';
 import { IatCategoryComponent } from './iat-category/iat-category.component';
-import {TranslateModule} from '@ngx-translate/core';
+import { TranslateModule} from '@ngx-translate/core';
 import { EthnicComponent } from './shared-category/ethnic/ethnic.component';
 import { ReligionComponent } from './shared-category/religion/religion.component';
+import { GenderComponent } from './shared-category/gender/gender.component';
+import { NationalityComponent } from './shared-category/nationality/nationality.component';
 
 @NgModule({
-  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent],
+  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent],
   imports: [
     CommonModule,
     CategoryRoutingModule,

@@ -1,24 +1,24 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { GenderService } from '../../../shared/services/gender.service';
-import { GenderModel } from '../../../shared/models/gender.model';
 import { Router } from '@angular/router';
+import { GenderService } from '../../shared/services/gender-category.service';
+import { GenderModel } from '../../shared/models/gender.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
+/* import { TranslateService } from '@ngx-translate/core'; */
 
 @Component({
-  selector: 'app-main',
-  templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+  selector: 'app-gender',
+  templateUrl: './gender.component.html',
+  styleUrls: ['./gender.component.scss']
 })
-export class MainComponent implements OnInit {
+export class GenderComponent implements OnInit {
   allGenders: GenderModel[];
   //pagination
   page: number = 1;
   pageSize: number = 10;
   
-  constructor(public unitService: GenderService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+  constructor(private router: Router, private unitService: GenderService, public toast: ToastrService/*, public translate: TranslateService */) { }
 
   ngOnInit(): void {
     this.loadData();

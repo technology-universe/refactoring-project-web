@@ -6,6 +6,8 @@ import { IatCategoryComponent } from './iat-category/iat-category.component';
 import { AuthGuard } from '@core/guard/auth.guard';
 import { EthnicComponent } from './shared-category/ethnic/ethnic.component'
 import { ReligionComponent } from './shared-category/religion/religion.component'
+import { GenderComponent } from './shared-category/gender/gender.component'
+import { NationalityComponent } from './shared-category/nationality/nationality.component'
 
 const routes: Routes = [
   {
@@ -13,15 +15,10 @@ const routes: Routes = [
       component: CategoryComponent,
       children: [
 
-        { path: 'shared/gender', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/gender-category/gender-category.module').then(m => m.GenderCategoryModule)},
-        { path: 'shared/unit', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/gender-category/gender-category.module').then(m => m.GenderCategoryModule)},
-        { path: 'shared/nationality', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/nationality-category/nationality-category.module').then(m => m.NationalityCategoryModule)},
-
-        { path: 'shared/1', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-unit/administrative-unit.module').then(m => m.AdministrativeUnitModule)},
         { path: 'shared/2', canActivate: [AuthGuard], component: EthnicComponent },
         { path: 'shared/3', canActivate: [AuthGuard], component: ReligionComponent },
-        { path: 'shared/4', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/gender-category/gender-category.module').then(m => m.GenderCategoryModule)},
-        { path: 'shared/5', canLoad: [AuthGuard], loadChildren: () => import('./shared-category/nationality-category/nationality-category.module').then(m => m.NationalityCategoryModule)},
+        { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
+        { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
         
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 

@@ -1,24 +1,23 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { NationalityService } from '../../../shared/services/nationality.service';
-import { NationalityModel } from '../../../shared/models/nationality.model';
 import { Router } from '@angular/router';
+import { NationalityService } from '../../shared/services/nationality-category.service';
+import { NationalityModel } from '../../shared/models/nationality.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+/* import { TranslateService } from '@ngx-translate/core'; */
 
 @Component({
-  selector: 'app-main',
-  templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+  selector: 'app-nationality',
+  templateUrl: './nationality.component.html',
+  styleUrls: ['./nationality.component.scss']
 })
-export class MainComponent implements OnInit {
+export class NationalityComponent implements OnInit {
   allNationalitys: NationalityModel[];
   //pagination
   page: number = 1;
   pageSize: number = 10;
 
-  constructor(public nationalityService: NationalityService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+  constructor(private router: Router, private nationalityService: NationalityService, public toast: ToastrService/*, public translate: TranslateService*/) { }
 
   ngOnInit(): void {
     this.loadData();
