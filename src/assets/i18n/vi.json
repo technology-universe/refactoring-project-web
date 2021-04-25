@@ -281,6 +281,7 @@
     "category-religion-name": "Tên tôn giáo",
     "category-religion-code": "Mã tôn giáo",
 
+
     "category-nationality_category_title": "Danh mục quốc tịch",
     "category-nationality-category" : "Danh mục quốc tịch",
     "category-nationality-sync" : "Đồng bộ",
@@ -288,5 +289,11 @@
     "category-nationality-code" : "Mã quốc tịch",
     "category-nationality-code2" : "Mã quốc tịch 2",
     "category-nationality-code3" : "Mã quốc tịch 3",
-    "category-nationality-name" : "Tên quốc tịch"
+    "category-nationality-name" : "Tên quốc tịch",
+
+    "category-gender_category_title": "Danh mục giới tính",
+    "gender-category" : "Danh mục giới tính",
+    "gender-id" : "Id giới tính",
+    "gender-code" : "Mã giới tính",
+    "gender-name" : "Tên giới tính"
 }

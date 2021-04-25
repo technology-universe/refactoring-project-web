@@ -29,4 +29,8 @@ export const Constant = {
     UNIT_GET_LIST: "unit",
     //POSITION
     POSITION_GET_LIST: "position",
+
+    //UNIT CATEGORY
+    GENDER_LIST: 'Gender',
+    GENDER_DETAIL: 'Gender/{unit_id}',
 }
