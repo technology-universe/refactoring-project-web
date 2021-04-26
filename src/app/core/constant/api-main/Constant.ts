@@ -18,12 +18,12 @@ export const Constant = {
     WARD_OF: 'Ward/of/{code}',
     
     // ETHNIC CATEGORY
-    ETH_GET_LIST: "EthnicCategory",
-    ETH_GET_BY_ID: "EthnicCategory/{id}",
-    ETH_LIST_PAGING: "EthnicCategory/listPaging",
+    ETH_GET_LIST: "Ethnic",
+    ETH_GET_BY_ID: "Ethnic/{id}",
+    ETH_LIST_PAGING: "Ethnic/listPaging",
     
     // RELIGION CATEGORY
-    RC_GET_LIST: "ReligionCategory",
-    RC_GET_BY_ID: "Religioncategory/{id}",
-    RC_LIST_PAGING: "ReligionCategory/listPaging"
+    RC_GET_LIST: "Religion",
+    RC_GET_BY_ID: "Religion/{id}",
+    RC_LIST_PAGING: "Religion/listPaging"
 }

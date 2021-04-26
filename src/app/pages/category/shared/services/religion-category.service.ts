@@ -13,7 +13,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class ReligionService {
-    systemApiUrl = environment.MAIN_API_URL_LOCAL;
+    systemApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
