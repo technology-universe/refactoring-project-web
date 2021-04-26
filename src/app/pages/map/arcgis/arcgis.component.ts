@@ -6,21 +6,61 @@ import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline } from "@arcgis/core/geometry";
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
-
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 @Component({
   selector: 'app-arcgis',
   templateUrl: './arcgis.component.html',
   styleUrls: ['./arcgis.component.scss']
 })
 export class ArcgisComponent implements OnInit, OnDestroy {
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
   private view: any = null;
-  map: any;
+  private map: any;
 
+  listBaseMap = [
+    {
+      name: "Bản đồ nền đường phố",
+      icon: "assets/icon-layer/road-map.svg"
+    },
+    {
+      name: "Bản đồ nền vệ tinh",
+      icon: "assets/icon-layer/base-map.svg"
+    }
+  ]
+  listLayer = [
+    {
+      name: "Khu công nghiệp",
+      icon: "assets/icon-layer/khu_cong_nghiep.svg",
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+    },
+    {
+      name: "Cụm công nghiệp",
+      icon: "assets/icon-layer/cum_cong_nghiep.svg",
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+    },
+    {
+      name: "Chợ",
+      icon: "assets/icon-layer/cho.svg",
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+    },
+    {
+      name: "Cơ sở sản xuất nhỏ lẻ",
+      icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+    }
+  ]
+  listLayerIdShow = {}
+  showAll = false
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
+  @ViewChild('Menu', { static: true }) private menu: ElementRef;
 
-  constructor() { 
+  constructor() {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
+    for(let id in this.listLayer){
+      this.listLayer[id]["id"] = id;
+      this.listLayer[id]["show"] = false
+    }
   }
 
   ngOnInit(): any {
@@ -33,7 +73,7 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     }
   }
 
-  initMap(){
+  initMap() {
     const container = this.mapViewEl.nativeElement;
 
     this.map = new Map({
@@ -47,14 +87,47 @@ export class ArcgisComponent implements OnInit, OnDestroy {
       zoom: 10,
     });
 
-    this.view.ui._removeComponents(["attribution"]);
-
-    this.addFeature(this.map)
+    this.view.ui._removeComponents(["zoom"]);
+    this.view.ui.add(["compass"], "bottom-left");
+    // this.addFeature();
   }
-  
-  addFeature(map) {
-    // const graphicsLayer = new GraphicsLayer();
+  showLayer(id) {
+    if (id === -1) {
+      this.showAll = !this.showAll;
+      if (!this.showAll) {
+        for (let item in this.listLayerIdShow) {
+          this.map.remove(this.listLayerIdShow[item])
+          delete this.listLayerIdShow[item]
+          this.listLayer[item]["show"] = false
+        }
+      } else {
+        for (let item in this.listLayer) {
+          this.listLayer[item]["show"] = true
+          this.addFeature(item)
+        }
+      }
+      return
+    }
+
+    let flag = id in this.listLayerIdShow
+    if (flag) {
+      this.map.remove(this.listLayerIdShow[id])
+      delete this.listLayerIdShow[id]
+      this.listLayer[id]["show"] = false
+    } else {
+      this.listLayer[id]["show"] = true
+      this.addFeature(id)
+    }
     
+    if(Object.keys(this.listLayerIdShow).length === 0){
+      this.showAll = false
+    } else if (Object.keys(this.listLayerIdShow).length === this.listLayer.length){
+      this.showAll = true
+    }
+  }
+  addFeature(id) {
+    // const graphicsLayer = new GraphicsLayer();
+
     // const point = new Point({ 
     //   longitude: 106.66900634765626,
     //   latitude: 11.168971058888856
@@ -75,10 +148,40 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     // });
     // graphicsLayer.add(pointGraphic);
     // map.add(graphicsLayer);
-    var layer = new MapImageLayer({
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+    // this.view.ui.add(["attribution", "zoom"], "bottom-right");
+    if(id in this.listLayerIdShow) {
+      return
+    }
+    let layer = new MapImageLayer({
+      url: this.listLayer[id]["url"]
     });
-    map.add(layer);
+    this.listLayerIdShow[id] = layer
+    this.map.add(layer);
   }
-
+  returnCenter() {
+    this.view.goTo({
+      center: [106.66900634765626, 11.168971058888856]
+    })
+  }
+  returnHome() {
+    this.view.goTo({
+      center: [106.66900634765626, 11.168971058888856],
+      zoom: 10,
+      rotation: 0
+    })
+  }
+  setZoomMap(unit) {
+    if (unit === "up") {
+      this.view.zoom = this.view.zoom + 1;
+    } else if (unit === "down") {
+      this.view.zoom = this.view.zoom - 1;
+    }
+  }
+  changeShowMenu(){
+    if(this.menu.nativeElement.style.zIndex == 2){
+      this.menu.nativeElement.style.zIndex = 0
+    } else {
+      this.menu.nativeElement.style.zIndex = 2
+    }
+  }
 }

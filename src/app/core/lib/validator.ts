@@ -28,6 +28,19 @@ export class Validator{
       else return null;
   };
 
+  public static TextValidator: ValidatorFn = (control: AbstractControl) => {
+      
+    let text = control.value;
+    let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ\s;,.\/\-_'\()]+$/);
+    let valid =  pattern.test(text);
+    if (!valid) {
+      return  {
+        'invalidText': { value: 'Invalid text' }
+      }
+    }
+    else return null;
+  };
+
   public static LowcaseValidator: ValidatorFn = (control: AbstractControl) => {
       let char = control.value;
       let pattern = new RegExp(/^[a-z]+$/);
@@ -115,15 +128,15 @@ export class Validator{
 
   public static Username: ValidatorFn = (control: AbstractControl) => {
     let char = control.value;
-    if (char.length > 50) {
+    if (char.length > 30) {
       return  {
-        'invalidMaxLength': { value: 'MaxLength is 50' }
+        'invalidMaxLength': { value: 'MaxLength is 30' }
       }
     }
 
-    if (char.length < 6) {
+    if (char.length < 3) {
       return  {
-        'invalidMinLength': { value: 'MinLength is 6' }
+        'invalidMinLength': { value: 'MinLength is 3' }
       }
     }
 
