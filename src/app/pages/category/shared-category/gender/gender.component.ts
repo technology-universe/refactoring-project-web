@@ -13,7 +13,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./gender.component.scss']
 })
 export class GenderComponent implements OnInit {
-  allGenders: GenderModel[];
+  allGenders: GenderModel[] = [];
   //pagination
   page: number = 1;
   pageSize: number = 10;

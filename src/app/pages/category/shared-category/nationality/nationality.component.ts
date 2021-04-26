@@ -12,7 +12,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./nationality.component.scss']
 })
 export class NationalityComponent implements OnInit {
-  allNationalitys: NationalityModel[];
+  allNationalitys: NationalityModel[] = [];
   //pagination
   page: number = 1;
   pageSize: number = 10;

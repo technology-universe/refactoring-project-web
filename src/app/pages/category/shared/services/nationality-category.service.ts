@@ -3,7 +3,7 @@ import {NationalityModel} from '../models/nationality.model';
 import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {CacheAll } from '@core/lib/cache';
-import {Constant} from '@core/constant/api-system/Constant';
+import {Constant} from '@core/constant/api-main/Constant';
 
 @Injectable({
   providedIn: 'root'

@@ -16,10 +16,6 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
 
-    //UNIT CATEGORY
-    NATINALITY_LIST: 'nationality',
-    NATINALITY_DETAIL: 'nationality/{unit_id}',
-
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
     SM_USER_RESET_PASS: 'user/resetPassword/{user_id}',
 
@@ -30,7 +26,4 @@ export const Constant = {
     //POSITION
     POSITION_GET_LIST: "position",
 
-    //UNIT CATEGORY
-    GENDER_LIST: 'Gender',
-    GENDER_DETAIL: 'Gender/{unit_id}',
 }
