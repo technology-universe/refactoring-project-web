@@ -53,8 +53,10 @@ export class ArcgisComponent implements OnInit, OnDestroy {
   listLayerIdShow = {}
   showAll = false
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
-  @ViewChild('Menu', { static: true }) private menu: ElementRef;
-
+  @ViewChild('layerMenu', { static: true }) private layerMenu: ElementRef;
+  @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
+  @ViewChild('searchRoadMenu', { static: true }) private searchRoadMenu: ElementRef;
+  curMenu = ""
   constructor() {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
@@ -187,11 +189,33 @@ export class ArcgisComponent implements OnInit, OnDestroy {
       this.view.zoom = this.view.zoom - 1;
     }
   }
-  changeShowMenu(){
-    if(this.menu.nativeElement.style.zIndex == 2){
-      this.menu.nativeElement.style.zIndex = 0
-    } else {
-      this.menu.nativeElement.style.zIndex = 2
+  changeShowMenu(id){
+    let listMenu = {
+      "layer": (value) => {
+        this.layerMenu.nativeElement.style.display = value
+      },
+      "search": (value) => {
+        this.searchMenu.nativeElement.style.display = value
+      },
+      "road": (value) => {
+        this.searchRoadMenu.nativeElement.style.display = value
+      }
     }
+    if(this.curMenu === ""){
+      this.curMenu = id
+      listMenu[this.curMenu]('block')
+    } else if(this.curMenu === id){
+      listMenu[id]('none')
+      this.curMenu = ""
+    } else {
+      listMenu[this.curMenu]('none')
+      listMenu[id]('block')
+      this.curMenu = id
+    }
+    // if(this.layerMenu.nativeElement.style.zIndex == 2){
+    //   this.layerMenu.nativeElement.style.zIndex = 0
+    // } else {
+    //   this.layerMenu.nativeElement.style.zIndex = 2
+    // }
   }
 }
