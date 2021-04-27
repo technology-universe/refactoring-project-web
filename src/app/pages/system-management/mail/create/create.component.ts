@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute, NavigationEnd } from '@angular/router'
-import { FormControl, FormGroup, Validators } from '@angular/forms'
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { EmailDetail } from '../../shared/models/mail.model';
+import { MailService } from '../../shared/services/mail.service';
 
-import { Validator } from '@core/lib/validator'
-
-import { EmailDetail } from '../../shared/models/email.model'
-import { MailService } from '../../shared/services/mail.service'
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -60,7 +59,7 @@ export class CreateComponent implements OnInit {
     else this.createNewEmailAccount = false;
   }
   loadData() {
-    this.emailInfo = this.mailSer.getMailDetail(this.idEmail);
+    //this.emailInfo = this.mailSer.getMailDetail(this.idEmail);
     this.actionFormGroup.setValue({
       "systemEmail": this.emailInfo.systemEmail,
       "email": this.emailInfo.email,

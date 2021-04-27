@@ -1,10 +1,7 @@
 import { Injectable } from '@angular/core';
-import { UserModel } from '../models/user.model';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
-import { ApiReturnModel } from '@shared/models/global.model';
-import { UserDataModel } from '@shared/models/auth.model';
 import { CacheAll } from '@core/lib/cache';
 import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
 
@@ -49,7 +46,7 @@ export class UserService {
   }
 
   //truyền thêm token xác thực khi gọi api ở comp
-  constructor( private http: HttpClient) {
+  constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
   }
 

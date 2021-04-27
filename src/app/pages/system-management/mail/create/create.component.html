@@ -6,8 +6,8 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{'mail-title' | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{'sidebar-menu-system_management_mail' | translate}}</a></li>
                 <li *ngIf="createNewEmailAccount" class="breadcrumb-item active">{{'global_create' | translate}}</li>
                 <li *ngIf="!createNewEmailAccount" class="breadcrumb-item active">{{'global_update' | translate}}</li>
             </ol>
@@ -65,7 +65,7 @@
                             <label for="method" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-method' | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <select formControlName="method" class="form-control custom-select" name="method">
-                                    <option class="title" value="">{{'mail-select_method' | translate}}</option>
+                                    <option class="title" value="">{{'mail-select_protocol' | translate}}</option>
                                     <option value="GET">GET</option>
                                     <option value="POST">POST</option>
                                     <option value="PUT">PUT</option>

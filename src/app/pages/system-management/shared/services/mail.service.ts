@@ -1,53 +1,70 @@
 import { Injectable } from '@angular/core';
-import { Email } from '../models/email.model';
-import {Constant} from '@core/constant/api-system/Constant';
+import { environment } from '@env/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Constant } from '@core/constant/api-system/Constant';
+import { CacheAll } from '@core/lib/cache';
+import { MailModel, MailSystemProtocolModel } from '../models/mail.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MailService {
-  sample:Email = {
-    id: "1",
-    systemEmail: "meme",
-    email:"go@gmail.com",
-    method: "get",
-    lastUpdate: "20/10/2020",
-    port: 4200
-  }
-  listMail = []
-  constructor() { 
-    for(let i = 0; i < 1000; i++){
-      let curMethod: string;
-      switch(i%4){
-        case 1: 
-          curMethod = 'GET'
-          break
-        case 2:
-          curMethod = 'POST'
-          break
-        case 3:
-          curMethod = 'PUT'
-          break
-        default:
-          curMethod = 'DELETE'
-      }
-      this.listMail.push({
-        id: `${i}`,
-        systemEmail: "meme" + i,
-        email:"go@gmail.com",
-        method: curMethod,
-        lastUpdate: "20/10/2020",
-        port: 4200
-      })
-    }
+  //auth
+  systemApiUrl = environment.SYSTEM_API_URL;
+  token: string;
+  
+  sampleMail: MailModel = {
+    address: "", 
+    host: "", 
+    port: 0, 
+    updatedAt: "", 
+    status: 0, 
+    statusUpdAt: "", 
+    id: "", 
+    createdAt: ""
   }
 
-  getListMail() {
-    return this.listMail
+  systemMailProtocol: MailSystemProtocolModel[] = [
+    {
+      id: "smtp",
+      name: "SMTP"
+    },{
+      id: "pop",
+      name: "POP"
+    },{
+      id: "imap",
+      name: "IMAP"
+    }
+  ];
+
+  constructor(private http: HttpClient) { 
+    this.token = CacheAll.getCookie("token");
   }
-  getMailDetail(id: number) {
-    let result = this.listMail[(id)]
-    result["createDate"] = "01/01/1900"
-    return result
+  //////////////////////////////////////
+  getListMails(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_GET_LIST);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getMailDetail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_DETAIL).replace("{id}", id);
+    return this.http.get(url, {headers: headers});
+  }
+
+  checkMailProtocol(host: string){
+    if (host.includes('smtp.')) return 'SMTP';
+    else if (host.includes('pop.')) return 'POP';
+    else if (host.includes('imap.')) return 'IMAP';
+    else return 'non';
   }
 }
