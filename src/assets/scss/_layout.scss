@@ -374,27 +374,33 @@ span.content {
   }  
 }
 
+@media screen and (max-width: 1024px) {
+  html {
+    font-size: .9rem;
+  }
+}
+
 @media screen and (min-width: 1024px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
 @media screen and (min-width: 1280px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
 @media screen and (min-width: 1366px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
 @media screen and (min-width: 1440px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
