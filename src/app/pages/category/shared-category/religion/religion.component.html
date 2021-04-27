@@ -33,11 +33,11 @@
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
-                            <th scope="col" class="text-center" style="width: 30%;">{{'category-religion-code' | translate}}
+                            <th scope="col" class="text-center">{{'category-religion-code' | translate}}
                             </th>
-                            <th scope="col" class="text-center">{{'category-religion-name' | translate}}</th>
-                            <!-- <th scope="col" class="text-center">{{'global_last-updated' |
-                                translate}}</th> -->
+                            <th>{{'category-religion-name' | translate}}</th>
+                            <th scope="col" class="text-center">{{'sync-date' |
+                                translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -45,6 +45,7 @@
                             *ngFor="let religion of listReligion | slice: (page-1) * pageSize : page * pageSize">
                             <td class="text-center" style="height: 45px;">{{religion.code}}</td>
                             <td>{{religion.name}}</td>
+                            <td class="text-center"></td>
                         </tr>
                     </tbody>
                 </table>

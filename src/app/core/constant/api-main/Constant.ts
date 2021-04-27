@@ -25,5 +25,13 @@ export const Constant = {
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion",
     RC_GET_BY_ID: "Religion/{id}",
-    RC_LIST_PAGING: "Religion/listPaging"
+    RC_LIST_PAGING: "Religion/listPaging",
+
+    // ECONOMIC CATEGORY
+    EC_GET_LIST: "Economic",
+    EC_CREATE: "Economic",
+    EC_UPDATE: "Economic/{id}",
+    EC_DELETE: "Economic/{id}",
+    EC_GET_BY_ID: "Economic/{id}",
+    EC_LIST_PAGING: "Economic/listPaging"
 }

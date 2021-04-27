@@ -278,5 +278,17 @@
     "category-ethnic-code": "Mã dân tộc",
 
     "category-religion-name": "Tên tôn giáo",
-    "category-religion-code": "Mã tôn giáo"
+    "category-religion-code": "Mã tôn giáo",
+
+    "category-economic-name": "Tên ngành kinh tế",
+    "category-economic-create": "Tạo mới ngành kinh tế",
+    "category-economic-update": "Cập nhật ngành kinh tế",
+    "category-economic-confirmdelete_title": "Chắc chắn xóa ngành kinh tế?",
+    "category-economic-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành kinh tế này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+
+    "create-success": "Tạo mới thành công",
+    "update-success": "Cập nhật thành công",
+    "delete-success": "Xóa thành công",
+    "sync-date": "Thời gian đồng bộ",
+    "hide-show": "Ẩn/Hiện"
 }

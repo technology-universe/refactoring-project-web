@@ -33,11 +33,11 @@
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
-                            <th scope="col" class="text-center" style="width: 30%;">{{'category-ethnic-code' | translate}}
+                            <th scope="col" class="text-center">{{'category-ethnic-code' | translate}}
                             </th>
                             <th scope="col" class="text-center">{{'category-ethnic-name' | translate}}</th>
-                            <!-- <th scope="col" class="text-center">{{'global_last-updated' |
-                                translate}}</th> -->
+                            <th scope="col" class="text-center">{{'sync-date' |
+                                translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -45,8 +45,7 @@
                             *ngFor="let ethnic of listEthnic | slice: (page-1) * pageSize : page * pageSize">
                             <td class="text-center" style="height: 45px;">{{ethnic.code}}</td>
                             <td class="text-center">{{ethnic.name}}</td>
-                            
-                            
+                            <td class="text-center"></td>
                         </tr>
                     </tbody>
                 </table>
@@ -62,4 +61,3 @@
         </div>
     </div>
 </div>
-<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->

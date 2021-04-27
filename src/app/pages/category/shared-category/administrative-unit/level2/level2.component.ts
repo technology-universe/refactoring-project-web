@@ -46,6 +46,9 @@ export class Level2Component implements OnInit {
             if(result.code === 0){
                 this.listDistrict = result['data']
             }
+            else {
+                this.toast.error(result.message);
+            }
         })
     }
 
