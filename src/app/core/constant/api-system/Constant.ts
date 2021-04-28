@@ -24,7 +24,7 @@ export const Constant = {
     SM_MAIL_DETAIL: 'emailConfig/{id}',
     SM_MAIL_GET_LIST: 'emailConfig',
     SM_MAIL_LIST_PAGING: 'emailConfig/listPaging',
-    SM_MAIL_ACTIVE: 'emailConfig/select/{id}',
+    SM_MAIL_ACTIVATE: 'emailConfig/select/{id}',
 
     //ROLE
     ROLE_GET_LIST: "role",

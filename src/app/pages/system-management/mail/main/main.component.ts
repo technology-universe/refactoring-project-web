@@ -72,4 +72,26 @@ export class MainComponent implements OnInit {
   checkMailProtocol(host: string){
     return this.mailService.checkMailProtocol(host);
   }
+
+  renameHost(host: string){
+    return this.mailService.renameHost(host);
+  }
+
+  activateMail(mailId: string){
+    try {
+      this.mailService.activateMail(mailId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("mail-active_config_success"));
+          this.loadData();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 }

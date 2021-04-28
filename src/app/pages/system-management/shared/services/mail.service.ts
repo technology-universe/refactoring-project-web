@@ -61,10 +61,25 @@ export class MailService {
     return this.http.get(url, {headers: headers});
   }
 
+  activateMail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_ACTIVATE).replace("{id}", id);
+    return this.http.get(url, {headers: headers});
+  }
+
   checkMailProtocol(host: string){
     if (host.includes('smtp.')) return 'SMTP';
     else if (host.includes('pop.')) return 'POP';
     else if (host.includes('imap.')) return 'IMAP';
     else return 'non';
+  }
+
+  renameHost(host: string){
+    let newHost = host.replace('smtp.','').replace('pop.','').replace('imap.','');
+    return newHost;
   }
 }

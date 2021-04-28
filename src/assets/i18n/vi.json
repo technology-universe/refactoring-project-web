@@ -179,6 +179,8 @@
     "mail-confirmdelete_title": "Chắc chắn xóa hệ thống mail?",
     "mail-confirmdelete_subtitle": "Sau khi xóa thành công, cấu hình này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "mail-select_protocol": "-- Chọn giao thức truyền --",
+    "mail-active_config": "Cấu hình hoạt động",
+    "mail-active_config_success": "Cấu hình hoạt động thành công",
 
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",

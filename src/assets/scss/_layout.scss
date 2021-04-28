@@ -163,11 +163,11 @@ select.form-control {
 
 //cursor
 .cursor-pointer {
-  cursor: pointer;
+  cursor: pointer!important;
 }
 
 .cursor-disabled {
-  cursor: not-allowed;
+  cursor: not-allowed!important;
 }
 
 //status

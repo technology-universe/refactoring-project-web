@@ -45,7 +45,7 @@
                                 <tr *ngFor="let email of listMails | slice: (page-1) * pageSize : page * pageSize">
                                     <td *ngIf="email.address">{{email.address}}</td>
                                     <td *ngIf="!email.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <td *ngIf="email.host">{{email.host}}</td>
+                                    <td *ngIf="email.host">{{renameHost(email.host)}}</td>
                                     <td *ngIf="!email.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                     <td *ngIf="email.port" class="text-center">{{email.port}}</td>
                                     <td *ngIf="!email.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
@@ -56,10 +56,17 @@
                                     <td *ngIf="email.status === 1" class="text-center"><label class="badge badge-pill badge-success">{{'global_status-active' | translate}}</label></td>
                                     <td *ngIf="email.status === 0" class="text-center"><label class="badge badge-pill badge-danger">{{'global_status-inactive' | translate}}</label></td>
                                     <td>{{email.updatedAt}}</td>
-                                    <td class="text-center">
+                                    <td class="text-center" ngbDropdown display="static">
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(email.id)"><span class="mdi mdi-eye text-success"></span></button>
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(email.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(email.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
+                                        <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
+                                            <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
+                                                <i class="mdi mdi-email-check-outline mr-2 text-success"></i>
+                                                {{'mail-active_config' | translate}}
+                                            </a>
+                                        </div>  
                                     </td>
                                 </tr>
                             </tbody>
