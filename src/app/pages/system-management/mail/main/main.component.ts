@@ -94,4 +94,8 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  changePass(mailId: string){
+    this.routerService.navigate(['system-management/mail/change-password', mailId], {queryParams: {}});
+  }
 }

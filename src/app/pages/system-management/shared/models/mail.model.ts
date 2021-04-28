@@ -19,7 +19,24 @@ export class MailModel {
     createdAt: string;
 }
 
+export class UpdateMailModel {
+    address: string;
+    host: string;
+    port: number;
+}
+
+export class CreateMailModel {
+    address: string;
+    password: string;
+    host: string;
+    port: number;
+}
+
 export class MailSystemProtocolModel {
     id: string;
     name: string;
+}
+
+export class ChangePasswordMailModel {
+    password: string;
 }

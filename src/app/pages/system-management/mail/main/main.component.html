@@ -63,8 +63,12 @@
                                         <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                         <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                             <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
-                                                <i class="mdi mdi-email-check-outline mr-2 text-success"></i>
+                                                <i class="mdi mdi-play mr-2 text-success"></i>
                                                 {{'mail-active_config' | translate}}
+                                            </a>
+                                            <a class="dropdown-item" (click)="changePass(email.id)">
+                                                <i class="mdi mdi-sync mr-2 text-warning"></i>
+                                                {{'mail-change_pass' | translate}}
                                             </a>
                                         </div>  
                                     </td>
@@ -77,7 +81,7 @@
                         <ngb-pagination 
                             [(page)]="page" 
                             [pageSize]="pageSize" [collectionSize]="listMails.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                            aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end">
+                            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                         </ngb-pagination>
                     </div>
                 </div>

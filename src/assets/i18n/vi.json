@@ -181,6 +181,10 @@
     "mail-select_protocol": "-- Chọn giao thức truyền --",
     "mail-active_config": "Cấu hình hoạt động",
     "mail-active_config_success": "Cấu hình hoạt động thành công",
+    "mail-change_pass": "Đổi mật khẩu",
+    "mail-change_pass_title": "Đổi mật khẩu hệ thống mail",
+    "mail-change_pass_content": "Lưu ý: Mật khẩu mới phải đồng nhất với mật khẩu đăng nhập vào tài khoản mail ứng với hệ thống mail để đảm bảo hoạt động của hệ thống mail",
+    "mail-change_pass_success": "Đổi mật khẩu thành công",
 
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",

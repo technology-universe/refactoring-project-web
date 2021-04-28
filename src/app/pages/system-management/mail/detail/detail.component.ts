@@ -71,9 +71,9 @@ export class DetailComponent implements OnInit {
     return this.mailService.checkMailProtocol(host);
   }
 
-  activateMail(mailId: string){
+  activateMail(){
     try {
-      this.mailService.activateMail(mailId).subscribe(rs => {
+      this.mailService.activateMail(this.mailId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("mail-active_config_success"));
@@ -87,5 +87,9 @@ export class DetailComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  changePass(){
+    this.router.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
   }
 }

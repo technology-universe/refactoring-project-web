@@ -17,6 +17,14 @@
             <div class="detail-page">
                 <div class="title">
                     <span>{{'mail-detail' | translate}}</span>
+                    <div class="group-right-items d-none d-md-block">
+                        <button class="btn btn-outline-success btn-rounded p-2 ml-2" *ngIf="mailDetail.status === 0" (click)="activateMail()"><span class="mdi mdi-play"></span> {{"mail-active_config" | translate}}</button>
+                        <button class="btn btn-outline-warning btn-rounded p-2 ml-2" (click)="changePass()"><span class="mdi mdi-sync"></span> {{"mail-change_pass" | translate}}</button>
+                    </div>
+                    <div class="group-right-items d-md-none">
+                        <button class="btn btn-outline-success p-2 ml-2" *ngIf="mailDetail.status === 0" (click)="activateMail()" title="{{'mail-active_config' | translate}}"><span class="mdi mdi-play"></span></button>
+                        <button class="btn btn-outline-warning p-2 ml-2" (click)="changePass()" title="{{'mail-change_pass' | translate}}"><span class="mdi mdi-sync"></span></button>
+                    </div>
                 </div>
                 <div class="pr-5 pl-5">
                     <div class="row mb-3">
@@ -70,9 +78,8 @@
                     </div>
                     <div class="row mt-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold"></p>
-                        <div class="col-lg-9 col-md-8">
-                            <button class="btn btn-success p-2" *ngIf="mailDetail.status === 0" (click)="activateMail(mailDetail.id)"><span class="mdi mdi-play"></span> {{'mail-active_config' | translate}}</button>
-                            <button class="btn btn-primary p-2 ml-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
+                        <div class="col-lg-9 col-md-8" ngbDropdown display="static">
+                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
                             <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
                         </div>
                     </div>

@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
-import { MailModel, MailSystemProtocolModel } from '../models/mail.model';
+import { MailModel, MailSystemProtocolModel, ChangePasswordMailModel, UpdateMailModel, CreateMailModel } from '../models/mail.model';
 
 @Injectable({
   providedIn: 'root'
@@ -71,6 +71,37 @@ export class MailService {
     return this.http.get(url, {headers: headers});
   }
 
+  changePasswordMail(id: string, data: ChangePasswordMailModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_UPDATE).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  updateMail(id: string, data: UpdateMailModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_UPDATE).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  createMail(id: string, data: CreateMailModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_UPDATE).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  //check and replace data
   checkMailProtocol(host: string){
     if (host.includes('smtp.')) return 'SMTP';
     else if (host.includes('pop.')) return 'POP';

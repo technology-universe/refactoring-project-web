@@ -72,7 +72,7 @@
                                                 <i class="mdi mdi-account-check-outline mr-2 text-success"></i>
                                                 {{'user-unlock' | translate}}
                                             </a>
-                                            <a class="dropdown-item"(click)="resetPassword(user.id)">
+                                            <a class="dropdown-item" (click)="resetPassword(user.id)">
                                                 <i class="mdi mdi-lock-reset mr-2 text-primary"></i>
                                                 {{'user-reset_password' | translate}}
                                             </a>
@@ -84,7 +84,7 @@
                         <div class="mt-2" *ngIf="listUsers.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listUsers.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listUsers.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                     </div>
                 </div>
             </div>
