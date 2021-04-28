@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild,  } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { Router } from '@angular/router';
 import { MailService } from '../../shared/services/mail.service';
 import { ToastrService } from 'ngx-toastr';
@@ -19,6 +20,7 @@ export class MainComponent implements OnInit {
   pageSize: number = 10;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(NotifyModalComponent) notifyModal;
   title: string;
   subTitle: string;
   modalType: string;
@@ -58,15 +60,37 @@ export class MainComponent implements OnInit {
     this.router.navigate(['system-management/mail/update', id], {queryParams: {}});
   }
 
-  delete(id: string): void {
-    this.title = "mail-confirmdelete_title";
-    this.subTitle = "mail-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
+  delete(mail: MailModel): void {
+    if (mail.status === 1) {
+      this.title = "mail-notedelete_title";
+      this.subTitle = "mail-notedelete_subtitle";
+      this.modalType = "warning";
+      this.notifyModal.open();
+    } else {
+      this.title = "mail-confirmdelete_title";
+      this.subTitle = "mail-confirmdelete_subtitle";
+      this.modalType = "delete";
+      this.deleteModal.open(mail.id);
+    }
   }
 
   submit(event) {
-    console.log(event)
+    this.deleteModal.close();
+    try {
+      this.mailService.deleteMail(event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.loadData();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   checkMailProtocol(host: string){

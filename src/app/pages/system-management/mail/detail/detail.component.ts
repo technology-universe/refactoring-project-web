@@ -20,7 +20,7 @@ export class DetailComponent implements OnInit {
 
   mailId: string;
   mailDetail: MailModel = this.mailService.sampleMail;
-  constructor(private mailService: MailService, private router: Router, private routerService: Router, public toast: ToastrService, public translate: TranslateService, private activatedRoute: ActivatedRoute) {
+  constructor(private mailService: MailService, private routerService: Router, public toast: ToastrService, public translate: TranslateService, private activatedRoute: ActivatedRoute) {
     this.activatedRoute.params.subscribe(params => {
       this.mailId = params.id;
     })
@@ -56,15 +56,30 @@ export class DetailComponent implements OnInit {
   }
 
   edit() {
-    this.router.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
   }
 
   submit(event) {
-    console.log(event)
+    this.deleteModal.close();
+    try {
+      this.mailService.deleteMail(event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.back();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   back() {
-    this.router.navigate(['system-management/mail'], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail'], {queryParams: {}});
   }
 
   checkMailProtocol(host: string){
@@ -90,6 +105,6 @@ export class DetailComponent implements OnInit {
   }
 
   changePass(){
-    this.router.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
   }
 }

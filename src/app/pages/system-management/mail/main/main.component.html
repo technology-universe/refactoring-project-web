@@ -59,7 +59,7 @@
                                     <td class="text-center" ngbDropdown display="static">
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(email.id)"><span class="mdi mdi-eye text-success"></span></button>
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(email.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(email.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(email)"><span class="mdi mdi-delete text-danger"></span></button>
                                         <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                         <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                             <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
@@ -90,3 +90,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<notify-modal [title]="title" [content]="subTitle" [type]="modalType"></notify-modal>

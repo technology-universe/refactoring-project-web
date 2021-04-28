@@ -32,6 +32,9 @@ export class MailService {
       id: "pop",
       name: "POP"
     },{
+      id: "pop3",
+      name: "POP3"
+    },{
       id: "imap",
       name: "IMAP"
     }
@@ -91,14 +94,24 @@ export class MailService {
     return this.http.put(url, data, {headers: headers});
   }
 
-  createMail(id: string, data: CreateMailModel){
+  createMail(data: CreateMailModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.SM_MAIL_UPDATE).replace("{id}", id);
-    return this.http.put(url, data, {headers: headers});
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_CREATE);
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  deleteMail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_DELETE).replace("{id}", id);
+    return this.http.delete(url, {headers: headers});
   }
 
   //check and replace data
@@ -107,6 +120,13 @@ export class MailService {
     else if (host.includes('pop.')) return 'POP';
     else if (host.includes('imap.')) return 'IMAP';
     else return 'non';
+  }
+
+  renameProtocol(host: string){
+    if (host.includes('smtp.')) return 'smtp';
+    else if (host.includes('pop.')) return 'pop';
+    else if (host.includes('imap.')) return 'imap';
+    else return '';
   }
 
   renameHost(host: string){
