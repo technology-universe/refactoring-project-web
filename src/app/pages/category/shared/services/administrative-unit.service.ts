@@ -14,7 +14,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class AdministrativeUnitService {
-    systemApiUrl = environment.MAIN_API_URL;
+    systemApiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -22,7 +22,7 @@ export class AdministrativeUnitService {
     }
 
     getProvince() {
-        const url = this.systemApiUrl.concat(Constant.PROVINCE)
+        const url = this.systemApiUrl.concat(Constant.PROVINCE).concat(Constant.SORT_BY).replace("{sortby}", 'code')
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -32,7 +32,7 @@ export class AdministrativeUnitService {
     }
 
     getDistrictWithProviceCode(code: string){
-        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code)
+        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).concat(Constant.SORT_BY).replace("{sortby}", 'code')
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -43,7 +43,7 @@ export class AdministrativeUnitService {
     }
 
     getWardWithDistrictCode(code: string){
-        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code)
+        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).concat(Constant.SORT_BY).replace("{sortby}", 'code')
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

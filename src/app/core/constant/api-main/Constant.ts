@@ -10,6 +10,9 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
 
+
+    SORT_BY: '?sortBy={sortby}',
+    SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     // ADMINISTRATIVE UNIT CATEGORY
     PROVINCE: 'Province',
     DISTRICT: 'District',
@@ -33,5 +36,13 @@ export const Constant = {
     EC_UPDATE: "Economic/{id}",
     EC_DELETE: "Economic/{id}",
     EC_GET_BY_ID: "Economic/{id}",
-    EC_LIST_PAGING: "Economic/listPaging"
+    EC_LIST_PAGING: "Economic/listPaging",
+
+    // ADMINISTRATIVE FORMALITY
+    AF_GET_LIST: "AdministrativeFormality",
+    AF_GET_BY_ID: "AdministrativeFormality/{id}",
+
+    // ADMINISTRATIVE SECTOR
+    AS_GET_LIST: "AdministrativeSector",
+    AS_GET_BY_ID: "AdministrativeSector/{id}"
 }

@@ -4,7 +4,7 @@ import { Router } from '@angular/router'
 import { EthnicModel } from '../../shared/models/ethnic.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { ReligionService } from '../../shared/services/religion-category.service'
+import { ReligionService } from '../../shared/services/religion.service'
 import { ReligionModel } from '../../shared/models/religion.model';
 
 @Component({
@@ -17,11 +17,6 @@ export class ReligionComponent implements OnInit {
     //pagination
     page: number = 1;
     pageSize: number = 10;
-    //delete modal
-    @ViewChild(ConfirmModalComponent) deleteModal;
-    title: string;
-    subTitle: string;
-    modalType: string;
 
     listReligion: ReligionModel[] = []
     constructor(private router: Router, public toast: ToastrService, private service: ReligionService) { }

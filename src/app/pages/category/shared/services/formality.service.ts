@@ -13,33 +13,29 @@ import { CacheAll } from '@core/lib/cache';
 @Injectable({
     providedIn: 'root'
 })
-export class EthnicService {
-    systemApiUrl = environment.MAIN_API_URL;
+export class FormalityService {
+    systemApiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
         this.token = CacheAll.getCache("token")
     }
 
-    getEthnic() {
-        const url = this.systemApiUrl.concat(Constant.ETH_GET_LIST)
+    getFormality() {
+        const url = this.systemApiUrl.concat(Constant.AF_GET_LIST).concat(Constant.SORT_BY).replace("{sortby}", 'code')
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
-
         return this.http.get(url, {headers: headers})
     }
 
     getById(id: string){
-        const url = this.systemApiUrl.concat(Constant.ETH_GET_BY_ID).replace('{id}', id)
-        
+        const url = this.systemApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
-
         return this.http.get(url, {headers: headers})
     }
-
 }

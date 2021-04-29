@@ -18,6 +18,8 @@ const routes: Routes = [
 
         { path: 'shared/3', canActivate: [AuthGuard], component: ReligionComponent },
 
+        { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
+
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 
         { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic/economic.module').then(m => m.EconomicModule) },

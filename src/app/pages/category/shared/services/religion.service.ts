@@ -13,7 +13,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class ReligionService {
-    systemApiUrl = environment.MAIN_API_URL;
+    systemApiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -21,7 +21,7 @@ export class ReligionService {
     }
 
     getEthnic() {
-        const url = this.systemApiUrl.concat(Constant.RC_GET_LIST)
+        const url = this.systemApiUrl.concat(Constant.RC_GET_LIST).concat(Constant.SORT_BY).replace("{sortby}", 'code')
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

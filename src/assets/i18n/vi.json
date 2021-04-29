@@ -285,7 +285,13 @@
     "category-economic-update": "Cập nhật ngành kinh tế",
     "category-economic-confirmdelete_title": "Chắc chắn xóa ngành kinh tế?",
     "category-economic-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành kinh tế này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
-
+    "category-formality": "Thủ tục",
+    "category-formality-code": "Mã thủ tục",
+    "category-formality-name": "Tên thủ tục",
+    "category-sector": "Lĩnh vực",
+    "category-sector-code": "Mã lĩnh vực",
+    "category-sector-name": "Tên lĩnh vực",
+    
     "create-success": "Tạo mới thành công",
     "update-success": "Cập nhật thành công",
     "delete-success": "Xóa thành công",

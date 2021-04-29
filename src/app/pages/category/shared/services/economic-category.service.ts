@@ -9,7 +9,7 @@ import { EconomicModel } from '../models/economic-category.model';
     providedIn: 'root'
 })
 export class EconomicCategoryService {
-    apiUrl = environment.MAIN_API_URL;
+    apiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
     constructor(private http: HttpClient) {
@@ -22,7 +22,7 @@ export class EconomicCategoryService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.EC_GET_LIST);
+        const url = this.apiUrl.concat(Constant.EC_GET_LIST)
         return this.http.get(url, { headers: headers });
 
     }
