@@ -1,11 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../../shared/services/user.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { UserDataModel } from '@shared/models/auth.model';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
+import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
 
 @Component({
@@ -15,9 +16,15 @@ import { UsersModel } from '../../shared/models/user.model';
 })
 export class MainComponent implements OnInit {
   listUsers: UsersModel[] = [];
+  allUsers: UsersModel[] = [];
   //pagination
-  page: number = 1;
+  page: number;
   pageSize: number = 10;
+  //search
+  searchKey: string = "";
+  //sort
+  sort: string = "desc";
+  sortBy: string = "createdAt";
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   //confirm reset modal
@@ -26,18 +33,78 @@ export class MainComponent implements OnInit {
   subTitle: string;
   modalType: string;
   
-  constructor(public userService: UserService, private routerService: Router, public toast: ToastrService, public translate: TranslateService) { }
-
-  ngOnInit(): void {
-    this.loadData();
+  constructor(public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
+    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sort = data.sort ? data.sort : "desc";
+      this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+    })
   }
 
-  loadData(){
+  ngOnInit(): void {
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+  }
+
+  changeUrl(){
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "page",
+      value: this.page
+    },{
+      key: "sort",
+      value: this.sort
+    },{
+      key: "sortBy",
+      value: this.sortBy
+    },{
+      key: "searchKey",
+      value: this.searchKey
+    }] as ChangeURLModel[];
+    this.basicService.replaceUrlParams(currentUrl, data);
+  }
+
+  getListUsers(searchKey){
     try {
-      this.userService.getListUsers().subscribe(rs => {
+      this.userService.getListUsers(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listUsers = result.data;
+          this.allUsers = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  changePage($event) {
+    this.page = $event as number;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+  }
+
+  search($event){
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+  }
+
+  toggleSort(){
+
+  }
+
+  loadData(page: number, sort: string, sortBy:string, searchKey: string){
+    try {
+      this.userService.getListPagingUsers(page, sort, sortBy, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.changeUrl();
+          this.getListUsers(searchKey);
+          if (result.data.content) this.listUsers = result.data.content as UsersModel[];
         } else {
           this.toast.error(result.message);
         }
@@ -77,7 +144,7 @@ export class MainComponent implements OnInit {
       this.userService.changeStatusUser(id, bool).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.loadData();
+          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           if (bool) this.toast.success(this.translate.instant("user-unlock_success"))
           else this.toast.success(this.translate.instant("user-lock_success"))
         } else {
@@ -124,7 +191,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('user-delete-success'));
-          this.loadData();
+          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           this.page = 1;
         } else {
           this.toast.error(result.message);
@@ -152,5 +219,4 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-
 }

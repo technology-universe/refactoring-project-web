@@ -8,6 +8,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 export class SearchboxComponent implements OnInit {
   @Input() id:string;
   @Input() timer:number;
+  @Input() value: string;
   @Output() onSearch = new EventEmitter<any>();
 
   constructor() { }

@@ -78,6 +78,33 @@ export class Validator{
       else return null;
   };
 
+  public static HostnameValidator: ValidatorFn = (control: AbstractControl) => {
+      
+    let host = control.value;
+    let pattern = new RegExp(/^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\-]*[a-zA-Z0-9])\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\-]*[A-Za-z0-9])$/);
+    let valid =  pattern.test(host);
+    if (!valid) {
+      return  {
+        'invalidHostname': { value: 'Invalid Hostname' }
+      }
+    }
+    else return null;
+  };
+
+  public static MailPortValidator: ValidatorFn = (control: AbstractControl) => {
+      
+    let port = control.value;
+    if (isNaN(port)) {
+      return  {
+        'invalidMailPort': { value: 'Invalid Mail Port' }
+      }
+    } else if (port > 1000) {
+      return  {
+        'invalidMailPort': { value: 'Invalid Mail Port' }
+      }
+    } else return null;
+  };
+
   public static Anphanumeric: ValidatorFn = (control: AbstractControl) => {
       let char = control.value;
       let pattern = new RegExp(/^[a-zA-Z0-9]+$/);
