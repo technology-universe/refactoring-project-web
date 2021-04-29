@@ -283,8 +283,6 @@
 
 
     "category-nationality_category_title": "Danh mục quốc tịch",
-    "category-nationality-category" : "Danh mục quốc tịch",
-    "category-nationality-sync" : "Đồng bộ",
     "category-nationality-id" : "Id quốc tịch",
     "category-nationality-code" : "Mã quốc tịch",
     "category-nationality-code2" : "Mã quốc tịch 2",
@@ -292,8 +290,22 @@
     "category-nationality-name" : "Tên quốc tịch",
 
     "category-gender_category_title": "Danh mục giới tính",
-    "gender-category" : "Danh mục giới tính",
-    "gender-id" : "Id giới tính",
-    "gender-code" : "Mã giới tính",
-    "gender-name" : "Tên giới tính"
+    "category-gender-id" : "Id giới tính",
+    "category-gender-code" : "Mã giới tính",
+    "category-gender-name" : "Tên giới tính",
+
+    "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-code" : "Mã loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-name" : "Tên loại văn bản quy phạm pháp luật",
+
+    "category-administrative-document-type_title": "Danh mục loại văn bản hành chính",
+    "category-administrative-document-type-id" : "Id loại văn bản hành chính",
+    "category-administrative-document-type-code" : "Mã loại văn bản hành chính",
+    "category-administrative-document-type-name" : "Tên loại văn bản hành chính",
+
+    "category-state-agency_title": "Danh mục cơ quan",
+    "category-state-agency-id" : "Id cơ quan",
+    "category-state-agency-code" : "Mã cơ quan",
+    "category-state-agency-name" : "Tên cơ quan"
 }

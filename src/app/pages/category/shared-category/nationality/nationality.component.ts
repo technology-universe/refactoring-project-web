@@ -4,7 +4,6 @@ import { NationalityService } from '../../shared/services/nationality-category.s
 import { NationalityModel } from '../../shared/models/nationality.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-/* import { TranslateService } from '@ngx-translate/core'; */
 
 @Component({
   selector: 'app-nationality',

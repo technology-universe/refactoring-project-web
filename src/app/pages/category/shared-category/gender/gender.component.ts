@@ -5,7 +5,6 @@ import { GenderService } from '../../shared/services/gender-category.service';
 import { GenderModel } from '../../shared/models/gender.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-/* import { TranslateService } from '@ngx-translate/core'; */
 
 @Component({
   selector: 'app-gender',

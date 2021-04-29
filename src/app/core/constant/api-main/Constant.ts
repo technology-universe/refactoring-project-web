@@ -27,13 +27,23 @@ export const Constant = {
     RC_GET_BY_ID: "Religioncategory/{id}",
     RC_LIST_PAGING: "ReligionCategory/listPaging",
 
-    //UNIT CATEGORY
-    NATINALITY_LIST: 'nationality',
+    //NATINALITY CATEGORY
+    NATINALITY_LIST: 'Nationality',
     NATINALITY_DETAIL: 'nationality/{unit_id}',
 
-    //UNIT CATEGORY
+    //GENDER CATEGORY
     GENDER_LIST: 'Gender',
     GENDER_DETAIL: 'Gender/{unit_id}',
 
+    //LEGALDOCUMENTTYPE CATEGORY
+    LEGALDOCUMENTTYPE_LIST: 'LegalDocumentType',
+    LEGALDOCUMENTTYPE_DETAIL: 'LegalDocumentType/{unit_id}',
 
+    //ADMINISTRATIVEDOCUMENTTYPE CATEGORY
+    ADMINISTRATIVEDOCUMENTTYPE_LIST: 'AdministrativeDocumentType',
+    ADMINISTRATIVEDOCUMENTTYPE_DETAIL: 'AdministrativeDocumentType/{unit_id}',
+
+    //STATEAGENCY CATEGORY
+    STATEAGENCY_LIST: 'StateAgency',
+    STATEAGENCY_DETAIL: 'StateAgency/{unit_id}',
 }
