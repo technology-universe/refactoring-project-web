@@ -30,7 +30,7 @@ export class ReligionComponent implements OnInit {
     }
 
     getList() {
-        this.service.getEthnic().subscribe(data => {
+        this.service.getReligion().subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listReligion = result['data']

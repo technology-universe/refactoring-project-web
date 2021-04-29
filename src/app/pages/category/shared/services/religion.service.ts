@@ -20,7 +20,7 @@ export class ReligionService {
         this.token = CacheAll.getCache("token")
     }
 
-    getEthnic() {
+    getReligion() {
         const url = this.systemApiUrl.concat(Constant.RC_GET_LIST).concat(Constant.SORT_BY).replace("{sortby}", 'code')
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

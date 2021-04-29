@@ -30,17 +30,9 @@ export class EthnicComponent implements OnInit {
     }
 
     getList(){
-        // this.service.getEthnic('code', '', '').subscribe(data=>{
-        //     let result = data as ApiReturnModel
-        //     if (result.code === 0) {
-        //         this.listEthnic = result['data']
-        //     }
-        //     else {
-        //         this.toast.error(result.message);
-        //     }
-        // })
-        this.loadData('code', '', '')
+        this.loadData('code', 'asc', '')
     }
+
     loadData(sortBy: string, sortOrder: string, searchKey: string){
         this.service.getEthnic(sortBy, sortOrder, searchKey).subscribe(data=>{
             let result = data as ApiReturnModel
@@ -52,7 +44,8 @@ export class EthnicComponent implements OnInit {
             }
         })
     }
+    
     search($event){
-        this.loadData('code', '', $event.search_string)
+        this.loadData('code', 'asc', $event.search_string)
     }
 }
