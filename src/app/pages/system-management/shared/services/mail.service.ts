@@ -44,13 +44,27 @@ export class MailService {
     this.token = CacheAll.getCookie("token");
   }
   //////////////////////////////////////
-  getListMails(){
+  getListMails(searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.SM_MAIL_GET_LIST);
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_GET_LIST).replace("{searchKey}", searchKey);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListPagingMails(page: number, sort: string, sortBy:string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(Constant.SM_MAIL_LIST_PAGING)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 

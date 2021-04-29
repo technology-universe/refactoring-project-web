@@ -86,6 +86,10 @@ export class DetailComponent implements OnInit {
     return this.mailService.checkMailProtocol(host);
   }
 
+  renameHost(host: string){
+    return this.mailService.renameHost(host);
+  }
+
   activateMail(){
     try {
       this.mailService.activateMail(this.mailId).subscribe(rs => {

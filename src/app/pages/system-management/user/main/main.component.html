@@ -18,10 +18,7 @@
                 <div class="col-12">
                     <div class="group-right-items row">
                         <form class="app-search mr-2">
-                            <div class="position-relative">
-                                <input type="text" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
-                                <span class="mdi mdi-magnify"></span>
-                            </div>
+                            <searchbox [id]='"usersListId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>
@@ -45,7 +42,7 @@
                                 </tr>
                             </thead>
                             <tbody *ngIf="listUsers.length > 0">
-                                <tr *ngFor="let user of listUsers | slice: (page-1) * pageSize : page * pageSize">
+                                <tr *ngFor="let user of listUsers">
                                     <td><img src="{{checkAvatarUrl(user.avatarUrl)}}" class="rounded-circle" alt="" width="30" height="30"></td>
                                     <td>{{user.firstName}} {{user.lastName}}</td>
                                     <td>{{user.username}}</td>
@@ -84,7 +81,13 @@
                         <div class="mt-2" *ngIf="listUsers.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listUsers.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                        <div *ngIf="allUsers.length">
+                            <ngb-pagination 
+                                [(page)]="page" (pageChange)="changePage($event)"
+                                [pageSize]="pageSize" [collectionSize]="allUsers.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                            </ngb-pagination> 
+                        </div>    
                     </div>
                 </div>
             </div>

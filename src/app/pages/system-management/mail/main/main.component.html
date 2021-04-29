@@ -18,7 +18,7 @@
                     <div class="group-right-items row">
                         <form class="app-search mr-2">
                             <div class="position-relative">
-                                <searchbox [id]='"searchPermissionId"'></searchbox>
+                                <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             </div>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
@@ -42,7 +42,7 @@
                                 </tr>
                             </thead>
                             <tbody *ngIf="listMails.length > 0">
-                                <tr *ngFor="let email of listMails | slice: (page-1) * pageSize : page * pageSize">
+                                <tr *ngFor="let email of listMails">
                                     <td *ngIf="email.address">{{email.address}}</td>
                                     <td *ngIf="!email.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                     <td *ngIf="email.host">{{renameHost(email.host)}}</td>
@@ -78,11 +78,13 @@
                         <div class="mt-2" *ngIf="listMails.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <ngb-pagination 
-                            [(page)]="page" 
-                            [pageSize]="pageSize" [collectionSize]="listMails.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                        </ngb-pagination>
+                        <div *ngIf="allMails.length">
+                            <ngb-pagination 
+                                [(page)]="page" (pageChange)="changePage($event)"
+                                [pageSize]="pageSize" [collectionSize]="allMails.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                            </ngb-pagination>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -50,13 +50,27 @@ export class UserService {
     this.token = CacheAll.getCookie("token");
   }
 
-  getListUsers(){
+  getListUsers(searchKey:string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST);
+    const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST).replace("{searchKey}", searchKey);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListPagingUsers(page: number, sort: string, sortBy:string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_USER_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
     return this.http.get(url, {headers: headers});
   }
 

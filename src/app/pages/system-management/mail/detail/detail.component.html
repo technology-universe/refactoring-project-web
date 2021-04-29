@@ -37,7 +37,7 @@
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-host' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span *ngIf="mailDetail.host">{{mailDetail.host}}</span>
+                            <span *ngIf="mailDetail.host">{{renameHost(mailDetail.host)}}</span>
                             <span *ngIf="!mailDetail.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                         </div>
                     </div>
