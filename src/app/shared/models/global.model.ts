@@ -5,3 +5,10 @@ export class ApiReturnModel {
     code: number;
     data: any;
 }
+
+export class ChangeURLModel {
+    constructor() {
+    }
+    key: string;
+    value: string;
+}

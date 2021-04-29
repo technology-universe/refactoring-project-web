@@ -1,71 +1,153 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute, NavigationEnd } from '@angular/router'
-import { FormControl, FormGroup, Validators } from '@angular/forms'
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { MailModel, MailSystemProtocolModel, CreateMailModel, UpdateMailModel } from '../../shared/models/mail.model';
+import { MailService } from '../../shared/services/mail.service';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 
-import { Validator } from '@core/lib/validator'
-
-import { EmailDetail } from '../../shared/models/email.model'
-import { MailService } from '../../shared/services/mail.service'
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
-  createNewEmailAccount: boolean = true;
+  isCreatePage: boolean = true;
   actionFormGroup: FormGroup;
   activeUrl: string;
-  idEmail: number;
-  private emailInfo: EmailDetail;
-  emailData: object;
-  constructor(private router: Router, private activatedRoute: ActivatedRoute, private mailSer: MailService) { 
+  mailId: string;
+  mailDetail: MailModel = this.mailService.sampleMail;
+  isShowPassword: boolean = false;
+  listProtocols: MailSystemProtocolModel[] = [];
+  
+  constructor(private routerService: Router, private activatedRoute: ActivatedRoute, private mailService: MailService, 
+    public toast: ToastrService, public translate: TranslateService) { 
     this.activatedRoute.params.subscribe(params => {
-      this.idEmail = parseInt(params.id);
+      this.mailId = params.id;
+    })
+    this.routerService.events.subscribe((val) => {
+      if(val instanceof NavigationEnd){
+        this.activeUrl = val.url;
+        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
+      }
     })
   }
 
   ngOnInit(): void {
+    this.listProtocols = this.mailService.systemMailProtocol;
     this.actionFormGroup = new FormGroup({
-      systemEmail: new FormControl('', [Validators.required]),
-      email: new FormControl('', [Validators.required, Validator.EmailValidator]),
-      method: new FormControl('', [Validators.required]),
-      port: new FormControl('', [Validators.required])
+      address: new FormControl('', [Validators.required, Validator.EmailValidator]),
+      password: new FormControl('', [Validators.required]),
+      host: new FormControl('', [Validators.required, Validator.HostnameValidator]),
+      port: new FormControl('', [Validators.required, Validator.MailPortValidator]),
+      protocol: new FormControl('', [Validators.required])
     })
     this.checkUrl()
-    if (!this.createNewEmailAccount && this.idEmail) this.loadData();
+    if (!this.isCreatePage && this.mailId) this.loadData();
   }
 
-  get email() {
-    return this.actionFormGroup.get('email');
+  get address() {
+    return this.actionFormGroup.get('address');
+  }
+  get password() {
+    return this.actionFormGroup.get('password');
+  }
+  get host() {
+    return this.actionFormGroup.get('host');
   }
   get port() {
     return this.actionFormGroup.get('port');
   }
-  get systemEmail() {
-    return this.actionFormGroup.get('systemEmail');
-  }
-  get method() {
-    return this.actionFormGroup.get('method');
+  get protocol() {
+    return this.actionFormGroup.get('protocol');
   }
 
-  back(): void {
-    this.router.navigate(['system-management/mail'], {queryParams: {}});
+  back() {
+    this.routerService.navigate(['system-management/mail'], {queryParams: {}});
   }
-  submit(): void {
-    console.log("submit!!");
+
+  submit() {
+    const form = this.actionFormGroup.value;
+    if (this.isCreatePage){
+      let data = {
+        address: form.address,
+        password: form.password,
+        host: form.protocol + "." + form.host,
+        port: form.port
+      } as CreateMailModel;
+      try {
+        this.mailService.createMail(data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("mail-create_success"));
+            this.back();
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    } else {
+      let data = {
+        address: form.address,
+        host: form.protocol + "." + form.host,
+        port: form.port
+      } as UpdateMailModel;
+      try {
+        this.mailService.updateMail(this.mailId, data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("mail-update_success"));
+            this.back();
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
   }
-  checkUrl(){
-    this.activeUrl = this.router.url;
-    if (this.activeUrl.includes("/create")) this.createNewEmailAccount = true;
-    else this.createNewEmailAccount = false;
+
+  checkUrl() {
+    this.activeUrl = this.routerService.url;
+    if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+    else this.isCreatePage = false;
   }
+
   loadData() {
-    this.emailInfo = this.mailSer.getMailDetail(this.idEmail);
-    this.actionFormGroup.setValue({
-      "systemEmail": this.emailInfo.systemEmail,
-      "email": this.emailInfo.email,
-      "method": this.emailInfo.method,
-      "port": this.emailInfo.port
-    })
+    try {
+      this.mailService.getMailDetail(this.mailId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.mailDetail = result.data;
+          this.actionFormGroup.setValue({
+            address: this.mailDetail.address,
+            host: this.mailService.renameHost(this.mailDetail.host),
+            port: this.mailDetail.port,
+            protocol: this.mailService.renameProtocol(this.mailDetail.host),
+            password: "not-permission"
+          })
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  togglePassword(){
+    this.isShowPassword = !this.isShowPassword;
   }
 }

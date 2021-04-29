@@ -2,12 +2,12 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email"></i></span> 
-            {{'mail-title' | translate}}
+            {{'sidebar-menu-system_management_mail' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a routerLink="/system-management/mail">{{"sidebar-menu-system_management" | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'mail-title' | translate}}</li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-system_management_mail' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -18,7 +18,7 @@
                     <div class="group-right-items row">
                         <form class="app-search mr-2">
                             <div class="position-relative">
-                                <searchbox [id]='"searchPermissionId"'></searchbox>
+                                <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             </div>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
@@ -32,47 +32,59 @@
                         <table class="table table-hover fixed-width">
                             <thead>
                                 <tr>
-                                    <th scope="col" class="text-center">ID</th>
-                                    <th scope="col" class="text-center">{{'mail-systemMail' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'mail-email' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'mail-method' | translate}}</th>
+                                    <th scope="col">{{'mail-systemMail' | translate}}</th>
+                                    <th scope="col">{{'mail-host' | translate}}</th>
                                     <th scope="col" class="text-center">{{'mail-port' | translate}}</th>
-                                    <th scope="col" class="text-center">{{'global_last-updated' | translate}}</th>
-                                    <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'mail-protocol' | translate}}</th>
+                                    <th scope="col" class="text-center">{{'global_status' | translate}}</th>
+                                    <th scope="col">{{'global_last-updated' | translate}}</th>
+                                    <th style="width: 100px" class="text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr *ngFor="let email of listMail | slice: (page-1) * pageSize : page * pageSize">
-                                    <td class="text-center">{{email.id}}</td>
-                                    <td class="text-center">{{email.systemEmail}}</td>
-                                    <td class="text-center">{{email.email}}</td>
-                                    <td *ngIf="email.method === 'GET'" class="text-center"><label class="badge badge-pill badge-success">GET</label></td>
-                                    <td *ngIf="email.method === 'POST'" class="text-center"><label class="badge badge-pill badge-primary">POST</label></td>
-                                    <td *ngIf="email.method === 'PUT'" class="text-center"><label class="badge badge-pill badge-warning">PUT</label></td>
-                                    <td *ngIf="email.method === 'DELETE'" class="text-center"><label class="badge badge-pill badge-danger">DELETE</label></td>
-                                    <td class="text-center">{{email.port}}</td>
-                                    <td class="text-center">{{email.lastUpdate}}</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                            (click)="detail(email.id)"><span
-                                                class="mdi mdi-eye text-success"></span></button>
-                                        <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                            (click)="update(email.id)"><span
-                                                class="mdi mdi-pencil text-primary"></span></button>
-                                        <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                            (click)="delete(email.id)"><span
-                                                class="mdi mdi-delete text-danger"></span></button>
+                            <tbody *ngIf="listMails.length > 0">
+                                <tr *ngFor="let email of listMails">
+                                    <td *ngIf="email.address">{{email.address}}</td>
+                                    <td *ngIf="!email.address" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                    <td *ngIf="email.host">{{renameHost(email.host)}}</td>
+                                    <td *ngIf="!email.host" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                    <td *ngIf="email.port" class="text-center">{{email.port}}</td>
+                                    <td *ngIf="!email.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                    <td *ngIf="checkMailProtocol(email.host) === 'SMTP'" class="text-center"><label class="badge badge-pill badge-success">{{checkMailProtocol(email.host)}}</label></td>
+                                    <td *ngIf="checkMailProtocol(email.host) === 'POP'" class="text-center"><label class="badge badge-pill badge-warning">{{checkMailProtocol(email.host)}}</label></td>
+                                    <td *ngIf="checkMailProtocol(email.host) === 'IMAP'" class="text-center"><label class="badge badge-pill badge-primary">{{checkMailProtocol(email.host)}}</label></td>
+                                    <td *ngIf="checkMailProtocol(email.host) === 'non'" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>
+                                    <td *ngIf="email.status === 1" class="text-center"><label class="badge badge-pill badge-success">{{'global_status-active' | translate}}</label></td>
+                                    <td *ngIf="email.status === 0" class="text-center"><label class="badge badge-pill badge-danger">{{'global_status-inactive' | translate}}</label></td>
+                                    <td>{{email.updatedAt}}</td>
+                                    <td class="text-center" ngbDropdown display="static">
+                                        <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(email.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(email.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(email)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
+                                        <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
+                                            <a [ngClass]="{'disabled': email.status === 1 ? true: null, 'cursor-disabled': email.status === 1 ? true: null}" class="dropdown-item" (click)="activateMail(email.id)">
+                                                <i class="mdi mdi-play mr-2 text-success"></i>
+                                                {{'mail-active_config' | translate}}
+                                            </a>
+                                            <a class="dropdown-item" (click)="changePass(email.id)">
+                                                <i class="mdi mdi-sync mr-2 text-warning"></i>
+                                                {{'mail-change_pass' | translate}}
+                                            </a>
+                                        </div>  
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
-                        <div class="mt-2" *ngIf="listMail.length == 0">
+                        <div class="mt-2" *ngIf="listMails.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMail.length"
-                            [boundaryLinks]="true" aria-label="Default pagination"
-                            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                            [ellipses]="false"></ngb-pagination>
+                        <div *ngIf="allMails.length">
+                            <ngb-pagination 
+                                [(page)]="page" (pageChange)="changePage($event)"
+                                [pageSize]="pageSize" [collectionSize]="allMails.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                            </ngb-pagination>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -80,3 +92,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<notify-modal [title]="title" [content]="subTitle" [type]="modalType"></notify-modal>
