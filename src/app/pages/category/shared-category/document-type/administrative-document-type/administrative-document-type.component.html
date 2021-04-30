@@ -1,19 +1,5 @@
 <div class="detail-page">
     <div class="row">
-        <div class="col-12">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchPermissionId"'></searchbox>
-                    </div>
-                </form>
-                <button class="btn btn-primary">
-                    {{"log_system-sync" | translate}}</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="row">
         <div class="col">
             <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
                 translate}}:</label>
@@ -34,22 +20,22 @@
                     <thead>
                         <tr>
                             <th></th>
-                            <th>{{'category-legal-document-type-code' | translate}}</th>
-                            <th>{{'category-legal-document-type-name' | translate}}</th>
+                            <th>{{'category-administrative-document-type-code' | translate}}</th>
+                            <th>{{'category-administrative-document-type-name' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let legalDocumentType of allLegalDocumentTypes | slice: (page-1) * pageSize : page * pageSize">
+                        <tr *ngFor="let administrativeDocumentType of allAdministrativeDocumentTypes | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 45px;"></td>
-                            <td>{{legalDocumentType.code}}</td>
-                            <td>{{legalDocumentType.name}}</td>
+                            <td>{{administrativeDocumentType.code}}</td>
+                            <td>{{administrativeDocumentType.name}}</td>
                         </tr>
                     </tbody>
                 </table>
-                <div class="mt-2" *ngIf="allLegalDocumentTypes.length == 0">
+                <div class="mt-2" *ngIf="allAdministrativeDocumentTypes.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allLegalDocumentTypes.length"
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allAdministrativeDocumentTypes.length"
                     [boundaryLinks]="true" aria-label="Default pagination"
                     class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                     [ellipses]="false"></ngb-pagination>

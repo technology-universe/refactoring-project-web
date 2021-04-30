@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { LegalDocumentTypeService } from '../../shared/services/legal-document-type-category.service';
-import { LegalDocumentTypeModel } from '../../shared/models/legal-document-type';
+import { LegalDocumentTypeService } from '../../../shared/services/legal-document-type-category.service';
+import { LegalDocumentTypeModel } from '../../../shared/models/legal-document-type';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 

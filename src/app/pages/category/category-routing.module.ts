@@ -8,9 +8,8 @@ import { EthnicComponent } from './shared-category/ethnic/ethnic.component'
 import { ReligionComponent } from './shared-category/religion/religion.component'
 import { GenderComponent } from './shared-category/gender/gender.component'
 import { NationalityComponent } from './shared-category/nationality/nationality.component'
-import { LegalDocumentTypeComponent } from './shared-category/legal-document-type/legal-document-type.component';
-import { AdministrativeDocumentTypeComponent } from './shared-category/administrative-document-type/administrative-document-type.component';
 import { StateAgencyComponent } from './shared-category/state-agency/state-agency.component';
+import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
 
 const routes: Routes = [
   {
@@ -22,8 +21,8 @@ const routes: Routes = [
         { path: 'shared/3', canActivate: [AuthGuard], component: ReligionComponent },
         { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
         { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
-
-        { path: 'shared/12', canActivate: [AuthGuard], component: LegalDocumentTypeComponent },
+        { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
+        { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
         
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 

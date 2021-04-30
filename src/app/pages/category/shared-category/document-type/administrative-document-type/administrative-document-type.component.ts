@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { AdministrativeDocumentTypeService } from '../../shared/services/administrative-document-type-category.service';
-import { AdministrativeDocumentTypeModel } from '../../shared/models/administrative-document-type';
+import { AdministrativeDocumentTypeService } from '../../../shared/services/administrative-document-type-category.service';
+import { AdministrativeDocumentTypeModel } from '../../../shared/models/administrative-document-type';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 

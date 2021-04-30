@@ -13,12 +13,13 @@ import { EthnicComponent } from './shared-category/ethnic/ethnic.component';
 import { ReligionComponent } from './shared-category/religion/religion.component';
 import { GenderComponent } from './shared-category/gender/gender.component';
 import { NationalityComponent } from './shared-category/nationality/nationality.component';
-import { LegalDocumentTypeComponent } from './shared-category/legal-document-type/legal-document-type.component';
-import { AdministrativeDocumentTypeComponent } from './shared-category/administrative-document-type/administrative-document-type.component';
 import { StateAgencyComponent } from './shared-category/state-agency/state-agency.component';
+import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
+import { LegalDocumentTypeComponent } from './shared-category/document-type/legal-document-type/legal-document-type.component'
+import { AdministrativeDocumentTypeComponent } from './shared-category/document-type/administrative-document-type/administrative-document-type.component'
 
 @NgModule({
-  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent, StateAgencyComponent],
+  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent],
   imports: [
     CommonModule,
     CategoryRoutingModule,

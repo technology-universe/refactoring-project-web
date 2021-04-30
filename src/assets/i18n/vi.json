@@ -294,6 +294,9 @@
     "category-gender-code" : "Mã giới tính",
     "category-gender-name" : "Tên giới tính",
 
+    "category-document-type_title-tab-legal": "Quy phạm pháp luật",
+    "category-document-type_title-tab-administrative": "Hành chính",
+
     "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
     "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
     "category-legal-document-type-code" : "Mã loại văn bản quy phạm pháp luật",
