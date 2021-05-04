@@ -9,7 +9,7 @@ const routes: Routes = [
   { path: 'mail', canLoad:[AuthGuard], loadChildren: () => import('./mail/mail.module').then(m => m.MailModule) },
   { path: 'log/:id', canLoad:[AuthGuard], loadChildren: () => import('./log-system/log-system.module').then(m => m.LogSystemModule) },
   { path: 'backup', canLoad:[AuthGuard], loadChildren: () => import('./backup-data/backup-data.module').then(m => m.BackupDataModule) },
-  { path: 'config', canLoad:[AuthGuard], loadChildren: () => import('./config/config.module').then(m => m.ConfigModule) },
+  { path: 'business-process-config', canLoad:[AuthGuard], loadChildren: () => import('./config/config.module').then(m => m.ConfigModule) },
 ];
 
 @NgModule({

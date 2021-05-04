@@ -90,12 +90,12 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/user",
           },
           {
-            name: "Phân quyền", //"sidebar-menu-system_management_config",
+            name: "Phân quyền", //"sidebar-menu-system_management_bussiness_process_config",
             routerLink: "/system-management/permission",
           },
           {
-            name: "Cấu hình hệ thống", //"sidebar-menu-system_management_config",
-            routerLink: "/system-management/config",
+            name: "Cấu hình quy trình nghiệp vụ", //"sidebar-menu-system_management_bussiness_process_config",
+            routerLink: "/system-management/business-process-config",
           },
           {
             name: "Cấu hình sao lưu", //"sider-menu-system_management_backup"
