@@ -35,13 +35,13 @@ export const Constant = {
     GENDER_LIST: 'Gender',
     GENDER_DETAIL: 'Gender/{unit_id}',
 
-    //LEGALDOCUMENTTYPE CATEGORY
-    LEGALDOCUMENTTYPE_LIST: 'LegalDocumentType',
-    LEGALDOCUMENTTYPE_DETAIL: 'LegalDocumentType/{unit_id}',
+    //LEGALDOCTYPE CATEGORY
+    LEGALDOCTYPE_LIST: 'LegalDocType',
+    LEGALDOCTYPE_DETAIL: 'LegalDocType/{unit_id}',
 
-    //ADMINISTRATIVEDOCUMENTTYPE CATEGORY
-    ADMINISTRATIVEDOCUMENTTYPE_LIST: 'AdministrativeDocumentType',
-    ADMINISTRATIVEDOCUMENTTYPE_DETAIL: 'AdministrativeDocumentType/{unit_id}',
+    //ADMSTRDOCTYPE CATEGORY
+    ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
+    ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{unit_id}',
 
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: 'StateAgency',
