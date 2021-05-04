@@ -21,8 +21,10 @@ export class AdministrativeUnitService {
         this.token = CacheAll.getCache("token")
     }
 
-    getProvince() {
-        const url = this.systemApiUrl.concat(Constant.PROVINCE).concat(Constant.SORT_BY).replace("{sortby}", 'code')
+    getProvince(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.PROVINCE).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
+                                                    .replace("{sortOrder}", sortOrder)
+                                                    .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -31,8 +33,10 @@ export class AdministrativeUnitService {
         return this.http.get(url, {headers: headers})
     }
 
-    getDistrictWithProviceCode(code: string){
-        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).concat(Constant.SORT_BY).replace("{sortby}", 'code')
+    getDistrictWithProviceCode(code: string, sortBy: string, sortOrder: string, searchKey: string){
+        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -42,8 +46,10 @@ export class AdministrativeUnitService {
         return this.http.get(url, {headers: headers})
     }
 
-    getWardWithDistrictCode(code: string){
-        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).concat(Constant.SORT_BY).replace("{sortby}", 'code')
+    getWardWithDistrictCode(code: string, sortBy: string, sortOrder: string, searchKey: string){
+        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

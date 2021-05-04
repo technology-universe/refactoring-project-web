@@ -18,22 +18,14 @@ export class EthnicComponent implements OnInit {
     pageSize: number = 10;
 
     listEthnic: EthnicModel[] = []
-
+    searchKey: string = ''
     constructor(private router: Router, private service: EthnicService, public toast: ToastrService) { }
 
     ngOnInit(): void {
-        this.getList()
+        this.getEthnic('code', 'asc', this.searchKey)
     }
 
-    submit(event) {
-        console.log(event)
-    }
-
-    getList(){
-        this.loadData('code', 'asc', '')
-    }
-
-    loadData(sortBy: string, sortOrder: string, searchKey: string){
+    getEthnic(sortBy: string, sortOrder: string, searchKey: string){
         this.service.getEthnic(sortBy, sortOrder, searchKey).subscribe(data=>{
             let result = data as ApiReturnModel
             if (result.code === 0) {
@@ -46,6 +38,7 @@ export class EthnicComponent implements OnInit {
     }
     
     search($event){
-        this.loadData('code', 'asc', $event.search_string)
+        this.searchKey = $event.search_string
+        this.getEthnic('code', 'asc', $event.search_string)
     }
 }

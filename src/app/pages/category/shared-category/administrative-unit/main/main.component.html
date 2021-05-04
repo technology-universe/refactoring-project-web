@@ -4,7 +4,7 @@
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">
-                        <searchbox [id]='"searchPermissionId"'></searchbox>
+                        <searchbox [id]='"searchPermissionId"' (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
                 <button class="btn btn-primary">
@@ -21,7 +21,7 @@
                         {{"category-level-1" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level1></app-level1>
+                        <app-level1 [searchKey]="searchMessage"></app-level1>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="district">
@@ -29,7 +29,7 @@
                         {{"category-level-2" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level2></app-level2>
+                        <app-level2 [searchKey]="searchMessage"></app-level2>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="ward">
@@ -37,12 +37,10 @@
                         {{"category-level-3" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level3></app-level3>
+                        <app-level3 [searchKey]="searchMessage"></app-level3>
                     </ng-template>
                 </ngb-tab>
-                
             </ngb-tabset>
         </div>   
     </div>
 </div>
-<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->

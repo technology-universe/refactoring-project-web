@@ -1,12 +1,7 @@
-import { Component, OnInit, ViewChild, } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Component, OnInit, ViewChild, Input, SimpleChanges} from '@angular/core';
 import { DistrictModel, ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Location } from '@angular/common';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
 
 
@@ -18,18 +13,26 @@ import { AdministrativeUnitService } from '../../../shared/services/administrati
 export class Level2Component implements OnInit {
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
-
+    
     //pagination
     page: number = 1;
     pageSize: number = 10;
+
+    provinceCode: string
+    @Input() searchKey: string
 
     constructor(private service: AdministrativeUnitService, public toast: ToastrService) { }
 
     ngOnInit(): void {
         this.getProvince()
     }
+
+    ngOnChanges(changes: SimpleChanges){
+        this.getDistrict(this.provinceCode)
+    }
+
     getProvince() {
-        this.service.getProvince().subscribe(data => {
+        this.service.getProvince('code', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
@@ -41,7 +44,14 @@ export class Level2Component implements OnInit {
     }
 
     getDistrict(code: string) {
-        this.service.getDistrictWithProviceCode(code).subscribe(data => {
+        this.provinceCode = code
+        if(this.searchKey){
+            this.searchKey = this.searchKey
+        }
+        else{
+            this.searchKey = ''
+        }
+        this.service.getDistrictWithProviceCode(code, 'code', 'asc', this.searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if(result.code === 0){
                 this.listDistrict = result['data']

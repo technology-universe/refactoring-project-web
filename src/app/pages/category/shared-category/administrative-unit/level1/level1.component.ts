@@ -1,12 +1,7 @@
-import { Component, OnInit, ViewChild, } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Location } from '@angular/common';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
 
 @Component({
@@ -21,13 +16,23 @@ export class Level1Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    constructor(private service: AdministrativeUnitService, public toast: ToastrService) { }
+    @Input() searchKey: string
+
+    constructor(private service: AdministrativeUnitService, public toast: ToastrService) {
+        
+     }
 
     ngOnInit(): void {
-        this.getProvince()
+        this.getProvince('code', 'asc', this.searchKey)
+        
     }
-    getProvince() {
-        this.service.getProvince().subscribe(data => {
+
+    ngOnChanges(changes: SimpleChange){
+        this.getProvince('code', 'asc', changes['searchKey'].currentValue)
+    }
+
+    getProvince(sortBy: string, sortOrder: string, searchKey: string){
+        this.service.getProvince(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
@@ -37,4 +42,5 @@ export class Level1Component implements OnInit {
             }
         })
     }
+
 }

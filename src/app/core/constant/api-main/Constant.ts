@@ -39,10 +39,10 @@ export const Constant = {
     EC_LIST_PAGING: "Economic/listPaging",
 
     // ADMINISTRATIVE FORMALITY
-    AF_GET_LIST: "AdministrativeFormality",
-    AF_GET_BY_ID: "AdministrativeFormality/{id}",
+    AF_GET_LIST: "AdmstrFormalities",
+    AF_GET_BY_ID: "AdmstrFormalities/{id}",
 
     // ADMINISTRATIVE SECTOR
-    AS_GET_LIST: "AdministrativeSector",
-    AS_GET_BY_ID: "AdministrativeSector/{id}"
+    AS_GET_LIST: "AdmstrSector",
+    AS_GET_BY_ID: "AdmstrSector/{id}"
 }

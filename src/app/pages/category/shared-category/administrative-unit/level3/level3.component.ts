@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, } from '@angular/core';
+import { Component, OnInit, ViewChild, SimpleChanges, Input} from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { DistrictModel, ProvinceModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -25,13 +25,21 @@ export class Level3Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
+    districtCode: string
+    @Input() searchKey: string
+
     constructor(private service: AdministrativeUnitService, public toast: ToastrService) { }
 
     ngOnInit(): void {
         this.getProvince()
     }
+
+    ngOnChanges(changes: SimpleChanges){
+        this.getWard(this.districtCode)
+    }
+
     getProvince() {
-        this.service.getProvince().subscribe(data => {
+        this.service.getProvince('code', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
@@ -43,7 +51,7 @@ export class Level3Component implements OnInit {
     }
 
     getDistrict(provinceCode: string) {
-        this.service.getDistrictWithProviceCode(provinceCode).subscribe(data => {
+        this.service.getDistrictWithProviceCode(provinceCode, 'code', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listDistrict = result['data']
@@ -55,7 +63,14 @@ export class Level3Component implements OnInit {
     }
 
     getWard(districtCode: string) {
-        this.service.getWardWithDistrictCode(districtCode).subscribe(data => {
+        this.districtCode = districtCode
+        if(this.searchKey){
+            this.searchKey = this.searchKey
+        }
+        else{
+            this.searchKey = ''
+        }
+        this.service.getWardWithDistrictCode(districtCode, 'code', 'asc', this.searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listWard = result['data']

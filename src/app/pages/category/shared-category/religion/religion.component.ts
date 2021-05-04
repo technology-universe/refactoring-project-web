@@ -19,18 +19,19 @@ export class ReligionComponent implements OnInit {
     pageSize: number = 10;
 
     listReligion: ReligionModel[] = []
+    searchKey: string = ''
     constructor(private router: Router, public toast: ToastrService, private service: ReligionService) { }
 
     ngOnInit(): void {
-        this.getList()
+        this.getReligion('code', 'asc', this.searchKey)
     }
 
     submit(event) {
         console.log(event)
     }
 
-    getList() {
-        this.service.getReligion().subscribe(data => {
+    getReligion(sortBy: string, sortOrder: string, searchKey: string) {
+        this.service.getReligion(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listReligion = result['data']
@@ -40,5 +41,11 @@ export class ReligionComponent implements OnInit {
             }
         })
     }
+
+    search($event){
+        this.searchKey = $event.search_string
+        this.getReligion('code', 'asc', $event.search_string)
+    }
+
 
 }
