@@ -1,10 +1,11 @@
 <div class="esri-view">
-    <div #Menu class="menu">
+    <div #layerMenu class="menu">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="card">
-                <div (dblclick)="changeShowMenu()" class="card-header d-flex justify-content-between align-items-start">
+                <div (dblclick)="changeShowMenu('layer')"
+                    class="card-header d-flex justify-content-between align-items-start">
                     <h3>
-                        <i (click)="changeShowMenu()" class="fa fa-angle-double-up closeMenuButton"
+                        <i (click)="changeShowMenu('layer')" class="fa fa-angle-double-up closeMenuButton"
                             aria-hidden="true"></i>
                         Lớp bản đồ
                     </h3>
@@ -69,6 +70,44 @@
             </div>
         </perfect-scrollbar>
     </div>
+    <div #searchMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h3>
+                        <i (click)="changeShowMenu('search')" class="fa fa-angle-double-up closeMenuButton"
+                            aria-hidden="true"></i>
+                        Tìm kiếm layer
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group optionbox">
+                        <select class="form-control custom-select">
+                            <option value="">-- Chọn lớp dữ liệu --</option>
+                            <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
+                        </select>
+                    </div>
+                    <searchbox [id]='"test"'></searchbox>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div #searchRoadMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h3>
+                        <i (click)="changeShowMenu('road')" class="fa fa-angle-double-up closeMenuButton"
+                            aria-hidden="true"></i>
+                        Tìm kiếm đường đi
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <searchbox [id]='"test"'></searchbox>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
     <div class="d-inline-flex flex-md-row-reverse flex-column-reverse editTools">
 
         <div class="p-2 tool">
@@ -80,22 +119,22 @@
         </div>
 
         <div class="p-2 tool">
-            <button class="btn btn-success customButton"><i class="fa fa-map customIcon"></i></button>
+            <button (click)="changeShowMenu('road')" class="btn btn-success customButton"><i class="fa fa-map customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
-            <button class="btn btn-primary customButton"><i class="fa fa-search customIcon"></i></button>
+            <button (click)="changeShowMenu('search')" class="btn btn-primary customButton"><i
+                    class="fa fa-search customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
-            <button (click)="changeShowMenu()" class="btn btn-light customButton"><i
+            <button (click)="changeShowMenu('layer')" class="btn btn-light customButton"><i
                     class="mdi mdi-layers mdi-18px customIcon"></i></button>
         </div>
     </div>
 
     <div class="d-flex align-items-end flex-column-reverse configTools">
-        <div class="p-2 distance">
-            Distance
+        <div class="p-2">
         </div>
 
         <div style="padding: 0.5em;"></div>
