@@ -230,6 +230,7 @@
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
     "backup_data-quick_backup_subtitle": "Sau khi dữ liệu sao lưu thành công sẽ được lưu trữ vào đường dẫn bên dưới (có thể thay đổi tùy mục đích sử dụng)",
 
+
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào email",
     "validate-mail_invalid": "Email không hợp lệ",
@@ -293,5 +294,36 @@
     "category-ethnic-code": "Mã dân tộc",
 
     "category-religion-name": "Tên tôn giáo",
-    "category-religion-code": "Mã tôn giáo"
+    "category-religion-code": "Mã tôn giáo",
+
+
+    "category-nationality_category_title": "Danh mục quốc tịch",
+    "category-nationality-id" : "Id quốc tịch",
+    "category-nationality-code" : "Mã quốc tịch",
+    "category-nationality-code2" : "Mã quốc tịch 2",
+    "category-nationality-code3" : "Mã quốc tịch 3",
+    "category-nationality-name" : "Tên quốc tịch",
+
+    "category-gender_category_title": "Danh mục giới tính",
+    "category-gender-id" : "Id giới tính",
+    "category-gender-code" : "Mã giới tính",
+    "category-gender-name" : "Tên giới tính",
+
+    "category-document-type_title-tab-legal": "Quy phạm pháp luật",
+    "category-document-type_title-tab-administrative": "Hành chính",
+
+    "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-code" : "Mã loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-name" : "Tên loại văn bản quy phạm pháp luật",
+
+    "category-administrative-document-type_title": "Danh mục loại văn bản hành chính",
+    "category-administrative-document-type-id" : "Id loại văn bản hành chính",
+    "category-administrative-document-type-code" : "Mã loại văn bản hành chính",
+    "category-administrative-document-type-name" : "Tên loại văn bản hành chính",
+
+    "category-state-agency_title": "Danh mục cơ quan",
+    "category-state-agency-id" : "Id cơ quan",
+    "category-state-agency-code" : "Mã cơ quan",
+    "category-state-agency-name" : "Tên cơ quan"
 }
