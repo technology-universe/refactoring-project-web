@@ -16,12 +16,14 @@
 
 .menu {
     z-index: 2;
-
+    display: none;
+    
     .scrollView {
         position  : absolute;
         margin    : 0.1em;
         max-height: calc(100vh - 90px);
         max-width : 20rem;
+        // padding: 0;
     }
 
     .iconItem {

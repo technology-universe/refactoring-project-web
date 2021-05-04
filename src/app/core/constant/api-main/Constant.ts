@@ -19,11 +19,11 @@ export const Constant = {
     DISTRICT_OF: 'District/of/{code}',
     WARD: 'Ward',
     WARD_OF: 'Ward/of/{code}',
-    
+
     // ETHNIC CATEGORY
-    ETH_GET_LIST: "Ethnic",
-    ETH_GET_BY_ID: "Ethnic/{id}",
-    ETH_LIST_PAGING: "Ethnic/listPaging",
+    ETH_GET_LIST: "EthnicCategory",
+    ETH_GET_BY_ID: "EthnicCategory/{id}",
+    ETH_LIST_PAGING: "EthnicCategory/listPaging",
     
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion",
@@ -45,4 +45,15 @@ export const Constant = {
     // ADMINISTRATIVE SECTOR
     AS_GET_LIST: "AdmstrSector",
     AS_GET_BY_ID: "AdmstrSector/{id}"
+    //LEGALDOCUMENTTYPE CATEGORY
+    LEGALDOCUMENTTYPE_LIST: 'LegalDocumentType',
+    LEGALDOCUMENTTYPE_DETAIL: 'LegalDocumentType/{unit_id}',
+
+    //ADMINISTRATIVEDOCUMENTTYPE CATEGORY
+    ADMINISTRATIVEDOCUMENTTYPE_LIST: 'AdministrativeDocumentType',
+    ADMINISTRATIVEDOCUMENTTYPE_DETAIL: 'AdministrativeDocumentType/{unit_id}',
+
+    //STATEAGENCY CATEGORY
+    STATEAGENCY_LIST: 'StateAgency',
+    STATEAGENCY_DETAIL: 'StateAgency/{unit_id}',
 }

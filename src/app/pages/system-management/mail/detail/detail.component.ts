@@ -1,9 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router'
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { MailModel } from '../../shared/models/mail.model';
+import { MailService } from '../../shared/services/mail.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { ApiReturnModel } from '@shared/models/global.model';
 
-import { EmailDetail } from '../../shared/models/email.model'
-import { MailService } from '../../shared/services/mail.service'
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -15,11 +18,11 @@ export class DetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  idEmail: number;
-  emailInfo: EmailDetail;
-  constructor(private router: Router, private mailSer: MailService, private activatedRoute: ActivatedRoute) {
+  mailId: string;
+  mailDetail: MailModel = this.mailService.sampleMail;
+  constructor(private mailService: MailService, private routerService: Router, public toast: ToastrService, public translate: TranslateService, private activatedRoute: ActivatedRoute) {
     this.activatedRoute.params.subscribe(params => {
-      this.idEmail = parseInt(params.id) 
+      this.mailId = params.id;
     })
    }
 
@@ -28,25 +31,84 @@ export class DetailComponent implements OnInit {
   }
 
   loadData() {
-    this.emailInfo = this.mailSer.getMailDetail(this.idEmail)
+    try {
+      this.mailService.getMailDetail(this.mailId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.mailDetail = result.data;
+          console.log(this.mailDetail)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   delete() {
     this.title = "mail-confirmdelete_title";
     this.subTitle = "mail-confirmdelete_subtitle";
     this.modalType = "delete";
-    this.deleteModal.open(this.idEmail);
+    this.deleteModal.open(this.mailId);
   }
 
   edit() {
-    this.router.navigate(['system-management/mail/update', this.idEmail], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
   }
 
   submit(event) {
-    console.log(event)
+    this.deleteModal.close();
+    try {
+      this.mailService.deleteMail(event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.back();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   back() {
-    this.router.navigate(['system-management/mail'], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail'], {queryParams: {}});
+  }
+
+  checkMailProtocol(host: string){
+    return this.mailService.checkMailProtocol(host);
+  }
+
+  renameHost(host: string){
+    return this.mailService.renameHost(host);
+  }
+
+  activateMail(){
+    try {
+      this.mailService.activateMail(this.mailId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("mail-active_config_success"));
+          this.loadData();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  changePass(){
+    this.routerService.navigate(['system-management/mail/change-password', this.mailId], {queryParams: {}});
   }
 }
