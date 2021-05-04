@@ -85,7 +85,9 @@ export class VerifyAccountComponent implements OnInit {
           CacheAll.setCookie("user_image_url", data.user.avatarUrl, TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
-          this.routerService.navigate(['user']);
+          this.routerService.navigate(['user']).then(() => {
+            window.location.reload();
+          });
         } 
         else {
           this.toast.error(this.translate.instant('auth_incorrect-otp'));

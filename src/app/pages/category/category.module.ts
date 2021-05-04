@@ -8,15 +8,24 @@ import { ReusedModule } from '@reused/reused.module';
 import { CategoryComponent } from './category.component';
 import { SharedCategoryComponent } from './shared-category/shared-category.component';
 import { IatCategoryComponent } from './iat-category/iat-category.component';
-
+import { TranslateModule} from '@ngx-translate/core';
+import { EthnicComponent } from './shared-category/ethnic/ethnic.component';
+import { ReligionComponent } from './shared-category/religion/religion.component';
+import { GenderComponent } from './shared-category/gender/gender.component';
+import { NationalityComponent } from './shared-category/nationality/nationality.component';
+import { StateAgencyComponent } from './shared-category/state-agency/state-agency.component';
+import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
+import { LegalDocumentTypeComponent } from './shared-category/document-type/legal-document-type/legal-document-type.component'
+import { AdministrativeDocumentTypeComponent } from './shared-category/document-type/administrative-document-type/administrative-document-type.component'
 
 @NgModule({
-  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent],
+  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent],
   imports: [
     CommonModule,
     CategoryRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    TranslateModule.forChild()
   ]
 })
 export class CategoryModule { }

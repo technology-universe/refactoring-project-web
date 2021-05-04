@@ -9,52 +9,47 @@
             <p class="text-center">{{'auth_otp-content' | translate}}</p>
 
             <div class="p-2 mt-2 mb-2">
-                <!-- <div class="avatar-md mx-auto">
-                    <div class="avatar-title rounded-circle bg-primary">
-                        <i class="mdi mdi-email h1 mb-0 text-white"></i>
-                    </div>
-                </div> -->
                 <form>
                     <div class="row">
                         <div class="col-2 p-2">
                             <div class="mb-3">
                                 <label for="digit1-input" class="visually-hidden">Digit 1</label>
-                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 2)" maxlength="1" id="digit1-input">
+                                <input type="text" class="form-control  text-center" (keyup)="moveToNext($event.target, 2)" maxlength="1" id="digit1-input">
                             </div>
                         </div>
 
                         <div class="col-2 p-2">
                             <div class="mb-3">
                                 <label for="digit2-input" class="visually-hidden">Digit 2</label>
-                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 3)" maxlength="1" id="digit2-input">
+                                <input type="text" class="form-control  text-center" (keyup)="moveToNext($event.target, 3)" maxlength="1" id="digit2-input">
                             </div>
                         </div>
 
                         <div class="col-2 p-2">
                             <div class="mb-3">
                                 <label for="digit3-input" class="visually-hidden">Digit 3</label>
-                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 4)" maxlength="1" id="digit3-input">
+                                <input type="text" class="form-control  text-center" (keyup)="moveToNext($event.target, 4)" maxlength="1" id="digit3-input">
                             </div>
                         </div>
 
                         <div class="col-2 p-2">
                             <div class="mb-3">
                                 <label for="digit2-input" class="visually-hidden">Digit 4</label>
-                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 5)" maxlength="1" id="digit4-input">
+                                <input type="text" class="form-control  text-center" (keyup)="moveToNext($event.target, 5)" maxlength="1" id="digit4-input">
                             </div>
                         </div>
 
                         <div class="col-2 p-2">
                             <div class="mb-3">
                                 <label for="digit3-input" class="visually-hidden">Digit 5</label>
-                                <input type="text" class="form-control form-control-lg text-center" (keyup)="moveToNext($event.target, 6)" maxlength="1" id="digit5-input">
+                                <input type="text" class="form-control  text-center" (keyup)="moveToNext($event.target, 6)" maxlength="1" id="digit5-input">
                             </div>
                         </div>
 
                         <div class="col-2 p-2">
                             <div class="mb-3">
                                 <label for="digit4-input" class="visually-hidden">Digit 6</label>
-                                <input type="text" class="form-control form-control-lg text-center" (keyup)="lastInput($event.target)" maxlength="1" id="digit6-input">
+                                <input type="text" class="form-control  text-center" (keyup)="lastInput($event.target)" maxlength="1" id="digit6-input">
                             </div>
                         </div>
                     </div>

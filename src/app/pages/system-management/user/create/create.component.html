@@ -198,11 +198,11 @@
                         </div>                      
                     </form>
                     <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-                        <div class="col-lg-8 col-md-6">
-                            <button *ngIf="isCreatePage" class="btn btn-primary p-2" [disabled]="disabledCreateButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-                            <button *ngIf="!isCreatePage" class="btn btn-primary p-2" [disabled]="disabledEditButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        <!-- <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p> -->
+                        <div class="col-12 text-right">
+                            <button *ngIf="isCreatePage" class="btn btn-success p-2" [disabled]="disabledCreateButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button *ngIf="!isCreatePage" class="btn btn-success p-2" [disabled]="disabledEditButton()" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                         </div>
                     </div>
                 </div>

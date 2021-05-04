@@ -39,6 +39,7 @@ pipeline {
                 script {
                     echo 'Upload source code to Nexus Repository Manager ' + project
                     sh '''#!/bin/bash
+						cp web.config ./dist/
 						cd dist
                         tar -zcf "/tmp/${project}-$BRANCH_NAME.tar.gz" .
                         curl -u "$nexus_auth" --upload-file "/tmp/${project}-$BRANCH_NAME.tar.gz" "https://nexus.vdc2.com.vn/repository/it2-projects/csdl-bdg/${project}-$BRANCH_NAME.tar.gz"

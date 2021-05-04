@@ -163,11 +163,11 @@ select.form-control {
 
 //cursor
 .cursor-pointer {
-  cursor: pointer;
+  cursor: pointer!important;
 }
 
 .cursor-disabled {
-  cursor: not-allowed;
+  cursor: not-allowed!important;
 }
 
 //status
@@ -374,27 +374,50 @@ span.content {
   }  
 }
 
+//custom dropdown 
+.custom-dropdown {
+  border: none;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1), 0 6px 20px 0 rgba(0, 0, 0, 0.09) !important;   
+  .dropdown-item {
+    font-size: .8rem!important;
+    padding: .5rem!important;
+  }
+}
+
+.dropdown-menu-end{
+  position: absolute;
+  left: auto !important;
+  right: 10px !important;
+  top: 50%
+}
+
+@media screen and (max-width: 1024px) {
+  html {
+    font-size: .9rem;
+  }
+}
+
 @media screen and (min-width: 1024px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
 @media screen and (min-width: 1280px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
 @media screen and (min-width: 1366px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
 @media screen and (min-width: 1440px) {
   html {
-    font-size: .8rem;
+    font-size: .9rem;
   }
 }
 
