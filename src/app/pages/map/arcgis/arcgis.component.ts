@@ -207,7 +207,7 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     } else if(this.curMenu === id){
       listMenu[id]('none')
       this.curMenu = ""
-    } else {
+    } else if(id in listMenu) {
       listMenu[this.curMenu]('none')
       listMenu[id]('block')
       this.curMenu = id
