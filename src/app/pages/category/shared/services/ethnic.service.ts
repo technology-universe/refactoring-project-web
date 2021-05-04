@@ -21,10 +21,8 @@ export class EthnicService {
         this.token = CacheAll.getCache("token")
     }
 
-    getEthnic(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.ETH_GET_LIST).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
-                                                                .replace("{sortOrder}", sortOrder)
-                                                                .replace("{searchKey}", searchKey)
+    getEthnic(searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.ETH_GET_LIST).replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -43,5 +41,19 @@ export class EthnicService {
 
         return this.http.get(url, {headers: headers})
     }
+
+    getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.systemApiUrl.concat(Constant.ETH_LIST_PAGING)
+                                    .replace("{page}", "" + page)
+                                    .replace("{sort}", sort)
+                                    .replace("{sortBy}", sortBy)
+                                    .replace("{searchKey}", searchKey);
+        return this.http.get(url, {headers: headers});
+      }
 
 }

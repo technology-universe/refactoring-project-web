@@ -21,14 +21,22 @@ export const Constant = {
     WARD_OF: 'Ward/of/{code}',
 
     // ETHNIC CATEGORY
-    ETH_GET_LIST: "EthnicCategory",
-    ETH_GET_BY_ID: "EthnicCategory/{id}",
-    ETH_LIST_PAGING: "EthnicCategory/listPaging",
+    ETH_GET_LIST: "Ethnic?searchKey={searchKey}",
+    ETH_GET_BY_ID: "Ethnic/{id}",
+    ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
     
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion",
     RC_GET_BY_ID: "Religion/{id}",
     RC_LIST_PAGING: "Religion/listPaging",
+
+    //NATINALITY CATEGORY
+    NATINALITY_LIST: 'Nationality',
+    NATINALITY_DETAIL: 'nationality/{unit_id}',
+
+    //GENDER CATEGORY
+    GENDER_LIST: 'Gender',
+    GENDER_DETAIL: 'Gender/{unit_id}',
 
     // ECONOMIC CATEGORY
     EC_GET_LIST: "Economic",
@@ -44,7 +52,7 @@ export const Constant = {
 
     // ADMINISTRATIVE SECTOR
     AS_GET_LIST: "AdmstrSector",
-    AS_GET_BY_ID: "AdmstrSector/{id}"
+    AS_GET_BY_ID: "AdmstrSector/{id}",
     //LEGALDOCUMENTTYPE CATEGORY
     LEGALDOCUMENTTYPE_LIST: 'LegalDocumentType',
     LEGALDOCUMENTTYPE_DETAIL: 'LegalDocumentType/{unit_id}',

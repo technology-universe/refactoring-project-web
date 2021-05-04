@@ -294,7 +294,6 @@
     "category-ethnic-code": "Mã dân tộc",
 
     "category-religion-name": "Tên tôn giáo",
-    "category-religion-code": "Mã tôn giáo"
     "category-religion-code": "Mã tôn giáo",
 
     "category-economic-name": "Tên ngành kinh tế",
@@ -313,7 +312,7 @@
     "update-success": "Cập nhật thành công",
     "delete-success": "Xóa thành công",
     "sync-date": "Thời gian đồng bộ",
-    "hide-show": "Ẩn/Hiện"
+    "hide-show": "Ẩn/Hiện",
 
     "category-nationality_category_title": "Danh mục quốc tịch",
     "category-nationality-id" : "Id quốc tịch",

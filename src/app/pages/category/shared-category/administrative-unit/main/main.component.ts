@@ -17,7 +17,7 @@ export class MainComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    searchMessage: string = ''
+    searchKey: string = ''
 
     constructor(private location: Location, public toast: ToastrService, public translate: TranslateService,
         private routerService: Router, public activatedRoute: ActivatedRoute) {
@@ -38,7 +38,7 @@ export class MainComponent implements OnInit {
         this.location.replaceState("category/shared/1");
     }
 
-    search(event: any){
-        this.searchMessage = event.search_string
+    search($event: any){
+        this.searchKey = $event.search_string
     }
 }

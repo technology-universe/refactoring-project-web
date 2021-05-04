@@ -26,10 +26,6 @@ export class ReligionComponent implements OnInit {
         this.getReligion('code', 'asc', this.searchKey)
     }
 
-    submit(event) {
-        console.log(event)
-    }
-
     getReligion(sortBy: string, sortOrder: string, searchKey: string) {
         this.service.getReligion(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
