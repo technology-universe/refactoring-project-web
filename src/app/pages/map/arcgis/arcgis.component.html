@@ -80,14 +80,54 @@
                         Tìm kiếm layer
                     </h3>
                 </div>
-                <div class="card-body">
-                    <div class="form-group optionbox">
-                        <select class="form-control custom-select">
-                            <option value="">-- Chọn lớp dữ liệu --</option>
-                            <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
-                        </select>
-                    </div>
-                    <searchbox [id]='"test"'></searchbox>
+                <div class="card-body" style="padding: 0;">
+                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
+                        <ngb-tab id="attr">
+                            <ng-template ngbTabTitle>
+                                Thuộc tính
+                                <i class="mdi mdi-sync text-primary ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <div class="form-group optionbox">
+                                    <select class="form-control custom-select">
+                                        <option value="">-- Chọn lớp dữ liệu --</option>
+                                        <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
+                                    </select>
+                                </div>
+                                <searchbox [id]='"search-object-layer"'></searchbox>
+                                <div class="d-flex justify-content-end" style="margin-top: 1em;">                          
+                                    <div>
+                                        <button class="btn btn-info"><i class="fa fa-download customIcon"></i></button>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="sync">
+                            <ng-template ngbTabTitle>
+                                Không gian
+                                <i class="mdi mdi-sync text-primary ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <div class="form-group optionbox">
+                                    <select class="form-control custom-select">
+                                        <option value="">-- Chọn lớp dữ liệu --</option>
+                                        <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex justify-content-end">                          
+                                    <div>
+                                        <button class="btn btn-info"><i class="fa fa-map-marker customIcon"></i></button>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </ngb-tab>
+                    </ngb-tabset>
                 </div>
             </div>
         </perfect-scrollbar>
@@ -119,7 +159,8 @@
         </div>
 
         <div class="p-2 tool">
-            <button (click)="changeShowMenu('road')" class="btn btn-success customButton"><i class="fa fa-map customIcon"></i></button>
+            <button (click)="changeShowMenu('road')" class="btn btn-success customButton"><i
+                    class="fa fa-map customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">

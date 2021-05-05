@@ -1,4 +1,5 @@
-import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, OnDestroy, AfterViewInit } from '@angular/core';
+import {Location} from '@angular/common'; 
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
 import esriConfig from '@arcgis/core/config.js';
@@ -13,7 +14,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   templateUrl: './arcgis.component.html',
   styleUrls: ['./arcgis.component.scss']
 })
-export class ArcgisComponent implements OnInit, OnDestroy {
+export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   private view: any = null;
   private map: any;
@@ -57,7 +58,10 @@ export class ArcgisComponent implements OnInit, OnDestroy {
   @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
   @ViewChild('searchRoadMenu', { static: true }) private searchRoadMenu: ElementRef;
   curMenu = ""
-  constructor() {
+
+  active: string;
+  @ViewChild('tabset') tabset;
+  constructor(private location: Location) {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
     for(let id in this.listLayer){
@@ -68,6 +72,11 @@ export class ArcgisComponent implements OnInit, OnDestroy {
 
   ngOnInit(): any {
     this.initMap();
+  }
+
+  ngAfterViewInit(): void {
+    if (!this.active) this.active = "system";
+    this.tabset.select(this.active); 
   }
 
   ngOnDestroy(): void {
@@ -217,5 +226,10 @@ export class ArcgisComponent implements OnInit, OnDestroy {
     // } else {
     //   this.layerMenu.nativeElement.style.zIndex = 2
     // }
+  }
+
+  changeTab($event){
+    this.active = $event.nextId;
+    // this.location.replaceState("data-management/map" + this.active);
   }
 }
