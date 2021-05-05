@@ -46,13 +46,13 @@ export const Constant = {
     EC_GET_BY_ID: "Economic/{id}",
     EC_LIST_PAGING: "Economic/listPaging",
 
-    // ADMINISTRATIVE FORMALITY
-    AF_GET_LIST: "AdmstrFormalities",
-    AF_GET_BY_ID: "AdmstrFormalities/{id}",
+    // ADMSTRPROCED
+    AF_GET_LIST: "AdmstrProced",
+    AF_GET_BY_ID: "AdmstrProced/{id}",
 
-    // ADMINISTRATIVE SECTOR
-    AS_GET_LIST: "AdmstrSector",
-    AS_GET_BY_ID: "AdmstrSector/{id}",
+    // ADMSTRPROCED SECTOR
+    AS_GET_LIST: "AdmstrProcedSector",
+    AS_GET_BY_ID: "AdmstrProcedSector/{id}",
 
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: 'LegalDocType',
