@@ -20,6 +20,8 @@
     "global_delete": "Xóa",
     "global_delete-all": "Xóa tất cả lựa chọn",
     "global_toogle-select-all": "Chọn/Bỏ chọn tất cả",
+    "global_lock": "Khóa",
+    "global_unlock": "Mở khóa",
     "global_copy": "Sao chép",
     "global_copy-success": "Sao chép thành công",
     "global_search-placeholder": "Tìm kiếm...",
@@ -193,8 +195,13 @@
 
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",
-    "permission-group-member": "Chức năng",
+    "permission-perm-obj": "Chức năng",
     "permission-user": "Người dùng có quyền",
+    "permission-group_perm_delete_title": "Chắc chắn xóa Nhóm quyền?",
+    "permission-group_perm_delete_subtitle": "Sau khi xóa thành công, nhóm quyền sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
+    "permission-perm_delete_title": "Chắc chắn xóa Quyền?",
+    "permission-perm_delete_subtitle": "Sau khi xóa thành công, quyền sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
+
 
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",

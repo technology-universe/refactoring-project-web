@@ -16,7 +16,6 @@
             <button class="btn btn-primary" (click)="saveAllChanges()"><i class="mdi mdi-content-save-outline"></i> Lưu thay đổi</button>
             <button class="btn btn-secondary" (click)="discardAllChanges()"><i class="mdi mdi-reload"></i> Tải lại</button>
         </div>
-        <!-- <button class="btn btn-primary"><i class="mdi mdi-save"></i> Lưu thay đổi</button> -->
     </div>
     <div class="row">
         <div class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
@@ -26,36 +25,42 @@
                         <div class="title">
                             <span>{{'permission-group' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="createPermissionGroup()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-success" (click)="createPermissionGroup()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
-                            <searchbox [id]='"searchPermissionGroupId"' (onSearch)="searchPermissionGroup($event)"></searchbox>
+                            <searchbox [id]='"searchGroupPermissionId"' [value]="searchKeyGroupPermission" (onSearch)="searchGroupPermission($event)"></searchbox>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <tbody *ngIf="groupPermissionData.length > 0">
-                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (pageGroupPermission-1) * pageSize : pageGroupPermission * pageSize" 
+                                <tbody *ngIf="showingGroupPermission.length > 0">
+                                    <tr *ngFor="let groupPerm of showingGroupPermission" 
                                         [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" 
                                         style="cursor: pointer;" 
-                                        (click)="changeGroupPermission(groupPerm)">
+                                        (click)="onSelectGroupPermission(groupPerm)">
                                         
-                                        <td style="height: 45px;">{{groupPerm.group_permission_alias}}</td>                                     
-                                        <td class="float-right">
+                                        <td style="height: 45px;">{{groupPerm.name}}</td>                                     
+                                        <td class="middle-right">
+                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" ><span class="mdi mdi-lock text-danger"></span></button>
+                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" ><span class="mdi mdi-lock-open text-success"></span></button>
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('group-permission', groupPerm.id)" ><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="groupPermissionData.length == 0">
+                            <div class="mt-2" *ngIf="showingGroupPermission.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="card-footer">
-                    <ngb-pagination [(page)]="pageGroupPermission" [pageSize]="pageSize" [collectionSize]="groupPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                <div class="card-footer" *ngIf="allGroupPermission.length">
+                    <ngb-pagination 
+                        [(page)]="pageGroupPermission" (pageChange)="changePageGroupPermission($event)"
+                        [pageSize]="pageSize" [collectionSize]="allGroupPermission.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination> 
                 </div>
             </div>
         </div>
@@ -65,9 +70,9 @@
                 <div class="card-body">
                     <div class="detail-page">
                         <div class="title">
-                            <span>{{'permission-group-member' | translate}}</span>
+                            <span>{{'permission-perm-obj' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="createPermission()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-success" (click)="createPermission()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
@@ -93,9 +98,9 @@
                                             <br>
                                             <span class="pathname">{{perm.permission_url}}</span>
                                         </td>   
-                                        <td class="row">
+                                        <td class="middle-right">
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('permission', perm.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>                                  
                                         <!-- <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm)" (change)="onCheckPermission(perm)" name="permissionCheckbox"> -->              
                                         <td>
@@ -135,7 +140,7 @@
                         <div class="title">
                             <span>{{'permission-user' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="createUser()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-success" (click)="createUser()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                                 <button class="btn btn-danger" [disabled]="selectedUser.length === 0" (click)="deleteSelectedUser()" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
                             </div>
                         </div> 
@@ -173,3 +178,4 @@
         </div> -->
     </div>
 </div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

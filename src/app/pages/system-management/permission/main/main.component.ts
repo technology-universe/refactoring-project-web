@@ -1,10 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
-import { GroupPermissionModel, PermissionModel } from '../../shared/models/permission.model';
+import { GroupPermissionModel, PermissionModel, _GroupPermissionModel } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { UserModel } from '../../shared/models/user.model';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 
 @Component({
@@ -22,7 +26,7 @@ export class MainComponent implements OnInit {
   // còn vướng chỗ hiển thị user theo từng group permission 
   // ==> đợi có api sẽ giải quyết 
   // ==> chọn nhóm quyền sau đó lấy danh sách chức năng của nhóm và lấy danh sách user của nhóm để đồng bộ hiển thị 
-  groupPermissionId: number;
+  groupPermissionId: string;
 
   //check permissions on group select
   selectedPermissions: number[] = [];
@@ -32,26 +36,156 @@ export class MainComponent implements OnInit {
   isCheckAll: boolean = false;
 
   isShowGroupBtn: boolean = false;
-
+  ////////////////////////////////////
+  //delete modal
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  title: string;
+  subTitle: string;
+  modalType: string;
   //pagination
   pageGroupPermission: number = 1;
   pagePermission: number = 1;
   pageUser: number = 1;
   pageSize: number = 10;
+  //search
+  searchKeyGroupPermission: string = "";
+  searchKeyPermission: string = "";
+  searchKeyUser: string = "";
+  //sort
+  sort: string = "desc";
+  sortBy: string = "createdAt";
+  //current URL
+  currentUrl: string = window.location.pathname;
+  //data
+  ////group permission
+  showingGroupPermission: _GroupPermissionModel[] = [];
+  allGroupPermission: _GroupPermissionModel[] = [];
 
 
-  constructor(private permService: PermissionService, public userService: UserService, private routerService: Router) { }
+  constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
+    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
+      this.activatedRoute.queryParams.subscribe(data => {
+        this.pageGroupPermission = data.page ? parseInt(data.page) : 1;
+        this.searchKeyGroupPermission = data.searchKey ? data.searchKey : "";
+        this.sort = data.sort ? data.sort : "desc";
+        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+      })
+    }
 
   ngOnInit(): void {
-    this.loadGroupPermissionData();
     this.loadAllPermissionData();
     // this.loadUserData();
+    this.loadGroupPermissionData(this.pageGroupPermission, this.sort, this.sortBy, this.searchKeyGroupPermission);
+    this.getListPermission("");
   }
 
-  // load data
-  loadGroupPermissionData(){
-    this.groupPermissionData = this.permService.getAllGroupPermission();
+  //----------------------------------------------API--------------------------------------------------//
+  loadGroupPermissionData(page: number, sort: string, sortBy:string, searchKey: string){
+    try {
+      this.permService.getListPagingGroupPermission(page, sort, sortBy, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.changeUrl();
+          this.getListGroupPermission(searchKey);
+          if (result.data.content) this.showingGroupPermission = result.data.content as _GroupPermissionModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
+
+  getListGroupPermission(searchKey: string){
+    try {
+      this.permService.getListGroupPermission(searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.allGroupPermission = result.data as _GroupPermissionModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  onSelectGroupPermission(data: _GroupPermissionModel){
+    this.groupPermissionId = data.id;
+    
+    // this.selectionPermissionDataByGroup = this.permService.getPermissionByGroup(this.groupPermissionId);
+    // //set default value for permission data to show
+    // this.showingPermissionData = this.permService.getAllPermission();
+    
+    // this.showingPermissionData = Basic.replaceArrayWithArrayById(this.showingPermissionData, this.selectionPermissionDataByGroup);
+  }
+
+  searchGroupPermission($event){
+    this.pageGroupPermission = 1;
+    this.searchKeyGroupPermission = $event.search_string;
+    this.loadGroupPermissionData(this.pageGroupPermission, this.sort, this.sortBy, this.searchKeyGroupPermission);
+  }
+
+  changePageGroupPermission($event){
+    this.pageGroupPermission = $event as number;
+    this.loadGroupPermissionData(this.pageGroupPermission, this.sort, this.sortBy, this.searchKeyGroupPermission);
+  }
+  
+  changeUrl(){
+    this.basicService.replaceUrlAfterSearch(this.currentUrl, this.pageGroupPermission, this.sort, this.sortBy, this.searchKeyGroupPermission)
+  }
+
+  delete(type:string, id: string){
+    this.modalType = "delete";
+    if (type === "group-permission"){
+      this.title = "permission-group_perm_delete_title";
+      this.subTitle = "permission-group_perm_delete_subtitle";
+    } else if (type === "permission"){
+      this.title = "permission-perm_delete_title";
+      this.subTitle = "permission-perm_delete_subtitle";
+    }
+    let data = {
+      type: type,
+      id: id
+    }
+    this.deleteModal.open(data);
+  }
+
+  submitDelete($event){
+    if ($event.type === "group-permission"){
+      this.deleteModal.close();
+      console.log("xóa group-permission")
+    } else if ($event.type === "permission") {
+      this.deleteModal.close();
+      console.log("xóa permission")
+    }
+  }
+  //#region permission
+  getListPermission(searchKey: string){
+    try {
+      this.permService.getListPermission(searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          console.log(result)
+          //this.allGroupPermission = result.data as _GroupPermissionModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  //#endregion
+  //------------------------------------------END API--------------------------------------------------//
 
   loadAllPermissionData(){
     this.allPermissionData = this.permService.getAllPermission();
@@ -91,17 +225,6 @@ export class MainComponent implements OnInit {
   //   }
   // }
 
-  // on change data
-  changeGroupPermission(data: GroupPermissionModel){
-    this.groupPermissionId = data.id;
-    
-    this.selectionPermissionDataByGroup = this.permService.getPermissionByGroup(this.groupPermissionId);
-    //set default value for permission data to show
-    this.showingPermissionData = this.permService.getAllPermission();
-    
-    this.showingPermissionData = Basic.replaceArrayWithArrayById(this.showingPermissionData, this.selectionPermissionDataByGroup);
-  }
-
   onCheckPermission(data: PermissionModel, type:string, check: boolean){
     // show group button
     this.isShowGroupBtn = true;
@@ -140,10 +263,6 @@ export class MainComponent implements OnInit {
     console.log($event)
   }
 
-  searchPermissionGroup($event){
-    console.log($event)
-  }
-
   searchUser($event){
     console.log($event)
   }
@@ -171,7 +290,7 @@ export class MainComponent implements OnInit {
   }
 
   discardAllChanges(){
-    this.loadGroupPermissionData();
+    this.loadGroupPermissionData(this.pageGroupPermission, this.sort, this.sortBy, this.searchKeyGroupPermission);
     this.loadAllPermissionData();
     this.groupPermissionId = null;
     this.isShowGroupBtn = false;

@@ -35,7 +35,7 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
-    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg";
+    this.checkImg();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -55,6 +55,12 @@ export class SidebarComponent implements OnInit {
         }
       });
     });
+  }
+
+  checkImg(){
+    let imgUrl = CacheAll.getCookie("user_image_url");
+    if (imgUrl == "" || imgUrl == "undefined") this.avatarUrl = "assets/images/icons/unknown_user.jpg"
+    else this.avatarUrl = imgUrl;
   }
 
   submitLogout(){

@@ -4,12 +4,14 @@ import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Constant} from '@core/constant/api-system/Constant';
 import {ApiReturnModel} from '@shared/models/global.model';
+import { CacheAll } from '@core/lib/cache';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PermissionService {
   //auth
+  systemApiUrl = environment.SYSTEM_API_URL;
   token: string;
   
   sampleGroupPermission: GroupPermissionModel[] = [
@@ -547,7 +549,7 @@ export class PermissionService {
 
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
-
+    this.token = CacheAll.getCookie("token");
   }
 
   getAllGroupPermission() {
@@ -581,5 +583,57 @@ export class PermissionService {
       default:
         return this.allPermission;
     }
+  }
+
+  //group permission
+  getListPagingGroupPermission(page: number, sort: string, sortBy:string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_GR_PERM_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListGroupPermission(searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_GR_PERM_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  //permission
+  getListPagingPermission(page: number, sort: string, sortBy:string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_LIST_PAGING)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListPermission(searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url, {headers: headers});
   }
 }

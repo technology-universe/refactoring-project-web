@@ -32,5 +32,18 @@ export const Constant = {
     UNIT_GET_LIST: "unit",
     //POSITION
     POSITION_GET_LIST: "position",
-
+    //GROUP PERMISSION
+    SM_GR_PERM_GET_LIST: 'permissionGroup?searchKey={searchKey}',
+    SM_GR_PERM_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_GR_PERM_CREATE: 'permissionGroup',
+    SM_GR_PERM_DELETE: 'permissionGroup/{id}',
+    SM_GR_PERM_UPDATE: 'permissionGroup/{id}',
+    SM_GR_PERM_DETAIL: 'permissionGroup/{id}',
+    //PERMISSION
+    SM_PERM_GET_LIST: 'permission?searchKey={searchKey}',
+    SM_PERM_LIST_PAGING: 'permission/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_PERM_CREATE: 'permission',
+    SM_PERM_DELETE: 'permission/{id}',
+    SM_PERM_UPDATE: 'permission/{id}',
+    SM_PERM_DETAIL: 'permission/{id}',
 }
