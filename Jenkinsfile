@@ -44,6 +44,7 @@ pipeline {
                         tar -zcf "/tmp/${project}-$BRANCH_NAME.tar.gz" .
                         curl -u "$nexus_auth" --upload-file "/tmp/${project}-$BRANCH_NAME.tar.gz" "https://nexus.vdc2.com.vn/repository/it2-projects/csdl-bdg/${project}-$BRANCH_NAME.tar.gz"
                         rm -f "/tmp/${project}-$BRANCH_NAME.tar.gz"
+                        echo "Download link: https://nexus.vdc2.com.vn/repository/it2-projects/csdl-bdg/${project}-$BRANCH_NAME.tar.gz"
                     '''
                 }
             }
