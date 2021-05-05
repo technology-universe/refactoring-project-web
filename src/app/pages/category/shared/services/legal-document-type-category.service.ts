@@ -25,7 +25,7 @@ export class LegalDocumentTypeService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.LEGALDOCUMENTTYPE_LIST);
+    const url = this.systemApiUrl.concat(Constant.LEGALDOCTYPE_LIST);
     return this.http.get(url, {headers: headers});
   }
 
