@@ -100,8 +100,8 @@
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-organization' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="userDetail.unit">{{userDetail.unit.name}}</span>
-                                    <span *ngIf="!userDetail.unit" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                    <span *ngIf="userDetail.department">{{userDetail.department.name}}</span>
+                                    <span *ngIf="!userDetail.department" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div> 
                             <div class="row mb-3">

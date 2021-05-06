@@ -25,40 +25,40 @@
                         <div class="title">
                             <span>{{'permission-group' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-success" (click)="createPermissionGroup()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-success" (click)="GP_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
-                            <searchbox [id]='"searchGroupPermissionId"' [value]="searchKeyGroupPermission" (onSearch)="searchGroupPermission($event)"></searchbox>
+                            <searchbox [id]='"GP_searchId"' [value]="GP_searchKey" (onSearch)="GP_search($event)"></searchbox>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <tbody *ngIf="showingGroupPermission.length > 0">
-                                    <tr *ngFor="let groupPerm of showingGroupPermission" 
+                                <tbody *ngIf="GP_showingData.length > 0">
+                                    <tr *ngFor="let groupPerm of GP_showingData" 
                                         [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" 
                                         style="cursor: pointer;" 
-                                        (click)="onSelectGroupPermission(groupPerm)">
+                                        (click)="GP_onSelect(groupPerm)">
                                         
                                         <td style="height: 45px;">{{groupPerm.name}}</td>                                     
                                         <td class="middle-right">
-                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" ><span class="mdi mdi-lock text-danger"></span></button>
-                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" ><span class="mdi mdi-lock-open text-success"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="GP_changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-danger"></span></button>
+                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="GP_changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-success"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="GP_openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('group-permission', groupPerm.id)" ><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="showingGroupPermission.length == 0">
+                            <div class="mt-2" *ngIf="GP_showingData.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="card-footer" *ngIf="allGroupPermission.length">
+                <div class="card-footer" *ngIf="GP_allData.length">
                     <ngb-pagination 
-                        [(page)]="pageGroupPermission" (pageChange)="changePageGroupPermission($event)"
-                        [pageSize]="pageSize" [collectionSize]="allGroupPermission.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        [(page)]="GP_page" (pageChange)="GP_changePage($event)"
+                        [pageSize]="pageSize" [collectionSize]="GP_allData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                         aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                     </ngb-pagination> 
                 </div>
@@ -92,7 +92,7 @@
                                     </tr>
                                   </thead>
                                 <tbody *ngIf="showingPermissionData.length > 0">
-                                    <tr style="height: 45px!important;" *ngFor="let perm of showingPermissionData | slice: (pagePermission-1) * pageSize : pagePermission * pageSize">
+                                    <tr style="height: 45px!important;" *ngFor="let perm of showingPermissionData | slice: (P_page-1) * pageSize : P_page * pageSize">
                                         <td >
                                             {{perm.permission_alias}} 
                                             <br>
@@ -128,7 +128,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="pagePermission" [pageSize]="pageSize" [collectionSize]="showingPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="P_page" [pageSize]="pageSize" [collectionSize]="showingPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div>
@@ -156,7 +156,7 @@
                                             <input type="checkbox" class="form-check-input my-auto" [(ngModel)]="isCheckAll" (change)="onCheckAllUser()" name="userAllCheckbox">
                                         </td> 
                                     </tr>
-                                    <tr *ngFor="let user of usersData | slice: (pageUser-1) * pageSize : pageUser * pageSize">           
+                                    <tr *ngFor="let user of usersData | slice: (U_page-1) * pageSize : U_page * pageSize">           
                                         <td style="height: 45px;">{{user.name}}</td>                                     
                                         <td class="row" style="height: 45px!important; float: right;">
                                             <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
@@ -172,10 +172,11 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="pageUser" [pageSize]="pageSize" [collectionSize]="usersData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="U_page" [pageSize]="pageSize" [collectionSize]="usersData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div> -->
     </div>
 </div>
 <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<create-group-permission (onClick)="GP_submitAction($event)"></create-group-permission>

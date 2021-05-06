@@ -14,6 +14,11 @@ export class _GroupPermissionModel {
   updatedAt: string;
 }
 
+export class ActionGroupPermissionModel {
+  code : string;
+  name: string;
+}
+
 export class PermissionModel {
   id: number;
   module: string;

@@ -199,9 +199,17 @@
     "permission-user": "Người dùng có quyền",
     "permission-group_perm_delete_title": "Chắc chắn xóa Nhóm quyền?",
     "permission-group_perm_delete_subtitle": "Sau khi xóa thành công, nhóm quyền sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
+    "permission-group_perm_delete_success": "Xóa Nhóm quyền thành công",
+    "permission-group_perm_create_title": "Thêm mới Nhóm quyền",
+    "permission-group_perm_create_success": "Thêm mới Nhóm quyền thành công",
+    "permission-group_perm_update_title": "Chỉnh sửa Nhóm quyền",
+    "permission-group_perm_update_success": "Chỉnh sửa Nhóm quyền thành công",
+    "permission-group_perm_lock_success": "Khóa Nhóm quyền thành công",
+    "permission-group_perm_unlock_success": "Mở khóa Nhóm quyền thành công",
+    "permission-group_perm_name": "Tên nhóm quyền",
+    "permission-group_perm_code": "Mã nhóm quyền",
     "permission-perm_delete_title": "Chắc chắn xóa Quyền?",
     "permission-perm_delete_subtitle": "Sau khi xóa thành công, quyền sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
-
 
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",
@@ -274,6 +282,8 @@
     "validate-protocol_require": "Vui lòng chọn giao thức",
     "validate-host_require": "Vui lòng nhập vào Host",
     "validate-host_invalid": "Host không hợp lệ (Gợi ý: Định dạng của Host xxx.xxx)",
+    "validate-code_require": "Vui lòng nhập vào Mã",
+    "validate-code_invalid": "Mã không hợp lệ (Gợi ý: Định dạng của mã chỉ chứa chữ In hoa, số và dấu '_')",
 
     "404_sorry": "Xin lỗi!",
     "404_sorry-desc": "Không tìm thấy trang bạn đang tìm.",

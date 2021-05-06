@@ -28,17 +28,17 @@ export const Constant = {
     SM_MAIL_ACTIVATE: 'emailConfig/select/{id}',
     //ROLE
     ROLE_GET_LIST: "role",
-    //UNIT
-    UNIT_GET_LIST: "unit",
+    //DEPARTMENT
+    DEPARTMENT_GET_LIST: "Department",
     //POSITION
     POSITION_GET_LIST: "position",
     //GROUP PERMISSION
-    SM_GR_PERM_GET_LIST: 'permissionGroup?searchKey={searchKey}',
-    SM_GR_PERM_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    SM_GR_PERM_CREATE: 'permissionGroup',
-    SM_GR_PERM_DELETE: 'permissionGroup/{id}',
-    SM_GR_PERM_UPDATE: 'permissionGroup/{id}',
-    SM_GR_PERM_DETAIL: 'permissionGroup/{id}',
+    SM_GP_GET_LIST: 'permissionGroup?searchKey={searchKey}',
+    SM_GP_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_GP_CREATE: 'permissionGroup',
+    SM_GP_DELETE: 'permissionGroup/{id}',
+    SM_GP_UPDATE: 'permissionGroup/{id}',
+    SM_GP_DETAIL: 'permissionGroup/{id}',
     //PERMISSION
     SM_PERM_GET_LIST: 'permission?searchKey={searchKey}',
     SM_PERM_LIST_PAGING: 'permission/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',

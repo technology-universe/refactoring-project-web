@@ -33,7 +33,7 @@ export class UserService {
     statusUpdAt: "",
     id: "",
     createdAt: "",
-    unit: {
+    department: {
       code: "",
       name: "",
       id: ""

@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import {GroupPermissionModel, PermissionModel} from '../models/permission.model';
-import {environment} from '@env/environment';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {Constant} from '@core/constant/api-system/Constant';
-import {ApiReturnModel} from '@shared/models/global.model';
+import { GroupPermissionModel, PermissionModel, _GroupPermissionModel, ActionGroupPermissionModel } from '../models/permission.model';
+import { environment } from '@env/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Constant } from '@core/constant/api-system/Constant';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 
 @Injectable({
@@ -547,12 +547,22 @@ export class PermissionService {
     }
   ]
 
+  GP_sampleData: _GroupPermissionModel = {
+    code: "",
+    ​​createdAt: "",
+    ​​​​id: "",
+    ​​​​name: "",
+    ​​​​status: 0,
+    ​​​​statusUpdAt: "",
+    ​​​​updatedAt: ""
+  }
+
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
   }
 
-  getAllGroupPermission() {
+  getGP_allData() {
     return this.sampleGroupPermission;
   }
 
@@ -586,13 +596,13 @@ export class PermissionService {
   }
 
   //group permission
-  getListPagingGroupPermission(page: number, sort: string, sortBy:string, searchKey: string){
+  GP_getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.systemApiUrl.concat(Constant.SM_GR_PERM_LIST_PAGING)
+    const url = this.systemApiUrl.concat(Constant.SM_GP_LIST_PAGING)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
@@ -600,15 +610,63 @@ export class PermissionService {
     return this.http.get(url, {headers: headers});
   }
 
-  getListGroupPermission(searchKey: string){
+  GP_getList(searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.systemApiUrl.concat(Constant.SM_GR_PERM_GET_LIST)
+    const url = this.systemApiUrl.concat(Constant.SM_GP_GET_LIST)
                                         .replace("{searchKey}", searchKey);    
     return this.http.get(url, {headers: headers});
+  }
+
+  GP_detail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_GP_DETAIL).replace("{id}", id);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  GP_create(data: ActionGroupPermissionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_GP_CREATE);    
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  GP_update(id: string, data: ActionGroupPermissionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_GP_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  GP_delete(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_GP_DELETE).replace("{id}", id);    
+    return this.http.delete(url, {headers: headers});
+  }
+
+  GP_changeStatus(id: string, status: boolean){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let data = {
+      status: status ? 1 : 0
+    }
+    const url = this.systemApiUrl.concat(Constant.SM_GP_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data, {headers: headers});
   }
 
   //permission

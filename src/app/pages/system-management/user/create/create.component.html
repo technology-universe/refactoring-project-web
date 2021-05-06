@@ -173,12 +173,12 @@
                                     </div>
                                 </div>
                                 <div class="row mb-3">
-                                    <label for="unit" class="col-form-p col-lg-3 col-md-4  font-weight-bold pt-2">{{'user-organization' | translate}}</label>
+                                    <label for="department" class="col-form-p col-lg-3 col-md-4  font-weight-bold pt-2">{{'user-organization' | translate}}</label>
                                     <div class="col-lg-8 col-md-6">
-                                        <select formControlName="unit" class="form-control custom-select" name="unit">
+                                        <select formControlName="department" class="form-control custom-select" name="department">
                                             <option value="">{{'user-select_organization' | translate}}</option>  
-                                            <option *ngFor="let unit of listUnits" [value]="unit.code">
-                                                {{unit.name}}
+                                            <option *ngFor="let department of listDepartments" [value]="department.code">
+                                                {{department.name}}
                                             </option>                        
                                         </select> 
                                     </div>
