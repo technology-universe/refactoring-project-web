@@ -1,10 +1,4 @@
 export class GroupPermissionModel {
-  id: number;
-  group_permission_name : string;
-  group_permission_alias : string;
-}
-
-export class _GroupPermissionModel {
   id: string;
   code : string;
   createdAt : string;
@@ -19,13 +13,19 @@ export class ActionGroupPermissionModel {
   name: string;
 }
 
-export class PermissionModel {
-  id: number;
-  module: string;
-  permission_name : string;
-  permission_url : string;
-  permission_alias : string;
-  permission_action : ActionModel;
+export class PermissionObjectModel {
+  id: string;
+  type : string;
+  createdAt : string;
+  name: string;
+  status: number;
+  statusUpdAt: string;
+  updatedAt: string;
+}
+
+export class ActionPermissionObjectModel {
+  type : string;
+  name: string;
 }
 
 export class ActionModel {
@@ -34,4 +34,13 @@ export class ActionModel {
   edit : number;
   delete : number;
   sync : number;
+}
+
+export class PermissionModel {
+  id: number;
+  module: string;
+  permission_name : string;
+  permission_url : string;
+  permission_alias : string;
+  permission_action : ActionModel;
 }

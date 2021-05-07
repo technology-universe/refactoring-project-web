@@ -39,6 +39,13 @@ export const Constant = {
     SM_GP_DELETE: 'permissionGroup/{id}',
     SM_GP_UPDATE: 'permissionGroup/{id}',
     SM_GP_DETAIL: 'permissionGroup/{id}',
+    //PERMISSION OBJECT
+    SM_PO_GET_LIST: 'permObject?searchKey={searchKey}',
+    SM_PO_LIST_PAGING: 'permObject/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_PO_CREATE: 'permObject',
+    SM_PO_DELETE: 'permObject/{id}',
+    SM_PO_UPDATE: 'permObject/{id}',
+    SM_PO_DETAIL: 'permObject/{id}',
     //PERMISSION
     SM_PERM_GET_LIST: 'permission?searchKey={searchKey}',
     SM_PERM_LIST_PAGING: 'permission/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',

@@ -6,7 +6,7 @@ import { PermissionService } from '../../shared/services/permission.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { _GroupPermissionModel } from '../../shared/models/permission.model';
+import { GroupPermissionModel } from '../../shared/models/permission.model';
 
 @Component({
   selector: 'create-group-permission',
@@ -26,7 +26,7 @@ export class CreateGroupPermissionComponent implements OnInit {
   actionType: string;
 
   groupPermissionId: string;
-  groupPermissionData: _GroupPermissionModel = this.permService.GP_sampleData;
+  groupPermissionData: GroupPermissionModel = this.permService.GP_sampleData;
 
   constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
@@ -39,10 +39,6 @@ export class CreateGroupPermissionComponent implements OnInit {
 
   ngOnInit(): void {
     
-  }
-
-  ngAfterViewInit(): void{
-    this.checkActionType();
   }
 
   get name() {
@@ -107,7 +103,7 @@ export class CreateGroupPermissionComponent implements OnInit {
         this.permService.GP_detail(this.groupPermissionId).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.groupPermissionData = result.data as _GroupPermissionModel;
+            this.groupPermissionData = result.data as GroupPermissionModel;
             this.actionFormGroup.setValue({
               name: this.groupPermissionData.name,
               code: this.groupPermissionData.code

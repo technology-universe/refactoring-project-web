@@ -206,6 +206,18 @@ export class Validator{
     }
     else return null;
   }
+
+  public static TypeValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    let pattern = new RegExp(/^[0-9a-zA-Z_\s;.\/\-'\()]+$/);
+    let valid =  pattern.test(type);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid Type' }
+      }
+    }
+    else return null;
+  }
 }
 
 export function MustMatch(controlName: string, matchingControlName: string) {
