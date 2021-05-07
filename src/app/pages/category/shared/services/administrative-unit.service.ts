@@ -22,7 +22,7 @@ export class AdministrativeUnitService {
     }
 
     getProvince(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.PROVINCE).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
+        const url = this.systemApiUrl.concat(Constant.PROVINCE).replace("{sortBy}", sortBy)
                                                     .replace("{sortOrder}", sortOrder)
                                                     .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -34,7 +34,7 @@ export class AdministrativeUnitService {
     }
 
     getDistrictWithProviceCode(code: string, sortBy: string, sortOrder: string, searchKey: string){
-        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
+        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
         
@@ -47,7 +47,7 @@ export class AdministrativeUnitService {
     }
 
     getWardWithDistrictCode(code: string, sortBy: string, sortOrder: string, searchKey: string){
-        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).concat(Constant.SEARCH_KEY).replace("{sortBy}", sortBy)
+        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
         

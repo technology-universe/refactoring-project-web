@@ -4,7 +4,7 @@
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">
-                        <searchbox [id]='"searchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <searchbox [id]='"searchReligion"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
                 <button class="btn btn-primary" >
@@ -52,7 +52,9 @@
                 <div class="mt-2" *ngIf="listReligion.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-                <ngb-pagination [(page)]="page" [pageSize]="pageSize"
+                <ngb-pagination [(page)]="page" 
+                    (pageChange)="changePage($event)"
+                    [pageSize]="pageSize"
                     [collectionSize]="listReligion.length" [boundaryLinks]="true"
                     aria-label="Default pagination"
                     class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"

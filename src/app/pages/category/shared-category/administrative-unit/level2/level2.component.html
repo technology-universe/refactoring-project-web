@@ -18,7 +18,7 @@
                 <label for="se-option" class="col-2" style="font-weight: bold; padding-right: 20px;">{{'category-district-name' |
                     translate}}:</label>
                     <!-- <span>&nbsp;&nbsp;</span> -->
-                <select (change)="getDistrict($event.target.value)" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
+                <select (change)="loadData($event.target.value)" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
                     <option value="" disabled selected class="text-center"></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
