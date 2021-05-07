@@ -296,11 +296,14 @@
     "category-religion-name": "Tên tôn giáo",
     "category-religion-code": "Mã tôn giáo",
 
-    "category-economic-name": "Tên ngành kinh tế",
-    "category-economic-create": "Tạo mới ngành kinh tế",
-    "category-economic-update": "Cập nhật ngành kinh tế",
-    "category-economic-confirmdelete_title": "Chắc chắn xóa ngành kinh tế?",
-    "category-economic-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành kinh tế này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-economic-sector-name": "Tên ngành kinh tế",
+    "category-economic-sector-code": "Mã ngành",
+    "category-economic-sector-parentcode": "Tên ngành kinh tế cha",
+    "category-economic-sector-create": "Tạo mới ngành kinh tế",
+    "category-economic-sector-update": "Cập nhật ngành kinh tế",
+    "category-economic-sector-confirmdelete_title": "Chắc chắn xóa ngành kinh tế?",
+    "category-economic-sector-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành kinh tế này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    
     "category-formality": "Thủ tục",
     "category-formality-code": "Mã thủ tục",
     "category-formality-name": "Tên thủ tục",
@@ -342,5 +345,9 @@
     "category-state-agency_title": "Danh mục cơ quan",
     "category-state-agency-id" : "Id cơ quan",
     "category-state-agency-code" : "Mã cơ quan",
-    "category-state-agency-name" : "Tên cơ quan"
+    "category-state-agency-name" : "Tên cơ quan",
+
+    "category-product-sector-name": "Tên ngành",
+    "category-product-sector-code": "Mã ngành sản phẩm",
+    "category-product-sector-parentcode": "Tên ngành sản phẩm cha"
 }

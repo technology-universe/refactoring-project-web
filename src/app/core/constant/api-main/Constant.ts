@@ -39,12 +39,12 @@ export const Constant = {
     GENDER_DETAIL: 'Gender/{unit_id}',
 
     // ECONOMIC CATEGORY
-    EC_GET_LIST: "Economic",
-    EC_CREATE: "Economic",
-    EC_UPDATE: "Economic/{id}",
-    EC_DELETE: "Economic/{id}",
-    EC_GET_BY_ID: "Economic/{id}",
-    EC_LIST_PAGING: "Economic/listPaging",
+    EC_GET_LIST: "EconomicSector",
+    EC_CREATE: "EconomicSector",
+    EC_UPDATE: "EconomicSector/{id}",
+    EC_DELETE: "EconomicSector/{id}",
+    EC_GET_BY_ID: "EconomicSector/{id}",
+    EC_LIST_PAGING: "EconomicSector/listPaging",
 
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced",
@@ -65,4 +65,12 @@ export const Constant = {
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: 'StateAgency',
     STATEAGENCY_DETAIL: 'StateAgency/{unit_id}',
+    
+    // PRODUCT SECTOR CATEGORY
+    PRODUCTSECTOR_LIST: "ProductSector",
+    PRODUCTSECTOR_CREATE: "ProductSector",
+    PRODUCTSECTOR_UPDATE: "ProductSector/{id}",
+    PRODUCTSECTOR_DELETE: "ProductSector/{id}",
+    PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
+    PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
 }

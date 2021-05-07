@@ -29,7 +29,8 @@ const routes: Routes = [
         
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 
-        { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic/economic.module').then(m => m.EconomicModule) },
+        { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic-sector/economic-sector.module').then(m => m.EconomicSectorModule) },
+        { path: 'industry-and-trade/2', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-sector/product-sector.module').then(m => m.ProductSectorModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

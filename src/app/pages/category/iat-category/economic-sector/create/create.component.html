@@ -9,8 +9,8 @@
         <div class="card-body">
             <div class="detail-page">
                 <div class="title">
-                    <span *ngIf="isCreatePage">{{'category-economic-create' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'category-economic-update' | translate}}</span>
+                    <span *ngIf="isCreatePage">{{'category-economic-sector-create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'category-economic-sector-update' | translate}}</span>
                 </div>  
                 <div class="pr-5 pl-5">
                     <form class="form" [formGroup]='actionFormGroup'>
@@ -18,9 +18,9 @@
                         <input type="hidden" formControlName="id">
 
                         <div class="row mb-3">
-                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-economic-name' | translate}}:</label>
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-economic-sector-name' | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'category-economic-name' | translate}}">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'category-economic-sector-name' | translate}}">
                                 <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                                     <div *ngIf="name.errors.required">
                                         {{'unit-validate-name_require' | translate}}

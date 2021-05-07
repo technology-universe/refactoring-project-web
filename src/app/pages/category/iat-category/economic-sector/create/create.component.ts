@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { EconomicCategoryService } from '../../../shared/services/economic-category.service';
-import { EconomicModel } from '../../../shared/models/economic-category.model';
+import { EconomicSectorService } from '../../../shared/services/economic-sector.service';
+import { EconomicSectorModel } from '../../../shared/models/economic-sector.model';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -21,9 +21,9 @@ export class CreateComponent implements OnInit {
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
-    economicDetail: EconomicModel;
+    economicDetail: EconomicSectorModel;
 
-    constructor(public service: EconomicCategoryService, public toast: ToastrService
+    constructor(public service: EconomicSectorService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -55,28 +55,20 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    get id1() {
-        return this.actionFormGroup.get('id1');
+    get id() {
+        return this.actionFormGroup.get('id');
     }
 
-    get id2() {
-        return this.actionFormGroup.get('id2');
-    }
-
-    get id3() {
-        return this.actionFormGroup.get('id3');
-    }
-
-    get id4() {
-        return this.actionFormGroup.get('id4');
-    }
-
-    get id5() {
-        return this.actionFormGroup.get('id5');
+    get code() {
+        return this.actionFormGroup.get('name');
     }
 
     get name() {
         return this.actionFormGroup.get('name');
+    }
+
+    get parentcode() {
+        return this.actionFormGroup.get('parentcode');
     }
 
     checkUrl() {
@@ -94,12 +86,9 @@ export class CreateComponent implements OnInit {
 
                     this.actionFormGroup.setValue({
                         "id": this.economicDetail.id,
-                        "id1": this.economicDetail.id1,
-                        "id2": this.economicDetail.id2,
-                        "id3": this.economicDetail.id3,
-                        "id4": this.economicDetail.id4,
-                        "id5": this.economicDetail.id5,
-                        "name": this.economicDetail.name
+                        "code": this.economicDetail.code,
+                        "name": this.economicDetail.name,
+                        "parentcode": this.economicDetail.parentcode
                     });
 
                 } else {
@@ -119,18 +108,16 @@ export class CreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let data = form as EconomicModel;
+        let data = form as EconomicSectorModel;
 
         if (data.id.toString() === '') {
             // Tạo mới
             try {
                 const reqObjectData = {
-                    "id1": data.id1,
-                    "id2": data.id2,
-                    "id3": data.id3,
-                    "id4": data.id4,
-                    "id5": data.id5,
-                    "name": data.name
+                    "id": data.id,
+                    "code": data.code,
+                    "name": data.name,
+                    "parentcode": data.parentcode
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -168,9 +155,4 @@ export class CreateComponent implements OnInit {
             }
         }
     }
-
-
-
-
-
 }

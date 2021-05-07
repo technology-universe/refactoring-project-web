@@ -3,12 +3,12 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
-import { EconomicModel } from '../models/economic-category.model';
+import { EconomicSectorModel } from '../models/economic-sector.model';
 
 @Injectable({
     providedIn: 'root'
 })
-export class EconomicCategoryService {
+export class EconomicSectorService {
     apiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
@@ -24,7 +24,6 @@ export class EconomicCategoryService {
 
         const url = this.apiUrl.concat(Constant.EC_GET_LIST)
         return this.http.get(url, { headers: headers });
-
     }
 
     create(data: any) {
@@ -49,7 +48,7 @@ export class EconomicCategoryService {
       }
     
 
-    update(data: EconomicModel) {
+    update(data: EconomicSectorModel) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

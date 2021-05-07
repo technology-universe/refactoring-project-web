@@ -1,11 +1,8 @@
-export class EconomicModel {
+export class EconomicSectorModel {
     id: string;
-    id1: string
-    id2: string
-    id3: string
-    id4: string
-    id5: string
+    code: string
     name: string
+    parentcode: string
     lgspId: string
     syncStatus: string
     syncDate: string
