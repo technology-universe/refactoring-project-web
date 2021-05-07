@@ -1,5 +1,9 @@
 import { Injectable } from '@angular/core';
-import { GroupPermissionModel, ActionGroupPermissionModel, PermissionObjectModel, ActionPermissionObjectModel } from '../models/permission.model';
+import { 
+  GroupPermissionModel, GroupPermissionActionModel, 
+  PermissionObjectModel, PermissionObjectActionModel, 
+  PermissionActionModel
+} from '../models/permission.model';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
@@ -74,7 +78,7 @@ export class PermissionService {
     return this.http.get(url, {headers: headers});
   }
 
-  GP_create(data: ActionGroupPermissionModel){
+  GP_create(data: GroupPermissionActionModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -83,7 +87,7 @@ export class PermissionService {
     return this.http.post(url, data, {headers: headers});
   }
 
-  GP_update(id: string, data: ActionGroupPermissionModel){
+  GP_update(id: string, data: GroupPermissionActionModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -120,7 +124,7 @@ export class PermissionService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.systemApiUrl.concat(Constant.SM_PERM_LIST_PAGING)
+    const url = this.systemApiUrl.concat(Constant.SM_PO_LIST_PAGING)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
@@ -148,7 +152,7 @@ export class PermissionService {
     return this.http.get(url, {headers: headers});
   }
 
-  PO_create(data: ActionPermissionObjectModel){
+  PO_create(data: PermissionObjectActionModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -157,7 +161,7 @@ export class PermissionService {
     return this.http.post(url, data, {headers: headers});
   }
 
-  PO_update(id: string, data: ActionPermissionObjectModel){
+  PO_update(id: string, data: PermissionObjectActionModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -173,6 +177,45 @@ export class PermissionService {
     });
     const url = this.systemApiUrl.concat(Constant.SM_PO_DELETE).replace("{id}", id);    
     return this.http.delete(url, {headers: headers});
+  }
+  //#endregion
+  //#region Permission
+  Perm_getListByGroupPermission(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST_BY_GP).replace("{id}", id);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  Perm_getList(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_GET_LIST);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  Perm_create(data: PermissionActionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_CREATE);    
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  Perm_update(id: string, data: PermissionActionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data, {headers: headers});
   }
   //#endregion
 }

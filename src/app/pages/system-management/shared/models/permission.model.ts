@@ -8,7 +8,7 @@ export class GroupPermissionModel {
   updatedAt: string;
 }
 
-export class ActionGroupPermissionModel {
+export class GroupPermissionActionModel {
   code : string;
   name: string;
 }
@@ -23,7 +23,7 @@ export class PermissionObjectModel {
   updatedAt: string;
 }
 
-export class ActionPermissionObjectModel {
+export class PermissionObjectActionModel {
   type : string;
   name: string;
 }
@@ -43,4 +43,25 @@ export class PermissionModel {
   permission_url : string;
   permission_alias : string;
   permission_action : ActionModel;
+}
+
+export class _PermissionModel {
+  allowCreate: number
+  allowDelete: number
+  ​​​allowUpdate: number
+  ​​​allowView: number
+  ​​​createdAt: string
+  ​​​id: string
+  ​​​permObject: PermissionObjectModel
+  ​​​permissionGroup: GroupPermissionModel
+  ​​​updatedAt: string
+}
+
+export class PermissionActionModel {
+  allowCreate: number
+  allowDelete: number
+  ​​​allowUpdate: number
+  ​​​allowView: number
+  ​​​permObject: PermissionObjectModel
+  ​​​permissionGroup: GroupPermissionModel
 }

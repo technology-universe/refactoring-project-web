@@ -47,10 +47,10 @@ export const Constant = {
     SM_PO_UPDATE: 'permObject/{id}',
     SM_PO_DETAIL: 'permObject/{id}',
     //PERMISSION
-    SM_PERM_GET_LIST: 'permission?searchKey={searchKey}',
-    SM_PERM_LIST_PAGING: 'permission/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
+    SM_PERM_GET_LIST: 'permission',
     SM_PERM_CREATE: 'permission',
-    SM_PERM_DELETE: 'permission/{id}',
+    // SM_PERM_DELETE: 'permission/{id}',
     SM_PERM_UPDATE: 'permission/{id}',
-    SM_PERM_DETAIL: 'permission/{id}',
+    // SM_PERM_DETAIL: 'permission/{id}',
 }

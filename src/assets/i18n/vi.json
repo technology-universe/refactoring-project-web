@@ -45,6 +45,10 @@
     "global_authorize": "Quyền",
     "global_mail": "Email",
     "global_no-infor": "Không có thông tin",
+    "global_view_min": "Xem",
+    "global_update_min": "Sửa",
+    "global_create_min": "Thêm",
+    "global_delete_min": "Xóa",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -217,6 +221,8 @@
     "permission-perm_obj_update_success": "Chỉnh sửa chức năng thành công",
     "permission-perm_obj_name": "Tên chức năng",
     "permission-perm_obj_type": "Kiểu chức năng",
+    "permission-perm_action_success": "Cập nhật chức năng cho nhóm quyền thành công",
+
 
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",
