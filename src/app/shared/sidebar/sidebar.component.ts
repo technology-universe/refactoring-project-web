@@ -35,7 +35,7 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
-    this.avatarUrl = CacheAll.getCookie("user_image_url") ? CacheAll.getCookie("user_image_url") : "assets/images/icons/unknown_user.jpg";
+    this.checkImg();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -55,6 +55,12 @@ export class SidebarComponent implements OnInit {
         }
       });
     });
+  }
+
+  checkImg(){
+    let imgUrl = CacheAll.getCookie("user_image_url");
+    if (imgUrl == "" || imgUrl == "undefined") this.avatarUrl = "assets/images/icons/unknown_user.jpg"
+    else this.avatarUrl = imgUrl;
   }
 
   submitLogout(){
@@ -90,12 +96,12 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/user",
           },
           {
-            name: "Phân quyền", //"sidebar-menu-system_management_config",
+            name: "Phân quyền", //"sidebar-menu-system_management_bussiness_process_config",
             routerLink: "/system-management/permission",
           },
           {
-            name: "Cấu hình hệ thống", //"sidebar-menu-system_management_config",
-            routerLink: "/system-management/config",
+            name: "Cấu hình quy trình nghiệp vụ", //"sidebar-menu-system_management_bussiness_process_config",
+            routerLink: "/system-management/business-process-config",
           },
           {
             name: "Cấu hình sao lưu", //"sider-menu-system_management_backup"

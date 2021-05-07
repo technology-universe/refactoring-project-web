@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {Location} from '@angular/common'; 
+import { Location } from '@angular/common'; 
 import { ChangeURLModel } from '@shared/models/global.model';
 
 
@@ -18,5 +18,23 @@ export class BasicService {
     newUrl = newUrl.replace(/.$/,"");
     
     this.location.replaceState(newUrl);
+  }
+
+  replaceUrlAfterSearch(currentUrl, page, sort, sortBy, searchKey){
+    let data = [{
+      key: "page",
+      value: page
+    },{
+      key: "sort",
+      value: sort
+    },{
+      key: "sortBy",
+      value: sortBy
+    },{
+      key: "searchKey",
+      value: searchKey
+    }] as ChangeURLModel[];
+
+    this.replaceUrlParams(currentUrl, data);
   }
 }

@@ -47,7 +47,7 @@ export class UserDataModel {
     statusUpdAt: string;
     id: string;
     createdAt: string;
-    unit: RoleModel;
+    department: RoleModel;
     position: RoleModel;
     avatarUrl: string;
     phone: string;
