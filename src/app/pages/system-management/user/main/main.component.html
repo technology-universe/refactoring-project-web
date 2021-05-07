@@ -62,11 +62,11 @@
                                         <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                         <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                             <a *ngIf="user.status === 1" class="dropdown-item" (click)="toogleActiveUser(false, user.id)">
-                                                <i class="mdi mdi-account-cancel-outline mr-2 text-danger"></i>
+                                                <i class="mdi mdi-lock mr-2 text-danger"></i>
                                                 {{'user-lock' | translate}}
                                             </a>
                                             <a *ngIf="user.status === 0" class="dropdown-item" (click)="toogleActiveUser(true, user.id)">
-                                                <i class="mdi mdi-account-check-outline mr-2 text-success"></i>
+                                                <i class="mdi mdi-lock-open mr-2 text-success"></i>
                                                 {{'user-unlock' | translate}}
                                             </a>
                                             <a class="dropdown-item" (click)="resetPassword(user.id)">
