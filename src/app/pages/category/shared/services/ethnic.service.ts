@@ -21,8 +21,10 @@ export class EthnicService {
         this.token = CacheAll.getCache("token")
     }
 
-    getEthnic(searchKey: string) {
+    getEthnic(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.systemApiUrl.concat(Constant.ETH_GET_LIST).replace("{searchKey}", searchKey)
+                                                                .replace("{sortBy}", sortBy)
+                                                                .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

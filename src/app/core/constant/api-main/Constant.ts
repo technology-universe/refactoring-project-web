@@ -14,21 +14,19 @@ export const Constant = {
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     // ADMINISTRATIVE UNIT CATEGORY
-    PROVINCE: 'Province',
-    DISTRICT: 'District',
-    DISTRICT_OF: 'District/of/{code}',
-    WARD: 'Ward',
-    WARD_OF: 'Ward/of/{code}',
+    PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    DISTRICT_OF: 'District/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ETHNIC CATEGORY
-    ETH_GET_LIST: "Ethnic?searchKey={searchKey}",
+    ETH_GET_LIST: "Ethnic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ETH_GET_BY_ID: "Ethnic/{id}",
     ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
     
     // RELIGION CATEGORY
-    RC_GET_LIST: "Religion",
+    RC_GET_LIST: "Religion?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     RC_GET_BY_ID: "Religion/{id}",
-    RC_LIST_PAGING: "Religion/listPaging",
+    RC_LIST_PAGING: "Religion/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
 
     //NATINALITY CATEGORY
     NATINALITY_LIST: 'Nationality',

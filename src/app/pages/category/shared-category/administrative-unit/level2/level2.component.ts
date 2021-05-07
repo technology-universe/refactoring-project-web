@@ -1,8 +1,10 @@
 import { Component, OnInit, ViewChild, Input, SimpleChanges} from '@angular/core';
 import { DistrictModel, ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
+import { BasicService } from '@core/services/basic/basic.service';
+import { Router, ActivatedRoute } from '@angular/router'
 
 
 @Component({
@@ -21,14 +23,25 @@ export class Level2Component implements OnInit {
     provinceCode: string
     @Input() searchKey: string
 
-    constructor(private service: AdministrativeUnitService, public toast: ToastrService) { }
+    sortBy: string = 'code'
+    sortOrder: string = 'asc'
+    constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
+        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        this.activatedRoute.queryParams.subscribe(data => {
+            this.page = data.page ? parseInt(data.page) : 1;
+            this.searchKey = data.searchKey ? data.searchKey : "";
+            this.sortOrder = data.sort ? data.sort : "asc";
+            this.sortBy = data.sortBy ? data.sortBy : "code";
+        })
+    }
 
     ngOnInit(): void {
         this.getProvince()
+        // this.loadData(this.provinceCode);
     }
 
     ngOnChanges(changes: SimpleChanges){
-        this.getDistrict(this.provinceCode)
+        this.loadData(this.provinceCode);
     }
 
     getProvince() {
@@ -45,13 +58,7 @@ export class Level2Component implements OnInit {
 
     getDistrict(code: string) {
         this.provinceCode = code
-        if(this.searchKey){
-            this.searchKey = this.searchKey
-        }
-        else{
-            this.searchKey = ''
-        }
-        this.service.getDistrictWithProviceCode(code, 'code', 'asc', this.searchKey).subscribe(data => {
+        this.service.getDistrictWithProviceCode(code, this.sortBy, this.sortOrder, this.searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if(result.code === 0){
                 this.listDistrict = result['data']
@@ -62,4 +69,31 @@ export class Level2Component implements OnInit {
         })
     }
 
+    loadData(provinceCode: string) {
+        try {
+            // this.changeUrl();
+            this.getDistrict(provinceCode);
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    changeUrl() {
+        let currentUrl = window.location.pathname;
+        let data = [{
+            key: "page",
+            value: this.page
+        }, {
+            key: "sort",
+            value: this.sortOrder
+        }, {
+            key: "sortBy",
+            value: this.sortBy
+        }, {
+            key: "searchKey",
+            value: this.searchKey
+        }] as ChangeURLModel[];
+        this.basicService.replaceUrlParams(currentUrl, data);
+    }
 }
