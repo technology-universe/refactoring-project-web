@@ -227,30 +227,30 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   clearAllDraw() {
     this.view.graphics.removeAll()
   }
-  drawPoint() {
+  drawPoint(id) {
     this.view.when(() => {
       let draw = new Draw({
         view: this.view
       });
-      this.enableCreatePoint(draw);
+      this.enableCreatePoint(draw, id);
     });
   }
   // https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html
-  enableCreatePoint(draw): void {
+  enableCreatePoint(draw, id): void {
     const action = draw.create('point');
     // PointDrawAction.cursor-update
     // Give a visual feedback to users as they move the pointer over the view
     action.on('cursor-update', evt => {
-      this.createPointGraphic(evt.coordinates);
+      this.createPointGraphic(evt.coordinates, id);
     });
     // PointDrawAction.draw-complete
     // Create a point when user clicks on the view or presses 'C' key.
     action.on('draw-complete', evt => {
-      this.createPointGraphic(evt.coordinates);
+      this.createPointGraphic(evt.coordinates, id);
     });
   }
 
-  createPointGraphic(coordinates): void {
+  createPointGraphic(coordinates, id): void {
     this.view.graphics.removeAll();
     const point = {
       type: 'point', // autocasts as /Point
@@ -259,7 +259,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       spatialReference: this.view.spatialReference
     };
     const symb = {
-      type: 'simple-marker', // autocasts as SimpleMarkerSymbol
+      type: "picture-marker", // autocasts as SimpleMarkerSymbol
+      url: `../${id}`,
       style: 'square',
       color: 'red',
       size: '16px',

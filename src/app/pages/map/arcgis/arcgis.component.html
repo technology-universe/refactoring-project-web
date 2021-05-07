@@ -35,7 +35,7 @@
                         <h4>Lớp bản đồ chuyên đề</h4>
                         <div class="d-flex justify-content-end">
                             <span class="rounded-pill">
-                                <button class="btn btn-success fixPaddingButton" (click)="drawPoint()"><i class="fa fa-plus"></i></button>
+                                <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
                                 <button class="btn btn-danger fixPaddingButton"><i class="fa fa-minus"></i></button>
                                 <button class="btn btn-light fixPaddingButton" (click)="clearAllDraw()"><i class="fa fa-refresh"></i></button>
                             </span>
@@ -61,7 +61,7 @@
                                     </div>
                                 </div>
                                 <span class="rounded-pill">
-                                    <button class="btn btn-primary fixPaddingButton"><i
+                                    <button class="btn btn-primary fixPaddingButton" (click)="drawPoint(item.icon)"><i
                                             class="mdi mdi-plus"></i></button>
                                     <button class="btn btn-light fixPaddingButton" (click)="showLayer(item.id)"><i
                                             [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
