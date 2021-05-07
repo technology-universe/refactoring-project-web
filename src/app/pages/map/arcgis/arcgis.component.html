@@ -22,7 +22,11 @@
                                     </div>
                                 </div>
                                 <span class="rounded-pill">
-                                    <button class="btn btn-light fixPaddingButton"><i class="fa fa-eye"></i></button>
+                                    <div class="btn fixPaddingButton" style="cursor: auto;">
+                                        <input type="radio" id="{{item.id}}" name="basemap" value="{{item.id}}"
+                                            [checked]="curBasemap === item.id" (click)="changeBasemap(item.id)">
+                                    </div>
+
                                 </span>
                             </li>
                         </ol>
@@ -31,10 +35,9 @@
                         <h4>Lớp bản đồ chuyên đề</h4>
                         <div class="d-flex justify-content-end">
                             <span class="rounded-pill">
-                                <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
-                                <button class="btn btn-danger fixPaddingButton"><i
-                                        class="fa fa-minus fixPaddingButton"></i></button>
-                                <button class="btn btn-light fixPaddingButton"><i class="fa fa-refresh"></i></button>
+                                <button class="btn btn-success fixPaddingButton" (click)="drawPoint()"><i class="fa fa-plus"></i></button>
+                                <button class="btn btn-danger fixPaddingButton"><i class="fa fa-minus"></i></button>
+                                <button class="btn btn-light fixPaddingButton" (click)="clearAllDraw()"><i class="fa fa-refresh"></i></button>
                             </span>
                         </div>
                         <ol class="list-group list-group-flush">
@@ -80,55 +83,71 @@
                         Tìm kiếm layer
                     </h3>
                 </div>
-                <div class="card-body" style="padding: 0;">
-                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
-                        <ngb-tab id="attr">
-                            <ng-template ngbTabTitle>
-                                Thuộc tính
-                                <i class="mdi mdi-sync text-primary ml-2"></i>
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <div class="form-group optionbox">
-                                    <select class="form-control custom-select">
-                                        <option value="">-- Chọn lớp dữ liệu --</option>
-                                        <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
-                                    </select>
+                <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
+                    <ngb-tab id="attr">
+                        <ng-template ngbTabTitle>
+                            Thuộc tính
+                            <i class="mdi mdi-sync text-primary ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent class="tab-content">
+                            <div class="form-group optionbox">
+                                <select class="form-control custom-select">
+                                    <option value="">-- Chọn lớp dữ liệu --</option>
+                                    <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
+                                </select>
+                            </div>
+                            <searchbox [id]='"search-object-layer"'></searchbox>
+                            <div class="d-flex justify-content-end" style="margin-top: 1em;">
+                                <div>
+                                    <button class="btn btn-info"><i class="fa fa-download customIcon"></i></button>
                                 </div>
-                                <searchbox [id]='"search-object-layer"'></searchbox>
-                                <div class="d-flex justify-content-end" style="margin-top: 1em;">                          
-                                    <div>
-                                        <button class="btn btn-info"><i class="fa fa-download customIcon"></i></button>
-                                    </div>
-                                    <div>
-                                        <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
-                                    </div>
+                                <div>
+                                    <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
                                 </div>
-                            </ng-template>
-                        </ngb-tab>
-                        <ngb-tab id="sync">
-                            <ng-template ngbTabTitle>
-                                Không gian
-                                <i class="mdi mdi-sync text-primary ml-2"></i>
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <div class="form-group optionbox">
-                                    <select class="form-control custom-select">
-                                        <option value="">-- Chọn lớp dữ liệu --</option>
-                                        <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
-                                    </select>
+                            </div>
+                            <div class="table-responsive" style="margin-top: 2em;">
+                                <table class="table table-hover fixed-width">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>{{'global_name' | translate}}</th>
+                                            <th>{{'log_system-layer' | translate}}</th>
+                                            <th>{{'log_system-last_update' | translate}}</th>
+                                            <th>{{'log_system-last_upload' | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                                <div class="mt-2">
+                                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
                                 </div>
-                                <div class="d-flex justify-content-end">                          
-                                    <div>
-                                        <button class="btn btn-info"><i class="fa fa-map-marker customIcon"></i></button>
-                                    </div>
-                                    <div>
-                                        <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
-                                    </div>
+                            </div>
+                        </ng-template>
+                    </ngb-tab>
+                    <ngb-tab id="sync">
+                        <ng-template ngbTabTitle>
+                            Không gian
+                            <i class="mdi mdi-sync text-primary ml-2"></i>
+                        </ng-template>
+                        <ng-template ngbTabContent>
+                            <div class="form-group optionbox">
+                                <select class="form-control custom-select">
+                                    <option value="">-- Chọn lớp dữ liệu --</option>
+                                    <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
+                                </select>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <div>
+                                    <button class="btn btn-info" (click)="drawPolygon()"><i class="fa fa-map-marker customIcon"></i></button>
                                 </div>
-                            </ng-template>
-                        </ngb-tab>
-                    </ngb-tabset>
-                </div>
+                                <div>
+                                    <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </ngb-tab>
+                </ngb-tabset>
             </div>
         </perfect-scrollbar>
     </div>
@@ -137,13 +156,52 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-start">
                     <h3>
-                        <i (click)="changeShowMenu('road')" class="fa fa-angle-double-up closeMenuButton"
+                        <i (click)="changeShowMenu('road')" class="fa fa-window-close closeMenuButton"
                             aria-hidden="true"></i>
                         Tìm kiếm đường đi
                     </h3>
                 </div>
                 <div class="card-body">
+                    <p>Chọn điểm bắt đầu:</p>
                     <searchbox [id]='"test"'></searchbox>
+                    <p>Chọn điểm đến:</p>
+                    <searchbox [id]='"test"'></searchbox>
+                    <div class="d-flex justify-content-end" style="margin-top: 1em;">
+                        <div>
+                            <button class="btn btn-info"><i class="fa fa-floppy-o customIcon"></i></button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary"><i class="fa fa-folder-open-o customIcon"></i></button>
+                        </div>
+                        <div>
+                            <button class="btn btn-info"><i class="fa fa-download customIcon"></i></button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary"><i class="fa fa-times customIcon"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="margin-top: 2em;">
+                        <table class="table table-hover fixed-width">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>{{'global_name' | translate}}</th>
+                                    <th>{{'log_system-layer' | translate}}</th>
+                                    <th>{{'log_system-last_update' | translate}}</th>
+                                    <th>{{'log_system-last_upload' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                        <div class="mt-2">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    tesst
+                    <!-- <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="data.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination>  -->
                 </div>
             </div>
         </perfect-scrollbar>
@@ -160,7 +218,7 @@
 
         <div class="p-2 tool">
             <button (click)="changeShowMenu('road')" class="btn btn-success customButton"><i
-                    class="fa fa-map customIcon"></i></button>
+                    class="fa fa-road customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
