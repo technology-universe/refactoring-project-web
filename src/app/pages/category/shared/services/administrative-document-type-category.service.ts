@@ -25,7 +25,7 @@ export class AdministrativeDocumentTypeService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.ADMINISTRATIVEDOCUMENTTYPE_LIST);
+    const url = this.systemApiUrl.concat(Constant.ADMSTRDOCTYPE_LIST);
     return this.http.get(url, {headers: headers});
   }
 
