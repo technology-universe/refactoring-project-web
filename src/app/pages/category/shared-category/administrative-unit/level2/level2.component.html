@@ -2,9 +2,9 @@
     <div class="card-body">
         <div class="row">
             <div class="col">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
+                <label for="se-option" class="col-2" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
                     translate}}:</label>
-                <select id="se-option" class="custom-select" style="width: 25%;">
+                <select id="se-option" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
                     <option>{{'category-every-day' | translate}}</option>
                     <option>{{'category-every-week' | translate}}</option>
                     <option>{{'category-every-month' | translate}}</option>
@@ -15,9 +15,10 @@
         </div>
         <div class="row">
             <div class="col">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-district-name' |
+                <label for="se-option" class="col-2" style="font-weight: bold; padding-right: 20px;">{{'category-district-name' |
                     translate}}:</label>
-                <select (change)="getDistrict($event.target.value)" class="custom-select" style="width: 25%;">
+                    <!-- <span>&nbsp;&nbsp;</span> -->
+                <select (change)="loadData($event.target.value)" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
                     <option value="" disabled selected class="text-center"></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
@@ -32,10 +33,11 @@
         <table class="table table-hover">
             <thead>
                 <tr>
-                    <th scope="col" class="text-center" style="width: 20%;">{{'category-district-code' | translate}}</th>
+                    <th scope="col" class="text-center">{{'category-district-code' | translate}}</th>
                     <th scope="col" class="text-center">{{'category-district-name' | translate}}</th>
-                    <th scope="col" class="text-center" style="width: 30%;">{{'category-level' | translate}}
+                    <th scope="col" class="text-center">{{'category-level' | translate}}
                     </th>
+                    <th scope="col" class="text-center">{{'sync-date' | translate}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -43,6 +45,7 @@
                     <td class="text-center" style="height: 45px;">{{district.code}}</td>
                     <td class="text-center">{{district.name}}</td>
                     <td class="text-center">{{district.level}}</td>
+                    <td class="text-center"></td>
                 </tr>
             </tbody>
         </table>

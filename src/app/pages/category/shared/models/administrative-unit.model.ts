@@ -5,6 +5,9 @@ export class ProvinceModel {
     level: string
     id: string
     createdAt: string
+    lgspId: string
+    syncStatus: string
+    syncDate: string
 }
 
 export class DistrictModel {
@@ -14,6 +17,10 @@ export class DistrictModel {
     level: string
     id: string
     createdAt: string
+    lgspId: string
+    syncStatus: string
+    syncDate: string
+
 }
 
 export class WardModel {
@@ -23,4 +30,8 @@ export class WardModel {
     level: string
     id: string
     createdAt: string
+    lgspId: string
+    syncStatus: string
+    syncDate: string
+
 }

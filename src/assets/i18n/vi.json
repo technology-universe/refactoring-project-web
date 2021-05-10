@@ -330,13 +330,33 @@
     "category-religion-name": "Tên tôn giáo",
     "category-religion-code": "Mã tôn giáo",
 
+    "category-economic-sector-name": "Tên ngành kinh tế",
+    "category-economic-sector-code": "Mã ngành",
+    "category-economic-sector-parentcode": "Tên ngành kinh tế cha",
+    "category-economic-sector-create": "Tạo mới ngành kinh tế",
+    "category-economic-sector-update": "Cập nhật ngành kinh tế",
+    "category-economic-sector-confirmdelete_title": "Chắc chắn xóa ngành kinh tế?",
+    "category-economic-sector-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành kinh tế này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    
+    "category-formality": "Thủ tục",
+    "category-formality-code": "Mã thủ tục",
+    "category-formality-name": "Tên thủ tục",
+    "category-sector": "Lĩnh vực",
+    "category-sector-code": "Mã lĩnh vực",
+    "category-sector-name": "Tên lĩnh vực",
+    
+    "create-success": "Tạo mới thành công",
+    "update-success": "Cập nhật thành công",
+    "delete-success": "Xóa thành công",
+    "sync-date": "Thời gian đồng bộ",
+    "hide-show": "Ẩn/Hiện",
 
     "category-nationality_category_title": "Danh mục quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
     "category-nationality-code" : "Mã quốc tịch",
-    "category-nationality-code2" : "Mã quốc tịch 2",
-    "category-nationality-code3" : "Mã quốc tịch 3",
-    "category-nationality-name" : "Tên quốc tịch",
+    "category-nationality-code2" : "Mã 2 ký tự",
+    "category-nationality-code3" : "Mã 3 ký tự",
+    "category-nationality-name" : "Tên quốc gia, quốc tịch",
 
     "category-gender_category_title": "Danh mục giới tính",
     "category-gender-id" : "Id giới tính",
@@ -359,5 +379,9 @@
     "category-state-agency_title": "Danh mục cơ quan",
     "category-state-agency-id" : "Id cơ quan",
     "category-state-agency-code" : "Mã cơ quan",
-    "category-state-agency-name" : "Tên cơ quan"
+    "category-state-agency-name" : "Tên cơ quan",
+
+    "category-product-sector-name": "Tên ngành",
+    "category-product-sector-code": "Mã ngành sản phẩm",
+    "category-product-sector-parentcode": "Tên ngành sản phẩm cha"
 }

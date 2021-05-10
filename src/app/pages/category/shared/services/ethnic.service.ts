@@ -9,10 +9,11 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 
+
 @Injectable({
     providedIn: 'root'
 })
-export class ReligionService {
+export class EthnicService {
     systemApiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
@@ -20,8 +21,10 @@ export class ReligionService {
         this.token = CacheAll.getCache("token")
     }
 
-    getEthnic() {
-        const url = this.systemApiUrl.concat(Constant.RC_GET_LIST)
+    getEthnic(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.ETH_GET_LIST).replace("{searchKey}", searchKey)
+                                                                .replace("{sortBy}", sortBy)
+                                                                .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -31,7 +34,7 @@ export class ReligionService {
     }
 
     getById(id: string){
-        const url = this.systemApiUrl.concat(Constant.RC_GET_BY_ID).replace('{id}', id)
+        const url = this.systemApiUrl.concat(Constant.ETH_GET_BY_ID).replace('{id}', id)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -40,5 +43,19 @@ export class ReligionService {
 
         return this.http.get(url, {headers: headers})
     }
+
+    getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.systemApiUrl.concat(Constant.ETH_LIST_PAGING)
+                                    .replace("{page}", "" + page)
+                                    .replace("{sort}", sort)
+                                    .replace("{sortBy}", sortBy)
+                                    .replace("{searchKey}", searchKey);
+        return this.http.get(url, {headers: headers});
+      }
 
 }

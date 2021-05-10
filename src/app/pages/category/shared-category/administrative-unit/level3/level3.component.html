@@ -30,8 +30,8 @@
                 <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-district-name' |
                     translate}}:</label>
 
-                <select (change)="getWard($event.target.value)" class="custom-select">
-                    <option value="" disabled selected></option>
+                <select (change)="loadData($event.target.value)" class="custom-select">
+                    <option value=""></option>
                     <option *ngFor="let district of listDistrict" [value]="district.code">
                         {{district.name}}
                     </option>
@@ -45,10 +45,11 @@
         <table class="table table-hover fixed-width">
             <thead>
                 <tr>
-                    <th scope="col" class="text-center" style="width: 20%;">{{'category-ward-code' | translate}}</th>
+                    <th scope="col" class="text-center">{{'category-ward-code' | translate}}</th>
                     <th scope="col" class="text-center">{{'category-ward-name' | translate}}</th>
-                    <th scope="col" class="text-center" style="width: 30%;">{{'category-level' | translate}}
+                    <th scope="col" class="text-center">{{'category-level' | translate}}
                     </th>
+                    <th scope="col" class="text-center">{{'sync-date' | translate}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -56,6 +57,7 @@
                     <td class="text-center" style="height: 45px;">{{ward.code}}</td>
                     <td class="text-center">{{ward.name}}</td>
                     <td class="text-center">{{ward.level}}</td>
+                    <td class="text-center"></td>
                 </tr>
             </tbody>
         </table>

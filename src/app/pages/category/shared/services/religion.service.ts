@@ -9,11 +9,10 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 
-
 @Injectable({
     providedIn: 'root'
 })
-export class EthnicService {
+export class ReligionService {
     systemApiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
@@ -21,8 +20,10 @@ export class EthnicService {
         this.token = CacheAll.getCache("token")
     }
 
-    getEthnic() {
-        const url = this.systemApiUrl.concat(Constant.ETH_GET_LIST)
+    getReligion(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.RC_GET_LIST).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -32,7 +33,7 @@ export class EthnicService {
     }
 
     getById(id: string){
-        const url = this.systemApiUrl.concat(Constant.ETH_GET_BY_ID).replace('{id}', id)
+        const url = this.systemApiUrl.concat(Constant.RC_GET_BY_ID).replace('{id}', id)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
