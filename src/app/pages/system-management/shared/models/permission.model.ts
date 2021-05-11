@@ -1,3 +1,5 @@
+import { UserModel } from '../models/user.model';
+
 export class GroupPermissionModel {
   id: string;
   code : string;
@@ -64,4 +66,10 @@ export class PermissionActionModel {
   ​​​allowView: number
   ​​​permObject: PermissionObjectModel
   ​​​permissionGroup: GroupPermissionModel
+}
+
+export class UserPermissionModel {
+  id: string;
+  ​​​permissionGroup: GroupPermissionModel;
+  user: UserModel
 }

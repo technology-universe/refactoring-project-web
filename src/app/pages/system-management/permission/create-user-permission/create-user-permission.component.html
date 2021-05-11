@@ -1,0 +1,52 @@
+<ng-template #userPermissionModal let-modal >
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'permission-user_perm_create_title' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+        <div class="row pt-0">
+            <div class="col-xl-6 col-md-4 d-none d-md-block"></div>
+            <div class="col-xl-6 col-md-8 col-sm-12">
+                <searchbox [id]='"user_modal_searchId"' (onSearch)="search($event)"></searchbox>
+            </div>
+        </div>
+        <div class="table-responsive mt-2">
+            <table class="table table-borderless table-hover">
+                <thead>
+                    <tr >
+                        <th style="width: 10%;">#</th>                            
+                        <th style="width: 60%;">{{'user-fullname' | translate}}</th>
+                        <th style="width: 30%;">{{'user-role' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="showingUsers.length > 0">
+                    <tr *ngFor="let user of showingUsers | slice: (UP_page-1) * pageSize : UP_page * pageSize">
+                        <td style="height: 40px;"> 
+                            <input type="checkbox" class="form-check-input my-auto" #checkUser (change)="onCheck(user, checkUser.checked)">
+                        </td>
+                        <td>{{user.firstName}} {{user.lastName}}</td>
+                        <td  *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-warning">{{user.role.code}}</label></td>
+                        <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-primary">{{user.role.code}}</label></td>
+                        <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-success">{{user.role.code}}</label></td>
+                    </tr>
+                </tbody> 
+            </table>
+            <div class="mt-2" *ngIf="showingUsers.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <div *ngIf="showingUsers.length">
+                <ngb-pagination 
+                    [(page)]="UP_page" 
+                    [pageSize]="pageSize" [collectionSize]="showingUsers.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+                ></ngb-pagination>
+            </div>    
+        </div>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" [disabled]="selectionUsers.length === 0" (click)="clickLink()">{{'global_submit' | translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' | translate}}</button>
+    </div>
+</ng-template>

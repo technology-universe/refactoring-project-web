@@ -43,7 +43,7 @@ export class PermissionService {
     this.token = CacheAll.getCookie("token");
   }
 
-  //#region group permission
+  //#region GP_Group Permission
   GP_getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -117,7 +117,7 @@ export class PermissionService {
     return this.http.put(url, data, {headers: headers});
   }
   //#endregion
-  //#region permission obj
+  //#region PO_Permission Object
   PO_getListPaging(page: number, sort: string, sortBy:string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -179,7 +179,7 @@ export class PermissionService {
     return this.http.delete(url, {headers: headers});
   }
   //#endregion
-  //#region Permission
+  //#region Perm_Permission
   Perm_getListByGroupPermission(id: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -216,6 +216,17 @@ export class PermissionService {
     });
     const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE).replace("{id}", id);    
     return this.http.put(url, data, {headers: headers});
+  }
+  //#endregion
+  //#region UP_User Permission
+  UP_getListByGroupPermission(id: string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_UP_GET_LIST_BY_GP).replace("{id}", id).replace("{searchKey}", searchKey);    
+    return this.http.get(url, {headers: headers});
   }
   //#endregion
 }
