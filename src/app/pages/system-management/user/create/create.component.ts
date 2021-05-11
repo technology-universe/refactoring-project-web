@@ -28,7 +28,7 @@ export class CreateComponent implements OnInit {
   //list group
   listRoles: RoleModel[] = [];
   listPositions: RoleModel[] = [];
-  listUnits: RoleModel[] = [];
+  listDepartments: RoleModel[] = [];
 
   constructor(public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
@@ -59,12 +59,12 @@ export class CreateComponent implements OnInit {
       gender: new FormControl('', []),
       role: new FormControl('', [Validators.required]),
       position: new FormControl('', []),
-      unit: new FormControl('', [])
+      department: new FormControl('', [])
     });
     this.checkUrl();
     this.getListRoles();
     this.getListPositions();
-    this.getListUnits();
+    this.getListDepartments();
     if (!this.isCreatePage && this.userId){
       this.loadData();
     }
@@ -109,8 +109,8 @@ export class CreateComponent implements OnInit {
   get position() {
     return this.actionFormGroup.get('position');
   }
-  get unit() {
-    return this.actionFormGroup.get('unit');
+  get department() {
+    return this.actionFormGroup.get('department');
   }
 
   disabledCreateButton(){
@@ -149,7 +149,7 @@ export class CreateComponent implements OnInit {
             "gender":this.userDetail.gender ? this.userDetail.gender : "",
             "role":this.userDetail.role ? this.userDetail.role.code : "",
             "position":this.userDetail.position ? this.userDetail.position.code : "",
-            "unit":this.userDetail.unit ? this.userDetail.unit.code : ""
+            "department":this.userDetail.department ? this.userDetail.department.code : ""
           });
         } else {
           this.toast.error(result.message);
@@ -185,8 +185,8 @@ export class CreateComponent implements OnInit {
         role: {
           code: form.role
         },
-        unit: {
-          code: form.unit ? form.unit : null
+        department: {
+          code: form.department ? form.department : null
         },
         position: {
           code: form.position ? form.position : null
@@ -205,8 +205,8 @@ export class CreateComponent implements OnInit {
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
         gender: form.gender ? form.gender : null,              
-        unit: {
-          code: form.unit ? form.unit : null
+        department: {
+          code: form.department ? form.department : null
         },
         position: {
           code: form.position ? form.position : null
@@ -253,12 +253,12 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getListUnits(){
+  getListDepartments(){
     try {
-      this.userService.getListUnits().subscribe(rs => {
+      this.userService.getListDepartments().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listUnits = result.data as RoleModel[];
+          this.listDepartments = result.data as RoleModel[];
         } else {
           this.toast.error(result.message);
         }

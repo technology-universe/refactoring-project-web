@@ -29,7 +29,7 @@ export class UserService {
     statusUpdAt: "",
     id: "",
     createdAt: "",
-    unit: {
+    department: {
       code: "",
       name: "",
       id: ""
@@ -151,12 +151,12 @@ export class UserService {
     const url = this.systemApiUrl.concat(Constant.POSITION_GET_LIST);
     return this.http.get(url, {headers: headers});
   }
-  getListUnits(){
+  getListDepartments(){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = this.systemApiUrl.concat(Constant.UNIT_GET_LIST);
+    const url = this.systemApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
     return this.http.get(url, {headers: headers});
   }
 }
