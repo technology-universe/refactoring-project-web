@@ -7,10 +7,11 @@ import { ReusedModule } from '@reused/reused.module';
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
 import { DetailComponent } from './detail/detail.component';
+import { ChangePasswordComponent } from './change-password/change-password.component';
 
 
 @NgModule({
-  declarations: [MainComponent, CreateComponent, DetailComponent],
+  declarations: [MainComponent, CreateComponent, DetailComponent, ChangePasswordComponent],
   imports: [
     CommonModule,
     MailRoutingModule,

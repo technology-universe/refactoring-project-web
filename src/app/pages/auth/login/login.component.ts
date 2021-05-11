@@ -89,7 +89,9 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
-          this.routerService.navigate(['user']);
+          this.routerService.navigate(['user']).then(() => {
+            window.location.reload();
+          });
         } 
         // redirect to OTP if !deviceid  
         else if (result.code === 0 && !result.data){
