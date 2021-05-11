@@ -233,15 +233,15 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     if(this.genenrateDraw){
       this.genenrateDraw.reset()
     }
-    let listMenu = {
+    const listMenu = {
       "layer": (value) => {
-        this.layerMenu.nativeElement.style.display = value
+        this.layerMenu.nativeElement.style.display = value;
       },
       "search": (value) => {
-        this.searchMenu.nativeElement.style.display = value
+        this.searchMenu.nativeElement.style.display = value;
       },
       "add": (value) => {
-        this.addDataMenu.nativeElement.style.display = value
+        this.addDataMenu.nativeElement.style.display = value;
       },
       // "road": (value) => {
       //   this.searchRoadMenu.nativeElement.style.display = value
@@ -289,13 +289,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   // https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html
   enableCreatePoint(draw, id): void {
     const action = draw.create('point');
-    // PointDrawAction.cursor-update
-    // Give a visual feedback to users as they move the pointer over the view
     action.on('cursor-update', evt => {
       this.createPointGraphic(evt.coordinates, id);
     });
-    // PointDrawAction.draw-complete
-    // Create a point when user clicks on the view or presses 'C' key.
     action.on('draw-complete', evt => {
       this.createPointGraphic(evt.coordinates, id);
     })
