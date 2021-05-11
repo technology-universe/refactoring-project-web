@@ -4,15 +4,15 @@
             <div class="card">
                 <div (dblclick)="changeShowMenu('layer')"
                     class="card-header d-flex justify-content-between align-items-start">
-                    <h3>
+                    <h4>
                         <i (click)="changeShowMenu('layer')" class="fa fa-angle-double-up closeMenuButton"
                             aria-hidden="true"></i>
                         Lớp bản đồ
-                    </h3>
+                    </h4>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h4>Lớp bản đồ nền</h4>
+                        <h5>Lớp bản đồ nền</h5>
                         <ol class="list-group list-group-flush">
                             <li *ngFor="let item of listBaseMap"
                                 class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
@@ -32,14 +32,14 @@
                         </ol>
                     </div>
                     <div>
-                        <h4>Lớp bản đồ chuyên đề</h4>
-                        <div class="d-flex justify-content-end">
+                        <h5>Lớp bản đồ chuyên đề</h5>
+                        <!-- <div class="d-flex justify-content-end">
                             <span class="rounded-pill">
                                 <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
                                 <button class="btn btn-danger fixPaddingButton"><i class="fa fa-minus"></i></button>
                                 <button class="btn btn-light fixPaddingButton" (click)="clearAllDraw()"><i class="fa fa-refresh"></i></button>
                             </span>
-                        </div>
+                        </div> -->
                         <ol class="list-group list-group-flush">
                             <li class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
                                 <div class="ms-2 me-auto">
@@ -61,7 +61,7 @@
                                     </div>
                                 </div>
                                 <span class="rounded-pill">
-                                    <button class="btn btn-primary fixPaddingButton" (click)="drawPoint(item.icon)"><i
+                                    <button class="btn btn-primary fixPaddingButton" (click)="addDataLayer(item.icon)"><i
                                             class="mdi mdi-plus"></i></button>
                                     <button class="btn btn-light fixPaddingButton" (click)="showLayer(item.id)"><i
                                             [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
@@ -77,11 +77,11 @@
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-start">
-                    <h3>
+                    <h4>
                         <i (click)="changeShowMenu('search')" class="fa fa-angle-double-up closeMenuButton"
                             aria-hidden="true"></i>
                         Tìm kiếm layer
-                    </h3>
+                    </h4>
                 </div>
                 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
                     <ngb-tab id="attr">
@@ -139,7 +139,8 @@
                             </div>
                             <div class="d-flex justify-content-end">
                                 <div>
-                                    <button class="btn btn-info" (click)="drawPolygon()"><i class="fa fa-map-marker customIcon"></i></button>
+                                    <button class="btn btn-info" (click)="drawPolygon()"><i
+                                            class="fa fa-map-marker customIcon"></i></button>
                                 </div>
                                 <div>
                                     <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
@@ -151,7 +152,21 @@
             </div>
         </perfect-scrollbar>
     </div>
-    <div #searchRoadMenu class="menu">
+    <div #addDataMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h4>
+                        <i (click)="changeShowMenu('layer')" class="mdi mdi-arrow-left closeMenuButton" aria-hidden="true"></i>
+                        Thêm mới dữ liệu lớp bản đồ
+                    </h4>
+                </div>
+                <div class="card-body">
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <!-- <div #searchRoadMenu class="menu">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-start">
@@ -201,29 +216,30 @@
                 </div>
                 <div class="card-footer">
                     tesst
-                    <!-- <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="data.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination>  -->
                 </div>
             </div>
         </perfect-scrollbar>
-    </div>
+    </div> -->
     <div class="d-inline-flex flex-md-row-reverse flex-column-reverse editTools">
-
         <div class="p-2 tool">
-            <button class="btn btn-danger customButton"><i class="fa fa-pencil-square-o customIcon"></i></button>
+            <button class="btn btn-danger customButton">
+                <i class="mdi mdi-square-edit-outline mdi-18px customIcon"></i>
+            </button>
         </div>
 
         <div class="p-2 tool">
-            <button class="btn btn-warning customButton"><i class="fa fa-pencil customIcon"></i></button>
+            <button class="btn btn-warning customButton"><i class="mdi mdi-pencil mdi-18px customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
-            <button (click)="changeShowMenu('road')" class="btn btn-success customButton"><i
-                    class="fa fa-road customIcon"></i></button>
+            <a href="https://gis.vnptit.vn/js-api/sdk/example/javascript-api/basemap-api/find-road.html"><button
+                    class="btn btn-success customButton"><i
+                        class="mdi mdi-map-marker-path mdi-18px customIcon"></i></button></a>
         </div>
 
         <div class="p-2 tool">
             <button (click)="changeShowMenu('search')" class="btn btn-primary customButton"><i
-                    class="fa fa-search customIcon"></i></button>
+                    class="mdi mdi-magnify mdi-18px customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
@@ -238,29 +254,33 @@
 
         <div style="padding: 0.5em;"></div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton" (click)="setZoomMap('down')">
-                <i class="fa fa-minus customIcon"></i>
+            <button class="btn btn-light customButton" (click)="setZoomMap('down')"
+                style="border-bottom-left-radius: 10%; border-bottom-right-radius: 10%">
+                <i class="mdi mdi-minus mdi-18px customIcon"></i>
             </button>
         </div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton" (click)="setZoomMap('up')">
-                <i class="fa fa-plus customIcon"></i></button>
+            <button class="btn btn-light customButton" (click)="setZoomMap('up')"
+                style="border-top-left-radius: 10%; border-top-right-radius: 10%">
+                <i class="mdi mdi-plus mdi-18px customIcon"></i></button>
         </div>
 
         <div style="padding: 0.5em;"></div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton">
-                <i class="fa fa-info-circle customIcon" aria-hidden="true"></i>
+            <button class="btn btn-light customButton"
+                style="border-bottom-left-radius: 10%; border-bottom-right-radius: 10%">
+                <i class="mdi mdi-information-outline mdi-18px customIcon" aria-hidden="true"></i>
             </button>
         </div>
         <div class="p-2 tool">
             <button class="btn btn-light customButton" (click)="returnHome()">
-                <i class="fa fa-home customIcon" aria-hidden="true"></i>
+                <i class="mdi mdi-home-map-marker mdi-18px customIcon" aria-hidden="true"></i>
             </button>
         </div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton" (click)="returnCenter()">
-                <i class="fa fa-map-marker customIcon" aria-hidden="true"></i>
+            <button class="btn btn-light customButton" (click)="returnCenter()"
+                style="border-top-left-radius: 10%; border-top-right-radius: 10%">
+                <i class="mdi mdi-map-marker mdi-18px customIcon" aria-hidden="true"></i>
             </button>
         </div>
     </div>

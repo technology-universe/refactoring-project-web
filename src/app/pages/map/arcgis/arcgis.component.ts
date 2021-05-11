@@ -32,6 +32,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //#region variable of menu layer
   @ViewChild('layerMenu', { static: true }) private layerMenu: ElementRef;
+  @ViewChild('addDataMenu', { static: true }) private addDataMenu: ElementRef;
   showAll = false
   listLayer = [
     {
@@ -56,12 +57,12 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   ]
   listLayerIdShow = {}
-  curBasemap = "streets"
+  curBasemap = "topo"
   listBaseMap = [
     {
       name: "Bản đồ nền đường phố",
       icon: "assets/icon-layer/road-map.svg",
-      id: "streets"
+      id: "topo"
     },
     {
       name: "Bản đồ nền vệ tinh",
@@ -111,7 +112,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     const container = this.mapViewEl.nativeElement;
 
     this.map = new Map({
-      basemap: "streets" //topo, satellite, dark-gray, national-geographic. osm
+      basemap: this.curBasemap //topo, satellite, dark-gray, national-geographic. osm
     });
 
     this.view = new MapView({
@@ -224,15 +225,65 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.view.zoom = this.view.zoom - 1;
     }
   }
+  //#endregion
+
+  //#region Feature of Menu layer
+  changeShowMenu(id) {
+    this.clearAllDraw();
+    if(this.genenrateDraw){
+      this.genenrateDraw.reset()
+    }
+    let listMenu = {
+      "layer": (value) => {
+        this.layerMenu.nativeElement.style.display = value
+      },
+      "search": (value) => {
+        this.searchMenu.nativeElement.style.display = value
+      },
+      "add": (value) => {
+        this.addDataMenu.nativeElement.style.display = value
+      },
+      // "road": (value) => {
+      //   this.searchRoadMenu.nativeElement.style.display = value
+      // }
+    }
+    if (this.curMenu === "") {
+      this.curMenu = id
+      listMenu[this.curMenu]('block')
+    } else if (this.curMenu === id) {
+      listMenu[id]('none')
+      this.curMenu = ""
+    } else if (id in listMenu) {
+      listMenu[this.curMenu]('none')
+      listMenu[id]('block')
+      this.curMenu = id
+    }
+  }
+  changeBasemap(id) {
+    this.curBasemap = id
+    this.map.basemap = id
+  }
+  addDataLayer(id) {
+    this.clearAllDraw();
+    this.changeShowMenu('add');
+    this.drawPoint(id);
+  }
+
   clearAllDraw() {
     this.view.graphics.removeAll()
   }
+  private genenrateDraw;
   drawPoint(id) {
     this.view.when(() => {
-      let draw = new Draw({
-        view: this.view
-      });
-      this.enableCreatePoint(draw, id);
+      this.view.graphics.removeAll();
+      if(!this.genenrateDraw){
+        this.genenrateDraw = new Draw({
+          view: this.view
+        });
+      } else {
+        this.genenrateDraw.reset()
+      }
+      this.enableCreatePoint(this.genenrateDraw, id);
     });
   }
   // https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html
@@ -247,7 +298,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     // Create a point when user clicks on the view or presses 'C' key.
     action.on('draw-complete', evt => {
       this.createPointGraphic(evt.coordinates, id);
-    });
+    })
   }
 
   createPointGraphic(coordinates, id): void {
@@ -333,42 +384,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     // Add the drawn graphics to the view
     this.view.graphics.add(graphic);
-  }
-  //#endregion
-
-  //#region Feature of Menu layer
-  changeShowMenu(id) {
-    let listMenu = {
-      "layer": (value) => {
-        this.layerMenu.nativeElement.style.display = value
-      },
-      "search": (value) => {
-        this.searchMenu.nativeElement.style.display = value
-      },
-      "road": (value) => {
-        this.searchRoadMenu.nativeElement.style.display = value
-      }
-    }
-    if (this.curMenu === "") {
-      this.curMenu = id
-      listMenu[this.curMenu]('block')
-    } else if (this.curMenu === id) {
-      listMenu[id]('none')
-      this.curMenu = ""
-    } else if (id in listMenu) {
-      listMenu[this.curMenu]('none')
-      listMenu[id]('block')
-      this.curMenu = id
-    }
-    // if(this.layerMenu.nativeElement.style.zIndex == 2){
-    //   this.layerMenu.nativeElement.style.zIndex = 0
-    // } else {
-    //   this.layerMenu.nativeElement.style.zIndex = 2
-    // }
-  }
-  changeBasemap(id) {
-    this.curBasemap = id
-    this.map.basemap = id
   }
   //#endregion
 

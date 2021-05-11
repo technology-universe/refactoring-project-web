@@ -41,6 +41,9 @@
 
     .fixLiPadding {
         padding-right: 0;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        border: none;
     }
 
     .closeMenuButton {
@@ -63,6 +66,7 @@
 
         .customButton {
             border-radius: 50%;
+            padding: 0.5rem;
         }
     }
 }
