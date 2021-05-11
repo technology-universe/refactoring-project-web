@@ -278,5 +278,26 @@
     "category-ethnic-code": "Mã dân tộc",
 
     "category-religion-name": "Tên tôn giáo",
-    "category-religion-code": "Mã tôn giáo"
+    "category-religion-code": "Mã tôn giáo",
+
+    "statistic-infor":"Thông tin thống kê",
+    "statistic-criterion":"Tiêu chí thống kê",
+    "criterion":"-- Tiêu chí --",
+    "statistic-layer" : "-- Vui lòng chọn lớp --",
+    "statistic-domain":"Phạm vi thống kê",
+    "statistic-name":"Tên báo cáo",
+    "statistic-time": "Theo thời gian",
+    "statistic-zone": "Theo khu vực",
+    "statistic-zone-district": "-- Chọn quận huyện --",
+    "statistic-zone-ward": "-- Chọn phường xã --",
+    "statistic": "Thống kê",
+    "statistic-report": "BÁO CÁO THỐNG KÊ",
+    "statistic-save":"Lưu báo cáo",
+    "statistic-chart":"Biểu đồ",
+    "statistic-count-record":"Số lượng",
+    "statistic-record":"Bảng số liệu",
+    "statistic-export":"Xuất báo cáo",
+    "statistic-export-excel":"Xuất Excel .xls",
+    "statistic-export-pdf":"Xuất PDF .pdf",
+    "statistic-select-date":"Chọn ngày ..."
 }

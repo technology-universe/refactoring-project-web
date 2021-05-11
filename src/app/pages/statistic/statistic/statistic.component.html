@@ -1,0 +1,45 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-format-list-bulleted"></i></span> 
+            {{'sidebar-menu-statistic' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" | translate}}</a></li>
+            <!-- <li *ngIf="isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-shared_category_title" | translate}}</li>
+            <li *ngIf="!isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-iat_category_title" | translate}}</li> -->
+          </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card">
+            <perfect-scrollbar style="max-height: calc(100vh - 90px);" [config]="scrollbarConfig">
+                <div class="card" >
+                    <div class="card-body">
+                        <div class="head-card">
+                            <h4 class="mt-2">{{"statistic-report" | translate}}</h4>
+                            <button class="btn btn-primary" (click)="addStatistic()" >
+                                +
+                                </button>
+                        </div>
+                        <form class="app-search mr-2">
+                            <div class="position-relative">
+                                <searchbox [id]='"searchPermissionId"'></searchbox>
+                            </div>
+                        </form>
+                        
+                    </div>
+                </div> 
+            </perfect-scrollbar>
+        </div>  
+        <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 stretch-card pl-2">
+            <div class="card" >
+                <div class="card-body">
+                    <app-tabs-share></app-tabs-share>
+                </div>
+            </div> 
+        </div>  
+    </div>
+</div>
+

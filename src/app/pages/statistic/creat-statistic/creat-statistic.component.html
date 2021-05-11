@@ -1,0 +1,83 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-format-list-bulleted"></i></span>
+            {{"sidebar-menu-statistic" | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" |
+                        translate}}</a></li>
+                <!-- <li *ngIf="isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-shared_category_title" | translate}}</li>
+            <li *ngIf="!isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-iat_category_title" | translate}}</li> -->
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
+            <perfect-scrollbar style="max-height: calc(100vh - 90px);" [config]="scrollbarConfig">
+                <div class="card">
+                    <div class="card-body">
+                        <form class="form" [formGroup]='actionFormGroup'>
+                            <h4>{{"statistic-infor" | translate }}</h4>
+                            <div class="line mt-3 mb-4"></div>
+                            <h5>{{"log_system-layer" | translate }}</h5>
+                            <select formControlName="layer" class="form-control custom-select mb-2">
+                                <option class="title" value="">{{'statistic-layer' | translate}}</option>
+                                <option value="M">{{'user-gender_m' | translate}}</option>
+                                <option value="F">{{'user-gender_f' | translate}}</option>
+                            </select>
+                            <h5>{{"statistic-criterion" | translate }}</h5>
+                            <select formControlName="criterion" class="form-control custom-select mb-3
+                            ">
+                                <option class="title" value="">{{'criterion' | translate}}</option>
+                                <option value="M">{{'user-gender_m' | translate}}</option>
+                                <option value="F">{{'user-gender_f' | translate}}</option>
+                            </select>
+                            <h5>{{"statistic-domain" | translate }}</h5>
+                            <h6 class="ml-3">{{"statistic-time" | translate }}</h6>
+                            <div class="d-inline-block d-flex align-items-center mb-2 ml-3">
+                                <i class="mdi mdi-calendar-check iconcalendar"></i>
+                                <input type="text" ngxDaterangepickerMd startKey="start"
+                                endKey="end" [ranges]="ranges" [(ngModel)]="model" alwaysShowCalendars=true
+                                showRangeLabelOnInput=true showCustomRangeLabel="true"
+                                placeholder="{{'statistic-select-date' | translate }}" keepCalendarOpeningWithRange=true
+                                class="inputdate form-control custom-select" />
+                            </div>
+                            <div class="ml-3">
+                                <h6 >{{"statistic-zone" | translate }}</h6>
+                                <select formControlName="zoneDistrict" class="form-control custom-select mb-3
+                                " (change)="onChangeDistrict($event)">
+                                    <option class="title" value="">{{'statistic-zone-district' | translate}}</option>
+                                    <option *ngFor="let item of districtName" value="{{item.id2}}">{{item.name}}</option>
+                                </select>
+                                <select formControlName="zoneWard" class="custom-select form-control mb-3
+                                " (change)="onChangeWard($event)">
+                                    <option class="title" value="">{{'statistic-zone-ward' | translate}}</option>
+                                    <option *ngFor="let item of wardNames" value="{{item.id3}}">{{item.name}}</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary float-right">
+                                {{"statistic" | translate }}
+                            </button>
+                            <h5 class="clearbox">{{"statistic-name" | translate }}</h5>
+                            <input type="text" class="form-control form-control-lg mb-3" formControlName="name"
+                                required="required" placeholder="{{'statistic-name' | translate}}">
+                            <button class="btn btn-primary float-right" (click)="backStatistic()">
+                                {{"statistic-save" | translate }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 stretch-card pl-2">
+            <div class="card">
+                <div class="card-body">
+                    <app-tabs-share></app-tabs-share>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

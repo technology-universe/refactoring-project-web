@@ -1,0 +1,24 @@
+h6,h5,h4{
+    font-weight: bold;
+    margin-top: 2px;
+}
+.clearbox{
+    clear: right;
+}
+
+.iconcalendar{
+
+    font-size: 15px;
+    padding: 5.7px;
+    color: rgb(118, 155, 211);
+    border: solid 1px #ebedf2;
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px ;
+}
+.line{
+    border: solid 1px rgb(133, 133, 133);
+    width: 100%;
+}
+div.md-drppicker.drops-down-auto.ltr.shown.double.show-ranges{
+    position: fixed !important;
+}
