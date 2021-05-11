@@ -16,6 +16,10 @@ export class StateAgencyComponent implements OnInit {
   page: number = 1;
   pageSize: number = 10;
 
+  searchKey: string = "";
+  sortBy: string = '';
+  sortOrder: string = '';
+
   constructor(private router: Router, private stateAgencyService: StateAgencyService, public toast: ToastrService) { }
 
   ngOnInit(): void {
@@ -37,6 +41,29 @@ export class StateAgencyComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+    try {
+      this.stateAgencyService.searchStateAgencies(sortOrder, sortBy, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.allStateAgencies = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  search($event) {
+    this.page = 1
+    this.searchKey = $event['search_string'];
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
   detail(id: string){
