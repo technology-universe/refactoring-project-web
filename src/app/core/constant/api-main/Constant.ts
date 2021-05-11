@@ -45,11 +45,11 @@ export const Constant = {
     EC_LIST_PAGING: "EconomicSector/listPaging",
 
     // ADMSTRPROCED
-    AF_GET_LIST: "AdmstrProced",
+    AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
 
     // ADMSTRPROCED SECTOR
-    AS_GET_LIST: "AdmstrProcedSector",
+    AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
 
     //LEGALDOCTYPE CATEGORY
@@ -71,4 +71,7 @@ export const Constant = {
     PRODUCTSECTOR_DELETE: "ProductSector/{id}",
     PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
     PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
+
+    // ADMSTRPROCEDLEVEL
+    ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 }

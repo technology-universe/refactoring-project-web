@@ -7,4 +7,6 @@ export class FormalityModel {
     administrativeLevelId: string
     syncStatus: string
     syncDate: string
+    sectorName: string
+    procedLevel: string
 }
