@@ -61,8 +61,8 @@
                                     </div>
                                 </div>
                                 <span class="rounded-pill">
-                                    <button class="btn btn-primary fixPaddingButton" (click)="addDataLayer(item.icon)"><i
-                                            class="mdi mdi-plus"></i></button>
+                                    <button class="btn btn-primary fixPaddingButton"
+                                        (click)="addDataLayer(item.icon)"><i class="mdi mdi-plus"></i></button>
                                     <button class="btn btn-light fixPaddingButton" (click)="showLayer(item.id)"><i
                                             [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
                                 </span>
@@ -157,11 +157,13 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-start">
                     <h4>
-                        <i (click)="changeShowMenu('layer')" class="mdi mdi-arrow-left closeMenuButton" aria-hidden="true"></i>
+                        <i (click)="changeShowMenu('layer')" class="mdi mdi-arrow-left closeMenuButton"
+                            aria-hidden="true"></i>
                         Thêm mới dữ liệu lớp bản đồ
                     </h4>
                 </div>
-                <div class="card-body">
+                <div class="card-body" style="padding: 0">
+                    <update-layer [coordinates]="curCoordinates"></update-layer>
                 </div>
             </div>
         </perfect-scrollbar>

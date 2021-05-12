@@ -11,6 +11,7 @@ import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline } from "@arcgis/core/geometry";
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-arcgis',
@@ -70,6 +71,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       id: "satellite"
     }
   ]
+  curCoordinates: any;
   //#endregion
 
   //#region variable of menu search layer
@@ -294,6 +296,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     action.on('draw-complete', evt => {
       this.createPointGraphic(evt.coordinates, id);
+      this.curCoordinates = evt.coordinates;
     })
   }
 
