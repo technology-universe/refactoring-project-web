@@ -125,7 +125,7 @@
                             </div>
                         </ng-template>
                     </ngb-tab>
-                    <ngb-tab id="sync">
+                    <ngb-tab id="area">
                         <ng-template ngbTabTitle>
                             Không gian
                             <i class="mdi mdi-sync text-primary ml-2"></i>
@@ -140,10 +140,11 @@
                             <div class="d-flex justify-content-end">
                                 <div>
                                     <button class="btn btn-info" (click)="drawPolygon()"><i
-                                            class="fa fa-map-marker customIcon"></i></button>
+                                            class="mdi mdi-map-marker-outline customIcon"></i></button>
                                 </div>
                                 <div>
-                                    <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
+                                    <button class="btn btn-primary"><i
+                                            class="mdi mdi-shape-polygon-plus customIcon"></i></button>
                                 </div>
                             </div>
                         </ng-template>
@@ -163,7 +164,8 @@
                     </h4>
                 </div>
                 <div class="card-body" style="padding: 0">
-                    <update-layer [coordinates]="curCoordinates"></update-layer>
+                    <update-layer [coordinates]="curCoordinates" [listLayer]="listLayer" [listMethods]="updateMenuMethods">
+                    </update-layer>
                 </div>
             </div>
         </perfect-scrollbar>

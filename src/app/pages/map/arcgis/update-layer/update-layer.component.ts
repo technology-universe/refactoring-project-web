@@ -1,28 +1,57 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms'
+import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms'
 @Component({
   selector: 'update-layer',
   templateUrl: './update-layer.component.html',
   styleUrls: ['./update-layer.component.scss']
 })
-export class UpdateLayerComponent implements OnInit {
+export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit {
   @Input() coordinates;
+  @Input() listLayer;
+  @Input() listMethods: {
+    "draw" : () => void,
+    "clear": () => void
+  };
+
   public wardDataForm;
   public active: string;
-  constructor() { }
-
-  ngOnInit(): void {
+  constructor() {
     this.wardDataForm = new FormGroup({
-      label: new FormControl(''),
-      lat: new FormControl(''),
-      lon: new FormControl('')
+      layer: new FormControl("", [Validators.required]),
+      label: new FormControl('', [Validators.required]),
+      lat: new FormControl('', [Validators.required]),
+      lon: new FormControl("", [Validators.required])
     })
   }
+
+  ngOnInit(): void {
+
+  }
+  ngOnChanges(): void {
+    this.wardDataForm.patchValue({
+      lat: this.coordinates?.[0] | 0,
+      lon: this.coordinates?.[1] | 0
+    })
+  }
+  ngAfterContentInit(): void {}
   updateDataOfLayer() {
-    console.log(this.wardDataForm.value)
+    console.log(this.wardDataForm.valid)
+  }
+  cancelUpdate() {
+    this.wardDataForm.reset()
+    this.wardDataForm.patchValue({layer: ""})
+    this.listMethods["draw"]()
   }
   changeTab($event) {
     this.active = $event.nextId;
-    // this.location.replaceState("data-management/map" + this.active);
+    if(this.active === "basic"){
+      this.listMethods["draw"]()
+    } else {
+      this.listMethods["clear"]()
+    } 
+  }
+  
+  get wardDataFormComtrol() {
+    return this.wardDataForm.controls
   }
 }

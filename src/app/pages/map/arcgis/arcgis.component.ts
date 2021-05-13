@@ -39,22 +39,26 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       name: "Khu công nghiệp",
       icon: "assets/icon-layer/khu_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "industrial-area"
     },
     {
       name: "Cụm công nghiệp",
       icon: "assets/icon-layer/cum_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "industrial-clusters"
     },
     {
       name: "Chợ",
       icon: "assets/icon-layer/cho.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "market"
     },
     {
       name: "Cơ sở sản xuất nhỏ lẻ",
       icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "small-production-facility"
     }
   ]
   listLayerIdShow = {}
@@ -82,6 +86,17 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //#region variable of menu search road
   @ViewChild('searchRoadMenu', { static: true }) private searchRoadMenu: ElementRef;
+
+  //#region add data menu 
+  public updateMenuMethods = {
+    "draw":  () => {
+      this.drawPoint('te')
+    },
+    "clear": () => {
+      this.clearAllDraw()
+    }
+  }
+  //#endregion
 
   //#endregion
 
@@ -227,6 +242,12 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.view.zoom = this.view.zoom - 1;
     }
   }
+  moveTo(coordinates, zoom) {
+    this.view.goTo({
+      center: coordinates,
+      zoom: zoom
+    })
+  }
   //#endregion
 
   //#region Feature of Menu layer
@@ -273,17 +294,21 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
 
   clearAllDraw() {
     this.view.graphics.removeAll()
+    if(this.genenrateDraw){
+      this.genenrateDraw.reset()
+    }
   }
   private genenrateDraw;
+  public drawPointTs = () => {
+    this.drawPoint('te')
+  }
   drawPoint(id) {
     this.view.when(() => {
-      this.view.graphics.removeAll();
+      this.clearAllDraw();
       if(!this.genenrateDraw){
         this.genenrateDraw = new Draw({
           view: this.view
         });
-      } else {
-        this.genenrateDraw.reset()
       }
       this.enableCreatePoint(this.genenrateDraw, id);
     });
@@ -301,7 +326,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   createPointGraphic(coordinates, id): void {
-    this.view.graphics.removeAll();
+    this.view.graphics.removeAll()
     const point = {
       type: 'point', // autocasts as /Point
       x: coordinates[0],
@@ -309,15 +334,16 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       spatialReference: this.view.spatialReference
     };
     const symb = {
-      type: "picture-marker", // autocasts as SimpleMarkerSymbol
-      url: `../${id}`,
+      // type: "picture-marker", // autocasts as SimpleMarkerSymbol
+      // url: `../${id}`,
+      type: "simple-marker",
       style: 'square',
       color: 'red',
       size: '16px',
-      outline: { // autocasts as SimpleLineSymbol
-        color: [255, 255, 0],
-        width: 3
-      }
+      // outline: { // autocasts as SimpleLineSymbol
+      //   color: [255, 255, 0],
+      //   width: 3
+      // }
     }
     const graphic = new Graphic({
       geometry: point,
@@ -389,7 +415,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#region Feature of Menu search layer
   changeTab($event) {
     this.active = $event.nextId;
-    // this.location.replaceState("data-management/map" + this.active);
   }
   //#endregion
 
