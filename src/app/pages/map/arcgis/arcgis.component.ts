@@ -13,6 +13,7 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { FormControl, FormGroup } from '@angular/forms';
 
+import { UpdateLayerMenu } from "../shared/models/menu"
 @Component({
   selector: 'app-arcgis',
   templateUrl: './arcgis.component.html',
@@ -33,7 +34,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //#region variable of menu layer
   @ViewChild('layerMenu', { static: true }) private layerMenu: ElementRef;
-  @ViewChild('addDataMenu', { static: true }) private addDataMenu: ElementRef;
   showAll = false
   listLayer = [
     {
@@ -75,29 +75,59 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       id: "satellite"
     }
   ]
-  curCoordinates: any;
+
+  public flagChangeListLayer: boolean = true;
+  public listLayerData = {
+    "listBaseMap": this.listBaseMap,
+    "listLayer": this.listLayer,
+    "curBaseMap": this.curBasemap,
+    "showAll": this.showAll
+  }
+  public listLayerMethods = {
+    "changeBasemap": (id) => {
+      this.changeBasemap(id)
+    },
+    "showLayer": (id) => {
+      this.showLayer(id)
+    },
+    "addDataLayer": (id) => {
+      this.addDataLayer(id)
+    }
+  }
   //#endregion
 
   //#region variable of menu search layer
   @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
-  @ViewChild('tabset') private tabset;
-  active: string;
+  // @ViewChild('tabset') private tabset;
+  // active: string;
+  public flagChangeSearchMenu: boolean = false;
+  public searchMenuMethods = {
+    "drawPolygon": () => {
+      this.drawPolygon()
+    },
+    "clear": () => {
+      this.clearAllDraw()
+    }
+  }
+  public searchMenuDatas = {
+    "listLayer": this.listLayer
+  }
   //#endregion
 
-  //#region variable of menu search road
-  @ViewChild('searchRoadMenu', { static: true }) private searchRoadMenu: ElementRef;
-
   //#region add data menu 
+  @ViewChild('addDataMenu', { static: true }) private addDataMenu: ElementRef;
   public updateMenuMethods = {
-    "draw":  () => {
+    "draw": () => {
       this.drawPoint('te')
     },
     "clear": () => {
       this.clearAllDraw()
     }
   }
-  //#endregion
-
+  public updateMenuData: UpdateLayerMenu = {
+    "listLayer": this.listLayer
+  };
+  public flagChangeAddMenu: boolean = false;
   //#endregion
 
   constructor(private location: Location) {
@@ -114,8 +144,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (!this.active) this.active = "system";
-    this.tabset.select(this.active);
+    // if (!this.active) this.active = "system";
+    // this.tabset.select(this.active);
   }
 
   ngOnDestroy(): void {
@@ -159,6 +189,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   showLayer(id) {
     if (id === -1) {
       this.showAll = !this.showAll;
+      this.listLayerData['showAll'] = this.showAll
+      this.flagChangeListLayer = !this.flagChangeListLayer
       if (!this.showAll) {
         for (let item in this.listLayerIdShow) {
           this.map.remove(this.listLayerIdShow[item])
@@ -253,7 +285,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#region Feature of Menu layer
   changeShowMenu(id) {
     this.clearAllDraw();
-    if(this.genenrateDraw){
+    if (this.genenrateDraw) {
       this.genenrateDraw.reset()
     }
     const listMenu = {
@@ -284,6 +316,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   changeBasemap(id) {
     this.curBasemap = id
+    this.listLayerData['curBaseMap'] = id
+    this.flagChangeListLayer = !this.flagChangeListLayer
     this.map.basemap = id
   }
   addDataLayer(id) {
@@ -294,18 +328,15 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
 
   clearAllDraw() {
     this.view.graphics.removeAll()
-    if(this.genenrateDraw){
+    if (this.genenrateDraw) {
       this.genenrateDraw.reset()
     }
   }
   private genenrateDraw;
-  public drawPointTs = () => {
-    this.drawPoint('te')
-  }
   drawPoint(id) {
     this.view.when(() => {
       this.clearAllDraw();
-      if(!this.genenrateDraw){
+      if (!this.genenrateDraw) {
         this.genenrateDraw = new Draw({
           view: this.view
         });
@@ -321,7 +352,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     action.on('draw-complete', evt => {
       this.createPointGraphic(evt.coordinates, id);
-      this.curCoordinates = evt.coordinates;
+      this.updateMenuData["coordinates"] = evt.coordinates;
+      this.flagChangeAddMenu = !this.flagChangeAddMenu;
     })
   }
 
@@ -413,9 +445,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#endregion
 
   //#region Feature of Menu search layer
-  changeTab($event) {
-    this.active = $event.nextId;
-  }
+  // changeTab($event) {
+  //   this.active = $event.nextId;
+  // }
   //#endregion
 
   //#region Fature of find road

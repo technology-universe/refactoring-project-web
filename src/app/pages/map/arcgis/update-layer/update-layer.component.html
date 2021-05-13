@@ -9,7 +9,7 @@
                 <div class="form-group optionbox">
                     <select class="form-control custom-select" formControlName="layer" name="layer">
                         <option value="">-- Chọn lớp dữ liệu --</option>
-                        <option value="{{item.value}}" *ngFor="let item of listLayer">{{item.name}}</option>
+                        <option value="{{item.value}}" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
                     </select>
                     <div *ngIf="wardDataFormComtrol.layer.invalid && (wardDataFormComtrol.layer.dirty || wardDataFormComtrol.layer.touched)"
                         class="error-status">
@@ -92,7 +92,7 @@
             <div class="form-group optionbox">
                 <select class="form-control custom-select">
                     <option value="">-- Chọn lớp dữ liệu --</option>
-                    <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
+                    <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
                 </select>
             </div>
             <label>Thêm mới hàng loạt</label>

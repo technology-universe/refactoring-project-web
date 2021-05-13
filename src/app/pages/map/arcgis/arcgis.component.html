@@ -11,64 +11,8 @@
                     </h4>
                 </div>
                 <div class="card-body">
-                    <div>
-                        <h5>Lớp bản đồ nền</h5>
-                        <ol class="list-group list-group-flush">
-                            <li *ngFor="let item of listBaseMap"
-                                class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
-                                <div class="ms-2 me-auto">
-                                    <div class="fw-bold"><span><img src="{{item.icon}}" class="iconItem"></span>
-                                        {{item.name}}
-                                    </div>
-                                </div>
-                                <span class="rounded-pill">
-                                    <div class="btn fixPaddingButton" style="cursor: auto;">
-                                        <input type="radio" id="{{item.id}}" name="basemap" value="{{item.id}}"
-                                            [checked]="curBasemap === item.id" (click)="changeBasemap(item.id)">
-                                    </div>
-
-                                </span>
-                            </li>
-                        </ol>
-                    </div>
-                    <div>
-                        <h5>Lớp bản đồ chuyên đề</h5>
-                        <!-- <div class="d-flex justify-content-end">
-                            <span class="rounded-pill">
-                                <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
-                                <button class="btn btn-danger fixPaddingButton"><i class="fa fa-minus"></i></button>
-                                <button class="btn btn-light fixPaddingButton" (click)="clearAllDraw()"><i class="fa fa-refresh"></i></button>
-                            </span>
-                        </div> -->
-                        <ol class="list-group list-group-flush">
-                            <li class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
-                                <div class="ms-2 me-auto">
-                                    <div class="fw-bold">
-                                        <span><img src="assets/icon-layer/layer1.svg" class="iconItem"></span>
-                                        Tất cả lớp
-                                    </div>
-                                </div>
-                                <span class="rounded-pill">
-                                    <button class="btn btn-light fixPaddingButton" (click)="showLayer(-1)"><i
-                                            [ngClass]="{'fa fa-eye': showAll, 'mdi mdi-eye-off-outline': !showAll}"></i></button>
-                                </span>
-                            </li>
-                            <li *ngFor="let item of listLayer"
-                                class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
-                                <div class="ms-2 me-auto">
-                                    <div class="fw-bold"><span><img src="{{item.icon}}" class="iconItem"></span>
-                                        {{item.name}}
-                                    </div>
-                                </div>
-                                <span class="rounded-pill">
-                                    <button class="btn btn-primary fixPaddingButton"
-                                        (click)="addDataLayer(item.icon)"><i class="mdi mdi-plus"></i></button>
-                                    <button class="btn btn-light fixPaddingButton" (click)="showLayer(item.id)"><i
-                                            [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
-                                </span>
-                            </li>
-                        </ol>
-                    </div>
+                    <list-layer [flagChange]="flagChangeListLayer" [listData]="listLayerData"
+                        [listMethod]="listLayerMethods"></list-layer>
                 </div>
             </div>
         </perfect-scrollbar>
@@ -83,76 +27,14 @@
                         Tìm kiếm layer
                     </h4>
                 </div>
-                <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
-                    <ngb-tab id="attr">
-                        <ng-template ngbTabTitle>
-                            Thuộc tính
-                            <i class="mdi mdi-sync text-primary ml-2"></i>
-                        </ng-template>
-                        <ng-template ngbTabContent class="tab-content">
-                            <div class="form-group optionbox">
-                                <select class="form-control custom-select">
-                                    <option value="">-- Chọn lớp dữ liệu --</option>
-                                    <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
-                                </select>
-                            </div>
-                            <searchbox [id]='"search-object-layer"'></searchbox>
-                            <div class="d-flex justify-content-end" style="margin-top: 1em;">
-                                <div>
-                                    <button class="btn btn-info"><i class="fa fa-download customIcon"></i></button>
-                                </div>
-                                <div>
-                                    <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
-                                </div>
-                            </div>
-                            <div class="table-responsive" style="margin-top: 2em;">
-                                <table class="table table-hover fixed-width">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>{{'global_name' | translate}}</th>
-                                            <th>{{'log_system-layer' | translate}}</th>
-                                            <th>{{'log_system-last_update' | translate}}</th>
-                                            <th>{{'log_system-last_upload' | translate}}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                </table>
-                                <div class="mt-2">
-                                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                                </div>
-                            </div>
-                        </ng-template>
-                    </ngb-tab>
-                    <ngb-tab id="area">
-                        <ng-template ngbTabTitle>
-                            Không gian
-                            <i class="mdi mdi-sync text-primary ml-2"></i>
-                        </ng-template>
-                        <ng-template ngbTabContent>
-                            <div class="form-group optionbox">
-                                <select class="form-control custom-select">
-                                    <option value="">-- Chọn lớp dữ liệu --</option>
-                                    <option value="*" *ngFor="let item of listLayer">{{item.name}}</option>
-                                </select>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <div>
-                                    <button class="btn btn-info" (click)="drawPolygon()"><i
-                                            class="mdi mdi-map-marker-outline customIcon"></i></button>
-                                </div>
-                                <div>
-                                    <button class="btn btn-primary"><i
-                                            class="mdi mdi-shape-polygon-plus customIcon"></i></button>
-                                </div>
-                            </div>
-                        </ng-template>
-                    </ngb-tab>
-                </ngb-tabset>
+                <div class="card-body" style="padding: 0">
+                    <search-layer [flagChange]="flagChangeSearchMenu" [listData]="searchMenuDatas"
+                        [listMethod]="searchMenuMethods"></search-layer>
+                </div>
             </div>
         </perfect-scrollbar>
     </div>
+
     <div #addDataMenu class="menu">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="card">
@@ -164,7 +46,8 @@
                     </h4>
                 </div>
                 <div class="card-body" style="padding: 0">
-                    <update-layer [coordinates]="curCoordinates" [listLayer]="listLayer" [listMethods]="updateMenuMethods">
+                    <update-layer [flagChange]="flagChangeAddMenu" [listData]="updateMenuData"
+                        [listMethods]="updateMenuMethods">
                     </update-layer>
                 </div>
             </div>

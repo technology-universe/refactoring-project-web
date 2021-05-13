@@ -1,15 +1,16 @@
 import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms'
+import { UpdateLayerMenu } from "../../shared/models/menu"
 @Component({
   selector: 'update-layer',
   templateUrl: './update-layer.component.html',
   styleUrls: ['./update-layer.component.scss']
 })
 export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit {
-  @Input() coordinates;
-  @Input() listLayer;
+  @Input() flagChange;
+  @Input() listData: UpdateLayerMenu;
   @Input() listMethods: {
-    "draw" : () => void,
+    "draw": () => void,
     "clear": () => void
   };
 
@@ -29,28 +30,28 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   }
   ngOnChanges(): void {
     this.wardDataForm.patchValue({
-      lat: this.coordinates?.[0] | 0,
-      lon: this.coordinates?.[1] | 0
+      lat: this.listData["coordinates"]?.[0] | 0,
+      lon: this.listData["coordinates"]?.[1] | 0
     })
   }
-  ngAfterContentInit(): void {}
+  ngAfterContentInit(): void { }
   updateDataOfLayer() {
     console.log(this.wardDataForm.valid)
   }
   cancelUpdate() {
     this.wardDataForm.reset()
-    this.wardDataForm.patchValue({layer: ""})
+    this.wardDataForm.patchValue({ layer: "" })
     this.listMethods["draw"]()
   }
   changeTab($event) {
     this.active = $event.nextId;
-    if(this.active === "basic"){
+    if (this.active === "basic") {
       this.listMethods["draw"]()
     } else {
       this.listMethods["clear"]()
-    } 
+    }
   }
-  
+
   get wardDataFormComtrol() {
     return this.wardDataForm.controls
   }
