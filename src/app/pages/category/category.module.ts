@@ -20,11 +20,9 @@ import { StateAgencyComponent } from './shared-category/state-agency/state-agenc
 import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
 import { LegalDocumentTypeComponent } from './shared-category/document-type/legal-document-type/legal-document-type.component'
 import { AdministrativeDocumentTypeComponent } from './shared-category/document-type/administrative-document-type/administrative-document-type.component';
-import { TestTreeComponent } from './shared-category/test-tree/test-tree.component'
-
 
 @NgModule({
-  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent, TestTreeComponent],
+  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent],
   imports: [
     CommonModule,
     CategoryRoutingModule,
