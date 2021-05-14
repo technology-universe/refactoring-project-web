@@ -88,7 +88,7 @@ export class CreateComponent implements OnInit {
                         "id": this.economicDetail.id,
                         "code": this.economicDetail.code,
                         "name": this.economicDetail.name,
-                        "parentcode": this.economicDetail.parentcode
+                        "parentcode": this.economicDetail.parentCode
                     });
 
                 } else {
@@ -117,7 +117,7 @@ export class CreateComponent implements OnInit {
                     "id": data.id,
                     "code": data.code,
                     "name": data.name,
-                    "parentcode": data.parentcode
+                    "parentcode": data.parentCode
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
