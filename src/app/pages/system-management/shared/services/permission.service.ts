@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { 
   GroupPermissionModel, GroupPermissionActionModel, 
   PermissionObjectModel, PermissionObjectActionModel, 
-  PermissionActionModel
+  PermissionActionModel,
+  UserPermissionActionModel
 } from '../models/permission.model';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -227,6 +228,24 @@ export class PermissionService {
 
     const url = this.systemApiUrl.concat(Constant.SM_UP_GET_LIST_BY_GP).replace("{id}", id).replace("{searchKey}", searchKey);    
     return this.http.get(url, {headers: headers});
+  }
+  UP_create(data: UserPermissionActionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_UP_CREATE);    
+    return this.http.post(url, data, {headers: headers});
+  }
+  UP_deleteUserFromGroupPermission(groupPermissionId: string, userId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_UP_DELETE_USER_FROM_GP).replace("{permGroupId}", groupPermissionId).replace("{userId}", userId);   
+    return this.http.delete(url, {headers: headers});
   }
   //#endregion
 }

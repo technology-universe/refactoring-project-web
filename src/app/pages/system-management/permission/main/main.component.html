@@ -143,7 +143,7 @@
                             <span>{{'permission-user' | translate}}</span>
                             <div class="group-right-items">
                                 <button class="btn btn-primary" (click)="UP_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
-                                <button class="btn btn-danger" *ngIf="UP_selectedUser.length > 0" (click)="UP_deleteSelectedUser()" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
+                                <button class="btn btn-danger" *ngIf="UP_selectedUser.length > 0" (click)="delete('multi-users','')" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
@@ -161,7 +161,7 @@
                                     <tr *ngFor="let user of UP_showingData | slice: (UP_page-1) * pageSize : UP_page * pageSize">           
                                         <td style="height: 45px;">{{user.user.firstName}} {{user.user.lastName}}</td>                                     
                                         <td class="row" style="height: 45px!important; float: right;">
-                                            <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                            <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="delete('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                             <input type="checkbox" class="form-check-input my-auto" [checked]="UP_checkBox(user)" #checkUser (change)="UP_onCheck(user, checkUser.checked)" name="userCheckbox">
                                         </td>
                                     </tr>

@@ -7,7 +7,7 @@ import {
   UserPermissionModel
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
-import { UserModel } from '../../shared/models/user.model';
+import { UsersModel } from '../../shared/models/user.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
@@ -71,12 +71,12 @@ export class MainComponent implements OnInit {
   Perm_isShowSaveBtn: boolean = false;
   ////User permission
   UP_showingData: UserPermissionModel[] = [];
-  usersData: UserModel[]; 
+  usersData: UsersModel[]; 
   @ViewChild(CreateUserPermissionComponent) UP_actionModal;
-
   //check users on group select
-  UP_selectedUser: UserPermissionModel[] = [];
+  UP_selectedUser: string[] = [];
   UP_isCheckAll: boolean = false;
+  
 
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
@@ -100,27 +100,47 @@ export class MainComponent implements OnInit {
 
   delete(type:string, id: string){
     this.modalType = "delete";
+    let data;
     if (type === "group-permission"){
       this.title = "permission-group_perm_delete_title";
       this.subTitle = "permission-group_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: id
+      }
     } else if (type === "permission"){
       this.title = "permission-perm_obj_delete_title";
       this.subTitle = "permission-perm_obj_delete_subtitle";
-    }
-    let data = {
-      type: type,
-      id: id
+      data = {
+        type: type,
+        id: id
+      }
+    } else if (type === "user"){
+      this.title = "permission-user_perm_delete_title";
+      this.subTitle = "permission-user_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: [id]
+      }
+    } else if (type === "multi-users"){
+      this.title = "permission-user_perm_delete_title";
+      this.subTitle = "permission-user_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: this.UP_selectedUser
+      }
     }
     this.deleteModal.open(data);
   }
 
   submitDelete($event){
+    this.deleteModal.close();
     if ($event.type === "group-permission"){
-      this.deleteModal.close();
       this.GP_delete($event.id);
     } else if ($event.type === "permission") {
-      this.deleteModal.close();
       this.PO_delete($event.id);
+    } else if ($event.type === "user" || $event.type === "multi-users"){
+      this.UP_delete($event.id)
     }
   }
   //#endregion
@@ -575,9 +595,9 @@ export class MainComponent implements OnInit {
 
   UP_onCheck(data: UserPermissionModel, $event: boolean){
     if ($event) {
-      this.UP_selectedUser = Basic.pushData(this.UP_selectedUser, data);
+      this.UP_selectedUser = Basic.pushData(this.UP_selectedUser, data.user.id);
     } else {
-      this.UP_selectedUser = Basic.removeData(this.UP_selectedUser, data);
+      this.UP_selectedUser = Basic.removeData(this.UP_selectedUser, data.user.id);
     }
 
     if (this.UP_selectedUser.length === this.UP_showingData.length) this.UP_isCheckAll = true;
@@ -588,7 +608,7 @@ export class MainComponent implements OnInit {
     if (this.UP_isCheckAll) {
       this.UP_selectedUser = []
       for (let user of this.UP_showingData){
-        this.UP_selectedUser.push(user)
+        this.UP_selectedUser.push(user.user.id);
       }
     } else {
       this.UP_selectedUser = []
@@ -602,15 +622,57 @@ export class MainComponent implements OnInit {
   }
 
   UP_submitAction($event){
-    
+    if ($event.groupPermissionId === this.GP_selectedData.id){
+      this.UP_actionModal.close();
+      for (let user of $event.selectionUsers) {
+        let data = {
+          ​​​permissionGroup: this.GP_selectedData,
+          user: user
+        } 
+        try {
+          this.permService.UP_create(data).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.toast.success(this.translate.instant('permission-user_perm_create_success'));
+              this.UP_loadData(this.groupPermissionId, this.UP_searchKey)
+            } else {
+              this.toast.error(result.message);
+            }
+          }, error => {
+            this.toast.error(error.statusText);
+          })
+        } catch (error) {
+          this.toast.error(error.statusText);
+        }
+      }
+    } else {
+      this.toast.error(this.translate.instant('permission-user_perm_create_fail'));
+    }
   }
 
   UP_openCreateModal(){
     this.UP_actionModal.open(this.groupPermissionId);
   }
 
-  UP_deleteSelectedUser(){
-
+  UP_delete($event){
+    for (let userId of $event) {
+      try {
+        this.permService.UP_deleteUserFromGroupPermission(this.GP_selectedData.id, userId).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant('permission-user_perm_delete_success'));
+            this.UP_loadData(this.groupPermissionId, this.UP_searchKey);
+            this.UP_selectedUser = [];
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
   }
   //#endregion
 }

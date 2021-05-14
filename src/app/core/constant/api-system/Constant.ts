@@ -54,5 +54,7 @@ export const Constant = {
     //USER PERMISSION
     SM_UP_GET_LIST_BY_GP: 'userPermGroup?permissionGroupId={id}&searchKey={searchKey}',
     SM_UP_CREATE: 'userPermGroup',
-    SM_UP_DELETE: 'userPermGroup/{id}',
+    SM_UP_DELETE_USER_FROM_GP: 'userPermGroup/{permGroupId}/{userId}',
+    SM_UP_DELETE_ALL_UP_BY_USERID: 'userPermGroup/byUserId/{userId}',
+    SM_UP_DELETE_ALL_UP_BY_GPID: 'userPermGroup/byPermGroup/{permGroupId}',
 }

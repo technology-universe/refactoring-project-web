@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UserPermissionModel } from '../../shared/models/permission.model';
-import { UserModel } from '../../shared/models/user.model';
+import { UsersModel } from '../../shared/models/user.model';
 import { Basic } from '@core/lib/basic';
 
 @Component({
@@ -30,10 +30,10 @@ export class CreateUserPermissionComponent implements OnInit {
 
   groupPermissionId: string;
 
-  allUsers: UserModel[] = [];
-  permUsers: UserModel[] = [];
-  showingUsers: UserModel[] = [];
-  selectionUsers: UserModel[] = [];
+  allUsers: UsersModel[] = [];
+  permUsers: UsersModel[] = [];
+  showingUsers: UsersModel[] = [];
+  selectionUsers: UsersModel[] = [];
 
   constructor(private permService: PermissionService, private userService: UserService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
@@ -127,7 +127,7 @@ export class CreateUserPermissionComponent implements OnInit {
     }
   }
 
-  onCheck(user: UserModel, isChecked: boolean){
+  onCheck(user: UsersModel, isChecked: boolean){
     if (isChecked) {
       this.selectionUsers.push(user)
     } else {

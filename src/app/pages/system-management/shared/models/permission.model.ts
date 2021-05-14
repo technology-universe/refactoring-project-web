@@ -1,4 +1,4 @@
-import { UserModel } from '../models/user.model';
+import { UsersModel } from '../models/user.model';
 
 export class GroupPermissionModel {
   id: string;
@@ -71,5 +71,10 @@ export class PermissionActionModel {
 export class UserPermissionModel {
   id: string;
   ​​​permissionGroup: GroupPermissionModel;
-  user: UserModel
+  user: UsersModel
+}
+
+export class UserPermissionActionModel {
+  ​​​permissionGroup: GroupPermissionModel;
+  user: UsersModel
 }
