@@ -8,8 +8,6 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" |
                         translate}}</a></li>
-                <!-- <li *ngIf="isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-shared_category_title" | translate}}</li>
-            <li *ngIf="!isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-iat_category_title" | translate}}</li> -->
             </ol>
         </nav>
     </div>
@@ -22,10 +20,11 @@
                             <h4>{{"statistic-infor" | translate }}</h4>
                             <div class="line mt-3 mb-4"></div>
                             <h5>{{"log_system-layer" | translate }}</h5>
-                            <select formControlName="layer" class="form-control custom-select mb-2">
-                                <option class="title" value="">{{'statistic-layer' | translate}}</option>
-                                <option value="M">{{'user-gender_m' | translate}}</option>
-                                <option value="F">{{'user-gender_f' | translate}}</option>
+                            <select formControlName="layer" class="form-control custom-select mb-3"
+                                (change)="onChangeLayer($event)">
+                                <option class="title" value="">{{'statistic-select-layer' | translate}}</option>
+                                <option *ngFor="let item of layer" value="{{item.name}}">{{item.name}}</option>
+
                             </select>
                             <h5>{{"statistic-criterion" | translate }}</h5>
                             <select formControlName="criterion" class="form-control custom-select mb-3
@@ -38,18 +37,19 @@
                             <h6 class="ml-3">{{"statistic-time" | translate }}</h6>
                             <div class="d-inline-block d-flex align-items-center mb-2 ml-3">
                                 <i class="mdi mdi-calendar-check iconcalendar"></i>
-                                <input type="text" ngxDaterangepickerMd startKey="start"
-                                endKey="end" [ranges]="ranges" [(ngModel)]="model" alwaysShowCalendars=true
-                                showRangeLabelOnInput=true showCustomRangeLabel="true"
-                                placeholder="{{'statistic-select-date' | translate }}" keepCalendarOpeningWithRange=true
-                                class="inputdate form-control custom-select" />
+                                <input type="text" ngxDaterangepickerMd startKey="start" endKey="end" [ranges]="ranges"
+                                    [(ngModel)]="model" alwaysShowCalendars=true showRangeLabelOnInput=true
+                                    showCustomRangeLabel="true" placeholder="{{'statistic-select-date' | translate }}"
+                                    keepCalendarOpeningWithRange=true formControlName="datapicker"
+                                    class="inputdate form-control custom-select" />
                             </div>
                             <div class="ml-3">
-                                <h6 >{{"statistic-zone" | translate }}</h6>
+                                <h6>{{"statistic-zone" | translate }}</h6>
                                 <select formControlName="zoneDistrict" class="form-control custom-select mb-3
                                 " (change)="onChangeDistrict($event)">
                                     <option class="title" value="">{{'statistic-zone-district' | translate}}</option>
-                                    <option *ngFor="let item of districtName" value="{{item.id2}}">{{item.name}}</option>
+                                    <option *ngFor="let item of districtName" value="{{item.id2}}">{{item.name}}
+                                    </option>
                                 </select>
                                 <select formControlName="zoneWard" class="custom-select form-control mb-3
                                 " (change)="onChangeWard($event)">
@@ -58,7 +58,7 @@
                                 </select>
                             </div>
 
-                            <button class="btn btn-primary float-right">
+                            <button class="btn btn-primary float-right" (click)="statistic()">
                                 {{"statistic" | translate }}
                             </button>
                             <h5 class="clearbox">{{"statistic-name" | translate }}</h5>
@@ -75,7 +75,51 @@
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 stretch-card pl-2">
             <div class="card">
                 <div class="card-body">
-                    <app-tabs-share></app-tabs-share>
+                    <div class="row">
+                        <div class="col-12">
+                            <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                                <ngb-tab id="dataTable">
+                                    <ng-template ngbTabTitle>
+                                        {{"statistic-record" | translate}}
+                                        <i class="mdi mdi-table-large text-info ml-2"></i>
+                                    </ng-template>
+                                    <ng-template ngbTabContent>
+                                        <app-tabs-record></app-tabs-record>
+                                    </ng-template>
+                                </ngb-tab>
+                                <ngb-tab id="countData">
+                                    <ng-template ngbTabTitle>
+                                        {{"statistic-count-record" | translate}}
+                                        <i class="mdi mdi-table text-danger ml-2"></i>
+                                    </ng-template>
+                                    <ng-template ngbTabContent>
+                                        <app-tabs-count></app-tabs-count>
+                                    </ng-template>
+                                </ngb-tab>
+                                <ngb-tab id="chart">
+                                    <ng-template ngbTabTitle>
+                                        {{"statistic-chart" | translate}}
+                                        <i class="mdi mdi-chart-bar text-success ml-2"></i>
+                                    </ng-template>
+                                    <ng-template ngbTabContent>
+                                        <app-tabs-chart></app-tabs-chart>
+                                    </ng-template>
+                                </ngb-tab>
+                    
+                            </ngb-tabset>
+                            <div class="btn-group location" role="group">
+                                <div ngbDropdown>
+                                    <button class="btn btn-primary" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
+                                        {{"statistic-export" | translate}}
+                                    </button>
+                                    <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+                                      <a class="dropdown-item">{{"statistic-export-excel" | translate}}</a>
+                                      <a class="dropdown-item">{{"statistic-export-pdf"| translate}}</a>
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

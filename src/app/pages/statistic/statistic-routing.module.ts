@@ -1,16 +1,20 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CreatStatisticComponent } from './creat-statistic/creat-statistic.component';
-import { StatisticComponent } from './statistic/statistic.component';
+import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
   {
     path: '',
-    component: StatisticComponent,
+    redirectTo:'example',
+    pathMatch: 'full',
   },
   {
-    path:'create',
-    component: CreatStatisticComponent
+    path: 'example',
+    canLoad:[AuthGuard], loadChildren: () => import('./statistic/tab-report-example.module').then(m => m.TabReportExampleModule)
+  },
+  {
+    path: 'create',
+    canLoad:[AuthGuard], loadChildren: () => import('./creat-statistic/tab-report.module').then(m => m.TabReportModule)
   }
 
 ];

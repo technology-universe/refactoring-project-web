@@ -31,4 +31,8 @@ export const Constant = {
     UNIT_GET_LIST: "unit",
     //POSITION
     POSITION_GET_LIST: "position",
+    //statistic
+    STATISTIC_GET_LIST: "statistic",
+    STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+
 }

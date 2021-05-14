@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { districtName, districtNames, wardName, wardNames } from '../shared/sharemodles/models';
+import {  dataTable, districtName, districtNames, layer, layerName, wardName, wardNames } from '../shared/sharemodles/models';
 import * as _moment from 'moment';
+import { ReportService } from '../shared/services/report.service';
+import {Location} from '@angular/common'; 
 
 const moment = _moment;
 
@@ -18,8 +20,13 @@ export class CreatStatisticComponent implements OnInit {
   districtName: districtNames[] = districtName;
   wardName: wardNames[] = wardName;
   wardNames: wardNames[] = [];
-  model: {startDate: Date, endDate: Date};
-  selected: {startDate: Date, endDate: Date};
+  layer: layer[] = layerName;
+  model: { startDate: Date, endDate: Date };
+  selected: { startDate: Date, endDate: Date };
+  active: string;
+  @ViewChild('tabset') tabset;
+
+
   ranges: any = {
     'Today': [moment(), moment()],
     'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
@@ -28,7 +35,17 @@ export class CreatStatisticComponent implements OnInit {
     'This Month': [moment().startOf('month'), moment().endOf('month')],
     'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
   }
-  constructor(private router: Router) { }
+  constructor(private router: Router,
+    private ReportService : ReportService,
+    public activatedRoute: ActivatedRoute,
+    private location: Location,
+    ) { 
+      this.activatedRoute.params.subscribe(params => {
+        this.active = params.id;
+      })
+    }
+
+
 
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
@@ -52,7 +69,32 @@ export class CreatStatisticComponent implements OnInit {
       }
     }
   }
-  onChangeWard(event){
+  onChangeWard(event) {
     let idward = event.target.value;
   }
+  onChangeLayer(e) {
+    let layername = e.target.value;
+  }
+  statistic() {
+    const form = this.actionFormGroup.value;
+    let data ={
+      layer: form.layer,
+      criterion: form.criterion,
+      zoneDistrict: form.zoneDistrict,
+      zoneWard: form.zoneWard,
+      name: form.name,
+      datapicker: form.datapicker,
+    }
+    this.ReportService.shreData(data);
+  }
+  ngAfterViewInit(): void {
+    if (!this.active) this.active = "dataTable";
+    this.tabset.select(this.active); 
+  }
+  changeTab($event){
+    this.active = $event.nextId;
+    // let url =this.router.url;
+    this.location.replaceState('statistic/create/'+ this.active);
+  }
+
 }

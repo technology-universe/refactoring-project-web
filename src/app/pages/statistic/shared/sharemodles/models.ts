@@ -1,16 +1,14 @@
 
-export interface dataChartTabs{
-    name1: string;
-    name2: string;
-    name3: string;
-    name1En: string;
-    name2En: string;
-    name3En: string;
-    count: number;
+export interface dataChartTabs {
+    name?: string;
+    name1En?: string;
+    countRecord?: number;
 }
 
-export interface dataTable{
-    data: any;
+
+export interface dataTable {
+    dataChart: dataChartTabs[];
+    data: any[];
 }
 
 export interface districtNames {
@@ -24,6 +22,93 @@ export interface wardNames {
     nameEn: string;
     id2: string;
 }
+
+export interface layer {
+    name: string;
+    nameEn?: string;
+}
+
+export const dataexample: dataTable = {
+    dataChart: [
+        { name: "Xã Tân Long", countRecord: 12 },
+        { name: "Xã Thường Tân", countRecord: 14 },
+        { name: "Phường Hội Nghĩa", countRecord: 12 },
+        { name: "Xã Tân Mỹ", countRecord: 22 },
+        { name: "Phường Đông Hòa", countRecord: 22 },
+        { name: "Xã Tân Long A", countRecord: 24 },
+        { name: "Xã Thường Tân A", countRecord: 42 },
+        { name: "Phường Hội Nghĩa A", countRecord: 52 },
+        { name: "Xã Tân Mỹ A", countRecord: 32 },
+        { name: "Phường Đông Hòa A", countRecord: 22 },
+    ],
+    data: [
+        { name: "Cụm công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Khu công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Trung tâm thương mại", nameEn: "", phonenumber: 123123123 },
+        { name: "Siêu thị", nameEn: "", phonenumber: 123123123 },
+        { name: "Chợ", nameEn: "", phonenumber: 123123123 },
+        { name: "Cụm công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Khu công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Trung tâm thương mại", nameEn: "", phonenumber: 123123123 },
+        { name: "Siêu thị", nameEn: "", phonenumber: 123123123 },
+        { name: "Chợ", nameEn: "", phonenumber: 123123123 },
+        { name: "Cụm công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Khu công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Trung tâm thương mại", nameEn: "", phonenumber: 123123123 },
+        { name: "Siêu thị", nameEn: "", phonenumber: 123123123 },
+        { name: "Chợ", nameEn: "", phonenumber: 123123123 },
+        { name: "Cụm công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Khu công nghiệp", nameEn: "", phonenumber: 123123123 },
+        { name: "Trung tâm thương mại", nameEn: "", phonenumber: 123123123 },
+        { name: "Siêu thị", nameEn: "", phonenumber: 123123123 },
+        { name: "Chợ", nameEn: "", phonenumber: 123123123 },
+    ]
+}
+
+
+
+export const layerName: layer[] = [
+    { name: "Cụm công nghiệp", nameEn: "" },
+    { name: "Khu công nghiệp", nameEn: "" },
+    { name: "Trung tâm thương mại", nameEn: "" },
+    { name: "Siêu thị", nameEn: "" },
+    { name: "Chợ", nameEn: "" },
+    { name: "Hội, hiệp hội", nameEn: "" },
+    { name: "Hợp tác xã", nameEn: "" },
+    { name: "Trạm xăng, dầu", nameEn: "" },
+    { name: "Cửa hàng tiện lợi", nameEn: "" },
+    { name: "Cửa hàng bán lẻ", nameEn: "" },
+    { name: "Cơ sở sản xuất nhỏ, lẻ", nameEn: "" },
+    { name: "DN vật liệu nổ công nghiệp", nameEn: "" },
+    { name: "Cửa hàng LPG/LNG/CNG", nameEn: "" },
+    { name: "Trạm cấp LPG/LNG/CNG", nameEn: "" },
+    { name: "DN sản xuất hóa chất", nameEn: "" },
+    { name: "DN kinh doanh hóa chất", nameEn: "" },
+    { name: "DN sản xuất rượu thủ công", nameEn: "" },
+    { name: "DN sản xuất rượu công nghiệp", nameEn: "" },
+    { name: "DN hoạt động điện lực dưới 3MW", nameEn: "" },
+    { name: "DN hoạt động điện lực phân phối", nameEn: "" },
+    { name: "DN hoạt động điện lực bán lẻ", nameEn: "" },
+    { name: "DN sản xuất công nghiệp hỗ trợ", nameEn: "" },
+    { name: "VPĐD thương nhân nước ngoài", nameEn: "" },
+    { name: "Tổ chức kinh tế có vốn nước ngoài", nameEn: "" },
+    { name: "Cơ sở bán lẻ có vốn nước ngoài", nameEn: "" },
+    { name: "Tổng kho xăng dầu", nameEn: "" },
+    { name: "Kho xăng dầu", nameEn: "" },
+    { name: "Đại lý kinh doanh xăng dầu", nameEn: "" },
+    { name: "Cửa hàng xăng dầu", nameEn: "" },
+    { name: "Kho khí LPG/LNG/CNG", nameEn: "" },
+    { name: "DN sản xuất thuốc lá", nameEn: "" },
+    { name: "DN kinh doanh thuốc lá", nameEn: "" },
+    { name: "DN kinh doanh rượu", nameEn: "" },
+    { name: "DN kinh doanh khí", nameEn: "" },
+    { name: "DN xúc tiến thương mại", nameEn: "" },
+    { name: "DN bán hàng đa cấp", nameEn: "" },
+    { name: "DN thương mại điện tử", nameEn: "" },
+    { name: "Sàn thương mại điện tử", nameEn: "" },
+    { name: "Nguyên vật liệu dùng sản xuất", nameEn: "" },
+    { name: "Nguyên vật liệu dùng tiêu dùng", nameEn: "" },
+]
 
 export const districtName: districtNames[] = [
     { name: "Thành phố Dĩ An", id2: "724", nameEn: "" },

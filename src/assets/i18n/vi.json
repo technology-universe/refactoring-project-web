@@ -298,7 +298,8 @@
     "statistic-infor":"Thông tin thống kê",
     "statistic-criterion":"Tiêu chí thống kê",
     "criterion":"-- Tiêu chí --",
-    "statistic-layer" : "-- Vui lòng chọn lớp --",
+    "statistic-select-layer" : "-- Vui lòng chọn lớp --",
+    "statistic-layer" : "Dữ liệu",
     "statistic-domain":"Phạm vi thống kê",
     "statistic-name":"Tên báo cáo",
     "statistic-time": "Theo thời gian",
@@ -314,5 +315,10 @@
     "statistic-export":"Xuất báo cáo",
     "statistic-export-excel":"Xuất Excel .xls",
     "statistic-export-pdf":"Xuất PDF .pdf",
-    "statistic-select-date":"Chọn ngày ..."
+    "statistic-select-date":"Chọn ngày ...",
+
+    "statistic-data-name":"Tên",
+    "statistic-data-count":"Số lượng",
+    "statistic-data-phonenumber":"Số điện thoại",
+    "statistic-data-nameEn":"Tên tiếng anh"
 }
