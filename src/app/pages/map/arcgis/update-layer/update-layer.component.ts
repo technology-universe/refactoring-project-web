@@ -1,6 +1,8 @@
 import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms'
-import { UpdateLayerMenu } from "../../shared/models/menu"
+import { UpdateLayerMenu, Ward } from "../../shared/models/menu"
+
+import * as XLSX from 'xlsx';
 @Component({
   selector: 'update-layer',
   templateUrl: './update-layer.component.html',
@@ -14,7 +16,10 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     "clear": () => void
   };
 
+  @ViewChild('fileExcel') fileExcel;
+  public isExcelFile: boolean;
   public wardDataForm;
+  public importContacts: Ward[] = [];
   public active: string;
   constructor() {
     this.wardDataForm = new FormGroup({
@@ -35,15 +40,16 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     })
   }
   ngAfterContentInit(): void { }
-  updateDataOfLayer() {
-    console.log(this.wardDataForm.valid)
+
+  public updateDataOfLayer() {
+    console.log(this.importContacts)
   }
-  cancelUpdate() {
+  public cancelUpdate() {
     this.wardDataForm.reset()
     this.wardDataForm.patchValue({ layer: "" })
     this.listMethods["draw"]()
   }
-  changeTab($event) {
+  public changeTab($event) {
     this.active = $event.nextId;
     if (this.active === "basic") {
       this.listMethods["draw"]()
@@ -52,6 +58,43 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     }
   }
 
+  public importFromFile(bstr: string): XLSX.AOA2SheetOpts {
+    /* read workbook */
+    const wb: XLSX.WorkBook = XLSX.read(bstr, { type: 'binary' });
+
+    /* grab first sheet */
+    const wsname: string = wb.SheetNames[0];
+    const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+
+    /* save data */
+    const data = <XLSX.AOA2SheetOpts>(XLSX.utils.sheet_to_json(ws, { header: 1 }));
+
+    return data;
+  }
+  public getDataFileExcel(event) {
+    const target: DataTransfer = <DataTransfer>(event.target);
+    if (target.files.length !== 1) throw new Error('Need one files');
+
+    const reader: FileReader = new FileReader();
+    reader.onload = (e: any) => {
+
+      const bstr: string = e.target.result;
+      const data = <any[]>this.importFromFile(bstr);
+
+      const header: string[] = Object.getOwnPropertyNames(new Ward());
+      const importedData = data.slice(1, data.length);
+
+      this.importContacts = importedData.map(arr => {
+        const obj = {};
+        for (let i = 0; i < header.length; i++) {
+          const k = header[i];
+          obj[k] = arr[i];
+        }
+        return <Ward>obj;
+      })
+    };
+    reader.readAsBinaryString(target.files[0]);
+  }
   get wardDataFormComtrol() {
     return this.wardDataForm.controls
   }

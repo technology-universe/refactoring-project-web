@@ -20,7 +20,6 @@ import { UpdateLayerMenu } from "../shared/models/menu"
   styleUrls: ['./arcgis.component.scss']
 })
 export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
-  private promiseUtilsPackage = import('@arcgis/core/core/promiseUtils');
   //#region variable of map
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
   private view: any = null;
@@ -107,6 +106,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     "clear": () => {
       this.clearAllDraw()
+    },
+    "moveTo": (coordinates, zoom) => {
+      this.moveTo(coordinates, zoom)
     }
   }
   public searchMenuDatas = {
@@ -442,15 +444,5 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     // Add the drawn graphics to the view
     this.view.graphics.add(graphic);
   }
-  //#endregion
-
-  //#region Feature of Menu search layer
-  // changeTab($event) {
-  //   this.active = $event.nextId;
-  // }
-  //#endregion
-
-  //#region Fature of find road
-
   //#endregion
 }

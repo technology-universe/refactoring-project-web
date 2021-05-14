@@ -41,6 +41,7 @@
     "node-sass": "^4.13.1",
     "rxjs": "~6.6.3",
     "tslib": "^2.0.0",
+    "xlsx": "^0.17.0",
     "zone.js": "~0.11.3"
   },
   "devDependencies": {

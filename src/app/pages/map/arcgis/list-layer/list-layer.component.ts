@@ -12,10 +12,11 @@ export class ListLayerComponent implements OnInit {
     "changeBasemap": (id) => void,
     "showLayer": (id) => void,
     "addDataLayer": (id) => void
-  }; 
+  };
+
+  public showAll: boolean = false;
   constructor() { }
 
   ngOnInit(): void {
   }
-
 }

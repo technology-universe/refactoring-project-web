@@ -98,8 +98,33 @@
             <label>Thêm mới hàng loạt</label>
             <div class="input-group mb-3">
                 <div class="custom-file">
-                    <input type="file" class="custom-file-input" id="csv-file">
+                    <input #fileExcel type="file" class="custom-file-input" id="csv-file"
+                        (change)="getDataFileExcel($event)">
                     <label class="custom-file-label" for="csv-file">Choose file</label>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top: 2em;">
+                <table class="table table-hover fixed-width">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{{'global_name' | translate}}</th>
+                            <th>{{'log_system-layer' | translate}}</th>
+                            <th>Tọa độ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of importContacts" style="cursor: pointer;">
+                            <td>+</td>
+                            <td>{{item['label']}}</td>
+                            <td>{{item['layer']}}</td>
+                            <td>{{item['coordinate']}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div *ngIf="importContacts.length == 0" class="mt-2">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
             </div>
             <div class="d-flex justify-content-end" style="margin-top: 1em;">
@@ -107,7 +132,7 @@
                     <button class="btn btn-info"><i class="fa fa-download customIcon"></i>Tải file mẫu</button>
                 </div>
                 <div>
-                    <button type="submit" class="btn btn-primary" (click)=updateDataOfLayer()>Submit</button>
+                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer()">Submit</button>
                 </div>
             </div>
         </ng-template>
