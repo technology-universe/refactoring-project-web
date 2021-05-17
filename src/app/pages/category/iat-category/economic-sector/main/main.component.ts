@@ -80,23 +80,41 @@ export class MainComponent implements OnInit {
     onNodeExpand(event) {
         this.loading = true;
         const node = event.node;
-        node.children = [];
-
-        for (let ecom of this.listEconomic) {
-            if(ecom.parentCode === node.data.code){
-                const newNode : TreeNode = {
-                    leaf: false,
-                    data: {
-                        code: ecom.code,
-                        name: ecom.name,
-                        parentCode: ecom.parentCode
-                    }
-                }
-                node.children.push(newNode);
-            }
-        }
         
-        this.treeNodes = [...this.treeNodes];
+        try {
+            node.children = [];
+
+            this.economicSectorService.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let ecoms : EconomicSectorModel[] = result.data;
+                    
+                    for (let ecom of ecoms) {
+                        if(ecom.parentCode === node.data.code){
+                            const newNode : TreeNode = {
+                                leaf: false,
+                                data: {
+                                    code: ecom.code,
+                                    name: ecom.name,
+                                    parentCode: ecom.parentCode
+                                }
+                            }
+                            node.children.push(newNode);
+                        }
+                    }
+
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+
         this.loading = false;
     }
 

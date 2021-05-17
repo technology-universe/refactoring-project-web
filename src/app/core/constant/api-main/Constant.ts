@@ -42,6 +42,7 @@ export const Constant = {
     EC_UPDATE: "EconomicSector/{id}",
     EC_DELETE: "EconomicSector/{id}",
     EC_GET_BY_ID: "EconomicSector/{id}",
+    EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
     EC_LIST_PAGING: "EconomicSector/listPaging",
 
     // ADMSTRPROCED

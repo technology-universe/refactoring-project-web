@@ -26,6 +26,26 @@ export class EconomicSectorService {
         return this.http.get(url, { headers: headers });
     }
 
+    getDetail(id: string) {
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.apiUrl.concat(Constant.EC_GET_BY_ID).replace('{id}', id);
+        return this.http.get(url, {headers: headers});
+    }
+
+    getByParentCode(parentCode: string) {
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.apiUrl.concat(Constant.EC_GET_BY_PARENTCODE).replace('{id}', parentCode);
+        return this.http.get(url, {headers: headers});
+    }
+    
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -36,17 +56,6 @@ export class EconomicSectorService {
           return this.http.post(url, data, {headers: headers});
       
     }
-
-    getDetail(id: string) {
-        const headers = new HttpHeaders({
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.token
-        });
-        
-        const url = this.apiUrl.concat(Constant.EC_GET_BY_ID).replace('{id}', id);
-        return this.http.get(url, {headers: headers});
-      }
-    
 
     update(data: EconomicSectorModel) {
         const headers = new HttpHeaders({

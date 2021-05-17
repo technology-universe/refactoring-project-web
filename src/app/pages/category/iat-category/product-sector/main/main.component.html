@@ -11,16 +11,14 @@
                 </form>
                 <button class="btn btn-primary" >
                     {{"log_system-sync" | translate}}</button>
-                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" |
-                    translate}}</button>
+                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
 
     <div class="row">
         <div class="col">
-            <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
-                translate}}:</label>
+            <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' | translate}}:</label>
             <select id="se-option" class="custom-select" style="width: 25%;">
                 <option>{{'category-every-day' | translate}}</option>
                 <option>{{'category-every-week' | translate}}</option>
@@ -36,7 +34,7 @@
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 180px;">{{'category-product-sector-code' | translate}}</th>
+                        <th style="width: 200px;">{{'category-product-sector-code' | translate}}</th>
                         <th>{{'category-product-sector-name' | translate}}</th>
                         <th class="text-center" style="width: 20%;">{{'sync-date' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
