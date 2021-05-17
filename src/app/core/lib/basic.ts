@@ -75,6 +75,10 @@ export class Basic {
         return array.filter(item => item != data);
     }
 
+    public static diffArray (arr1, arr2) {
+        return arr1.filter(({ id: id1 }) => !arr2.some(({ id: id2 }) => id2 === id1));
+    }
+
     public static replaceArrayWithArrayById(target_arr, replace_arr) {
         target_arr = target_arr.map(a => {
             let obj = replace_arr.find(a2=> a2.id == a.id);
@@ -100,6 +104,36 @@ export class Basic {
         return arr.some(function(el) {
             return el.id === object.id;
         }); 
+    }
+
+    public static isExistPermission(arr, object){
+        return  arr.some(a => {
+            return (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
+        }); 
+    }
+
+    public static returnPermissionId(arr, object){
+        let id = "";
+        arr.map(a => {
+            if (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return id = a.id;
+        })
+        return id;
+    }
+
+    public static replaceOrAddAfterCheckPermission(target_arr, object) {
+        let isInclude =  false;
+        isInclude = target_arr.some(a => {
+            return (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
+        }); 
+        if (isInclude) {
+            target_arr = target_arr.map(a => {
+                if (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return object;
+                else return a;
+            })
+        } else {
+            target_arr.push(object);
+        }
+        return target_arr;
     }
 }
 

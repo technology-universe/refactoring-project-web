@@ -19,7 +19,7 @@ export class UsersModel {
   createdAt: string;
   avatarUrl: string;
   role: RoleModel;
-  unit: RoleModel;
+  department: RoleModel;
   position: RoleModel;
 }
 
@@ -38,7 +38,7 @@ export class CreateUserModel {
   role: {
     code: string
   };
-  unit: {
+  department: {
     code: string
   };
   position: {
@@ -56,24 +56,10 @@ export class UpdateUserModel {
   birthday: string;
   gender: string;
   avatarUrl: string;
-  unit: {
+  department: {
     code: string
   };
   position: {
     code: string
   };
-}
-
-export class UserModel {
-  id: number;
-  name : string;
-  username : string;
-  password : string;
-  organization : string;
-  authorize : number;
-  last_updated: string;
-  created_date : string;
-  img_url: string;
-  phone: string;
-  mail: string;
 }

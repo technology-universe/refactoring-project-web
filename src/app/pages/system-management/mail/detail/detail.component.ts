@@ -109,6 +109,6 @@ export class DetailComponent implements OnInit {
   }
 
   changePass(){
-    this.routerService.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail/change-password', this.mailId], {queryParams: {}});
   }
 }

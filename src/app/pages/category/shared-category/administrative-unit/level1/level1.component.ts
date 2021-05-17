@@ -1,13 +1,10 @@
-import { Component, OnInit, ViewChild, } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { ApiReturnModel } from '@shared/models/global.model';
-import { Location } from '@angular/common';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
+import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
+import { BasicService } from '@core/services/basic/basic.service';
+import { Router, ActivatedRoute } from '@angular/router'
 
 @Component({
     selector: 'app-level1',
@@ -21,13 +18,31 @@ export class Level1Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    constructor(private service: AdministrativeUnitService, public toast: ToastrService) { }
+    @Input() searchKey: string
+
+    sortBy: string = 'code'
+    sortOrder: string = 'asc'
+    constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
+        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        this.activatedRoute.queryParams.subscribe(data => {
+            this.page = data.page ? parseInt(data.page) : 1;
+            this.searchKey = data.searchKey ? data.searchKey : "";
+            this.sortOrder = data.sort ? data.sort : "asc";
+            this.sortBy = data.sortBy ? data.sortBy : "code";
+        })
+    }
 
     ngOnInit(): void {
-        this.getProvince()
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+
     }
-    getProvince() {
-        this.service.getProvince().subscribe(data => {
+
+    ngOnChanges(changes: SimpleChange) {
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    getProvince(sortBy: string, sortOrder: string, searchKey: string) {
+        this.service.getProvince(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
@@ -37,4 +52,33 @@ export class Level1Component implements OnInit {
             }
         })
     }
+
+    loadData(sortOrder: string, sortBy: string, searchKey: string) {
+        try {
+            // this.changeUrl();
+            this.getProvince(sortBy, sortOrder, searchKey);
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    changeUrl() {
+        let currentUrl = window.location.pathname;
+        let data = [{
+            key: "page",
+            value: this.page
+        }, {
+            key: "sort",
+            value: this.sortOrder
+        }, {
+            key: "sortBy",
+            value: this.sortBy
+        }, {
+            key: "searchKey",
+            value: this.searchKey
+        }] as ChangeURLModel[];
+        this.basicService.replaceUrlParams(currentUrl, data);
+    }
+
 }

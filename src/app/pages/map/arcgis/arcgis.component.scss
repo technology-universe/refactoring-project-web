@@ -16,12 +16,18 @@
 
 .menu {
     z-index: 2;
+    display: none;
 
     .scrollView {
-        position  : absolute;
-        margin    : 0.1em;
-        max-height: calc(100vh - 90px);
-        max-width : 20rem;
+        position        : absolute;
+        margin          : 0.1em;
+        // max-height: calc(100vh - 90px);
+        max-height      : 85%;
+        width           : 20rem;
+        background-color: white;
+        border          : 1px solid #ffffff;
+        resize          : horizontal;
+        // padding: 0;
     }
 
     .iconItem {
@@ -38,7 +44,7 @@
     }
 
     .closeMenuButton {
-        cursor : pointer;
+        cursor: pointer;
     }
 }
 
