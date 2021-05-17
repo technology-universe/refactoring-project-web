@@ -29,6 +29,18 @@ export class LegalDocumentTypeService {
     return this.http.get(url, {headers: headers});
   }
 
+  searchAllLegalDocumentTypes(sortBy: string, sortOrder: string, searchKey: string) {
+    const url = this.systemApiUrl.concat(Constant.LEGALDOCTYPE_SEARCH).replace("{sortBy}", sortBy)
+                                                    .replace("{sortOrder}", sortOrder)
+                                                    .replace("{searchKey}", searchKey)
+    const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+    });
+
+    return this.http.get(url, {headers: headers})
+  }
+
   getLegalDocumentTypeDetail(id: string) {
 
   }

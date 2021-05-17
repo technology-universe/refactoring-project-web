@@ -10,11 +10,10 @@ import {Constant} from '@core/constant/api-main/Constant';
 })
 export class GenderService {
   systemApiUrl = environment.MAIN_API_URL_LOCAL;
-  //auth
+  
   token: string;
   userId: string;
   
-  //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
     this.userId = CacheAll.getCookie("user_id");
@@ -28,6 +27,18 @@ export class GenderService {
     
     const url = this.systemApiUrl.concat(Constant.GENDER_LIST);
     return this.http.get(url, {headers: headers});
+  }
+
+  searchGenders(sortBy: string, sortOrder: string, searchKey: string) {
+    const url = this.systemApiUrl.concat(Constant.GENDER_SEARCH).replace("{sortBy}", sortBy)
+                                                    .replace("{sortOrder}", sortOrder)
+                                                    .replace("{searchKey}", searchKey)
+    const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+    });
+
+    return this.http.get(url, {headers: headers})
   }
 
   getGenderDetail(id: string) {
