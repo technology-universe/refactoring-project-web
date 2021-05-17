@@ -75,6 +75,10 @@ export class Basic {
         return array.filter(item => item != data);
     }
 
+    public static diffArray (arr1, arr2) {
+        return arr1.filter(({ id: id1 }) => !arr2.some(({ id: id2 }) => id2 === id1));
+    }
+
     public static replaceArrayWithArrayById(target_arr, replace_arr) {
         target_arr = target_arr.map(a => {
             let obj = replace_arr.find(a2=> a2.id == a.id);

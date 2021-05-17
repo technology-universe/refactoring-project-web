@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
 import { Router } from '@angular/router';
 import { LegalDocumentTypeService } from '../../../shared/services/legal-document-type-category.service';
 import { LegalDocumentTypeModel } from '../../../shared/models/legal-document-type';
@@ -16,15 +16,40 @@ export class LegalDocumentTypeComponent implements OnInit {
   page: number = 1;
   pageSize: number = 10;
 
+  sortBy: string = '';
+  sortOrder: string = '';
+  @Input() searchKey: string
+
   constructor(private router: Router, private legalDocumentTypeService: LegalDocumentTypeService, public toast: ToastrService) { }
 
   ngOnInit(): void {
     this.loadData();
   }
 
+  ngOnChanges(changes: SimpleChange) {
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+  }
+
   loadData() {
     try {
       this.legalDocumentTypeService.getAllLegalDocumentTypes().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.allLegalDocumentTypes = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+    try {
+      this.legalDocumentTypeService.searchAllLegalDocumentTypes(sortOrder, sortBy, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allLegalDocumentTypes = result.data;

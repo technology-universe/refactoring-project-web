@@ -30,11 +30,13 @@ export const Constant = {
 
     //NATINALITY CATEGORY
     NATINALITY_LIST: 'Nationality',
-    NATINALITY_DETAIL: 'nationality/{unit_id}',
+    NATINALITY_SEARCH: "Nationality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    NATINALITY_DETAIL: 'nationality/{id}',
 
     //GENDER CATEGORY
     GENDER_LIST: 'Gender',
-    GENDER_DETAIL: 'Gender/{unit_id}',
+    GENDER_SEARCH: "Gender?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    GENDER_DETAIL: 'Gender/{id}',
 
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector",
@@ -46,30 +48,38 @@ export const Constant = {
     EC_LIST_PAGING: "EconomicSector/listPaging",
 
     // ADMSTRPROCED
-    AF_GET_LIST: "AdmstrProced",
+    AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
 
     // ADMSTRPROCED SECTOR
-    AS_GET_LIST: "AdmstrProcedSector",
+    AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    AS_GET_SEARCH: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
 
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: 'LegalDocType',
-    LEGALDOCTYPE_DETAIL: 'LegalDocType/{unit_id}',
+    LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
 
     //ADMSTRDOCTYPE CATEGORY
     ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
-    ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{unit_id}',
+    ADMSTRDOCTYPE_SEARCH: "AdmstrDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
 
     //STATEAGENCY CATEGORY
     STATEAGENCY_LIST: 'StateAgency',
-    STATEAGENCY_DETAIL: 'StateAgency/{unit_id}',
+    STATEAGENCY_SEARCH: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    STATEAGENCY_DETAIL: 'StateAgency/{id}',
     
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
+    PRODUCTSECTOR_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     PRODUCTSECTOR_CREATE: "ProductSector",
     PRODUCTSECTOR_UPDATE: "ProductSector/{id}",
     PRODUCTSECTOR_DELETE: "ProductSector/{id}",
     PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
     PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
+
+    // ADMSTRPROCEDLEVEL
+    ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 }

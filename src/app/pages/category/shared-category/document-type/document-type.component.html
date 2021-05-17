@@ -4,7 +4,7 @@
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">
-                        <searchbox [id]='"searchPermissionId"'></searchbox>
+                        <searchbox [id]='"searchDocumentType"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
                 <button class="btn btn-primary">
@@ -21,7 +21,7 @@
                         {{"category-document-type_title-tab-legal" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-legal-document-type></app-legal-document-type>
+                        <app-legal-document-type [searchKey]="searchKey"></app-legal-document-type>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="district">
@@ -29,7 +29,7 @@
                         {{"category-document-type_title-tab-administrative" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-administrative-document-type></app-administrative-document-type>
+                        <app-administrative-document-type [searchKey]="searchKey"></app-administrative-document-type>
                     </ng-template>
                 </ngb-tab>
 

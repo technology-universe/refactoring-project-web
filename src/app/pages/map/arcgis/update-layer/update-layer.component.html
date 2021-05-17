@@ -1,0 +1,140 @@
+<ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
+    <ngb-tab id="basic">
+        <ng-template ngbTabTitle>
+            Cơ bản
+            <i class="mdi mdi-sync text-primary ml-2"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <form [formGroup]="wardDataForm">
+                <div class="form-group optionbox">
+                    <select class="form-control custom-select" formControlName="layer" name="layer">
+                        <option value="">-- Chọn lớp dữ liệu --</option>
+                        <option value="{{item.value}}" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
+                    </select>
+                    <div *ngIf="wardDataFormComtrol.layer.invalid && (wardDataFormComtrol.layer.dirty || wardDataFormComtrol.layer.touched)"
+                        class="error-status">
+                        <div *ngIf="wardDataFormComtrol.layer.errors.required">
+                            Vui lòng chọn lớp dữ liệu
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="longtitude">Kinh độ</label>
+                    <input type="text" class="form-control" id="longitude" formControlName="lon">
+                    <div *ngIf="wardDataFormComtrol.lon.invalid && (wardDataFormComtrol.lon.dirty || wardDataFormComtrol.lon.touched)"
+                        class="error-status">
+                        <div *ngIf="wardDataFormComtrol.lon.errors.required">
+                            Vui điền kinh độ của điểm dữ liệu
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="latitude">Vĩ độ</label>
+                    <input type="text" class="form-control" id="latitude" formControlName="lat">
+                    <div *ngIf="wardDataFormComtrol.lat.invalid && (wardDataFormComtrol.lat.dirty || wardDataFormComtrol.lat.touched)"
+                        class="error-status">
+                        <div *ngIf="wardDataFormComtrol.lat.errors.required">
+                            Vui điền vĩ độ của điểm dữ liệu
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="labelAdress">Nhãn</label>
+                    <input type="text" class="form-control" id="labelAdress" formControlName="label">
+                    <div *ngIf="wardDataFormComtrol.label.invalid && (wardDataFormComtrol.label.dirty || wardDataFormComtrol.label.touched)"
+                        class="error-status">
+                        <div *ngIf="wardDataFormComtrol.label.errors.required">
+                            Vui điền nhãn của điểm dữ liệu
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="d-flex flex-row-reverse">
+                    <div class="p2">
+                        <button type="submit" class="btn btn-primary" (click)=updateDataOfLayer()>Add</button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="margin-top: 2em; margin-bottom: 2em;">
+                    <table class="table table-hover fixed-width">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>{{'log_system-layer' | translate}}</th>
+                                <th>{{'global_name' | translate}}</th>
+                                <th>{{'log_system-last_update' | translate}}</th>
+                                <th>{{'log_system-last_upload' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <div class="mt-2">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
+                </div> -->
+                <div class="d-flex flex-row-reverse">
+                    <div class="p2">
+                        <button type="submit" class="btn btn-dark" (click)="cancelUpdate()">Cancel</button>
+                    </div>
+                    <div class="p2">
+                        <button #submitButton type="submit" class="btn btn-primary" (click)="updateDataOfLayer('basic')"
+                            [disabled]="wardDataForm.invalid">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </ng-template>
+    </ngb-tab>
+    <ngb-tab id="advance">
+        <ng-template ngbTabTitle>
+            Nâng cao
+            <i class="mdi mdi-sync text-primary ml-2"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <div class="form-group optionbox">
+                <select class="form-control custom-select">
+                    <option value="">-- Chọn lớp dữ liệu --</option>
+                    <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
+                </select>
+            </div>
+            <label>Thêm mới hàng loạt</label>
+            <div class="input-group mb-3">
+                <div class="custom-file">
+                    <input #fileExcel type="file" class="custom-file-input" id="csv-file"
+                        (change)="getDataFileExcel($event)">
+                    <label class="custom-file-label" for="csv-file">Choose file</label>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top: 2em;">
+                <table class="table table-hover fixed-width">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{{'global_name' | translate}}</th>
+                            <th>{{'log_system-layer' | translate}}</th>
+                            <th>Tọa độ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of importContacts" style="cursor: pointer;">
+                            <td>+</td>
+                            <td>{{item['label']}}</td>
+                            <td>{{item['layer']}}</td>
+                            <td>{{item['coordinate']}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div *ngIf="importContacts.length == 0" class="mt-2">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end" style="margin-top: 1em;">
+                <div>
+                    <button class="btn btn-info"><i class="fa fa-download customIcon"></i>Tải file mẫu</button>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer('advance')">Submit</button>
+                </div>
+            </div>
+        </ng-template>
+    </ngb-tab>
+</ngb-tabset>

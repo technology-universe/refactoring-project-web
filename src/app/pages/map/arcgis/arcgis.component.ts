@@ -11,14 +11,15 @@ import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline } from "@arcgis/core/geometry";
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
+import { FormControl, FormGroup } from '@angular/forms';
 
+import { UpdateLayerMenu } from "../shared/models/menu"
 @Component({
   selector: 'app-arcgis',
   templateUrl: './arcgis.component.html',
   styleUrls: ['./arcgis.component.scss']
 })
 export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
-  private promiseUtilsPackage = import('@arcgis/core/core/promiseUtils');
   //#region variable of map
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
   private view: any = null;
@@ -37,31 +38,35 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       name: "Khu công nghiệp",
       icon: "assets/icon-layer/khu_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "industrial-area"
     },
     {
       name: "Cụm công nghiệp",
       icon: "assets/icon-layer/cum_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "industrial-clusters"
     },
     {
       name: "Chợ",
       icon: "assets/icon-layer/cho.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "market"
     },
     {
       name: "Cơ sở sản xuất nhỏ lẻ",
       icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer"
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
+      value: "small-production-facility"
     }
   ]
   listLayerIdShow = {}
-  curBasemap = "streets"
+  curBasemap = "topo"
   listBaseMap = [
     {
       name: "Bản đồ nền đường phố",
       icon: "assets/icon-layer/road-map.svg",
-      id: "streets"
+      id: "topo"
     },
     {
       name: "Bản đồ nền vệ tinh",
@@ -69,17 +74,62 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       id: "satellite"
     }
   ]
+
+  public flagChangeListLayer: boolean = true;
+  public listLayerData = {
+    "listBaseMap": this.listBaseMap,
+    "listLayer": this.listLayer,
+    "curBaseMap": this.curBasemap,
+    "showAll": this.showAll
+  }
+  public listLayerMethods = {
+    "changeBasemap": (id) => {
+      this.changeBasemap(id)
+    },
+    "showLayer": (id) => {
+      this.showLayer(id)
+    },
+    "addDataLayer": (id) => {
+      this.addDataLayer(id)
+    }
+  }
   //#endregion
 
   //#region variable of menu search layer
   @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
-  @ViewChild('tabset') private tabset;
-  active: string;
+  // @ViewChild('tabset') private tabset;
+  // active: string;
+  public flagChangeSearchMenu: boolean = false;
+  public searchMenuMethods = {
+    "drawPolygon": () => {
+      this.drawPolygon()
+    },
+    "clear": () => {
+      this.clearAllDraw()
+    },
+    "moveTo": (coordinates, zoom) => {
+      this.moveTo(coordinates, zoom)
+    }
+  }
+  public searchMenuDatas = {
+    "listLayer": this.listLayer
+  }
   //#endregion
 
-  //#region variable of menu search road
-  @ViewChild('searchRoadMenu', { static: true }) private searchRoadMenu: ElementRef;
-
+  //#region add data menu 
+  @ViewChild('addDataMenu', { static: true }) private addDataMenu: ElementRef;
+  public updateMenuMethods = {
+    "draw": () => {
+      this.drawPoint('te')
+    },
+    "clear": () => {
+      this.clearAllDraw()
+    }
+  }
+  public updateMenuData: UpdateLayerMenu = {
+    "listLayer": this.listLayer
+  };
+  public flagChangeAddMenu: boolean = false;
   //#endregion
 
   constructor(private location: Location) {
@@ -96,8 +146,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (!this.active) this.active = "system";
-    this.tabset.select(this.active);
+    // if (!this.active) this.active = "system";
+    // this.tabset.select(this.active);
   }
 
   ngOnDestroy(): void {
@@ -111,7 +161,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     const container = this.mapViewEl.nativeElement;
 
     this.map = new Map({
-      basemap: "streets" //topo, satellite, dark-gray, national-geographic. osm
+      basemap: this.curBasemap //topo, satellite, dark-gray, national-geographic. osm
     });
 
     this.view = new MapView({
@@ -141,6 +191,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   showLayer(id) {
     if (id === -1) {
       this.showAll = !this.showAll;
+      this.listLayerData['showAll'] = this.showAll
+      this.flagChangeListLayer = !this.flagChangeListLayer
       if (!this.showAll) {
         for (let item in this.listLayerIdShow) {
           this.map.remove(this.listLayerIdShow[item])
@@ -224,34 +276,91 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.view.zoom = this.view.zoom - 1;
     }
   }
+  moveTo(coordinates, zoom) {
+    this.view.goTo({
+      center: coordinates,
+      zoom: zoom
+    })
+  }
+  //#endregion
+
+  //#region Feature of Menu layer
+  changeShowMenu(id) {
+    this.clearAllDraw();
+    if (this.genenrateDraw) {
+      this.genenrateDraw.reset()
+    }
+    const listMenu = {
+      "layer": (value) => {
+        this.layerMenu.nativeElement.style.display = value;
+      },
+      "search": (value) => {
+        this.searchMenu.nativeElement.style.display = value;
+      },
+      "add": (value) => {
+        this.addDataMenu.nativeElement.style.display = value;
+      },
+      // "road": (value) => {
+      //   this.searchRoadMenu.nativeElement.style.display = value
+      // }
+    }
+    if (this.curMenu === "") {
+      this.curMenu = id
+      listMenu[this.curMenu]('block')
+    } else if (this.curMenu === id) {
+      listMenu[id]('none')
+      this.curMenu = ""
+    } else if (id in listMenu) {
+      listMenu[this.curMenu]('none')
+      listMenu[id]('block')
+      this.curMenu = id
+    }
+  }
+  changeBasemap(id) {
+    this.curBasemap = id
+    this.listLayerData['curBaseMap'] = id
+    this.flagChangeListLayer = !this.flagChangeListLayer
+    this.map.basemap = id
+  }
+  addDataLayer(id) {
+    this.clearAllDraw();
+    this.changeShowMenu('add');
+    this.drawPoint(id);
+  }
+
   clearAllDraw() {
     this.view.graphics.removeAll()
+    if (this.genenrateDraw) {
+      this.genenrateDraw.reset()
+    }
   }
+  private genenrateDraw;
   drawPoint(id) {
     this.view.when(() => {
-      let draw = new Draw({
-        view: this.view
-      });
-      this.enableCreatePoint(draw, id);
+      this.clearAllDraw();
+      if (!this.genenrateDraw) {
+        this.genenrateDraw = new Draw({
+          view: this.view
+        });
+      }
+      this.enableCreatePoint(this.genenrateDraw, id);
     });
   }
   // https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html
   enableCreatePoint(draw, id): void {
     const action = draw.create('point');
-    // PointDrawAction.cursor-update
-    // Give a visual feedback to users as they move the pointer over the view
     action.on('cursor-update', evt => {
       this.createPointGraphic(evt.coordinates, id);
     });
-    // PointDrawAction.draw-complete
-    // Create a point when user clicks on the view or presses 'C' key.
     action.on('draw-complete', evt => {
       this.createPointGraphic(evt.coordinates, id);
-    });
+      this.updateMenuData["coordinates"] = evt.coordinates;
+      this.flagChangeAddMenu = !this.flagChangeAddMenu;
+    })
   }
 
   createPointGraphic(coordinates, id): void {
-    this.view.graphics.removeAll();
+    this.view.graphics.removeAll()
     const point = {
       type: 'point', // autocasts as /Point
       x: coordinates[0],
@@ -259,15 +368,16 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       spatialReference: this.view.spatialReference
     };
     const symb = {
-      type: "picture-marker", // autocasts as SimpleMarkerSymbol
-      url: `../${id}`,
+      // type: "picture-marker", // autocasts as SimpleMarkerSymbol
+      // url: `../${id}`,
+      type: "simple-marker",
       style: 'square',
       color: 'red',
       size: '16px',
-      outline: { // autocasts as SimpleLineSymbol
-        color: [255, 255, 0],
-        width: 3
-      }
+      // outline: { // autocasts as SimpleLineSymbol
+      //   color: [255, 255, 0],
+      //   width: 3
+      // }
     }
     const graphic = new Graphic({
       geometry: point,
@@ -334,52 +444,5 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     // Add the drawn graphics to the view
     this.view.graphics.add(graphic);
   }
-  //#endregion
-
-  //#region Feature of Menu layer
-  changeShowMenu(id) {
-    let listMenu = {
-      "layer": (value) => {
-        this.layerMenu.nativeElement.style.display = value
-      },
-      "search": (value) => {
-        this.searchMenu.nativeElement.style.display = value
-      },
-      "road": (value) => {
-        this.searchRoadMenu.nativeElement.style.display = value
-      }
-    }
-    if (this.curMenu === "") {
-      this.curMenu = id
-      listMenu[this.curMenu]('block')
-    } else if (this.curMenu === id) {
-      listMenu[id]('none')
-      this.curMenu = ""
-    } else if (id in listMenu) {
-      listMenu[this.curMenu]('none')
-      listMenu[id]('block')
-      this.curMenu = id
-    }
-    // if(this.layerMenu.nativeElement.style.zIndex == 2){
-    //   this.layerMenu.nativeElement.style.zIndex = 0
-    // } else {
-    //   this.layerMenu.nativeElement.style.zIndex = 2
-    // }
-  }
-  changeBasemap(id) {
-    this.curBasemap = id
-    this.map.basemap = id
-  }
-  //#endregion
-
-  //#region Feature of Menu search layer
-  changeTab($event) {
-    this.active = $event.nextId;
-    // this.location.replaceState("data-management/map" + this.active);
-  }
-  //#endregion
-
-  //#region Fature of find road
-
   //#endregion
 }

@@ -8,8 +8,11 @@ import { MapRoutingModule } from './map-routing.module';
 import { MainComponent } from './main/main.component';
 import { ArcgisComponent } from './arcgis/arcgis.component';
 import { TextEditorComponent } from './text-editor/text-editor.component';
+import { UpdateLayerComponent } from './arcgis/update-layer/update-layer.component';
+import { SearchLayerComponent } from './arcgis/search-layer/search-layer.component';
+import { ListLayerComponent } from './arcgis/list-layer/list-layer.component';
 @NgModule({
-  declarations: [MainComponent, ArcgisComponent, TextEditorComponent],
+  declarations: [MainComponent, ArcgisComponent, TextEditorComponent, UpdateLayerComponent, SearchLayerComponent, ListLayerComponent],
   imports: [
     CommonModule,
     MapRoutingModule,

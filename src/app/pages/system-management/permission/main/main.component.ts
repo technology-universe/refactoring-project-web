@@ -1,17 +1,19 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
-import { PermissionModel,
+import {
   GroupPermissionModel, GroupPermissionActionModel,
   PermissionObjectModel, PermissionObjectActionModel, 
-  _PermissionModel, PermissionActionModel
+  _PermissionModel, PermissionActionModel,
+  UserPermissionModel
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
-import { UserModel } from '../../shared/models/user.model';
+import { UsersModel } from '../../shared/models/user.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { CreateGroupPermissionComponent } from '../create-group-permission/create-group-permission.component';
 import { CreatePermissionObjComponent } from '../create-permission-obj/create-permission-obj.component';
+import { CreateUserPermissionComponent } from '../create-user-permission/create-user-permission.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -23,20 +25,12 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-
-  selectionPermissionDataByGroup: PermissionModel[];
-  usersData: UserModel[]; 
-  groupPermissionId: string;
-
-  //check users on group select
-  selectedUser: number[] = [];
-  isCheckAll: boolean = false;
-
   
   ///////////////////Prefix///////////////////
   /////// GP_   ---> Group Permission ////////
   /////// PO_   ---> Permission Object////////
-  /////// U_    ---> User             ////////
+  /////// UP_   ---> User Permission  ////////
+  /////// Perm_ ---> Permission for PO////////
   /////// other ---> Global           ////////
   ////////////////////////////////////////////
 
@@ -53,14 +47,15 @@ export class MainComponent implements OnInit {
   //pagination
   GP_page: number = 1;
   PO_page: number = 1;
-  U_page: number = 1;
+  UP_page: number = 1;
   pageSize: number = 10;
   //search
   GP_searchKey: string = "";
   PO_searchKey: string = "";
-  U_searchKey: string = "";
+  UP_searchKey: string = "";
   //data
   ////group permission
+  groupPermissionId: string;
   GP_showingData: GroupPermissionModel[] = [];
   GP_allData: GroupPermissionModel[] = [];
   GP_actionType: string = "";
@@ -74,6 +69,14 @@ export class MainComponent implements OnInit {
   Perm_listPermissionByGroup: _PermissionModel[] = [];
   Perm_listActionPermissions: PermissionActionModel[] = [];
   Perm_isShowSaveBtn: boolean = false;
+  ////User permission
+  UP_showingData: UserPermissionModel[] = [];
+  usersData: UsersModel[]; 
+  @ViewChild(CreateUserPermissionComponent) UP_actionModal;
+  //check users on group select
+  UP_selectedUser: string[] = [];
+  UP_isCheckAll: boolean = false;
+  
 
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
@@ -97,27 +100,47 @@ export class MainComponent implements OnInit {
 
   delete(type:string, id: string){
     this.modalType = "delete";
+    let data;
     if (type === "group-permission"){
       this.title = "permission-group_perm_delete_title";
       this.subTitle = "permission-group_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: id
+      }
     } else if (type === "permission"){
       this.title = "permission-perm_obj_delete_title";
       this.subTitle = "permission-perm_obj_delete_subtitle";
-    }
-    let data = {
-      type: type,
-      id: id
+      data = {
+        type: type,
+        id: id
+      }
+    } else if (type === "user"){
+      this.title = "permission-user_perm_delete_title";
+      this.subTitle = "permission-user_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: [id]
+      }
+    } else if (type === "multi-users"){
+      this.title = "permission-user_perm_delete_title";
+      this.subTitle = "permission-user_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: this.UP_selectedUser
+      }
     }
     this.deleteModal.open(data);
   }
 
   submitDelete($event){
+    this.deleteModal.close();
     if ($event.type === "group-permission"){
-      this.deleteModal.close();
       this.GP_delete($event.id);
     } else if ($event.type === "permission") {
-      this.deleteModal.close();
       this.PO_delete($event.id);
+    } else if ($event.type === "user" || $event.type === "multi-users"){
+      this.UP_delete($event.id)
     }
   }
   //#endregion
@@ -162,23 +185,15 @@ export class MainComponent implements OnInit {
   GP_onSelect(data: GroupPermissionModel){
     this.GP_selectedData = data;
     this.groupPermissionId = data.id;
-    //sync
+    //sync permission object
     this.PO_loadData(this.PO_searchKey);
-    this.Perm_isShowSaveBtn = false
-    try {
-      this.permService.Perm_getListByGroupPermission(this.groupPermissionId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    //sync permission
+    this.Perm_isShowSaveBtn = false;
+    this.Perm_loadData(this.groupPermissionId);
+    //sync user permission
+    this.UP_loadData(this.groupPermissionId, this.UP_searchKey)
+    this.UP_isCheckAll = false;
+    this.UP_selectedUser = [];
   }
 
   GP_search($event){
@@ -404,7 +419,24 @@ export class MainComponent implements OnInit {
   //#endregion
   
   //#region Permission
-  checkBoxPermission(id: string, action: string){
+  Perm_loadData(id: string){
+    try {
+      this.permService.Perm_getListByGroupPermission(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  Perm_checkBox(id: string, action: string){
     let check = false;
     if (!this.groupPermissionId) return false;
     if (this.Perm_listPermissionByGroup.length == 0) return false; 
@@ -434,7 +466,7 @@ export class MainComponent implements OnInit {
     return check;
   }
 
-  disabledPermission(id: string, action: string){
+  Perm_disabled(id: string, action: string){
     let disabled = false;
       
     if (!this.groupPermissionId) return true;
@@ -463,7 +495,7 @@ export class MainComponent implements OnInit {
     return disabled;
   }
 
-  onCheckPermission(PO_data: PermissionObjectModel, checkView: boolean, checkCreate: boolean, checkUpdate: boolean, checkDelete: boolean){
+  Perm_onCheck(PO_data: PermissionObjectModel, checkView: boolean, checkCreate: boolean, checkUpdate: boolean, checkDelete: boolean){
     this.Perm_isShowSaveBtn = true;
 
     let data = {
@@ -536,40 +568,111 @@ export class MainComponent implements OnInit {
   }
   //#endregion
 
-  //#region User
-  // onCheckUser(data: UserModel, $event: boolean){
-  //   if ($event) {
-  //     this.selectedUser = Basic.pushData(this.selectedUser, data.id);
-  //     if (this.selectedUser.length === this.usersData.length) this.isCheckAll = true;
-  //   } else {
-  //     this.selectedUser = Basic.removeData(this.selectedUser, data.id);
-  //     this.isCheckAll = false;
-  //   }
-  //   console.log(this.selectedUser)
-  // }
-
-  // onCheckAllUser(){
-  //   if (this.isCheckAll) {
-  //     this.selectedUser = []
-  //     for (let user of this.usersData){
-  //       this.selectedUser.push(user.id)
-  //     }
-  //   } else {
-  //     this.selectedUser = []
-  //   }
-  //   console.log(this.selectedUser)
-  // }
-
-  searchUser($event){
-    console.log($event)
+  //#region User Permission
+  UP_loadData(GP_id: string, searchKey: string){
+    try {
+      this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.UP_showingData = result.data  as UserPermissionModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
-  createUser(){
-
+  UP_checkBox(data: UserPermissionModel){
+    if (this.UP_isCheckAll) return this.UP_isCheckAll;
+    else {
+      return Basic.isArrayIncludesObject(this.UP_selectedUser, data);
+    }
   }
 
-  deleteSelectedUser(){
+  UP_onCheck(data: UserPermissionModel, $event: boolean){
+    if ($event) {
+      this.UP_selectedUser = Basic.pushData(this.UP_selectedUser, data.user.id);
+    } else {
+      this.UP_selectedUser = Basic.removeData(this.UP_selectedUser, data.user.id);
+    }
 
+    if (this.UP_selectedUser.length === this.UP_showingData.length) this.UP_isCheckAll = true;
+    else this.UP_isCheckAll = false;
+  }
+
+  UP_onCheckAll(){
+    if (this.UP_isCheckAll) {
+      this.UP_selectedUser = []
+      for (let user of this.UP_showingData){
+        this.UP_selectedUser.push(user.user.id);
+      }
+    } else {
+      this.UP_selectedUser = []
+    }
+  }
+
+  UP_search($event){
+    this.UP_page = 1;
+    this.UP_searchKey = $event.search_string;
+    this.UP_loadData(this.groupPermissionId, this.UP_searchKey);
+  }
+
+  UP_submitAction($event){
+    if ($event.groupPermissionId === this.GP_selectedData.id){
+      this.UP_actionModal.close();
+      for (let user of $event.selectionUsers) {
+        let data = {
+          ​​​permissionGroup: this.GP_selectedData,
+          user: user
+        } 
+        try {
+          this.permService.UP_create(data).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.toast.success(this.translate.instant('permission-user_perm_create_success'));
+              this.UP_loadData(this.groupPermissionId, this.UP_searchKey)
+            } else {
+              this.toast.error(result.message);
+            }
+          }, error => {
+            this.toast.error(error.statusText);
+          })
+        } catch (error) {
+          this.toast.error(error.statusText);
+        }
+      }
+    } else {
+      this.toast.error(this.translate.instant('permission-user_perm_create_fail'));
+    }
+  }
+
+  UP_openCreateModal(){
+    this.UP_actionModal.open(this.groupPermissionId);
+  }
+
+  UP_delete($event){
+    for (let userId of $event) {
+      try {
+        this.permService.UP_deleteUserFromGroupPermission(this.GP_selectedData.id, userId).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant('permission-user_perm_delete_success'));
+            this.UP_loadData(this.groupPermissionId, this.UP_searchKey);
+            this.UP_selectedUser = [];
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
   }
   //#endregion
 }

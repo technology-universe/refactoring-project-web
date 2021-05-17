@@ -21,8 +21,10 @@ export class FormalityService {
         this.token = CacheAll.getCache("token")
     }
 
-    getFormality() {
-        const url = this.systemApiUrl.concat(Constant.AF_GET_LIST).concat(Constant.SORT_BY).replace("{sortby}", 'code')
+    getFormality(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.AF_GET_LIST).replace("{searchKey}", searchKey)
+                                                                .replace("{sortBy}", sortBy)
+                                                                .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
