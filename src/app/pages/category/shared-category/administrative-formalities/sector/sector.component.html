@@ -20,19 +20,16 @@
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
-                            <th scope="col" class="text-center" style="width: 20%;">{{'category-sector-code' | translate}}
+                            <th scope="col" style="width: 30%;">{{'category-admstrproced-sector-code' | translate}}
                             </th>
-                            <th class="text-center">{{'category-sector-name' | translate}}</th>
-                            <th scope="col" class="text-center" style="width: 20%;">{{'sync-date' |
-                                translate}}</th>
+                            <th>{{'category-admstrproced-sector-name' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr
                             *ngFor="let sector of listSector | slice: (page-1) * pageSize : page * pageSize">
-                            <td class="text-center" style="height: 45px;">{{sector.code}}</td>
+                            <td style="height: 45px;">{{sector.code}}</td>
                             <td>{{sector.name}}</td>
-                            <td class="text-center">{{sector.syncDate}}</td>
                         </tr>
                     </tbody>
                 </table>

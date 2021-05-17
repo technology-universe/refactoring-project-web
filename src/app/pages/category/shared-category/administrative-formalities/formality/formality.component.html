@@ -1,5 +1,4 @@
 <div class="detail-page">
-   
     <div class="row">
         <div class="col">
             <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
@@ -20,11 +19,14 @@
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
-                            <th scope="col" class="text-center" style="width: 10%;">{{'category-formality-code' | translate}}
+                            <th class="text-center">{{'category-admstrproced-code' | translate}}
                             </th>
-                            <th class="text-center">{{'category-formality-name' | translate}}</th>
-                            <th scope="col" class="text-center" style="width: 20%;">{{'sync-date' |
-                                translate}}</th>
+                            <th class="text-center">{{'category-admstrproced-name' | translate}}</th>
+                            <th class="text-center" style="width: 15%;">{{'category-admstrproced-sector-name-1' | translate}}</th>
+                            <th class="text-center" style="width: 10%;">{{'category-admstrproced-level-name-1' | translate}}</th>
+
+                            <!-- <th scope="col" class="text-center" style="width: 20%;">{{'sync-date' |
+                                translate}}</th> -->
                         </tr>
                     </thead>
                     <tbody>
@@ -32,7 +34,8 @@
                             *ngFor="let formality of listFormality | slice: (page-1) * pageSize : page * pageSize">
                             <td class="text-center" style="height: 45px;">{{formality.code}}</td>
                             <td>{{formality.name}}</td>
-                            <td class="text-center"></td>
+                            <td class="text-center">{{formality.sectorName}}</td>
+                            <td class="text-center">{{formality.procedLevel}}</td>
                         </tr>
                     </tbody>
                 </table>
