@@ -222,7 +222,15 @@
     "permission-perm_obj_name": "Tên chức năng",
     "permission-perm_obj_type": "Kiểu chức năng",
     "permission-perm_action_success": "Cập nhật chức năng cho nhóm quyền thành công",
-
+    "permission-user_perm_checkall": "Chọn/Hủy chọn tất cả người dùng",
+    "permission-user_perm_notify_user_1": "Click vào nút",
+    "permission-user_perm_notify_user_2": "để thêm người dùng vào nhóm quyền",
+    "permission-user_perm_delete_title": "Chắc chắn xóa người dùng khỏi nhóm quyền?",
+    "permission-user_perm_delete_subtitle": "Sau khi xóa thành công, người dùng sẽ không thể truy cập/thao tác các tính năng liên quan đến nhóm quyền.",
+    "permission-user_perm_delete_success": "Xóa người dùng khỏi nhóm quyền thành công",
+    "permission-user_perm_create_title": "Thêm mới người dùng vào nhóm quyền",
+    "permission-user_perm_create_success": "Thêm mới người dùng vào nhóm quyền thành công",
+    "permission-user_perm_create_fail": "Có lỗi xảy ra trong quá trình lấy thông tin nhóm quyền. Vui lòng tải lại trang và thử lại!",
 
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",

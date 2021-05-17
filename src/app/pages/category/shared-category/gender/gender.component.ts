@@ -13,11 +13,15 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class GenderComponent implements OnInit {
   allGenders: GenderModel[] = [];
-  //pagination
+
   page: number = 1;
   pageSize: number = 10;
+
+  searchKey: string = "";
+  sortBy: string = '';
+  sortOrder: string = '';
   
-  constructor(private router: Router, private unitService: GenderService, public toast: ToastrService/*, public translate: TranslateService */) { }
+  constructor(private router: Router, private genderService: GenderService, public toast: ToastrService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -25,7 +29,7 @@ export class GenderComponent implements OnInit {
 
   loadData() {
     try {
-      this.unitService.getAllGenders().subscribe(rs => {
+      this.genderService.getAllGenders().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allGenders = result.data;
@@ -38,6 +42,29 @@ export class GenderComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+    try {
+      this.genderService.searchGenders(sortOrder, sortBy, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.allGenders = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  search($event) {
+    this.page = 1
+    this.searchKey = $event['search_string'];
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
   detail(id: string){

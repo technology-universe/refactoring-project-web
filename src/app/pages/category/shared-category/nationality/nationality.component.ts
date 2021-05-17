@@ -12,11 +12,15 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class NationalityComponent implements OnInit {
   allNationalitys: NationalityModel[] = [];
-  //pagination
+
   page: number = 1;
   pageSize: number = 10;
 
-  constructor(private router: Router, private nationalityService: NationalityService, public toast: ToastrService/*, public translate: TranslateService*/) { }
+  searchKey: string = "";
+  sortBy: string = '';
+  sortOrder: string = '';
+  
+  constructor(private router: Router, private nationalityService: NationalityService, public toast: ToastrService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -37,6 +41,29 @@ export class NationalityComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+    try {
+      this.nationalityService.searchNationalitys(sortOrder, sortBy, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.allNationalitys = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  search($event) {
+    this.page = 1
+    this.searchKey = $event['search_string']
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
   detail(id: string){
