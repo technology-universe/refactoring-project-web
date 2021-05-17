@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, ElementRef } from '@angular/core';
-
+import * as XLSX from 'xlsx';
 @Component({
   selector: 'search-layer',
   templateUrl: './search-layer.component.html',
@@ -39,13 +39,21 @@ export class SearchLayerComponent implements OnInit {
   ]
   constructor() { }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
   }
 
-  changeTab($event) {
+  public changeTab($event) {
     this.active = $event.nextId;
   }
-  moveToPoint(id) {
+  public moveToPoint(id) {
     this.listMethod['moveTo'](this.temData[id]["coordinate"], 14)
+  }
+  public exportToFile(fileName: string, element_id: string) {
+    if (!element_id) throw new Error('Element Id does not exists');
+
+    const tbl = document.getElementById(element_id);
+    console.log(tbl)
+    const wb = XLSX.utils.table_to_book(tbl);
+    XLSX.writeFile(wb, fileName + '.xlsx');
   }
 }

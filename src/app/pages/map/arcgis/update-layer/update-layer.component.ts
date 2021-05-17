@@ -41,8 +41,12 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   }
   ngAfterContentInit(): void { }
 
-  public updateDataOfLayer() {
-    console.log(this.importContacts)
+  public updateDataOfLayer(action) {
+    if(action === "basic"){
+      console.log(this.wardDataForm.value)
+    } else if (action === "advance"){
+      console.log(this.importContacts)
+    }
   }
   public cancelUpdate() {
     this.wardDataForm.reset()

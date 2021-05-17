@@ -76,7 +76,7 @@
                         <button type="submit" class="btn btn-dark" (click)="cancelUpdate()">Cancel</button>
                     </div>
                     <div class="p2">
-                        <button #submitButton type="submit" class="btn btn-primary" (click)="updateDataOfLayer()"
+                        <button #submitButton type="submit" class="btn btn-primary" (click)="updateDataOfLayer('basic')"
                             [disabled]="wardDataForm.invalid">Submit</button>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                     <button class="btn btn-info"><i class="fa fa-download customIcon"></i>Tải file mẫu</button>
                 </div>
                 <div>
-                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer()">Submit</button>
+                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer('advance')">Submit</button>
                 </div>
             </div>
         </ng-template>
