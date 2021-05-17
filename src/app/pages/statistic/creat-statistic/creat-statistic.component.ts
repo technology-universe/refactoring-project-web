@@ -96,5 +96,9 @@ export class CreatStatisticComponent implements OnInit {
     // let url =this.router.url;
     this.location.replaceState('statistic/create/'+ this.active);
   }
+  SavePDF(){
+
+  }
+
 
 }

@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
+import {jsPDF} from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
+import { jsPdfTable } from '../../shared/sharemodles/font';
 import { dataexample, dataTable } from '../../shared/sharemodles/models';
 
 @Component({
@@ -117,6 +120,20 @@ export class TabsCountComponent implements OnInit {
       value: this.searchKey
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
+  }
+  SavePDF() {
+
+    jsPdfTable.openSanFont();
+    jsPdfTable.openSanBold();
+
+    const doc = new jsPDF();
+
+    doc.setFont('Open-Sans-Regular', 'normal');
+    doc.setFontSize(20);
+
+    autoTable(doc, { html: '#exportTableCount', styles:{font:'Open-Sans-Regular',}, headStyles :{font:'Roboto-Bold', fontSize: 12, valign : "middle", halign: 'center'}, theme : "grid"});
+    
+    doc.save('table.pdf')
   }
 
 }

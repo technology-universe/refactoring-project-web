@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 
 import { StatisticRoutingModule } from './statistic-routing.module';
 
@@ -26,7 +26,10 @@ import { ReportService } from './shared/services/report.service';
   exports: [
 
   ],
-  providers :[ReportService]
+  providers :[
+    ReportService,
+    DatePipe
+  ]
 })
 export class StatisticModule { }
 

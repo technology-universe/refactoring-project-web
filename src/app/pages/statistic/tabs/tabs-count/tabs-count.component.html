@@ -14,7 +14,7 @@
     <div class="row mt-3">
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover fixed-width">
+                <table class="table table-hover fixed-width" #exportTableCount id="exportTableCount">
                     <thead>
                         <tr *ngIf="objectData.length > 0">
                             <th *ngFor="let item of objectData" scope="col">{{'statistic-data-'+ item | translate}}</th>
@@ -39,4 +39,15 @@
             </div>
         </div>
     </div>
+</div>
+<div class="btn-group location" role="group">
+    <div ngbDropdown>
+        <button class="btn btn-primary" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
+            {{"statistic-export" | translate}}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+          <a class="dropdown-item" >{{"statistic-export-excel" | translate}}</a>
+          <a class="dropdown-item"  (click)="SavePDF()">{{"statistic-export-pdf"| translate}}</a>
+        </div>
+      </div>
 </div>

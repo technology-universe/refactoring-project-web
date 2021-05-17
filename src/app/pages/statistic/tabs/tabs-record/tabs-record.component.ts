@@ -1,18 +1,22 @@
-import {  Component, OnInit, } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
+import { jsPDF } from 'jspdf';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { dataexample, dataTable } from '../../shared/sharemodles/models';
-
+import autoTable from 'jspdf-autotable'
+import { jsPdfTable } from '../../shared/sharemodles/font';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-tabs-record',
   templateUrl: './tabs-record.component.html',
   styleUrls: ['./tabs-record.component.scss']
 })
-export class TabsRecordComponent implements OnInit {
 
+export class TabsRecordComponent implements OnInit {
+  @ViewChild('exportTable') exportTable: ElementRef;
   dataTable = [];
   allDataTable = [];
 
@@ -22,9 +26,9 @@ export class TabsRecordComponent implements OnInit {
   objectData = [];
   page: number = 1;
   pageSize: number = 10;
-  //search
+  // search
   searchKey: string = "";
-  //sort
+  // sort
   sort: string = "desc";
   sortBy: string = "createdAt";
 
@@ -46,7 +50,6 @@ export class TabsRecordComponent implements OnInit {
       }
 
     });
-    
 
   }
 
@@ -65,10 +68,10 @@ export class TabsRecordComponent implements OnInit {
     try {
       this.reported.getListStatistic(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
-        // bug
+        //  bug
         result.code = 0;
         if (result.code == 0) {
-          // this.dataTable = result.data;
+          this.dataTable = result.data;
           this.allDataTable = this.dataExample.data;
         } else {
           this.toast.error(result.message);
@@ -84,13 +87,13 @@ export class TabsRecordComponent implements OnInit {
     try {
       this.reported.getListPagingStaticList(page, sort, sortBy, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
-        //bug
+        // bug
         result.code = 0;
         if (result.code == 0) {
           this.changeUrl();
           this.getListRecord(searchKey);
           if (result.data) {
-            // this.dataTable = result.data;
+            this.dataTable = result.data;
             this.dataTable = this.dataExample.data;
           }
         } else {
@@ -121,4 +124,32 @@ export class TabsRecordComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
 
+  SavePDF() {
+
+    jsPdfTable.openSanFont();
+    jsPdfTable.openSanBold();
+
+    const doc = new jsPDF();
+
+    doc.setFont('Open-Sans-Regular', 'normal',);
+
+    doc.setFontSize(20);
+    doc.text(`Hello Thái Dúi
+    xuns
+    đấ 
+    
+    kakaka
+    áđâs ${this.sortBy} `, 10, 10);
+
+    autoTable(doc, { html: '#exportTable', styles: { font: 'Open-Sans-Regular', }, headStyles: { font: 'Roboto-Bold', fontSize: 12, valign: "middle", halign: 'center' }, theme: "grid", startY: 80 });
+
+    doc.save('table.pdf')
+  }
+  SaveExcel() {
+    this.reported.generateExcel(this.dataTable);
+  }
 }
+
+
+
+

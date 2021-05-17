@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ChartDataSets, ChartOptions, ChartType } from 'chart.js';
+import {jsPDF} from 'jspdf';
 import { Label } from 'ng2-charts';
 import { ReportService } from '../../shared/services/report.service';
-import { dataChartTabs, dataexample, dataTable } from '../../shared/sharemodles/models';
+import { jsPdfTable } from '../../shared/sharemodles/font';
+import {  dataexample, dataTable } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'app-tabs-chart',
@@ -10,13 +12,15 @@ import { dataChartTabs, dataexample, dataTable } from '../../shared/sharemodles/
   styleUrls: ['./tabs-chart.component.scss']
 })
 export class TabsChartComponent implements OnInit {
-  dataCallApi : any;
+  @ViewChild('exportChart') exportChart: ElementRef;
+
+  dataCallApi: any;
   titleChart: string;
   dataTable = [];
   allDataTable = [];
 
   dataExample: dataTable = dataexample;
-  
+
   public barChartOptions: ChartOptions = {
     scales: {
       yAxes: [{
@@ -38,9 +42,9 @@ export class TabsChartComponent implements OnInit {
   public barChartType: ChartType = 'bar';
   public barChartLegend = true;
   public barChartPlugins = [];
-  public barChartData: ChartDataSets[] = [ { data: [], borderWidth: 1, }]
+  public barChartData: ChartDataSets[] = [{ data: [], borderWidth: 1, }]
 
-  
+
   barChartColors = [
     {
       backgroundColor: [
@@ -81,7 +85,7 @@ export class TabsChartComponent implements OnInit {
     }
   ];
   constructor(
-    private reported : ReportService
+    private reported: ReportService
   ) { }
 
   ngOnInit(): void {
@@ -95,11 +99,10 @@ export class TabsChartComponent implements OnInit {
 
     })
   }
-  loadData(data){
-    console.log(data.countRecord);
+  loadData(data) {
     this.barChartData[0].data = [];
     this.barChartLabels = [];
-    for(let i = 0; i < data.length ; i++ ){
+    for (let i = 0; i < data.length; i++) {
       this.barChartData[0].data.push(data[i].countRecord);
       this.barChartLabels.push(data[i].name)
     }
@@ -107,5 +110,26 @@ export class TabsChartComponent implements OnInit {
 
 
   }
+  SavePDF() {
+    jsPdfTable.openSanFont();
+    const doc = new jsPDF();
+
+    doc.setFont('Open-Sans-Regular', 'normal');
+    doc.setFontSize(20);
+    var text = doc.text(`Hello Thái Dúi
+    xuns
+    đấ 
+    
+    kakaka
+    áđâs {{titleChart}}`, 10, 10);
+
+    var canvas = this.exportChart.nativeElement;
+    var dataURL = canvas.toDataURL();
+    var img = doc.addImage(dataURL, 'png', 20, 20 , 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
+
+
+    doc.save('chart.pdf')
+  }
+  
 
 }
