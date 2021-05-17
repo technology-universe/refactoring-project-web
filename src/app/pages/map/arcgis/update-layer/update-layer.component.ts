@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { UpdateLayerMenu, Ward } from "../../shared/models/menu"
 
@@ -11,7 +11,7 @@ import * as XLSX from 'xlsx';
 export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit {
   @Input() flagChange;
   @Input() listData: UpdateLayerMenu;
-  @Input() listMethods: {
+  @Input() listMethod: {
     "draw": () => void,
     "clear": () => void
   };
@@ -20,7 +20,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   public isExcelFile: boolean;
   public wardDataForm;
   public importContacts: Ward[] = [];
-  public active: string;
+  public active: string = "basic";
   constructor() {
     this.wardDataForm = new FormGroup({
       layer: new FormControl("", [Validators.required]),
@@ -34,6 +34,9 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
 
   }
   ngOnChanges(): void {
+    if (this.active !== "basic") {
+      this.listMethod["clear"]()
+    }
     this.wardDataForm.patchValue({
       lat: this.listData["coordinates"]?.[0] | 0,
       lon: this.listData["coordinates"]?.[1] | 0
@@ -42,23 +45,23 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   ngAfterContentInit(): void { }
 
   public updateDataOfLayer(action) {
-    if(action === "basic"){
+    if (action === "basic") {
       console.log(this.wardDataForm.value)
-    } else if (action === "advance"){
+    } else if (action === "advance") {
       console.log(this.importContacts)
     }
   }
   public cancelUpdate() {
     this.wardDataForm.reset()
     this.wardDataForm.patchValue({ layer: "" })
-    this.listMethods["draw"]()
+    this.listMethod["draw"]()
   }
   public changeTab($event) {
     this.active = $event.nextId;
     if (this.active === "basic") {
-      this.listMethods["draw"]()
+      this.listMethod["draw"]()
     } else {
-      this.listMethods["clear"]()
+      this.listMethod["clear"]()
     }
   }
 

@@ -11,8 +11,10 @@ import { TextEditorComponent } from './text-editor/text-editor.component';
 import { UpdateLayerComponent } from './arcgis/update-layer/update-layer.component';
 import { SearchLayerComponent } from './arcgis/search-layer/search-layer.component';
 import { ListLayerComponent } from './arcgis/list-layer/list-layer.component';
+import { DynamicMenuDirective } from './shared/directives/dynamic-menu.directive';
+import { ControlMenuComponent } from './arcgis/control-menu/control-menu.component';
 @NgModule({
-  declarations: [MainComponent, ArcgisComponent, TextEditorComponent, UpdateLayerComponent, SearchLayerComponent, ListLayerComponent],
+  declarations: [MainComponent, ArcgisComponent, TextEditorComponent, UpdateLayerComponent, SearchLayerComponent, ListLayerComponent, DynamicMenuDirective, ControlMenuComponent],
   imports: [
     CommonModule,
     MapRoutingModule,

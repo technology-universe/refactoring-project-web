@@ -326,6 +326,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     this.clearAllDraw();
     this.changeShowMenu('add');
     this.drawPoint(id);
+    this.flagChangeAddMenu = !this.flagChangeAddMenu;
   }
 
   clearAllDraw() {
