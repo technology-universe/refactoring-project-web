@@ -1,0 +1,47 @@
+<div class="detail-page">
+   
+    <div class="row">
+        <div class="col">
+            <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
+                translate}}:</label>
+            <select id="se-option" class="custom-select" style="width: 25%;">
+                <option>{{'category-every-day' | translate}}</option>
+                <option>{{'category-every-week' | translate}}</option>
+                <option>{{'category-every-month' | translate}}</option>
+            </select>
+            <button class="btn btn-primary group-right-items" style="height: 100%;">
+                {{"global_submit" | translate}}</button>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover fixed-width">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 30%;">{{'category-admstrproced-sector-code' | translate}}
+                            </th>
+                            <th>{{'category-admstrproced-sector-name' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="let sector of listSector | slice: (page-1) * pageSize : page * pageSize">
+                            <td style="height: 45px;">{{sector.code}}</td>
+                            <td>{{sector.name}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="listSector.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize"
+                    [collectionSize]="listSector.length" [boundaryLinks]="true"
+                    aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+                    [rotate]="true" [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>

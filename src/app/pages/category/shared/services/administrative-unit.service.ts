@@ -21,8 +21,10 @@ export class AdministrativeUnitService {
         this.token = CacheAll.getCache("token")
     }
 
-    getProvince() {
-        const url = this.systemApiUrl.concat(Constant.PROVINCE)
+    getProvince(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.PROVINCE).replace("{sortBy}", sortBy)
+                                                    .replace("{sortOrder}", sortOrder)
+                                                    .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -31,8 +33,10 @@ export class AdministrativeUnitService {
         return this.http.get(url, {headers: headers})
     }
 
-    getDistrictWithProviceCode(code: string){
-        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code)
+    getDistrictWithProviceCode(code: string, sortBy: string, sortOrder: string, searchKey: string){
+        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -42,8 +46,10 @@ export class AdministrativeUnitService {
         return this.http.get(url, {headers: headers})
     }
 
-    getWardWithDistrictCode(code: string){
-        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code)
+    getWardWithDistrictCode(code: string, sortBy: string, sortOrder: string, searchKey: string){
+        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
