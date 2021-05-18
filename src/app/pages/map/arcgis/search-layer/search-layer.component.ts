@@ -52,7 +52,6 @@ export class SearchLayerComponent implements OnInit {
     if (!element_id) throw new Error('Element Id does not exists');
 
     const tbl = document.getElementById(element_id);
-    console.log(tbl)
     const wb = XLSX.utils.table_to_book(tbl);
     XLSX.writeFile(wb, fileName + '.xlsx');
   }

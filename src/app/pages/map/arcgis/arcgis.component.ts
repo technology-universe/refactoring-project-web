@@ -124,6 +124,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     "clear": () => {
       this.clearAllDraw()
+    },
+    "moveTo": (coordinates, zoom) => {
+      this.moveTo(coordinates, zoom)
     }
   }
   public updateMenuData: UpdateLayerMenu = {

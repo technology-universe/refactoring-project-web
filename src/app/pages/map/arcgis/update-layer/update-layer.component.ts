@@ -13,13 +13,15 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   @Input() listData: UpdateLayerMenu;
   @Input() listMethod: {
     "draw": () => void,
-    "clear": () => void
+    "clear": () => void,
+    "moveTo": (coordinates, zoom) => void
   };
 
   @ViewChild('fileExcel') fileExcel;
+  public fileName: string = "No File";
   public isExcelFile: boolean;
   public wardDataForm;
-  public importContacts: Ward[] = [];
+  public importWards: Ward[] = [];
   public active: string = "basic";
   constructor() {
     this.wardDataForm = new FormGroup({
@@ -48,13 +50,16 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     if (action === "basic") {
       console.log(this.wardDataForm.value)
     } else if (action === "advance") {
-      console.log(this.importContacts)
+      console.log(this.importWards)
     }
   }
   public cancelUpdate() {
     this.wardDataForm.reset()
     this.wardDataForm.patchValue({ layer: "" })
     this.listMethod["draw"]()
+  }
+  public cancelUpdateAdvance() {
+    this.importWards = [];
   }
   public changeTab($event) {
     this.active = $event.nextId;
@@ -81,7 +86,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   public getDataFileExcel(event) {
     const target: DataTransfer = <DataTransfer>(event.target);
     if (target.files.length !== 1) throw new Error('Need one files');
-
+    this.fileName = target.files[0].name
     const reader: FileReader = new FileReader();
     reader.onload = (e: any) => {
 
@@ -91,7 +96,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
       const header: string[] = Object.getOwnPropertyNames(new Ward());
       const importedData = data.slice(1, data.length);
 
-      this.importContacts = importedData.map(arr => {
+      this.importWards = importedData.map(arr => {
         const obj = {};
         for (let i = 0; i < header.length; i++) {
           const k = header[i];
@@ -101,6 +106,12 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
       })
     };
     reader.readAsBinaryString(target.files[0]);
+  }
+
+  public moveToPoint(str: string) {
+    const stdArrayString = str.replace(/[\[\]\s]/gi, "").split(',')
+    const coordinates = [parseFloat(stdArrayString[0]), parseFloat(stdArrayString[1])]
+    this.listMethod['moveTo'](coordinates, 14)
   }
   get wardDataFormComtrol() {
     return this.wardDataForm.controls
