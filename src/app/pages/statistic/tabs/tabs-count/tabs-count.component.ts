@@ -121,19 +121,10 @@ export class TabsCountComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
-  SavePDF() {
-
-    jsPdfTable.openSanFont();
-    jsPdfTable.openSanBold();
-
-    const doc = new jsPDF();
-
-    doc.setFont('Open-Sans-Regular', 'normal');
-    doc.setFontSize(20);
-
-    autoTable(doc, { html: '#exportTableCount', styles:{font:'Open-Sans-Regular',}, headStyles :{font:'Roboto-Bold', fontSize: 12, valign : "middle", halign: 'center'}, theme : "grid"});
-    
-    doc.save('table.pdf')
+  savePDF() {
+    this.reported.generatePdf("exportTableCount");
   }
-
+  saveExcel(){
+    this.reported.generateExcel(this.dataTable)
+  }
 }

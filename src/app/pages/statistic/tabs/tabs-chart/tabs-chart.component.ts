@@ -1,10 +1,13 @@
+import { DatePipe } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ChartDataSets, ChartOptions, ChartType } from 'chart.js';
-import {jsPDF} from 'jspdf';
+import { Workbook } from 'exceljs';
+import { jsPDF } from 'jspdf';
 import { Label } from 'ng2-charts';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
-import {  dataexample, dataTable } from '../../shared/sharemodles/models';
+import { dataexample, dataTable } from '../../shared/sharemodles/models';
+import * as fs from 'file-saver';
 
 @Component({
   selector: 'app-tabs-chart',
@@ -13,7 +16,6 @@ import {  dataexample, dataTable } from '../../shared/sharemodles/models';
 })
 export class TabsChartComponent implements OnInit {
   @ViewChild('exportChart') exportChart: ElementRef;
-
   dataCallApi: any;
   titleChart: string;
   dataTable = [];
@@ -85,7 +87,8 @@ export class TabsChartComponent implements OnInit {
     }
   ];
   constructor(
-    private reported: ReportService
+    private reported: ReportService,
+    private datePipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -125,11 +128,84 @@ export class TabsChartComponent implements OnInit {
 
     var canvas = this.exportChart.nativeElement;
     var dataURL = canvas.toDataURL();
-    var img = doc.addImage(dataURL, 'png', 20, 20 , 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
 
-
+    var img = doc.addImage(dataURL, 'png', 20, 60, 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
     doc.save('chart.pdf')
   }
-  
+  saveExcel() {
+    //Excel Title, Header, Data
+    var title = 'title sheet';
+    var header = [];
+
+
+    //Create workbook and worksheet
+    let workbook = new Workbook();
+    let worksheet = workbook.addWorksheet('sheet 1');
+
+    //Add Row and formatting
+    let titleRow = worksheet.addRow([title]);
+    titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
+    worksheet.addRow([]);
+    worksheet.addRow([]);
+    worksheet.addRow([]);
+    let subTitleRow = worksheet.addRow(['Date : ' + this.datePipe.transform(new Date(), 'medium')])
+
+    worksheet.mergeCells('A1:D2');
+    worksheet.mergeCells('A7:E20');
+    //Blank Row 
+    worksheet.addRow([]);
+    //Add Header Row
+    let headerRow = worksheet.addRow(header);
+    worksheet.columns.forEach(function (column, i) {
+      var maxLength = 0;
+      column["eachCell"]({ includeEmpty: true }, function (cell) {
+        var columnLength = cell.value ? cell.value.toString().length : 15;
+        if (columnLength > maxLength) {
+          maxLength = columnLength;
+        }
+      });
+      column.width = maxLength < 10 ? 15 : maxLength;
+    });
+    // Cell Style : Fill and Border
+    headerRow.eachCell((cell, number) => {
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'FFFFFF00' },
+        bgColor: { argb: 'FF0000FF' }
+      }
+      cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
+    })
+
+    var canvas = this.exportChart.nativeElement;
+    var dataURL = canvas.toDataURL();
+    let logo = workbook.addImage({
+      base64: dataURL,
+      extension: 'png',
+    });
+    worksheet.addImage(logo, 'A7:E20');
+
+
+
+    worksheet.addRow([]);
+    //Footer Row
+    let footerRow = worksheet.addRow(['This is system generated excel sheet.']);
+    footerRow.getCell(1).fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FFCCFFE5' }
+    };
+    footerRow.getCell(1).border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
+    //Merge Cells
+    worksheet.mergeCells(`A${footerRow.number}:F${footerRow.number}`);
+    //Generate Excel File with given name
+    workbook.xlsx.writeBuffer().then((data) => {
+      let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      fs.saveAs(blob, 'sheet.xlsx');
+    })
+  }
 
 }
+
+
+

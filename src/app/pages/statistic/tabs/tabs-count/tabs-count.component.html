@@ -46,8 +46,8 @@
             {{"statistic-export" | translate}}
         </button>
         <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-          <a class="dropdown-item" >{{"statistic-export-excel" | translate}}</a>
-          <a class="dropdown-item"  (click)="SavePDF()">{{"statistic-export-pdf"| translate}}</a>
+          <a class="dropdown-item" (click)="saveExcel()">{{"statistic-export-excel" | translate}}</a>
+          <a class="dropdown-item"  (click)="savePDF()">{{"statistic-export-pdf"| translate}}</a>
         </div>
       </div>
 </div>

@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { ElementRef, Injectable, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
 import { BehaviorSubject } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
@@ -7,15 +7,26 @@ import { Constant } from '@core/constant/api-system/Constant';
 import { DatePipe } from '@angular/common';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
+import { TranslateService } from '@ngx-translate/core';
+import autoTable from 'jspdf-autotable';
+import { jsPdfTable } from '../sharemodles/font';
+import { jsPDF } from 'jspdf';
 
 @Injectable()
 export class ReportService {
+    @ViewChild('exportTableCount') exportTableCount: ElementRef;
+    @ViewChild('exportTable') exportTable: ElementRef;
+
+    sortBy ='asdasdas';
+
     private dataTable = new BehaviorSubject<any>('');
     dataTableOb = this.dataTable.asObservable();
     token: string;
 
     constructor(private http: HttpClient,
-        private datePipe: DatePipe) {
+        private datePipe: DatePipe,
+        public translate: TranslateService
+        ) {
         this.token = CacheAll.getCookie("token");
     }
 
@@ -53,15 +64,41 @@ export class ReportService {
             .replace("{searchKey}", searchKey);
         return this.http.get(url, { headers: headers });
     }
+    generatePdf(table) {
+        jsPdfTable.openSanFont();
+        jsPdfTable.openSanBold();
+
+        const doc = new jsPDF();
+
+        doc.setFont('Open-Sans-Regular', 'normal',);
+
+        doc.setFontSize(20);
+        doc.text(`Hello Thái Dúi
+        xuns
+        đấ 
+        
+        kakaka
+        áđâs ${this.sortBy} `, 10, 10);
+    
+        autoTable(doc, { html: '#'+table , styles: { font: 'Open-Sans-Regular', }, headStyles: { font: 'Roboto-Bold', fontSize: 12, valign: "middle", halign: 'center' }, theme: "grid", startY: 80 });
+
+        doc.save('table.pdf')
+    }
     generateExcel(dataExport) {
         //Excel Title, Header, Data
         var title = 'title sheet';
         var data = dataExport;
-        var header = Object.keys(data[0])
-        console.log(header)
+        var header = [];
+        var headerEn = Object.keys(data[0])
+        for (let i = 0; i < headerEn.length; i++) {
+            let headermer = 'statistic-data-' + headerEn[i];
+            header.push(this.translate.instant(headermer));
+        }
+
         //Create workbook and worksheet
         let workbook = new Workbook();
         let worksheet = workbook.addWorksheet('sheet 1');
+
         //Add Row and formatting
         let titleRow = worksheet.addRow([title]);
         titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
@@ -73,7 +110,16 @@ export class ReportService {
         worksheet.addRow([]);
         //Add Header Row
         let headerRow = worksheet.addRow(header);
-
+        worksheet.columns.forEach(function (column, i) {
+            var maxLength = 0;
+            column["eachCell"]({ includeEmpty: true }, function (cell) {
+                var columnLength = cell.value ? cell.value.toString().length : 15;
+                if (columnLength > maxLength) {
+                    maxLength = columnLength;
+                }
+            });
+            column.width = maxLength < 10 ? 15 : maxLength;
+        });
         // Cell Style : Fill and Border
         headerRow.eachCell((cell, number) => {
             cell.fill = {
@@ -91,18 +137,11 @@ export class ReportService {
             var d = Object.values(data[i])
 
             let row = worksheet.addRow(d);
-            let qty = row.getCell(header.length);
-            let color = 'FF99FF99';
-            qty.fill = {
-                type: 'pattern',
-                pattern: 'solid',
-                fgColor: { argb: color }
-            }
-
+            row.eachCell((cell) => {
+                cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
+            })
         }
 
-        worksheet.getColumn(3).width = 30;
-        worksheet.getColumn(4).width = 30;
         worksheet.addRow([]);
         //Footer Row
         let footerRow = worksheet.addRow(['This is system generated excel sheet.']);

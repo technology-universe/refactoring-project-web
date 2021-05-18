@@ -16,7 +16,6 @@ import * as XLSX from 'xlsx';
 })
 
 export class TabsRecordComponent implements OnInit {
-  @ViewChild('exportTable') exportTable: ElementRef;
   dataTable = [];
   allDataTable = [];
 
@@ -125,25 +124,7 @@ export class TabsRecordComponent implements OnInit {
   }
 
   SavePDF() {
-
-    jsPdfTable.openSanFont();
-    jsPdfTable.openSanBold();
-
-    const doc = new jsPDF();
-
-    doc.setFont('Open-Sans-Regular', 'normal',);
-
-    doc.setFontSize(20);
-    doc.text(`Hello Thái Dúi
-    xuns
-    đấ 
-    
-    kakaka
-    áđâs ${this.sortBy} `, 10, 10);
-
-    autoTable(doc, { html: '#exportTable', styles: { font: 'Open-Sans-Regular', }, headStyles: { font: 'Roboto-Bold', fontSize: 12, valign: "middle", halign: 'center' }, theme: "grid", startY: 80 });
-
-    doc.save('table.pdf')
+    this.reported.generatePdf("exportTable")
   }
   SaveExcel() {
     this.reported.generateExcel(this.dataTable);
