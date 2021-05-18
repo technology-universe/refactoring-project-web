@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { UpdateLayerMenu, Ward } from "../../shared/models/menu"
 
 import * as XLSX from 'xlsx';
+import * as FileSaver from 'file-saver';
 @Component({
   selector: 'update-layer',
   templateUrl: './update-layer.component.html',
@@ -17,10 +18,10 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     "moveTo": (coordinates, zoom) => void
   };
 
-  @ViewChild('fileExcel') fileExcel;
   public fileName: string = "No File";
   public isExcelFile: boolean;
   public wardDataForm;
+  public updateAdvance;
   public importWards: Ward[] = [];
   public active: string = "basic";
   constructor() {
@@ -29,6 +30,9 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
       label: new FormControl('', [Validators.required]),
       lat: new FormControl('', [Validators.required]),
       lon: new FormControl("", [Validators.required])
+    })
+    this.updateAdvance = new FormGroup({
+      layer: new FormControl("", [Validators.required])
     })
   }
 
@@ -51,6 +55,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
       console.log(this.wardDataForm.value)
     } else if (action === "advance") {
       console.log(this.importWards)
+      console.log(this.updateAdvance.value)
     }
   }
   public cancelUpdate() {
@@ -107,6 +112,15 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     };
     reader.readAsBinaryString(target.files[0]);
   }
+  public exportAsExcelFile(): void {
+    // const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+    // const EXCEL_EXTENSION = '.xlsx';
+    // const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.importWards);
+    // const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };
+    // const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    // const data: Blob = new Blob([excelBuffer], { type: EXCEL_TYPE });
+    FileSaver.saveAs('assets/file/new_data.xlsx', 'new_data.xlsx');
+  }
 
   public moveToPoint(str: string) {
     const stdArrayString = str.replace(/[\[\]\s]/gi, "").split(',')
@@ -115,5 +129,8 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   }
   get wardDataFormComtrol() {
     return this.wardDataForm.controls
+  }
+  get updateAdvanceControl() {
+    return this.updateAdvance.controls
   }
 }

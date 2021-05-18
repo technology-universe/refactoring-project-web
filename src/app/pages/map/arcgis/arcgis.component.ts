@@ -101,6 +101,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   // active: string;
   public flagChangeSearchMenu: boolean = false;
   public searchMenuMethods = {
+    "drawPoint": () => {
+      this.drawPoint('te')
+    },
     "drawPolygon": () => {
       this.drawPolygon()
     },
@@ -430,7 +433,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     // Generate drawn graphics
     const simpleMarkerSymbol = {
       type: "simple-fill",
-      color: [226, 119, 40],
+      size: "8px",
+      color: [196, 229, 255, 0.36],
       outline: {
         color: [226, 119, 40],
         width: 1
