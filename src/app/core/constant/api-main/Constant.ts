@@ -10,20 +10,75 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
 
+
+    SORT_BY: '?sortBy={sortby}',
+    SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     // ADMINISTRATIVE UNIT CATEGORY
-    PROVINCE: 'Province',
-    DISTRICT: 'District',
-    DISTRICT_OF: 'District/of/{code}',
-    WARD: 'Ward',
-    WARD_OF: 'Ward/of/{code}',
-    
+    PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    DISTRICT_OF: 'District/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
     // ETHNIC CATEGORY
-    ETH_GET_LIST: "EthnicCategory",
-    ETH_GET_BY_ID: "EthnicCategory/{id}",
-    ETH_LIST_PAGING: "EthnicCategory/listPaging",
+    ETH_GET_LIST: "Ethnic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ETH_GET_BY_ID: "Ethnic/{id}",
+    ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
     
     // RELIGION CATEGORY
-    RC_GET_LIST: "ReligionCategory",
-    RC_GET_BY_ID: "Religioncategory/{id}",
-    RC_LIST_PAGING: "ReligionCategory/listPaging"
+    RC_GET_LIST: "Religion?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    RC_GET_BY_ID: "Religion/{id}",
+    RC_LIST_PAGING: "Religion/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+
+    //NATINALITY CATEGORY
+    NATINALITY_LIST: 'Nationality',
+    NATINALITY_SEARCH: "Nationality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    NATINALITY_DETAIL: 'nationality/{id}',
+
+    //GENDER CATEGORY
+    GENDER_LIST: 'Gender',
+    GENDER_SEARCH: "Gender?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    GENDER_DETAIL: 'Gender/{id}',
+
+    // ECONOMIC CATEGORY
+    EC_GET_LIST: "EconomicSector",
+    EC_CREATE: "EconomicSector",
+    EC_UPDATE: "EconomicSector/{id}",
+    EC_DELETE: "EconomicSector/{id}",
+    EC_GET_BY_ID: "EconomicSector/{id}",
+    EC_LIST_PAGING: "EconomicSector/listPaging",
+
+    // ADMSTRPROCED
+    AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    AF_GET_BY_ID: "AdmstrProced/{id}",
+
+    // ADMSTRPROCED SECTOR
+    AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    AS_GET_SEARCH: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    AS_GET_BY_ID: "AdmstrProcedSector/{id}",
+
+    //LEGALDOCTYPE CATEGORY
+    LEGALDOCTYPE_LIST: 'LegalDocType',
+    LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
+
+    //ADMSTRDOCTYPE CATEGORY
+    ADMSTRDOCTYPE_LIST: 'AdmstrDocType',
+    ADMSTRDOCTYPE_SEARCH: "AdmstrDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
+
+    //STATEAGENCY CATEGORY
+    STATEAGENCY_LIST: 'StateAgency',
+    STATEAGENCY_SEARCH: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    STATEAGENCY_DETAIL: 'StateAgency/{id}',
+    
+    // PRODUCT SECTOR CATEGORY
+    PRODUCTSECTOR_LIST: "ProductSector",
+    PRODUCTSECTOR_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODUCTSECTOR_CREATE: "ProductSector",
+    PRODUCTSECTOR_UPDATE: "ProductSector/{id}",
+    PRODUCTSECTOR_DELETE: "ProductSector/{id}",
+    PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
+    PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
+
+    // ADMSTRPROCEDLEVEL
+    ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 }

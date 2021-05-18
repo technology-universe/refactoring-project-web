@@ -1,0 +1,46 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchProced"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-primary">
+                    {{"log_system-sync" | translate}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                <ngb-tab id="formality">
+                    <ng-template ngbTabTitle>
+                        {{"category-admstrproced" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-formality [searchKey]="searchKey"></app-formality>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="sector">
+                    <ng-template ngbTabTitle>
+                        {{"category-admstrproced-sector" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-sector [searchKey]="searchKey"></app-sector>
+                    </ng-template>
+                </ngb-tab>
+                <ngb-tab id="level">
+                    <ng-template ngbTabTitle>
+                        {{"category-admstrproced-level" | translate}}
+                    </ng-template>
+                    <ng-template ngbTabContent>
+                        <app-proced-level [searchKey]="searchKey"></app-proced-level>
+                    </ng-template>
+                </ngb-tab>
+            </ngb-tabset>
+        </div>
+    </div>
+</div>

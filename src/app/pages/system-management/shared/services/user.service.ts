@@ -29,7 +29,7 @@ export class UserService {
     statusUpdAt: "",
     id: "",
     createdAt: "",
-    unit: {
+    department: {
       code: "",
       name: "",
       id: ""
@@ -131,9 +131,23 @@ export class UserService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
+    let data = {};
     const url = this.systemApiUrl.concat(Constant.SM_USER_RESET_PASS).replace('{user_id}', user_id);
-    return this.http.post(url, {headers: headers});
+    return this.http.post(url, data, {headers: headers});
   }
+
+  updateUserRole(user_id: string, role: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let data= { 
+        "code": role
+    }
+    const url = this.systemApiUrl.concat(Constant.SM_USER_CHANGE_ROLE).replace('{user_id}', user_id);
+    return this.http.post(url, data, {headers: headers});
+  }
+  
 
   getListRoles(){
     const headers = new HttpHeaders({
@@ -151,12 +165,12 @@ export class UserService {
     const url = this.systemApiUrl.concat(Constant.POSITION_GET_LIST);
     return this.http.get(url, {headers: headers});
   }
-  getListUnits(){
+  getListDepartments(){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = this.systemApiUrl.concat(Constant.UNIT_GET_LIST);
+    const url = this.systemApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
     return this.http.get(url, {headers: headers});
   }
 }

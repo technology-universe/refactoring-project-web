@@ -49,11 +49,11 @@
                                     <td>{{user.email}}</td>
                                     <td *ngIf="user.position">{{user.position.name}}</td>
                                     <td *ngIf="!user.position" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <td *ngIf="user.status === 0"><label class="badge badge-pill badge-danger">{{'user-inactive' | translate}}</label></td>
-                                    <td *ngIf="user.status === 1"><label class="badge badge-pill badge-success">{{'user-active' | translate}}</label></td>
-                                    <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-warning">{{user.role.code}}</label></td>
-                                    <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-primary">{{user.role.code}}</label></td>
-                                    <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-success">{{user.role.code}}</label></td>
+                                    <td *ngIf="user.status === 0"><label class="badge badge-pill badge-bg-danger">{{'user-inactive' | translate}}</label></td>
+                                    <td *ngIf="user.status === 1"><label class="badge badge-pill badge-bg-success">{{'user-active' | translate}}</label></td>
+                                    <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
+                                    <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-bg-primary">{{user.role.code}}</label></td>
+                                    <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-bg-info">{{user.role.code}}</label></td>
                                     <td>{{user.updatedAt}}</td>                                         
                                     <td class="text-center" ngbDropdown display="static">
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
@@ -62,12 +62,16 @@
                                         <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                         <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                             <a *ngIf="user.status === 1" class="dropdown-item" (click)="toogleActiveUser(false, user.id)">
-                                                <i class="mdi mdi-account-cancel-outline mr-2 text-danger"></i>
+                                                <i class="mdi mdi-lock mr-2 text-danger"></i>
                                                 {{'user-lock' | translate}}
                                             </a>
                                             <a *ngIf="user.status === 0" class="dropdown-item" (click)="toogleActiveUser(true, user.id)">
-                                                <i class="mdi mdi-account-check-outline mr-2 text-success"></i>
+                                                <i class="mdi mdi-lock-open mr-2 text-success"></i>
                                                 {{'user-unlock' | translate}}
+                                            </a>
+                                            <a class="dropdown-item" (click)="openUpdateRoleModal(user.id)">
+                                                <i class="mdi mdi-account-convert mr-2 text-warning"></i>
+                                                {{'user-update_role' | translate}}
                                             </a>
                                             <a class="dropdown-item" (click)="resetPassword(user.id)">
                                                 <i class="mdi mdi-lock-reset mr-2 text-primary"></i>
@@ -81,7 +85,7 @@
                         <div class="mt-2" *ngIf="listUsers.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <div *ngIf="allUsers.length">
+                        <div class="mt-2" *ngIf="allUsers.length">
                             <ngb-pagination 
                                 [(page)]="page" (pageChange)="changePage($event)"
                                 [pageSize]="pageSize" [collectionSize]="allUsers.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
@@ -95,4 +99,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-
+<update-role-modal (onClick)="updateRole($event)"></update-role-modal>

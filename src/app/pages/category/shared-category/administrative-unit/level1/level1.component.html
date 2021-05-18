@@ -18,10 +18,11 @@
             <table class="table table-hover">
                 <thead>
                     <tr>
-                        <th scope="col" class="text-center" style="width: 20%;">{{'category-province-code' | translate}}</th>
+                        <th scope="col" class="text-center">{{'category-province-code' | translate}}</th>
                         <th scope="col" class="text-center">{{'category-province-name' | translate}}</th>
-                        <th scope="col" class="text-center" style="width: 30%;">{{'category-level' | translate}}
+                        <th scope="col" class="text-center">{{'category-level' | translate}}
                         </th>
+                        <th scope="col" class="text-center">{{'sync-date' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -29,6 +30,7 @@
                         <td class="text-center" style="height: 45px;">{{province.code}}</td>
                         <td class="text-center">{{province.name}}</td>
                         <td class="text-center">{{province.level}}</td>
+                        <td class="text-center"></td>
                     </tr>
                 </tbody>
             </table>

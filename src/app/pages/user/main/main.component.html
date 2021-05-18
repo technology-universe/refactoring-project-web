@@ -18,14 +18,14 @@
                 <img src="{{imgUrl}}" alt="" class="rounded-circle" width="150">
                 <div class="mt-3">
                     <h4>{{userDetail.firstName}} {{userDetail.lastName}}</h4>
-                    <p *ngIf="userDetail.unit" title="{{'user-organization' | translate}}" class="text-muted mb-1">{{userDetail.unit.name}}</p>
+                    <p *ngIf="userDetail.department" title="{{'user-organization' | translate}}" class="text-muted mb-1">{{userDetail.department.name}}</p>
                     <p *ngIf="userDetail.position" title="{{'user-position' | translate}}" class="text-secondary font-size-sm">{{userDetail.position.name}}</p>
                     <div class="p-2">
                         <span title="{{'user-role' | translate}}" *ngIf="userDetail.role.code === 'ADMIN'" class="badge badge-warning">{{userDetail.role.code}}</span>
                         <span title="{{'user-role' | translate}}" *ngIf="userDetail.role.code === 'OPERATOR'" class="badge badge-primary">{{userDetail.role.code}}</span>
                         <span title="{{'user-role' | translate}}" *ngIf="userDetail.role.code === 'LGSP'" class="badge badge-success">{{userDetail.role.code}}</span>
                     </div>
-                    <div class="row mt-5">
+                    <div class="row mt-5 justify-content-center">
                         <button class="btn btn-primary p-2" (click)="updateInfor()"><span class="mdi mdi-account-settings"></span> {{'auth_user-settings' | translate}}</button>
                         <button class="btn btn-warning p-2 ml-2" (click)="changePassword()"><span class="mdi mdi-shield-key-outline"></span> {{'auth_user-change_pass' | translate}}</button>
                     </div>

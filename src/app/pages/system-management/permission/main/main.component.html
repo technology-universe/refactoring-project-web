@@ -11,13 +11,6 @@
           </ol>
         </nav>
     </div>
-    <div *ngIf="isShowGroupBtn" class="row text-right">
-        <div class="col-12 float-right">
-            <button class="btn btn-primary" (click)="saveAllChanges()"><i class="mdi mdi-content-save-outline"></i> Lưu thay đổi</button>
-            <button class="btn btn-secondary" (click)="discardAllChanges()"><i class="mdi mdi-reload"></i> Tải lại</button>
-        </div>
-        <!-- <button class="btn btn-primary"><i class="mdi mdi-save"></i> Lưu thay đổi</button> -->
-    </div>
     <div class="row">
         <div class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
             <div class="card">
@@ -26,36 +19,42 @@
                         <div class="title">
                             <span>{{'permission-group' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="createPermissionGroup()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-primary" (click)="GP_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
-                            <searchbox [id]='"searchPermissionGroupId"' (onSearch)="searchPermissionGroup($event)"></searchbox>
+                            <searchbox [id]='"GP_searchId"' [value]="GP_searchKey" (onSearch)="GP_search($event)"></searchbox>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <tbody *ngIf="groupPermissionData.length > 0">
-                                    <tr *ngFor="let groupPerm of groupPermissionData | slice: (pageGroupPermission-1) * pageSize : pageGroupPermission * pageSize" 
+                                <tbody *ngIf="GP_showingData.length > 0">
+                                    <tr *ngFor="let groupPerm of GP_showingData" 
                                         [ngClass]="{ 'active-row' : groupPermissionId === groupPerm.id}" 
                                         style="cursor: pointer;" 
-                                        (click)="changeGroupPermission(groupPerm)">
+                                        (click)="GP_onSelect(groupPerm)">
                                         
-                                        <td style="height: 45px;">{{groupPerm.group_permission_alias}}</td>                                     
-                                        <td class="float-right">
-                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                        <td style="height: 45px;">{{groupPerm.name}}</td>                                     
+                                        <td class="middle-right">
+                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="GP_changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-danger"></span></button>
+                                            <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="GP_changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-success"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="GP_openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('group-permission', groupPerm.id)" ><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="groupPermissionData.length == 0">
+                            <div class="mt-2" *ngIf="GP_showingData.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="card-footer">
-                    <ngb-pagination [(page)]="pageGroupPermission" [pageSize]="pageSize" [collectionSize]="groupPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                <div class="card-footer" *ngIf="GP_allData.length">
+                    <ngb-pagination 
+                        [(page)]="GP_page" (pageChange)="GP_changePage($event)"
+                        [pageSize]="pageSize" [collectionSize]="GP_allData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination> 
                 </div>
             </div>
         </div>
@@ -65,13 +64,14 @@
                 <div class="card-body">
                     <div class="detail-page">
                         <div class="title">
-                            <span>{{'permission-group-member' | translate}}</span>
+                            <span>{{'permission-perm-obj' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="createPermission()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-success" *ngIf="Perm_isShowSaveBtn" (click)="Perm_submitSaveChanges()" title="{{'global_submit-all-changes' | translate}}"><i class="mdi mdi-content-save-outline"></i></button>
+                                <button class="btn btn-primary" (click)="PO_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
-                            <searchbox [id]='"searchPermissionId"' (onSearch)="searchPermission($event)"></searchbox>
+                            <searchbox [id]='"searchPermissionId"' (onSearch)="PO_search($event)"></searchbox>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
@@ -79,97 +79,111 @@
                                     <tr>
                                         <th></th>
                                         <th class="w-80px"></th>
-                                        <th class="w-60px">Xem</th>
-                                        <th class="w-60px">Thêm</th>
-                                        <th class="w-60px">Sửa</th>
-                                        <th class="w-60px">Xóa</th>
-                                        <th class="w-80px">Đồng bộ</th>                        
+                                        <th class="w-60px">{{'global_view_min' | translate}}</th>
+                                        <th class="w-60px">{{'global_create_min' | translate}}</th>
+                                        <th class="w-60px">{{'global_update_min' | translate}}</th>
+                                        <th class="w-60px">{{'global_delete_min' | translate}}</th>
+                                        <!-- <th class="w-80px">Đồng bộ</th>                         -->
                                     </tr>
                                   </thead>
-                                <tbody *ngIf="showingPermissionData.length > 0">
-                                    <tr style="height: 45px!important;" *ngFor="let perm of showingPermissionData | slice: (pagePermission-1) * pageSize : pagePermission * pageSize">
+                                <tbody *ngIf="PO_showingData.length > 0">
+                                    <tr style="height: 45px!important;" *ngFor="let perm of PO_showingData | slice: (PO_page-1) * pageSize : PO_page * pageSize">
                                         <td >
-                                            {{perm.permission_alias}} 
+                                            {{perm.name}} 
                                             <br>
-                                            <span class="pathname">{{perm.permission_url}}</span>
+                                            <span class="pathname">{{perm.type}}</span>
                                         </td>   
-                                        <td class="row">
-                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" ><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                        <td class="middle-right">
+                                            <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="PO_openUpdateModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('permission', perm.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>                                  
-                                        <!-- <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm)" (change)="onCheckPermission(perm)" name="permissionCheckbox"> -->              
                                         <td>
-                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.view)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.view)" #perm_view (change)="onCheckPermission(perm, 'view', perm_view.checked)" name="permissionCheckbox">
+                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                            [checked]="Perm_checkBox(perm.id, 'view')" #perm_view 
+                                            (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
+                                        </td>
+                                         <td>
+                                            <input [disabled]=" Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                            [checked]="Perm_checkBox(perm.id, 'create')" #perm_create 
+                                            (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
                                         <td>
-                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.create)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.create)" #perm_create (change)="onCheckPermission(perm, 'create', perm_create.checked)" name="permissionCheckbox">
+                                            <input [disabled]="Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                            [checked]="Perm_checkBox(perm.id, 'update')" #perm_update 
+                                            (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
                                         <td>
-                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.edit)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.edit)" #perm_edit (change)="onCheckPermission(perm, 'edit', perm_edit.checked)" name="permissionCheckbox">
+                                            <input [disabled]="Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                            [checked]="Perm_checkBox(perm.id, 'delete')" #perm_delete 
+                                            (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
-                                        <td>
-                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.delete)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.delete)" #perm_delete (change)="onCheckPermission(perm, 'delete', perm_delete.checked)" name="permissionCheckbox">
-                                        </td>
-                                        <td>
-                                            <input [disabled]="!groupPermissionId || disabledPermission(perm.permission_action.sync)" type="checkbox" class="form-check-input my-auto" [checked]="checkBoxPermission(perm.permission_action.sync)" #perm_sync (change)="onCheckPermission(perm, 'sync', perm_sync.checked)" name="permissionCheckbox">
-                                        </td>
+                                        <!-- <td>
+                                            <input [disabled]="!groupPermissionId || Perm_disabled(perm.permission_action.sync)" type="checkbox" class="form-check-input my-auto" [checked]="Perm_checkBox(perm.permission_action.sync)" #perm_sync (change)="Perm_onCheck(perm, 'sync', perm_sync.checked)" name="permissionCheckbox">
+                                        </td> -->
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="showingPermissionData.length == 0">
+                            <div class="mt-2" *ngIf="PO_showingData.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="pagePermission" [pageSize]="pageSize" [collectionSize]="showingPermissionData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="PO_page" [pageSize]="pageSize" [collectionSize]="PO_showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div>
 
-        <!-- <div *ngIf="groupPermissionId" class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
+        <div *ngIf="groupPermissionId" class="col-lg-3 col-md-12 col-12 p-1 stretch-card">
             <div class="card">
                 <div class="card-body">
                     <div class="detail-page">
                         <div class="title">
                             <span>{{'permission-user' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="createUser()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
-                                <button class="btn btn-danger" [disabled]="selectedUser.length === 0" (click)="deleteSelectedUser()" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
+                                <button class="btn btn-primary" (click)="UP_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-danger" *ngIf="UP_selectedUser.length > 0" (click)="delete('multi-users','')" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
                             </div>
                         </div> 
                         <div class="mb-2">
-                            <searchbox [id]='"searchUserId"' (onSearch)="searchUser($event)"></searchbox>
+                            <searchbox [id]='"UP_searchId"' (onSearch)="UP_search($event)"></searchbox>
                         </div>       
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <tbody *ngIf="usersData.length > 0">
+                                <tbody *ngIf="UP_showingData.length > 0">
                                     <tr>
-                                        <td></td>
+                                        <td><b>{{'global_all' | translate}}</b></td>
                                         <td class="row" style="height: 45px!important; float: right;">
-                                            <input type="checkbox" class="form-check-input my-auto" [(ngModel)]="isCheckAll" (change)="onCheckAllUser()" name="userAllCheckbox">
+                                            <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="UP_isCheckAll" (change)="UP_onCheckAll()" name="userAllCheckbox">
                                         </td> 
                                     </tr>
-                                    <tr *ngFor="let user of usersData | slice: (pageUser-1) * pageSize : pageUser * pageSize">           
-                                        <td style="height: 45px;">{{user.name}}</td>                                     
+                                    <tr *ngFor="let user of UP_showingData | slice: (UP_page-1) * pageSize : UP_page * pageSize">           
+                                        <td style="height: 45px;">{{user.user.firstName}} {{user.user.lastName}}</td>                                     
                                         <td class="row" style="height: 45px!important; float: right;">
-                                            <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
-                                            <input type="checkbox" class="form-check-input my-auto" [checked]="checkBoxUser(user)" #checkUser (change)="onCheckUser(user, checkUser.checked)" name="userCheckbox">
+                                            <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="delete('user', user.user.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            <input type="checkbox" class="form-check-input my-auto" [checked]="UP_checkBox(user)" #checkUser (change)="UP_onCheck(user, checkUser.checked)" name="userCheckbox">
                                         </td>
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="usersData.length == 0">
-                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <div class="mt-2" *ngIf="UP_showingData.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i><br><br>
+                                <i class="not-found-content">{{'permission-user_perm_notify_user_1' | translate}} </i>
+                                <a class="not-found-content text-primary cursor-pointer" style="text-decoration: none;" (click)="UP_openCreateModal()">{{'global_create' | translate}}</a>
+                                <i class="not-found-content"> {{'permission-user_perm_notify_user_2' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="pageUser" [pageSize]="pageSize" [collectionSize]="usersData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="UP_page" [pageSize]="pageSize" [collectionSize]="UP_showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="5" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
-        </div> -->
+        </div>
     </div>
 </div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<create-group-permission (onClick)="GP_submitAction($event)"></create-group-permission>
+<create-permission-obj (onClick)="PO_submitAction($event)"></create-permission-obj>
+<create-user-permission (onClick)="UP_submitAction($event)"></create-user-permission>

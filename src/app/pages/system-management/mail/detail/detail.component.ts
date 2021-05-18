@@ -36,7 +36,6 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.mailDetail = result.data;
-          console.log(this.mailDetail)
         } else {
           this.toast.error(result.message);
         }
@@ -109,6 +108,6 @@ export class DetailComponent implements OnInit {
   }
 
   changePass(){
-    this.routerService.navigate(['system-management/mail/update', this.mailId], {queryParams: {}});
+    this.routerService.navigate(['system-management/mail/change-password', this.mailId], {queryParams: {}});
   }
 }

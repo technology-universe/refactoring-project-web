@@ -1,128 +1,173 @@
 <div class="esri-view">
-    <div #Menu class="menu">
+    <div #layerMenu class="menu">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="card">
-                <div (dblclick)="changeShowMenu()" class="card-header d-flex justify-content-between align-items-start">
-                    <h3>
-                        <i (click)="changeShowMenu()" class="fa fa-angle-double-up closeMenuButton"
+                <div (dblclick)="changeShowMenu('layer')"
+                    class="card-header d-flex justify-content-between align-items-start">
+                    <h4>
+                        <i (click)="changeShowMenu('layer')" class="fa fa-angle-double-up closeMenuButton"
                             aria-hidden="true"></i>
                         Lớp bản đồ
-                    </h3>
+                    </h4>
                 </div>
                 <div class="card-body">
-                    <div>
-                        <h4>Lớp bản đồ nền</h4>
-                        <ol class="list-group list-group-flush">
-                            <li *ngFor="let item of listBaseMap"
-                                class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
-                                <div class="ms-2 me-auto">
-                                    <div class="fw-bold"><span><img src="{{item.icon}}" class="iconItem"></span>
-                                        {{item.name}}
-                                    </div>
-                                </div>
-                                <span class="rounded-pill">
-                                    <button class="btn btn-light fixPaddingButton"><i class="fa fa-eye"></i></button>
-                                </span>
-                            </li>
-                        </ol>
-                    </div>
-                    <div>
-                        <h4>Lớp bản đồ chuyên đề</h4>
-                        <div class="d-flex justify-content-end">
-                            <span class="rounded-pill">
-                                <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
-                                <button class="btn btn-danger fixPaddingButton"><i
-                                        class="fa fa-minus fixPaddingButton"></i></button>
-                                <button class="btn btn-light fixPaddingButton"><i class="fa fa-refresh"></i></button>
-                            </span>
-                        </div>
-                        <ol class="list-group list-group-flush">
-                            <li class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
-                                <div class="ms-2 me-auto">
-                                    <div class="fw-bold">
-                                        <span><img src="assets/icon-layer/layer1.svg" class="iconItem"></span>
-                                        Tất cả lớp
-                                    </div>
-                                </div>
-                                <span class="rounded-pill">
-                                    <button class="btn btn-light fixPaddingButton" (click)="showLayer(-1)"><i
-                                            [ngClass]="{'fa fa-eye': showAll, 'mdi mdi-eye-off-outline': !showAll}"></i></button>
-                                </span>
-                            </li>
-                            <li *ngFor="let item of listLayer"
-                                class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
-                                <div class="ms-2 me-auto">
-                                    <div class="fw-bold"><span><img src="{{item.icon}}" class="iconItem"></span>
-                                        {{item.name}}
-                                    </div>
-                                </div>
-                                <span class="rounded-pill">
-                                    <button class="btn btn-primary fixPaddingButton"><i
-                                            class="mdi mdi-plus"></i></button>
-                                    <button class="btn btn-light fixPaddingButton" (click)="showLayer(item.id)"><i
-                                            [ngClass]="{'fa fa-eye': item.show, 'mdi mdi-eye-off-outline': !item.show}"></i></button>
-                                </span>
-                            </li>
-                        </ol>
-                    </div>
+                    <list-layer [flagChange]="flagChangeListLayer" [listData]="listLayerData"
+                        [listMethod]="listLayerMethods"></list-layer>
                 </div>
             </div>
         </perfect-scrollbar>
     </div>
+    <div #searchMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h4>
+                        <i (click)="changeShowMenu('search')" class="fa fa-angle-double-up closeMenuButton"
+                            aria-hidden="true"></i>
+                        Tìm kiếm layer
+                    </h4>
+                </div>
+                <div class="card-body" style="padding: 0">
+                    <search-layer [flagChange]="flagChangeSearchMenu" [listData]="searchMenuDatas"
+                        [listMethod]="searchMenuMethods"></search-layer>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+
+    <div #addDataMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h4>
+                        <i (click)="changeShowMenu('layer')" class="mdi mdi-arrow-left closeMenuButton"
+                            aria-hidden="true"></i>
+                        Thêm mới dữ liệu lớp bản đồ
+                    </h4>
+                </div>
+                <div class="card-body" style="padding: 0">
+                    <update-layer [flagChange]="flagChangeAddMenu" [listData]="updateMenuData"
+                        [listMethods]="updateMenuMethods">
+                    </update-layer>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <!-- <div #searchRoadMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h3>
+                        <i (click)="changeShowMenu('road')" class="fa fa-window-close closeMenuButton"
+                            aria-hidden="true"></i>
+                        Tìm kiếm đường đi
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <p>Chọn điểm bắt đầu:</p>
+                    <searchbox [id]='"test"'></searchbox>
+                    <p>Chọn điểm đến:</p>
+                    <searchbox [id]='"test"'></searchbox>
+                    <div class="d-flex justify-content-end" style="margin-top: 1em;">
+                        <div>
+                            <button class="btn btn-info"><i class="fa fa-floppy-o customIcon"></i></button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary"><i class="fa fa-folder-open-o customIcon"></i></button>
+                        </div>
+                        <div>
+                            <button class="btn btn-info"><i class="fa fa-download customIcon"></i></button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary"><i class="fa fa-times customIcon"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="margin-top: 2em;">
+                        <table class="table table-hover fixed-width">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>{{'global_name' | translate}}</th>
+                                    <th>{{'log_system-layer' | translate}}</th>
+                                    <th>{{'log_system-last_update' | translate}}</th>
+                                    <th>{{'log_system-last_upload' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                        <div class="mt-2">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    tesst
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div> -->
     <div class="d-inline-flex flex-md-row-reverse flex-column-reverse editTools">
-
         <div class="p-2 tool">
-            <button class="btn btn-danger customButton"><i class="fa fa-pencil-square-o customIcon"></i></button>
+            <button class="btn btn-danger customButton">
+                <i class="mdi mdi-square-edit-outline mdi-18px customIcon"></i>
+            </button>
         </div>
 
         <div class="p-2 tool">
-            <button class="btn btn-warning customButton"><i class="fa fa-pencil customIcon"></i></button>
+            <button class="btn btn-warning customButton"><i class="mdi mdi-pencil mdi-18px customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
-            <button class="btn btn-success customButton"><i class="fa fa-map customIcon"></i></button>
+            <a href="https://gis.vnptit.vn/js-api/sdk/example/javascript-api/basemap-api/find-road.html"><button
+                    class="btn btn-success customButton"><i
+                        class="mdi mdi-map-marker-path mdi-18px customIcon"></i></button></a>
         </div>
 
         <div class="p-2 tool">
-            <button class="btn btn-primary customButton"><i class="fa fa-search customIcon"></i></button>
+            <button (click)="changeShowMenu('search')" class="btn btn-primary customButton"><i
+                    class="mdi mdi-magnify mdi-18px customIcon"></i></button>
         </div>
 
         <div class="p-2 tool">
-            <button (click)="changeShowMenu()" class="btn btn-light customButton"><i
+            <button (click)="changeShowMenu('layer')" class="btn btn-light customButton"><i
                     class="mdi mdi-layers mdi-18px customIcon"></i></button>
         </div>
     </div>
 
     <div class="d-flex align-items-end flex-column-reverse configTools">
-        <div class="p-2 distance">
-            Distance
+        <div class="p-2">
         </div>
 
         <div style="padding: 0.5em;"></div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton" (click)="setZoomMap('down')">
-                <i class="fa fa-minus customIcon"></i>
+            <button class="btn btn-light customButton" (click)="setZoomMap('down')"
+                style="border-bottom-left-radius: 10%; border-bottom-right-radius: 10%">
+                <i class="mdi mdi-minus mdi-18px customIcon"></i>
             </button>
         </div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton" (click)="setZoomMap('up')">
-                <i class="fa fa-plus customIcon"></i></button>
+            <button class="btn btn-light customButton" (click)="setZoomMap('up')"
+                style="border-top-left-radius: 10%; border-top-right-radius: 10%">
+                <i class="mdi mdi-plus mdi-18px customIcon"></i></button>
         </div>
 
         <div style="padding: 0.5em;"></div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton">
-                <i class="fa fa-info-circle customIcon" aria-hidden="true"></i>
+            <button class="btn btn-light customButton"
+                style="border-bottom-left-radius: 10%; border-bottom-right-radius: 10%">
+                <i class="mdi mdi-information-outline mdi-18px customIcon" aria-hidden="true"></i>
             </button>
         </div>
         <div class="p-2 tool">
             <button class="btn btn-light customButton" (click)="returnHome()">
-                <i class="fa fa-home customIcon" aria-hidden="true"></i>
+                <i class="mdi mdi-home-map-marker mdi-18px customIcon" aria-hidden="true"></i>
             </button>
         </div>
         <div class="p-2 tool">
-            <button class="btn btn-light customButton" (click)="returnCenter()">
-                <i class="fa fa-map-marker customIcon" aria-hidden="true"></i>
+            <button class="btn btn-light customButton" (click)="returnCenter()"
+                style="border-top-left-radius: 10%; border-top-right-radius: 10%">
+                <i class="mdi mdi-map-marker mdi-18px customIcon" aria-hidden="true"></i>
             </button>
         </div>
     </div>
