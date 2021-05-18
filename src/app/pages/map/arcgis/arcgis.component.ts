@@ -90,17 +90,18 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.showLayer(id)
     },
     "addDataLayer": (id) => {
-      this.addDataLayer(id)
+      this.changeShowMenu('add')
     }
   }
   //#endregion
 
   //#region variable of menu search layer
   @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
-  // @ViewChild('tabset') private tabset;
-  // active: string;
   public flagChangeSearchMenu: boolean = false;
   public searchMenuMethods = {
+    "drawPoint": () => {
+      this.drawPoint('te')
+    },
     "drawPolygon": () => {
       this.drawPolygon()
     },
@@ -124,6 +125,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     "clear": () => {
       this.clearAllDraw()
+    },
+    "moveTo": (coordinates, zoom) => {
+      this.moveTo(coordinates, zoom)
     }
   }
   public updateMenuData: UpdateLayerMenu = {
@@ -298,6 +302,10 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
         this.searchMenu.nativeElement.style.display = value;
       },
       "add": (value) => {
+        if (value === 'block') {
+          this.drawPoint(id);
+          this.flagChangeAddMenu = !this.flagChangeAddMenu;
+        }
         this.addDataMenu.nativeElement.style.display = value;
       },
       // "road": (value) => {
@@ -321,11 +329,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     this.listLayerData['curBaseMap'] = id
     this.flagChangeListLayer = !this.flagChangeListLayer
     this.map.basemap = id
-  }
-  addDataLayer(id) {
-    this.clearAllDraw();
-    this.changeShowMenu('add');
-    this.drawPoint(id);
   }
 
   clearAllDraw() {
@@ -426,7 +429,8 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     // Generate drawn graphics
     const simpleMarkerSymbol = {
       type: "simple-fill",
-      color: [226, 119, 40],
+      size: "8px",
+      color: [196, 229, 255, 0.36],
       outline: {
         color: [226, 119, 40],
         width: 1

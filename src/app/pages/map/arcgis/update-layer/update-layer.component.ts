@@ -1,8 +1,9 @@
-import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { UpdateLayerMenu, Ward } from "../../shared/models/menu"
 
 import * as XLSX from 'xlsx';
+import * as FileSaver from 'file-saver';
 @Component({
   selector: 'update-layer',
   templateUrl: './update-layer.component.html',
@@ -11,16 +12,18 @@ import * as XLSX from 'xlsx';
 export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit {
   @Input() flagChange;
   @Input() listData: UpdateLayerMenu;
-  @Input() listMethods: {
+  @Input() listMethod: {
     "draw": () => void,
-    "clear": () => void
+    "clear": () => void,
+    "moveTo": (coordinates, zoom) => void
   };
 
-  @ViewChild('fileExcel') fileExcel;
+  public fileName: string = "No File";
   public isExcelFile: boolean;
   public wardDataForm;
-  public importContacts: Ward[] = [];
-  public active: string;
+  public updateAdvance;
+  public importWards: Ward[] = [];
+  public active: string = "basic";
   constructor() {
     this.wardDataForm = new FormGroup({
       layer: new FormControl("", [Validators.required]),
@@ -28,12 +31,18 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
       lat: new FormControl('', [Validators.required]),
       lon: new FormControl("", [Validators.required])
     })
+    this.updateAdvance = new FormGroup({
+      layer: new FormControl("", [Validators.required])
+    })
   }
 
   ngOnInit(): void {
 
   }
   ngOnChanges(): void {
+    if (this.active !== "basic") {
+      this.listMethod["clear"]()
+    }
     this.wardDataForm.patchValue({
       lat: this.listData["coordinates"]?.[0] | 0,
       lon: this.listData["coordinates"]?.[1] | 0
@@ -42,23 +51,27 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   ngAfterContentInit(): void { }
 
   public updateDataOfLayer(action) {
-    if(action === "basic"){
+    if (action === "basic") {
       console.log(this.wardDataForm.value)
-    } else if (action === "advance"){
-      console.log(this.importContacts)
+    } else if (action === "advance") {
+      console.log(this.importWards)
+      console.log(this.updateAdvance.value)
     }
   }
   public cancelUpdate() {
     this.wardDataForm.reset()
     this.wardDataForm.patchValue({ layer: "" })
-    this.listMethods["draw"]()
+    this.listMethod["draw"]()
+  }
+  public cancelUpdateAdvance() {
+    this.importWards = [];
   }
   public changeTab($event) {
     this.active = $event.nextId;
     if (this.active === "basic") {
-      this.listMethods["draw"]()
+      this.listMethod["draw"]()
     } else {
-      this.listMethods["clear"]()
+      this.listMethod["clear"]()
     }
   }
 
@@ -78,7 +91,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   public getDataFileExcel(event) {
     const target: DataTransfer = <DataTransfer>(event.target);
     if (target.files.length !== 1) throw new Error('Need one files');
-
+    this.fileName = target.files[0].name
     const reader: FileReader = new FileReader();
     reader.onload = (e: any) => {
 
@@ -88,7 +101,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
       const header: string[] = Object.getOwnPropertyNames(new Ward());
       const importedData = data.slice(1, data.length);
 
-      this.importContacts = importedData.map(arr => {
+      this.importWards = importedData.map(arr => {
         const obj = {};
         for (let i = 0; i < header.length; i++) {
           const k = header[i];
@@ -99,7 +112,25 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     };
     reader.readAsBinaryString(target.files[0]);
   }
+  public exportAsExcelFile(): void {
+    // const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+    // const EXCEL_EXTENSION = '.xlsx';
+    // const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.importWards);
+    // const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };
+    // const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    // const data: Blob = new Blob([excelBuffer], { type: EXCEL_TYPE });
+    FileSaver.saveAs('assets/file/new_data.xlsx', 'new_data.xlsx');
+  }
+
+  public moveToPoint(str: string) {
+    const stdArrayString = str.replace(/[\[\]\s]/gi, "").split(',')
+    const coordinates = [parseFloat(stdArrayString[0]), parseFloat(stdArrayString[1])]
+    this.listMethod['moveTo'](coordinates, 14)
+  }
   get wardDataFormComtrol() {
     return this.wardDataForm.controls
+  }
+  get updateAdvanceControl() {
+    return this.updateAdvance.controls
   }
 }

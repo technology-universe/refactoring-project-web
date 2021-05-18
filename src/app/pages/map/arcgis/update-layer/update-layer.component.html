@@ -89,50 +89,60 @@
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <div class="form-group optionbox">
-                <select class="form-control custom-select">
+            <form [formGroup]="updateAdvance" class="form-group optionbox">
+                <select formControlName="layer" class="form-control custom-select">
                     <option value="">-- Chọn lớp dữ liệu --</option>
-                    <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
+                    <option value="{{item.value}}" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
                 </select>
-            </div>
+                <div *ngIf="updateAdvanceControl.layer.invalid && (updateAdvanceControl.layer.dirty || updateAdvanceControl.layer.touched)"
+                    class="error-status">
+                    <div *ngIf="updateAdvanceControl.layer.errors.required">
+                        Vui lòng chọn lớp dữ liệu
+                    </div>
+                </div>
+            </form>
             <label>Thêm mới hàng loạt</label>
             <div class="input-group mb-3">
                 <div class="custom-file">
-                    <input #fileExcel type="file" class="custom-file-input" id="csv-file"
-                        (change)="getDataFileExcel($event)">
-                    <label class="custom-file-label" for="csv-file">Choose file</label>
+                    <input type="file" class="custom-file-input" id="csv-file" (change)="getDataFileExcel($event)">
+                    <label class="custom-file-label" for="csv-file">{{fileName}}</label>
                 </div>
             </div>
-
+            <div class="d-flex justify-content-end" style="margin-top: 1em;">
+                <button class="btn btn-info" (click)="exportAsExcelFile()"><i class="fa fa-download customIcon"></i>Tải
+                    file mẫu</button>
+            </div>
             <div class="table-responsive" style="margin-top: 2em;">
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
                             <th>#</th>
                             <th>{{'global_name' | translate}}</th>
-                            <th>{{'log_system-layer' | translate}}</th>
                             <th>Tọa độ</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let item of importContacts" style="cursor: pointer;">
+                        <tr *ngFor="let item of importWards" style="cursor: pointer;"
+                            (click)="moveToPoint(item['coordinate'])">
                             <td>+</td>
                             <td>{{item['label']}}</td>
-                            <td>{{item['layer']}}</td>
                             <td>{{item['coordinate']}}</td>
                         </tr>
                     </tbody>
                 </table>
-                <div *ngIf="importContacts.length == 0" class="mt-2">
+                <div *ngIf="importWards.length == 0" class="mt-2">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
             </div>
             <div class="d-flex justify-content-end" style="margin-top: 1em;">
-                <div>
+                <!-- <div>
                     <button class="btn btn-info"><i class="fa fa-download customIcon"></i>Tải file mẫu</button>
+                </div> -->
+                <div>
+                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer('advance')" [disabled]="updateAdvance.invalid">Update</button>
                 </div>
                 <div>
-                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer('advance')">Submit</button>
+                    <button class="btn btn-dark" [disabled]="updateAdvance.invalid">Remove</button>
                 </div>
             </div>
         </ng-template>

@@ -47,7 +47,7 @@
                 </div>
                 <div class="card-body" style="padding: 0">
                     <update-layer [flagChange]="flagChangeAddMenu" [listData]="updateMenuData"
-                        [listMethods]="updateMenuMethods">
+                        [listMethod]="updateMenuMethods">
                     </update-layer>
                 </div>
             </div>
@@ -109,14 +109,14 @@
     </div> -->
     <div class="d-inline-flex flex-md-row-reverse flex-column-reverse editTools">
         <div class="p-2 tool">
-            <button class="btn btn-danger customButton">
+            <button (click)="changeShowMenu('add')" class="btn btn-danger customButton">
                 <i class="mdi mdi-square-edit-outline mdi-18px customIcon"></i>
             </button>
         </div>
 
-        <div class="p-2 tool">
+        <!-- <div class="p-2 tool">
             <button class="btn btn-warning customButton"><i class="mdi mdi-pencil mdi-18px customIcon"></i></button>
-        </div>
+        </div> -->
 
         <div class="p-2 tool">
             <a href="https://gis.vnptit.vn/js-api/sdk/example/javascript-api/basemap-api/find-road.html"><button
