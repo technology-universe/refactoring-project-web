@@ -40,7 +40,8 @@ import { AuthService } from '@core/services/auth/auth.service';
     HighchartsChartModule,
     
     ToastrModule.forRoot({
-      positionClass :'toast-bottom-right'
+      positionClass :'toast-bottom-right',
+      preventDuplicates: true
     }),
     TranslateModule.forRoot({
       loader: {
