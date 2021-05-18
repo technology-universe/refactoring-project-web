@@ -7,7 +7,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 
-import { TreeModule } from 'primeng/tree';
+import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 
@@ -20,61 +20,62 @@ export class MainComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-
-    listEconomic: EconomicSectorModel[] = [];
-    //pagination
-    page: number = 1;
-    pageSize: number = 10;
+    
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
     subTitle: string;
     modalType: string;
 
+    searchKey: string = "";
+    sortBy: string = '';
+    sortOrder: string = '';
+
     constructor(public economicSectorService: EconomicSectorService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
     ngOnInit(): void {
-        this.loadData();
+        this.loadNodes();
     }
 
-    loadData() {
+    json2TreeNode(jsonNode: any) : TreeNode {
+        let newNode : TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+                parentCode: jsonNode.parentCode
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes(){
+        this.loading = true;
+
         try {
-            this.economicSectorService.get_list().subscribe(rs => {
+            this.economicSectorService.getByParentCode("0").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listEconomic = result.data;
-
-                    this.loadNodes();
+                    let treeNodes : TreeNode[] = [];
+                    let ecoms : EconomicSectorModel[] = result.data;
+                    
+                    for (let ecom of ecoms) {
+                        treeNodes.push(this.json2TreeNode(ecom));
+                    }
+                    
+                    this.treeNodes = treeNodes;
                 } else {
                     this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
             })
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
-    }
-
-    loadNodes(){
-        const result : TreeNode[] =  [];
-
-        for (let ecom of this.listEconomic) {
-            if(ecom.parentCode === undefined || ecom.parentCode == ""){
-                const newNode : TreeNode = {
-                    leaf: false,
-                    data: {
-                        code: ecom.code,
-                        name: ecom.name,
-                        parentCode: ecom.parentCode
-                    }
-                }
-
-                result.push(newNode);
-            }
-        }
-
-        this.treeNodes = result;
+        this.loading = false;
     }
 
     onNodeExpand(event) {
@@ -82,25 +83,15 @@ export class MainComponent implements OnInit {
         const node = event.node;
         
         try {
-            node.children = [];
-
             this.economicSectorService.getByParentCode(node.data.code).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
+                    node.children = [];
                     let ecoms : EconomicSectorModel[] = result.data;
                     
                     for (let ecom of ecoms) {
-                        if(ecom.parentCode === node.data.code){
-                            const newNode : TreeNode = {
-                                leaf: false,
-                                data: {
-                                    code: ecom.code,
-                                    name: ecom.name,
-                                    parentCode: ecom.parentCode
-                                }
-                            }
-                            node.children.push(newNode);
-                        }
+                        if(ecom.parentCode === node.data.code)
+                            node.children.push(this.json2TreeNode(ecom));
                     }
 
                     this.treeNodes = [...this.treeNodes];
@@ -114,8 +105,42 @@ export class MainComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-
         this.loading = false;
+    }
+
+    searchData(sortOrder: string, sortBy: string, searchKey: string) {
+        this.loading = true;
+
+        try {
+          this.economicSectorService.search(sortOrder, sortBy, searchKey).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              let treeNodes: TreeNode[] = [];
+              let ecoms : EconomicSectorModel[] = result.data;
+                    
+              for (let ecom of ecoms) {
+                  treeNodes.push(this.json2TreeNode(ecom));
+              }
+
+              this.treeNodes = treeNodes;
+            } else {
+              this.toast.error(result.message);
+            }
+          }, error => {
+            this.toast.error(error.statusText);
+          })
+        } catch (error) {
+          this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    search($event) {
+        this.searchKey = $event['search_string'];
+        if(this.searchKey == "")
+            this.loadNodes();
+        else
+            this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
     create() {
@@ -127,8 +152,8 @@ export class MainComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "category-economic-confirmdelete_title";
-        this.subTitle = "category-economic-confirmdelete_subtitle";
+        this.title = "category-economic-sector-confirmdelete_title";
+        this.subTitle = "category-economic-sector-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }

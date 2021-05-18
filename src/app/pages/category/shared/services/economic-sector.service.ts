@@ -46,6 +46,18 @@ export class EconomicSectorService {
         return this.http.get(url, {headers: headers});
     }
     
+    search(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.apiUrl.concat(Constant.EC_SEARCH).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
+    }
+
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -53,8 +65,7 @@ export class EconomicSectorService {
           });
       
           const url = this.apiUrl.concat(Constant.EC_CREATE);
-          return this.http.post(url, data, {headers: headers});
-      
+          return this.http.post(url, data, {headers: headers});  
     }
 
     update(data: EconomicSectorModel) {
@@ -65,7 +76,6 @@ export class EconomicSectorService {
           
           const url = this.apiUrl.concat(Constant.EC_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
-      
     }
 
     delete(id: string) {
@@ -76,6 +86,5 @@ export class EconomicSectorService {
   
         const url = this.apiUrl.concat(Constant.EC_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
-  
     }
 }

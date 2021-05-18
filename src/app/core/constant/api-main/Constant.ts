@@ -40,13 +40,14 @@ export const Constant = {
 
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector",
+    EC_LIST_PAGING: "EconomicSector/listPaging",
+    EC_SEARCH: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EC_CREATE: "EconomicSector",
     EC_UPDATE: "EconomicSector/{id}",
     EC_DELETE: "EconomicSector/{id}",
     EC_GET_BY_ID: "EconomicSector/{id}",
     EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
-    EC_LIST_PAGING: "EconomicSector/listPaging",
-
+    
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
@@ -73,12 +74,13 @@ export const Constant = {
     
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
+    PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
     PRODUCTSECTOR_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     PRODUCTSECTOR_CREATE: "ProductSector",
     PRODUCTSECTOR_UPDATE: "ProductSector/{id}",
     PRODUCTSECTOR_DELETE: "ProductSector/{id}",
     PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
-    PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
+    PRODUCTSECTOR_GET_BY_PARENTCODE: "ProductSector/of/{id}",
 
     // ADMSTRPROCEDLEVEL
     ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

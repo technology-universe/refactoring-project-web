@@ -340,12 +340,14 @@
 
     "category-economic-sector-name": "Tên ngành kinh tế",
     "category-economic-sector-code": "Mã ngành",
-    "category-economic-sector-parentcode": "Tên ngành kinh tế cha",
+    "category-economic-sector-parentcode": "Mã ngành kinh tế cha",
     "category-economic-sector-create": "Tạo mới ngành kinh tế",
     "category-economic-sector-update": "Cập nhật ngành kinh tế",
     "category-economic-sector-confirmdelete_title": "Chắc chắn xóa ngành kinh tế?",
     "category-economic-sector-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành kinh tế này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
-    
+    "category-economic-sector-code_require": "Vui lòng nhập vào mã ngành kinh tế",
+    "category-economic-sector-name_require": "Vui lòng nhập vào tên ngành kinh tế",
+
     "category-admstrproced": "Thủ tục hành chính",
     "category-admstrproced-code": "Mã thủ tục hành chính",
     "category-admstrproced-name": "Tên thủ tục hành chính",
@@ -396,5 +398,11 @@
 
     "category-product-sector-name": "Tên ngành",
     "category-product-sector-code": "Mã ngành sản phẩm",
-    "category-product-sector-parentcode": "Tên ngành sản phẩm cha"
+    "category-product-sector-parentcode": "Tên ngành sản phẩm cha",
+    "category-product-sector-create": "Tạo mới ngành sản phẩm",
+    "category-product-sector-update": "Cập nhật ngành sản phẩm",
+    "category-product-sector-confirmdelete_title": "Chắc chắn xóa ngành sản phẩm?",
+    "category-product-sector-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành sản phẩm này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-product-sector-code_require": "Vui lòng nhập vào mã ngành sản phẩm",
+    "category-product-sector-name_require": "Vui lòng nhập vào tên ngành sản phẩm"
 }
