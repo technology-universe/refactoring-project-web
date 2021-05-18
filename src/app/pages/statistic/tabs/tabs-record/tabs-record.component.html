@@ -1,0 +1,53 @@
+<div class="btn-group location" role="group">
+    <div ngbDropdown>
+        <button class="btn btn-primary" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
+            {{"statistic-export" | translate}}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
+          <a class="dropdown-item" (click)="SaveExcel()">{{"statistic-export-excel" | translate}}</a>
+          <a class="dropdown-item"  (click)="SavePDF()">{{"statistic-export-pdf"| translate}}</a>
+        </div>
+      </div>
+</div>
+<div class="card">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover fixed-width" id="exportTable" #exportTable>
+                    <thead>
+                        <tr *ngIf="objectData.length > 0">
+                            <th *ngFor="let item of objectData" scope="col">{{'statistic-data-'+ item | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="dataTable.length > 0">
+                        <tr *ngFor="let row of dataTable">
+                            <td *ngFor="let col of objectData" height="30">{{row[col]}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="dataTable.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <div *ngIf="dataTable.length">
+                    <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                        [collectionSize]="dataTable.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                        [ellipses]="false" aria-label="Default pagination"
+                        class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

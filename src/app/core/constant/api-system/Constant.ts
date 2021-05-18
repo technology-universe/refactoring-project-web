@@ -33,6 +33,10 @@ export const Constant = {
     DEPARTMENT_GET_LIST: "Department",
     //POSITION
     POSITION_GET_LIST: "position",
+    //statistic
+    STATISTIC_GET_LIST: "statistic",
+    STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+
     //GROUP PERMISSION
     SM_GP_GET_LIST: 'permissionGroup?searchKey={searchKey}',
     SM_GP_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
