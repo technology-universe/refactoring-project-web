@@ -8,10 +8,11 @@ import { CreateComponent } from './create/create.component';
 import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { NgbModule} from '@ng-bootstrap/ng-bootstrap';
+import { UpdateRoleModalComponent } from './update-role-modal/update-role-modal.component';
 
 
 @NgModule({
-  declarations: [MainComponent, DetailComponent, CreateComponent],
+  declarations: [MainComponent, DetailComponent, CreateComponent, UpdateRoleModalComponent],
   imports: [
     CommonModule,
     UserRoutingModule,

@@ -15,6 +15,7 @@ export const Constant = {
     SM_USER_GET_LIST: 'user?searchKey={searchKey}',
     SM_USER_LIST_PAGING: 'user/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+    SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
 
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
     SM_USER_RESET_PASS: 'user/resetPassword/{user_id}',

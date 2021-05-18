@@ -64,7 +64,6 @@ export class RegisterComponent implements OnInit {
     } else {
       org_id = "";
     }
-    console.log(form)
     this.registerData = {
       user_name: form.Reg_Username,
       password: form.Reg_Password,
@@ -78,7 +77,6 @@ export class RegisterComponent implements OnInit {
   try {
     // this.authService.userRegister(this.registerData).subscribe(rs => {
     //   let result = rs as ApiReturnModel;
-    //   console.log(result)
     //   if (result.status){
     //     this.toast.success(this.translate.instant('auth_register-success'));
     //     this.routerService.navigate(['auth/login'], {})
