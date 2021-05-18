@@ -90,15 +90,13 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.showLayer(id)
     },
     "addDataLayer": (id) => {
-      this.addDataLayer(id)
+      this.changeShowMenu('add')
     }
   }
   //#endregion
 
   //#region variable of menu search layer
   @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
-  // @ViewChild('tabset') private tabset;
-  // active: string;
   public flagChangeSearchMenu: boolean = false;
   public searchMenuMethods = {
     "drawPoint": () => {
@@ -304,6 +302,10 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
         this.searchMenu.nativeElement.style.display = value;
       },
       "add": (value) => {
+        if (value === 'block') {
+          this.drawPoint(id);
+          this.flagChangeAddMenu = !this.flagChangeAddMenu;
+        }
         this.addDataMenu.nativeElement.style.display = value;
       },
       // "road": (value) => {
@@ -327,12 +329,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     this.listLayerData['curBaseMap'] = id
     this.flagChangeListLayer = !this.flagChangeListLayer
     this.map.basemap = id
-  }
-  addDataLayer(id) {
-    this.clearAllDraw();
-    this.changeShowMenu('add');
-    this.drawPoint(id);
-    this.flagChangeAddMenu = !this.flagChangeAddMenu;
   }
 
   clearAllDraw() {
