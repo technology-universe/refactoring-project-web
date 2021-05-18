@@ -6,7 +6,7 @@ import { TabReportRoutingModule } from './tab-report-routing.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
 // import { StatisticModule } from '../statistic.module';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule,  } from '@ngx-translate/core';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { CreatStatisticComponent } from './creat-statistic.component';
 import { TabshareModule } from '../tabs/tabshare.module';
@@ -27,4 +27,7 @@ import { TabshareModule } from '../tabs/tabshare.module';
 
   ]
 })
-export class TabReportModule { }
+export class TabReportModule { 
+
+  
+}

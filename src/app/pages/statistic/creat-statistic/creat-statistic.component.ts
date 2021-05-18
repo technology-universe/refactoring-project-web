@@ -6,6 +6,7 @@ import {  dataTable, districtName, districtNames, layer, layerName, wardName, wa
 import * as _moment from 'moment';
 import { ReportService } from '../shared/services/report.service';
 import {Location} from '@angular/common'; 
+import { TranslateService } from '@ngx-translate/core';
 
 const moment = _moment;
 
@@ -24,25 +25,36 @@ export class CreatStatisticComponent implements OnInit {
   model: { startDate: Date, endDate: Date };
   selected: { startDate: Date, endDate: Date };
   active: string;
+  ranges : any;
   @ViewChild('tabset') tabset;
 
+  // "statistic-select-this-month":"Tháng hiện tại",
+  // "statistic-select-quarter-1":"Quý 1",
+  // "statistic-select-quarter-2":"Quý 2",
+  // "statistic-select-quarter-3":"Quý 3",
+  // "statistic-select-quarter-4":"Quý 4",
+  // "statistic-select-this-year":"Năm hiện tại",
 
-  ranges: any = {
-    'Today': [moment(), moment()],
-    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-    'This Month': [moment().startOf('month'), moment().endOf('month')],
-    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-  }
+
   constructor(private router: Router,
     private ReportService : ReportService,
     public activatedRoute: ActivatedRoute,
     private location: Location,
+    public translate: TranslateService
+
     ) { 
       this.activatedRoute.params.subscribe(params => {
         this.active = params.id;
       })
+      this.ranges = {
+        '' :[moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+        'Today': [moment(), moment()],
+        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+        'This Month': [moment().startOf('month'), moment().endOf('month')],
+        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+      }
     }
 
 
@@ -56,6 +68,9 @@ export class CreatStatisticComponent implements OnInit {
       name: new FormControl('', [Validators.required]),
       datapicker: new FormControl('', [Validators.required])
     });
+    var abc = this.translate.instant('statistic-select-this-4');
+
+    
   }
   backStatistic() {
     this.router.navigateByUrl('/statistic');
