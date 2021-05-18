@@ -92,7 +92,7 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         child: [
           {
-            name: "Người dùng",//"sidebar-menu-system_management_user",
+            name: "Quản trị người dùng",//"sidebar-menu-system_management_user",
             routerLink: "/system-management/user",
           },
           {

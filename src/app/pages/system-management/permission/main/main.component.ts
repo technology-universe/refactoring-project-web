@@ -385,7 +385,6 @@ export class MainComponent implements OnInit {
       this.permService.PO_update(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result)
           this.toast.success(this.translate.instant('permission-perm_obj_update_success'));
           this.PO_loadData(this.PO_searchKey);
         } else {

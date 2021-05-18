@@ -29,7 +29,6 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.loginData);
   }
 
   moveToNext(current, id) {  
@@ -101,10 +100,9 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   resendOTP(){
-    console.log("resend");
+    console.log("add resend");
   }
 
   onDeviceReady(device){
-    console.log(device)
   }
 }

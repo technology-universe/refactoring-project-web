@@ -20,6 +20,7 @@ import { SharedModule } from '@shared/shared.module';
 
 import { AuthService } from '@core/services/auth/auth.service';
 
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -37,6 +38,7 @@ import { AuthService } from '@core/services/auth/auth.service';
     ReactiveFormsModule,
     ClipboardModule,
     HighchartsChartModule,
+    
     ToastrModule.forRoot({
       positionClass :'toast-bottom-right'
     }),
