@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'data-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
   { path: 'system-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
+  { path: 'statistic', canLoad:[AuthGuard], loadChildren: () => import('./pages/statistic/statistic.module').then(m => m.StatisticModule) },
   { path: '**', redirectTo: 'error'},
 ];
 
