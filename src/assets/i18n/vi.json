@@ -322,9 +322,10 @@
     "validate-perm_obj_name_require": "Vui lòng nhập vào Tên chức năng",
     "validate-perm_obj_name_invalid": "Tên chức năng không hợp lệ (Gợi ý: Định dạng của tên chức năng chỉ chứa chữ In hoa, in thường, số và dấu '_','-', '(', ')')",
 
-    "404_sorry": "Xin lỗi!",
-    "404_sorry-desc": "Không tìm thấy trang bạn đang tìm.",
-    "404_back-to-home": "Trở về trang chủ",
+    "error_sorry": "Xin lỗi!",
+    "error_404-desc": "Không tìm thấy trang bạn đang tìm.",
+    "error_401-desc": "Bạn không có quyền truy cập vào đường dẫn này.",
+    "error_back-to-home": "Trở về trang chủ",
 
     "category-shared_category_title": "Danh mục dùng chung",
     "category-iat_category_title": "Danh mục công thương",
