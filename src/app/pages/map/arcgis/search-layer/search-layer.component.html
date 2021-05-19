@@ -1,0 +1,74 @@
+<ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
+    <ngb-tab id="attr">
+        <ng-template ngbTabTitle>
+            Thuộc tính
+            <i class="mdi mdi-sync text-primary ml-2"></i>
+        </ng-template>
+        <ng-template ngbTabContent class="tab-content">
+            <div class="form-group optionbox">
+                <select class="form-control custom-select">
+                    <option value="">-- Chọn lớp dữ liệu --</option>
+                    <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
+                </select>
+            </div>
+            <searchbox [id]='"search-object-layer"'></searchbox>
+            <div class="d-flex justify-content-end" style="margin-top: 1em;">
+                <div>
+                    <button class="btn btn-info" (click)="exportToFile('test', 'result-search-layer')"><i class="fa fa-download customIcon"></i></button>
+                </div>
+                <div>
+                    <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
+                </div>
+            </div>
+            <div class="table-responsive" style="margin-top: 2em;">
+                <table id="result-search-layer" class="table table-hover fixed-width">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{{'global_name' | translate}}</th>
+                            <th>{{'log_system-layer' | translate}}</th>
+                            <th>Tọa độ</th>
+                            <th>{{'log_system-last_update' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of temData" style="cursor: pointer;" (click)="moveToPoint(item['id'])">
+                            <td>{{item['id']}}</td>
+                            <td>{{item['label']}}</td>
+                            <td>{{item['layer']}}</td>
+                            <td>{{item['coordinate']}}</td>
+                            <td>{{item['lastUpdate']}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div *ngIf="temData.length == 0" class="mt-2">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </ng-template>
+    </ngb-tab>
+    <ngb-tab id="area">
+        <ng-template ngbTabTitle>
+            Không gian
+            <i class="mdi mdi-sync text-primary ml-2"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <div class="form-group optionbox">
+                <select class="form-control custom-select">
+                    <option value="">-- Chọn lớp dữ liệu --</option>
+                    <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
+                </select>
+            </div>
+            <div class="d-flex justify-content-end">
+                <div>
+                    <button class="btn btn-info" (click)="listMethod['drawPoint']()"><i
+                            class="mdi mdi-map-marker-outline customIcon"></i></button>
+                </div>
+                <div>
+                    <button class="btn btn-primary" (click)="listMethod['drawPolygon']()"><i
+                            class="mdi mdi-shape-polygon-plus customIcon"></i></button>
+                </div>
+            </div>
+        </ng-template>
+    </ngb-tab>
+</ngb-tabset>

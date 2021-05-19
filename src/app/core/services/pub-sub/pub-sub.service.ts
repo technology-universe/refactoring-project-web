@@ -15,4 +15,12 @@ export class PubSubService {
   onSidebarClick(){
     this.onSidebarClickSubject.next();
   }
+
+  //sidebar click button
+  public onChangeAvatarSubject = new Subject<void>();
+  onChangeAvatarSubjectEvent = this.onChangeAvatarSubject.asObservable();
+
+  onChangeAvatar(){
+    this.onChangeAvatarSubject.next();
+  }
 }

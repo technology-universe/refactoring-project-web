@@ -104,18 +104,21 @@
                         </div>
                       </div>
                       <div class="row mb-3">
-                          <label for="avatarUrl" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-avatar_url' | translate}}:</label>
-                          <div class="col-lg-8 col-md-7">
-                              <input type="text" class="form-control form-control-lg" id="avatarUrl" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
-                              <div *ngIf="avatarUrl.invalid && (avatarUrl.dirty || avatarUrl.touched)" class="error-status">
-                                    <div *ngIf="avatarUrl.errors.required">
-                                        {{'validate-avatar_url_require' | translate}}
-                                    </div>
-                                    <div *ngIf="!avatarUrl.errors.required && avatarUrl.invalid">
-                                        {{'validate-avatar_url_invalid' | translate}}
-                                    </div>
-                              </div> 
-                          </div>
+                            <label for="avatarUrl" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-avatar_url' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="avatarUrl" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
+                                <div *ngIf="avatarUrl.invalid && (avatarUrl.dirty || avatarUrl.touched)" class="error-status">
+                                        <div *ngIf="avatarUrl.errors.required">
+                                            {{'validate-avatar_url_require' | translate}}
+                                        </div>
+                                        <div *ngIf="!avatarUrl.errors.required && avatarUrl.invalid">
+                                            {{'validate-avatar_url_invalid' | translate}}
+                                        </div>
+                                </div> 
+                            </div>
+                            <div class="col-1">
+                                <button class="btn btn-icon" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload"></i></button>
+                            </div>
                       </div>
                       <div class="row mb-3">
                         <label for="birthday" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-birthday' | translate}}:</label>
@@ -159,3 +162,4 @@
       </div>
   </div>
 </div>
+<change-avatar-modal (onClick)="submitChangeAvt($event)"></change-avatar-modal>

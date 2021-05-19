@@ -19,12 +19,27 @@
       "dom"
     ],
     "paths": {
-      "@app/*": ["src/app/*"],
-      "@reused/*": ["src/app/reused/*"],
-      "@shared/*": ["src/app/shared/*"],
-      "@core/*": ["src/app/core/*"],
-      "@env/*": ["src/environments/*"],
-      "@assets/*": ["src/assets/*"]
+      "@app/*": [
+        "src/app/*"
+      ],
+      "@reused/*": [
+        "src/app/reused/*"
+      ],
+      "@shared/*": [
+        "src/app/shared/*"
+      ],
+      "@core/*": [
+        "src/app/core/*"
+      ],
+      "@env/*": [
+        "src/environments/*"
+      ],
+      "@assets/*": [
+        "src/assets/*"
+      ],
+      "exceljs": [
+        "node_modules/exceljs/dist/exceljs.min"
+      ]
     }
   },
   "angularCompilerOptions": {

@@ -83,4 +83,15 @@ export class UserService {
     const url = this.systemApiUrl.concat(Constant.USER_CHANGE_PASS).replace('{user_id}', this.userId);
     return this.http.post(url, data, {headers: headers});
   }
+
+  uploadAvatar(file: any){
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.token
+    });
+    const formData = new FormData();
+    formData.append('files', file);
+    
+    const url = this.systemApiUrl.concat(Constant.UPLOAD);
+    return this.http.post(url, formData, {headers: headers});
+  }
 }
