@@ -1,5 +1,5 @@
 <div>
-    <h5>Lớp bản đồ nền</h5>
+    <h5>{{'map-basemap' | translate}}</h5>
     <ol class="list-group list-group-flush">
         <li *ngFor="let item of listData['listBaseMap']"
             class="list-group-item d-flex justify-content-between align-items-start fixLiPadding">
@@ -18,7 +18,7 @@
     </ol>
 </div>
 <div>
-    <h5>Lớp bản đồ chuyên đề</h5>
+    <h5>{{'map-layer-list' | translate}}</h5>
     <!-- <div class="d-flex justify-content-end">
         <span class="rounded-pill">
             <button class="btn btn-success fixPaddingButton"><i class="fa fa-plus"></i></button>
@@ -31,7 +31,7 @@
             <div class="ms-2 me-auto">
                 <div class="fw-bold">
                     <span><img src="assets/icon-layer/layer1.svg" class="iconItem"></span>
-                    Tất cả lớp
+                    {{'map-all-layer' | translate}}
                 </div>
             </div>
             <span class="rounded-pill">

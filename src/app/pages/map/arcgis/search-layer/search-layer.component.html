@@ -1,10 +1,11 @@
 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
     <ngb-tab id="attr">
         <ng-template ngbTabTitle>
-            Thuộc tính
+            {{'map-search-attr' | translate}}
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent class="tab-content">
+            <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"> -->
             <div class="form-group optionbox">
                 <select class="form-control custom-select">
                     <option value="">-- Chọn lớp dữ liệu --</option>
@@ -14,28 +15,29 @@
             <searchbox [id]='"search-object-layer"'></searchbox>
             <div class="d-flex justify-content-end" style="margin-top: 1em;">
                 <div>
-                    <button class="btn btn-info" (click)="exportToFile('test', 'result-search-layer')"><i class="fa fa-download customIcon"></i></button>
+                    <button class="btn btn-info" (click)="exportToFile('test', 'result-search-layer')"><i
+                            class="fa fa-download customIcon"></i></button>
                 </div>
                 <div>
                     <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
                 </div>
             </div>
-            <div class="table-responsive" style="margin-top: 2em;">
+            <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
                 <table id="result-search-layer" class="table table-hover fixed-width">
+                    <!-- <table id="result-search-layer"> -->
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>{{'global_name' | translate}}</th>
-                            <th>{{'log_system-layer' | translate}}</th>
-                            <th>Tọa độ</th>
+                            <th>{{'map-lable' | translate}}</th>
+                            <th>{{'map-coordinates' | translate}}</th>
                             <th>{{'log_system-last_update' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let item of temData" style="cursor: pointer;" (click)="moveToPoint(item['id'])">
+                        <tr *ngFor="let item of temData" style="cursor: pointer;" (click)="moveToPoint(item['id'])"
+                            style="height: 45px;">
                             <td>{{item['id']}}</td>
                             <td>{{item['label']}}</td>
-                            <td>{{item['layer']}}</td>
                             <td>{{item['coordinate']}}</td>
                             <td>{{item['lastUpdate']}}</td>
                         </tr>
@@ -44,12 +46,12 @@
                 <div *ngIf="temData.length == 0" class="mt-2">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-            </div>
+            </perfect-scrollbar>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="area">
         <ng-template ngbTabTitle>
-            Không gian
+            {{'map-search-area' | translate}}
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>

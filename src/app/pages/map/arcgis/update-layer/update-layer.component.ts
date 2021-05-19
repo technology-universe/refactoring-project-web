@@ -2,6 +2,7 @@ import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, Eleme
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { UpdateLayerMenu, Ward } from "../../shared/models/menu"
 
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import * as XLSX from 'xlsx';
 import * as FileSaver from 'file-saver';
 @Component({
@@ -24,6 +25,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   public updateAdvance;
   public importWards: Ward[] = [];
   public active: string = "basic";
+  public scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false };
   constructor() {
     this.wardDataForm = new FormGroup({
       layer: new FormControl("", [Validators.required]),

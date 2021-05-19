@@ -24,6 +24,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
   private view: any = null;
   private map: any;
+  private genenrateDraw;
   //#endregion
 
   //#region variable of main menu
@@ -337,7 +338,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.genenrateDraw.reset()
     }
   }
-  private genenrateDraw;
   drawPoint(id) {
     this.view.when(() => {
       this.clearAllDraw();
@@ -390,18 +390,27 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   drawPolygon() {
-    var draw = new Draw({
-      view: this.view
+    // var draw = new Draw({
+    //   view: this.view
+    // });
+    // this.view.graphics.removeAll()
+    // this.enableCreateArea(draw, this.view);
+    this.view.when(() => {
+      this.clearAllDraw();
+      if (!this.genenrateDraw) {
+        this.genenrateDraw = new Draw({
+          view: this.view
+        });
+      }
+      this.enableCreateArea(this.genenrateDraw);
     });
-    this.view.graphics.removeAll()
-    this.enableCreateArea(draw, this.view);
   }
-  enableCreateArea(draw, view) {
+  enableCreateArea(draw) {
     var action = draw.create("polygon", {
       mode: "click"//Click to add
     });
     // Get focus
-    view.focus();
+    this.view.focus();
 
     // Vertex add event
     action.on("vertex-add", this.createPolygon);
@@ -430,9 +439,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     const simpleMarkerSymbol = {
       type: "simple-fill",
       size: "8px",
-      color: [196, 229, 255, 0.36],
+      color: [196, 229, 255, 0.30],
       outline: {
-        color: [226, 119, 40],
+        color: [0, 143, 255],
         width: 1
       }
     }

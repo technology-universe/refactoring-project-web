@@ -1,4 +1,5 @@
-import { Component, OnInit, Input, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, ElementRef, ViewChild } from '@angular/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import * as XLSX from 'xlsx';
 @Component({
   selector: 'search-layer',
@@ -14,6 +15,8 @@ export class SearchLayerComponent implements OnInit {
     "clear": () => void,
     "moveTo": (coordinates, zoom) => void
   };
+  @ViewChild('rt') rt: ElementRef;
+  public scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false };
   public active: string;
   public temData = [
     {
@@ -48,6 +51,7 @@ export class SearchLayerComponent implements OnInit {
     if (this.active !== "area") {
       this.listMethod["clear"]()
     }
+    console.log(this.rt)
   }
   public moveToPoint(id) {
     this.listMethod['moveTo'](this.temData[id]["coordinate"], 14)
