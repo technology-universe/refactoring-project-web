@@ -6,6 +6,7 @@ import { StatisticComponent } from './statistic.component';
 import { TabReportExampleRoutingModule } from './tab-report-example-routing.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TabshareModule } from '../tabs/tabshare.module';
+import { ListboxModule } from 'primeng/listbox';
 
 
 
@@ -20,6 +21,7 @@ import { TabshareModule } from '../tabs/tabshare.module';
     ReusedModule,
     TabshareModule,
     TabReportExampleRoutingModule,
+    ListboxModule,
     TranslateModule.forChild(),
   ]
 })

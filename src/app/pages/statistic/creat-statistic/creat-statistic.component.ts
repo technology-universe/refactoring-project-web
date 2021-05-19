@@ -1,12 +1,13 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import {  dataTable, districtName, districtNames, layer, layerName, wardName, wardNames } from '../shared/sharemodles/models';
+import { PerfectScrollbarConfigInterface, Position } from 'ngx-perfect-scrollbar';
+import { districtName, districtNames, layer, layerName, statistic, wardName, wardNames } from '../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../shared/services/report.service';
-import {Location} from '@angular/common'; 
+import { Location } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
+import { DaterangepickerDirective } from 'ngx-daterangepicker-material';
 
 const moment = _moment;
 
@@ -16,67 +17,113 @@ const moment = _moment;
   styleUrls: ['./creat-statistic.component.scss']
 })
 export class CreatStatisticComponent implements OnInit {
+  formatdate = 'dd/MM/yyyy';
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
   districtName: districtNames[] = districtName;
   wardName: wardNames[] = wardName;
   wardNames: wardNames[] = [];
   layer: layer[] = layerName;
-  model: { startDate: Date, endDate: Date };
-  selected: { startDate: Date, endDate: Date };
+  model: { start: Date , end: Date  };
   active: string;
-  ranges : any;
+  statistics: statistic = {
+    layer: "",
+    criterion: "",
+    zoneDistrict: "",
+    zoneWard: "",
+    name: "",
+    datepicker: {
+      start: "",
+      end: ""
+    }
+  };
+  toStr = JSON.stringify;
+  ranges: any = {
+    'Năm hiện tại': [moment().startOf('year'), moment().endOf('year')],
+    'Quý 1': [moment({ months: 1 }).startOf('quarter'), moment({ months: 1 }).endOf('quarter')],
+    'Quý 2': [moment({ months: 3 }).startOf('quarter'), moment({ months: 3 }).endOf('quarter')],
+    'Quý 3': [moment({ months: 6 }).startOf('quarter'), moment({ months: 6 }).endOf('quarter')],
+    'Quý 4': [moment({ months: 9 }).startOf('quarter'), moment({ months: 9 }).endOf('quarter')],
+    'Tháng hiện tại': [moment().startOf('month'), moment().endOf('month')],
+  }
   @ViewChild('tabset') tabset;
-
-  // "statistic-select-this-month":"Tháng hiện tại",
-  // "statistic-select-quarter-1":"Quý 1",
-  // "statistic-select-quarter-2":"Quý 2",
-  // "statistic-select-quarter-3":"Quý 3",
-  // "statistic-select-quarter-4":"Quý 4",
-  // "statistic-select-this-year":"Năm hiện tại",
-
+  @ViewChild(DaterangepickerDirective, { static: false }) pickerDirective: DaterangepickerDirective;
 
   constructor(private router: Router,
-    private ReportService : ReportService,
+    private statistictService: ReportService,
     public activatedRoute: ActivatedRoute,
     private location: Location,
-    public translate: TranslateService
+    public translate: TranslateService,
+    
+  ) {
+    this.activatedRoute.params.subscribe(params => {
+      this.active = params.id;
+    })
 
-    ) { 
-      this.activatedRoute.params.subscribe(params => {
-        this.active = params.id;
-      })
-      this.ranges = {
-        '' :[moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-        'Today': [moment(), moment()],
-        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
-        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-      }
-    }
+  }
 
 
 
   ngOnInit(): void {
+    this.model={
+      start: new Date(),
+      end : new Date()
+    }
     this.actionFormGroup = new FormGroup({
       layer: new FormControl('', [Validators.required]),
       criterion: new FormControl('', [Validators.required]),
       zoneDistrict: new FormControl(''),
       zoneWard: new FormControl(''),
       name: new FormControl('', [Validators.required]),
-      datapicker: new FormControl('', [Validators.required])
+      datepicker: new FormControl('', [Validators.required])
     });
-    var abc = this.translate.instant('statistic-select-this-4');
+    this.statistictService.statisticOb.subscribe(res => {
+      if (res != '') {
+        this.statistics = res;
+        this.onChangeDistrict1(this.statistics.zoneDistrict);
+        this.model = {
+          start: new Date(this.statistics.datepicker.start),
+          end: new Date(this.statistics.datepicker.end)
+        }
+        this.statistictService.shreData(res);
+      }
+    })
 
-    
   }
-  backStatistic() {
+  saveStatistic() {
     this.router.navigateByUrl('/statistic');
+
+    //bug
+    const form = this.actionFormGroup.value;
+    let data = {
+      layer: form.layer,
+      criterion: form.criterion,
+      zoneDistrict: form.zoneDistrict,
+      zoneWard: form.zoneWard,
+      name: form.name,
+      datepicker: form.datepicker,
+    }
+
+    this.statistictService.shreData(data);
+    console.log(data)
+
   }
   onChangeDistrict(event) {
-    let iddist = event.target.value;
+    this.wardNames = [];
+
+    let districtName = event.target.value;
+    let iddist = this.letIdDistrict(districtName);
+    for (let i = 0; i < this.wardName.length; i++) {
+      let id2OfWard = this.wardName[i].id2;
+      if (iddist === id2OfWard) {
+        this.wardNames.push(this.wardName[i]);
+      }
+    }
+  }
+  onChangeDistrict1(districtName) {
+    // let districtName = event.target.value;
+
+    let iddist = this.letIdDistrict(districtName);
     for (let i = 0; i < this.wardName.length; i++) {
       let id2OfWard = this.wardName[i].id2;
       if (iddist === id2OfWard) {
@@ -85,34 +132,48 @@ export class CreatStatisticComponent implements OnInit {
     }
   }
   onChangeWard(event) {
-    let idward = event.target.value;
+    let nameward = event.target.value;
   }
   onChangeLayer(e) {
     let layername = e.target.value;
   }
   statistic() {
     const form = this.actionFormGroup.value;
-    let data ={
+    let data = {
       layer: form.layer,
       criterion: form.criterion,
       zoneDistrict: form.zoneDistrict,
       zoneWard: form.zoneWard,
       name: form.name,
-      datapicker: form.datapicker,
+      datepicker: form.datepicker,
     }
-    this.ReportService.shreData(data);
+
+    this.statistictService.shreData(data);
+    console.log(data)
   }
   ngAfterViewInit(): void {
     if (!this.active) this.active = "dataTable";
-    this.tabset.select(this.active); 
+    this.tabset.select(this.active);
   }
-  changeTab($event){
+  changeTab($event) {
     this.active = $event.nextId;
     // let url =this.router.url;
-    this.location.replaceState('statistic/create/'+ this.active);
+    this.location.replaceState('statistic/create/' + this.active);
   }
-  SavePDF(){
+  letIdDistrict(name) {
+    for (let i = 0; i < this.districtName.length; i++) {
+      if (name === this.districtName[i].name) {
+        return this.districtName[i].id2;
+      }
+    }
 
+  }
+
+
+  openDatepicker() {
+ 
+    this.pickerDirective.open();
+    // this.pickerDirective.setPosition();
   }
 
 
