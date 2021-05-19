@@ -1,15 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../shared/services/user.service';
 import { UpdateUserModel } from '../shared/models/user.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
 import { TTL } from '@app/core/constant/AnyConstant';
+import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 
 @Component({
   selector: 'app-update-infor',
@@ -18,11 +20,13 @@ import { TTL } from '@app/core/constant/AnyConstant';
 })
 export class UpdateInforComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
+
+  @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
   //form
   actionFormGroup: FormGroup;
 
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) {
+    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
       this.actionFormGroup = new FormGroup({
         firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
         lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
@@ -109,6 +113,8 @@ export class UpdateInforComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("user-edit-success"));
           CacheAll.setCookie("user_image_url", data.avatarUrl, TTL.TOKEN);
+          //sync view with pub-sub service
+          this.pubSubService.onChangeAvatar();
           this.routerService.navigate(['/user'], {});
         } else {
           this.toast.error(result.message);
@@ -119,5 +125,15 @@ export class UpdateInforComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  openChangeAvtModal(){
+    this.changeAvtModal.open();
+  }
+
+  submitChangeAvt($event){
+    if ($event) {
+      this.actionFormGroup.controls.avatarUrl.setValue($event);
+    }
+    this.changeAvtModal.close();
   }
 }

@@ -17,14 +17,12 @@ export class ChangeAvatarModalComponent implements OnInit {
   @Input() centerPage:boolean;
   @Input() size: string;
   
-
   @ViewChild('changeAvtModal') modal: any;
-  @ViewChild('input') fileInput: any;
   
   closeResult: string;
   modalReference: NgbModalRef;
   confirmData: any;
-  inputValue: string;
+  isDisabled: boolean = true;
   fileUpload: any;
   token: string
   imgUrl: string | ArrayBuffer;
@@ -40,10 +38,14 @@ export class ChangeAvatarModalComponent implements OnInit {
   }
 
   onFileSelected($event){
-    this.fileUpload = $event.target.files[0]
+    this.fileUpload = $event.target.files[0];
+    if (this.fileUpload.type === "image/gif" || this.fileUpload.type === "image/png" || this.fileUpload.type === "image/jpeg") this.isDisabled = false;
+    else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"))
+    //review avatar name
     var fileName = this.fileUpload.name;
-    var nextSibling = $event.target.nextElementSibling
-    nextSibling.innerText = fileName
+    var nextSibling = $event.target.nextElementSibling;
+    nextSibling.innerText = fileName;
+    //review avatar
     const reader = new FileReader();
     reader.onload = e => this.imgUrl = reader.result;
     reader.readAsDataURL(this.fileUpload);
@@ -81,7 +83,7 @@ export class ChangeAvatarModalComponent implements OnInit {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
     this.imgUrl = "";
-    this.inputValue = "";
+    this.isDisabled = true;
   }
 
   private getDismissReason(reason: any): string {

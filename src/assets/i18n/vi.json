@@ -180,10 +180,12 @@
     "user-update_role-success": "Cập nhật vai trò thành công",
     "user-change_avatar": "Đổi ảnh đại diện",
     "user-change_avatar-title": "Đổi ảnh đại diện người dùng",
+    "user-change_avatar-btn_title": "Tải lên ảnh đại diện",
     "user-change_avatar-content": "Tải lên ảnh của bạn để thay đổi ảnh đại diện hiện tại",
     "user-change_avatar-success": "Đổi ảnh đại diện thành công",
     "user-choose_file": "Chọn ảnh tải lên",
     "user-upload_avatar-fail": "Có lỗi xảy ra trong quá trình tải lên ảnh đại diện. Vui lòng thử lại hoặc tải lên ảnh khác!",
+    "user-upload_avatar-invalid_format": "Định dạng tệp tải lên không được hỗ trợ. Vui lòng tải lên ảnh có định dạng '.png', '.jpg' hoặc '.gif'!",
 
     "mail-title": "Cấu hình mail",
     "mail-port": "Port",

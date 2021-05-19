@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -6,9 +6,9 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Validator } from '@core/lib/validator';
 import { UserService } from '../../shared/services/user.service';
-import { Basic } from '@core/lib/basic';
 import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
 import { RoleModel } from "@shared/models/auth.model";
+import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -29,6 +29,8 @@ export class CreateComponent implements OnInit {
   listRoles: RoleModel[] = [];
   listPositions: RoleModel[] = [];
   listDepartments: RoleModel[] = [];
+   //confirm reset modal
+   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
 
   constructor(public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
@@ -304,5 +306,16 @@ export class CreateComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  openChangeAvtModal(){
+    this.changeAvtModal.open();
+  }
+
+  submitChangeAvt($event){
+    if ($event) {
+      this.actionFormGroup.controls.avatarUrl.setValue($event);
+    }
+    this.changeAvtModal.close();
   }
 }

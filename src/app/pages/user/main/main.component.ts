@@ -19,7 +19,6 @@ import { TTL } from '@app/core/constant/AnyConstant';
 export class MainComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
   imgUrl: string;
-  //confirm reset modal
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
 
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
@@ -60,7 +59,7 @@ export class MainComponent implements OnInit {
   }
 
   submitChangeAvt($event){
-    this.changeAvtUser($event);
+    if ($event) this.changeAvtUser($event);
   }
 
   changeAvtUser(avtUrl: string){
