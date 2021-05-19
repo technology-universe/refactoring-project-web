@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { CacheAll } from '@core/lib/cache';
@@ -31,6 +31,10 @@ export class SidebarComponent implements OnInit {
         this.activeUrl = location.pathname;
       }
     })
+
+    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data=>{
+      this.checkImg();
+    });
   }
 
   ngOnInit() {

@@ -1,0 +1,101 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { CacheAll } from '@core/lib/cache';
+import { UserService } from '../../pages/user/shared/services/user.service';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+  selector: 'change-avatar-modal',
+  templateUrl: './change-avatar-modal.component.html',
+  styleUrls: ['./change-avatar-modal.component.scss']
+})
+export class ChangeAvatarModalComponent implements OnInit {
+
+  @Output() onClick = new EventEmitter<object>();
+  @Input() centerPage:boolean;
+  @Input() size: string;
+  
+
+  @ViewChild('changeAvtModal') modal: any;
+  @ViewChild('input') fileInput: any;
+  
+  closeResult: string;
+  modalReference: NgbModalRef;
+  confirmData: any;
+  inputValue: string;
+  fileUpload: any;
+  token: string
+  imgUrl: string | ArrayBuffer;
+
+  constructor(private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
+   
+  }
+
+  ngOnInit(): void {
+    this.token = CacheAll.getCookie("token");
+    if (!this.centerPage) this.centerPage = false;
+    if (!this.size) this.size = 'md'; //size: sm, md, lg
+  }
+
+  onFileSelected($event){
+    this.fileUpload = $event.target.files[0]
+    var fileName = this.fileUpload.name;
+    var nextSibling = $event.target.nextElementSibling
+    nextSibling.innerText = fileName
+    const reader = new FileReader();
+    reader.onload = e => this.imgUrl = reader.result;
+    reader.readAsDataURL(this.fileUpload);
+  }
+
+  clickLink(){
+    try {
+      this.userService.uploadAvatar(this.fileUpload).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let avtUrl = result.data[0].downloadFileURI;
+          this.onClick.emit(avtUrl);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(this.translate.instant("user-upload_avatar-fail"));
+        this.onClick.emit(null);
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant("user-upload_avatar-fail"));
+      this.onClick.emit(null);
+    }
+  }
+
+  open() {
+    this.modalReference = this.modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title', 
+      centered: this.centerPage,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+    this.imgUrl = "";
+    this.inputValue = "";
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return  `with: ${reason}`;
+    }
+  }
+
+  close(){
+    this.modalReference.close();
+  }
+
+}

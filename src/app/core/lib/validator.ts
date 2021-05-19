@@ -218,6 +218,19 @@ export class Validator{
     }
     else return null;
   }
+
+  public static AvatarUrlValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g)$/);
+    //(https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|www\\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9]+\\.[^\\s]{2,}|www\\.[a-zA-Z0-9]+\\.[^\\s]{2,});
+    let valid =  pattern.test(type);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid Avartar URL' }
+      }
+    }
+    else return null;
+  }
 }
 
 export function MustMatch(controlName: string, matchingControlName: string) {

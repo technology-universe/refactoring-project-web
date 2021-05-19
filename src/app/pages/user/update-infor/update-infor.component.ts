@@ -29,7 +29,7 @@ export class UpdateInforComponent implements OnInit {
         email: new FormControl('', [Validators.required, Validator.EmailValidator]),
         phone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
         secondPhone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
-        avatarUrl: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
+        avatarUrl: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.AvatarUrlValidator]),
         address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
         birthday: new FormControl('', [Validators.required]),
         gender: new FormControl('', [Validators.required]),

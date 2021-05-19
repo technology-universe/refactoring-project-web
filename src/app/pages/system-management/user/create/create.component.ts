@@ -53,7 +53,7 @@ export class CreateComponent implements OnInit {
       email: new FormControl('', [Validators.required, Validator.EmailValidator]),
       phone: new FormControl('', [Validator.PhoneValidator]),
       secondPhone: new FormControl('', [Validator.PhoneValidator]),
-      avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
+      avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.AvatarUrlValidator]),
       address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
       birthday: new FormControl('', []),
       gender: new FormControl('', []),
