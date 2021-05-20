@@ -9,6 +9,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@core/lib/encode';
 
 @Component({
   selector: 'app-sidebar',
@@ -24,6 +25,7 @@ export class SidebarComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean;
+  userLastname: string = "U";
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService, 
     private authService: AuthService, public toast: ToastrService) { 
@@ -43,6 +45,7 @@ export class SidebarComponent implements OnInit {
   ngOnInit() {
     this.activeUrl = location.pathname;    
     this.checkImg();
+    this.getUserLastname();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -66,8 +69,19 @@ export class SidebarComponent implements OnInit {
 
   checkImg(){
     let imgUrl = CacheAll.getCookie("user_image_url");
-    if (imgUrl == "" || imgUrl == "undefined") this.avatarUrl = "assets/images/icons/unknown_user.jpg"
-    else this.avatarUrl = imgUrl;
+    this.avatarUrl = imgUrl;
+    if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
+    else return true;
+  }
+
+  getUserLastname(){
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      this.userLastname = userDetail.lastName;
+    } else {
+      this.userLastname = "U";
+    }
   }
 
   submitLogout(){

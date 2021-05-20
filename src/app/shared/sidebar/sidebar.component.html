@@ -2,15 +2,16 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
     <div class = "navbar" style="padding: 2.5rem 0; border-bottom: 1px #eee solid;">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-            <a class="navbar-brand brand-logo" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct.png" alt="logo" height="50" width="185" /></a>
-            <a class="navbar-brand brand-logo-mini" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-mini-1x.png" alt="logo" height="40" width="40" /></a>
+            <a class="navbar-brand brand-logo" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-bg-name.jpg" alt="" class="img-fluid"/></a>
+            <a class="navbar-brand brand-logo-mini" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-mini-1x.png" alt="" class="img-fluid"/></a>
         </div>
     </div>
     <ul class="nav">
         <li class="nav-item nav-profile" ngbDropdown style="border-bottom: 1px #eee solid; padding: 0;">
             <a href="javascript:;" class="nav-link pt-2 pb-2" >
                 <div class="nav-profile-image pl-2" ngbDropdownToggle>
-                    <img src="{{avatarUrl}}" alt="profile">
+                    <img *ngIf="checkImg()" src="{{avatarUrl}}" alt="profile">
+                    <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userLastname.charAt(0)}}</span>
                     <span class="login-status online"></span>
                 </div>
                 <form class="app-search nav-profile-text">
