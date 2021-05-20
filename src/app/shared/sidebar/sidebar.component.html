@@ -45,7 +45,7 @@
         </li>
         <div *ngFor="let data of showMenuData">
             <div *ngIf="data.child.length == 0">
-                <li class="nav-item" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
                     <a class="nav-link" routerLink="{{data.routerLink}}">
                         <span class="menu-title">{{data.name | translate}}</span>
                         <i class="mdi {{data.icon}} menu-icon"></i>
@@ -53,7 +53,7 @@
                 </li>
             </div>
             <div *ngIf="data.child.length > 0">
-                <li class="nav-item" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
                     <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
                       <span class="menu-title">{{data.name | translate}}</span>
                       <i class="menu-arrow"></i>

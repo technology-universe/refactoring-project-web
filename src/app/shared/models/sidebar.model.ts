@@ -5,6 +5,7 @@ export class SidebarParent {
     routerLink: string;
     icon: string;
     isExpand: boolean;
+    isAdmin: boolean;
     child: SidebarChild[];
 }
 
