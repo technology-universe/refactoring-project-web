@@ -84,4 +84,22 @@ export const Constant = {
 
     // ADMSTRPROCEDLEVEL
     ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
+    // EXIM GOOD CATEGORY
+    EXIMGOOD_LIST: "ProductSector",
+    EXIMGOOD_LIST_PAGING: "ProductSector/listPaging",
+    EXIMGOOD_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EXIMGOOD_CREATE: "ProductSector",
+    EXIMGOOD_UPDATE: "ProductSector/{id}",
+    EXIMGOOD_DELETE: "ProductSector/{id}",
+    EXIMGOOD_GET_BY_ID: "ProductSector/{id}",
+    EXIMGOOD_GET_BY_PARENTCODE: "ProductSector/of/{id}",
+
+    // BUSINESS ADMS UNIT TYPE
+    BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType',
+    BUSINESSADMSUNITTYPE_SEARCH: "BusinessAdmstrUnitType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BUSINESSADMSUNITTYPE_DETAIL: 'BusinessAdmstrUnitType/{id}',
+    BUSINESSADMSUNITTYPE_CREATE: "BusinessAdmstrUnitType",
+    BUSINESSADMSUNITTYPE_UPDATE: "BusinessAdmstrUnitType/{id}",
+    BUSINESSADMSUNITTYPE_DELETE: "BusinessAdmstrUnitType/{id}",
 }
