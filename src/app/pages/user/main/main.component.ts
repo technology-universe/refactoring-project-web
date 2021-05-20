@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../shared/services/user.service';
 import { UserDataModel } from  '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { CacheAll } from '@core/lib/cache';
 import { Constant } from '@core/constant/AnyConstant';
+import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { TTL } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-main',
@@ -17,9 +19,10 @@ import { Constant } from '@core/constant/AnyConstant';
 export class MainComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
   imgUrl: string;
+  @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
 
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) { }
+    private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -49,5 +52,36 @@ export class MainComponent implements OnInit {
 
   updateInfor(){
     this.routerService.navigate(['/user/update-information'], {});
+  }
+
+  openChangeAvtModal(){
+    this.changeAvtModal.open();
+  }
+
+  submitChangeAvt($event){
+    if ($event) this.changeAvtUser($event);
+  }
+
+  changeAvtUser(avtUrl: string){
+    this.userDetail.avatarUrl = avtUrl;
+    try {
+      this.userService.updateUser(this.userDetail).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("user-change_avatar-success"));
+          this.changeAvtModal.close();
+          //sync view with pub-sub service
+          this.imgUrl = avtUrl;
+          CacheAll.setCookie("user_image_url", this.imgUrl, TTL.TOKEN);
+          this.pubSubService.onChangeAvatar();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 }
