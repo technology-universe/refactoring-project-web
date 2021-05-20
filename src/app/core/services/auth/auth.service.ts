@@ -20,7 +20,6 @@ export class AuthService {
   userDetail: any;
 
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
-    this.userDetail = this.getCurrentUser();
   }
 
   isLoginUser(): boolean{
@@ -43,7 +42,8 @@ export class AuthService {
   }
 
   getCurrentUser(){
-    return JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+    if (CacheAll.getCookie(CacheConst.USER_DETAIL)) return JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+    else return null;
   }
 
   checkLoginType(str: string){
