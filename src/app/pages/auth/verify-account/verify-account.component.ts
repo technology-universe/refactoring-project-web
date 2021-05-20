@@ -6,7 +6,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
-import { TTL } from '@app/core/constant/AnyConstant';
+import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@core/lib/encode';
 
 @Component({
   selector: 'app-verify-account',
@@ -82,6 +83,7 @@ export class VerifyAccountComponent implements OnInit {
           CacheAll.setCookie("user_id", userId, TTL.TOKEN);
           CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
           CacheAll.setCookie("user_image_url", data.user.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
           this.routerService.navigate(['user']).then(() => {

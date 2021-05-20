@@ -8,6 +8,8 @@ import { CacheAll } from '@core/lib/cache';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@core/lib/encode';
 
 @Component({
   selector: 'app-sidebar',
@@ -17,12 +19,13 @@ import { ToastrService } from 'ngx-toastr';
 export class SidebarComponent implements OnInit {
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
-  username: string = "Admin";
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
+  isAdmin: boolean;
+  userLastname: string = "U";
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService, 
     private authService: AuthService, public toast: ToastrService) { 
@@ -35,11 +38,14 @@ export class SidebarComponent implements OnInit {
     this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data=>{
       this.checkImg();
     });
+
+    this.isAdmin = this.authService.isAdmin();
   }
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
     this.checkImg();
+    this.getUserLastname();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -63,8 +69,19 @@ export class SidebarComponent implements OnInit {
 
   checkImg(){
     let imgUrl = CacheAll.getCookie("user_image_url");
-    if (imgUrl == "" || imgUrl == "undefined") this.avatarUrl = "assets/images/icons/unknown_user.jpg"
-    else this.avatarUrl = imgUrl;
+    this.avatarUrl = imgUrl;
+    if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
+    else return true;
+  }
+
+  getUserLastname(){
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      this.userLastname = userDetail.lastName;
+    } else {
+      this.userLastname = "U";
+    }
   }
 
   submitLogout(){
@@ -80,6 +97,7 @@ export class SidebarComponent implements OnInit {
     CacheAll.deleteCookie("token");
     CacheAll.deleteCookie("user_id");
     CacheAll.deleteCookie("user_image_url");
+    CacheAll.deleteCookie(CacheConst.USER_DETAIL);
     this.routerService.navigate(['auth'], {queryParams: {}});
   }
 
@@ -94,6 +112,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/system-management",
         icon: "mdi-cogs",
         isExpand: false,
+        isAdmin: true,
         child: [
           {
             name: "Quản trị người dùng",//"sidebar-menu-system_management_user",
@@ -125,30 +144,35 @@ export class SidebarComponent implements OnInit {
         routerLink: "/category",
         icon: "mdi-format-list-bulleted",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
         routerLink: "/data-management/map",
         icon: "mdi-layers-outline",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
         routerLink: "/major-handling",
         icon: "mdi-checkbox-multiple-marked-outline",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Quản lý quy hoạch", //"sidebar-menu-zoning",
         routerLink: "/zoning-management",
         icon: "mdi-map",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Quản lý chỉ tiêu", //"sidebar-menu-indicators",
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
+        isAdmin: false,
         child: [
           {
             name: "Kế hoạch", //"sidebar-menu-indicators_planning",
@@ -164,12 +188,14 @@ export class SidebarComponent implements OnInit {
         routerLink: "/statistic",
         icon: "mdi-chart-line",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
         routerLink: "/business-report",
         icon: "mdi-office-building",
         isExpand: false,
+        isAdmin: false,
         child: [
           {
             name: "Mẫu báo cáo", //"sidebar-menu-business_report_form",
@@ -189,6 +215,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/share-data",
         icon: "mdi-share-variant",
         isExpand: false,
+        isAdmin: false,
         child: []
       }
     ];

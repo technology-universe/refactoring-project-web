@@ -82,8 +82,8 @@
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-status' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">                           
-                                    <span *ngIf="userDetail.status === 0" class="badge badge-danger">{{'user-inactive' | translate}}</span>
-                                    <span *ngIf="userDetail.status === 1" class="badge badge-success">{{'user-active' | translate}}</span>                                              
+                                    <span *ngIf="userDetail.status === 0" class="badge badge-bg-danger">{{'user-inactive' | translate}}</span>
+                                    <span *ngIf="userDetail.status === 1" class="badge badge-bg-success">{{'user-active' | translate}}</span>                                              
                                 </div>
                             </div>
                             <div class="row mb-3">
@@ -91,9 +91,9 @@
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="!userDetail.role; else roleUser" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                                     <ng-template #roleUser>
-                                        <span *ngIf="userDetail.role.code === 'ADMIN'" class="badge badge-warning">{{userDetail.role.code}}</span>
-                                        <span *ngIf="userDetail.role.code === 'OPERATOR'" class="badge badge-primary">{{userDetail.role.code}}</span>
-                                        <span *ngIf="userDetail.role.code === 'LGSP'" class="badge badge-success">{{userDetail.role.code}}</span>
+                                        <span *ngIf="userDetail.role.code === 'ADMIN'" class="badge badge-bg-warning">{{userDetail.role.code}}</span>
+                                        <span *ngIf="userDetail.role.code === 'OPERATOR'" class="badge badge-bg-primary">{{userDetail.role.code}}</span>
+                                        <span *ngIf="userDetail.role.code === 'LGSP'" class="badge badge-bg-success">{{userDetail.role.code}}</span>
                                     </ng-template>
                                 </div>
                             </div>
@@ -115,7 +115,6 @@
                     </div>
                 </div>
                 <div class="row mt-3">
-                    <!-- <p class="col-lg-3 col-md-4 font-weight-bold"></p> -->
                     <div class="col-12 text-center">
                         <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span> {{'global_edit' | translate}}</button>
                         <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>

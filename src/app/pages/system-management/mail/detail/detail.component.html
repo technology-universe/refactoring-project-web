@@ -51,17 +51,17 @@
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'mail-protocol' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'SMTP'" class="badge badge-pill badge-success">{{checkMailProtocol(mailDetail.host)}}</span>
-                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'POP'" class="badge badge-pill badge-warning">{{checkMailProtocol(mailDetail.host)}}</span>
-                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'IMAP'" class="badge badge-pill badge-primary">{{checkMailProtocol(mailDetail.host)}}</span>
+                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'SMTP'" class="badge badge-pill badge-bg-success">{{checkMailProtocol(mailDetail.host)}}</span>
+                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'POP'" class="badge badge-pill badge-bg-warning">{{checkMailProtocol(mailDetail.host)}}</span>
+                            <span *ngIf="checkMailProtocol(mailDetail.host) === 'IMAP'" class="badge badge-pill badge-bg-primary">{{checkMailProtocol(mailDetail.host)}}</span>
                             <span *ngIf="checkMailProtocol(mailDetail.host) === 'non'" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'global_status' | translate}}:</p>
                         <div class="col-lg-9 col-md-8">
-                            <span *ngIf="mailDetail.status === 1" class="badge badge-pill badge-success">{{'global_status-active' | translate}}</span>
-                            <span *ngIf="mailDetail.status === 0" class="badge badge-pill badge-danger">{{'global_status-inactive' | translate}}</span>
+                            <span *ngIf="mailDetail.status === 1" class="badge badge-pill badge-bg-success">{{'global_status-active' | translate}}</span>
+                            <span *ngIf="mailDetail.status === 0" class="badge badge-pill badge-bg-danger">{{'global_status-inactive' | translate}}</span>
                         </div>
                     </div>
                     <div class="row mb-3">
