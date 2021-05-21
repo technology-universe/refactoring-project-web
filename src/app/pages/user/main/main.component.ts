@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { CacheAll } from '@core/lib/cache';
-import { Constant } from '@core/constant/AnyConstant';
+import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { TTL } from '@app/core/constant/AnyConstant';
 
@@ -72,7 +72,7 @@ export class MainComponent implements OnInit {
           this.changeAvtModal.close();
           //sync view with pub-sub service
           this.imgUrl = avtUrl;
-          CacheAll.setCookie("user_image_url", this.imgUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, this.imgUrl, TTL.TOKEN);
           this.pubSubService.onChangeAvatar();
         } else {
           this.toast.error(result.message);

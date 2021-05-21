@@ -3,6 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ProductSectorModel } from '../models/product-sector.model';
 
 @Injectable({
@@ -13,7 +14,7 @@ export class ProductSectorService {
     token: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
     }
 
     get_list() {

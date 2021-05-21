@@ -236,6 +236,14 @@ span.content {
   }
 }
 
+.form {
+  .row {
+    p, span, button, i, label {
+      font-size: .8rem!important;
+    }
+  }
+}
+
 //radio + checkbox
 @supports(-webkit-appearance: none) or (-moz-appearance: none) {
   input[type='checkbox'],
@@ -382,6 +390,24 @@ span.content {
     font-size: .8rem!important;
     padding: .5rem!important;
   }
+}
+
+//avatar title
+.avatar-title {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  color: #fff;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  font-weight: 500;
+  height: 36px;
+  width: 36px;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  border-radius: 50% !important;
 }
 
 .dropdown-menu-end{

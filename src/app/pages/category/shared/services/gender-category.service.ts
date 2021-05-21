@@ -4,6 +4,7 @@ import {environment} from '@env/environment';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {CacheAll } from '@core/lib/cache';
 import {Constant} from '@core/constant/api-main/Constant';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,8 @@ export class GenderService {
   userId: string;
   
   constructor( private http: HttpClient) {
-    this.token = CacheAll.getCookie("token");
-    this.userId = CacheAll.getCookie("user_id");
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
   }
 
   getAllGenders() {

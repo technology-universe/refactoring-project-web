@@ -8,10 +8,10 @@ import { SharedModule } from '../../shared/shared.module';
 import { Error401Component } from './error401/error401.component';
 
 const routes: Routes = [
-  { path: '', component: ErrorPagesComponent },
+  { path: '', component: Error404Component },
   { path: '401', component: Error401Component },
-  { path: '404', component: ErrorPagesComponent },
-  { path: '500', component: Error500Component },
+  { path: '404', component: Error404Component },
+  // { path: '500', component: Error500Component },
 ]
 
 @NgModule({

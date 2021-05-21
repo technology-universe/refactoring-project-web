@@ -27,9 +27,9 @@
                             <input type="checkbox" class="form-check-input my-auto" #checkUser (change)="onCheck(user, checkUser.checked)">
                         </td>
                         <td>{{user.firstName}} {{user.lastName}}</td>
-                        <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-warning">{{user.role.code}}</label></td>
-                        <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-primary">{{user.role.code}}</label></td>
-                        <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-success">{{user.role.code}}</label></td>
+                        <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
+                        <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-bg-primary">{{user.role.code}}</label></td>
+                        <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-bg-success">{{user.role.code}}</label></td>
                     </tr>
                 </tbody> 
             </table>
