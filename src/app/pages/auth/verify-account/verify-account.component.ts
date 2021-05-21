@@ -6,7 +6,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
-import { TTL } from '@app/core/constant/AnyConstant';
+import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@core/lib/encode';
 
 @Component({
   selector: 'app-verify-account',
@@ -29,7 +30,6 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.loginData);
   }
 
   moveToNext(current, id) {  
@@ -80,9 +80,10 @@ export class VerifyAccountComponent implements OnInit {
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
-          CacheAll.setCookie("user_id", userId, TTL.TOKEN);
-          CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
-          CacheAll.setCookie("user_image_url", data.user.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
           this.routerService.navigate(['user']).then(() => {
@@ -101,10 +102,9 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   resendOTP(){
-    console.log("resend");
+    console.log("add resend");
   }
 
   onDeviceReady(device){
-    console.log(device)
   }
 }

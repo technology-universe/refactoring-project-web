@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -47,7 +48,7 @@ export class UserService {
 
   //truyền thêm token xác thực khi gọi api ở comp
   constructor(private http: HttpClient) {
-    this.token = CacheAll.getCookie("token");
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
   getListUsers(searchKey:string){
@@ -131,9 +132,23 @@ export class UserService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
+    let data = {};
     const url = this.systemApiUrl.concat(Constant.SM_USER_RESET_PASS).replace('{user_id}', user_id);
-    return this.http.post(url, {headers: headers});
+    return this.http.post(url, data, {headers: headers});
   }
+
+  updateUserRole(user_id: string, role: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let data= { 
+        "code": role
+    }
+    const url = this.systemApiUrl.concat(Constant.SM_USER_CHANGE_ROLE).replace('{user_id}', user_id);
+    return this.http.post(url, data, {headers: headers});
+  }
+  
 
   getListRoles(){
     const headers = new HttpHeaders({

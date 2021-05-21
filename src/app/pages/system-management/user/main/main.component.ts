@@ -1,10 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../../shared/services/user.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { UpdateRoleModalComponent } from '../update-role-modal/update-role-modal.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { UserDataModel } from '@shared/models/auth.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
@@ -25,6 +25,8 @@ export class MainComponent implements OnInit {
   //sort
   sort: string = "desc";
   sortBy: string = "createdAt";
+  //confirm reset modal
+  @ViewChild(UpdateRoleModalComponent) updateRoleModal;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   //confirm reset modal
@@ -169,6 +171,29 @@ export class MainComponent implements OnInit {
     this.resetPassModal.open(data);
   }
 
+  openUpdateRoleModal(userId: string){
+    this.updateRoleModal.open(userId);
+  }
+
+  updateRole(data: any){
+    try {
+      this.userService.updateUserRole(data.userId, data.role).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.updateRoleModal.close();
+          this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+          this.toast.success(this.translate.instant("user-update_role-success"));
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   submit($event){
     if ($event.type === "delete"){
       this.deleteModal.close();
@@ -180,8 +205,8 @@ export class MainComponent implements OnInit {
   }
 
   checkAvatarUrl(str: string){
-    if (str) return str;
-    else return "assets/images/icons/unknown_user.jpg";
+    if (str) return true;
+    else return false;
   }
 
   //delete and reset pass

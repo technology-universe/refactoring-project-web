@@ -6,6 +6,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { CacheAll } from '@core/lib/cache';
 import { UserDataModel } from '@shared/models/auth.model';
 import { UpdateUserModel, ChangePassUserModel } from '../models/user.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -50,8 +51,8 @@ export class UserService {
   }
 
   constructor( private http: HttpClient, private authService: AuthService) {
-    this.token = CacheAll.getCookie("token");
-    this.userId = CacheAll.getCookie("user_id")
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    this.userId = CacheAll.getCookie(CacheConst.USER_ID)
   }
 
   getUserDetail(){
@@ -82,5 +83,16 @@ export class UserService {
     
     const url = this.systemApiUrl.concat(Constant.USER_CHANGE_PASS).replace('{user_id}', this.userId);
     return this.http.post(url, data, {headers: headers});
+  }
+
+  uploadAvatar(file: any){
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.token
+    });
+    const formData = new FormData();
+    formData.append('files', file);
+    
+    const url = this.systemApiUrl.concat(Constant.UPLOAD);
+    return this.http.post(url, formData, {headers: headers});
   }
 }

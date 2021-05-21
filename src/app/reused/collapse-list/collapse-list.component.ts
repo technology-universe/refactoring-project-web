@@ -35,7 +35,6 @@ export class CollapseListComponent implements OnInit {
   }
 
   routingToURL(data: any){
-    console.log(data)
     this.routerService.navigate([data.url , data.id], {queryParams: {}});
   }
 

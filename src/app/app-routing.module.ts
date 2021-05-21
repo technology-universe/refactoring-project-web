@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from '@core/guard/auth.guard';
+import { AdminGuard } from '@core/guard/admin.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
@@ -8,8 +9,9 @@ const routes: Routes = [
   { path: 'user', canLoad:[AuthGuard], loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
   { path: 'error', loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
   { path: 'data-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
-  { path: 'system-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
+  { path: 'system-management', canLoad:[AdminGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
+  { path: 'statistic', canLoad:[AuthGuard], loadChildren: () => import('./pages/statistic/statistic.module').then(m => m.StatisticModule) },
   { path: '**', redirectTo: 'error'},
 ];
 

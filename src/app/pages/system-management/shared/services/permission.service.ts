@@ -10,6 +10,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -41,7 +42,7 @@ export class PermissionService {
 
   //truyền thêm token xác thực khi gọi api ở comp
   constructor( private http: HttpClient) {
-    this.token = CacheAll.getCookie("token");
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
   //#region GP_Group Permission
