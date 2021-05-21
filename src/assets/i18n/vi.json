@@ -322,9 +322,10 @@
     "validate-perm_obj_name_require": "Vui lòng nhập vào Tên chức năng",
     "validate-perm_obj_name_invalid": "Tên chức năng không hợp lệ (Gợi ý: Định dạng của tên chức năng chỉ chứa chữ In hoa, in thường, số và dấu '_','-', '(', ')')",
 
-    "error_sorry": "Xin lỗi!",
-    "error_404-desc": "Không tìm thấy trang bạn đang tìm.",
-    "error_401-desc": "Bạn không có quyền truy cập vào đường dẫn này.",
+    "error_404-title": "404 - Không tìm thấy trang",
+    "error_404-desc": "Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không có sẵn.",
+    "error_401-title": "401 - Không có quyền",
+    "error_401-desc": "Tài khoản của bạn không có quyền truy cập vào đường dẫn này.",
     "error_back-to-home": "Trở về trang chủ",
 
     "category-shared_category_title": "Danh mục dùng chung",

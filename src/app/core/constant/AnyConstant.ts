@@ -5,5 +5,14 @@ export const TTL = {
 
 export const Constant = {
     UNKNOWN_IMG_URL: "assets/images/icons/unknown_user.jpg",
+}
 
+export const CacheConst = { 
+    DEVICE_ID: "device:id",
+    USER_TOKEN: "token",
+    USER_DETAIL: "user:detail",
+    USER_ID: "user_id",
+    USER_IMAGE: "user:image_url",
+    RESETPASS_MAIL: "repass:mail",
+    SIDEBAR_COLLAPSED: "sidebar:collapsed"
 }

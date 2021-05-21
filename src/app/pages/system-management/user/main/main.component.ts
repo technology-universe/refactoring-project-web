@@ -205,8 +205,8 @@ export class MainComponent implements OnInit {
   }
 
   checkAvatarUrl(str: string){
-    if (str) return str;
-    else return "assets/images/icons/unknown_user.jpg";
+    if (str) return true;
+    else return false;
   }
 
   //delete and reset pass
