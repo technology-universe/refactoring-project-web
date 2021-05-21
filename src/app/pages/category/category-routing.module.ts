@@ -31,6 +31,8 @@ const routes: Routes = [
 
         { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic-sector/economic-sector.module').then(m => m.EconomicSectorModule) },
         { path: 'industry-and-trade/2', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-sector/product-sector.module').then(m => m.ProductSectorModule) },
+        { path: 'industry-and-trade/3', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/exim-good/exim-good.module').then(m => m.ExImGoodModule) },
+        { path: 'industry-and-trade/4', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/business-admstr-unit-type/business-admstr-unit-type.module').then(m => m.BusinessAdmstrUnitTypeModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

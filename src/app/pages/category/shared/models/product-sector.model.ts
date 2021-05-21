@@ -2,7 +2,7 @@ export class ProductSectorModel {
     id: string;
     code: string
     name: string
-    parentcode: string
+    parentCode: string
     lgspId: string
     syncStatus: string
     syncDate: string

@@ -40,12 +40,14 @@ export const Constant = {
 
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector",
+    EC_LIST_PAGING: "EconomicSector/listPaging",
+    EC_SEARCH: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EC_CREATE: "EconomicSector",
     EC_UPDATE: "EconomicSector/{id}",
     EC_DELETE: "EconomicSector/{id}",
     EC_GET_BY_ID: "EconomicSector/{id}",
-    EC_LIST_PAGING: "EconomicSector/listPaging",
-
+    EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
+    
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
@@ -72,13 +74,32 @@ export const Constant = {
     
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
+    PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
     PRODUCTSECTOR_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     PRODUCTSECTOR_CREATE: "ProductSector",
     PRODUCTSECTOR_UPDATE: "ProductSector/{id}",
     PRODUCTSECTOR_DELETE: "ProductSector/{id}",
     PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
-    PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
+    PRODUCTSECTOR_GET_BY_PARENTCODE: "ProductSector/of/{id}",
 
     // ADMSTRPROCEDLEVEL
     ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
+    // EXIM GOOD CATEGORY
+    EXIMGOOD_LIST: "ProductSector",
+    EXIMGOOD_LIST_PAGING: "ProductSector/listPaging",
+    EXIMGOOD_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EXIMGOOD_CREATE: "ProductSector",
+    EXIMGOOD_UPDATE: "ProductSector/{id}",
+    EXIMGOOD_DELETE: "ProductSector/{id}",
+    EXIMGOOD_GET_BY_ID: "ProductSector/{id}",
+    EXIMGOOD_GET_BY_PARENTCODE: "ProductSector/of/{id}",
+
+    // BUSINESS ADMS UNIT TYPE
+    BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType',
+    BUSINESSADMSUNITTYPE_SEARCH: "BusinessAdmstrUnitType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BUSINESSADMSUNITTYPE_DETAIL: 'BusinessAdmstrUnitType/{id}',
+    BUSINESSADMSUNITTYPE_CREATE: "BusinessAdmstrUnitType",
+    BUSINESSADMSUNITTYPE_UPDATE: "BusinessAdmstrUnitType/{id}",
+    BUSINESSADMSUNITTYPE_DELETE: "BusinessAdmstrUnitType/{id}",
 }
