@@ -37,13 +37,18 @@
                             <h6 class="ml-3">{{"statistic-time" | translate }}</h6>
                             <div class="d-inline-block d-flex align-items-center mb-2 ml-3" >
                                 <input  class="form-control" #datepicker type="text"
-                                    ngxDaterangepickerMd startKey="start" endKey="end" [ranges]="ranges"
-                                    [(ngModel)]="model" alwaysShowCalendars=true showRangeLabelOnInput=true
-                                    showCustomRangeLabel="true" placeholder="model"
-                                    keepCalendarOpeningWithRange=true formControlName="datepicker" />
-                                <i class="mdi mdi-calendar-check iconcalendar ngx-daterangepicker-action datepicker-calendar-icon"
-                                    (click)="openDatepicker()"></i>
-
+                                    ngxDaterangepickerMd 
+                                    startKey="start" 
+                                    endKey="end" 
+                                    [ranges]="ranges"
+                                    [(ngModel)]="model" 
+                                    alwaysShowCalendars=true 
+                                    showRangeLabelOnInput=true
+                                    placeholder="model"
+                                    keepCalendarOpeningWithRange=false 
+                                    formControlName="datepicker" />
+                                    <i class="mdi mdi-calendar-check iconcalendar ngx-daterangepicker-action"
+                                    (click)="open($event)"></i>
                             </div>
                             <div class="ml-3">
                                 <h6>{{"statistic-zone" | translate }}</h6>

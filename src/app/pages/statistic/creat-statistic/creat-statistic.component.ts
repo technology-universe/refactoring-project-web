@@ -170,10 +170,9 @@ export class CreatStatisticComponent implements OnInit {
   }
 
 
-  openDatepicker() {
+  open(e) {
  
-    this.pickerDirective.open();
-    // this.pickerDirective.setPosition();
+    this.pickerDirective.open(e);
   }
 
 
