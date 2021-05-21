@@ -102,4 +102,21 @@ export const Constant = {
     BUSINESSADMSUNITTYPE_CREATE: "BusinessAdmstrUnitType",
     BUSINESSADMSUNITTYPE_UPDATE: "BusinessAdmstrUnitType/{id}",
     BUSINESSADMSUNITTYPE_DELETE: "BusinessAdmstrUnitType/{id}",
+
+    // INS TRADE SECTOR
+    INSTRADESECTOR_LIST: 'InsTradeSector',
+    INSTRADESECTOR_SEARCH: "InsTradeSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INSTRADESECTOR_DETAIL: 'InsTradeSector/{id}',
+    INSTRADESECTOR_CREATE: "InsTradeSector",
+    INSTRADESECTOR_UPDATE: "InsTradeSector/{id}",
+    INSTRADESECTOR_DELETE: "InsTradeSector/{id}",
+
+    // INS TRADE TARGET
+    INSTRADETARGET_LIST: 'InsTradeTarget',
+    INSTRADETARGET_SEARCH: "InsTradeTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INSTRADETARGET_CREATE: "InsTradeTarget",
+    INSTRADETARGET_UPDATE: "InsTradeTarget/{id}",
+    INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
+    INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
+    INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}"
 }
