@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { EconomicSectorModel } from '../models/economic-sector.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
     providedIn: 'root'
@@ -13,7 +14,7 @@ export class EconomicSectorService {
     token: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
     }
 
     get_list() {

@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -47,7 +48,7 @@ export class UserService {
 
   //truyền thêm token xác thực khi gọi api ở comp
   constructor(private http: HttpClient) {
-    this.token = CacheAll.getCookie("token");
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
   getListUsers(searchKey:string){

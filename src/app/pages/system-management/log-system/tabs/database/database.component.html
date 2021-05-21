@@ -16,8 +16,8 @@
                     <tr class="pt-2" *ngFor="let item of data | slice: (page-1) * pageSize : page * pageSize">
                         <td style="height: 45px;">{{item.id}}</td>
                         <td>{{item.name}}</td>
-                        <td *ngIf="item.authorize === 1"><label class="badge badge-pill badge-warning">{{'user-permission_admin' | translate}}</label></td>
-                        <td *ngIf="item.authorize === 0"><label class="badge badge-pill badge-primary">{{'user-permission_user' | translate}}</label></td>
+                        <td *ngIf="item.authorize === 1"><label class="badge badge-pill badge-bg-warning">{{'user-permission_admin' | translate}}</label></td>
+                        <td *ngIf="item.authorize === 0"><label class="badge badge-pill badge-bg-primary">{{'user-permission_user' | translate}}</label></td>
                         <td>{{item.action}}</td>
                         <td>{{item.layer}}</td>    
                         <td>{{item.last_update}}</td>                                                                              
