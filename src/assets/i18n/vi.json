@@ -146,6 +146,7 @@
     "user-avatar_url": "Đường dẫn ảnh đại diện",
     "user-organization": "Phòng Ban",
     "user-position": "Chức vụ",
+    "user-position_unknow": "Không xác định chức vụ",
     "user-role": "Vai trò",
     "user-last_updated": "Ngày cập nhật",
     "user-permission_admin": "Quản trị viên",
