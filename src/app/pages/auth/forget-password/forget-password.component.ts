@@ -8,7 +8,7 @@ import { ResetPassModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Validator } from '@core/lib/validator';
 import { CacheAll } from '@core/lib/cache';
-import { TTL } from '@app/core/constant/AnyConstant';
+import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 
 @Component({
@@ -40,7 +40,7 @@ export class ForgetPasswordComponent implements OnInit {
 
   submit(){
     const form = this.forgetPassFormGroup.value;
-    CacheAll.setCookie("reset_password_email", form.forget_pass_mail, TTL.TOKEN);
+    CacheAll.setCookie(CacheConst.RESETPASS_MAIL, form.forget_pass_mail, TTL.TOKEN);
     this.resetData = {
       email: form.forget_pass_mail,
       secretCode: null,

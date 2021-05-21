@@ -236,6 +236,14 @@ span.content {
   }
 }
 
+.form {
+  .row {
+    p, span, button, i, label {
+      font-size: .8rem!important;
+    }
+  }
+}
+
 //radio + checkbox
 @supports(-webkit-appearance: none) or (-moz-appearance: none) {
   input[type='checkbox'],
@@ -383,6 +391,7 @@ span.content {
     padding: .5rem!important;
   }
 }
+
 //avatar title
 .avatar-title {
   -webkit-box-align: center;

@@ -16,14 +16,14 @@ import { Base64 } from '@core/lib/encode';
 export class AuthService {
   systemApiUrl = environment.SYSTEM_API_URL;
   loginData: LoginModel;
-  userId = CacheAll.getCookie("user_id");
+  userId = CacheAll.getCookie(CacheConst.USER_ID);
   userDetail: any;
 
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
   }
 
   isLoginUser(): boolean{
-    let token = CacheAll.getCookie("token");
+    let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (token) return true;
     else return false;
   }

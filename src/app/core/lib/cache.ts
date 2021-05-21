@@ -30,7 +30,7 @@ export class CacheAll {
         d.setTime(d.getTime() + expiresTime); //in ms
         let expires:string = `expires=${d.toUTCString()}`;
         let cpath:string = path ? `; path=${path}` : '';
-        document.cookie = `${name}=${value}; ${expires}${cpath}`;
+        document.cookie = `${name}=${value}; ${expires}${cpath};SameSite=None;Secure`;
     }
 
     public static addCache(key:string, value:string,type:number=CacheAll.SESSION,expires:number=24*60*60*1000){

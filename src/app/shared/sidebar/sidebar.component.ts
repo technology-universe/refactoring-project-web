@@ -4,11 +4,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { CacheAll } from '@core/lib/cache';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { CacheConst } from '@app/core/constant/AnyConstant';
+import { CacheAll } from '@core/lib/cache';
+import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 
 @Component({
@@ -26,6 +26,7 @@ export class SidebarComponent implements OnInit {
   avatarUrl: string;
   isAdmin: boolean;
   userLastname: string = "U";
+  isCollapsedSidebar: boolean = false;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService, 
     private authService: AuthService, public toast: ToastrService) { 
@@ -39,7 +40,13 @@ export class SidebarComponent implements OnInit {
       this.checkImg();
     });
 
+    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data=>{
+      this.isCollapsedSidebar = this.checkIsCollapsed();
+    });
+
     this.isAdmin = this.authService.isAdmin();
+
+    CacheAll.setCookie(CacheConst.SIDEBAR_COLLAPSED, "non-collapsed", TTL.TOKEN);
   }
 
   ngOnInit() {
@@ -68,7 +75,7 @@ export class SidebarComponent implements OnInit {
   }
 
   checkImg(){
-    let imgUrl = CacheAll.getCookie("user_image_url");
+    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
     if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
     else return true;
@@ -103,6 +110,13 @@ export class SidebarComponent implements OnInit {
 
   hiddenSidebar(){
     this.pubSubService.onSidebarClick();
+  }
+
+  checkIsCollapsed(){
+    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
+    if (bool === "collapsed") return true;
+    else if (bool === "non-collapsed") return false;
+    else return false
   }
 
   initSidebarData(){

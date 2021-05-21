@@ -8,6 +8,7 @@ import { ResetPassModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { AuthService } from '@core/services/auth/auth.service';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-reset-password',
@@ -30,7 +31,7 @@ export class ResetPasswordComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.securedId = params.id;
     })
-    this.email = CacheAll.getCookie("reset_password_email");
+    this.email = CacheAll.getCookie(CacheConst.RESETPASS_MAIL);
     
     if (!this.email || !this.securedId) {
       this.routerService.navigate(['auth/forget-password'], {queryParams: {}})
