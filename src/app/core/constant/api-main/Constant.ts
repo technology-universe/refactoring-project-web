@@ -118,5 +118,30 @@ export const Constant = {
     INSTRADETARGET_UPDATE: "InsTradeTarget/{id}",
     INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
-    INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}"
+    INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
+
+    // EXIMSERVICE
+    EXIMSERVICE_LIST: 'ExImService',
+    EXIMSERVICE_SEARCH: "ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EXIMSERVICE_CREATE: "ExImService",
+    EXIMSERVICE_UPDATE: "ExImService/{id}",
+    EXIMSERVICE_DELETE: "ExImService/{id}",
+    EXIMSERVICE_GET_BY_ID: "ExImService/{id}",
+    EXIMSERVICE_GET_BY_PARENTCODE: "ExImService/of/{id}",
+
+    // PRICESTABILIZEDGOOD
+    PRICESTABILIZEDGOOD_LIST: 'PriceStabilizedGood',
+    PRICESTABILIZEDGOOD_SEARCH: "PriceStabilizedGood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRICESTABILIZEDGOOD_CREATE: "PriceStabilizedGood",
+    PRICESTABILIZEDGOOD_UPDATE: "PriceStabilizedGood/{id}",
+    PRICESTABILIZEDGOOD_DELETE: "PriceStabilizedGood/{id}",
+    PRICESTABILIZEDGOOD_GET_BY_ID: "PriceStabilizedGood/{id}",
+
+    // UNIT
+    UNIT_LIST: 'Unit',
+    UNIT_SEARCH: "Unit?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    UNIT_CREATE: "Unit",
+    UNIT_UPDATE: "Unit/{id}",
+    UNIT_DELETE: "Unit/{id}",
+    UNIT_GET_BY_ID: "Unit/{id}"
 }

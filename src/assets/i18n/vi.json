@@ -493,5 +493,33 @@
     "category-ins-trade-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu công thương?",
     "category-ins-trade-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-ins-trade-target-code_require": "Vui lòng nhập vào mã chỉ tiêu công thương",
-    "category-ins-trade-target-name_require": "Vui lòng nhập vào tên chỉ tiêu công thương"
+    "category-ins-trade-target-name_require": "Vui lòng nhập vào tên chỉ tiêu công thương",
+
+    "category-exim-service-name": "Tên dịch vụ xuất nhập khẩu",
+    "category-exim-service-code": "Mã dịch vụ xuất nhập khẩu",
+    "category-exim-service-parentcode": "Mã dịch vụ xuất nhập khẩu cha",
+    "category-exim-service-create": "Tạo dịch vụ xuất nhập khẩu",
+    "category-exim-service-update": "Cập dịch vụ xuất nhập khẩu",
+    "category-exim-service-confirmdelete_title": "Chắc chắn xóa dịch vụ xuất nhập khẩu?",
+    "category-exim-service-confirmdelete_subtitle": "Sau khi xóa thành công, dịch vụ xuất nhập khẩu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-exim-service-code_require": "Vui lòng nhập vào mã dịch vụ xuất nhập khẩu",
+    "category-exim-service-name_require": "Vui lòng nhập vào tên dịch vụ xuất nhập khẩu",
+
+    "category-price-stabilized-good-name": "Tên hàng hóa, dịch vụ thực hiện bình ổn giá",
+    "category-price-stabilized-good-code": "Mã hàng hóa, dịch vụ thực hiện bình ổn giá",
+    "category-price-stabilized-good-create": "Tạo mới hàng hóa, dịch vụ thực hiện bình ổn giá",
+    "category-price-stabilized-good-update": "Cập nhật hàng hóa, dịch vụ thực hiện bình ổn giá",
+    "category-price-stabilized-good-confirmdelete_title": "Chắc chắn xóa hàng hóa, dịch vụ thực hiện bình ổn giá?",
+    "category-price-stabilized-good-confirmdelete_subtitle": "Sau khi xóa thành công, hàng hóa, dịch vụ thực hiện bình ổn giá này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-price-stabilized-good-code_require": "Vui lòng nhập vào mã hàng hóa, dịch vụ thực hiện bình ổn giá",
+    "category-price-stabilized-good-name_require": "Vui lòng nhập vào tên hàng hóa, dịch vụ thực hiện bình ổn giá",
+
+    "category-unit-name": "Tên đơn vị tính",
+    "category-unit-code": "Mã đơn vị tính",
+    "category-unit-create": "Tạo mới đơn vị tính",
+    "category-unit-update": "Cập nhật đơn vị tính",
+    "category-unit-confirmdelete_title": "Chắc chắn xóa đơn vị tính?",
+    "category-unit-confirmdelete_subtitle": "Sau khi xóa thành công, đơn vị tính này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-unit-code_require": "Vui lòng nhập vào mã đơn vị tính",
+    "category-unit-name_require": "Vui lòng nhập vào tên đơn vị tính"
 }
