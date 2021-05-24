@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import autoTable from 'jspdf-autotable';
 import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable()
 export class ReportService {
@@ -30,8 +31,8 @@ export class ReportService {
     constructor(private http: HttpClient,
         private datePipe: DatePipe,
         public translate: TranslateService
-    ) {
-        this.token = CacheAll.getCookie("token");
+        ) {
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
 
 

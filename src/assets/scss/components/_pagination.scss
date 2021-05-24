@@ -6,6 +6,8 @@
       border-color: $border-color;
       color: color(black);
       font-size: .875rem;
+      border-radius: 50%;
+      border: none;
       @include transition-duration(0.3s);
       &:focus{
         background: inherit;
@@ -18,8 +20,13 @@
         }
       }
     }
+    &:hover {
+      .page-link {
+        background: rgba(204, 204, 204, 0.4);
+        border-color: rgba(204, 204, 204, 0.4);
+      }
+    }
     &.active,
-    &:hover,
     &:focus,
     &:active {
       .page-link {
@@ -54,7 +61,6 @@
   }
   &.rounded{
     .page-item{
-      .page-link{}
       &:first-child{
         .page-link{
           @include border-radius(25px 0 0 25px);
