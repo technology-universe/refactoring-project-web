@@ -38,7 +38,6 @@
                         <th>{{'category-state-agency-name' | translate}}</th>
                         <th class="text-center" style="width: 20%;">{{'sync-date' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -55,7 +54,6 @@
                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
-                        <td class="text-center"></td>
                     </tr>
                 </ng-template>
             </p-treeTable>

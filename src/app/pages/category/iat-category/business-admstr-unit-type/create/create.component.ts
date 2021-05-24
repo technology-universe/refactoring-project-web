@@ -99,7 +99,7 @@ export class CreateComponent implements OnInit {
     }
 
     back() {
-        this.routerService.navigate(['category/industry-and-trade/1'], { queryParams: {} });
+        this.routerService.navigate(['category/industry-and-trade/4'], { queryParams: {} });
     }
 
     submit() {

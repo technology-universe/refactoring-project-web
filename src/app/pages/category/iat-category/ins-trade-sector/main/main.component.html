@@ -38,8 +38,8 @@
                             <th style="height: 80px;">{{'category-ins-trade-sector-code' | translate}}</th>
                             <th>{{'category-ins-trade-sector-name' | translate}}</th>
                             <th scope="col" class="text-center">{{'sync-date' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                             <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -47,13 +47,14 @@
                             <td style="height: 45px;">{{dataRow.code}}</td>
                             <td>{{dataRow.name}}</td>
                             <td class="text-center"></td>
+                            <td class="text-center" *ngIf="dataRow.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
+                            <td class="text-center" *ngIf="dataRow.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="edit(dataRow.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                     (click)="delete(dataRow.id)"><span class="mdi mdi-delete text-danger"></span></button>
                             </td>
-                            <td class="text-center"></td>
                         </tr>
                     </tbody>
                 </table>

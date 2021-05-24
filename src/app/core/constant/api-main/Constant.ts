@@ -87,14 +87,14 @@ export const Constant = {
     ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // EXIM GOOD CATEGORY
-    EXIMGOOD_LIST: "ProductSector",
-    EXIMGOOD_LIST_PAGING: "ProductSector/listPaging",
-    EXIMGOOD_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    EXIMGOOD_CREATE: "ProductSector",
-    EXIMGOOD_UPDATE: "ProductSector/{id}",
-    EXIMGOOD_DELETE: "ProductSector/{id}",
-    EXIMGOOD_GET_BY_ID: "ProductSector/{id}",
-    EXIMGOOD_GET_BY_PARENTCODE: "ProductSector/of/{id}",
+    EXIMGOOD_LIST: "ExImGood",
+    EXIMGOOD_LIST_PAGING: "ExImGood/listPaging",
+    EXIMGOOD_SEARCH: "ExImGood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EXIMGOOD_CREATE: "ExImGood",
+    EXIMGOOD_UPDATE: "ExImGood/{id}",
+    EXIMGOOD_DELETE: "ExImGood/{id}",
+    EXIMGOOD_GET_BY_ID: "ExImGood/{id}",
+    EXIMGOOD_GET_BY_PARENTCODE: "ExImGood/of/{id}",
 
     // BUSINESS ADMS UNIT TYPE
     BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType',

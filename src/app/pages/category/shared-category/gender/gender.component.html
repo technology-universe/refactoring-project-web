@@ -35,16 +35,12 @@
                         <tr>
                             <th>{{'category-gender-code' | translate}}</th>
                             <th>{{'category-gender-name' | translate}}</th>
-                            <!-- <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th> -->
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let gender of allGenders | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 45px;">{{gender.code}}</td>
                             <td>{{gender.name}}</td>
-                            <!-- <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(gender.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                    </td> -->
                         </tr>
                     </tbody>
                 </table>

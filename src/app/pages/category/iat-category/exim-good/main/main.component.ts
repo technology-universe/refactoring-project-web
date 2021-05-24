@@ -44,7 +44,9 @@ export class MainComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode
+                parentCode: jsonNode.parentCode,
+                type: jsonNode.type,
+                show: jsonNode.show,
             }
         }
         return newNode;
