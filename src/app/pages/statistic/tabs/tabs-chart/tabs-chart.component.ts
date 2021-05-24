@@ -130,7 +130,8 @@ export class TabsChartComponent implements OnInit {
     var dataURL = canvas.toDataURL();
 
     var img = doc.addImage(dataURL, 'png', 20, 60, 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
-    doc.save('chart.pdf')
+    doc.output('dataurlnewwindow');
+    // doc.save('chart.pdf')
   }
   saveExcel() {
     //Excel Title, Header, Data

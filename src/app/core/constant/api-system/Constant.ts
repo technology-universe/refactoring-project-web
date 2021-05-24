@@ -36,6 +36,7 @@ export const Constant = {
     POSITION_GET_LIST: "position",
     //statistic
     STATISTIC_GET_LIST: "statistic",
+    STATISTIC_GET_LIST_DATA: "statistic/data",
     STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
 
     //GROUP PERMISSION

@@ -65,7 +65,7 @@ export class TabsRecordComponent implements OnInit {
   }
   getListRecord(searchKey) {
     try {
-      this.reported.getListStatistic(searchKey).subscribe(rs => {
+      this.reported.getListDataStatistic(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         //  bug
         result.code = 0;

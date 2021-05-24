@@ -28,6 +28,41 @@ export interface layer {
     nameEn?: string;
 }
 
+export interface statistic {
+    layer: string,
+    criterion: string,
+    zoneDistrict?: string,
+    zoneWard?: string,
+    name: string,
+    datepicker: {
+        start: string,
+        end: string
+    }
+}
+export const listStatisticExample: statistic[] = [
+    {
+        layer: "Cụm công nghiệp",
+        criterion: "không có",
+        zoneDistrict: "Thành phố Thủ Dầu Một",
+        zoneWard: "Phường Hiệp An",
+        name: "Báo Cáo Cụm Công Nghiệp",
+        datepicker: {
+            start: "01/01/2021",
+            end: "03/30/2021"
+        }
+    },
+    {
+        layer: "Khu công nghiệp",
+        criterion: "không có",
+        zoneDistrict: "Thành phố Thủ Dầu Một",
+        zoneWard: "Phường Hiệp An",
+        name: "Báo Cáo Khu Công Nghiệp",
+        datepicker: {
+            start: "04/01/2021",
+            end: "06/30/2021"
+        }
+    }
+]
 export const dataexample: dataTable = {
     dataChart: [
         { name: "Xã Tân Long", countRecord: 12 },

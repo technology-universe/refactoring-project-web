@@ -29,6 +29,7 @@
                                 <searchbox [id]='"searchPermissionId"'></searchbox>
                             </div>
                         </form>
+                        <p-listbox [options]="listStatistic" [(ngModel)]="selectedStatistic" optionLabel="name" [style]="{'border' : 'none', 'max-height' : '100%'}" (onClick)="selectStatistic($event)"></p-listbox>
 
                     </div>
                 </div>
@@ -67,7 +68,7 @@
                                         <app-tabs-chart></app-tabs-chart>
                                     </ng-template>
                                 </ngb-tab>
-                    
+
                             </ngb-tabset>
                             <!-- <div class="btn-group location" role="group">
                                 <div ngbDropdown>
