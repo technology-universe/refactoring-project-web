@@ -102,6 +102,7 @@
     "auth_otp-content": "Vui lòng nhập vào 6 chữ số được gởi tự động đến địa chỉ email đăng ký của tài khoản.",
     "auth_otp-not-receive": "Không nhận được mã xác thực?",
     "auth_otp-resend": "Gởi lại",
+    "auth_otp-reset": "Nhập lại",
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Quản trị người dùng",
