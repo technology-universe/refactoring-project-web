@@ -71,7 +71,8 @@ export const Constant = {
     STATEAGENCY_LIST: 'StateAgency',
     STATEAGENCY_SEARCH: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
-    
+    STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
+
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
     PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",

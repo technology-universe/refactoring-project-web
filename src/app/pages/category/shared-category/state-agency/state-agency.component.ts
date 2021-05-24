@@ -1,9 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { StateAgencyService } from '../../shared/services/state-agency-category.service';
+import { StateAgencyService } from '../../shared/services/state-agency.service';
 import { StateAgencyModel } from '../../shared/models/state-agency';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+
+import { Tree, TreeModule } from 'primeng/tree';
+import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'primeng/api';
 
 @Component({
   selector: 'app-state-agency',
@@ -11,10 +15,9 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./state-agency.component.scss']
 })
 export class StateAgencyComponent implements OnInit {
-  allStateAgencies: StateAgencyModel[] = [];
-  //pagination
-  page: number = 1;
-  pageSize: number = 10;
+
+  loading: boolean;
+  treeNodes: TreeNode[] = [];
 
   searchKey: string = "";
   sortBy: string = '';
@@ -23,47 +26,113 @@ export class StateAgencyComponent implements OnInit {
   constructor(private router: Router, private stateAgencyService: StateAgencyService, public toast: ToastrService) { }
 
   ngOnInit(): void {
-    this.loadData();
+    this.loadNodes();
   }
 
-  loadData() {
-    try {
-      this.stateAgencyService.getAllStateAgencies().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allStateAgencies = result.data;
-        } else {
-          this.toast.error(result.message);
+  json2TreeNode(jsonNode: any) : TreeNode {
+    let newNode : TreeNode = {
+        leaf: false,
+        data: {
+            id: jsonNode.id,
+            code: jsonNode.code,
+            name: jsonNode.name,
+            parentCode: jsonNode.parentCode
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
+    return newNode;
+  }
+
+  loadNodes(){
+      this.loading = true;
+
+      try {
+          this.stateAgencyService.getByParentCode("0").subscribe(rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                  let treeNodes : TreeNode[] = [];
+                  let stateAgencys : StateAgencyModel[] = result.data;
+                  
+                  for (let stateAgency of stateAgencys) {
+                      treeNodes.push(this.json2TreeNode(stateAgency));
+                  }
+                  
+                  this.treeNodes = treeNodes;
+              } else {
+                  this.toast.error(result.message);
+              }
+          }, error => {
+              this.toast.error(error.statusText);
+          })
+
+      } catch (error) {
+          this.toast.error(error.statusText);
+      }
+      this.loading = false;
+  }
+
+  onNodeExpand(event) {
+      this.loading = true;
+      const node = event.node;
+      
+      try {
+          this.stateAgencyService.getByParentCode(node.data.code).subscribe(rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                  node.children = [];
+                  let stateAgencys : StateAgencyModel[] = result.data;
+                  
+                  for (let stateAgency of stateAgencys) {
+                      if(stateAgency.parentCode === node.data.code)
+                          node.children.push(this.json2TreeNode(stateAgency));
+                  }
+
+                  this.treeNodes = [...this.treeNodes];
+              } else {
+                  this.toast.error(result.message);
+              }
+          }, error => {
+              this.toast.error(error.statusText);
+          })
+
+      } catch (error) {
+          this.toast.error(error.statusText);
+      }
+      this.loading = false;
   }
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.stateAgencyService.searchStateAgencies(sortOrder, sortBy, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allStateAgencies = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
+      this.loading = true;
+
+      try {
+        this.stateAgencyService.searchStateAgencies(sortOrder, sortBy, searchKey).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let treeNodes: TreeNode[] = [];
+            let stateAgencys : StateAgencyModel[] = result.data;
+                  
+            for (let stateAgency of stateAgencys) {
+                treeNodes.push(this.json2TreeNode(stateAgency));
+            }
+
+            this.treeNodes = treeNodes;
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
         this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+      }
+      this.loading = false;
   }
 
   search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string'];
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+      this.searchKey = $event['search_string'];
+      if(this.searchKey == "")
+          this.loadNodes();
+      else
+          this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
   detail(id: string){

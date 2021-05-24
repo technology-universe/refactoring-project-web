@@ -3,11 +3,13 @@
         <div class="col-12">
             <div class="group-right-items row">
                 <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchAgencyService"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                    </div>
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <searchbox [id]='"searchStateAgency"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </div>
+                    </form>
                 </form>
-                <button class="btn btn-primary">
+                <button class="btn btn-primary" >
                     {{"log_system-sync" | translate}}</button>
             </div>
         </div>
@@ -29,31 +31,35 @@
 
     <div class="row mt-4">
         <div class="col-12">
-            <div class="table-responsive">
-                <table class="table table-hover fixed-width">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>{{'category-state-agency-code' | translate}}</th>
-                            <th>{{'category-state-agency-name' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let stateAgencie of allStateAgencies | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 45px;"></td>
-                            <td>{{stateAgencie.code}}</td>
-                            <td>{{stateAgencie.name}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="mt-2" *ngIf="allStateAgencies.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                </div>
-                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allStateAgencies.length"
-                    [boundaryLinks]="true" aria-label="Default pagination"
-                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false"></ngb-pagination>
-            </div>
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 180px;">{{'category-state-agency-code' | translate}}</th>
+                        <th>{{'category-state-agency-name' | translate}}</th>
+                        <th class="text-center" style="width: 20%;">{{'sync-date' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                    <tr>
+                        <td>
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{rowData.code}}
+                        </td>
+                        <td>{{rowData.name}}</td>
+                        <td class="text-center"></td>
+                        <td class="text-center">
+                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                        </td>
+                        <td class="text-center"></td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
         </div>
     </div>
+
 </div>
