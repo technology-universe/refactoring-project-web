@@ -488,3 +488,32 @@ span.content {
     font-size: 1rem;
   }
 }
+
+// PrimNG Tree
+p-treetable{
+  table{
+    thead{
+      tr{
+        th{
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.9rem !important;
+          font-weight: 600;
+          //padding: 1rem !important;
+        }
+      }
+    }
+    tbody{
+      tr
+      {
+        td{ 
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.875rem !important;
+          font-weight: initial;
+
+          padding: 0.2rem !important;
+        }
+      }
+    }
+  }
+  
+}
