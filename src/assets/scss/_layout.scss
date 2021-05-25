@@ -166,6 +166,9 @@ table span.pathname{
 .card {
 
   // min-height: calc(95% - 1rem);
+  &.full-height {
+    height: calc(100vh - 7rem);
+  }
 
   .card-body{
     padding: 1rem;
