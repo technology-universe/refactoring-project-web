@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Location } from '@angular/common'; 
-import { ChangeURLModel } from '@shared/models/global.model';
+import { ChangeURLModel, DateTimeModel } from '@shared/models/global.model';
 
 
 @Injectable({
@@ -36,5 +36,63 @@ export class BasicService {
     }] as ChangeURLModel[];
 
     this.replaceUrlParams(currentUrl, data);
+  }
+
+  generateMonthsOfYear(){
+    let data = [{
+      id: "january",
+      value: "1"
+    },{
+      id: "february",
+      value: "2"
+    },{
+      id: "match",
+      value: "3"
+    },{
+      id: "april",
+      value: "4"
+    },{
+      id: "may",
+      value: "5"
+    },{
+      id: "june",
+      value: "6"
+    },{
+      id: "july",
+      value: "7"
+    },{
+      id: "august",
+      value: "8"
+    },{
+      id: "september",
+      value: "9"
+    },{
+      id: "october",
+      value: "10"
+    },{
+      id: "november",
+      value: "11"
+    },{
+      id: "december",
+      value: "12"
+    }] as DateTimeModel[];
+    return data;
+  }
+
+  generateQuartersOfYear(){
+    let data = [{
+      id: "1stQuarter",
+      value: "1"
+    },{
+      id: "2ndQuarter",
+      value: "2"
+    },{
+      id: "3rdQuarter",
+      value: "3"
+    },{
+      id: "4thQuater",
+      value: "4"
+    }] as DateTimeModel[];
+    return data;
   }
 }

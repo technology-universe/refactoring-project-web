@@ -29,12 +29,12 @@
                             <h5>{{"statistic-criterion" | translate }}</h5>
                             <select formControlName="criterion" class="form-control custom-select mb-3
                             " [ngModel]="statistics.criterion">
-                                <option class="title" value="">{{'criterion' | translate}}</option>
+                                <option class="title" value="">{{'statistic-select-criterion' | translate}}</option>
                                 <option value="M">{{'user-gender_m' | translate}}</option>
                                 <option value="F">{{'user-gender_f' | translate}}</option>
                             </select>
-                            <h5>{{"statistic-domain" | translate }}</h5>
-                            <h6 class="ml-3">{{"statistic-time" | translate }}</h6>
+                            <h5>{{"statistic-range" | translate }}</h5>
+                            <h6 class="ml-3">{{"statistic-range_by_time" | translate }}</h6>
                             <div class="d-inline-block d-flex align-items-center mb-2 ml-3" >
                                 <input  class="form-control" #datepicker type="text"
                                     ngxDaterangepickerMd 
@@ -51,22 +51,22 @@
                                     (click)="open($event)"></i>
                             </div>
                             <div class="ml-3">
-                                <h6>{{"statistic-zone" | translate }}</h6>
+                                <h6>{{"statistic-range_by_zone" | translate }}</h6>
                                 <select formControlName="zoneDistrict" class="form-control custom-select mb-3
                                 " (change)="onChangeDistrict($event)" [ngModel]="statistics.zoneDistrict">
-                                    <option class="title" value="">{{'statistic-zone-district' | translate}}</option>
+                                    <option class="title" value="">{{'statistic-range_by_zone-district' | translate}}</option>
                                     <option *ngFor="let item of districtName " value="{{item.name}}">{{item.name}}
                                     </option>
                                 </select>
                                 <select formControlName="zoneWard" class="custom-select form-control mb-3
                                 " (change)="onChangeWard($event)" [ngModel]="statistics.zoneWard">
-                                    <option class="title" value="">{{'statistic-zone-ward' | translate}}</option>
+                                    <option class="title" value="">{{'statistic-range_by_zone-ward' | translate}}</option>
                                     <option *ngFor="let item of wardNames" value="{{item.name}}">{{item.name}}</option>
                                 </select>
                             </div>
 
                             <button class="btn btn-primary float-right" (click)="statistic()">
-                                {{"statistic" | translate }}
+                                {{"statistic-btn-title" | translate }}
                             </button>
                             <h5 class="clearbox">{{"statistic-name" | translate }}</h5>
                             <input type="text" class="form-control form-control-lg mb-3" formControlName="name"
@@ -92,7 +92,7 @@
                                         <i class="mdi mdi-table-large text-info ml-2"></i>
                                     </ng-template>
                                     <ng-template ngbTabContent>
-                                        <app-tabs-record></app-tabs-record>
+                                        <stats-tabs-record></stats-tabs-record>
                                     </ng-template>
                                 </ngb-tab>
                                 <ngb-tab id="countData">
@@ -101,7 +101,7 @@
                                         <i class="mdi mdi-table text-danger ml-2"></i>
                                     </ng-template>
                                     <ng-template ngbTabContent>
-                                        <app-tabs-count></app-tabs-count>
+                                        <stats-tabs-count></stats-tabs-count>
                                     </ng-template>
                                 </ngb-tab>
                                 <ngb-tab id="chart">
@@ -110,7 +110,7 @@
                                         <i class="mdi mdi-chart-bar text-success ml-2"></i>
                                     </ng-template>
                                     <ng-template ngbTabContent>
-                                        <app-tabs-chart></app-tabs-chart>
+                                        <stats-tabs-chart></stats-tabs-chart>
                                     </ng-template>
                                 </ngb-tab>
 

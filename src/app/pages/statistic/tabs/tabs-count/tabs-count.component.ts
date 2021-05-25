@@ -9,7 +9,7 @@ import { jsPdfTable } from '../../shared/sharemodles/font';
 import { dataexample, dataTable } from '../../shared/sharemodles/models';
 
 @Component({
-  selector: 'app-tabs-count',
+  selector: 'stats-tabs-count',
   templateUrl: './tabs-count.component.html',
   styleUrls: ['./tabs-count.component.scss']
 })

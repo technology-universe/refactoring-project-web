@@ -10,7 +10,7 @@ import { dataexample, dataTable } from '../../shared/sharemodles/models';
 import * as fs from 'file-saver';
 
 @Component({
-  selector: 'app-tabs-chart',
+  selector: 'stats-tabs-chart',
   templateUrl: './tabs-chart.component.html',
   styleUrls: ['./tabs-chart.component.scss']
 })

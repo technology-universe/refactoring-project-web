@@ -5,7 +5,7 @@ import { AuthGuard } from '@app/core/guard/auth.guard';
 const routes: Routes = [
   {
     path: '',
-    redirectTo:'example',
+    redirectTo:'data',
     pathMatch: 'full',
   },
   {
@@ -15,8 +15,19 @@ const routes: Routes = [
   {
     path: 'create',
     canLoad:[AuthGuard], loadChildren: () => import('./creat-statistic/tab-report.module').then(m => m.TabReportModule)
+  },
+  {
+    path: 'data',
+    canLoad:[AuthGuard], loadChildren: () => import('./data/data.module').then(m => m.DataModule)
+  },
+  {
+    path: 'profile-license',
+    canLoad:[AuthGuard], loadChildren: () => import('./profile-license/profile-license.module').then(m => m.ProfileLicenseModule)
+  },
+  {
+    path: 'sample',
+    canLoad:[AuthGuard], loadChildren: () => import('./sample/sample.module').then(m => m.SampleModule)
   }
-
 ];
 
 @NgModule({
