@@ -136,6 +136,6 @@ export class VerifyAccountComponent implements OnInit {
       this.digitFive = value.charAt(4);
       this.digitSix = value.charAt(5);
       this.checkOTP();
-    }, 500);
+    }, 1000);
   }
 }

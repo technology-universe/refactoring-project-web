@@ -22,7 +22,7 @@ export class SidebarComponent implements OnInit {
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean;
   userLastname: string = "U";
