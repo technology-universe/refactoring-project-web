@@ -5,6 +5,7 @@ import { UserService } from '../../pages/user/shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'change-avatar-modal',
@@ -32,7 +33,7 @@ export class ChangeAvatarModalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.token = CacheAll.getCookie("token");
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }

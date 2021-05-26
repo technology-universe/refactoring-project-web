@@ -80,9 +80,9 @@ export class VerifyAccountComponent implements OnInit {
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
-          CacheAll.setCookie("user_id", userId, TTL.TOKEN);
-          CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
-          CacheAll.setCookie("user_image_url", data.user.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
@@ -105,6 +105,37 @@ export class VerifyAccountComponent implements OnInit {
     console.log("add resend");
   }
 
-  onDeviceReady(device){
+  onPaste($event: ClipboardEvent) {
+    let clipboardData = $event.clipboardData;
+    let OTP = clipboardData.getData('text');
+    if (isNaN(parseInt(OTP))) {
+      this.toast.error(this.translate.instant('auth_incorrect-otp'));
+    } else {
+      this.setValueForOTP(OTP);
+    }
+  }
+
+  setValueForOTP(value: string){
+    let dig1 = document.getElementById("digit1-input") as HTMLInputElement;
+    let dig2 = document.getElementById("digit2-input") as HTMLInputElement;
+    let dig3 = document.getElementById("digit3-input") as HTMLInputElement;
+    let dig4 = document.getElementById("digit4-input") as HTMLInputElement;
+    let dig5 = document.getElementById("digit5-input") as HTMLInputElement;
+    let dig6 = document.getElementById("digit6-input") as HTMLInputElement;
+    dig1.value = value.charAt(0);
+    dig2.value = value.charAt(1);
+    dig3.value = value.charAt(2);
+    dig4.value = value.charAt(3);
+    dig5.value = value.charAt(4);
+    dig6.value = value.charAt(5);
+    setTimeout(() => {
+      this.digitOne = value.charAt(0);
+      this.digitTwo = value.charAt(1);
+      this.digitThree = value.charAt(2);
+      this.digitFour = value.charAt(3);
+      this.digitFive = value.charAt(4);
+      this.digitSix = value.charAt(5);
+      this.checkOTP();
+    }, 500);
   }
 }

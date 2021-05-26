@@ -19,7 +19,7 @@
     flex-wrap: nowrap;
     flex-direction: column;
     &:not(.sub-menu) {
-      padding-bottom: 60px;
+      padding-bottom: 10px;
     }
 
     .nav-item {
@@ -595,4 +595,8 @@
   max-width: 200px; 
   overflow: hidden;
   text-overflow: ellipsis; 
+}
+
+.scrollbar-config {
+  max-height: calc(100vh - 155px);
 }

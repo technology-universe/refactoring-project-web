@@ -69,6 +69,13 @@ html {
   }
 }
 
+.input-group-prepend .input-group-text {
+  border-color: #ebedf2;
+  padding: 0.4rem;
+  color: #919191;
+  font-size: 1rem;
+}
+
 .main-content {
   padding: 0;
 
@@ -124,11 +131,44 @@ table span.pathname{
   min-width: 50rem;
   overflow: auto;
 }
-//end table
+
+.table {
+  .table-light {
+    color: #495057;
+    border-color: #eff2f7;
+    background-color: #f8f9fa;
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+  tr {
+    th{
+      padding: .9rem;
+      font-weight: 600;
+      padding-bottom: 1rem;
+    }
+  }
+  thead {
+    th {
+      vertical-align: bottom;
+      border-bottom: unset;
+    }
+    
+  }
+  tbody {
+    td {
+      border-bottom: .5px #eee solid;
+      border-top: unset;
+    }
+  }
+}
 
 .card {
 
   // min-height: calc(95% - 1rem);
+  &.full-height {
+    height: calc(100vh - 7rem);
+  }
 
   .card-body{
     padding: 1rem;
@@ -233,6 +273,14 @@ span.content {
   span.badge {
     font-size: .7rem;
     padding: .4rem;
+  }
+}
+
+.form {
+  .row {
+    p, span, button, i, label {
+      font-size: .8rem!important;
+    }
   }
 }
 
@@ -383,6 +431,7 @@ span.content {
     padding: .5rem!important;
   }
 }
+
 //avatar title
 .avatar-title {
   -webkit-box-align: center;
@@ -448,4 +497,7 @@ span.content {
   html {
     font-size: 1rem;
   }
+}
+.md-drppicker{
+  position: fixed !important;
 }

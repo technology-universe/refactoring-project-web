@@ -1,74 +1,104 @@
 
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
-    <div class = "navbar" style="padding: 2.5rem 0; border-bottom: 1px #eee solid;">
-        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-            <a class="navbar-brand brand-logo" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-bg-name.jpg" alt="" class="img-fluid"/></a>
-            <a class="navbar-brand brand-logo-mini" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-mini-1x.png" alt="" class="img-fluid"/></a>
+        <div class = "navbar" style="padding: 2.5rem 0; border-bottom: 1px #eee solid;">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-bg-name.jpg" alt="" class="img-fluid"/></a>
+                <a class="navbar-brand brand-logo-mini" routerLink="/data-management/map"><img src="assets/images/logo/logo-sct-mini-1x.png" alt="" class="img-fluid"/></a>
+            </div>
         </div>
-    </div>
-    <ul class="nav">
-        <li class="nav-item nav-profile" ngbDropdown style="border-bottom: 1px #eee solid; padding: 0;">
-            <a href="javascript:;" class="nav-link pt-2 pb-2" >
-                <div class="nav-profile-image pl-2" ngbDropdownToggle>
-                    <img *ngIf="checkImg()" src="{{avatarUrl}}" alt="profile">
-                    <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userLastname.charAt(0)}}</span>
-                    <span class="login-status online"></span>
+        <ul class="nav">
+            <li class="nav-item nav-profile" ngbDropdown style="border-bottom: 1px #eee solid; padding: 0;">
+                <a href="javascript:;" class="nav-link pt-2 pb-2" >
+                    <div class="nav-profile-image pl-2" ngbDropdownToggle>
+                        <img *ngIf="checkImg()" src="{{avatarUrl}}" alt="profile">
+                        <span *ngIf="!checkImg()" style="height: 44px; width: 44px;" class="avatar-title bg-primary">{{userLastname.charAt(0)}}</span>
+                        <span class="login-status online"></span>
+                    </div>
+                    <form class="app-search nav-profile-text">
+                        <div class="position-relative">
+                            <input type="text" id="searchMenuInput" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
+                            <span class="mdi mdi-magnify"></span>
+                        </div>
+                    </form>
+                    <button class="btn btn-toggle-sidebar nav-profile-badge p-2" title="{{'global_collapse' | translate}}" (click)="hiddenSidebar()">
+                        <i class="mdi mdi-menu"></i>
+                    </button> 
+                </a>
+                <div class="dropdown-menu navbar-dropdown dropdown-config" ngbDropdownMenu aria-labelledby="profileDropdown">
+                    <a class="dropdown-item" [routerLink]="['/user']">
+                      <i class="mdi mdi-account-circle-outline mr-2 text-success"></i>
+                      {{'auth_user-detail' | translate}}
+                    </a>
+                    <a class="dropdown-item" [routerLink]="['/user/update-information']">
+                        <i class="mdi mdi mdi-account-settings mr-2 text-primary"></i>
+                        {{'auth_user-settings' | translate}}
+                    </a>
+                    <a class="dropdown-item" [routerLink]="['/user/change-password']">
+                        <i class="mdi mdi-shield-key-outline mr-2 text-warning"></i>
+                        {{'auth_user-change_pass' | translate}}
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" (click)="submitLogout()">
+                      <i class="mdi mdi-logout mr-2 text-danger"></i>
+                      {{'auth_logout' | translate}}
+                    </a>
+                </div>   
+            </li>
+            <perfect-scrollbar [hidden]="isCollapsedSidebar" class="scrollView scrollbar-config" [config]="scrollbarConfig">
+                <div *ngFor="let data of showMenuData">
+                    <div *ngIf="data.child.length == 0">
+                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <a class="nav-link" routerLink="{{data.routerLink}}">
+                                <span class="menu-title">{{data.name | translate}}</span>
+                                <i class="mdi {{data.icon}} menu-icon"></i>
+                            </a>
+                        </li>
+                    </div>
+                    <div *ngIf="data.child.length > 0">
+                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
+                                <span class="menu-title">{{data.name | translate}}</span>
+                                <i class="menu-arrow"></i>
+                                <i class="mdi {{data.icon}} menu-icon"></i>
+                            </a>
+                            <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
+                                <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
+                                    <li class="nav-item"> 
+                                        <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </div>
                 </div>
-                <form class="app-search nav-profile-text">
-                    <div class="position-relative">
-                        <input type="text" id="searchMenuInput" class="form-control" placeholder="{{'global_search-placeholder' | translate}}">
-                        <span class="mdi mdi-magnify"></span>
+            </perfect-scrollbar>
+            <div [hidden]="!isCollapsedSidebar">
+                <div *ngFor="let data of showMenuData">
+                    <div *ngIf="data.child.length == 0">
+                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <a class="nav-link" routerLink="{{data.routerLink}}">
+                                <span class="menu-title">{{data.name | translate}}</span>
+                                <i class="mdi {{data.icon}} menu-icon"></i>
+                            </a>
+                        </li>
                     </div>
-                </form>
-                <button class="btn btn-toggle-sidebar nav-profile-badge p-2" title="{{'global_collapse' | translate}}" (click)="hiddenSidebar()">
-                    <i class="mdi mdi-menu"></i>
-                </button> 
-            </a>
-            <div class="dropdown-menu navbar-dropdown dropdown-config" ngbDropdownMenu aria-labelledby="profileDropdown">
-                <a class="dropdown-item" [routerLink]="['/user']">
-                  <i class="mdi mdi-account-circle-outline mr-2 text-success"></i>
-                  {{'auth_user-detail' | translate}}
-                </a>
-                <a class="dropdown-item" [routerLink]="['/user/update-information']">
-                    <i class="mdi mdi mdi-account-settings mr-2 text-primary"></i>
-                    {{'auth_user-settings' | translate}}
-                </a>
-                <a class="dropdown-item" [routerLink]="['/user/change-password']">
-                    <i class="mdi mdi-shield-key-outline mr-2 text-warning"></i>
-                    {{'auth_user-change_pass' | translate}}
-                </a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item" (click)="submitLogout()">
-                  <i class="mdi mdi-logout mr-2 text-danger"></i>
-                  {{'auth_logout' | translate}}
-                </a>
-            </div>   
-        </li>
-        <div *ngFor="let data of showMenuData">
-            <div *ngIf="data.child.length == 0">
-                <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
-                    <a class="nav-link" routerLink="{{data.routerLink}}">
-                        <span class="menu-title">{{data.name | translate}}</span>
-                        <i class="mdi {{data.icon}} menu-icon"></i>
-                    </a>
-                </li>
-            </div>
-            <div *ngIf="data.child.length > 0">
-                <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
-                    <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
-                      <span class="menu-title">{{data.name | translate}}</span>
-                      <i class="menu-arrow"></i>
-                      <i class="mdi {{data.icon}} menu-icon"></i>
-                    </a>
-                    <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
-                        <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
-                            <li class="nav-item"> 
-                                <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
-                            </li>
-                        </ul>
+                    <div *ngIf="data.child.length > 0">
+                        <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
+                            <a class="nav-link" (click)="data.isExpand = !data.isExpand" [attr.aria-expanded]="data.isExpand" attr.aria-controls="{{data.icon}}">
+                            <span class="menu-title">{{data.name | translate}}</span>
+                            <i class="menu-arrow"></i>
+                            <i class="mdi {{data.icon}} menu-icon"></i>
+                            </a>
+                            <div class="collapse" id="{{data.icon}}" [ngbCollapse]="!data.isExpand">
+                                <ul class="nav flex-column sub-menu" *ngFor="let child of data.child">
+                                    <li class="nav-item"> 
+                                        <a class="nav-link overflow-link" title="{{child.name | translate}}" routerLink="{{child.routerLink}}" [ngClass]="{'active': activeUrl.includes(child.routerLink)}">{{child.name | translate}}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
                     </div>
-                </li>
+                </div>
             </div>
-        </div>
-    </ul>
+        </ul>
 </nav>

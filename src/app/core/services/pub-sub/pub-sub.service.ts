@@ -16,11 +16,19 @@ export class PubSubService {
     this.onSidebarClickSubject.next();
   }
 
-  //sidebar click button
+  //onChange avatar 
   public onChangeAvatarSubject = new Subject<void>();
   onChangeAvatarSubjectEvent = this.onChangeAvatarSubject.asObservable();
 
   onChangeAvatar(){
     this.onChangeAvatarSubject.next();
+  }
+
+  //sidebar onCollapsed button
+  public onCollapsedSidebarSubject = new Subject<boolean>();
+  onCollapsedSidebarSubjectEvent = this.onCollapsedSidebarSubject.asObservable();
+
+  onCollapsedSidebar(){
+    this.onCollapsedSidebarSubject.next();
   }
 }

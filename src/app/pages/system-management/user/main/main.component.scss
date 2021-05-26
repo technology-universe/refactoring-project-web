@@ -1,0 +1,10 @@
+.department-overflow {
+    width: 25%; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    line-height: 1.1rem;
+}
+
+.position {
+    font-size: .8rem;
+}

@@ -10,7 +10,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
-import { TTL } from '@app/core/constant/AnyConstant';
+import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 
 @Component({
@@ -112,7 +112,7 @@ export class UpdateInforComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("user-edit-success"));
-          CacheAll.setCookie("user_image_url", data.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.avatarUrl, TTL.TOKEN);
           //sync view with pub-sub service
           this.pubSubService.onChangeAvatar();
           this.routerService.navigate(['/user'], {});

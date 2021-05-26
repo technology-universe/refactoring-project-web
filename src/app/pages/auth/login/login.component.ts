@@ -46,10 +46,10 @@ export class LoginComponent implements OnInit {
   }
   
   checkDeviceId(){
-    this.deviceId = CacheAll.getCookie("deviceId");
+    this.deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
     if (!this.deviceId) {
       this.deviceId = Basic.uuidGenerator()
-      CacheAll.setCookie("deviceId", this.deviceId, TTL.DEVICEID);
+      CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
     }
   }
   
@@ -85,9 +85,9 @@ export class LoginComponent implements OnInit {
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
-          CacheAll.setCookie("user_id", userId, TTL.TOKEN);
-          CacheAll.setCookie("user_image_url", data.user.avatarUrl, TTL.TOKEN);
-          CacheAll.setCookie("token", data.accessToken, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));

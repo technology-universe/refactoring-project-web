@@ -42,12 +42,9 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            id1: new FormControl(''),
-            id2: new FormControl(''),
-            id3: new FormControl(''),
-            id4: new FormControl(''),
-            id5: new FormControl(''),
-            name: new FormControl('', [Validators.required])
+            code: new FormControl('', [Validators.required]),    
+            name: new FormControl('', [Validators.required]),
+            parentCode: new FormControl('')
         });
         this.checkUrl();
         if (!this.isCreatePage && this.economicId) {
@@ -67,8 +64,12 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('name');
     }
 
-    get parentcode() {
-        return this.actionFormGroup.get('parentcode');
+    get parentCode() {
+        return this.actionFormGroup.get('parentCode');
+    }
+
+    get actionFormGroupComtrol() {
+        return this.actionFormGroup.controls;
     }
 
     checkUrl() {
@@ -88,7 +89,7 @@ export class CreateComponent implements OnInit {
                         "id": this.economicDetail.id,
                         "code": this.economicDetail.code,
                         "name": this.economicDetail.name,
-                        "parentcode": this.economicDetail.parentCode
+                        "parentCode": this.economicDetail.parentCode
                     });
 
                 } else {
@@ -114,10 +115,9 @@ export class CreateComponent implements OnInit {
             // Tạo mới
             try {
                 const reqObjectData = {
-                    "id": data.id,
                     "code": data.code,
                     "name": data.name,
-                    "parentcode": data.parentCode
+                    "parentCode": data.parentCode
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
