@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { MailModel, MailSystemProtocolModel, ChangePasswordMailModel, UpdateMailModel, CreateMailModel } from '../models/mail.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
   providedIn: 'root'
@@ -41,8 +42,7 @@ export class MailService {
   ];
 
   constructor(private http: HttpClient) { 
-    this.token = CacheAll.getCookie("token");
-    console.log(this.token)
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
   //////////////////////////////////////
   getListMails(searchKey: string){

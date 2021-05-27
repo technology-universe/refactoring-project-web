@@ -3,6 +3,8 @@ import { Router, NavigationEnd, NavigationStart, RouteConfigLoadStart, RouteConf
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PubSubService } from './core/services/pub-sub/pub-sub.service';
+import { CacheAll } from '@core/lib/cache';
+import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-root',
@@ -38,7 +40,7 @@ export class AppComponent implements OnInit{
           (!event['url'].includes('/indicators')) &&
           (!event['url'].includes('/statistic')) &&
           (!event['url'].includes('/business-report')) &&
-          (!event['url'].includes('/share-data')) 
+          (!event['url'].includes('/data-sharing')) 
         )
         {
           this.showSidebar = false;
@@ -94,8 +96,12 @@ export class AppComponent implements OnInit{
       this.iconOnlyToggled = !this.iconOnlyToggled;
       if(this.iconOnlyToggled) {
         body.classList.add('sidebar-icon-only');//đóng
+        CacheAll.setCookie(CacheConst.SIDEBAR_COLLAPSED, "collapsed", TTL.TOKEN);
+        this.pubSubService.onCollapsedSidebar();
       } else {
         body.classList.remove('sidebar-icon-only');//mở
+        CacheAll.setCookie(CacheConst.SIDEBAR_COLLAPSED, "non-collapsed", TTL.TOKEN);
+        this.pubSubService.onCollapsedSidebar();
       }
     } else {
       this.sidebarToggled = !this.sidebarToggled;

@@ -69,6 +69,13 @@ html {
   }
 }
 
+.input-group-prepend .input-group-text {
+  border-color: #ebedf2;
+  padding: 0.4rem;
+  color: #919191;
+  font-size: 1rem;
+}
+
 .main-content {
   padding: 0;
 
@@ -124,11 +131,62 @@ table span.pathname{
   min-width: 50rem;
   overflow: auto;
 }
-//end table
+
+.table {
+  .table-light {
+    color: #495057;
+    border-color: #eff2f7;
+    background-color: #f8f9fa;
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+  tr {
+    th{
+      padding: .9rem;
+      font-weight: 600;
+      padding-bottom: 1rem;
+    }
+  }
+  thead {
+    th {
+      vertical-align: bottom;
+      border-bottom: unset;
+    }
+    
+  }
+  tbody {
+    td {
+      border-bottom: .5px #eee solid;
+      border-top: unset;
+    }
+  }
+
+  .hover-show{
+    display: none;
+  }
+  
+  td:hover + .hover-show{
+    display: block;
+  }
+  
+  tr:hover .hover-show {
+    display: inline;
+  }
+  
+  tr.active-row {
+    background-color: #51b0f8;
+    color: white;
+  }
+}
 
 .card {
 
   // min-height: calc(95% - 1rem);
+  &.full-height {
+    min-height: calc(100vh - 7rem);
+    height: 100%!important;
+  }
 
   .card-body{
     padding: 1rem;
@@ -233,6 +291,14 @@ span.content {
   span.badge {
     font-size: .7rem;
     padding: .4rem;
+  }
+}
+
+.form {
+  .row {
+    p, span, button, i, label {
+      font-size: .8rem!important;
+    }
   }
 }
 
@@ -384,6 +450,24 @@ span.content {
   }
 }
 
+//avatar title
+.avatar-title {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  color: #fff;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  font-weight: 500;
+  height: 36px;
+  width: 36px;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  border-radius: 50% !important;
+}
+
 .dropdown-menu-end{
   position: absolute;
   left: auto !important;
@@ -431,4 +515,7 @@ span.content {
   html {
     font-size: 1rem;
   }
+}
+.md-drppicker{
+  position: fixed !important;
 }

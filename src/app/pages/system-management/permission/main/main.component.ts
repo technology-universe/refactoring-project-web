@@ -521,6 +521,7 @@ export class MainComponent implements OnInit {
               this.Perm_update(id, item);
             } else this.Perm_create(item);
           }
+          this.Perm_isShowSaveBtn = false;
         } else {
           this.toast.error(result.message);
         }

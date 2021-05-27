@@ -2,7 +2,7 @@
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-hover fixed-width">
-                <thead>
+                <thead class="table-light">
                     <tr >
                         <th>#</th>                            
                         <th>{{'global_name' | translate}}</th>
@@ -17,8 +17,8 @@
                         <td style="height: 45px;">{{item.id}}</td>
                         <td>{{item.name}}</td>
                         <td>{{item.mail}}</td>
-                        <td *ngIf="item.authorize === 1"><label class="badge badge-pill badge-warning">{{'user-permission_admin' | translate}}</label></td>
-                        <td *ngIf="item.authorize === 0"><label class="badge badge-pill badge-primary">{{'user-permission_user' | translate}}</label></td>
+                        <td *ngIf="item.authorize === 1"><label class="badge badge-pill badge-bg-warning">{{'user-permission_admin' | translate}}</label></td>
+                        <td *ngIf="item.authorize === 0"><label class="badge badge-pill badge-bg-primary">{{'user-permission_user' | translate}}</label></td>
                         <td>{{item.last_login}}</td>    
                         <td>{{item.last_logout}}</td>                                                                              
                     </tr>

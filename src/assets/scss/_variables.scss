@@ -41,12 +41,12 @@ $colors: (
 
 
 $theme-colors: (
-  primary:        #198ae3,
+  primary:         #2198e7,
   secondary:       #d8d8d8,
-  success:         #1bcfb4,
-  info:           #b66dff,
+  success:         #34c38f,
+  info:            #b66dff,
   warning:         #fed713,
-  danger:          #fe7c96,
+  danger:          #f46a6a,//#fe7c96,
   light:           #f8f9fa,
   dark:            #3e4b5b
 );
@@ -66,7 +66,7 @@ $theme-gradient-colors: (
 ////////// COLOR SYSTEM //////////
 
 ////////// COLOR VARIABLES //////////
-$content-bg: #f1f1f1;
+$content-bg: #f8f8fB;
 $footer-bg: $content-bg;
 $footer-color: color(dark);
 $border-color: #ebedf2;
@@ -113,15 +113,15 @@ $sidebar-width-icon: 70px;
 
 $sidebar-bg: $white;
 $sidebar-menu-color: #3e4b5b;
-$sidebar-submenu-color: #888;
+$sidebar-submenu-color: #555;
 $sidebar-menu-active-bg: $white;
 $sidebar-menu-active-color: theme-color(primary);
 $sidebar-menu-hover-bg: darken($sidebar-bg, 1%);
 $sidebar-menu-hover-color: darken($sidebar-menu-color, 10%);
 $sidebar-submenu-hover-color: darken($sidebar-submenu-color, 20%);
-$sidebar-menu-icon-color: #bba8bff5;
-$sidebar-menu-arrow-color: #9e9da0;
-$sidebar-menu-border-color: #f1f1f1;
+$sidebar-menu-icon-color: #2d282e;
+$sidebar-menu-arrow-color: #585858;
+$sidebar-menu-border-color: #f8f8fB;
 
 $sidebar-menu-font-size: $default-font-size;
 $sidebar-menu-padding-y: 1.125rem;

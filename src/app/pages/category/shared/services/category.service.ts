@@ -35,6 +35,16 @@ export class CategoryService {
       name: "Đơn vị kinh tế, HCSN",
       url: "category/industry-and-trade",
       category: ""
+    },{
+      id: 5,
+      name: "Lĩnh vực công thương",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 6,
+      name: "Chỉ tiêu công thương",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{

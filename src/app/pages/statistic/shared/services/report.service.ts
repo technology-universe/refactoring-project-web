@@ -11,43 +11,62 @@ import { TranslateService } from '@ngx-translate/core';
 import autoTable from 'jspdf-autotable';
 import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable()
 export class ReportService {
     @ViewChild('exportTableCount') exportTableCount: ElementRef;
     @ViewChild('exportTable') exportTable: ElementRef;
 
-    sortBy ='asdasdas';
+    sortBy = 'asdasdas';
 
     private dataTable = new BehaviorSubject<any>('');
     dataTableOb = this.dataTable.asObservable();
+
+    private statistic = new BehaviorSubject<any>('');
+    statisticOb = this.statistic.asObservable();
+
     token: string;
 
     constructor(private http: HttpClient,
         private datePipe: DatePipe,
         public translate: TranslateService
         ) {
-        this.token = CacheAll.getCookie("token");
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
 
 
     shreData(data) {
         this.dataTable.next(data);
-
     }
+
+    shreStatistic(statistic) {
+        this.statistic.next(statistic);
+    }
+
     systemApiUrl = environment.SYSTEM_API_URL;
 
 
 
 
     //////////////////////////////////////
-    getListStatistic(searchKey: string) {
+    getListDataStatistic(searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST).replace("{searchKey}", searchKey);
+        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListStatistic() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST);
         return this.http.get(url, { headers: headers });
     }
 
@@ -64,6 +83,10 @@ export class ReportService {
             .replace("{searchKey}", searchKey);
         return this.http.get(url, { headers: headers });
     }
+
+    ////////////////////////////////
+
+
     generatePdf(table) {
         jsPdfTable.openSanFont();
         jsPdfTable.openSanBold();
@@ -79,9 +102,8 @@ export class ReportService {
         
         kakaka
         áđâs ${this.sortBy} `, 10, 10);
-    
-        autoTable(doc, { html: '#'+table , styles: { font: 'Open-Sans-Regular', }, headStyles: { font: 'Roboto-Bold', fontSize: 12, valign: "middle", halign: 'center' }, theme: "grid", startY: 80 });
 
+        autoTable(doc, { html: '#' + table, styles: { font: 'Open-Sans-Regular', }, headStyles: { font: 'Roboto-Bold', fontSize: 12, valign: "middle", halign: 'center' }, theme: "grid", startY: 80 });
         doc.save('table.pdf')
     }
     generateExcel(dataExport) {

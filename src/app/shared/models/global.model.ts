@@ -12,3 +12,10 @@ export class ChangeURLModel {
     key: string;
     value: string;
 }
+
+export class DateTimeModel {
+    constructor() {
+    }
+    id: string;
+    value: string;
+}

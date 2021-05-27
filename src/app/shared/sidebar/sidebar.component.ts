@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { PubSubService } from '../../core/services/pub-sub/pub-sub.service';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { SidebarParent } from '../models/sidebar.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { CacheAll } from '@core/lib/cache';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { CacheAll } from '@core/lib/cache';
+import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@core/lib/encode';
 
 @Component({
   selector: 'app-sidebar',
@@ -17,12 +19,14 @@ import { ToastrService } from 'ngx-toastr';
 export class SidebarComponent implements OnInit {
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
-  username: string = "Admin";
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
+  isAdmin: boolean;
+  userLastname: string = "U";
+  isCollapsedSidebar: boolean = false;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService, 
     private authService: AuthService, public toast: ToastrService) { 
@@ -31,11 +35,24 @@ export class SidebarComponent implements OnInit {
         this.activeUrl = location.pathname;
       }
     })
+
+    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data=>{
+      this.checkImg();
+    });
+
+    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data=>{
+      this.isCollapsedSidebar = this.checkIsCollapsed();
+    });
+
+    this.isAdmin = this.authService.isAdmin();
+
+    CacheAll.setCookie(CacheConst.SIDEBAR_COLLAPSED, "non-collapsed", TTL.TOKEN);
   }
 
   ngOnInit() {
     this.activeUrl = location.pathname;    
     this.checkImg();
+    this.getUserLastname();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -58,9 +75,20 @@ export class SidebarComponent implements OnInit {
   }
 
   checkImg(){
-    let imgUrl = CacheAll.getCookie("user_image_url");
-    if (imgUrl == "" || imgUrl == "undefined") this.avatarUrl = "assets/images/icons/unknown_user.jpg"
-    else this.avatarUrl = imgUrl;
+    let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
+    this.avatarUrl = imgUrl;
+    if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
+    else return true;
+  }
+
+  getUserLastname(){
+    let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (json) {
+      let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+      this.userLastname = userDetail.lastName;
+    } else {
+      this.userLastname = "U";
+    }
   }
 
   submitLogout(){
@@ -76,11 +104,19 @@ export class SidebarComponent implements OnInit {
     CacheAll.deleteCookie("token");
     CacheAll.deleteCookie("user_id");
     CacheAll.deleteCookie("user_image_url");
+    CacheAll.deleteCookie(CacheConst.USER_DETAIL);
     this.routerService.navigate(['auth'], {queryParams: {}});
   }
 
   hiddenSidebar(){
     this.pubSubService.onSidebarClick();
+  }
+
+  checkIsCollapsed(){
+    let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
+    if (bool === "collapsed") return true;
+    else if (bool === "non-collapsed") return false;
+    else return false
   }
 
   initSidebarData(){
@@ -90,6 +126,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/system-management",
         icon: "mdi-cogs",
         isExpand: false,
+        isAdmin: true,
         child: [
           {
             name: "Quản trị người dùng",//"sidebar-menu-system_management_user",
@@ -121,30 +158,35 @@ export class SidebarComponent implements OnInit {
         routerLink: "/category",
         icon: "mdi-format-list-bulleted",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
         routerLink: "/data-management/map",
         icon: "mdi-layers-outline",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
         routerLink: "/major-handling",
         icon: "mdi-checkbox-multiple-marked-outline",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Quản lý quy hoạch", //"sidebar-menu-zoning",
         routerLink: "/zoning-management",
         icon: "mdi-map",
         isExpand: false,
+        isAdmin: false,
         child: []
       }, {
         name: "Quản lý chỉ tiêu", //"sidebar-menu-indicators",
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
+        isAdmin: false,
         child: [
           {
             name: "Kế hoạch", //"sidebar-menu-indicators_planning",
@@ -160,12 +202,25 @@ export class SidebarComponent implements OnInit {
         routerLink: "/statistic",
         icon: "mdi-chart-line",
         isExpand: false,
-        child: []
+        isAdmin: false,
+        child: [{
+          name: "Dữ liệu",
+          routerLink: "/statistic/data",
+        },
+        {
+          name: "Hồ sơ - Giấy phép",
+          routerLink: "/statistic/profile-license",
+        },
+        {
+          name: "Mẫu báo cáo",
+          routerLink: "/statistic/sample",
+        }]
       }, {
         name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
         routerLink: "/business-report",
         icon: "mdi-office-building",
         isExpand: false,
+        isAdmin: false,
         child: [
           {
             name: "Mẫu báo cáo", //"sidebar-menu-business_report_form",
@@ -181,10 +236,11 @@ export class SidebarComponent implements OnInit {
           }
         ]
       }, {
-        name: "Chia sẻ dữ liệu", //"sidebar-menu-share",
-        routerLink: "/share-data",
+        name: "Chia sẻ dữ liệu", //"sidebar-menu-data_sharing",
+        routerLink: "/data-sharing",
         icon: "mdi-share-variant",
         isExpand: false,
+        isAdmin: false,
         child: []
       }
     ];

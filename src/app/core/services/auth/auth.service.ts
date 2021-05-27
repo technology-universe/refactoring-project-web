@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
-import { ApiReturnModel } from '@shared/models/global.model';
 import { LoginModel, UserDataModel, ResetPassModel } from '@shared/models/auth.model';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
-
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Base64 } from '@core/lib/encode';
 
 @Injectable({
   providedIn: 'root'
@@ -16,14 +16,34 @@ import { CacheAll } from '@core/lib/cache';
 export class AuthService {
   systemApiUrl = environment.SYSTEM_API_URL;
   loginData: LoginModel;
-  userId = CacheAll.getCookie("user_id");
+  userId = CacheAll.getCookie(CacheConst.USER_ID);
+  userDetail: any;
 
-  constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { }
+  constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
+  }
 
   isLoginUser(): boolean{
-    let token = CacheAll.getCookie("token");
+    let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (token) return true;
     else return false;
+  }
+
+  isAdmin(): boolean{
+    if (this.userDetail == null) {
+      this.userDetail = this.getCurrentUser();
+    }
+    if (this.userDetail) {
+      if (this.userDetail.role) {
+        if (this.userDetail.role.code === "ADMIN") return true
+      }
+    }
+
+    return false;
+  }
+
+  getCurrentUser(){
+    if (CacheAll.getCookie(CacheConst.USER_DETAIL)) return JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
+    else return null;
   }
 
   checkLoginType(str: string){
