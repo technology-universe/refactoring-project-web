@@ -1,0 +1,144 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { ProdEqptGasService } from '../../../shared/services/prod-eqpt-gas.service';
+import { ProdEqptGasModel } from '../../../shared/models/pro-eqpt-gas.model';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+  selector: 'app-create',
+  templateUrl: './create.component.html',
+  styleUrls: ['./create.component.scss']
+})
+export class CreateComponent implements OnInit {
+
+    prodEqptGasId: string;
+    activeUrl: string = "";
+    isCreatePage: boolean;
+    actionFormGroup: FormGroup;
+    prodEqptGasDetail: ProdEqptGasModel;
+
+    constructor(public service: ProdEqptGasService, public toast: ToastrService
+        , private routerService: Router
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService) {
+        this.activatedRoute.params.subscribe(params => {
+            this.prodEqptGasId = params.id;
+        })
+        this.routerService.events.subscribe((val) => {
+            if (val instanceof NavigationEnd) {
+                this.activeUrl = val.url;
+                if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+                else this.isCreatePage = false;
+            }
+        })
+    }
+
+    ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            name: new FormControl('', [Validators.required]),
+        });
+        this.checkUrl();
+        if (!this.isCreatePage && this.prodEqptGasId) {
+            this.loadData();
+        }
+    }
+
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
+
+    get name() {
+        return this.actionFormGroup.get('name');
+    }
+
+    get actionFormGroupComtrol() {
+        return this.actionFormGroup.controls;
+    }
+
+    checkUrl() {
+        this.activeUrl = this.routerService.url;
+        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
+    }
+
+    loadData() {
+        try {
+            this.service.getDetail(this.prodEqptGasId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.prodEqptGasDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        "id": this.prodEqptGasDetail.id,
+                        "name": this.prodEqptGasDetail.name
+                    });
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    back() {
+        this.routerService.navigate(['category/industry-and-trade/10'], { queryParams: {} });
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as ProdEqptGasModel;
+
+        if (data.id.toString() === '') {
+            // Tạo mới
+            try {
+                const reqObjectData = {
+                    "name": data.name
+                }
+
+                this.service.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+
+                        this.routerService.navigate(['/category/industry-and-trade/10'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.service.update(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.routerService.navigate(['/category/industry-and-trade/10'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+    }
+
+}

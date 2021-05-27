@@ -1,0 +1,67 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchGas"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                    {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i>
+                    {{"global_create" |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
+                translate}}:</label>
+            <select id="se-option" class="custom-select" style="width: 25%;">
+                <option>{{'category-every-day' | translate}}</option>
+                <option>{{'category-every-week' | translate}}</option>
+                <option>{{'category-every-month' | translate}}</option>
+            </select>
+            <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i
+                    class="mdi mdi-check"></i>
+                {{"global_submit" | translate}}</button>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover fixed-width">
+                    <thead>
+                        <tr>
+                            <th>{{'category-prod-eqpt-gas-name' | translate}}</th>
+                            <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                            <th style="width: 10%" class="text-center">{{'hide-show' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let gas of allProdEqptGas | slice: (page-1) * pageSize : page * pageSize">
+                            <td>{{gas.name}}</td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                    (click)="edit(gas.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                    (click)="delete(gas.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>
+                            <td class="text-center"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="allProdEqptGas.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="allProdEqptGas.length"
+                    [boundaryLinks]="true" aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

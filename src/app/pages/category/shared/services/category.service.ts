@@ -27,7 +27,7 @@ export class CategoryService {
       category: ""
     },{
       id: 3,
-      name: "Hàng hóa xuất khẩu",
+      name: "Hàng hóa xuất nhập khẩu",
       url: "category/industry-and-trade",
       category: ""
     },{
@@ -43,6 +43,61 @@ export class CategoryService {
     },{
       id: 6,
       name: "Chỉ tiêu công thương",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 7,
+      name: "Dịch vụ xuất nhập khẩu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 8,
+      name: "Hàng hóa, dịch vụ thực hiện bình ổn giá",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 9,
+      name: "Đơn vị tính",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 10,
+      name: "SX/KD LPG/LNG/CNG",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 11,
+      name: "SX/KD hóa chất",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 12,
+      name: "SX/KD rượu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 13,
+      name: "SX/KD phát điện",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 14,
+      name: "SX/KD thực phẩm",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 15,
+      name: "SX/KD xăng dầu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 16,
+      name: "SX/KD thuốc lá",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 17,
+      name: "SX/KD lĩnh vực CT",
       url: "category/industry-and-trade",
       category: ""
     }];

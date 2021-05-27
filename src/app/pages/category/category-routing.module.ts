@@ -35,6 +35,14 @@ const routes: Routes = [
         { path: 'industry-and-trade/4', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/business-admstr-unit-type/business-admstr-unit-type.module').then(m => m.BusinessAdmstrUnitTypeModule) },
         { path: 'industry-and-trade/5', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-sector/ins-trade-sector.module').then(m => m.InsTradeSectorModule) },
         { path: 'industry-and-trade/6', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-target/ins-trade-target.module').then(m => m.InsTradeTargetModule) },
+        { path: 'industry-and-trade/10', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-gas/prod-eqpt-gas.module').then(m => m.ProdEqptGasModule) },
+        { path: 'industry-and-trade/11', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-chemical/prod-eqpt-chemical.module').then(m => m.ProdEqptChemicalModule) },
+        { path: 'industry-and-trade/12', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-wine/prod-eqpt-wine.module').then(m => m.ProdEqptWineModule) },
+        { path: 'industry-and-trade/13', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-electric/prod-eqpt-electric.module').then(m => m.ProdEqptElectricModule) },
+        { path: 'industry-and-trade/14', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-food/prod-eqpt-food.module').then(m => m.ProdEqptFoodModule) },
+        { path: 'industry-and-trade/15', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-petrol/prod-eqpt-petrol.module').then(m => m.ProdEqptPetrolModule) },
+        { path: 'industry-and-trade/16', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-tobacco/prod-eqpt-tobacco.module').then(m => m.ProdEqptTobaccoModule) },
+        { path: 'industry-and-trade/17', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-it/prod-eqpt-it.module').then(m => m.ProdEqptITModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

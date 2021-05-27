@@ -9,27 +9,29 @@
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-category" | translate}}</a></li>
             <li *ngIf="isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-shared_category_title" | translate}}</li>
             <li *ngIf="!isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">{{"category-iat_category_title" | translate}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{categoryTitle | translate}}</li>
           </ol>
         </nav>
     </div>
     <div class="row">
         <div class="col-xl-2 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card">
             <perfect-scrollbar style="max-height: calc(100vh - 100px);" [config]="scrollbarConfig">
-                <div class="card" >
+                <div class="card">
                     <div class="card-body">
                         <collapse-list [id]="'sharedCategoryId'" [listName]="'category-shared_category_title'" [isCollapse]="isCollapseSharedCategory" [listData]="sharedCategoryMenu"></collapse-list>
                         <collapse-list [id]="'iatCategoryId'" [listName]="'category-iat_category_title'" [isCollapse]="isCollapseIatCategory" [listData]="iatCategoryMenu"></collapse-list>
                     </div>
-                </div> 
-            </perfect-scrollbar>
-        </div>  
-        <div class="col-xl-10 col-lg-9 col-md-8 col-xs-6 col-12 stretch-card pl-2">
-            <div class="card" >
-                <div class="card-body">
-                    <router-outlet></router-outlet>
                 </div>
-            </div> 
-        </div>  
+            </perfect-scrollbar>
+        </div>
+        <div class="col-xl-10 col-lg-9 col-md-8 col-xs-6 col-12 stretch-card pl-2">
+            <perfect-scrollbar style="max-height: calc(100vh - 100px);" [config]="scrollbarConfig">
+                <div class="card" >
+                    <div class="card-body">
+                        <router-outlet></router-outlet>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
     </div>
 </div>
-
