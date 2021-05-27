@@ -46,7 +46,7 @@
                                     <td *ngIf="checkAvatarUrl(user.avatarUrl)"><img src="{{user.avatarUrl}}" class="rounded-circle" alt="" width="30" height="30"></td>
                                     <td *ngIf="!checkAvatarUrl(user.avatarUrl)"><span class="avatar-title bg-primary">{{user.lastName.charAt(0)}}</span></td>
                                     <td>
-                                        <p class="mb-1 font-weight-bold">{{user.firstName}} {{user.lastName}}</p>
+                                        <p class="mb-1 font-weight-600">{{user.firstName}} {{user.lastName}}</p>
                                         <p *ngIf="user.position" class="position text-muted mb-1">{{user.position.name}}</p>
                                         <p *ngIf="!user.position" class="position text-muted font-italic mb-1">{{'user-position_unknow' | translate}}</p>
                                     </td>

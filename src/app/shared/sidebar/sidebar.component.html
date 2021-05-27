@@ -44,7 +44,7 @@
                     </a>
                 </div>   
             </li>
-            <perfect-scrollbar [hidden]="isCollapsedSidebar" class="scrollView scrollbar-config" [config]="scrollbarConfig">
+            <perfect-scrollbar [hidden]="isCollapsedSidebar" style="height: calc(100vh - 155px);" [config]="scrollbarConfigSidebar">
                 <div *ngFor="let data of showMenuData">
                     <div *ngIf="data.child.length == 0">
                         <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">

@@ -161,13 +161,31 @@ table span.pathname{
       border-top: unset;
     }
   }
+
+  .hover-show{
+    display: none;
+  }
+  
+  td:hover + .hover-show{
+    display: block;
+  }
+  
+  tr:hover .hover-show {
+    display: inline;
+  }
+  
+  tr.active-row {
+    background-color: #51b0f8;
+    color: white;
+  }
 }
 
 .card {
 
   // min-height: calc(95% - 1rem);
   &.full-height {
-    height: calc(100vh - 7rem);
+    min-height: calc(100vh - 7rem);
+    height: 100%!important;
   }
 
   .card-body{

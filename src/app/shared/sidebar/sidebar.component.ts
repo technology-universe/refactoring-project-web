@@ -22,7 +22,7 @@ export class SidebarComponent implements OnInit {
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean;
   userLastname: string = "U";
@@ -236,8 +236,8 @@ export class SidebarComponent implements OnInit {
           }
         ]
       }, {
-        name: "Chia sẻ dữ liệu", //"sidebar-menu-share",
-        routerLink: "/share-data",
+        name: "Chia sẻ dữ liệu", //"sidebar-menu-data_sharing",
+        routerLink: "/data-sharing",
         icon: "mdi-share-variant",
         isExpand: false,
         isAdmin: false,

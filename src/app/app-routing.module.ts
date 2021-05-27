@@ -12,6 +12,7 @@ const routes: Routes = [
   { path: 'system-management', canLoad:[AdminGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
   { path: 'statistic', canLoad:[AuthGuard], loadChildren: () => import('./pages/statistic/statistic.module').then(m => m.StatisticModule) },
+  { path: 'data-sharing', canLoad:[AuthGuard], loadChildren: () => import('./pages/data-sharing/data-sharing.module').then(m => m.DataSharingModule) },
   { path: '**', redirectTo: 'error'},
 ];
 
