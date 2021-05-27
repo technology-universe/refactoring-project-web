@@ -6,7 +6,7 @@
       border-color: $border-color;
       color: color(black);
       font-size: .875rem;
-      border-radius: 50%;
+      border-radius: 25px;
       border: none;
       @include transition-duration(0.3s);
       &:focus{

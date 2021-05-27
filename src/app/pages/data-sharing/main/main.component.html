@@ -10,4 +10,103 @@
           </ol>
         </nav>
     </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+            <div class="card full-height">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <span>{{'data_sharing-layer_list' | translate}}</span>
+                        </div> 
+                        <div class="mb-2">
+                            <searchbox [id]='"ll_searchId"' [value]="ll_searchKey" (onSearch)="ll_search($event)"></searchbox>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-hover">
+                                <tbody *ngIf="showingLayers.length > 0">
+                                    <tr *ngFor="let layer of showingLayers" 
+                                        [ngClass]="{ 'active-row' : selectedLayerId === layer.id}" 
+                                        style="cursor: pointer;" 
+                                        (click)="ll_onSelect(layer)">
+                                        
+                                        <td style="height: 45px;">
+                                            <img src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt=""> 
+                                            {{layer.name}}
+                                        </td>                                     
+                                    </tr>
+                                </tbody> 
+                            </table>
+                            <div class="mt-2" *ngIf="showingLayers.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" *ngIf="allLayers.length">
+                    <ngb-pagination 
+                        [(page)]="ll_page" (pageChange)="ll_changePage($event)"
+                        [pageSize]="pageSize" [collectionSize]="allLayers.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    </ngb-pagination> 
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12 p-1 stretch-card">
+            <div class="card full-height">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <span>{{'data_sharing-sharing_attributes' | translate}}</span>
+                        </div>
+                        <div class="mb-2">
+                            <searchbox [id]='"la_searchId"' (onSearch)="la_search($event)"></searchbox>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>{{'data_sharing-attributes' | translate}}</th>
+                                        <th class="text-center">{{'global_share' | translate}}</th>
+                                    </tr>
+                                  </thead>
+                                <tbody *ngIf="layerAttributes.length > 0">
+                                    <tr style="height: 45px!important;">
+                                        <td ></td>   
+                                        <td class="text-center">
+                                            <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
+                                            [checked]="true" #la_all_attr 
+                                            (change)="la_onCheckAll(la_all_attr.checked)" name="layerAllAttributesCheckbox">
+                                        </td>                               
+                                    </tr>
+                                    <tr style="height: 45px!important;" *ngFor="let attr of layerAttributes | slice: (la_page-1) * pageSize : la_page * pageSize">
+                                        <td >
+                                            {{attr}} 
+                                        </td>   
+                                        <td class="text-center">
+                                            <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
+                                            [checked]="true" #la_attr 
+                                            (change)="la_onCheck(attr, la_attr.checked)" name="layerAttributesCheckbox">
+                                        </td>                               
+                                    </tr>
+                                </tbody> 
+                            </table>
+                            <div class="mt-2" *ngIf="layerAttributes.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <ngb-pagination [(page)]="la_page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-12 p-1 stretch-card">
+            <div class="card full-height">
+                <div class="card-body">
+                    <data-sharing-maps></data-sharing-maps>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
