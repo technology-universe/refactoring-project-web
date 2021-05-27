@@ -19,12 +19,10 @@ const routes: Routes = [
         { path: 'shared/1', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-unit/administrative-unit.module').then(m => m.AdministrativeUnitModule)},
         { path: 'shared/2', canActivate: [AuthGuard], component: EthnicComponent },
         { path: 'shared/3', canActivate: [AuthGuard], component: ReligionComponent },
-
-        { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
-
         { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
         { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
+        { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
         
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
@@ -35,7 +33,6 @@ const routes: Routes = [
         { path: 'industry-and-trade/4', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/business-admstr-unit-type/business-admstr-unit-type.module').then(m => m.BusinessAdmstrUnitTypeModule) },
         { path: 'industry-and-trade/5', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-sector/ins-trade-sector.module').then(m => m.InsTradeSectorModule) },
         { path: 'industry-and-trade/6', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-target/ins-trade-target.module').then(m => m.InsTradeTargetModule) },
-
         { path: 'industry-and-trade/7', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/exim-service/exim-service.module').then(m => m.ExImServiceModule) },
         { path: 'industry-and-trade/8', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/price-stabilized-good/price-stabilized-good.module').then(m => m.PriceStabilizedGoodModule) },
         { path: 'industry-and-trade/9', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/unit/unit.module').then(m => m.UnitModule) },
