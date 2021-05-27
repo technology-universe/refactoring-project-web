@@ -49,6 +49,7 @@
     "global_update_min": "Sửa",
     "global_create_min": "Thêm",
     "global_delete_min": "Xóa",
+    "global_share": "Chia sẻ",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -250,6 +251,9 @@
     "permission-user_perm_create_fail": "Có lỗi xảy ra trong quá trình lấy thông tin nhóm quyền. Vui lòng tải lại trang và thử lại!",
 
     "data_sharing-title": "Chia sẻ dữ liệu",
+    "data_sharing-layer_list": "Danh sách lớp bản đồ",
+    "data_sharing-sharing_attributes": "Thuộc tính chia sẻ",
+    "data_sharing-attributes": "Thuộc tính",
 
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",
