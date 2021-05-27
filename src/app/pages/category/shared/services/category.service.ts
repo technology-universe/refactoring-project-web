@@ -27,7 +27,7 @@ export class CategoryService {
       category: ""
     },{
       id: 3,
-      name: "Hàng hóa xuất khẩu",
+      name: "Hàng hóa xuất nhập khẩu",
       url: "category/industry-and-trade",
       category: ""
     },{
@@ -43,6 +43,21 @@ export class CategoryService {
     },{
       id: 6,
       name: "Chỉ tiêu công thương",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 7,
+      name: "Dịch vụ xuất nhập khẩu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 8,
+      name: "Hàng hóa, dịch vụ thực hiện bình ổn giá",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 9,
+      name: "Đơn vị tính",
       url: "category/industry-and-trade",
       category: ""
     }];

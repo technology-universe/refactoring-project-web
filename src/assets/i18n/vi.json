@@ -350,9 +350,11 @@
     "category-level-2": "Cấp 2",
     "category-level-3": "Cấp 3",
 
+    "category-ethnic_category_title": "Dân tộc",
     "category-ethnic-name": "Tên dân tộc",
     "category-ethnic-code": "Mã dân tộc",
 
+    "category-religion_category_title": "Tôn giáo",
     "category-religion-name": "Tên tôn giáo",
     "category-religion-code": "Mã tôn giáo",
 
@@ -389,6 +391,7 @@
     "statistic-data-phonenumber":"Số điện thoại",
     "statistic-data-nameEn":"Tên tiếng anh",
 
+    "category-economic-sector_category_title": "Ngành kinh tế",
     "category-economic-sector-name": "Tên ngành kinh tế",
     "category-economic-sector-code": "Mã ngành",
     "category-economic-sector-parentcode": "Mã ngành kinh tế cha",
@@ -399,6 +402,7 @@
     "category-economic-sector-code_require": "Vui lòng nhập vào mã ngành kinh tế",
     "category-economic-sector-name_require": "Vui lòng nhập vào tên ngành kinh tế",
 
+    "category-admstrproced_category_title": "Thủ tục hành chính",
     "category-admstrproced": "Thủ tục hành chính",
     "category-admstrproced-code": "Mã",
     "category-admstrproced-name": "Tên",
@@ -417,18 +421,19 @@
     "sync-date": "Thời gian đồng bộ",
     "hide-show": "Ẩn/Hiện",
 
-    "category-nationality_category_title": "Danh mục quốc tịch",
+    "category-nationality_category_title": "Quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
     "category-nationality-code" : "Mã quốc tịch",
     "category-nationality-code2" : "Mã 2 ký tự",
     "category-nationality-code3" : "Mã 3 ký tự",
     "category-nationality-name" : "Tên quốc gia, quốc tịch",
 
-    "category-gender_category_title": "Danh mục giới tính",
+    "category-gender_category_title": "Giới tính",
     "category-gender-id" : "Id giới tính",
     "category-gender-code" : "Mã giới tính",
     "category-gender-name" : "Tên giới tính",
 
+    "category-document-type_category_title": "Loại văn bản",
     "category-document-type_title-tab-legal": "Quy phạm pháp luật",
     "category-document-type_title-tab-administrative": "Hành chính",
 
@@ -442,11 +447,12 @@
     "category-administrative-document-type-code" : "Mã loại văn bản hành chính",
     "category-administrative-document-type-name" : "Tên loại văn bản hành chính",
 
-    "category-state-agency_title": "Danh mục cơ quan",
+    "category-state-agency_category_title": "Cơ quan",
     "category-state-agency-id" : "Id cơ quan",
     "category-state-agency-code" : "Mã cơ quan",
     "category-state-agency-name" : "Tên cơ quan",
 
+    "category-product-sector_category_title": "Ngành sản phẩm",
     "category-product-sector-name": "Tên ngành",
     "category-product-sector-code": "Mã ngành sản phẩm",
     "category-product-sector-parentcode": "Tên ngành sản phẩm cha",
@@ -457,6 +463,7 @@
     "category-product-sector-code_require": "Vui lòng nhập vào mã ngành sản phẩm",
     "category-product-sector-name_require": "Vui lòng nhập vào tên ngành sản phẩm",
 
+    "category-exim-good_category_title": "Hàng hóa xuất nhập khẩu",
     "category-exim-good-name": "Tên hàng hóa xuất khẩu/nhập khẩu",
     "category-exim-good-code": "Mã hàng hóa",
     "category-exim-good-parentcode": "Mã hàng hóa xuất khẩu/nhập khẩu cha",
@@ -468,6 +475,7 @@
     "category-exim-good-code_require": "Vui lòng nhập vào mã hàng hóa xuất khẩu/nhập khẩu",
     "category-exim-good-name_require": "Vui lòng nhập vào tên hàng hóa xuất khẩu/nhập khẩu",
 
+    "category-business-admstr-unit-type_category_title": "Đơn vị kinh tế, hành chính sự nghiệp",
     "category-business-admstr-unit-type-name": "Tên đơn vị kinh tế, hành chính sự nghiệp",
     "category-business-admstr-unit-type-code": "Mã",
     "category-business-admstr-unit-type-create": "Tạo mới đơn vị kinh tế, hành chính sự nghiệp",
@@ -477,6 +485,7 @@
     "category-business-admstr-unit-type-code_require": "Vui lòng nhập vào mã đơn vị kinh tế, hành chính sự nghiệp",
     "category-business-admstr-unit-type-name_require": "Vui lòng nhập vào tên đơn vị kinh tế, hành chính sự nghiệp",
 
+    "category-ins-trade-sector_category_title": "Lĩnh vực công thương",
     "category-ins-trade-sector-name": "Tên lĩnh vực công thương",
     "category-ins-trade-sector-code": "Mã",
     "category-ins-trade-sector-create": "Tạo mới lĩnh vực công thương",
@@ -486,6 +495,7 @@
     "category-ins-trade-sector-code_require": "Vui lòng nhập vào mã lĩnh vực công thương",
     "category-ins-trade-sector-name_require": "Vui lòng nhập vào tên lĩnh vực công thương",
 
+    "category-ins-trade-target_category_title": "Tên chỉ tiêu công thương",
     "category-ins-trade-target-name": "Tên chỉ tiêu công thương",
     "category-ins-trade-target-code": "Mã chỉ tiêu",
     "category-ins-trade-target-parentcode": "Mã chỉ tiêu công thương cha",
@@ -496,6 +506,7 @@
     "category-ins-trade-target-code_require": "Vui lòng nhập vào mã chỉ tiêu công thương",
     "category-ins-trade-target-name_require": "Vui lòng nhập vào tên chỉ tiêu công thương",
 
+    "category-exim-service_category_title": "Tên dịch vụ xuất nhập khẩu",
     "category-exim-service-name": "Tên dịch vụ xuất nhập khẩu",
     "category-exim-service-code": "Mã dịch vụ",
     "category-exim-service-parentcode": "Mã dịch vụ xuất nhập khẩu cha",
@@ -506,6 +517,7 @@
     "category-exim-service-code_require": "Vui lòng nhập vào mã dịch vụ xuất nhập khẩu",
     "category-exim-service-name_require": "Vui lòng nhập vào tên dịch vụ xuất nhập khẩu",
 
+    "category-price-stabilized-good_category_title": "Hàng hóa, dịch vụ",
     "category-price-stabilized-good-name": "Tên hàng hóa, dịch vụ",
     "category-price-stabilized-good-code": "Mã hàng hóa, dịch vụ",
     "category-price-stabilized-good-create": "Tạo mới hàng hóa, dịch vụ thực hiện bình ổn giá",
@@ -515,6 +527,7 @@
     "category-price-stabilized-good-code_require": "Vui lòng nhập vào mã hàng hóa, dịch vụ thực hiện bình ổn giá",
     "category-price-stabilized-good-name_require": "Vui lòng nhập vào tên hàng hóa, dịch vụ thực hiện bình ổn giá",
 
+    "category-unit_category_title": "Đơn vị tính",
     "category-unit-name": "Tên đơn vị tính",
     "category-unit-code": "Mã đơn vị tính",
     "category-unit-create": "Tạo mới đơn vị tính",
