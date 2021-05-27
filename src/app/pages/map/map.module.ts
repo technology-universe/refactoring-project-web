@@ -7,14 +7,25 @@ import { ReusedModule } from '../../reused/reused.module';
 import { MapRoutingModule } from './map-routing.module';
 import { MainComponent } from './main/main.component';
 import { ArcgisComponent } from './arcgis/arcgis.component';
-import { TextEditorComponent } from './text-editor/text-editor.component';
 import { UpdateLayerComponent } from './arcgis/update-layer/update-layer.component';
 import { SearchLayerComponent } from './arcgis/search-layer/search-layer.component';
 import { ListLayerComponent } from './arcgis/list-layer/list-layer.component';
 import { DynamicMenuDirective } from './shared/directives/dynamic-menu.directive';
 import { ControlMenuComponent } from './arcgis/control-menu/control-menu.component';
+import { SelectboxComponent } from './resued/selectbox/selectbox.component';
+import { ModifyDataComponent } from './arcgis/modify-data/modify-data.component';
 @NgModule({
-  declarations: [MainComponent, ArcgisComponent, TextEditorComponent, UpdateLayerComponent, SearchLayerComponent, ListLayerComponent, DynamicMenuDirective, ControlMenuComponent],
+  declarations: [
+    MainComponent,
+    ArcgisComponent,
+    UpdateLayerComponent, 
+    SearchLayerComponent, 
+    ListLayerComponent, 
+    DynamicMenuDirective, 
+    ControlMenuComponent, 
+    SelectboxComponent, 
+    ModifyDataComponent
+  ],
   imports: [
     CommonModule,
     MapRoutingModule,

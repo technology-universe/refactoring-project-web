@@ -8,7 +8,8 @@ import Draw from '@arcgis/core/views/2d/draw/Draw';
 import esriConfig from '@arcgis/core/config.js';
 import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import { Point, Polygon, Polyline } from "@arcgis/core/geometry";
+import { Point, Polygon, Polyline, SpatialReference } from "@arcgis/core/geometry";
+import { project } from '@arcgis/core/geometry/projection'
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -22,6 +23,10 @@ import { UpdateLayerMenu } from "../shared/models/menu"
 export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#region variable of map
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
+  @ViewChild('layerMenu', { static: true }) private layerMenu: ElementRef;
+  @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
+  @ViewChild('addDataMenu', { static: true }) private addDataMenu: ElementRef;
+  @ViewChild('editDataMenu', { static: true }) private editDataMenu: ElementRef;
   private view: any = null;
   private map: any;
   private genenrateDraw;
@@ -33,7 +38,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#endregion
 
   //#region variable of menu layer
-  @ViewChild('layerMenu', { static: true }) private layerMenu: ElementRef;
   showAll = false
   listLayer = [
     {
@@ -46,7 +50,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       name: "Cụm công nghiệp",
       icon: "assets/icon-layer/cum_cong_nghiep.svg",
       url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      value: "industrial-clusters"
+      value: "industrial-cluster"
     },
     {
       name: "Chợ",
@@ -58,7 +62,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       name: "Cơ sở sản xuất nhỏ lẻ",
       icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
       url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      value: "small-production-facility"
+      value: "mall"
     }
   ]
   listLayerIdShow = {}
@@ -97,7 +101,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#endregion
 
   //#region variable of menu search layer
-  @ViewChild('searchMenu', { static: true }) private searchMenu: ElementRef;
   public flagChangeSearchMenu: boolean = false;
   public searchMenuMethods = {
     "drawPoint": () => {
@@ -111,6 +114,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     "moveTo": (coordinates, zoom) => {
       this.moveTo(coordinates, zoom)
+    },
+    "changeMenu": () => {
+      this.changeShowMenu('edit')
     }
   }
   public searchMenuDatas = {
@@ -119,10 +125,10 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#endregion
 
   //#region add data menu 
-  @ViewChild('addDataMenu', { static: true }) private addDataMenu: ElementRef;
+
   public updateMenuMethods = {
     "draw": () => {
-      this.drawPoint('te')
+      this.drawPoint('add')
     },
     "clear": () => {
       this.clearAllDraw()
@@ -137,6 +143,15 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   public flagChangeAddMenu: boolean = false;
   //#endregion
 
+  //#region edit data menu
+  public flagChangeEditMenu: boolean = true;
+  public editMenuData = {
+    "listLayer": this.listLayer,
+    "id": '',
+    "layer": ''
+  }
+  public editMenuMethod = {}
+  //#endregion
   constructor(private location: Location) {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
@@ -174,7 +189,16 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       map: this.map,
       center: [106.66900634765626, 11.168971058888856], // Longitude, latitude
       zoom: 10,
+      // spatialReference: { wkid: 4756 }
     });
+    this.view.spatialReference = new SpatialReference({ "wkid": 102100 })
+    // this.view.extent = new Extent({
+    //   xmin: -9177882,
+    //   ymin: 4246761,
+    //   xmax: -9176720,
+    //   ymax: 4247967,
+    //   spatialReference: new SpatialReference({wkid:102667})
+    // });
     // this.view.on("click", function(event){
     //   console.log(event.mapPoint.latitude, event.mapPoint.longitude)
     //   const action = draw.create("polyline");
@@ -287,44 +311,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       zoom: zoom
     })
   }
-  //#endregion
 
-  //#region Feature of Menu layer
-  changeShowMenu(id) {
-    this.clearAllDraw();
-    if (this.genenrateDraw) {
-      this.genenrateDraw.reset()
-    }
-    const listMenu = {
-      "layer": (value) => {
-        this.layerMenu.nativeElement.style.display = value;
-      },
-      "search": (value) => {
-        this.searchMenu.nativeElement.style.display = value;
-      },
-      "add": (value) => {
-        if (value === 'block') {
-          this.drawPoint(id);
-          this.flagChangeAddMenu = !this.flagChangeAddMenu;
-        }
-        this.addDataMenu.nativeElement.style.display = value;
-      },
-      // "road": (value) => {
-      //   this.searchRoadMenu.nativeElement.style.display = value
-      // }
-    }
-    if (this.curMenu === "") {
-      this.curMenu = id
-      listMenu[this.curMenu]('block')
-    } else if (this.curMenu === id) {
-      listMenu[id]('none')
-      this.curMenu = ""
-    } else if (id in listMenu) {
-      listMenu[this.curMenu]('none')
-      listMenu[id]('block')
-      this.curMenu = id
-    }
-  }
   changeBasemap(id) {
     this.curBasemap = id
     this.listLayerData['curBaseMap'] = id
@@ -357,8 +344,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     action.on('draw-complete', evt => {
       this.createPointGraphic(evt.coordinates, id);
-      this.updateMenuData["coordinates"] = evt.coordinates;
-      this.flagChangeAddMenu = !this.flagChangeAddMenu;
+      console.log(this.view.spatialReference)
+      if (id === 'add') {
+        this.updateMenuData["coordinates"] = evt.coordinates;
+        this.flagChangeAddMenu = !this.flagChangeAddMenu;
+      }
     })
   }
 
@@ -370,11 +360,20 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       y: coordinates[1],
       spatialReference: this.view.spatialReference
     };
+    // let outSpatialReference = {
+    //   wkid: 54044
+    // };
+    // // projects an array of points
+    // let tes = new Geometry()
+    // let projectedPoints = project(, { wkid: 54044});
+    // projectedPoints.forEach(function(point) {
+    //   console.log(point.x, point.y);
+    // });
     const symb = {
       // type: "picture-marker", // autocasts as SimpleMarkerSymbol
       // url: `../${id}`,
       type: "simple-marker",
-      style: 'square',
+      style: 'circle',
       color: 'red',
       size: '16px',
       // outline: { // autocasts as SimpleLineSymbol
@@ -390,11 +389,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   drawPolygon() {
-    // var draw = new Draw({
-    //   view: this.view
-    // });
-    // this.view.graphics.removeAll()
-    // this.enableCreateArea(draw, this.view);
     this.view.when(() => {
       this.clearAllDraw();
       if (!this.genenrateDraw) {
@@ -456,6 +450,51 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     });
     // Add the drawn graphics to the view
     this.view.graphics.add(graphic);
+  }
+
+  //#endregion
+
+  //#region Feature of Menu layer
+  changeShowMenu(id) {
+    this.clearAllDraw();
+    if (this.genenrateDraw) {
+      this.genenrateDraw.reset()
+    }
+    const listMenu = {
+      "layer": (value) => {
+        this.layerMenu.nativeElement.style.display = value;
+      },
+      "search": (value) => {
+        this.searchMenu.nativeElement.style.display = value;
+      },
+      "add": (value) => {
+        if (value === 'block') {
+          this.drawPoint(id);
+          this.flagChangeAddMenu = !this.flagChangeAddMenu;
+        }
+        this.addDataMenu.nativeElement.style.display = value;
+      },
+      "edit": (value) => {
+        this.editDataMenu.nativeElement.style.display = value
+      }
+    }
+    if (this.curMenu === "") {
+      this.curMenu = id
+      listMenu[this.curMenu]('block')
+    } else if (this.curMenu === id) {
+      listMenu[id]('none')
+      this.curMenu = ""
+    } else if (id in listMenu) {
+      listMenu[this.curMenu]('none')
+      listMenu[id]('block')
+      this.curMenu = id
+    }
+  }
+  getSearchData(event) {
+    this.editMenuData['id'] = event['id'];
+    this.editMenuData['layer'] = event['layer'];
+    this.flagChangeEditMenu = !this.flagChangeEditMenu;
+    // console.log(event)
   }
   //#endregion
 }

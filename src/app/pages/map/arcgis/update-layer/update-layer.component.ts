@@ -24,6 +24,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   public wardDataForm;
   public updateAdvance;
   public importWards: Ward[] = [];
+  public listWardShowTable: Ward[] = [];
   public active: string = "basic";
   public scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false };
   constructor() {
@@ -39,7 +40,6 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   }
 
   ngOnInit(): void {
-
   }
   ngOnChanges(): void {
     if (this.active !== "basic") {
@@ -52,6 +52,16 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   }
   ngAfterContentInit(): void { }
 
+  public getSelectedBasic(event) {
+    this.wardDataForm.patchValue({
+      "layer": event
+    })
+  }
+  public getSelectedAdvance(event) {
+    this.updateAdvance.patchValue({
+      "layer": event
+    })
+  }
   public updateDataOfLayer(action) {
     if (action === "basic") {
       console.log(this.wardDataForm.value)
@@ -111,6 +121,7 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
         }
         return <Ward>obj;
       })
+      this.listWardShowTable = this.importWards.slice((this.page-1)*this.pageSize, this.page*this.pageSize)
     };
     reader.readAsBinaryString(target.files[0]);
   }
@@ -128,6 +139,12 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     const stdArrayString = str.replace(/[\[\]\s]/gi, "").split(',')
     const coordinates = [parseFloat(stdArrayString[0]), parseFloat(stdArrayString[1])]
     this.listMethod['moveTo'](coordinates, 14)
+  }
+  public page: number = 1;
+  public pageSize: number = 5;
+  public changePage($event) {
+    this.page = $event as number;
+    this.listWardShowTable = this.importWards.slice((this.page-1)*this.pageSize, this.page*this.pageSize)
   }
   get wardDataFormComtrol() {
     return this.wardDataForm.controls

@@ -42,6 +42,7 @@ export class MailService {
 
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie("token");
+    console.log(this.token)
   }
   //////////////////////////////////////
   getListMails(searchKey: string){

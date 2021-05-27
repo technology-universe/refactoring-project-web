@@ -29,7 +29,7 @@
                 </div>
                 <div class="card-body" style="padding: 0">
                     <search-layer [flagChange]="flagChangeSearchMenu" [listData]="searchMenuDatas"
-                        [listMethod]="searchMenuMethods"></search-layer>
+                        [listMethod]="searchMenuMethods" (sendData)="getSearchData($event)"></search-layer>
                 </div>
             </div>
         </perfect-scrollbar>
@@ -49,6 +49,24 @@
                     <update-layer [flagChange]="flagChangeAddMenu" [listData]="updateMenuData"
                         [listMethod]="updateMenuMethods">
                     </update-layer>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div #editDataMenu class="menu">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <h4>
+                        <i (click)="changeShowMenu('search')" class="mdi mdi-arrow-left closeMenuButton"
+                            aria-hidden="true"></i>
+                        Chi tiết
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <modify-data [flagChange]="flagChangeEditMenu" [listData]="editMenuData"
+                        [listMethod]="editMenuMethod">
+                    </modify-data>
                 </div>
             </div>
         </perfect-scrollbar>
