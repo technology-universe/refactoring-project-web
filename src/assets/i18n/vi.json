@@ -420,6 +420,8 @@
     "delete-success": "Xóa thành công",
     "sync-date": "Thời gian đồng bộ",
     "hide-show": "Ẩn/Hiện",
+    "show": "Hiện",
+    "hide": "Ẩn",
 
     "category-nationality_category_title": "Quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
