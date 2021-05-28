@@ -60,6 +60,46 @@ export class CategoryService {
       name: "Đơn vị tính",
       url: "category/industry-and-trade",
       category: ""
+    },{
+      id: 10,
+      name: "Thiết bị SX/KD LPG/LNG/CNG",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 11,
+      name: "Thiết bị SX/KD hóa chất",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 12,
+      name: "Thiết bị SX/KD rượu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 13,
+      name: "Thiết bị SX/KD phát điện",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 14,
+      name: "Thiết bị SX/KD thực phẩm",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 15,
+      name: "Thiết bị SX/KD xăng dầu",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 16,
+      name: "Thiết bị SX/KD thuốc lá",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 17,
+      name: "Thiết bị SX/KD lĩnh vực CT",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{

@@ -203,7 +203,18 @@ export class SidebarComponent implements OnInit {
         icon: "mdi-chart-line",
         isExpand: false,
         isAdmin: false,
-        child: []
+        child: [{
+          name: "Dữ liệu",
+          routerLink: "/statistic/data",
+        },
+        {
+          name: "Hồ sơ - Giấy phép",
+          routerLink: "/statistic/profile-license",
+        },
+        {
+          name: "Mẫu báo cáo",
+          routerLink: "/statistic/sample",
+        }]
       }, {
         name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
         routerLink: "/business-report",

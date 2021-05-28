@@ -36,6 +36,14 @@ const routes: Routes = [
         { path: 'industry-and-trade/7', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/exim-service/exim-service.module').then(m => m.ExImServiceModule) },
         { path: 'industry-and-trade/8', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/price-stabilized-good/price-stabilized-good.module').then(m => m.PriceStabilizedGoodModule) },
         { path: 'industry-and-trade/9', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/unit/unit.module').then(m => m.UnitModule) },
+        { path: 'industry-and-trade/10', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-gas/prod-eqpt-gas.module').then(m => m.ProdEqptGasModule) },
+        { path: 'industry-and-trade/11', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-chemical/prod-eqpt-chemical.module').then(m => m.ProdEqptChemicalModule) },
+        { path: 'industry-and-trade/12', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-wine/prod-eqpt-wine.module').then(m => m.ProdEqptWineModule) },
+        { path: 'industry-and-trade/13', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-electric/prod-eqpt-electric.module').then(m => m.ProdEqptElectricModule) },
+        { path: 'industry-and-trade/14', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-food/prod-eqpt-food.module').then(m => m.ProdEqptFoodModule) },
+        { path: 'industry-and-trade/15', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-petrol/prod-eqpt-petrol.module').then(m => m.ProdEqptPetrolModule) },
+        { path: 'industry-and-trade/16', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-tobacco/prod-eqpt-tobacco.module').then(m => m.ProdEqptTobaccoModule) },
+        { path: 'industry-and-trade/17', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-it/prod-eqpt-it.module').then(m => m.ProdEqptITModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

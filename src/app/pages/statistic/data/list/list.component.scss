@@ -1,0 +1,25 @@
+.hover-show{
+    display: none;
+  }
+  
+  td:hover + .hover-show{
+    display: block;
+  }
+  
+  tr:hover .hover-show {
+    display: inline;
+  }
+  
+  tr.active-row {
+    background-color: #198ae3;
+    color: white;
+  }
+  
+  .btn-action{
+  padding-top: 0;
+  padding-bottom: 0;
+  }
+  .middle-right{
+    justify-content: center; 
+    text-align: right;
+  }  

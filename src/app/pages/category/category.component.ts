@@ -81,6 +81,14 @@ export class CategoryComponent implements OnInit {
       case "/category/industry-and-trade/7": this.categoryTitle = "category-exim-service_category_title"; break;
       case "/category/industry-and-trade/8": this.categoryTitle = "category-price-stabilized-good_category_title"; break;
       case "/category/industry-and-trade/9": this.categoryTitle = "category-unit_category_title"; break;
+      case "/category/industry-and-trade/10": this.categoryTitle = "category-prod-eqpt-gas-title"; break;
+      case "/category/industry-and-trade/11": this.categoryTitle = "category-prod-eqpt-chemical-title"; break;
+      case "/category/industry-and-trade/12": this.categoryTitle = "category-prod-eqpt-wine-title"; break;
+      case "/category/industry-and-trade/13": this.categoryTitle = "category-prod-eqpt-electric-title"; break;
+      case "/category/industry-and-trade/14": this.categoryTitle = "category-prod-eqpt-food-title"; break;
+      case "/category/industry-and-trade/15": this.categoryTitle = "category-prod-eqpt-petrol-title"; break;
+      case "/category/industry-and-trade/16": this.categoryTitle = "category-prod-eqpt-tobacco-title"; break;
+      case "/category/industry-and-trade/17": this.categoryTitle = "category-prod-eqpt-it-title"; break;
     }
   }
 }

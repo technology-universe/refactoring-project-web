@@ -10,7 +10,7 @@ import { jsPdfTable } from '../../shared/sharemodles/font';
 import * as XLSX from 'xlsx';
 
 @Component({
-  selector: 'app-tabs-record',
+  selector: 'stats-tabs-record',
   templateUrl: './tabs-record.component.html',
   styleUrls: ['./tabs-record.component.scss']
 })
@@ -65,7 +65,7 @@ export class TabsRecordComponent implements OnInit {
   }
   getListRecord(searchKey) {
     try {
-      this.reported.getListStatistic(searchKey).subscribe(rs => {
+      this.reported.getListDataStatistic(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         //  bug
         result.code = 0;
