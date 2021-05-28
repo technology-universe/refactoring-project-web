@@ -497,7 +497,7 @@
     "category-ins-trade-sector-code_require": "Vui lòng nhập vào mã lĩnh vực công thương",
     "category-ins-trade-sector-name_require": "Vui lòng nhập vào tên lĩnh vực công thương",
 
-    "category-ins-trade-target_category_title": "Tên chỉ tiêu công thương",
+    "category-ins-trade-target_category_title": "Chỉ tiêu công thương",
     "category-ins-trade-target-name": "Tên chỉ tiêu công thương",
     "category-ins-trade-target-code": "Mã chỉ tiêu",
     "category-ins-trade-target-parentcode": "Mã chỉ tiêu công thương cha",
@@ -508,7 +508,7 @@
     "category-ins-trade-target-code_require": "Vui lòng nhập vào mã chỉ tiêu công thương",
     "category-ins-trade-target-name_require": "Vui lòng nhập vào tên chỉ tiêu công thương",
 
-    "category-exim-service_category_title": "Tên dịch vụ xuất nhập khẩu",
+    "category-exim-service_category_title": "Dịch vụ xuất nhập khẩu",
     "category-exim-service-name": "Tên dịch vụ xuất nhập khẩu",
     "category-exim-service-code": "Mã dịch vụ",
     "category-exim-service-parentcode": "Mã dịch vụ xuất nhập khẩu cha",
@@ -519,7 +519,7 @@
     "category-exim-service-code_require": "Vui lòng nhập vào mã dịch vụ xuất nhập khẩu",
     "category-exim-service-name_require": "Vui lòng nhập vào tên dịch vụ xuất nhập khẩu",
 
-    "category-price-stabilized-good_category_title": "Hàng hóa, dịch vụ",
+    "category-price-stabilized-good_category_title": "Hàng hóa, dịch vụ thực hiện bình ổn giá",
     "category-price-stabilized-good-name": "Tên hàng hóa, dịch vụ",
     "category-price-stabilized-good-code": "Mã hàng hóa, dịch vụ",
     "category-price-stabilized-good-create": "Tạo mới hàng hóa, dịch vụ thực hiện bình ổn giá",

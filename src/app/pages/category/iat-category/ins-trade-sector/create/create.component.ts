@@ -44,7 +44,7 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),    
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl('')
+            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.insTradeSectorId) {
@@ -62,6 +62,10 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
+    }
+
+    get show() {
+        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -84,7 +88,8 @@ export class CreateComponent implements OnInit {
                     this.actionFormGroup.setValue({
                         "id": this.insTradeSectorDetail.id,
                         "code": this.insTradeSectorDetail.code,
-                        "name": this.insTradeSectorDetail.name
+                        "name": this.insTradeSectorDetail.name,
+                        "show": this.insTradeSectorDetail.show
                     });
 
                 } else {
@@ -111,7 +116,8 @@ export class CreateComponent implements OnInit {
             try {
                 const reqObjectData = {
                     "code": data.code,
-                    "name": data.name
+                    "name": data.name,
+                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {

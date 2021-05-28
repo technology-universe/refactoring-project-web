@@ -44,7 +44,8 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),    
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl('')
+            parentCode: new FormControl(''),
+            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.insTradeTargetId) {
@@ -68,6 +69,10 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('parentCode');
     }
 
+    get show() {
+        return this.actionFormGroup.get('show');
+    }
+
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -89,7 +94,8 @@ export class CreateComponent implements OnInit {
                         "id": this.insTradeTargetDetail.id,
                         "code": this.insTradeTargetDetail.code,
                         "name": this.insTradeTargetDetail.name,
-                        "parentCode": this.insTradeTargetDetail.parentCode
+                        "parentCode": this.insTradeTargetDetail.parentCode,
+                        "show": this.insTradeTargetDetail.show
                     });
 
                 } else {
@@ -117,7 +123,8 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
-                    "parentCode": data.parentCode
+                    "parentCode": data.parentCode,
+                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -143,7 +150,7 @@ export class CreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.routerService.navigate(['/category/industry-and-trade/1'], {});
+                        this.routerService.navigate(['/category/industry-and-trade/6'], {});
                     } else {
                         this.toast.error(result.message);
                     }

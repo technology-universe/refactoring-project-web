@@ -44,7 +44,8 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),    
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl('')
+            parentCode: new FormControl(''),
+            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.eximServiceId) {
@@ -72,6 +73,10 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.controls;
     }
 
+    get show() {
+        return this.actionFormGroup.get('show');
+    }
+
     checkUrl() {
         this.activeUrl = this.routerService.url;
         if (this.activeUrl.includes("/create")) this.isCreatePage = true;
@@ -89,7 +94,8 @@ export class CreateComponent implements OnInit {
                         "id": this.eximServiceDetail.id,
                         "code": this.eximServiceDetail.code,
                         "name": this.eximServiceDetail.name,
-                        "parentCode": this.eximServiceDetail.parentCode
+                        "parentCode": this.eximServiceDetail.parentCode,
+                        "show": this.eximServiceDetail.show
                     });
 
                 } else {
@@ -117,7 +123,8 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
-                    "parentCode": data.parentCode
+                    "parentCode": data.parentCode,
+                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {

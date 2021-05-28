@@ -175,8 +175,8 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteModal.close()
-        window.location.reload()
+        this.deleteModal.close();
+        this.loadNodes();
     }
 
 }
