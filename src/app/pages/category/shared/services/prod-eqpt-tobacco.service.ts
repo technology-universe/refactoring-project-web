@@ -9,8 +9,7 @@ import { ProdEqptTobaccoModel } from '../models/pro-eqpt-tobacco.model';
     providedIn: 'root'
 })
 export class ProdEqptTobaccoService {
-    apiUrl = environment.MAIN_API_URL
-    // apiUrl = environment.MAIN_API_URL_LOCAL;
+    apiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
     constructor(private http: HttpClient) {
