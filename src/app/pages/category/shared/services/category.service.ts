@@ -62,42 +62,42 @@ export class CategoryService {
       category: ""
     },{
       id: 10,
-      name: "SX/KD LPG/LNG/CNG",
+      name: "Thiết bị SX/KD LPG/LNG/CNG",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 11,
-      name: "SX/KD hóa chất",
+      name: "Thiết bị SX/KD hóa chất",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 12,
-      name: "SX/KD rượu",
+      name: "Thiết bị SX/KD rượu",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 13,
-      name: "SX/KD phát điện",
+      name: "Thiết bị SX/KD phát điện",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 14,
-      name: "SX/KD thực phẩm",
+      name: "Thiết bị SX/KD thực phẩm",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 15,
-      name: "SX/KD xăng dầu",
+      name: "Thiết bị SX/KD xăng dầu",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 16,
-      name: "SX/KD thuốc lá",
+      name: "Thiết bị SX/KD thuốc lá",
       url: "category/industry-and-trade",
       category: ""
     },{
       id: 17,
-      name: "SX/KD lĩnh vực CT",
+      name: "Thiết bị SX/KD lĩnh vực CT",
       url: "category/industry-and-trade",
       category: ""
     }];

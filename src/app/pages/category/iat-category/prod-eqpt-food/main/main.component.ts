@@ -80,6 +80,7 @@ export class MainComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
               this.toast.success(this.translate.instant("delete-success"));
+              this.searchData(this.sortBy, this.sortOrder, this.searchKey)
           } else {
               this.toast.error(result.message);
           }
@@ -91,7 +92,6 @@ export class MainComponent implements OnInit {
   }
 
   this.deleteModal.close()
-  window.location.reload()
   }
 
 }
