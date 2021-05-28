@@ -42,6 +42,7 @@ export class CreateComponent implements OnInit {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
+            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.prodEqptITId) {
@@ -55,6 +56,10 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
+    }
+
+    get show() {
+        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -76,7 +81,8 @@ export class CreateComponent implements OnInit {
 
                     this.actionFormGroup.setValue({
                         "id": this.prodEqptITDetail.id,
-                        "name": this.prodEqptITDetail.name
+                        "name": this.prodEqptITDetail.name,
+                        "show": this.prodEqptITDetail.show
                     });
 
                 } else {
@@ -102,7 +108,8 @@ export class CreateComponent implements OnInit {
             // Tạo mới
             try {
                 const reqObjectData = {
-                    "name": data.name
+                    "name": data.name,
+                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
