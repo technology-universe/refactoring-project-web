@@ -1,73 +1,121 @@
 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
     <ngb-tab id="attr">
         <ng-template ngbTabTitle>
-            Thuộc tính
+            {{'map-search-attr' | translate}}
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent class="tab-content">
-            <div class="form-group optionbox">
+            <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"> -->
+            <!-- <div class="form-group optionbox">
                 <select class="form-control custom-select">
                     <option value="">-- Chọn lớp dữ liệu --</option>
                     <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
                 </select>
-            </div>
-            <searchbox [id]='"search-object-layer"'></searchbox>
+            </div> -->
+            <map-selectbox [listData]="listData['listLayer']" (selectedItem)="getFormTabAttr($event)"
+                [defaultValue]="layerTabAttr.value"></map-selectbox>
+            <searchbox [id]='"search-object-layer"' (onSearch)="getSearchQuery($event)"></searchbox>
             <div class="d-flex justify-content-end" style="margin-top: 1em;">
                 <div>
-                    <button class="btn btn-info" (click)="exportToFile('test', 'result-search-layer')"><i class="fa fa-download customIcon"></i></button>
-                </div>
+                    <button class="btn btn-info" (click)="exportToFile('test', 'result-search-layer')"
+                        [disabled]="layerTabAttr.invalid"><i class="fa fa-download customIcon"></i></button>
+                </div>  
                 <div>
-                    <button class="btn btn-primary"><i class="fa fa-search customIcon"></i></button>
+                    <button class="btn btn-primary" [disabled]="layerTabAttr.invalid" (click)="search()"><i
+                            class="fa fa-search customIcon"></i></button>
                 </div>
             </div>
-            <div class="table-responsive" style="margin-top: 2em;">
+            <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
                 <table id="result-search-layer" class="table table-hover fixed-width">
+                    <!-- <table id="result-search-layer"> -->
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>{{'global_name' | translate}}</th>
-                            <th>{{'log_system-layer' | translate}}</th>
-                            <th>Tọa độ</th>
+                            <th>{{'map-name' | translate}}</th>
+                            <th>{{'map-address' | translate}}</th>
                             <th>{{'log_system-last_update' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let item of temData" style="cursor: pointer;" (click)="moveToPoint(item['id'])">
-                            <td>{{item['id']}}</td>
-                            <td>{{item['label']}}</td>
-                            <td>{{item['layer']}}</td>
-                            <td>{{item['coordinate']}}</td>
-                            <td>{{item['lastUpdate']}}</td>
+                        <tr *ngFor="let item of listResultSearchAttr" style="cursor: pointer;"
+                            (click)="editData(item['id'])" style="height: 45px;">
+                            <td>{{item['order']}}</td>
+                            <td>{{item['name']}}</td>
+                            <td>{{item['address']}}</td>
+                            <td>{{item['updatedAt']}}</td>
                         </tr>
                     </tbody>
                 </table>
-                <div *ngIf="temData.length == 0" class="mt-2">
+                <div *ngIf="listResultSearchAttr.length == 0" class="mt-2">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
+            </perfect-scrollbar>
+            <div *ngIf="totalResultSearch">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalResultSearch" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="area">
         <ng-template ngbTabTitle>
-            Không gian
+            {{'map-search-area' | translate}}
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <div class="form-group optionbox">
+            <!-- <div class="form-group optionbox">
                 <select class="form-control custom-select">
                     <option value="">-- Chọn lớp dữ liệu --</option>
                     <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
                 </select>
-            </div>
+            </div> -->
+            <label>{{'map-notify-search-area' | translate}}</label>
+            <map-selectbox [listData]="listData['listLayer']" (selectedItem)="getFormTabArea($event)"
+                [defaultValue]="layerTabArea.value">
+            </map-selectbox>
             <div class="d-flex justify-content-end">
                 <div>
-                    <button class="btn btn-info" (click)="listMethod['drawPoint']()"><i
-                            class="mdi mdi-map-marker-outline customIcon"></i></button>
+                    <button class="btn btn-info" (click)="listMethod['drawPoint']()"
+                        [disabled]="layerTabArea.invalid"><i class="mdi mdi-map-marker-outline customIcon"></i></button>
                 </div>
                 <div>
-                    <button class="btn btn-primary" (click)="listMethod['drawPolygon']()"><i
-                            class="mdi mdi-shape-polygon-plus customIcon"></i></button>
+                    <button class="btn btn-primary" (click)="listMethod['drawPolygon']()"
+                        [disabled]="layerTabArea.invalid"><i class="mdi mdi-shape-polygon-plus customIcon"></i></button>
                 </div>
+            </div>
+            <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
+                <table id="result-search-layer" class="table table-hover fixed-width">
+                    <!-- <table id="result-search-layer"> -->
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{{'map-lable' | translate}}</th>
+                            <th>{{'map-coordinates' | translate}}</th>
+                            <th>{{'log_system-last_update' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of listResultSearchAttr" style="cursor: pointer;"
+                            (click)="editData(item['id'])" style="height: 45px;">
+                            <td>{{item['id']}}</td>
+                            <td>{{item['lable']}}</td>
+                            <td>{{item['coordinates']}}</td>
+                            <td>{{item['lastUpdate']}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div *ngIf="listResultSearchAttr.length == 0" class="mt-2">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </perfect-scrollbar>
+            <div *ngIf="allResultSearchAttr.length">
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="allResultSearchAttr.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
         </ng-template>
     </ngb-tab>

@@ -1,12 +1,12 @@
 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)" class="nav-fill">
     <ngb-tab id="basic">
         <ng-template ngbTabTitle>
-            Cơ bản
+            {{'map-basic-tab' | translate}}
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
             <form [formGroup]="wardDataForm">
-                <div class="form-group optionbox">
+                <!-- <div class="form-group optionbox">
                     <select class="form-control custom-select" formControlName="layer" name="layer">
                         <option value="">-- Chọn lớp dữ liệu --</option>
                         <option value="{{item.value}}" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
@@ -14,37 +14,39 @@
                     <div *ngIf="wardDataFormComtrol.layer.invalid && (wardDataFormComtrol.layer.dirty || wardDataFormComtrol.layer.touched)"
                         class="error-status">
                         <div *ngIf="wardDataFormComtrol.layer.errors.required">
-                            Vui lòng chọn lớp dữ liệu
+                            {{'map-request' | translate}}
                         </div>
                     </div>
-                </div>
+                </div> -->
+                <map-selectbox [listData]="listData['listLayer']" (selectedItem)="getSelectedBasic($event)" [defaultValue]="wardDataFormComtrol.layer.value"></map-selectbox>
+                <label style="color: green;">{{'map-notify-coordinate' | translate}}</label>
                 <div class="form-group">
-                    <label for="longtitude">Kinh độ</label>
+                    <label for="longtitude">{{'map-long' | translate}}</label>
                     <input type="text" class="form-control" id="longitude" formControlName="lon">
                     <div *ngIf="wardDataFormComtrol.lon.invalid && (wardDataFormComtrol.lon.dirty || wardDataFormComtrol.lon.touched)"
                         class="error-status">
                         <div *ngIf="wardDataFormComtrol.lon.errors.required">
-                            Vui điền kinh độ của điểm dữ liệu
+                            {{'map-request' | translate}}
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="latitude">Vĩ độ</label>
+                    <label for="latitude">{{'map-lat' | translate}}</label>
                     <input type="text" class="form-control" id="latitude" formControlName="lat">
                     <div *ngIf="wardDataFormComtrol.lat.invalid && (wardDataFormComtrol.lat.dirty || wardDataFormComtrol.lat.touched)"
                         class="error-status">
                         <div *ngIf="wardDataFormComtrol.lat.errors.required">
-                            Vui điền vĩ độ của điểm dữ liệu
+                            {{'map-request' | translate}}
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="labelAdress">Nhãn</label>
+                    <label for="labelAdress">{{'map-lable' | translate}}</label>
                     <input type="text" class="form-control" id="labelAdress" formControlName="label">
                     <div *ngIf="wardDataFormComtrol.label.invalid && (wardDataFormComtrol.label.dirty || wardDataFormComtrol.label.touched)"
                         class="error-status">
                         <div *ngIf="wardDataFormComtrol.label.errors.required">
-                            Vui điền nhãn của điểm dữ liệu
+                            {{'map-request' | translate}}
                         </div>
                     </div>
                 </div>
@@ -73,11 +75,11 @@
                 </div> -->
                 <div class="d-flex flex-row-reverse">
                     <div class="p2">
-                        <button type="submit" class="btn btn-dark" (click)="cancelUpdate()">Cancel</button>
+                        <button type="submit" class="btn btn-dark" (click)="cancelUpdate()">{{'map-cancel' | translate}}</button>
                     </div>
                     <div class="p2">
                         <button #submitButton type="submit" class="btn btn-primary" (click)="updateDataOfLayer('basic')"
-                            [disabled]="wardDataForm.invalid">Submit</button>
+                            [disabled]="wardDataForm.invalid">{{'map-add' | translate}}</button>
                     </div>
                 </div>
             </form>
@@ -85,11 +87,11 @@
     </ngb-tab>
     <ngb-tab id="advance">
         <ng-template ngbTabTitle>
-            Nâng cao
+            {{'map-advance-tab' | translate}}
             <i class="mdi mdi-sync text-primary ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <form [formGroup]="updateAdvance" class="form-group optionbox">
+            <!-- <form [formGroup]="updateAdvance" class="form-group optionbox">
                 <select formControlName="layer" class="form-control custom-select">
                     <option value="">-- Chọn lớp dữ liệu --</option>
                     <option value="{{item.value}}" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
@@ -97,11 +99,12 @@
                 <div *ngIf="updateAdvanceControl.layer.invalid && (updateAdvanceControl.layer.dirty || updateAdvanceControl.layer.touched)"
                     class="error-status">
                     <div *ngIf="updateAdvanceControl.layer.errors.required">
-                        Vui lòng chọn lớp dữ liệu
+                        {{'map-request' | translate}}
                     </div>
                 </div>
-            </form>
-            <label>Thêm mới hàng loạt</label>
+            </form> -->
+            <map-selectbox [listData]="listData['listLayer']" (selectedItem)="getSelectedAdvance($event)" [defaultValue]="updateAdvanceControl.layer.value"></map-selectbox>
+            <label>{{'map-update-list' | translate}}</label>
             <div class="input-group mb-3">
                 <div class="custom-file">
                     <input type="file" class="custom-file-input" id="csv-file" (change)="getDataFileExcel($event)">
@@ -109,21 +112,23 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end" style="margin-top: 1em;">
-                <button class="btn btn-info" (click)="exportAsExcelFile()"><i class="fa fa-download customIcon"></i>Tải
-                    file mẫu</button>
+                <button class="btn btn-info" (click)="exportAsExcelFile()"><i class="fa fa-download customIcon"></i>
+                    {{'map-file' | translate}}</button>
             </div>
-            <div class="table-responsive" style="margin-top: 2em;">
+            <!-- <div class="table-responsive" style="margin-top: 2em;"> -->
+            <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
                 <table class="table table-hover fixed-width">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>{{'global_name' | translate}}</th>
-                            <th>Tọa độ</th>
+                            <th>{{'map-lable' | translate}}</th>
+                            <th>{{'map-coordinates' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let item of importWards" style="cursor: pointer;"
-                            (click)="moveToPoint(item['coordinate'])">
+                        <tr *ngFor="let item of listWardShowTable" style="cursor: pointer;"
+                            (click)="moveToPoint(item['coordinate'])"
+                            style="height: 45px;">
                             <td>+</td>
                             <td>{{item['label']}}</td>
                             <td>{{item['coordinate']}}</td>
@@ -133,16 +138,24 @@
                 <div *ngIf="importWards.length == 0" class="mt-2">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
+            </perfect-scrollbar>
+            <div *ngIf="importWards.length">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="importWards.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
             <div class="d-flex justify-content-end" style="margin-top: 1em;">
                 <!-- <div>
                     <button class="btn btn-info"><i class="fa fa-download customIcon"></i>Tải file mẫu</button>
                 </div> -->
                 <div>
-                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer('advance')" [disabled]="updateAdvance.invalid">Update</button>
+                    <button type="submit" class="btn btn-primary" (click)="updateDataOfLayer('advance')"
+                        [disabled]="updateAdvance.invalid">{{'map-add' | translate}}</button>
                 </div>
                 <div>
-                    <button class="btn btn-dark" [disabled]="updateAdvance.invalid">Remove</button>
+                    <button class="btn btn-dark" [disabled]="updateAdvance.invalid">{{'map-remove' | translate}}</button>
                 </div>
             </div>
         </ng-template>
