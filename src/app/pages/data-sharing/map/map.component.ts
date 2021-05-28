@@ -54,6 +54,7 @@ export class MapComponent implements AfterViewInit {
 
   loadMapData(data){
     if (data) {
+      this._view.graphics.removeAll();
       for (let item of data){
         if (item.shape.type === "Point"){
           let point = new Point( {
