@@ -12,7 +12,7 @@ export const MapDefaultConfig = {
         centerLat: 11.168971058888856,
         centerLon: 106.66900634765626,
         zoomLevel: 10,
-        basemapId: BasemapId.streets,
+        basemapId: BasemapId.topo,
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,
@@ -22,5 +22,6 @@ export const MapDefaultConfig = {
                 position: WidgetPosition.topRight,
             },
         },
+        wkid: 102100
     },
 }
