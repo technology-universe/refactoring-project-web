@@ -44,6 +44,8 @@ const routes: Routes = [
         { path: 'industry-and-trade/15', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-petrol/prod-eqpt-petrol.module').then(m => m.ProdEqptPetrolModule) },
         { path: 'industry-and-trade/16', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-tobacco/prod-eqpt-tobacco.module').then(m => m.ProdEqptTobaccoModule) },
         { path: 'industry-and-trade/17', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-it/prod-eqpt-it.module').then(m => m.ProdEqptITModule) },
+        { path: 'industry-and-trade/18', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/fresh-food/fresh-food.module').then(m => m.FreshFoodModule) },
+        { path: 'industry-and-trade/19', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-quality/product-quality.module').then(m => m.ProductQualityModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

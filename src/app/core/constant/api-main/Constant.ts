@@ -213,4 +213,21 @@ export const Constant = {
     PRODEQPTIT_CREATE: "ProdEqptIT",
     PRODEQPTIT_UPDATE: "ProdEqptIT/{id}",
     PRODEQPTIT_DELETE: "ProdEqptIT/{id}",
+
+    // FRESH FOOD
+    FRESHFOOD_LIST: 'FreshFood',
+    FRESHFOOD_SEARCH: "FreshFood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    FRESHFOOD_DETAIL: 'FreshFood/{id}',
+    FRESHFOOD_CREATE: "FreshFood",
+    FRESHFOOD_UPDATE: "FreshFood/{id}",
+    FRESHFOOD_DELETE: "FreshFood/{id}",
+
+    // PRODUCT QUALITY
+    PRODUCT_QUALITY_LIST: 'ProductQuality',
+    PRODUCT_QUALITY_SEARCH: "ProductQuality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODUCT_QUALITY_DETAIL: 'ProductQuality/{id}',
+    PRODUCT_QUALITY_CREATE: "ProductQuality",
+    PRODUCT_QUALITY_UPDATE: "ProductQuality/{id}",
+    PRODUCT_QUALITY_DELETE: "ProductQuality/{id}",
+
 }

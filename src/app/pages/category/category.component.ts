@@ -89,6 +89,8 @@ export class CategoryComponent implements OnInit {
       case "/category/industry-and-trade/15": this.categoryTitle = "category-prod-eqpt-petrol-title"; break;
       case "/category/industry-and-trade/16": this.categoryTitle = "category-prod-eqpt-tobacco-title"; break;
       case "/category/industry-and-trade/17": this.categoryTitle = "category-prod-eqpt-it-title"; break;
+      case "/category/industry-and-trade/18": this.categoryTitle = "category-fresh-food-title"; break;
+      case "/category/industry-and-trade/19": this.categoryTitle = "category-product-quality-title"; break;
     }
   }
 }

@@ -446,13 +446,13 @@
 
     "category-legal-document-type_title": "Danh mục loại văn bản quy phạm pháp luật",
     "category-legal-document-type-id" : "Id loại văn bản quy phạm pháp luật",
-    "category-legal-document-type-code" : "Mã loại văn bản quy phạm pháp luật",
-    "category-legal-document-type-name" : "Tên loại văn bản quy phạm pháp luật",
+    "category-legal-document-type-code" : "Mã",
+    "category-legal-document-type-name" : "Tên",
 
     "category-administrative-document-type_title": "Danh mục loại văn bản hành chính",
     "category-administrative-document-type-id" : "Id loại văn bản hành chính",
-    "category-administrative-document-type-code" : "Mã loại văn bản hành chính",
-    "category-administrative-document-type-name" : "Tên loại văn bản hành chính",
+    "category-administrative-document-type-code" : "Mã",
+    "category-administrative-document-type-name" : "Tên",
 
     "category-state-agency_category_title": "Cơ quan",
     "category-state-agency-id" : "Id cơ quan",
@@ -614,5 +614,30 @@
     "category-prod-eqpt-it-update": "Cập nhật trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
     "category-prod-eqpt-it-confirmdelete_title": "Chắc chắn xóa trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương?",
     "category-prod-eqpt-it-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
-    "category-prod-eqpt-it_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương"
+    "category-prod-eqpt-it_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
+
+    "category-fresh-food-title": "Thực phẩm tươi sống",
+    "category-fresh-food-name": "Tên thực phẩm tươi sống",
+    "category-fresh-food-code": "Mã thực phẩm tươi sống",
+    "category-fresh-food-code_label": "Mã",
+    "category-fresh-food-name_label": "Tên",
+    "category-fresh-food-create": "Tạo mới thực phẩm tươi sống",
+    "category-fresh-food-update": "Cập nhật thực phẩm tươi sống",
+    "category-fresh-food-confirmdelete_title": "Chắc chắn xóa thực phẩm tươi sống?",
+    "category-fresh-food-confirmdelete_subtitle": "Sau khi xóa thành công, thực phẩm tươi sống này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-fresh-food_name_require": "Vui lòng nhập tên thực phẩm tươi sống",
+    "category-fresh-food_code_require": "Vui lòng nhập mã thực phẩm tươi sống",
+
+    "category-product-quality-title": "Chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality-name": "Tên chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality-code": "Mã chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality-code_label": "Mã",
+    "category-product-quality-name_label": "Tên",
+    "category-product-quality-create": "Tạo mới chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality-update": "Cập nhật chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality-confirmdelete_title": "Chắc chắn xóa chất lượng sản phẩm hàng hóa thuộc ngành công thương?",
+    "category-product-quality-confirmdelete_subtitle": "Sau khi xóa thành công, chất lượng sản phẩm hàng hóa thuộc ngành công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-product-quality_name_require": "Vui lòng nhập tên chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality_code_require": "Vui lòng nhập mã chất lượng sản phẩm hàng hóa thuộc ngành công thương"
+
 }
