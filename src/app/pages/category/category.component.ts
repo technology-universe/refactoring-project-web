@@ -59,7 +59,7 @@ export class CategoryComponent implements OnInit {
 
   breadcrumb(){
     switch(this.activeUrl){
-      case "/category/shared/1": this.categoryTitle = "category-business-admstr-unit-type_category_title"; break;
+      case "/category/shared/1": this.categoryTitle = "category-administrative-unit"; break;
       case "/category/shared/2": this.categoryTitle = "category-ethnic_category_title"; break;
       case "/category/shared/3": this.categoryTitle = "category-religion_category_title"; break;
       case "/category/shared/4": this.categoryTitle = "category-gender_category_title"; break;
