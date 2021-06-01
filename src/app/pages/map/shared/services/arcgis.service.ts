@@ -25,73 +25,8 @@ export class ArcgisService {
   private token: string;
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
+    console.log(this.token)
   }
-
-  private listSearchDataLayer: ResultSearch[] = [
-    {
-      "id": 0,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.76900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 1,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.66900634765626, 11.108971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 2,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 3,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 4,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 5,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 6,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 7,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 8,
-      "lable": "test",
-      "layer": "test",
-      "coordinates": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    }
-  ]
 
   public getAllDataLayer(sortOrder: string, sortBy: string, searchKey: string = "", layer: string) {
     const headers = new HttpHeaders({
@@ -158,9 +93,21 @@ export class ArcgisService {
     });
     const hashLayerUrl = {
       "industrial-cluster": `${this.apiURl}/${Constant.GET_INDUSTRIAL_CLUSTER}`,
-      "mall": `${this.apiURl}/${Constant.GET_PAGE_MALL}`,
-      "market": `${this.apiURl}/${Constant.GET_PAGE_MARKET}`
+      "mall": `${this.apiURl}/${Constant.GET_MALL}`,
+      "market": `${this.apiURl}/${Constant.GET_MARKET}`
     };
+    const hashReturn = {
+      "industrial-cluster": () => {
+        return this.http.get<IndustrialCluster>(url, { headers: headers });
+      },
+      "mall": () => {
+        return this.http.get<any>(url, { headers: headers });
+      },
+      "market": () => {
+        return this.http.get<any>(url, { headers: headers });
+      }
+    }
+
     if (!(layer in hashLayerUrl)) return new Observable((observer) => {
       return {
         unsubscribe() { }
@@ -168,19 +115,6 @@ export class ArcgisService {
     });
     const url = hashLayerUrl[layer].replace('{id}', id)
 
-    const hashReturn = {
-      "industrial-cluster": () => {
-        return this.http.get<IndustrialCluster>(url, { headers: headers });
-      },
-      "mall": () => {
-        return this.http.get<PagingMallApi>(url, { headers: headers });
-      },
-      "market": () => {
-        return this.http.get<PagingMarketApi>(url, { headers: headers });
-      }
-    }
-    const test = new MappingApi()
-    test.convert()
     return this.http.get<IndustrialClusterIdApi>(url, { headers: headers });
   }
 
@@ -249,6 +183,9 @@ export class ArcgisService {
           const result = {}
           return result
         }
+        const i18nHash = {}
+        const collectAttr = () => { }
+        const collectSelectList = () => { }
 
         // const result = {
         //   "basic": collectBasic(res.data),
@@ -266,5 +203,94 @@ export class ArcgisService {
       }),
       catchError(() => { throw new Error("Can't get respond!") })
     )
+  }
+
+  public flattenApiGetById(id: string, layer: string): Observable<Object> {
+    return this.getById(id, layer).pipe(
+      map((rs) => {
+        const collectAttr = {}
+        const collectObj = {}
+
+        const processAttr = {}
+        const processObj = {
+          "district": this.convertDistrictForm,
+          "ward": this.convertWardForm,
+          "shape": this.convertShape
+        }
+        for (let key in rs.data) {
+          if (typeof rs.data[key] === "object") {
+            if (key in processObj) collectObj[`${key}`] = processObj[key](rs.data[key]);
+            continue
+          };
+          collectAttr[`${key}`] = {
+            selector: false,
+            value: rs.data[key]
+          }
+        }
+        return {
+          ...collectAttr,
+          ...collectObj
+        }
+      }),
+      catchError((err) => { throw new Error("Can't get respond!") })
+    )
+  }
+
+  public getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.apiURl}/${Constant.GET_LIST_DISTRICT}`
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey)
+
+    return this.http.get<any>(url, { headers: headers })
+  }
+  public getListWard(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.apiURl}/${Constant.GET_LIST_WARD}`
+      .replace('{sortBy}', sortBy)
+      .replace('{sortOrder}', sortOrder)
+      .replace('{searchKey}', searchKey)
+
+    return this.http.get<any>(url, { headers: headers })
+  }
+
+  private convertDistrictForm(data: any): any {
+    if (!data) return {
+      selector: true,
+      value: "",
+      name: ""
+    }
+    return {
+      selector: true,
+      value: data['code'],
+      name: data['name']
+    }
+  }
+  private convertWardForm(data: any): any {
+    if (!data) return {
+      selector: true,
+      value: "",
+      name: ""
+    }
+    return {
+      selector: true,
+      value: data['code'],
+      name: data['name']
+    }
+  }
+  private convertShape(data: object) {
+    const result = data["type"] + `(${data['coordinates'].toString()})`
+    return {
+      selector: false,
+      value: result,
+      // name: data["type"]
+    }
   }
 }

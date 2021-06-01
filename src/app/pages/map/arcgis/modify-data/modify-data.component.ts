@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, OnChanges, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, FormBuilder, Validators } from '@angular/forms'
 
 import { ArcgisService } from '../../shared/services/arcgis.service'
@@ -7,7 +7,7 @@ import { ArcgisService } from '../../shared/services/arcgis.service'
   templateUrl: './modify-data.component.html',
   styleUrls: ['./modify-data.component.scss']
 })
-export class ModifyDataComponent implements OnInit, OnChanges {
+export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
   @Input('flagChange') flagChange: boolean;
   @Input('listData') listData: any;
   @Input('listMethod') listMethod: any;
@@ -16,43 +16,66 @@ export class ModifyDataComponent implements OnInit, OnChanges {
   }
 
   public formDetail: FormGroup = new FormGroup({});
-  public formTemplete: string[] = []
+  public selector = {}
+  public listValueSelect = {}
   ngOnInit(): void {
+    // this.mapService.getListDistrict()
+    //   .subscribe((rs) => {
+    //     console.table(rs.data)
+    //   })
     // this.mapService.getById('f5d7a81d-74ec-4623-7f08-08d919d7ffb9', 'industrial-cluster')
     //   .subscribe(rs => {
-        // for (let key in rs.data) {
-        //   this.formDetail.addControl(`${key}`, new FormControl(rs.data[key]))
-        // }
-        // console.table(this.formDetail.value)
-        // for (let key in rs.data) {
-        //   console.log(rs.data[key])
-        //   this.formDetail.addControl(`${key}`, new FormControl(rs.data[key]))
-        //   // this.formDetail.patchValue({[`${key}`]: rs.data[key]})
-        // }
-      // })
-    this.mapService.getIndustrial('f5d7a81d-74ec-4623-7f08-08d919d7ffb9', 'industrial-cluster')
-      .subscribe(rs => {
-        console.table(rs)
-        for(let key in rs){
-          this.formDetail.addControl(`${key}`, new FormControl(rs[key]))
-        }
-      })
-    this.industrialClusterFormBuilder()
+    // for (let key in rs.data) {
+    //   this.formDetail.addControl(`${key}`, new FormControl(rs.data[key]))
+    // }
+    // console.table(this.formDetail.value)
+    // for (let key in rs.data) {
+    //   console.log(rs.data[key])
+    //   this.formDetail.addControl(`${key}`, new FormControl(rs.data[key]))
+    //   // this.formDetail.patchValue({[`${key}`]: rs.data[key]})
+    // }
+    // })
+    // this.mapService.getIndustrial('f5d7a81d-74ec-4623-7f08-08d919d7ffb9', 'industrial-cluster')
+    // this.mapService.getIndustrial(this.listData['id'], this.listData['layer'])
+    //   .subscribe(rs => {
+    //     console.table(rs)
+    //     for (let key in rs) {
+    //       this.formDetail.addControl(`${key}`, new FormControl(rs[key]))
+    //     }
+    //   })
+    // this.industrialClusterFormBuilder()
   }
   ngOnChanges(): void {
-    // if (this.listData) {
-    //   this.mapService.getById(this.listData['id'], this.listData['layer'])
-    //     .subscribe(rs => {
-    //       console.log(rs.data)
-    //       for (let key in rs.data) {
-    //         this.formDetail.patchValue({
-    //           key: rs.data[key]
-    //         })
-    //       }
-    //     });
-    // }
+    if (this.listData['id'] && this.listData['layer']) {
+      // this.mapService.getIndustrial(this.listData['id'], this.listData['layer'])
+      //   .subscribe(rs => {
+      //     for (let key in this.formDetail.value){
+      //       this.formDetail.removeControl(key)
+      //     }
+      //     for (let key in rs) {
+      //       this.formDetail.addControl(`${key}`, new FormControl(rs[key]))
+      //     }
+      //   })
+      this.mapService.flattenApiGetById(this.listData['id'], this.listData['layer'])
+        .subscribe(rs => {
+          for (let key in this.formDetail.value) {
+            this.formDetail.removeControl(key)
+          }
+          for (let key in rs) {
+            this.formDetail.addControl(`${key}`, new FormControl(rs[key]['value']))
+            this.selector[key] = rs[key]['selector']
+            if (this.selector[key]) {
+              // this.listValueSelect[key] = [{ value: rs[key]['value'], name: rs[key]['name']}]
+              this.loadListOption(key);
+            }
+          }
+        })
+    }
   }
 
+  ngOnDestroy(): void {
+
+  }
   industrialClusterFormBuilder() {
     // this.formDetail = new FormGroup({
     //   'id': new FormControl(''),
@@ -83,21 +106,37 @@ export class ModifyDataComponent implements OnInit, OnChanges {
     //   'waterCosts': new FormControl(''),
     //   'laborCosts': new FormControl('')
     // });
-    this.formTemplete = [
-      'id', 'name', 'createdAt', 'updatedAt', 'status', 'statusUpdAt',
-      'address', 'establishYear', 'functions', 'area', 'geoLocAdvantages',
-      'operationTime', 'fillingRate', 'infrastructure', 'humanResources', 'service',
-      'investAttractSectors', 'landRentPrice', 'factoryRentPrice', 'constructPrice', 'investCosts',
-      'transportCosts', 'contact', 'areaMap', 'electricCosts', 'waterCosts', 'laborCosts'
-    ]
+    // this.formTemplete = [
+    //   'id', 'name', 'createdAt', 'updatedAt', 'status', 'statusUpdAt',
+    //   'address', 'establishYear', 'functions', 'area', 'geoLocAdvantages',
+    //   'operationTime', 'fillingRate', 'infrastructure', 'humanResources', 'service',
+    //   'investAttractSectors', 'landRentPrice', 'factoryRentPrice', 'constructPrice', 'investCosts',
+    //   'transportCosts', 'contact', 'areaMap', 'electricCosts', 'waterCosts', 'laborCosts'
+    // ]
   }
-  mallFormBuilder() {
-    this.formDetail = new FormGroup({
-      'layer': new FormControl('', [Validators.required])
-    });
+  public loadListOption(key) {
+    const hashReturn = {
+      "shape": () => { },
+      "district": () => {
+        this.mapService.getListDistrict().subscribe(rs => {
+          this.listValueSelect[key] = rs.data.map(item => {
+            return { value: item.code, name: item.name }
+          })
+        })
+      },
+      "ward": () => {
+        this.mapService.getListWard().subscribe(rs => {
+          this.listValueSelect[key] = rs.data.map(item => {
+            return { value: item.code, name: item.name }
+          })
+        })
+      }
+    }
+    if (!this.listValueSelect[key]) hashReturn[key]();
   }
-  marketFormBuilder() {
 
+  public getOptionValue(event) {
+    return event
   }
   showCheck() {
     console.log(this.formDetail.value)

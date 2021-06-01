@@ -59,7 +59,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       value: "market"
     },
     {
-      name: "Cơ sở sản xuất nhỏ lẻ",
+      name: "Trung tâm thương mại",
       icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
       url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
       value: "mall"
@@ -494,7 +494,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     this.editMenuData['id'] = event['id'];
     this.editMenuData['layer'] = event['layer'];
     this.flagChangeEditMenu = !this.flagChangeEditMenu;
-    // console.log(event)
   }
   //#endregion
 }

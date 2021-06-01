@@ -1,16 +1,24 @@
 <form [formGroup]="formDetail">
     <!-- <div *ngIf="formDetail.value.length > 0"> -->
-        <div class="form-group" *ngFor="let item of formDetail.value | keyvalue">
+    <div class="form-group" *ngFor="let item of formDetail.value | keyvalue">
+        <div *ngIf="!selector[item.key]">
             <label for="{{item.key}}">{{item.key}}:</label>
             <input id="{{item.key}}" class="form-control" type="text" formControlName="{{item.key}}" placeholder=""
                 value="{{item.value}}">
         </div>
+        <div *ngIf="selector[item.key]">
+            <label for="{{item.key}}" style="color: red;">{{item.key}}:</label>
+            <map-selectbox [listData]="listValueSelect[item.key]" (selectedItem)="getOptionValue($event)"
+                [defaultValue]="item.value"></map-selectbox>
+        </div>
+    </div>
+
     <!-- </div> -->
 </form>
 <!-- <industrial-form></industrial-form> -->
 <div class="d-flex flex-row-reverse">
     <div class="p2">
-        <button type="submit" class="btn btn-danger" (click)="mallFormBuilder()">{{'map-remove' | translate}}</button>
+        <button type="submit" class="btn btn-danger">{{'map-remove' | translate}}</button>
     </div>
     <div class="p2">
         <button #submitButton type="submit" class="btn btn-primary" (click)="showCheck()">{{'map-update' |
