@@ -7,4 +7,5 @@ export class ExImGoodModel {
     syncStatus: string
     syncDate: string
     show: number
+    type: number
 }

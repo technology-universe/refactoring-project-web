@@ -69,13 +69,6 @@ html {
   }
 }
 
-.input-group-prepend .input-group-text {
-  border-color: #ebedf2;
-  padding: 0.4rem;
-  color: #919191;
-  font-size: 1rem;
-}
-
 .main-content {
   padding: 0;
 
@@ -187,6 +180,7 @@ table span.pathname{
     min-height: calc(100vh - 7rem);
     height: 100%!important;
   }
+
 
   .card-body{
     padding: 1rem;
@@ -526,4 +520,32 @@ span.content {
 
 .esri-attribution__powered-by {
   display: none;
+}
+
+// PrimNG Tree
+p-treetable{
+  table{
+    thead{
+      tr{
+        th{
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.9rem !important;
+          font-weight: 600;
+          //padding: 1rem !important;
+        }
+      }
+    }
+    tbody{
+      tr
+      {
+        td{ 
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.875rem !important;
+          font-weight: initial;
+
+          padding: 0.2rem !important;
+        }
+      }
+    }
+  }
 }
