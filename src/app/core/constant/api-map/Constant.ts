@@ -14,5 +14,7 @@ export const Constant = {
     GET_PAGE_MALL: 'Mall/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_PAGE_MARKET: 'Market/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
-    PUT_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}'
+    PUT_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}',
+
+    CREATE_DATA: '{layer}'
 }
