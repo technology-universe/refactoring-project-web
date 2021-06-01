@@ -10,6 +10,8 @@ import { GenderComponent } from './shared-category/gender/gender.component'
 import { NationalityComponent } from './shared-category/nationality/nationality.component'
 import { StateAgencyComponent } from './shared-category/state-agency/state-agency.component';
 import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
+import { ProcessTimeComponent } from './shared-category/process-time/process-time.component';
+import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
 
 const routes: Routes = [
   {
@@ -24,7 +26,9 @@ const routes: Routes = [
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
         { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
-        
+        { path: 'shared/13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },
+        { path: 'shared/14', canActivate: [AuthGuard], component: ProcessTimeComponent },
+
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 
         { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic-sector/economic-sector.module').then(m => m.EconomicSectorModule) },

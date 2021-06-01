@@ -230,4 +230,14 @@ export const Constant = {
     PRODUCT_QUALITY_UPDATE: "ProductQuality/{id}",
     PRODUCT_QUALITY_DELETE: "ProductQuality/{id}",
 
+    // PROCESS TIME CATEGORY
+    PROCESS_TIME_GET_LIST: "ProcessTime?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PROCESS_TIME_GET_BY_ID: "ProcessTime/{id}",
+    PROCESS_TIME_LIST_PAGING: "ProcessTime/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+
+    // ATTACHED FILE TYPE CATEGORY
+    ATTACHED_FILE_GET_LIST: "AttachedFileType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
+    ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+
 }

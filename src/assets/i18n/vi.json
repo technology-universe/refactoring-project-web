@@ -672,6 +672,17 @@
     "category-product-quality-confirmdelete_title": "Chắc chắn xóa chất lượng sản phẩm hàng hóa thuộc ngành công thương?",
     "category-product-quality-confirmdelete_subtitle": "Sau khi xóa thành công, chất lượng sản phẩm hàng hóa thuộc ngành công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-product-quality_name_require": "Vui lòng nhập tên chất lượng sản phẩm hàng hóa thuộc ngành công thương",
-    "category-product-quality_code_require": "Vui lòng nhập mã chất lượng sản phẩm hàng hóa thuộc ngành công thương"
+    "category-product-quality_code_require": "Vui lòng nhập mã chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+
+    "category-process-time_title": "Dữ liệu thời gian xử lý hồ sơ",
+    "category-process-time-name": "Tên",
+    "category-process-time-code": "Mã",
+    "category-process-time-description": "Mô tả",
+
+    "category-attached-file-type_title": "Dữ liệu thành phần hồ sơ đính kèm của thủ tục hành chính",
+    "category-attached-file-type-name": "Tên",
+    "category-attached-file-type-code": "Mã",
+    "category-attached-file-type-description": "Mô tả"
+
 
 }

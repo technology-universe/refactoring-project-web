@@ -71,6 +71,8 @@ export class CategoryComponent implements OnInit {
       case "/category/shared/10": this.categoryTitle = ""; break;
       case "/category/shared/11": this.categoryTitle = "category-admstrproced_category_title"; break;
       case "/category/shared/12": this.categoryTitle = "category-document-type_category_title"; break;
+      case "/category/shared/13": this.categoryTitle = "category-attached-file-type_title"; break;
+      case "/category/shared/14": this.categoryTitle = "category-process-time_title"; break;
 
       case "/category/industry-and-trade/1": this.categoryTitle = "category-economic-sector_category_title"; break;
       case "/category/industry-and-trade/2": this.categoryTitle = "category-product-sector_category_title"; break;

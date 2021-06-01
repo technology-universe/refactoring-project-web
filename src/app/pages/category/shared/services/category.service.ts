@@ -172,6 +172,16 @@ export class CategoryService {
       name: "Loại văn bản",
       url: "category/shared",
       category: ""
+    },{
+      id: 13,
+      name: "Hồ sơ đính kèm",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 14,
+      name: "Thời gian xử lí hồ sơ",
+      url: "category/shared",
+      category: ""
     }];
 
     this.menu = [{
