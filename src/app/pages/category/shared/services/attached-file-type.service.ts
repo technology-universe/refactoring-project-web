@@ -10,8 +10,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class AttachedFileTypeService {
-    // apiUrl = environment.MAIN_API_URL_LOCAL;
-    apiUrl = environment.MAIN_API_URL
+    apiUrl = environment.MAIN_API_URL_LOCAL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 

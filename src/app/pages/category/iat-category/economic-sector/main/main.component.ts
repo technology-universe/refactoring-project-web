@@ -20,7 +20,6 @@ export class MainComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -30,7 +29,11 @@ export class MainComponent implements OnInit {
     searchKey: string = "";
     sortBy: string = '';
     sortOrder: string = '';
-
+    
+    trees: TreeNode[] = []
+    page: number = 1;
+    pageSize: number = 10;
+  
     constructor(public economicSectorService: EconomicSectorService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
     ngOnInit(): void {
@@ -64,8 +67,9 @@ export class MainComponent implements OnInit {
                     for (let ecom of ecoms) {
                         treeNodes.push(this.json2TreeNode(ecom));
                     }
-                    
-                    this.treeNodes = treeNodes;
+                    this.trees = treeNodes
+                    this.treeNodes = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                 } else {
                     this.toast.error(result.message);
                 }
@@ -77,6 +81,10 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
+    }
+
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
     onNodeExpand(event) {

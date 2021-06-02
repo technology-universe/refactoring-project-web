@@ -30,6 +30,10 @@ export class MainComponent implements OnInit {
     searchKey: string = "";
     sortBy: string = '';
     sortOrder: string = '';
+    
+    trees: TreeNode[] = []
+    page: number = 1;
+    pageSize: number = 10;
 
     constructor(public ExImServiceService: ExImServiceService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
@@ -65,7 +69,9 @@ export class MainComponent implements OnInit {
                         treeNodes.push(this.json2TreeNode(exImService));
                     }
                     
-                    this.treeNodes = treeNodes;
+                    this.trees = treeNodes
+                    this.treeNodes = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                 } else {
                     this.toast.error(result.message);
                 }
@@ -77,6 +83,10 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
+    }
+
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
     onNodeExpand(event) {

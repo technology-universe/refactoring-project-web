@@ -10,149 +10,159 @@ import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 
 @Component({
-  selector: 'app-state-agency',
-  templateUrl: './state-agency.component.html',
-  styleUrls: ['./state-agency.component.scss']
+    selector: 'app-state-agency',
+    templateUrl: './state-agency.component.html',
+    styleUrls: ['./state-agency.component.scss']
 })
 export class StateAgencyComponent implements OnInit {
 
-  loading: boolean;
-  treeNodes: TreeNode[] = [];
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
 
-  searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+    searchKey: string = "";
+    sortBy: string = '';
+    sortOrder: string = '';
 
-  constructor(private router: Router, private stateAgencyService: StateAgencyService, public toast: ToastrService) { }
+    trees: TreeNode[] = []
+    page: number = 1;
+    pageSize: number = 10;
 
-  ngOnInit(): void {
-    this.loadNodes();
-  }
+    constructor(private router: Router, private stateAgencyService: StateAgencyService, public toast: ToastrService) { }
 
-  json2TreeNode(jsonNode: any) : TreeNode {
-    let newNode : TreeNode = {
-        leaf: false,
-        data: {
-            id: jsonNode.id,
-            code: jsonNode.code,
-            name: jsonNode.name,
-            parentCode: jsonNode.parentCode
-        }
+    ngOnInit(): void {
+        this.loadNodes();
     }
-    return newNode;
-  }
 
-  loadNodes(){
-      this.loading = true;
-
-      try {
-          this.stateAgencyService.getByParentCode("0").subscribe(rs => {
-              let result = rs as ApiReturnModel;
-              if (result.code == 0) {
-                  let treeNodes : TreeNode[] = [];
-                  let stateAgencys : StateAgencyModel[] = result.data;
-                  
-                  for (let stateAgency of stateAgencys) {
-                      treeNodes.push(this.json2TreeNode(stateAgency));
-                  }
-                  
-                  this.treeNodes = treeNodes;
-              } else {
-                  this.toast.error(result.message);
-              }
-          }, error => {
-              this.toast.error(error.statusText);
-          })
-
-      } catch (error) {
-          this.toast.error(error.statusText);
-      }
-      this.loading = false;
-  }
-
-  onNodeExpand(event) {
-      this.loading = true;
-      const node = event.node;
-      
-      try {
-          this.stateAgencyService.getByParentCode(node.data.code).subscribe(rs => {
-              let result = rs as ApiReturnModel;
-              if (result.code == 0) {
-                  node.children = [];
-                  let stateAgencys : StateAgencyModel[] = result.data;
-                  
-                  for (let stateAgency of stateAgencys) {
-                      if(stateAgency.parentCode === node.data.code)
-                          node.children.push(this.json2TreeNode(stateAgency));
-                  }
-
-                  this.treeNodes = [...this.treeNodes];
-              } else {
-                  this.toast.error(result.message);
-              }
-          }, error => {
-              this.toast.error(error.statusText);
-          })
-
-      } catch (error) {
-          this.toast.error(error.statusText);
-      }
-      this.loading = false;
-  }
-
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-      this.loading = true;
-
-      try {
-        this.stateAgencyService.searchStateAgencies(sortOrder, sortBy, searchKey).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let treeNodes: TreeNode[] = [];
-            let stateAgencys : StateAgencyModel[] = result.data;
-                  
-            for (let stateAgency of stateAgencys) {
-                treeNodes.push(this.json2TreeNode(stateAgency));
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+                parentCode: jsonNode.parentCode
             }
+        }
+        return newNode;
+    }
 
-            this.treeNodes = treeNodes;
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-      this.loading = false;
-  }
+    loadNodes() {
+        this.loading = true;
 
-  search($event) {
-      this.searchKey = $event['search_string'];
-      if(this.searchKey == "")
-          this.loadNodes();
-      else
-          this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+        try {
+            this.stateAgencyService.getByParentCode("0").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes: TreeNode[] = [];
+                    let stateAgencys: StateAgencyModel[] = result.data;
 
-  detail(id: string){
+                    for (let stateAgency of stateAgencys) {
+                        treeNodes.push(this.json2TreeNode(stateAgency));
+                    }
 
-  }
+                    this.trees = treeNodes
+                    this.treeNodes = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
 
-  create() {
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
 
-  }
+    onPageChange() {
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+    }
 
-  edit(id: string) {
+    onNodeExpand(event) {
+        this.loading = true;
+        const node = event.node;
 
-  }
+        try {
+            this.stateAgencyService.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let stateAgencys: StateAgencyModel[] = result.data;
 
-  delete(id: string){
+                    for (let stateAgency of stateAgencys) {
+                        if (stateAgency.parentCode === node.data.code)
+                            node.children.push(this.json2TreeNode(stateAgency));
+                    }
 
-  }
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
 
-  submit($event){
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
 
-  }
-  
+    searchData(sortOrder: string, sortBy: string, searchKey: string) {
+        this.loading = true;
+
+        try {
+            this.stateAgencyService.searchStateAgencies(sortOrder, sortBy, searchKey).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes: TreeNode[] = [];
+                    let stateAgencys: StateAgencyModel[] = result.data;
+
+                    for (let stateAgency of stateAgencys) {
+                        treeNodes.push(this.json2TreeNode(stateAgency));
+                    }
+
+                    this.treeNodes = treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    search($event) {
+        this.searchKey = $event['search_string'];
+        if (this.searchKey == "")
+            this.loadNodes();
+        else
+            this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    detail(id: string) {
+
+    }
+
+    create() {
+
+    }
+
+    edit(id: string) {
+
+    }
+
+    delete(id: string) {
+
+    }
+
+    submit($event) {
+
+    }
+
 }
