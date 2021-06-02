@@ -7,8 +7,7 @@
                         <searchbox [id]='"searchEthnic"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary" >
-                    {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-warning" ><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
             </div>
         </div>
     </div>
@@ -22,7 +21,7 @@
                 <option>{{'category-every-week' | translate}}</option>
                 <option>{{'category-every-month' | translate}}</option>
             </select>
-            <button class="btn btn-primary group-right-items" style="height: 100%;">
+            <button class="btn btn-success group-right-items" style="height: 100%;">
                 {{"global_submit" | translate}}</button>
         </div>
     </div>

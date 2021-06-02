@@ -22,7 +22,7 @@ export const Constant = {
     ETH_GET_LIST: "Ethnic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ETH_GET_BY_ID: "Ethnic/{id}",
     ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-    
+
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     RC_GET_BY_ID: "Religion/{id}",
@@ -47,7 +47,7 @@ export const Constant = {
     EC_DELETE: "EconomicSector/{id}",
     EC_GET_BY_ID: "EconomicSector/{id}",
     EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
-    
+
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
@@ -71,7 +71,8 @@ export const Constant = {
     STATEAGENCY_LIST: 'StateAgency',
     STATEAGENCY_SEARCH: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
-    
+    STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
+
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
     PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",
@@ -86,14 +87,14 @@ export const Constant = {
     ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // EXIM GOOD CATEGORY
-    EXIMGOOD_LIST: "ProductSector",
-    EXIMGOOD_LIST_PAGING: "ProductSector/listPaging",
-    EXIMGOOD_SEARCH: "ProductSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    EXIMGOOD_CREATE: "ProductSector",
-    EXIMGOOD_UPDATE: "ProductSector/{id}",
-    EXIMGOOD_DELETE: "ProductSector/{id}",
-    EXIMGOOD_GET_BY_ID: "ProductSector/{id}",
-    EXIMGOOD_GET_BY_PARENTCODE: "ProductSector/of/{id}",
+    EXIMGOOD_LIST: "ExImGood",
+    EXIMGOOD_LIST_PAGING: "ExImGood/listPaging",
+    EXIMGOOD_SEARCH: "ExImGood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EXIMGOOD_CREATE: "ExImGood",
+    EXIMGOOD_UPDATE: "ExImGood/{id}",
+    EXIMGOOD_DELETE: "ExImGood/{id}",
+    EXIMGOOD_GET_BY_ID: "ExImGood/{id}",
+    EXIMGOOD_GET_BY_PARENTCODE: "ExImGood/of/{id}",
 
     // BUSINESS ADMS UNIT TYPE
     BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType',
@@ -118,5 +119,98 @@ export const Constant = {
     INSTRADETARGET_UPDATE: "InsTradeTarget/{id}",
     INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
-    INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}"
+    INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
+
+    // EXIMSERVICE
+    EXIMSERVICE_LIST: 'ExImService',
+    EXIMSERVICE_SEARCH: "ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    EXIMSERVICE_CREATE: "ExImService",
+    EXIMSERVICE_UPDATE: "ExImService/{id}",
+    EXIMSERVICE_DELETE: "ExImService/{id}",
+    EXIMSERVICE_GET_BY_ID: "ExImService/{id}",
+    EXIMSERVICE_GET_BY_PARENTCODE: "ExImService/of/{id}",
+
+    // PRICESTABILIZEDGOOD
+    PRICESTABILIZEDGOOD_LIST: 'PriceStabilizedGood',
+    PRICESTABILIZEDGOOD_SEARCH: "PriceStabilizedGood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRICESTABILIZEDGOOD_CREATE: "PriceStabilizedGood",
+    PRICESTABILIZEDGOOD_UPDATE: "PriceStabilizedGood/{id}",
+    PRICESTABILIZEDGOOD_DELETE: "PriceStabilizedGood/{id}",
+    PRICESTABILIZEDGOOD_GET_BY_ID: "PriceStabilizedGood/{id}",
+
+    // UNIT
+    UNIT_LIST: 'Unit',
+    UNIT_SEARCH: "Unit?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    UNIT_CREATE: "Unit",
+    UNIT_UPDATE: "Unit/{id}",
+    UNIT_DELETE: "Unit/{id}",
+    UNIT_GET_BY_ID: "Unit/{id}",
+
+    // PRODUCTION EQUIPMENT GAS
+    PRODEQPTGAS_LIST: 'ProdEqptGas',
+    PRODEQPTGAS_SEARCH: "ProdEqptGas?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTGAS_DETAIL: 'ProdEqptGas/{id}',
+    PRODEQPTGAS_CREATE: "ProdEqptGas",
+    PRODEQPTGAS_UPDATE: "ProdEqptGas/{id}",
+    PRODEQPTGAS_DELETE: "ProdEqptGas/{id}",
+
+    // PRODUCTION EQUIPMENT CHEMICAL
+    PRODEQPTCHEMICAL_LIST: 'ProdEqptChemical',
+    PRODEQPTCHEMICAL_SEARCH: "ProdEqptChemical?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTCHEMICAL_DETAIL: 'ProdEqptChemical/{id}',
+    PRODEQPTCHEMICAL_CREATE: "ProdEqptChemical",
+    PRODEQPTCHEMICAL_UPDATE: "ProdEqptChemical/{id}",
+    PRODEQPTCHEMICAL_DELETE: "ProdEqptChemical/{id}",
+
+
+    // PRODUCTION EQUIPMENT WINE
+    PRODEQPTWINE_LIST: 'ProdEqptWine',
+    PRODEQPTWINE_SEARCH: "ProdEqptWine?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTWINE_DETAIL: 'ProdEqptWine/{id}',
+    PRODEQPTWINE_CREATE: "ProdEqptWine",
+    PRODEQPTWINE_UPDATE: "ProdEqptWine/{id}",
+    PRODEQPTWINE_DELETE: "ProdEqptWine/{id}",
+
+
+    // PRODUCTION EQUIPMENT ELECTRIC
+    PRODEQPTELECTRIC_LIST: 'ProdEqptElectric',
+    PRODEQPTELECTRIC_SEARCH: "ProdEqptElectric?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTELECTRIC_DETAIL: 'ProdEqptElectric/{id}',
+    PRODEQPTELECTRIC_CREATE: "ProdEqptElectric",
+    PRODEQPTELECTRIC_UPDATE: "ProdEqptElectric/{id}",
+    PRODEQPTELECTRIC_DELETE: "ProdEqptElectric/{id}",
+
+
+    // PRODUCTION EQUIPMENT FOOD
+    PRODEQPTFOOD_LIST: 'ProdEqptFood',
+    PRODEQPTFOOD_SEARCH: "ProdEqptFood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTFOOD_DETAIL: 'ProdEqptFood/{id}',
+    PRODEQPTFOOD_CREATE: "ProdEqptFood",
+    PRODEQPTFOOD_UPDATE: "ProdEqptFood/{id}",
+    PRODEQPTFOOD_DELETE: "ProdEqptFood/{id}",
+
+
+    // PRODUCTION EQUIPMENT PETROL
+    PRODEQPTPETROL_LIST: 'ProdEqptPetrol',
+    PRODEQPTPETROL_SEARCH: "ProdEqptPetrol?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTPETROL_DETAIL: 'ProdEqptPetrol/{id}',
+    PRODEQPTPETROL_CREATE: "ProdEqptPetrol",
+    PRODEQPTPETROL_UPDATE: "ProdEqptPetrol/{id}",
+    PRODEQPTPETROL_DELETE: "ProdEqptPetrol/{id}",
+
+    // PRODUCTION EQUIPMENT TOBACCO
+    PRODEQPTTOBACCO_LIST: 'ProdEqptTobacco',
+    PRODEQPTTOBACCO_SEARCH: "ProdEqptTobacco?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTTOBACCO_DETAIL: 'ProdEqptTobacco/{id}',
+    PRODEQPTTOBACCO_CREATE: "ProdEqptTobacco",
+    PRODEQPTTOBACCO_UPDATE: "ProdEqptTobacco/{id}",
+    PRODEQPTTOBACCO_DELETE: "ProdEqptTobacco/{id}",
+
+    // PRODUCTION EQUIPMENT PETROL
+    PRODEQPTIT_LIST: 'ProdEqptIT',
+    PRODEQPTIT_SEARCH: "ProdEqptIT?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODEQPTIT_DETAIL: 'ProdEqptIT/{id}',
+    PRODEQPTIT_CREATE: "ProdEqptIT",
+    PRODEQPTIT_UPDATE: "ProdEqptIT/{id}",
+    PRODEQPTIT_DELETE: "ProdEqptIT/{id}",
 }

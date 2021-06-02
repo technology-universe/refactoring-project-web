@@ -69,13 +69,6 @@ html {
   }
 }
 
-.input-group-prepend .input-group-text {
-  border-color: #ebedf2;
-  padding: 0.4rem;
-  color: #919191;
-  font-size: 1rem;
-}
-
 .main-content {
   padding: 0;
 
@@ -182,7 +175,6 @@ table span.pathname{
 
 .card {
 
-  // min-height: calc(95% - 1rem);
   &.full-height {
     min-height: calc(100vh - 7rem);
     height: 100%!important;
@@ -516,6 +508,35 @@ span.content {
     font-size: 1rem;
   }
 }
+
+// PrimNG Tree
+p-treetable{
+  table{
+    thead{
+      tr{
+        th{
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.9rem !important;
+          font-weight: 600;
+          //padding: 1rem !important;
+        }
+      }
+    }
+    tbody{
+      tr
+      {
+        td{ 
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.875rem !important;
+          font-weight: initial;
+
+          padding: 0.2rem !important;
+        }
+      }
+    }
+  }
+}
+
 .md-drppicker{
   position: fixed !important;
 }

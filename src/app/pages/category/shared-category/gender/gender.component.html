@@ -7,8 +7,7 @@
                         <searchbox [id]='"searchGender"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-primary">
-                    {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-warning"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
             </div>
         </div>
     </div>
@@ -22,8 +21,7 @@
                 <option>{{'category-every-week' | translate}}</option>
                 <option>{{'category-every-month' | translate}}</option>
             </select>
-            <button class="btn btn-primary group-right-items" style="height: 100%;">
-                {{"global_submit" | translate}}</button>
+            <button class="btn btn-success group-right-items" style="height: 100%;">{{"global_submit" | translate}}</button>
         </div>
     </div>
 
@@ -35,16 +33,12 @@
                         <tr>
                             <th>{{'category-gender-code' | translate}}</th>
                             <th>{{'category-gender-name' | translate}}</th>
-                            <!-- <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th> -->
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let gender of allGenders | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 45px;">{{gender.code}}</td>
                             <td>{{gender.name}}</td>
-                            <!-- <td class="text-center">
-                                        <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(gender.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                    </td> -->
                         </tr>
                     </tbody>
                 </table>
