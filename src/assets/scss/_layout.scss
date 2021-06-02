@@ -460,6 +460,15 @@ span.content {
   border-radius: 50% !important;
 }
 
+.text-overflow{
+  white-space: nowrap;
+  width: 200px!important;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: inline-block;
+  line-height: 1.3;
+}
+
 .dropdown-menu-end{
   position: absolute;
   left: auto !important;
