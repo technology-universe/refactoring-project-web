@@ -29,7 +29,10 @@ export class MainComponent implements OnInit {
   showingLayers: LayerListModel[] = [];
   allLayers: LayerListModel[] = [];
   selectedLayerId: string = "";
+  selectedLayerData: any = [];
+  selectedLayerIconUrl: string = "";
   layerAttributes: string[] = [];
+
 
   constructor(private routerService: Router, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
@@ -39,12 +42,15 @@ export class MainComponent implements OnInit {
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
         this.selectedLayerId = data.layerId ? data.layerId : "";
+        this.selectedLayerIconUrl = data.iconUrl ? data.iconUrl : "";
+        if (this.selectedLayerId) this.la_getList(this.selectedLayerId);
       })
+
+      
     }
 
   ngOnInit(): void {
     this.ll_loadData(this.ll_page, this.sort, this.sortBy, this.ll_searchKey);
-    if (this.selectedLayerId) this.la_getList(this.selectedLayerId)
   }
 
   //#region Global Func
@@ -64,12 +70,15 @@ export class MainComponent implements OnInit {
     },{
       key: "layerId",
       value: this.selectedLayerId
+    },{
+      key: "iconUrl",
+      value: this.selectedLayerIconUrl
     }] as ChangeURLModel[];
 
     this.basicService.replaceUrlParams(this.currentUrl, data);
   }
-
   //#endregion
+
   //#region layerlist
   ll_loadData(page: number, sort: string, sortBy:string, searchKey: string){
     // try {
@@ -100,6 +109,7 @@ export class MainComponent implements OnInit {
 
   ll_onSelect(layer){
     this.selectedLayerId = layer.id;
+    this.selectedLayerIconUrl = layer.iconUrl.replace("assets/icon-layer/","");
     this.changeUrl();
     this.la_getList(this.selectedLayerId);
   }
@@ -122,9 +132,13 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result.data.length > 0) { 
-            this.layerAttributes = Object.keys(result.data[0])
-            console.log(this.layerAttributes)
+            this.layerAttributes = Object.keys(result.data[0]);
           }
+          this.selectedLayerData = {
+            layerId: this.selectedLayerId,
+            iconUrl: this.selectedLayerIconUrl,
+            data: result.data
+          };
         } else {
           this.toast.error(result.message);
         }

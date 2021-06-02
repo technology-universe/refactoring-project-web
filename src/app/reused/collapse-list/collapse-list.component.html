@@ -11,9 +11,9 @@
                 <ul class="nav flex-column sub-menu" *ngFor="let child of listData">
                     <li class="nav-item"> 
                         <div class="row">
-                            <a class="nav-link" (click)="routingToURL(child)" [ngClass]="{'active': checkActive(child)}">
+                            <a class="nav-link" title="{{child.name}}" (click)="routingToURL(child)" [ngClass]="{'active': checkActive(child)}">
                                 <i class="mdi mdi-file-document text-success mr-2"></i>
-                                {{child.name | translate}}
+                                <span class="text-overflow">{{child.name | translate}}</span>
                             </a>
                         </div>
                         

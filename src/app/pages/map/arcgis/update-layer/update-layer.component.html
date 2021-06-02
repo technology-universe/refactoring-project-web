@@ -6,18 +6,6 @@
         </ng-template>
         <ng-template ngbTabContent>
             <form [formGroup]="wardDataForm">
-                <!-- <div class="form-group optionbox">
-                    <select class="form-control custom-select" formControlName="layer" name="layer">
-                        <option value="">-- Chọn lớp dữ liệu --</option>
-                        <option value="{{item.value}}" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
-                    </select>
-                    <div *ngIf="wardDataFormComtrol.layer.invalid && (wardDataFormComtrol.layer.dirty || wardDataFormComtrol.layer.touched)"
-                        class="error-status">
-                        <div *ngIf="wardDataFormComtrol.layer.errors.required">
-                            {{'map-request' | translate}}
-                        </div>
-                    </div>
-                </div> -->
                 <map-selectbox [listData]="listData['listLayer']" (selectedItem)="getSelectedBasic($event)" [defaultValue]="wardDataFormComtrol.layer.value"></map-selectbox>
                 <label style="color: green;">{{'map-notify-coordinate' | translate}}</label>
                 <div class="form-group">
@@ -50,29 +38,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- <div class="d-flex flex-row-reverse">
-                    <div class="p2">
-                        <button type="submit" class="btn btn-primary" (click)=updateDataOfLayer()>Add</button>
-                    </div>
-                </div>
-                <div class="table-responsive" style="margin-top: 2em; margin-bottom: 2em;">
-                    <table class="table table-hover fixed-width">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>{{'log_system-layer' | translate}}</th>
-                                <th>{{'global_name' | translate}}</th>
-                                <th>{{'log_system-last_update' | translate}}</th>
-                                <th>{{'log_system-last_upload' | translate}}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                    <div class="mt-2">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                    </div>
-                </div> -->
                 <div class="d-flex flex-row-reverse">
                     <div class="p2">
                         <button type="submit" class="btn btn-dark" (click)="cancelUpdate()">{{'map-cancel' | translate}}</button>
@@ -83,6 +48,8 @@
                     </div>
                 </div>
             </form>
+
+            <modify-data></modify-data>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="advance">

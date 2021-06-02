@@ -144,7 +144,8 @@ export class SearchLayerComponent implements OnInit {
         const collectBag: any[] = []
         for (const [index, element] of rs.data.content.entries()) {
           collectBag.push({
-            "id": index + (this.page - 1) * this.pageSize + 1,
+            "id": element['id'],
+            "order": index + (this.page - 1) * this.pageSize + 1,
             "name": element['name'],
             "address": element['address'],
             "updatedAt": element['updatedAt']

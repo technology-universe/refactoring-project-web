@@ -44,7 +44,8 @@ export class MainComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show
             }
         }
         return newNode;
@@ -174,8 +175,8 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteModal.close()
-        window.location.reload()
+        this.deleteModal.close();
+        this.loadNodes();
     }
 
 }
