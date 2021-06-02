@@ -154,11 +154,31 @@ table span.pathname{
       border-top: unset;
     }
   }
+
+  .hover-show{
+    display: none;
+  }
+  
+  td:hover + .hover-show{
+    display: block;
+  }
+  
+  tr:hover .hover-show {
+    display: inline;
+  }
+  
+  tr.active-row {
+    background-color: #51b0f8;
+    color: white;
+  }
 }
 
 .card {
 
-  // min-height: calc(95% - 1rem);
+  &.full-height {
+    min-height: calc(100vh - 7rem);
+    height: 100%!important;
+  }
 
   .card-body{
     padding: 1rem;
@@ -515,5 +535,16 @@ p-treetable{
       }
     }
   }
-  
+}
+
+.md-drppicker{
+  position: fixed !important;
+}
+
+.esri-attribution__sources {
+  display: none;
+}
+
+.esri-attribution__powered-by {
+  display: none;
 }
