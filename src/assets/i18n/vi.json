@@ -447,6 +447,7 @@
     "category-economic-sector_category_title": "Ngành kinh tế",
     "category-economic-sector-name": "Tên ngành kinh tế",
     "category-economic-sector-code": "Mã ngành",
+    "category-economic-sector-parent": "Ngành kinh tế cha",
     "category-economic-sector-parentcode": "Mã ngành kinh tế cha",
     "category-economic-sector-create": "Tạo mới ngành kinh tế",
     "category-economic-sector-update": "Cập nhật ngành kinh tế",

@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
+import { TreeNode } from 'primeng/api';
 
 @Component({
     selector: 'app-create',
@@ -21,6 +22,10 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     economicDetail: EconomicSectorModel;
+
+    hideTree: boolean;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
 
     constructor(public service: EconomicSectorService, public toast: ToastrService
         , private routerService: Router
@@ -36,6 +41,7 @@ export class CreateComponent implements OnInit {
                 else this.isCreatePage = false;
             }
         })
+        this.hideTree = true;
     }
 
     ngOnInit(): void {
@@ -44,12 +50,15 @@ export class CreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),    
             name: new FormControl('', [Validators.required]),
             parentCode: new FormControl(''),
+            parentId: new FormControl(''),
+            parentText: new FormControl(''),
             show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.economicId) {
             this.loadData();
         }
+        this.loadNodes();
     }
 
     get id() {
@@ -66,6 +75,10 @@ export class CreateComponent implements OnInit {
 
     get parentCode() {
         return this.actionFormGroup.get('parentCode');
+    }
+
+    get parentText() {
+        return this.actionFormGroup.get('parentText');
     }
 
     get show() {
@@ -94,6 +107,8 @@ export class CreateComponent implements OnInit {
                         "code": this.economicDetail.code,
                         "name": this.economicDetail.name,
                         "parentCode": this.economicDetail.parentCode,
+                        "parentId": this.economicDetail.parentId,
+                        "parentText": this.economicDetail.parent == null ? "" : (this.economicDetail.parent.code + ": " + this.economicDetail.parent.name),
                         "show": this.economicDetail.show
                     });
 
@@ -116,6 +131,9 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as EconomicSectorModel;
 
+        data.parentCode = data.parentCode == '' ? null : data.parentCode;
+        data.parentId = data.parentId == '' ? null : data.parentId;
+
         if (data.id.toString() === '') {
             // Tạo mới
             try {
@@ -123,6 +141,7 @@ export class CreateComponent implements OnInit {
                     "code": data.code,
                     "name": data.name,
                     "parentCode": data.parentCode,
+                    "parentId": data.parentId,
                     "show": data.show
                 }
 
@@ -161,4 +180,99 @@ export class CreateComponent implements OnInit {
             }
         }
     }
+
+    // DropDown Tree
+    json2TreeNode(jsonNode: any) : TreeNode {
+        let newNode : TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes(){
+        this.loading = true;
+
+        try {
+            this.service.getByParentCode("0").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes : TreeNode[] = [];
+                    let ecoms : EconomicSectorModel[] = result.data;
+                    
+                    for (let ecom of ecoms) {
+                        treeNodes.push(this.json2TreeNode(ecom));
+                    }
+                    
+                    this.treeNodes = treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+            
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    onNodeExpand(event) {
+        const node = event.node;
+        
+        try {
+            this.service.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let ecoms : EconomicSectorModel[] = result.data;
+                    
+                    for (let ecom of ecoms) {
+                        if(ecom.parentCode === node.data.code)
+                            node.children.push(this.json2TreeNode(ecom));
+                    }
+
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    onNodeSelect(event){
+        this.actionFormGroup.patchValue({
+            "parentCode": event.node.data.code,
+            "parentId": event.node.data.id,
+            "parentText": event.node.data.code + ": " + event.node.data.name
+        });
+        this.hideTree = true;
+    }
+
+    onNodeUnselect(event){
+        this.deleteNodeSelect();
+    }
+
+    deleteNodeSelect(){
+        this.actionFormGroup.patchValue({
+            "parentCode": "",
+            "parentId": "",
+            "parentText": ""
+        });
+        this.hideTree = true;   
+    }
+
+
 }

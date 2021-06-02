@@ -545,6 +545,33 @@ p-treetable{
     }
   }
 }
+// Dropdown Tree PrimeNG 
+.dropdownTree_container{
+  position: relative;
+  z-index: 100;
+
+  .dropdownTree_placeholder{
+      position: initial; 
+  }
+  .dropdownTree_content{
+      position: absolute; 
+  }
+  .dropdownTree_delete{
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: white;
+      float:right;
+      height:20px;
+      width:20px;
+      border-radius:20px;
+      color:white;
+      font-weight:bold;
+      text-align:center;
+      cursor:pointer;
+  }
+}
+
 
 .md-drppicker{
   position: fixed !important;
