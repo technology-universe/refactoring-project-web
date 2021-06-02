@@ -22,7 +22,9 @@ export class SelectboxComponent implements OnInit, AfterViewInit, OnChanges {
     })
   }
   ngOnChanges(): void {
-
+    // if(this.selectItem){
+    //   this.selectItem.setValue(this.defaultValue);
+    // }
   }
   ngAfterViewInit(): void {
 

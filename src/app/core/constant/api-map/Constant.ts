@@ -1,13 +1,20 @@
 export const Constant = {
     GET_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}',
+    GET_MALL: 'Mall/{id}',
+    GET_MARKET: 'Market/{id}',
+
     GET_ALL_INDUSTRIAL_CLUSTER: 'IndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_ALL_MALL: 'Mall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_ALL_MARKET: 'Market?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    
+    GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_LIST_WARD: 'ward/of/722?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
+    
     GET_PAGE_INDUSTRIAL_CLUSTER: 'IndustrialCluster/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_PAGE_MALL: 'Mall/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_PAGE_MARKET: 'Market/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
-    GET_ALL_MALL: 'mall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    GET_PAGE_MALL: 'mall/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PUT_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}',
 
-    GET_ALL_MARKET: 'market?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    GET_PAGE_MARKET: 'market/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-
-    PUT_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}'
+    CREATE_DATA: '{layer}'
 }
