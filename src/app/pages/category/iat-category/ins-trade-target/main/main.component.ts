@@ -91,8 +91,7 @@ export class MainComponent implements OnInit {
                     let insTradeTargets : InsTradeTargetModel[] = result.data;
                     
                     for (let insTradeTarget of insTradeTargets) {
-                        if(insTradeTarget.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(insTradeTarget));
+                        node.children.push(this.json2TreeNode(insTradeTarget));
                     }
 
                     this.treeNodes = [...this.treeNodes];

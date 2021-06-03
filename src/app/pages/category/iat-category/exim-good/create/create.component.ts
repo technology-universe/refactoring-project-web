@@ -48,9 +48,13 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),    
+            code: new FormControl('', [Validators.required]),  
             name: new FormControl('', [Validators.required]),
+            type: new FormControl('', [Validators.required]), 
+            unit: new FormControl(''), 
             parentCode: new FormControl(''),
+            parentId: new FormControl(''),
+            parentText: new FormControl(''),
             show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
@@ -70,6 +74,14 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
+    }
+
+    get unit() {
+        return this.actionFormGroup.get('unit');
+    }
+
+    get type() {
+        return this.actionFormGroup.get('type');
     }
 
     get parentCode() {
@@ -109,6 +121,8 @@ export class CreateComponent implements OnInit {
                         "id": this.eximGoodDetail.id,
                         "code": this.eximGoodDetail.code,
                         "name": this.eximGoodDetail.name,
+                        "type": this.eximGoodDetail.type,
+                        "unit": this.eximGoodDetail.unit,
                         "parentCode": this.eximGoodDetail.parentCode,
                         "parentId": this.eximGoodDetail.parentId,
                         "parentText": this.eximGoodDetail.parent == null ? "" : (this.eximGoodDetail.parent.code + ": " + this.eximGoodDetail.parent.name),
@@ -143,6 +157,8 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
+                    "type": data.type,
+                    "unit": data.unit,
                     "parentCode": data.parentCode,
                     "parentId": data.parentId,
                     "show": data.show
@@ -193,8 +209,8 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show
+                type: jsonNode.type,
+                unit: jsonNode.unit
             }
         }
         return newNode;
@@ -239,8 +255,7 @@ export class CreateComponent implements OnInit {
                     let exImGoods : ExImGoodModel[] = result.data;
                     
                     for (let exImGood of exImGoods) {
-                        if(exImGood.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(exImGood));
+                        node.children.push(this.json2TreeNode(exImGood));
                     }
 
                     this.treeNodes = [...this.treeNodes];

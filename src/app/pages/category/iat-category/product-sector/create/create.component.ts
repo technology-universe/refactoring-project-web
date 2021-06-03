@@ -194,9 +194,7 @@ export class CreateComponent implements OnInit {
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
-                name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show
+                name: jsonNode.name
             }
         }
         return newNode;
@@ -241,8 +239,7 @@ export class CreateComponent implements OnInit {
                     let prods : ProductSectorModel[] = result.data;
                     
                     for (let prod of prods) {
-                        if(prod.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(prod));
+                        node.children.push(this.json2TreeNode(prod));
                     }
 
                     this.treeNodes = [...this.treeNodes];

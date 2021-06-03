@@ -194,9 +194,7 @@ export class CreateComponent implements OnInit {
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
-                name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show
+                name: jsonNode.name
             }
         }
         return newNode;
@@ -241,8 +239,7 @@ export class CreateComponent implements OnInit {
                     let exImServices : ExImServiceModel[] = result.data;
                     
                     for (let exImService of exImServices) {
-                        if(exImService.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(exImService));
+                        node.children.push(this.json2TreeNode(exImService));
                     }
 
                     this.treeNodes = [...this.treeNodes];

@@ -46,6 +46,7 @@ export class MainComponent implements OnInit {
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
                 type: jsonNode.type,
+                unit: jsonNode.unit,
                 show: jsonNode.show,
             }
         }
@@ -92,8 +93,7 @@ export class MainComponent implements OnInit {
                     let eximGoods : ExImGoodModel[] = result.data;
                     
                     for (let ex of eximGoods) {
-                        if(ex.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(ex));
+                        node.children.push(this.json2TreeNode(ex));
                     }
 
                     this.treeNodes = [...this.treeNodes];
@@ -166,6 +166,8 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
+
+                    this.loadNodes();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -177,7 +179,6 @@ export class MainComponent implements OnInit {
         }
 
         this.deleteModal.close();
-        this.loadNodes();
     }
 
 }

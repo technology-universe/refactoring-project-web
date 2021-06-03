@@ -194,9 +194,7 @@ export class CreateComponent implements OnInit {
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
-                name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show
+                name: jsonNode.name
             }
         }
         return newNode;
@@ -241,8 +239,7 @@ export class CreateComponent implements OnInit {
                     let insTradeTargets : InsTradeTargetModel[] = result.data;
                     
                     for (let insTradeTarget of insTradeTargets) {
-                        if(insTradeTarget.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(insTradeTarget));
+                        node.children.push(this.json2TreeNode(insTradeTarget));
                     }
 
                     this.treeNodes = [...this.treeNodes];

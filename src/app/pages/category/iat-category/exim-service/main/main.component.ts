@@ -91,8 +91,7 @@ export class MainComponent implements OnInit {
                     let exImServices : ExImServiceModel[] = result.data;
                     
                     for (let exImService of exImServices) {
-                        if(exImService.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(exImService));
+                        node.children.push(this.json2TreeNode(exImService));
                     }
 
                     this.treeNodes = [...this.treeNodes];
@@ -165,6 +164,8 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
+
+                    this.loadNodes();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -176,7 +177,6 @@ export class MainComponent implements OnInit {
         }
 
         this.deleteModal.close();
-        this.loadNodes();
     }
 
 }

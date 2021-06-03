@@ -35,6 +35,7 @@
                     <tr>
                         <th style="width: 180px;">{{'category-exim-good-code' | translate}}</th>
                         <th>{{'category-exim-good-name' | translate}}</th>
+                        <th>{{'category-exim-good-unit' | translate}}</th>
                         <th>{{'category-exim-good-type' | translate}}</th>
                         <th class="text-center" style="width: 20%;">{{'sync-date' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'hide-show' | translate}}</th>
@@ -48,6 +49,7 @@
                             {{rowData.code}}
                         </td>
                         <td>{{rowData.name}}</td>
+                        <td>{{rowData.unit}}</td>
 
                         <td class="text-center" *ngIf="rowData.type == 1">Nhập khẩu</td>
                         <td class="text-center" *ngIf="rowData.type == 2">Xuất khẩu</td>

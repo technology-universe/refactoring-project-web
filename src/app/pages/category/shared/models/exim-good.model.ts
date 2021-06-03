@@ -9,5 +9,6 @@ export class ExImGoodModel {
     syncDate: string
     show: number
     type: number
+    unit: string
     parent: ExImGoodModel
 }
