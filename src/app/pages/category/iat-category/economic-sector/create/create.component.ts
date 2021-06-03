@@ -23,6 +23,7 @@ export class CreateComponent implements OnInit {
     actionFormGroup: FormGroup;
     economicDetail: EconomicSectorModel;
 
+    // PrimeNG TreeTable trong combobox
     hideTree: boolean;
     loading: boolean;
     treeNodes: TreeNode[] = [];
@@ -75,6 +76,10 @@ export class CreateComponent implements OnInit {
 
     get parentCode() {
         return this.actionFormGroup.get('parentCode');
+    }
+
+    get parentId() {
+        return this.actionFormGroup.get('parentId');
     }
 
     get parentText() {
