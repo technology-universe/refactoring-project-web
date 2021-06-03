@@ -9,8 +9,8 @@
                         </div>
                     </form>
                 </form>
-                <button class="btn btn-warning"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
-                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -24,7 +24,8 @@
                 <option>{{'category-every-week' | translate}}</option>
                 <option>{{'category-every-month' | translate}}</option>
             </select>
-            <button class="btn btn-success group-right-items" style="height: 100%;">{{"global_submit" | translate}}</button>
+            <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i class="mdi mdi-check"></i>
+                {{"global_submit" | translate}}</button>
         </div>
     </div>
 
@@ -59,6 +60,11 @@
                     </tr>
                 </ng-template>
             </p-treeTable>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
+            [boundaryLinks]="true" aria-label="Default pagination"
+            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+            [ellipses]="false"
+            (pageChange)="onPageChange()"></ngb-pagination>
         </div>
     </div>
 

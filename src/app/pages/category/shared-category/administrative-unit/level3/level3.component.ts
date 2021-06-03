@@ -50,7 +50,7 @@ export class Level3Component implements OnInit {
     }
 
     getProvince() {
-        this.service.getProvince(this.sortBy, this.sortOrder, '').subscribe(data => {
+        this.service.getProvince('name', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
@@ -62,10 +62,11 @@ export class Level3Component implements OnInit {
     }
 
     getDistrict(provinceCode: string) {
-        this.service.getDistrictWithProviceCode(provinceCode, this.sortBy, this.sortOrder, '').subscribe(data => {
+        this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listDistrict = result['data']
+                this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
             }
             else {
                 this.toast.error(result.message);

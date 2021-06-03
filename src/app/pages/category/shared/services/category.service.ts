@@ -100,6 +100,16 @@ export class CategoryService {
       name: "Thiết bị SX/KD lĩnh vực CT",
       url: "category/industry-and-trade",
       category: ""
+    },{
+      id: 18,
+      name: "Thực phẩm tươi sống",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 19,
+      name: "Chất lượng sản phẩm",
+      url: "category/industry-and-trade",
+      category: ""
     }];
 
     this.dataSharedCategoryMenu = [{
@@ -160,6 +170,16 @@ export class CategoryService {
     },{
       id: 12,
       name: "Loại văn bản",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 13,
+      name: "Hồ sơ đính kèm",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 14,
+      name: "Thời gian xử lí hồ sơ",
       url: "category/shared",
       category: ""
     }];

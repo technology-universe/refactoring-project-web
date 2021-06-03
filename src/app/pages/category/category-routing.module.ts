@@ -10,6 +10,8 @@ import { GenderComponent } from './shared-category/gender/gender.component'
 import { NationalityComponent } from './shared-category/nationality/nationality.component'
 import { StateAgencyComponent } from './shared-category/state-agency/state-agency.component';
 import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
+import { ProcessTimeComponent } from './shared-category/process-time/process-time.component';
+import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
 
 const routes: Routes = [
   {
@@ -24,7 +26,9 @@ const routes: Routes = [
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
         { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
-        
+        { path: 'shared/13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },
+        { path: 'shared/14', canActivate: [AuthGuard], component: ProcessTimeComponent },
+
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 
         { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic-sector/economic-sector.module').then(m => m.EconomicSectorModule) },
@@ -44,6 +48,8 @@ const routes: Routes = [
         { path: 'industry-and-trade/15', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-petrol/prod-eqpt-petrol.module').then(m => m.ProdEqptPetrolModule) },
         { path: 'industry-and-trade/16', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-tobacco/prod-eqpt-tobacco.module').then(m => m.ProdEqptTobaccoModule) },
         { path: 'industry-and-trade/17', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-it/prod-eqpt-it.module').then(m => m.ProdEqptITModule) },
+        { path: 'industry-and-trade/18', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/fresh-food/fresh-food.module').then(m => m.FreshFoodModule) },
+        { path: 'industry-and-trade/19', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-quality/product-quality.module').then(m => m.ProductQualityModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]
