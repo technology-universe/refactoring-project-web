@@ -7,6 +7,18 @@ export const Constant = {
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',
     USER_CHANGE_PASS: 'user/changePassword/{user_id}',
+    //UPLOAD
+    UPLOAD: 'file/upload',
+    //ROLE
+    ROLE_GET_LIST: "role",
+    //DEPARTMENT
+    DEPARTMENT_GET_LIST: "Department",
+    //POSITION
+    POSITION_GET_LIST: "position",
+    //statistic
+    STATISTIC_GET_LIST: "statistic",
+    STATISTIC_GET_LIST_DATA: "statistic/data",
+    STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',
@@ -18,8 +30,6 @@ export const Constant = {
     SM_USER_CHANGE_ROLE: 'user/changeRole/{user_id}',
     SM_USER_CHANGE_STATUS: 'user/changeStatus/{user_id}',
     SM_USER_RESET_PASS: 'user/resetPassword/{user_id}',
-    //UPLOAD
-    UPLOAD: 'file/upload',
     //SYSTEM MANAGEMENT MAIL
     SM_MAIL_CREATE: 'emailConfig',
     SM_MAIL_DELETE: 'emailConfig/{id}',
@@ -28,17 +38,6 @@ export const Constant = {
     SM_MAIL_GET_LIST: 'emailConfig?searchKey={searchKey}',
     SM_MAIL_LIST_PAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     SM_MAIL_ACTIVATE: 'emailConfig/select/{id}',
-    //ROLE
-    ROLE_GET_LIST: "role",
-    //DEPARTMENT
-    DEPARTMENT_GET_LIST: "Department",
-    //POSITION
-    POSITION_GET_LIST: "position",
-    //statistic
-    STATISTIC_GET_LIST: "statistic",
-    STATISTIC_GET_LIST_DATA: "statistic/data",
-    STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-
     //GROUP PERMISSION
     SM_GP_GET_LIST: 'permissionGroup?searchKey={searchKey}',
     SM_GP_LIST_PAGING: 'permissionGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
@@ -64,4 +63,19 @@ export const Constant = {
     SM_UP_DELETE_USER_FROM_GP: 'userPermGroup/{permGroupId}/{userId}',
     SM_UP_DELETE_ALL_UP_BY_USERID: 'userPermGroup/byUserId/{userId}',
     SM_UP_DELETE_ALL_UP_BY_GPID: 'userPermGroup/byPermGroup/{permGroupId}',
+    //Business Process Step
+    SM_BPS_GET_LIST: 'busiProcStep?searchKey={searchKey}',
+    SM_BPS_LIST_PAGING: 'busiProcStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SM_BPS_CREATE: 'busiProcStep',
+    SM_BPS_DELETE: 'busiProcStep/{id}',
+    SM_BPS_UPDATE: 'busiProcStep/{id}',
+    SM_BPS_DETAIL: 'busiProcStep/{id}',
+    //Business Process Recipient
+    SM_BPR_CREATE: 'busiProcRcpt',
+    SM_BPR_GET_LIST: 'busiProcRcpt?searchKey={searchKey}&busiProcStepId={busiProcStepId}',
+    // SM_BPR_GET_LIST: 'busiProcRcpt?searchKey={searchKey}&recipientId={recipientId}&busiProcStepId={busiProcStepId}',
+    SM_BPR_DELETE_BY_ID: 'busiProcRcpt/{id}',
+    SM_BPR_DELETE_BY_BPS_ID: 'busiProcRcpt/byBusiProcStepId/{busiProcStepId}',
+    SM_BPR_DELETE_BY_RECIPIENT_ID: 'busiProcRcpt/byRecipientId/{recipientId}',
+    SM_BPR_DELETE_BY_BPS_AND_RECIPIENT_ID: 'busiProcRcpt/{busiProcStepId}/{recipientId}'
 }
