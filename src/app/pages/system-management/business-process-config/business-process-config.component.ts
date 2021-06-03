@@ -9,10 +9,15 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 })
 export class BusinessProcessConfigComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  selectedStepId: string = "";
 
   constructor() { }
 
   ngOnInit(): void {
   }
 
+  changeSelectData($event){
+    this.selectedStepId = $event;
+    console.log(this.selectedStepId)
+  }
 }

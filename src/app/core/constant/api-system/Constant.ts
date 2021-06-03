@@ -72,9 +72,10 @@ export const Constant = {
     SM_BPS_DETAIL: 'busiProcStep/{id}',
     //Business Process Recipient
     SM_BPR_CREATE: 'busiProcRcpt',
-    SM_BPR_GET_LIST: 'busiProcRcpt?searchKey={searchKey}&recipientId={recipientId}&busiProcStepId={busiProcStepId}',
+    SM_BPR_GET_LIST: 'busiProcRcpt?searchKey={searchKey}&busiProcStepId={busiProcStepId}',
+    // SM_BPR_GET_LIST: 'busiProcRcpt?searchKey={searchKey}&recipientId={recipientId}&busiProcStepId={busiProcStepId}',
     SM_BPR_DELETE_BY_ID: 'busiProcRcpt/{id}',
     SM_BPR_DELETE_BY_BPS_ID: 'busiProcRcpt/byBusiProcStepId/{busiProcStepId}',
-    SM_BPR_DELETE_BY_RECIPIENT_ID: 'busiProcRcpt/byBusiProcStepId/{busiProcStepId}',
+    SM_BPR_DELETE_BY_RECIPIENT_ID: 'busiProcRcpt/byRecipientId/{recipientId}',
     SM_BPR_DELETE_BY_BPS_AND_RECIPIENT_ID: 'busiProcRcpt/{busiProcStepId}/{recipientId}'
 }

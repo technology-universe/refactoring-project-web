@@ -7,11 +7,12 @@ import { ReusedModule } from '@reused/reused.module';
 import { BusinessProcessConfigComponent } from './business-process-config.component';
 import { StepComponent } from './step/step.component';
 import { RecipientComponent } from './recipient/recipient.component';
+import { CreateStepComponent } from './create-step/create-step.component';
 
 
 
 @NgModule({
-  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent],
+  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent],
   imports: [
     CommonModule,
     BusinessProcessConfigRoutingModule,

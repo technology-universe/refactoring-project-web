@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
-//import { * } from '../models/step.model';
+import { ActionStepModel, StepModel } from '../models/step.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
@@ -13,6 +13,14 @@ export class StepService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
   token: string;
+  sampleData: StepModel = {
+    id: "",
+    name: "",
+    code: "",
+    handlingTime: 0,
+    sequenceNumber: 0,
+    upcExpWarningTime: 0,
+  }
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
@@ -51,7 +59,7 @@ export class StepService {
     return this.http.get(url, {headers: headers});
   }
 
-  updateStep(id: string, data: any){
+  updateStep(id: string, data: ActionStepModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -61,7 +69,7 @@ export class StepService {
     return this.http.put(url, data, {headers: headers});
   }
 
-  createStep(data: any){
+  createStep(data: ActionStepModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
