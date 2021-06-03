@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-
+import { TreeNode } from 'primeng/api';
 
 @Component({
     selector: 'app-create',
@@ -22,6 +22,11 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     eximGoodDetail: ExImGoodModel;
+
+    // PrimeNG TreeTable trong combobox
+    hideTree: boolean;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
 
     constructor(public service: ExImGoodService, public toast: ToastrService
         , private routerService: Router
@@ -37,19 +42,26 @@ export class CreateComponent implements OnInit {
                 else this.isCreatePage = false;
             }
         })
+        this.hideTree = true;
     }
 
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),    
+            code: new FormControl('', [Validators.required]),  
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl('')
+            type: new FormControl('', [Validators.required]), 
+            unit: new FormControl(''), 
+            parentCode: new FormControl(''),
+            parentId: new FormControl(''),
+            parentText: new FormControl(''),
+            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.eximGoodId) {
             this.loadData();
         }
+        this.loadNodes();
     }
 
     get id() {
@@ -64,8 +76,28 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('name');
     }
 
+    get unit() {
+        return this.actionFormGroup.get('unit');
+    }
+
+    get type() {
+        return this.actionFormGroup.get('type');
+    }
+
     get parentCode() {
         return this.actionFormGroup.get('parentCode');
+    }
+
+    get parentId() {
+        return this.actionFormGroup.get('parentId');
+    }
+
+    get parentText() {
+        return this.actionFormGroup.get('parentText');
+    }
+
+    get show() {
+        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -89,7 +121,12 @@ export class CreateComponent implements OnInit {
                         "id": this.eximGoodDetail.id,
                         "code": this.eximGoodDetail.code,
                         "name": this.eximGoodDetail.name,
-                        "parentCode": this.eximGoodDetail.parentCode
+                        "type": this.eximGoodDetail.type,
+                        "unit": this.eximGoodDetail.unit,
+                        "parentCode": this.eximGoodDetail.parentCode,
+                        "parentId": this.eximGoodDetail.parentId,
+                        "parentText": this.eximGoodDetail.parent == null ? "" : (this.eximGoodDetail.parent.code + ": " + this.eximGoodDetail.parent.name),
+                        "show": this.eximGoodDetail.show
                     });
 
                 } else {
@@ -111,13 +148,20 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ExImGoodModel;
 
+        data.parentCode = data.parentCode == '' ? null : data.parentCode;
+        data.parentId = data.parentId == '' ? null : data.parentId;
+
         if (data.id.toString() === '') {
             // Tạo mới
             try {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
-                    "parentCode": data.parentCode
+                    "type": data.type,
+                    "unit": data.unit,
+                    "parentCode": data.parentCode,
+                    "parentId": data.parentId,
+                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -155,4 +199,99 @@ export class CreateComponent implements OnInit {
             }
         }
     }
+
+
+    // DropDown Tree
+    json2TreeNode(jsonNode: any) : TreeNode {
+        let newNode : TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+                type: jsonNode.type,
+                unit: jsonNode.unit
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes(){
+        this.loading = true;
+
+        try {
+            this.service.getByParentCode("0").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes : TreeNode[] = [];
+                    let exImGoods : ExImGoodModel[] = result.data;
+                    
+                    for (let exImGood of exImGoods) {
+                        treeNodes.push(this.json2TreeNode(exImGood));
+                    }
+                    
+                    this.treeNodes = treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+            
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    onNodeExpand(event) {
+        const node = event.node;
+        
+        try {
+            this.service.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let exImGoods : ExImGoodModel[] = result.data;
+                    
+                    for (let exImGood of exImGoods) {
+                        node.children.push(this.json2TreeNode(exImGood));
+                    }
+
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    onNodeSelect(event){
+        this.actionFormGroup.patchValue({
+            "parentCode": event.node.data.code,
+            "parentId": event.node.data.id,
+            "parentText": event.node.data.code + ": " + event.node.data.name
+        });
+        this.hideTree = true;
+    }
+
+    onNodeUnselect(event){
+        this.deleteNodeSelect();
+    }
+
+    deleteNodeSelect(){
+        this.actionFormGroup.patchValue({
+            "parentCode": "",
+            "parentId": "",
+            "parentText": ""
+        });
+        this.hideTree = true;   
+    }
+
+
 }

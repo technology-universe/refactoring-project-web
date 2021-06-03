@@ -2,23 +2,27 @@
     <div class="card-body">
         <div class="row">
             <div class="col">
-                <label for="se-option" class="col-2" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
+                <label for="se-option" class="col-2"
+                    style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
                     translate}}:</label>
                 <select id="se-option" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
                     <option>{{'category-every-day' | translate}}</option>
                     <option>{{'category-every-week' | translate}}</option>
                     <option>{{'category-every-month' | translate}}</option>
                 </select>
-                <button class="btn btn-primary group-right-items" style="height: 100%;">
+                <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i
+                        class="mdi mdi-check"></i>
                     {{"global_submit" | translate}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col">
-                <label for="se-option" class="col-2" style="font-weight: bold; padding-right: 20px;">{{'category-province-name' |
+                <label for="se-option" class="col-2"
+                    style="font-weight: bold; padding-right: 20px;">{{'category-province-name' |
                     translate}}:</label>
-                    <!-- <span>&nbsp;&nbsp;</span> -->
-                <select (change)="loadData($event.target.value)" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
+                <!-- <span>&nbsp;&nbsp;</span> -->
+                <select (change)="loadData($event.target.value)" class="col-3 custom-select"
+                    style="width: 25%; padding-left: 10px;">
                     <option value="" disabled selected class="text-center"></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}

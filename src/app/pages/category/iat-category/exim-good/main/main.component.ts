@@ -20,7 +20,8 @@ export class MainComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    
+    trees: TreeNode[] = []
+
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -30,6 +31,9 @@ export class MainComponent implements OnInit {
     searchKey: string = "";
     sortBy: string = '';
     sortOrder: string = '';
+
+    page: number = 1;
+    pageSize: number = 10;
 
     constructor(public exImGoodService: ExImGoodService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
@@ -44,7 +48,10 @@ export class MainComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode
+                parentCode: jsonNode.parentCode,
+                type: jsonNode.type,
+                unit: jsonNode.unit,
+                show: jsonNode.show,
             }
         }
         return newNode;
@@ -64,7 +71,8 @@ export class MainComponent implements OnInit {
                         treeNodes.push(this.json2TreeNode(ex));
                     }
                     
-                    this.treeNodes = treeNodes;
+                    this.trees = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                 } else {
                     this.toast.error(result.message);
                 }
@@ -76,6 +84,10 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
+    }
+
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
     onNodeExpand(event) {
@@ -90,8 +102,7 @@ export class MainComponent implements OnInit {
                     let eximGoods : ExImGoodModel[] = result.data;
                     
                     for (let ex of eximGoods) {
-                        if(ex.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(ex));
+                        node.children.push(this.json2TreeNode(ex));
                     }
 
                     this.treeNodes = [...this.treeNodes];
@@ -164,6 +175,8 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
+
+                    this.loadNodes();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -174,8 +187,7 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteModal.close()
-        window.location.reload()
+        this.deleteModal.close();
     }
 
 }

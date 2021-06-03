@@ -1,0 +1,151 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { ProdEqptFoodService } from '../../../shared/services/prod-eqpt-food.service';
+import { ProdEqptFoodModel } from '../../../shared/models/pro-eqpt-food.model';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+  selector: 'app-create',
+  templateUrl: './create.component.html',
+  styleUrls: ['./create.component.scss']
+})
+export class CreateComponent implements OnInit {
+
+    prodEqptFoodId: string;
+    activeUrl: string = "";
+    isCreatePage: boolean;
+    actionFormGroup: FormGroup;
+    prodEqptFoodDetail: ProdEqptFoodModel;
+
+    constructor(public service: ProdEqptFoodService, public toast: ToastrService
+        , private routerService: Router
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService) {
+        this.activatedRoute.params.subscribe(params => {
+            this.prodEqptFoodId = params.id;
+        })
+        this.routerService.events.subscribe((val) => {
+            if (val instanceof NavigationEnd) {
+                this.activeUrl = val.url;
+                if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+                else this.isCreatePage = false;
+            }
+        })
+    }
+
+    ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            name: new FormControl('', [Validators.required]),
+            show: new FormControl('1', [Validators.required])
+        });
+        this.checkUrl();
+        if (!this.isCreatePage && this.prodEqptFoodId) {
+            this.loadData();
+        }
+    }
+
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
+
+    get name() {
+        return this.actionFormGroup.get('name');
+    }
+
+    get show() {
+        return this.actionFormGroup.get('show');
+    }
+
+    get actionFormGroupComtrol() {
+        return this.actionFormGroup.controls;
+    }
+
+    checkUrl() {
+        this.activeUrl = this.routerService.url;
+        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
+    }
+
+    loadData() {
+        try {
+            this.service.getDetail(this.prodEqptFoodId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.prodEqptFoodDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        "id": this.prodEqptFoodDetail.id,
+                        "name": this.prodEqptFoodDetail.name,
+                        "show": this.prodEqptFoodDetail.show
+                    });
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    back() {
+        this.routerService.navigate(['category/industry-and-trade/14'], { queryParams: {} });
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as ProdEqptFoodModel;
+
+        if (data.id.toString() === '') {
+            // Tạo mới
+            try {
+                const reqObjectData = {
+                    "name": data.name,
+                    "show": data.show
+                }
+
+                this.service.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+
+                        this.routerService.navigate(['/category/industry-and-trade/14'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.service.update(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.routerService.navigate(['/category/industry-and-trade/14'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+    }
+
+}

@@ -16,17 +16,31 @@ export class AdminGuard implements CanActivate, CanLoad {
   canActivate() :boolean {
     //get current user and check valid token
     //check token if need
-    if (this.authService.isLoginUser() && this.authService.isAdmin()) return true;
+    if (this.authService.isLoginUser()) {
+      if (this.authService.isAdmin()) return true;
+      else {
+        this.routerService.navigate(["error/401"]);
+      return false;
+      }
+    }
     else {
-      this.routerService.navigate(["error/401"]);
+      this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm");
+      this.routerService.navigate(["auth"])
       return false;
     }
   }
 
   canLoad() :boolean {
-    if (this.authService.isLoginUser() && this.authService.isAdmin()) return true;
+    if (this.authService.isLoginUser()) {
+      if (this.authService.isAdmin()) return true;
+      else {
+        this.routerService.navigate(["error/401"]);
+      return false;
+      }
+    }
     else {
-      this.routerService.navigate(["error/401"]);
+      this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm");
+      this.routerService.navigate(["auth"])
       return false;
     }
   }

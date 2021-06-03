@@ -53,6 +53,7 @@
                                     <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
                                     <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-bg-primary">{{user.role.code}}</label></td>
                                     <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-bg-info">{{user.role.code}}</label></td>
+                                    <td *ngIf="!defaultRoles.includes(user.role.code)"><label class="badge badge-pill badge-bg-success">{{user.role.code}}</label></td>
                                     <!-- <td>{{user.username}}</td> -->
                                     <td>{{user.email}}</td>
                                     <td *ngIf="user.department" class="department-overflow">{{user.department.name}}</td>

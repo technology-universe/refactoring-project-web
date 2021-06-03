@@ -42,9 +42,43 @@
                         </div>
 
                         <div class="row mb-3">
-                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-economic-sector-parentcode' | translate}}:</label>
+                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-economic-sector-parent' | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="parentCode" formControlName="parentCode">
+                                <div class="dropdownTree_container">
+                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="parentText"
+                                        autocomplete="off" (click)="hideTree = !hideTree" readonly>
+                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
+                                    <div class="dropdownTree_content" [hidden]="hideTree">
+
+                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [lazy]="true" [loading]="loading" selectionMode="single"
+                                            (onNodeExpand)="onNodeExpand($event)" (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
+                                            <ng-template pTemplate="header">
+                                                <tr>
+                                                    <th style="width: 180px;">{{'category-economic-sector-code' | translate}}</th>
+                                                    <th>{{'category-economic-sector-name' | translate}}</th>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                                <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                                    <td>
+                                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                        {{rowData.code}}
+                                                    </td>
+                                                    <td>{{rowData.name}}</td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-treeTable>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <label><input type="radio" value="1" formControlName="show"> {{'show' | translate}}</label>
+                                <label><input type="radio" value="0" formControlName="show"> {{'hide' | translate}}</label>
                             </div>
                         </div>
 

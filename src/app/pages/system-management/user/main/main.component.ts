@@ -15,6 +15,7 @@ import { UsersModel } from '../../shared/models/user.model';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  defaultRoles: string[] = ['ADMIN', 'OPERATOR', 'LGSP'];
   listUsers: UsersModel[] = [];
   allUsers: UsersModel[] = [];
   //pagination

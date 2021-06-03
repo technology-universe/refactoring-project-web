@@ -22,6 +22,8 @@ export class CategoryComponent implements OnInit {
   iatCategoryMenu: CategoryMenuModel[] = [];
   isCollapseIatCategory: boolean = false;
 
+  categoryTitle : string;
+
   constructor(public toast: ToastrService, public translate: TranslateService, private routerService: Router, public activatedRoute: ActivatedRoute,
     private categoryService: CategoryService) 
     {
@@ -31,7 +33,9 @@ export class CategoryComponent implements OnInit {
           if (this.activeUrl.includes("/category/shared")) this.isSharedCategoryPage = true;
           else this.isSharedCategoryPage = false;
         }
-      })
+
+        this.breadcrumb();
+      });
     }
 
   ngOnInit(): void {
@@ -50,6 +54,45 @@ export class CategoryComponent implements OnInit {
     for (let submenu of menu){
       if (submenu.id === "iat") this.iatCategoryMenu = submenu.data;
       else if (submenu.id === "shared") this.sharedCategoryMenu = submenu.data;
+    }
+  }
+
+  breadcrumb(){
+    switch(this.activeUrl){
+      case "/category/shared/1": this.categoryTitle = "category-administrative-unit"; break;
+      case "/category/shared/2": this.categoryTitle = "category-ethnic_category_title"; break;
+      case "/category/shared/3": this.categoryTitle = "category-religion_category_title"; break;
+      case "/category/shared/4": this.categoryTitle = "category-gender_category_title"; break;
+      case "/category/shared/5": this.categoryTitle = "category-nationality_category_title"; break;
+      case "/category/shared/6": this.categoryTitle = "category-state-agency_category_title"; break;
+      case "/category/shared/7": this.categoryTitle = ""; break;
+      case "/category/shared/8": this.categoryTitle = ""; break;
+      case "/category/shared/9": this.categoryTitle = ""; break;
+      case "/category/shared/10": this.categoryTitle = ""; break;
+      case "/category/shared/11": this.categoryTitle = "category-admstrproced_category_title"; break;
+      case "/category/shared/12": this.categoryTitle = "category-document-type_category_title"; break;
+      case "/category/shared/13": this.categoryTitle = "category-attached-file-type_title"; break;
+      case "/category/shared/14": this.categoryTitle = "category-process-time_title"; break;
+
+      case "/category/industry-and-trade/1": this.categoryTitle = "category-economic-sector_category_title"; break;
+      case "/category/industry-and-trade/2": this.categoryTitle = "category-product-sector_category_title"; break;
+      case "/category/industry-and-trade/3": this.categoryTitle = "category-exim-good_category_title"; break;
+      case "/category/industry-and-trade/4": this.categoryTitle = "category-business-admstr-unit-type_category_title"; break;
+      case "/category/industry-and-trade/5": this.categoryTitle = "category-ins-trade-sector_category_title"; break;
+      case "/category/industry-and-trade/6": this.categoryTitle = "category-ins-trade-target_category_title"; break;
+      case "/category/industry-and-trade/7": this.categoryTitle = "category-exim-service_category_title"; break;
+      case "/category/industry-and-trade/8": this.categoryTitle = "category-price-stabilized-good_category_title"; break;
+      case "/category/industry-and-trade/9": this.categoryTitle = "category-unit_category_title"; break;
+      case "/category/industry-and-trade/10": this.categoryTitle = "category-prod-eqpt-gas-title"; break;
+      case "/category/industry-and-trade/11": this.categoryTitle = "category-prod-eqpt-chemical-title"; break;
+      case "/category/industry-and-trade/12": this.categoryTitle = "category-prod-eqpt-wine-title"; break;
+      case "/category/industry-and-trade/13": this.categoryTitle = "category-prod-eqpt-electric-title"; break;
+      case "/category/industry-and-trade/14": this.categoryTitle = "category-prod-eqpt-food-title"; break;
+      case "/category/industry-and-trade/15": this.categoryTitle = "category-prod-eqpt-petrol-title"; break;
+      case "/category/industry-and-trade/16": this.categoryTitle = "category-prod-eqpt-tobacco-title"; break;
+      case "/category/industry-and-trade/17": this.categoryTitle = "category-prod-eqpt-it-title"; break;
+      case "/category/industry-and-trade/18": this.categoryTitle = "category-fresh-food-title"; break;
+      case "/category/industry-and-trade/19": this.categoryTitle = "category-product-quality-title"; break;
     }
   }
 }
