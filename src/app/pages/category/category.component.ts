@@ -59,7 +59,7 @@ export class CategoryComponent implements OnInit {
 
   breadcrumb(){
     switch(this.activeUrl){
-      case "/category/shared/1": this.categoryTitle = "category-business-admstr-unit-type_category_title"; break;
+      case "/category/shared/1": this.categoryTitle = "category-administrative-unit"; break;
       case "/category/shared/2": this.categoryTitle = "category-ethnic_category_title"; break;
       case "/category/shared/3": this.categoryTitle = "category-religion_category_title"; break;
       case "/category/shared/4": this.categoryTitle = "category-gender_category_title"; break;
@@ -71,6 +71,8 @@ export class CategoryComponent implements OnInit {
       case "/category/shared/10": this.categoryTitle = ""; break;
       case "/category/shared/11": this.categoryTitle = "category-admstrproced_category_title"; break;
       case "/category/shared/12": this.categoryTitle = "category-document-type_category_title"; break;
+      case "/category/shared/13": this.categoryTitle = "category-attached-file-type_title"; break;
+      case "/category/shared/14": this.categoryTitle = "category-process-time_title"; break;
 
       case "/category/industry-and-trade/1": this.categoryTitle = "category-economic-sector_category_title"; break;
       case "/category/industry-and-trade/2": this.categoryTitle = "category-product-sector_category_title"; break;
@@ -89,6 +91,8 @@ export class CategoryComponent implements OnInit {
       case "/category/industry-and-trade/15": this.categoryTitle = "category-prod-eqpt-petrol-title"; break;
       case "/category/industry-and-trade/16": this.categoryTitle = "category-prod-eqpt-tobacco-title"; break;
       case "/category/industry-and-trade/17": this.categoryTitle = "category-prod-eqpt-it-title"; break;
+      case "/category/industry-and-trade/18": this.categoryTitle = "category-fresh-food-title"; break;
+      case "/category/industry-and-trade/19": this.categoryTitle = "category-product-quality-title"; break;
     }
   }
 }

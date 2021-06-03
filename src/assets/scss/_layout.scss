@@ -175,10 +175,12 @@ table span.pathname{
 
 .card {
 
+  // min-height: calc(95% - 1rem);
   &.full-height {
     min-height: calc(100vh - 7rem);
     height: 100%!important;
   }
+
 
   .card-body{
     padding: 1rem;
@@ -208,6 +210,11 @@ select.form-control {
   option.title {
     color: #ccc;
   }
+}
+
+.btnHeader{
+  width: 100px;
+  height: 30px;
 }
 
 
@@ -460,15 +467,6 @@ span.content {
   border-radius: 50% !important;
 }
 
-.text-overflow{
-  white-space: nowrap;
-  width: 200px!important;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  display: inline-block;
-  line-height: 1.3;
-}
-
 .dropdown-menu-end{
   position: absolute;
   left: auto !important;
@@ -516,6 +514,17 @@ span.content {
   html {
     font-size: 1rem;
   }
+}
+.md-drppicker{
+  position: fixed !important;
+}
+
+.esri-attribution__sources {
+  display: none;
+}
+
+.esri-attribution__powered-by {
+  display: none;
 }
 
 // PrimNG Tree
@@ -570,17 +579,4 @@ p-treetable{
       text-align:center;
       cursor:pointer;
   }
-}
-
-
-.md-drppicker{
-  position: fixed !important;
-}
-
-.esri-attribution__sources {
-  display: none;
-}
-
-.esri-attribution__powered-by {
-  display: none;
 }

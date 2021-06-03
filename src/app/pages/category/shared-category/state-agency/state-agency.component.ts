@@ -4,6 +4,9 @@ import { StateAgencyService } from '../../shared/services/state-agency.service';
 import { StateAgencyModel } from '../../shared/models/state-agency';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+
+import { Tree, TreeModule } from 'primeng/tree';
+import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 
 @Component({
@@ -20,6 +23,10 @@ export class StateAgencyComponent implements OnInit {
     sortBy: string = '';
     sortOrder: string = '';
 
+    trees: TreeNode[] = []
+    page: number = 1;
+    pageSize: number = 10;
+
     constructor(private router: Router, private stateAgencyService: StateAgencyService, public toast: ToastrService) { }
 
     ngOnInit(): void {
@@ -32,7 +39,8 @@ export class StateAgencyComponent implements OnInit {
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
-                name: jsonNode.name
+                name: jsonNode.name,
+                parentCode: jsonNode.parentCode
             }
         }
         return newNode;
@@ -52,7 +60,9 @@ export class StateAgencyComponent implements OnInit {
                         treeNodes.push(this.json2TreeNode(stateAgency));
                     }
 
-                    this.treeNodes = treeNodes;
+                    this.trees = treeNodes
+                    this.treeNodes = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
                 } else {
                     this.toast.error(result.message);
                 }
@@ -64,6 +74,10 @@ export class StateAgencyComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
+    }
+
+    onPageChange() {
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
     onNodeExpand(event) {
@@ -78,7 +92,8 @@ export class StateAgencyComponent implements OnInit {
                     let stateAgencys: StateAgencyModel[] = result.data;
 
                     for (let stateAgency of stateAgencys) {
-                        node.children.push(this.json2TreeNode(stateAgency));
+                        if (stateAgency.parentCode === node.data.code)
+                            node.children.push(this.json2TreeNode(stateAgency));
                     }
 
                     this.treeNodes = [...this.treeNodes];

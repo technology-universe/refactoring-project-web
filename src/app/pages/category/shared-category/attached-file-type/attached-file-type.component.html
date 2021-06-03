@@ -1,0 +1,59 @@
+<div class="detail-page">
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <searchbox [id]='"searchAttachedFile"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </div>
+                    </form>
+                </form>
+                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
+                translate}}:</label>
+            <select id="se-option" class="custom-select" style="width: 25%;">
+                <option>{{'category-every-day' | translate}}</option>
+                <option>{{'category-every-week' | translate}}</option>
+                <option>{{'category-every-month' | translate}}</option>
+            </select>
+            <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i class="mdi mdi-check"></i>
+                {{"global_submit" | translate}}</button>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <p-treeTable #tt [value]="treeNodes" [lazy]="false" [loading]="loading" styleClass="p-treetable-sm" [globalFilterFields]="['code', 'name', 'description']">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>{{'category-attached-file-type-code' | translate}}</th>
+                        <th>{{'category-attached-file-type-name' | translate}}</th>
+                        <th>{{'category-attached-file-type-description' | translate}}</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                    <tr>
+                        <td>
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{rowData.code}}
+                        </td>
+                        <td>{{rowData.name}}</td>
+                        <td>{{rowData.description}}</td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
+            [boundaryLinks]="true" aria-label="Default pagination"
+            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+            [ellipses]="false"
+            (pageChange)="onPageChange()"></ngb-pagination>
+        </div>
+    </div>
+</div>
