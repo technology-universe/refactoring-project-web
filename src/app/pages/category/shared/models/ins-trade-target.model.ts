@@ -3,9 +3,11 @@ export class InsTradeTargetModel {
     code: string
     name: string
     parentCode: string
+    parentId: string
     isGroup: number
     show: number
     lgspId: string
     syncStatus: string
     syncDate: string
+    parent: InsTradeTargetModel
 }
