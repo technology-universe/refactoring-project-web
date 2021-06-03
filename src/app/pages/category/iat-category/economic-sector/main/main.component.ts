@@ -68,7 +68,6 @@ export class MainComponent implements OnInit {
                         treeNodes.push(this.json2TreeNode(ecom));
                     }
                     this.trees = treeNodes
-                    this.treeNodes = treeNodes
                     this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                 } else {
                     this.toast.error(result.message);
