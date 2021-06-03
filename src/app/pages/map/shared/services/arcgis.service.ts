@@ -25,7 +25,7 @@ export class ArcgisService {
   private token: string;
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
-    // console.log(this.token)
+    console.log(this.token)
   }
 
   public getAllDataLayer(sortOrder: string, sortBy: string, searchKey: string = "", layer: string) {
@@ -279,11 +279,6 @@ export class ArcgisService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const hashLayerUrl = {
-      "industrial-cluster": `${this.apiURl}/${Constant.PUT_INDUSTRIAL_CLUSTER}`,
-      "mall": `${this.apiURl}/${Constant.GET_PAGE_MALL}`,
-      "market": `${this.apiURl}/${Constant.GET_PAGE_MARKET}`
-    }
     const hashReturn = {
       "industrial-cluster": (bag) => {
         return this.http.put<any>(url, bag, { headers: headers });
@@ -295,18 +290,15 @@ export class ArcgisService {
         return this.http.put<any>(url, bag, { headers: headers });
       }
     }
-
-    const url = hashLayerUrl["industrial-cluster"]
+    const url = `${this.apiURl}/${Constant.UPDATE_DATA}`
+      .replace('{layer', layer)
       .replace('{id}', id)
-    const cvtData = this.convertDataSent(data)
+    const cvtData = this.convertDatauUpdate(data)
 
     return hashReturn["industrial-cluster"](cvtData)
   }
 
-  private convertDataSent(data: any): any {
-    if (data['ward']) '';
-    if (data['shape']) '';
-    if (data['district']) '';
+  private convertDatauUpdate(data: any): any {
     return {}
   }
 
