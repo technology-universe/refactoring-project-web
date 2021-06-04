@@ -12,8 +12,7 @@
         <div class="form-group" *ngFor="let item of formDetail.value | keyvalue">
             <div *ngIf="!selector[item.key]">
                 <label for="{{item.key}}">{{item.key}}:</label>
-                <input id="{{item.key}}" class="form-control" type="text" formControlName="{{item.key}}" placeholder=""
-                    value="{{item.value}}">
+                <input id="{{item.key}}" class="form-control" type="text" formControlName="{{item.key}}" placeholder="">
             </div>
             <div *ngIf="selector[item.key]">
                 <label for="{{item.key}}" style="color: red;">{{item.key}}:</label>

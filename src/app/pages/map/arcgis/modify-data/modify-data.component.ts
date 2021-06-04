@@ -60,7 +60,6 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
             for (let key in this.formDetail.value) {
               this.formDetail.removeControl(key);
             }
-            console.log(rs)
             if(rs["code"] != 0) {
               this.loadingDetail = true;
               return;
@@ -147,6 +146,6 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
     return event
   }
   showCheck() {
-    console.log(this.formDetail.value)
+    // console.log(this.formDetail.value)
   }
 }
