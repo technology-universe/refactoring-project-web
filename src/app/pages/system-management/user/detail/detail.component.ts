@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UsersModel } from '../../shared/models/user.model';
+import { Constant } from '@core/constant/AnyConstant';
 
 @Component({
   selector: 'app-detail',
@@ -13,6 +14,7 @@ import { UsersModel } from '../../shared/models/user.model';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
+  defaultRoles = Constant.DEFAULT_ROLES;
   userId: string;
   userDetail: UsersModel = this.userService.userSample;
   //delete modal

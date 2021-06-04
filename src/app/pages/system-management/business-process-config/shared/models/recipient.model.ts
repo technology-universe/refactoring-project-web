@@ -8,10 +8,10 @@ export class RecipientModel {
 }
 
 export class ActionRecipientModel {
-  id: number;
-  name : string;
-  mail: string;
-  authorize: number;
-  last_login: string;
-  last_logout : string;
+  busiProcStep: BusiProcStepModal;
+  recipient: BusiProcStepModal;
+}
+
+export class BusiProcStepModal {
+  id: string;
 }

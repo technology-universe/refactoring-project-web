@@ -1,17 +1,17 @@
-<div class="card full-height">
-    <div class="card-body">
+<div class="card full-height h-100">
+    <div class="card-body flex-fill">
         <div class="detail-page">
             <div class="title">
                 <span>{{'busi-proc-config-recipient_title' | translate}}</span>
                 <div class="group-right-items">
-                    <button class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
-                    <button class="btn btn-danger" *ngIf="selectedRecipient.length > 0" (click)="delete('multi-recipients','')" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
+                    <button class="btn btn-primary" [disabled]="!stepId" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                    <button class="btn btn-danger" *ngIf="selectedUsers.length > 0" (click)="delete('multi-recipients','')" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
                 </div>
             </div> 
             <div class="mb-2">
                 <searchbox [id]='"bpc_recipient_searchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
-            <div class="table-responsive">
+            <div class="table-responsive pt-2">
                 <table class="table table-borderless table-hover">
                     <tbody *ngIf="showingData.length > 0">
                         <tr>
@@ -24,7 +24,7 @@
                             <td style="height: 45px;">{{recipient.recipient.firstName}} {{recipient.recipient.lastName}}</td>                                     
                             <td class="row" style="height: 45px!important; float: right;">
                                 <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="delete('recipient', recipient.recipient.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(recipient)" #checkRecipient (change)="onCheck(recipient, checkRecipient.checked)" name="recipientCheckbox">
+                                <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(recipient.recipient)" #checkRecipient (change)="onCheck(recipient, checkRecipient.checked)" name="recipientCheckbox">
                             </td>
                         </tr>
                     </tbody> 
@@ -49,4 +49,6 @@
         </ngb-pagination> 
     </div>
 </div>
+
 <confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<bpc-create-recipient (onClick)="submitCreate($event)" ></bpc-create-recipient>

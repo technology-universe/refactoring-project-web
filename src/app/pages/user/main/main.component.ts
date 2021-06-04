@@ -17,6 +17,7 @@ import { TTL } from '@app/core/constant/AnyConstant';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  defaultRoles = Constant.DEFAULT_ROLES;
   userDetail: UserDataModel = this.userService.userSample;
   imgUrl: string;
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;

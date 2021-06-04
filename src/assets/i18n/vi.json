@@ -270,6 +270,8 @@
     "busi-proc-config-step_update-success": "Cập nhật bước quy trình nghiệp vụ thành công",
     "busi-proc-config-step_create-success": "Tạo mới bước quy trình nghiệp vụ thành công",
     "busi-proc-config-recipient_title": "Phân công",
+    "busi-proc-config-recipient_create-title": "Phân công quy trình nghiệp vụ",
+    "busi-proc-config-recipient_create-success": "Phân công quy trình nghiệp vụ thành công",
     "busi-proc-config-recipient_notify_select_step": "Vui lòng chọn Bước quy trình nghiệp vụ để xem Phân công",
     "busi-proc-config-recipient_notify_1": "Click vào nút",
     "busi-proc-config-recipient_notify_2": "để phân công người dùng vào bước quy trình nghiệp vụ",

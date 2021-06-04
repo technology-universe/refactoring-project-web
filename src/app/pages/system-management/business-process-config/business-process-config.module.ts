@@ -8,11 +8,12 @@ import { BusinessProcessConfigComponent } from './business-process-config.compon
 import { StepComponent } from './step/step.component';
 import { RecipientComponent } from './recipient/recipient.component';
 import { CreateStepComponent } from './create-step/create-step.component';
+import { CreateRecipientComponent } from './create-recipient/create-recipient.component';
 
 
 
 @NgModule({
-  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent],
+  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent, CreateRecipientComponent],
   imports: [
     CommonModule,
     BusinessProcessConfigRoutingModule,

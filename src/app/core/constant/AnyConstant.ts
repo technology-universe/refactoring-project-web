@@ -5,6 +5,7 @@ export const TTL = {
 
 export const Constant = {
     UNKNOWN_IMG_URL: "assets/images/icons/unknown_user.jpg",
+    DEFAULT_ROLES: ['ADMIN', 'OPERATOR', 'LGSP']
 }
 
 export const CacheConst = { 

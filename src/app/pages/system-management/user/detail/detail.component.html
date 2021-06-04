@@ -93,7 +93,8 @@
                                     <ng-template #roleUser>
                                         <span *ngIf="userDetail.role.code === 'ADMIN'" class="badge badge-bg-warning">{{userDetail.role.code}}</span>
                                         <span *ngIf="userDetail.role.code === 'OPERATOR'" class="badge badge-bg-primary">{{userDetail.role.code}}</span>
-                                        <span *ngIf="userDetail.role.code === 'LGSP'" class="badge badge-bg-success">{{userDetail.role.code}}</span>
+                                        <span *ngIf="userDetail.role.code === 'LGSP'" class="badge badge-bg-info">{{userDetail.role.code}}</span>
+                                        <td *ngIf="!defaultRoles.includes(userDetail.role.code)"><span class="badge badge-pill badge-bg-success">{{userDetail.role.code}}</span></td>
                                     </ng-template>
                                 </div>
                             </div>
