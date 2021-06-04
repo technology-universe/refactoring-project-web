@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-
+import { TreeNode } from 'primeng/api';
 
 @Component({
     selector: 'app-create',
@@ -22,6 +22,11 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     insTradeTargetDetail: InsTradeTargetModel;
+
+    // PrimeNG TreeTable trong combobox
+    hideTree: boolean;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
 
     constructor(public service: InsTradeTargetService, public toast: ToastrService
         , private routerService: Router
@@ -37,6 +42,7 @@ export class CreateComponent implements OnInit {
                 else this.isCreatePage = false;
             }
         })
+        this.hideTree = true;
     }
 
     ngOnInit(): void {
@@ -44,12 +50,16 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),    
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl('')
+            parentCode: new FormControl(''),
+            parentId: new FormControl(''),
+            parentText: new FormControl(''),
+            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.insTradeTargetId) {
             this.loadData();
         }
+        this.loadNodes();
     }
 
     get id() {
@@ -66,6 +76,18 @@ export class CreateComponent implements OnInit {
 
     get parentCode() {
         return this.actionFormGroup.get('parentCode');
+    }
+
+    get parentId() {
+        return this.actionFormGroup.get('parentId');
+    }
+
+    get parentText() {
+        return this.actionFormGroup.get('parentText');
+    }
+
+    get show() {
+        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -89,7 +111,10 @@ export class CreateComponent implements OnInit {
                         "id": this.insTradeTargetDetail.id,
                         "code": this.insTradeTargetDetail.code,
                         "name": this.insTradeTargetDetail.name,
-                        "parentCode": this.insTradeTargetDetail.parentCode
+                        "parentCode": this.insTradeTargetDetail.parentCode,
+                        "parentId": this.insTradeTargetDetail.parentId,
+                        "parentText": this.insTradeTargetDetail.parent == null ? "" : (this.insTradeTargetDetail.parent.code + ": " + this.insTradeTargetDetail.parent.name),
+                        "show": this.insTradeTargetDetail.show
                     });
 
                 } else {
@@ -111,13 +136,18 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as InsTradeTargetModel;
 
+        data.parentCode = data.parentCode == '' ? null : data.parentCode;
+        data.parentId = data.parentId == '' ? null : data.parentId;
+
         if (data.id.toString() === '') {
             // Tạo mới
             try {
                 const reqObjectData = {
                     "code": data.code,
                     "name": data.name,
-                    "parentCode": data.parentCode
+                    "parentCode": data.parentCode,
+                    "parentId": data.parentId,
+                    "show": data.show
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
@@ -143,7 +173,7 @@ export class CreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.routerService.navigate(['/category/industry-and-trade/1'], {});
+                        this.routerService.navigate(['/category/industry-and-trade/6'], {});
                     } else {
                         this.toast.error(result.message);
                     }
@@ -155,4 +185,97 @@ export class CreateComponent implements OnInit {
             }
         }
     }
+
+
+    // DropDown Tree
+    json2TreeNode(jsonNode: any) : TreeNode {
+        let newNode : TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes(){
+        this.loading = true;
+
+        try {
+            this.service.getByParentCode("0").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes : TreeNode[] = [];
+                    let insTradeTargets : InsTradeTargetModel[] = result.data;
+                    
+                    for (let insTradeTarget of insTradeTargets) {
+                        treeNodes.push(this.json2TreeNode(insTradeTarget));
+                    }
+                    
+                    this.treeNodes = treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+            
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    onNodeExpand(event) {
+        const node = event.node;
+        
+        try {
+            this.service.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let insTradeTargets : InsTradeTargetModel[] = result.data;
+                    
+                    for (let insTradeTarget of insTradeTargets) {
+                        node.children.push(this.json2TreeNode(insTradeTarget));
+                    }
+
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    onNodeSelect(event){
+        this.actionFormGroup.patchValue({
+            "parentCode": event.node.data.code,
+            "parentId": event.node.data.id,
+            "parentText": event.node.data.code + ": " + event.node.data.name
+        });
+        this.hideTree = true;
+    }
+
+    onNodeUnselect(event){
+        this.deleteNodeSelect();
+    }
+
+    deleteNodeSelect(){
+        this.actionFormGroup.patchValue({
+            "parentCode": "",
+            "parentId": "",
+            "parentText": ""
+        });
+        this.hideTree = true;   
+    }
+
+
 }

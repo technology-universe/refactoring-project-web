@@ -31,6 +31,10 @@ export class MainComponent implements OnInit {
     sortBy: string = '';
     sortOrder: string = '';
 
+    trees: TreeNode[] = []
+    page: number = 1;
+    pageSize: number = 10;
+
     constructor(public insTradeTargetService: InsTradeTargetService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
     ngOnInit(): void {
@@ -44,7 +48,8 @@ export class MainComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show
             }
         }
         return newNode;
@@ -64,7 +69,8 @@ export class MainComponent implements OnInit {
                         treeNodes.push(this.json2TreeNode(insTradeTarget));
                     }
                     
-                    this.treeNodes = treeNodes;
+                    this.trees = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                 } else {
                     this.toast.error(result.message);
                 }
@@ -76,6 +82,10 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
+    }
+
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
     onNodeExpand(event) {
@@ -90,8 +100,7 @@ export class MainComponent implements OnInit {
                     let insTradeTargets : InsTradeTargetModel[] = result.data;
                     
                     for (let insTradeTarget of insTradeTargets) {
-                        if(insTradeTarget.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(insTradeTarget));
+                        node.children.push(this.json2TreeNode(insTradeTarget));
                     }
 
                     this.treeNodes = [...this.treeNodes];
@@ -174,8 +183,8 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteModal.close()
-        window.location.reload()
+        this.deleteModal.close();
+        this.loadNodes();
     }
 
 }

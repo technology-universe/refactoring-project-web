@@ -10,6 +10,8 @@ import { GenderComponent } from './shared-category/gender/gender.component'
 import { NationalityComponent } from './shared-category/nationality/nationality.component'
 import { StateAgencyComponent } from './shared-category/state-agency/state-agency.component';
 import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
+import { ProcessTimeComponent } from './shared-category/process-time/process-time.component';
+import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
 
 const routes: Routes = [
   {
@@ -19,14 +21,14 @@ const routes: Routes = [
         { path: 'shared/1', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-unit/administrative-unit.module').then(m => m.AdministrativeUnitModule)},
         { path: 'shared/2', canActivate: [AuthGuard], component: EthnicComponent },
         { path: 'shared/3', canActivate: [AuthGuard], component: ReligionComponent },
-
-        { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
-
         { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
         { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
+        { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
-        
+        { path: 'shared/13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },
+        { path: 'shared/14', canActivate: [AuthGuard], component: ProcessTimeComponent },
+
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 
         { path: 'industry-and-trade/1', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/economic-sector/economic-sector.module').then(m => m.EconomicSectorModule) },
@@ -35,6 +37,19 @@ const routes: Routes = [
         { path: 'industry-and-trade/4', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/business-admstr-unit-type/business-admstr-unit-type.module').then(m => m.BusinessAdmstrUnitTypeModule) },
         { path: 'industry-and-trade/5', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-sector/ins-trade-sector.module').then(m => m.InsTradeSectorModule) },
         { path: 'industry-and-trade/6', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/ins-trade-target/ins-trade-target.module').then(m => m.InsTradeTargetModule) },
+        { path: 'industry-and-trade/7', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/exim-service/exim-service.module').then(m => m.ExImServiceModule) },
+        { path: 'industry-and-trade/8', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/price-stabilized-good/price-stabilized-good.module').then(m => m.PriceStabilizedGoodModule) },
+        { path: 'industry-and-trade/9', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/unit/unit.module').then(m => m.UnitModule) },
+        { path: 'industry-and-trade/10', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-gas/prod-eqpt-gas.module').then(m => m.ProdEqptGasModule) },
+        { path: 'industry-and-trade/11', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-chemical/prod-eqpt-chemical.module').then(m => m.ProdEqptChemicalModule) },
+        { path: 'industry-and-trade/12', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-wine/prod-eqpt-wine.module').then(m => m.ProdEqptWineModule) },
+        { path: 'industry-and-trade/13', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-electric/prod-eqpt-electric.module').then(m => m.ProdEqptElectricModule) },
+        { path: 'industry-and-trade/14', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-food/prod-eqpt-food.module').then(m => m.ProdEqptFoodModule) },
+        { path: 'industry-and-trade/15', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-petrol/prod-eqpt-petrol.module').then(m => m.ProdEqptPetrolModule) },
+        { path: 'industry-and-trade/16', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-tobacco/prod-eqpt-tobacco.module').then(m => m.ProdEqptTobaccoModule) },
+        { path: 'industry-and-trade/17', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-it/prod-eqpt-it.module').then(m => m.ProdEqptITModule) },
+        { path: 'industry-and-trade/18', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/fresh-food/fresh-food.module').then(m => m.FreshFoodModule) },
+        { path: 'industry-and-trade/19', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-quality/product-quality.module').then(m => m.ProductQualityModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

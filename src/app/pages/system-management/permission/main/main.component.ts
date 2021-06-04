@@ -589,7 +589,7 @@ export class MainComponent implements OnInit {
   UP_checkBox(data: UserPermissionModel){
     if (this.UP_isCheckAll) return this.UP_isCheckAll;
     else {
-      return Basic.isArrayIncludesObject(this.UP_selectedUser, data);
+      return Basic.isArrayIncludesObject(this.UP_selectedUser, data.user);
     }
   }
 

@@ -1,0 +1,54 @@
+<div class="card full-height h-100">
+    <div class="card-body flex-fill">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'busi-proc-config-recipient_title' | translate}}</span>
+                <div class="group-right-items">
+                    <button class="btn btn-primary" [disabled]="!stepId" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                    <button class="btn btn-danger" *ngIf="selectedUsers.length > 0" (click)="delete('multi-recipients','')" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
+                </div>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"bpc_recipient_searchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </div>
+            <div class="table-responsive pt-2">
+                <table class="table table-borderless table-hover">
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr>
+                            <td><b>{{'global_all' | translate}}</b></td>
+                            <td class="row" style="height: 45px!important; float: right;">
+                                <input type="checkbox" class="form-check-input my-auto" title="{{'permission-user_perm_checkall' | translate}}" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="userAllCheckbox">
+                            </td> 
+                        </tr>
+                        <tr *ngFor="let recipient of showingData | slice: (page-1) * pageSize : page * pageSize">           
+                            <td style="height: 45px;">{{recipient.recipient.firstName}} {{recipient.recipient.lastName}}</td>                                     
+                            <td class="row" style="height: 45px!important; float: right;">
+                                <button class="btn btn-action mr-3 hover-show" title="{{'global_delete' | translate}}" (click)="delete('recipient', recipient.recipient.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                <input type="checkbox" class="form-check-input my-auto" [checked]="checkBox(recipient.recipient)" #checkRecipient (change)="onCheck(recipient, checkRecipient.checked)" name="recipientCheckbox">
+                            </td>
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="showingData.length == 0 && stepId">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i><br><br>
+                    <i class="not-found-content">{{'busi-proc-config-recipient_notify_1' | translate}} </i>
+                    <a class="not-found-content text-primary cursor-pointer" style="text-decoration: none;" (click)="openCreateModal()">{{'global_create' | translate}}</a>
+                    <i class="not-found-content"> {{'busi-proc-config-recipient_notify_2' | translate}}</i>
+                </div>
+                <div class="mt-2" *ngIf="showingData.length == 0 && !stepId">
+                    <i class="not-found-content">{{'busi-proc-config-recipient_notify_select_step' | translate}}</i><br><br>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="card-footer" *ngIf="showingData.length">
+        <ngb-pagination 
+            [(page)]="page" 
+            [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination> 
+    </div>
+</div>
+
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<bpc-create-recipient (onClick)="submitCreate($event)" ></bpc-create-recipient>

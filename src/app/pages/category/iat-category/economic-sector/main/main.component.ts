@@ -20,7 +20,6 @@ export class MainComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -30,7 +29,11 @@ export class MainComponent implements OnInit {
     searchKey: string = "";
     sortBy: string = '';
     sortOrder: string = '';
-
+    
+    trees: TreeNode[] = []
+    page: number = 1;
+    pageSize: number = 10;
+  
     constructor(public economicSectorService: EconomicSectorService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
     ngOnInit(): void {
@@ -44,7 +47,8 @@ export class MainComponent implements OnInit {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                parentCode: jsonNode.parentCode
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show
             }
         }
         return newNode;
@@ -63,8 +67,8 @@ export class MainComponent implements OnInit {
                     for (let ecom of ecoms) {
                         treeNodes.push(this.json2TreeNode(ecom));
                     }
-                    
-                    this.treeNodes = treeNodes;
+                    this.trees = treeNodes
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                 } else {
                     this.toast.error(result.message);
                 }
@@ -76,6 +80,10 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
+    }
+
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
     onNodeExpand(event) {
@@ -90,8 +98,7 @@ export class MainComponent implements OnInit {
                     let ecoms : EconomicSectorModel[] = result.data;
                     
                     for (let ecom of ecoms) {
-                        if(ecom.parentCode === node.data.code)
-                            node.children.push(this.json2TreeNode(ecom));
+                        node.children.push(this.json2TreeNode(ecom));
                     }
 
                     this.treeNodes = [...this.treeNodes];
@@ -164,6 +171,8 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
+
+                    this.loadNodes();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -174,8 +183,7 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteModal.close()
-        window.location.reload()
+        this.deleteModal.close();
     }
 
 }

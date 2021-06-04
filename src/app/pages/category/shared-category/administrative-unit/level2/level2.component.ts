@@ -45,7 +45,7 @@ export class Level2Component implements OnInit {
     }
 
     getProvince() {
-        this.service.getProvince('code', 'asc', '').subscribe(data => {
+        this.service.getProvince('name', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
