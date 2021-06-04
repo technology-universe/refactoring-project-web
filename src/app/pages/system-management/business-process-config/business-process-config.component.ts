@@ -18,6 +18,5 @@ export class BusinessProcessConfigComponent implements OnInit {
 
   changeSelectData($event){
     this.selectedStepId = $event;
-    console.log(this.selectedStepId)
   }
 }

@@ -59,7 +59,6 @@ export class StepComponent implements OnInit {
           this.changeUrl();
           this.getListSteps(searchKey);
           if (result.data.content) this.showingSteps = result.data.content as StepModel[];
-          console.log(this.showingSteps);
         } else {
           this.toast.error(result.message);
         }

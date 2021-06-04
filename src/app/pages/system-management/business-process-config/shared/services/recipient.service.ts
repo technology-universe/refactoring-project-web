@@ -26,7 +26,7 @@ export class RecipientService {
   }
 
    //////////////////////////////////////
-   getListRecipients(searchKey: string, stepId: string){
+   getListRecipients(stepId: string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -75,6 +75,16 @@ export class RecipientService {
     });
 
     const url = this.systemApiUrl.concat(Constant.SM_BPR_DELETE_BY_RECIPIENT_ID).replace("{recipientId}", recipientId);
+    return this.http.delete(url, {headers: headers});
+  }
+  
+  deleteRecipientByStepIdAndRecipientId(stepId: string, recipientId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.SM_BPR_DELETE_BY_BPS_AND_RECIPIENT_ID).replace("{busiProcStepId}", stepId).replace("{recipientId}", recipientId);
     return this.http.delete(url, {headers: headers});
   }
 }
