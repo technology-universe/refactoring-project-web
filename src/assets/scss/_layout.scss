@@ -100,101 +100,6 @@ html {
   }
 }
 
-
-//table
-.not-found-content{
-  color: #ccc;
-  font-size: .8rem;
-}
-
-.p-row {
-  padding: 0 1.5rem;
-}
-
-table span.pathname{
-  font-size: .7rem;
-  color: #aaa;
-}
-
-.card-table {
-  word-break: break-all;
-}
-
-.fixed-width {
-  min-width: 50rem;
-  overflow: auto;
-}
-
-.table {
-  .table-light {
-    color: #495057;
-    border-color: #eff2f7;
-    background-color: #f8f9fa;
-    &:hover {
-      background-color: #f8f9fa;
-    }
-  }
-  tr {
-    th{
-      padding: .9rem;
-      font-weight: 600;
-      padding-bottom: 1rem;
-    }
-  }
-  thead {
-    th {
-      vertical-align: bottom;
-      border-bottom: unset;
-    }
-    
-  }
-  tbody {
-    td {
-      border-bottom: .5px #eee solid;
-      border-top: unset;
-    }
-  }
-
-  .hover-show{
-    display: none;
-  }
-  
-  td:hover + .hover-show{
-    display: block;
-  }
-  
-  tr:hover .hover-show {
-    display: inline;
-  }
-  
-  tr.active-row {
-    background-color: #51b0f8;
-    color: white;
-  }
-}
-
-.card {
-
-  &.full-height {
-    min-height: calc(100vh - 7rem);
-    height: 100%!important;
-  }
-
-  .card-body{
-    padding: 1rem;
-
-    .row {
-      margin: 0;
-      padding: 0!important;
-    }
-  }
-
-  .card-footer {
-    background-color: white;
-    border-top: unset;
-  }
-}
-
 .group-right-items {
   float: right;
   margin-left: auto;
@@ -208,6 +113,11 @@ select.form-control {
   option.title {
     color: #ccc;
   }
+}
+
+.btnHeader{
+  width: 100px;
+  height: 30px;
 }
 
 
@@ -460,15 +370,6 @@ span.content {
   border-radius: 50% !important;
 }
 
-.text-overflow{
-  white-space: nowrap;
-  width: 200px!important;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  display: inline-block;
-  line-height: 1.3;
-}
-
 .dropdown-menu-end{
   position: absolute;
   left: auto !important;
@@ -517,6 +418,17 @@ span.content {
     font-size: 1rem;
   }
 }
+.md-drppicker{
+  position: fixed !important;
+}
+
+.esri-attribution__sources {
+  display: none;
+}
+
+.esri-attribution__powered-by {
+  display: none;
+}
 
 // PrimNG Tree
 p-treetable{
@@ -528,6 +440,9 @@ p-treetable{
           font-size: 0.9rem !important;
           font-weight: 600;
           //padding: 1rem !important;
+          background-color: white !important;
+          border: none !important;
+          height: 45px !important;
         }
       }
     }
@@ -538,22 +453,36 @@ p-treetable{
           font-family: "ubuntu-medium", sans-serif;
           font-size: 0.875rem !important;
           font-weight: initial;
-
+          height: 45px !important;
           padding: 0.2rem !important;
         }
       }
     }
   }
 }
+// Dropdown Tree PrimeNG 
+.dropdownTree_container{
+  position: relative;
+  z-index: 100;
 
-.md-drppicker{
-  position: fixed !important;
-}
-
-.esri-attribution__sources {
-  display: none;
-}
-
-.esri-attribution__powered-by {
-  display: none;
+  .dropdownTree_placeholder{
+      position: initial; 
+  }
+  .dropdownTree_content{
+      position: absolute; 
+  }
+  .dropdownTree_delete{
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: white;
+      float:right;
+      height:20px;
+      width:20px;
+      border-radius:20px;
+      color:white;
+      font-weight:bold;
+      text-align:center;
+      cursor:pointer;
+  }
 }

@@ -1,0 +1,67 @@
+<div class="card full-height h-100">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'busi-proc-config-step_title' | translate}}</span>
+                <div class="group-right-items">
+                    <button class="btn btn-primary" title="{{'global_create' | translate}}" (click)="openCreateModal()"><i class="mdi mdi-plus"></i></button>
+                </div>
+            </div> 
+            <div class="mb-2 row">
+                <div class="col-lg-8 col-md-6 col-0 pt-0"></div>
+                <div class="col-lg-4 col-md-6 col-12 pt-0">
+                    <searchbox [id]='"bpc_step_searchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                </div>    
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover fixed-width">
+                    <thead class="table-light">
+                        <tr >
+                            <th></th>                            
+                            <th></th>
+                            <th class="text-center">{{'busi-proc-config-step_handling-time' | translate}}</th>
+                            <th class="text-center">{{'busi-proc-config-step_exp-warning-time' | translate}}</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="showingSteps.length > 0"> 
+                        <tr *ngFor="let step of showingSteps" 
+                            [ngClass]="{ 'active-row' : selectedStepId === step.id}" 
+                            style="cursor: pointer;" 
+                        >
+                            <td (click)="select(step)" style="height: 45px; width: 80px;">
+                                <b>{{'busi-proc-config-step_step' | translate}} {{step.sequenceNumber}}:</b>
+                            </td>   
+                            <td (click)="select(step)" style="line-height: 1.3rem;">
+                                {{step.name}}
+                            </td>
+                            <td (click)="select(step)" class="text-center">
+                                {{step.handlingTime}}
+                            </td>   
+                            <td (click)="select(step)" class="text-center">
+                                {{step.upcExpWarningTime}}
+                            </td>      
+                            <td class="middle-right" style="width: 50px;">
+                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(step)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openConfirmDeleteModal(step.id)" ><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>                                                  
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="showingSteps.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="card-footer" *ngIf="allSteps.length">
+        <ngb-pagination 
+            [(page)]="page" (pageChange)="changePage($event)"
+            [pageSize]="pageSize" [collectionSize]="allSteps.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination> 
+    </div>
+</div>
+
+<bpc-create-step [size]="'md'" (onClick)="submit($event)"></bpc-create-step>
+<confirm-modal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

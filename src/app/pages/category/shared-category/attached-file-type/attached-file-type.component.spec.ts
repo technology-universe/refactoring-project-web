@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ConfigComponent } from './config.component';
+import { AttachedFileTypeComponent } from './attached-file-type.component';
 
-describe('ConfigComponent', () => {
-  let component: ConfigComponent;
-  let fixture: ComponentFixture<ConfigComponent>;
+describe('AttachedFileTypeComponent', () => {
+  let component: AttachedFileTypeComponent;
+  let fixture: ComponentFixture<AttachedFileTypeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ConfigComponent ]
+      declarations: [ AttachedFileTypeComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ConfigComponent);
+    fixture = TestBed.createComponent(AttachedFileTypeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

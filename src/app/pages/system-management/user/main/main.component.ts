@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
+import { Constant } from '@core/constant/AnyConstant';
 
 @Component({
   selector: 'app-main',
@@ -15,7 +16,7 @@ import { UsersModel } from '../../shared/models/user.model';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-  defaultRoles: string[] = ['ADMIN', 'OPERATOR', 'LGSP'];
+  defaultRoles: string[] = Constant.DEFAULT_ROLES;
   listUsers: UsersModel[] = [];
   allUsers: UsersModel[] = [];
   //pagination

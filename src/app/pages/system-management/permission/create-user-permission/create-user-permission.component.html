@@ -14,8 +14,8 @@
         </div>
         <div class="table-responsive mt-2">
             <table class="table table-borderless table-hover">
-                <thead>
-                    <tr >
+                <thead class="table-light">
+                    <tr>
                         <th style="width: 10%;">#</th>                            
                         <th style="width: 60%;">{{'user-fullname' | translate}}</th>
                         <th style="width: 30%;">{{'user-role' | translate}}</th>
@@ -29,7 +29,8 @@
                         <td>{{user.firstName}} {{user.lastName}}</td>
                         <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>
                         <td *ngIf="user.role.code === 'OPERATOR'"><label class="badge badge-pill badge-bg-primary">{{user.role.code}}</label></td>
-                        <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-bg-success">{{user.role.code}}</label></td>
+                        <td *ngIf="user.role.code === 'LGSP'"><label class="badge badge-pill badge-bg-info">{{user.role.code}}</label></td>
+                        <td *ngIf="!defaultRoles.includes(user.role.code)"><label class="badge badge-pill badge-bg-success">{{user.role.code}}</label></td>
                     </tr>
                 </tbody> 
             </table>
@@ -39,7 +40,7 @@
             <div *ngIf="showingUsers.length">
                 <ngb-pagination 
                     [(page)]="UP_page" 
-                    [pageSize]="pageSize" [collectionSize]="showingUsers.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    [pageSize]="pageSize" [collectionSize]="showingUsers.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
                 ></ngb-pagination>
             </div>    

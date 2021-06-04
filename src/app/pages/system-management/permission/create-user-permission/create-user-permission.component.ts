@@ -10,6 +10,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { UserPermissionModel } from '../../shared/models/permission.model';
 import { UsersModel } from '../../shared/models/user.model';
 import { Basic } from '@core/lib/basic';
+import { Constant } from '@core/constant/AnyConstant';
 
 @Component({
   selector: 'create-user-permission',
@@ -17,6 +18,8 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./create-user-permission.component.scss']
 })
 export class CreateUserPermissionComponent implements OnInit {
+  defaultRoles = Constant.DEFAULT_ROLES;
+
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
 
