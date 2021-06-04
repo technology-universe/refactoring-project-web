@@ -112,3 +112,13 @@
   height: 250px;
   margin-bottom: 20px;
 }
+
+//custom layout 
+.text-overflow{
+  white-space: nowrap;
+  width: 200px!important;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: inline-block;
+  line-height: 1.3;
+}
