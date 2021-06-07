@@ -45,7 +45,6 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
     if (this.active !== "basic") {
       this.listMethod["clear"]()
     }
-    console.log(this.listData["coordinates"])
     this.wardDataForm.patchValue({
       lat: this.listData["coordinates"]?.[0] | 0,
       lon: this.listData["coordinates"]?.[1] | 0

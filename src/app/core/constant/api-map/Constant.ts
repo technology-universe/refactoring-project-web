@@ -16,5 +16,6 @@ export const Constant = {
 
     UPDATE_DATA: '{layer}/{id}',
 
-    CREATE_DATA: '{layer}'
+    CREATE_DATA: '{layer}',
+    DELETE_DATA: '{layer}/{id}'
 }

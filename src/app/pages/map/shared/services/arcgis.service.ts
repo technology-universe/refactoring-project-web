@@ -313,4 +313,16 @@ export class ArcgisService {
 
     return this.http.post<any>(url, bag, { headers: headers })
   }
+
+  public deleteDataLayer(layer: string, id: string): any {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.apiURl}/${Constant.DELETE_DATA}`
+      .replace('{layer}', layer)
+      .replace('{id}', id)
+
+    return this.http.delete<any>(url, { headers: headers })
+  }
 }

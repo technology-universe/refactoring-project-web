@@ -90,7 +90,6 @@ export class SearchLayerComponent implements OnInit {
     }
   }
   public moveToPoint(idx) {
-    console.log(this.listResultSearchAttr[idx]["coordinates"])
     this.listMethod['moveTo'](this.listResultSearchAttr[idx]["coordinates"], 14)
   }
   public editData(id, idx) {
