@@ -4,7 +4,7 @@ import { ClipboardModule } from 'ngx-clipboard';
 import { SharedModule } from '../../shared/shared.module';
 import { ReusedModule } from '../../reused/reused.module';
 
-import { MapRoutingModule } from './map-routing.module';
+import { DataManagementRoutingModule } from './data-management-routing.module';
 import { MainComponent } from './main/main.component';
 import { ArcgisComponent } from './arcgis/arcgis.component';
 import { UpdateLayerComponent } from './arcgis/update-layer/update-layer.component';
@@ -28,10 +28,10 @@ import { ModifyDataComponent } from './arcgis/modify-data/modify-data.component'
   ],
   imports: [
     CommonModule,
-    MapRoutingModule,
+    DataManagementRoutingModule,
     ClipboardModule,
     SharedModule,
     ReusedModule
   ]
 })
-export class MapModule { }
+export class DataManagementModule { }
