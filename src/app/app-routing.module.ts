@@ -9,6 +9,7 @@ const routes: Routes = [
   { path: 'user', canLoad:[AuthGuard], loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
   { path: 'error', loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
   { path: 'data-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/map/map.module').then(m => m.MapModule) },
+  { path: 'zoning-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/zoning-management/zoning-management.module').then(m => m.ZoningManagementModule) },
   { path: 'system-management', canLoad:[AdminGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
   { path: 'statistic', canLoad:[AuthGuard], loadChildren: () => import('./pages/statistic/statistic.module').then(m => m.StatisticModule) },
