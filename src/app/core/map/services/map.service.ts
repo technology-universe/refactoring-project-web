@@ -8,8 +8,9 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import BasemapToggle from '@arcgis/core/widgets/BasemapToggle';
 import Zoom from '@arcgis/core/widgets/Zoom';
 import Graphic from '@arcgis/core/Graphic';
+import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference } from "@arcgis/core/geometry";
-
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root'
@@ -45,7 +46,7 @@ export class MapService {
             UNIT["Meter",1.0]
           ]`;
 
-  constructor() {}
+  constructor(public translate: TranslateService) {}
 
   public initDefaultMap(mapElementRef?: ElementRef): void {
     // IMPORTANT: the directory path may be different between your product app and your dev app
@@ -173,5 +174,42 @@ export class MapService {
 
   public spatialReferenceVn2000BDG(){
     return new SpatialReference({wkt: this.wkt}); 
+  }
+
+  public createPopupContent(layername: string, data: object){
+    let content = `
+    <table class="table table-borderless popup-table">
+      <tbody>
+    `;
+    for (const [key, value] of Object.entries(data)) {
+      if (key != "shape"){
+        content += `<tr>
+        <td class="popup-td"><b>${this.translate.instant("data-management-"+key)}</b>:</td>`;
+
+        if (!value){
+          content += 
+          `<td class="popup-td"><i>${this.translate.instant('global_no-infor')}</i></td>
+          </tr>`
+        } else if (typeof value == "string" || typeof value == "number"){
+          content += 
+          `<td class="popup-td">${value+""}</td>
+          </tr>`
+        } else {
+          content += 
+          `<td class="popup-td">${value.name}</td>
+          </tr>`
+        }
+      }
+    }
+    content += `</tbody>
+    </table>`;
+
+    const popupTemplate = new PopupTemplate({
+      title: "Thông tin lớp" + layername,
+      outFields: ["*"],
+      content: content
+    });
+    
+    return popupTemplate;
   }
 }

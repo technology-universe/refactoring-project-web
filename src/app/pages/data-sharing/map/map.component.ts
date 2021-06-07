@@ -68,28 +68,13 @@ export class MapComponent implements AfterViewInit {
               width: "15px",
               height: "15px"
             })
+          
 
           const pointGraphic = new Graphic({
             geometry: point,
             symbol: symbol,
             attributes: item,
-            popupTemplate: {
-              // autocasts as new PopupTemplate()
-              title: "{name}",
-              content: [
-                {
-                  type: "fields",
-                  fieldInfos: [
-                    {
-                      fieldName: "name"
-                    },
-                    {
-                      fieldName: "address"
-                    }
-                  ]
-                }
-              ]
-            }
+            popupTemplate: this.mapService.createPopupContent("", item)
           });  
           this._view.graphics.addMany([pointGraphic]);
         } else if (item.shape.type === "Polygon"){
@@ -101,12 +86,10 @@ export class MapComponent implements AfterViewInit {
             spatialReference: this._crs_BDG 
           });
   
-          // Create a symbol for rendering the graphic
           const fillSymbol = {
-            type: "simple-fill", // autocasts as new SimpleFillSymbol()
+            type: "simple-fill",
             color: [227, 139, 79, 0.8],
             outline: {
-              // autocasts as new SimpleLineSymbol()
               color: [255, 255, 255],
               width: 1
             }
@@ -114,28 +97,11 @@ export class MapComponent implements AfterViewInit {
 
           delete item['shape'];
 
-          // Add the geometry and symbol to a new graphic
           const polygonGraphic = new Graphic({
             geometry: polygon,
             symbol: fillSymbol,
             attributes: item,
-            popupTemplate: {
-              // autocasts as new PopupTemplate()
-              title: "{name}",
-              content: [
-                {
-                  type: "fields",
-                  fieldInfos: [
-                    {
-                      fieldName: "name"
-                    },
-                    {
-                      fieldName: "address"
-                    }
-                  ]
-                }
-              ]
-            }
+            popupTemplate: this.mapService.createPopupContent("", item)
           });
 
           this._view.graphics.addMany([polygonGraphic]);
