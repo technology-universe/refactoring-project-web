@@ -80,7 +80,7 @@
                                     </tr>
                                     <tr style="height: 45px!important;" *ngFor="let attr of layerAttributes | slice: (la_page-1) * pageSize : la_page * pageSize">
                                         <td >
-                                            {{attr}} 
+                                            {{'data-management-' + attr | translate}} 
                                         </td>   
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 

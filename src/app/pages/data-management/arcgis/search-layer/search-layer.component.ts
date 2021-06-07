@@ -65,6 +65,7 @@ export class SearchLayerComponent implements OnInit {
     this.searchQuery = event
   }
   public search() {
+    this.page = 1;
     this.mapService.getPagingDataLayer(this.page, this.pageSize, 'asc', 'id', this.searchQuery['search_string'], this.layerTabAttr.value)
       .subscribe(rs => {
         this.totalResultSearch = rs.data.totalElements
@@ -75,6 +76,7 @@ export class SearchLayerComponent implements OnInit {
             "order": index + (this.page - 1) * this.pageSize + 1,
             "name": element['name'],
             "address": element['address'],
+            "coordinates": element['shape']['coordinates'],
             "updatedAt": element['updatedAt']
           })
         }
@@ -87,11 +89,11 @@ export class SearchLayerComponent implements OnInit {
       this.listMethod["clear"]()
     }
   }
-  public moveToPoint(id) {
-    this.listMethod['moveTo'](this.allResultSearchAttr[id]["coordinates"], 14)
+  public moveToPoint(idx) {
+    this.listMethod['moveTo'](this.listResultSearchAttr[idx]["coordinates"], 14)
   }
-  public editData(id) {
-    // this.moveToPoint(id)
+  public editData(id, idx) {
+    this.moveToPoint(idx)
     this.sendData.emit({
       "id": id,
       "layer": this.layerTabAttr.value

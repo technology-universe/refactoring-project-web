@@ -9,11 +9,13 @@ import esriConfig from '@arcgis/core/config.js';
 import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline, SpatialReference } from "@arcgis/core/geometry";
-import { project } from '@arcgis/core/geometry/projection'
+import { Extent } from '@arcgis/core/geometry'
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { FormControl, FormGroup } from '@angular/forms';
+import * as projection from '@arcgis/core/geometry/projection'
 
+import { MapService } from "@core/map/services/map.service"
 import { UpdateLayerMenu } from "../shared/models/menu"
 @Component({
   selector: 'app-arcgis',
@@ -30,6 +32,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   private view: any = null;
   private map: any;
   private genenrateDraw;
+
   //#endregion
 
   //#region variable of main menu
@@ -40,12 +43,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#region variable of menu layer
   showAll = false
   listLayer = [
-    {
-      name: "Khu công nghiệp",
-      icon: "assets/icon-layer/khu_cong_nghiep.svg",
-      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      value: "industrial-area"
-    },
     {
       name: "Cụm công nghiệp",
       icon: "assets/icon-layer/cum_cong_nghiep.svg",
@@ -152,7 +149,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   public editMenuMethod = {}
   //#endregion
-  constructor(private location: Location) {
+  constructor(private location: Location, private MapServiceCore: MapService) {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
     for (let id in this.listLayer) {
@@ -306,9 +303,30 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
   moveTo(coordinates, zoom) {
+    console.log(coordinates)
+    this.view.graphics.removeAll()
+    const point = {
+      type: 'point', // autocasts as /Point
+      longitude: coordinates[0],
+      latitude: coordinates[1],
+      spatialReference: this.MapServiceCore.spatialReferenceVn2000BDG()
+    };
+    const symb = {
+      type: "simple-marker",
+      style: 'circle',
+      color: 'red',
+      size: '16px',
+    }
+    
+    const graphic = new Graphic({
+      geometry: point,
+      symbol: symb
+    });
+    console.log(graphic)
+    this.view.graphics.add(graphic);
+
     this.view.goTo({
-      center: coordinates,
-      zoom: zoom
+      center: point
     })
   }
 
@@ -343,16 +361,31 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       this.createPointGraphic(evt.coordinates, id);
     });
     action.on('draw-complete', evt => {
-      this.createPointGraphic(evt.coordinates, id);
-      console.log(this.view.spatialReference)
+      const result = this.createPointGraphic(evt.coordinates, id);
       if (id === 'add') {
-        this.updateMenuData["coordinates"] = evt.coordinates;
+        console.log(result.longitude, result.latitude)
+        this.updateMenuData["coordinates"] = [result.longitude, result.latitude];
         this.flagChangeAddMenu = !this.flagChangeAddMenu;
       }
+
+      // projects an array of points
+      projection.load().then(() => {
+        const outSpatialReference = new SpatialReference({
+          wkid: 5899
+        });
+        const inSpatialReference = new SpatialReference({
+          wkid: 3857
+        });
+        for(let item of this.view.graphics.items){
+          // console.log(item)
+          // console.log(projection.project(item, outSpatialReference))
+        }
+      })
+
     })
   }
 
-  createPointGraphic(coordinates, id): void {
+  createPointGraphic(coordinates, id): any {
     this.view.graphics.removeAll()
     const point = {
       type: 'point', // autocasts as /Point
@@ -381,11 +414,13 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       //   width: 3
       // }
     }
+    
     const graphic = new Graphic({
       geometry: point,
       symbol: symb
     });
     this.view.graphics.add(graphic);
+    return graphic.geometry
   }
 
   drawPolygon() {
