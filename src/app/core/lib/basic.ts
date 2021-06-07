@@ -100,9 +100,9 @@ export class Basic {
         return target_arr;
     }
 
-    public static isArrayIncludesObject(arr, object){
+    public static isArrayIncludesObject(arr: string[], object){
         return arr.some(function(el) {
-            return el.id === object.id;
+            return el === object.id;
         }); 
     }
 
