@@ -54,12 +54,12 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
 
   public getSelectedBasic(event) {
     this.wardDataForm.patchValue({
-      "layer": event
+      "layer": event.value
     })
   }
   public getSelectedAdvance(event) {
     this.updateAdvance.patchValue({
-      "layer": event
+      "layer": event.value
     })
   }
   public updateDataOfLayer(action) {
