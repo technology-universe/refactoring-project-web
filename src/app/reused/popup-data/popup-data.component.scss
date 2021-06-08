@@ -1,0 +1,38 @@
+.popup-data {
+    position: absolute;
+    left: 0;
+    width: 20rem!important;
+    height: 100%!important;
+    background-color: white;
+
+    .card {
+        .card-footer {
+            height: 50px!important;
+        } 
+        .card-header {
+            height: 50px!important;
+            padding-left: 1rem;
+            padding-right: .5rem;
+        }
+        .card-body {
+            padding: 0 .5rem 0 1rem;
+            height: calc(100vh - 100px);
+            max-height: calc(100vh - 100px);
+            overflow: auto;
+        }
+    }
+}
+
+.btn-close{
+    width: 1em;
+    height: 1em;
+    padding: 0;
+    color: #000;
+    border: 0;
+    border-radius: .25rem;
+    opacity: .5;
+    background-color: transparent;
+    &:hover {
+        opacity: 1;
+    }
+}

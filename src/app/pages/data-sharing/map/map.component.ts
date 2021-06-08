@@ -5,8 +5,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { Point, Polygon } from "@arcgis/core/geometry";
 import Graphic from '@arcgis/core/Graphic';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
-import GeometryService from '@arcgis/core/tasks/GeometryService';
-import ProjectParameters from '@arcgis/core/tasks/support/ProjectParameters';
+import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
+import { MapDefaultConfig } from '@core/map/map-config.constant';
+import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
+import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 
 @Component({
   selector: 'data-sharing-maps',
@@ -22,11 +24,13 @@ export class MapComponent implements AfterViewInit {
   _data: any = [];
   _iconUrl: string = "";
   _crs_BDG: any;
-
+  clickData: object = {};
+  @ViewChild(PopupDataComponent) popup;
   @Input() data: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
+    
   }
 
   ngAfterViewInit(): void {
@@ -34,6 +38,31 @@ export class MapComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
+    let basemapImage = new MapImageLayer({
+      url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh/MapServer"
+    });
+    this._map.add(basemapImage); 
+
+    var featureLayer = new FeatureLayer({
+      url: MapDefaultConfig.arcgisServerSettings.url + "/cayxang/FeatureServer/0",
+      outFields: ["*"],
+    });
+    this._map.add(featureLayer);
+
+    let view = this._view;
+    let glob = this;
+    view.on("click", function(evt){
+      var screenPoint = evt.screenPoint;
+      view.hitTest(screenPoint)
+        .then(function(response){
+          if (response.results.length) {
+            var graphic = response.results[0].graphic;
+            this.clickData = graphic.attributes;
+            this.popup.open();
+            console.log(this.clickData)
+          }
+        }.bind(this));
+    }.bind(this));
   }
 
   ngOnDestroy(): void {
@@ -46,7 +75,6 @@ export class MapComponent implements AfterViewInit {
     this._data = changes.data.currentValue.data;
     this._layerId = changes.data.currentValue.layerId;
     this._iconUrl = "assets/icon-layer/" + changes.data.currentValue.iconUrl;
-    console.log(changes.data.currentValue);
     this.loadMapData(this._data)
     // You can also use layerId.previousValue and 
     // layerId.firstChange for comparing old and new values

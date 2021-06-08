@@ -4,6 +4,7 @@
     "global_create": "Tạo mới",
     "global_submit": "Xác nhận",
     "global_cancel": "Hủy",
+    "global_close": "Đóng",
     "global_back": "Trở về",
     "global_name": "Tên",
     "global_desc": "Mô tả",
@@ -523,6 +524,8 @@
     "data-management-safeDistanceList": "Danh sách khoảng cách an toàn",
     "data-management-proj4112": "Hệ tọa độ 4112",
     "data-management-": "",
+
+    "popup-data-title": "Thông tin lớp",
 
     "map-layer-menu": "Lớp bản đồ",
     "map-basemap": "Lớp bản đồ nền",

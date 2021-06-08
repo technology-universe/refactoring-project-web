@@ -184,19 +184,19 @@ export class MapService {
     for (const [key, value] of Object.entries(data)) {
       if (key != "shape"){
         content += `<tr>
-        <td class="popup-td"><b>${this.translate.instant("data-management-"+key)}</b>:</td>`;
+        <td class="popup-content-title"><b>${this.translate.instant("data-management-"+key)}</b>:</td>`;
 
         if (!value){
           content += 
-          `<td class="popup-td"><i>${this.translate.instant('global_no-infor')}</i></td>
+          `<td class="popup-content-title"><i>${this.translate.instant('global_no-infor')}</i></td>
           </tr>`
         } else if (typeof value == "string" || typeof value == "number"){
           content += 
-          `<td class="popup-td">${value+""}</td>
+          `<td class="popup-content-title">${value+""}</td>
           </tr>`
         } else {
           content += 
-          `<td class="popup-td">${value.name}</td>
+          `<td class="popup-content-title">${value.name}</td>
           </tr>`
         }
       }

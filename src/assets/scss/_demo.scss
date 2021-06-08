@@ -41,9 +41,14 @@ table.table {
     }
 
     td {
-      &.popup-td {
+      &.popup-content-title {
         font-size: .8rem;
         height: 35px;
+        line-height: 1.3rem;
+        width: 100px;
+      }
+      &.popup-content-value {
+        font-size: .8rem;
         line-height: 1.3rem;
       }
     }
