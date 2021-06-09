@@ -51,6 +51,7 @@
     "global_create_min": "Thêm",
     "global_delete_min": "Xóa",
     "global_share": "Chia sẻ",
+    "global_view-detail": "Xem chi tiết",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -433,7 +434,7 @@
     "data-management-address": "Địa chỉ",
     "data-management-email": "Thư điện tử",
     "data-management-ward": "Phường/Xã",
-    "data-management-district": "Quận/Huyện/TP",
+    "data-management-district": "Quận / Huyện / TP",
     "data-management-phoneNumber": "Số điện thoại",
     "data-management-type": "Kiểu",
     "data-management-area": "Diện tích",

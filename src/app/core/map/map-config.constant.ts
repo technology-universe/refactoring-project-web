@@ -26,7 +26,9 @@ export const MapDefaultConfig = {
             zoom: {
                 position: WidgetPosition.topRight,
             },
-        },
-        wkid: 102100
+            scaleBar: {
+                position: WidgetPosition.bottomRight,
+            },
+        }
     },
 }

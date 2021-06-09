@@ -45,11 +45,13 @@ table.table {
         font-size: .8rem;
         height: 35px;
         line-height: 1.3rem;
-        width: 100px;
+        width: 30%!important;
       }
       &.popup-content-value {
         font-size: .8rem;
         line-height: 1.3rem;
+        padding-right: .5rem;
+        width: 70%!important;
       }
     }
   }

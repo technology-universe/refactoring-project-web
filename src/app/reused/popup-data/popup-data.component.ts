@@ -23,6 +23,7 @@ export class PopupDataComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges) {     
     this.data = changes.data.currentValue;
+    console.log(this.data)
   }
 
   open(){
@@ -31,6 +32,10 @@ export class PopupDataComponent implements OnInit {
 
   close(){
     this.isHiddenPopup = true;
+  }
+
+  checkType(value){
+    return typeof value;
   }
 }
 

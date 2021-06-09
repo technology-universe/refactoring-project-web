@@ -2,13 +2,13 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges }
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { MapDefaultConfig } from '@core/map/map-config.constant';
 import { Point, Polygon } from "@arcgis/core/geometry";
+import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import Graphic from '@arcgis/core/Graphic';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import { MapDefaultConfig } from '@core/map/map-config.constant';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
-import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 
 @Component({
   selector: 'data-sharing-maps',
@@ -36,7 +36,9 @@ export class MapComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.mapService.initDefaultMap(this.mapElementRef);
+    this.mapService.initDefaultMap(this.mapElementRef, {
+      showZoom: false
+    });
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
@@ -68,8 +70,6 @@ export class MapComponent implements AfterViewInit {
     this._layerId = changes.data.currentValue.layerId;
     this._iconUrl = "assets/icon-layer/" + changes.data.currentValue.iconUrl;
     this.loadMapData(this._data)
-    // You can also use layerId.previousValue and 
-    // layerId.firstChange for comparing old and new values
   }
 
   loadMapData(data){
@@ -88,7 +88,6 @@ export class MapComponent implements AfterViewInit {
               width: "15px",
               height: "15px"
             })
-          
 
           const pointGraphic = new Graphic({
             geometry: point,
@@ -96,6 +95,7 @@ export class MapComponent implements AfterViewInit {
             attributes: item,
             //popupTemplate: this.mapService.createPopupContent("", item)
           });  
+
           this._view.graphics.addMany([pointGraphic]);
         } else if (item.shape.type === "Polygon"){
       
@@ -126,7 +126,6 @@ export class MapComponent implements AfterViewInit {
 
           this._view.graphics.addMany([polygonGraphic]);
         }
-
       }
     }
   }

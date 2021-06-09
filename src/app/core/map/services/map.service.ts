@@ -7,6 +7,7 @@ import MapView from '@arcgis/core/views/MapView';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import BasemapToggle from '@arcgis/core/widgets/BasemapToggle';
 import Zoom from '@arcgis/core/widgets/Zoom';
+import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import Graphic from '@arcgis/core/Graphic';
 import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference } from "@arcgis/core/geometry";
@@ -19,6 +20,7 @@ export class MapService {
   map?: Map;
   mapView?: MapView;
   randomPointsLayer?: FeatureLayer;
+  mapOptions?: any = {};
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
             GEOGCS["GCS_VN_2000",
@@ -36,7 +38,7 @@ export class MapService {
 
   constructor(public translate: TranslateService) {}
 
-  public initDefaultMap(mapElementRef?: ElementRef): void {
+  public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
     // IMPORTANT: the directory path may be different between your product app and your dev app
     // config.assetsPath = "assets/";
     config.assetsPath = '/assets';
@@ -45,13 +47,18 @@ export class MapService {
       basemap: MapDefaultConfig.defaultMapSettings.basemapId,
     });
 
+    if (options) {
+      this.mapOptions.showZoom = typeof options.showZoom === "boolean" ? options.showZoom : true;
+      this.mapOptions.showBasemapToggle = typeof options.showBasemapToggle === "boolean" ? options.showBasemapToggle : true;
+      this.mapOptions.showScalebar = typeof options.showScalebar === "boolean" ? options.showScalebar : true;
+    } else {
+      this.mapOptions.showZoom = true;
+      this.mapOptions.showBasemapToggle = true;
+      this.mapOptions.showScalebar = true;
+    }
+
     this.mapView = new MapView({
       map: this.map,
-      highlightOptions: {
-        color: [255, 255, 0, 1],
-        haloOpacity: 0.9,
-        fillOpacity: 0.2
-      },
       center: [
         MapDefaultConfig.defaultMapSettings.centerLon,
         MapDefaultConfig.defaultMapSettings.centerLat,
@@ -75,8 +82,15 @@ export class MapService {
       view: this.mapView,
     });
 
-    this.mapView?.ui.add(basemapToggle, MapDefaultConfig.defaultMapSettings.widgets.basemapToggle.position);
-    this.mapView?.ui.add(zoom, MapDefaultConfig.defaultMapSettings.widgets.zoom.position);
+    const scaleBar = new ScaleBar({
+      view: this.mapView,
+      unit: "dual",
+      style: "ruler"
+    });
+
+    if (this.mapOptions.showBasemapToggle) this.mapView?.ui.add(basemapToggle, MapDefaultConfig.defaultMapSettings.widgets.basemapToggle.position);
+    if (this.mapOptions.showZoom) this.mapView?.ui.add(zoom, MapDefaultConfig.defaultMapSettings.widgets.zoom.position);
+    if (this.mapOptions.showScalebar) this.mapView?.ui.add(scaleBar, MapDefaultConfig.defaultMapSettings.widgets.scaleBar.position);
   }
 
   public removeAllPoints(zoomToDefaultExtent: boolean): void {
