@@ -464,12 +464,16 @@ p-treetable{
 .dropdownTree_container{
   position: relative;
   z-index: 100;
+  line-height: 1.4;
 
   .dropdownTree_placeholder{
       position: initial; 
   }
   .dropdownTree_content{
-      position: absolute; 
+      position: absolute;
+      .p-treetable{
+        border: 1px solid #e9ecef;
+      }
   }
   .dropdownTree_delete{
       position: absolute;
@@ -484,5 +488,11 @@ p-treetable{
       font-weight:bold;
       text-align:center;
       cursor:pointer;
+  }
+}
+
+.showhide-control{
+  label{
+    margin-right: 20px;
   }
 }

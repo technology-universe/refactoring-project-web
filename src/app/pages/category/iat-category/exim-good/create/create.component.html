@@ -68,7 +68,7 @@
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
                                     <div class="dropdownTree_content" [hidden]="hideTree">
 
-                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [lazy]="true" [loading]="loading" selectionMode="single"
+                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [loading]="loading" selectionMode="single"
                                             (onNodeExpand)="onNodeExpand($event)" (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
                                             <ng-template pTemplate="header">
                                                 <tr>
@@ -94,7 +94,7 @@
 
                         <div class="row mb-3">
                             <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
-                            <div class="col-lg-8 col-md-7">
+                            <div class="col-lg-8 col-md-7 showhide-control">
                                 <label><input type="radio" value="1" formControlName="show"> {{'show' | translate}}</label>
                                 <label><input type="radio" value="0" formControlName="show"> {{'hide' | translate}}</label>
                             </div>
