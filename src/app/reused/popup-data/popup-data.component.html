@@ -1,37 +1,35 @@
-<div class="popup-data" [hidden]="isHiddenPopup">
-    <div class="card">
-        <div class="card-header">
-            {{'popup-data-title' | translate}} {{title}} 
-            <div class="group-right-items">
-                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
-            </div>
+<div class="card stretch-card popup-data" [hidden]="isHiddenPopup">
+    <div class="card-header">
+        <b>{{'popup-data-title' | translate}} {{title}}</b> 
+        <div class="group-right-items">
+            <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
         </div>
-        <div class="card-body">
-            <div #tableOfContent></div>
-            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                <table class="table table-borderless popup-table">
-                    <tbody *ngIf="data">
-                        <div *ngFor="let item of data | keyvalue">
-                            <div *ngIf="item.key != 'shape'">
-                                <tr>
-                                    <td class="popup-content-title"><b>{{'data-management-'.concat(item.key.toLowerCase()) | translate}}</b>:</td>
-                                    <td *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></td>
-                                    <ng-template #valueNotNull>
-                                        <td *ngIf="item.value.name; else showValueOnly" class="popup-content-value">{{item.value.name}}</td>
-                                        <ng-template #showValueOnly>
-                                            <td class="popup-content-value">{{item.value}}</td>
-                                        </ng-template>
+    </div>
+    <div class="card-body">
+        <div #tableOfContent></div>
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <table class="table table-borderless popup-table">
+                <tbody *ngIf="data">
+                    <div *ngFor="let item of data | keyvalue">
+                        <div *ngIf="item.key != 'shape'">
+                            <tr>
+                                <td class="popup-content-title"><b>{{'data-management-'.concat(item.key.toLowerCase()) | translate}}</b>:</td>
+                                <td *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></td>
+                                <ng-template #valueNotNull>
+                                    <td *ngIf="item.value.name; else showValueOnly" class="popup-content-value">{{item.value.name}}</td>
+                                    <ng-template #showValueOnly>
+                                        <td class="popup-content-value">{{item.value}}</td>
                                     </ng-template>
-                                </tr>
-                            </div>
+                                </ng-template>
+                            </tr>
                         </div>
-                        
-                    </tbody>
-                </table>
-            </perfect-scrollbar>
-        </div>
-        <div class="card-footer text-right">
-            <button type="button" class="btn btn-light" (click)="close()">{{'global_close' | translate}}</button>
-        </div>
+                    </div>
+                    
+                </tbody>
+            </table>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right">
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>

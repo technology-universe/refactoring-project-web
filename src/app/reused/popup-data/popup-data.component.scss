@@ -1,25 +1,27 @@
-.popup-data {
+
+.card.popup-data {
     position: absolute;
     left: 0;
     width: 20rem!important;
-    height: 100%!important;
-    background-color: white;
-
-    .card {
-        .card-footer {
-            height: 50px!important;
-        } 
-        .card-header {
-            height: 50px!important;
-            padding-left: 1rem;
-            padding-right: .5rem;
-        }
-        .card-body {
-            padding: 0 .5rem 0 1rem;
-            height: calc(100vh - 100px);
-            max-height: calc(100vh - 100px);
-            overflow: auto;
-        }
+    background-color: white; 
+    height: 100%;
+    max-height: 100%;
+    box-shadow: 5px 0 5px -2px rgba(0,0,0,0.1) !important;
+    .card-footer {
+        height: 50px!important;
+        padding-left: 1rem;
+        padding-right: .5rem;
+    } 
+    .card-header {
+        height: 50px!important;
+        padding-left: 1rem;
+        padding-right: .5rem;
+    }
+    .card-body {
+        padding: 0 .5rem 0 1rem;
+        height: calc(100% - 100px);
+        max-height: calc(100% - 100px);
+        overflow: auto;
     }
 }
 

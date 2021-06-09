@@ -19,19 +19,7 @@ export class MapService {
   map?: Map;
   mapView?: MapView;
   randomPointsLayer?: FeatureLayer;
-  wkt: string = 
-          // `PROJCS["VN-2000 / UTM zone 48N",GEOGCS["VN-2000",
-          // DATUM["Vietnam_2000",
-          // SPHEROID["WGS 84",6378137,298.257223563,
-          // AUTHORITY["EPSG","7030"]],
-          // AUTHORITY["EPSG","6756"]],
-          // PRIMEM["Greenwich",0,
-          // AUTHORITY["EPSG","8901"]],
-          // UNIT["degree",0.01745329251994328,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4756"]],
-          // UNIT["metre",1,AUTHORITY["EPSG","9001"]],
-          // PROJECTION["Transverse_Mercator"],
-          // PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",105.75],PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],AUTHORITY["EPSG","3405"],
-          // AXIS["Easting",EAST],AXIS["Northing",NORTH]]`;
+  wkt: string =
           `PROJCS["BINHDUONG_VN2000",
             GEOGCS["GCS_VN_2000",
             DATUM["D_Vietnam_2000",SPHEROID["WGS_1984",6378137.0,298.257223563]],
@@ -59,6 +47,11 @@ export class MapService {
 
     this.mapView = new MapView({
       map: this.map,
+      highlightOptions: {
+        color: [255, 255, 0, 1],
+        haloOpacity: 0.9,
+        fillOpacity: 0.2
+      },
       center: [
         MapDefaultConfig.defaultMapSettings.centerLon,
         MapDefaultConfig.defaultMapSettings.centerLat,
@@ -211,5 +204,19 @@ export class MapService {
     });
     
     return popupTemplate;
+  }
+
+  public onClick(callback){
+    let view = this.mapView;
+    view.on("click", function(evt){
+      var screenPoint = evt.screenPoint;
+      view.hitTest(screenPoint)
+        .then(function(response){
+          if (response.results.length) {
+            var graphic = response.results[0].graphic;
+            callback(graphic.attributes) 
+          }
+        }.bind(this));
+    }.bind(this));
   }
 }

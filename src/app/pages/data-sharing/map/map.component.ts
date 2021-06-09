@@ -30,7 +30,9 @@ export class MapComponent implements AfterViewInit {
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
-    
+  }
+
+  ngOnInit(): void {
   }
 
   ngAfterViewInit(): void {
@@ -44,25 +46,15 @@ export class MapComponent implements AfterViewInit {
     this._map.add(basemapImage); 
 
     var featureLayer = new FeatureLayer({
-      url: MapDefaultConfig.arcgisServerSettings.url + "/cayxang/FeatureServer/0",
-      outFields: ["*"],
+      url: MapDefaultConfig.arcgisServerSettings.url + "/t12/FeatureServer/0",
+      outFields: MapDefaultConfig.arcgisServerSettings.fields,
     });
     this._map.add(featureLayer);
 
-    let view = this._view;
-    let glob = this;
-    view.on("click", function(evt){
-      var screenPoint = evt.screenPoint;
-      view.hitTest(screenPoint)
-        .then(function(response){
-          if (response.results.length) {
-            var graphic = response.results[0].graphic;
-            this.clickData = graphic.attributes;
-            this.popup.open();
-            console.log(this.clickData)
-          }
-        }.bind(this));
-    }.bind(this));
+    this.mapService.onClick((e) => {
+      this.clickData = e;
+      this.popup.open();
+    })
   }
 
   ngOnDestroy(): void {
@@ -102,7 +94,7 @@ export class MapComponent implements AfterViewInit {
             geometry: point,
             symbol: symbol,
             attributes: item,
-            popupTemplate: this.mapService.createPopupContent("", item)
+            //popupTemplate: this.mapService.createPopupContent("", item)
           });  
           this._view.graphics.addMany([pointGraphic]);
         } else if (item.shape.type === "Polygon"){
@@ -129,7 +121,7 @@ export class MapComponent implements AfterViewInit {
             geometry: polygon,
             symbol: fillSymbol,
             attributes: item,
-            popupTemplate: this.mapService.createPopupContent("", item)
+            //popupTemplate: this.mapService.createPopupContent("", item)
           });
 
           this._view.graphics.addMany([polygonGraphic]);

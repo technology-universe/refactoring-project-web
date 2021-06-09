@@ -11,6 +11,7 @@ export const MapDefaultConfig = {
     },
     arcgisServerSettings: {
         url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
+        fields: ["*"]
     },
     defaultMapSettings: {
         centerLat: 11.168971,
