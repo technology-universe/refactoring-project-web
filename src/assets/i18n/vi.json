@@ -114,6 +114,7 @@
     "sidebar-menu-system_management_mail": "Cấu hình hệ thống mail",
     "sidebar-menu-system_management_log": "Nhật ký",
     "sidebar-menu-system_management_backup": "Cấu hình sao lưu",
+    "sidebar-menu-system_management_sync-config": "Cấu hình đồng bộ",
     "sidebar-menu-category": "Danh mục",
     "sidebar-menu-category_shared": "Dùng chung",
     "sidebar-menu-category_iat": "Công thương",

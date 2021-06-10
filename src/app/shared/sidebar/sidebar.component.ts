@@ -149,6 +149,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/mail"
           },
           {
+            name: "Cấu hình đồng bộ", //"sider-menu-system_management_mail"
+            routerLink: "/system-management/sync-config"
+          },
+          {
             name: "Nhật ký", //"sider-menu-system_management_log"mdi-history
             routerLink: "/system-management/log/system"
           }

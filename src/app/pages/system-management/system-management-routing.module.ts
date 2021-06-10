@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'log/:id', canLoad:[AuthGuard], loadChildren: () => import('./log-system/log-system.module').then(m => m.LogSystemModule) },
   { path: 'backup', canLoad:[AuthGuard], loadChildren: () => import('./backup-data/backup-data.module').then(m => m.BackupDataModule) },
   { path: 'business-process-config', canLoad:[AuthGuard], loadChildren: () => import('./business-process-config/business-process-config.module').then(m => m.BusinessProcessConfigModule) },
+  { path: 'sync-config', canLoad:[AuthGuard], loadChildren: () => import('./sync-config/sync-config.module').then(m => m.SyncConfigModule) },
 ];
 
 @NgModule({
