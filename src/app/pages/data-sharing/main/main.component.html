@@ -80,7 +80,7 @@
                                     </tr>
                                     <tr style="height: 45px!important;" *ngFor="let attr of layerAttributes | slice: (la_page-1) * pageSize : la_page * pageSize">
                                         <td >
-                                            {{attr}} 
+                                            {{'data-management-' + attr | translate}} 
                                         </td>   
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
@@ -96,7 +96,7 @@
                         </div> 
                     </div>
                 </div>
-                <div class="card-footer">
+                <div class="card-footer" *ngIf="layerAttributes.length > 0">
                     <ngb-pagination [(page)]="la_page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>

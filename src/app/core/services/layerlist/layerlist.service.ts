@@ -53,6 +53,26 @@ export class LayerListService {
       name: "Trung tâm thương mại - siêu thị",
       iconUrl: "assets/icon-layer/trung_tam_thuong_main.svg"
     },{
+      id: "Association",
+      name: "Hội/Hiệp hội",
+      iconUrl: "assets/icon-layer/hiep_hoi.svg"
+    },{
+      id: "Cooperative",
+      name: "Hợp tác xã",
+      iconUrl: "assets/icon-layer/hop_tac_xa.svg"
+    },{
+      id: "IndExplosivesEnt",
+      name: "DN Sử dụng chất nổ công nghiệp",
+      iconUrl: "assets/icon-layer/doanh_nghiep_vat_lieu_no_cn.svg"
+    },{
+      id: "PetrolDepot",
+      name: "Thương nhân phân phối xăng dầu/tổng kho",
+      iconUrl: "assets/icon-layer/tram_xang_dau.svg"
+    },{
+      id: "PetrolStation",
+      name: "Cửa hàng xăng dầu",
+      iconUrl: "assets/icon-layer/tram_xang_dau.svg"
+    },{
       id: "IndustrialCluster",
       name: "Cụm công nghiệp",
       iconUrl: "assets/icon-layer/cum_cong_nghiep.svg"

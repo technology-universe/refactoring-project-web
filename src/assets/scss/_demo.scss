@@ -21,6 +21,10 @@ table.table {
     overflow: auto;
   }
 
+  &.popup-table{
+    font-family: "ubuntu-medium", sans-serif;
+  }
+
   thead.table-light {
     color: #495057;
     border-color: #eff2f7;
@@ -34,6 +38,21 @@ table.table {
       padding: .9rem;
       font-weight: 600;
       padding-bottom: 1rem;
+    }
+
+    td {
+      &.popup-content-title {
+        font-size: .8rem;
+        height: 35px;
+        line-height: 1.3rem;
+        width: 30%!important;
+      }
+      &.popup-content-value {
+        font-size: .8rem;
+        line-height: 1.3rem;
+        padding-right: .5rem;
+        width: 70%!important;
+      }
     }
   }
   thead {

@@ -7,9 +7,11 @@ import MapView from '@arcgis/core/views/MapView';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import BasemapToggle from '@arcgis/core/widgets/BasemapToggle';
 import Zoom from '@arcgis/core/widgets/Zoom';
+import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import Graphic from '@arcgis/core/Graphic';
+import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference } from "@arcgis/core/geometry";
-
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root'
@@ -18,22 +20,25 @@ export class MapService {
   map?: Map;
   mapView?: MapView;
   randomPointsLayer?: FeatureLayer;
-  wkt: string = `PROJCS["VN-2000 / UTM zone 48N",GEOGCS["VN-2000",
-          DATUM["Vietnam_2000",
-          SPHEROID["WGS 84",6378137,298.257223563,
-          AUTHORITY["EPSG","7030"]],
-          AUTHORITY["EPSG","6756"]],
-          PRIMEM["Greenwich",0,
-          AUTHORITY["EPSG","8901"]],
-          UNIT["degree",0.01745329251994328,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4756"]],
-          UNIT["metre",1,AUTHORITY["EPSG","9001"]],
-          PROJECTION["Transverse_Mercator"],
-          PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",105.75],PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],AUTHORITY["EPSG","3405"],
-          AXIS["Easting",EAST],AXIS["Northing",NORTH]]`;
+  mapOptions?: any = {};
+  wkt: string =
+          `PROJCS["BINHDUONG_VN2000",
+            GEOGCS["GCS_VN_2000",
+            DATUM["D_Vietnam_2000",SPHEROID["WGS_1984",6378137.0,298.257223563]],
+            PRIMEM["Greenwich",0.0],
+            UNIT["Degree",0.0174532925199433]],
+            PROJECTION["Transverse_Mercator"],
+            PARAMETER["False_Easting",500000.0],
+            PARAMETER["False_Northing",0.0],
+            PARAMETER["Central_Meridian",105.75],
+            PARAMETER["Scale_Factor",0.9999],
+            PARAMETER["Latitude_Of_Origin",0.0],
+            UNIT["Meter",1.0]
+          ]`;
 
-  constructor() {}
+  constructor(public translate: TranslateService) {}
 
-  public initDefaultMap(mapElementRef?: ElementRef): void {
+  public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
     // IMPORTANT: the directory path may be different between your product app and your dev app
     // config.assetsPath = "assets/";
     config.assetsPath = '/assets';
@@ -41,6 +46,16 @@ export class MapService {
     this.map = new Map({
       basemap: MapDefaultConfig.defaultMapSettings.basemapId,
     });
+
+    if (options) {
+      this.mapOptions.showZoom = typeof options.showZoom === "boolean" ? options.showZoom : true;
+      this.mapOptions.showBasemapToggle = typeof options.showBasemapToggle === "boolean" ? options.showBasemapToggle : true;
+      this.mapOptions.showScalebar = typeof options.showScalebar === "boolean" ? options.showScalebar : true;
+    } else {
+      this.mapOptions.showZoom = true;
+      this.mapOptions.showBasemapToggle = true;
+      this.mapOptions.showScalebar = true;
+    }
 
     this.mapView = new MapView({
       map: this.map,
@@ -67,8 +82,15 @@ export class MapService {
       view: this.mapView,
     });
 
-    this.mapView?.ui.add(basemapToggle, MapDefaultConfig.defaultMapSettings.widgets.basemapToggle.position);
-    this.mapView?.ui.add(zoom, MapDefaultConfig.defaultMapSettings.widgets.zoom.position);
+    const scaleBar = new ScaleBar({
+      view: this.mapView,
+      unit: "dual",
+      style: "ruler"
+    });
+
+    if (this.mapOptions.showBasemapToggle) this.mapView?.ui.add(basemapToggle, MapDefaultConfig.defaultMapSettings.widgets.basemapToggle.position);
+    if (this.mapOptions.showZoom) this.mapView?.ui.add(zoom, MapDefaultConfig.defaultMapSettings.widgets.zoom.position);
+    if (this.mapOptions.showScalebar) this.mapView?.ui.add(scaleBar, MapDefaultConfig.defaultMapSettings.widgets.scaleBar.position);
   }
 
   public removeAllPoints(zoomToDefaultExtent: boolean): void {
@@ -159,5 +181,56 @@ export class MapService {
 
   public spatialReferenceVn2000BDG(){
     return new SpatialReference({wkt: this.wkt}); 
+  }
+
+  public createPopupContent(layername: string, data: object){
+    let content = `
+    <table class="table table-borderless popup-table">
+      <tbody>
+    `;
+    for (const [key, value] of Object.entries(data)) {
+      if (key != "shape"){
+        content += `<tr>
+        <td class="popup-content-title"><b>${this.translate.instant("data-management-"+key)}</b>:</td>`;
+
+        if (!value){
+          content += 
+          `<td class="popup-content-title"><i>${this.translate.instant('global_no-infor')}</i></td>
+          </tr>`
+        } else if (typeof value == "string" || typeof value == "number"){
+          content += 
+          `<td class="popup-content-title">${value+""}</td>
+          </tr>`
+        } else {
+          content += 
+          `<td class="popup-content-title">${value.name}</td>
+          </tr>`
+        }
+      }
+    }
+    content += `</tbody>
+    </table>`;
+
+    const popupTemplate = new PopupTemplate({
+      title: "Thông tin lớp" + layername,
+      outFields: ["*"],
+      content: content
+    });
+    
+    return popupTemplate;
+  }
+
+  public onClick(callback){
+    let view = this.mapView;
+    view.on("click", function(evt){
+      var screenPoint = evt.screenPoint;
+      view.hitTest(screenPoint)
+        .then(function(response){
+          if (response.results.length) {
+            var graphic = response.results[0].graphic;
+            callback(graphic.attributes) 
+          }
+        }.bind(this));
+    }.bind(this));
   }
 }
