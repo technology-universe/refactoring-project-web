@@ -238,7 +238,7 @@ export class MapService {
 
   public initBasemapImage(){
     let basemapImage = new MapImageLayer({
-      url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh/MapServer"
+      url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh30/MapServer"
     });
     this.map.add(basemapImage); 
     return basemapImage;
