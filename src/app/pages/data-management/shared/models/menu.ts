@@ -22,26 +22,36 @@ export class ResultSearch {
     lastUpdate: string
 }
 //#region Api get all return
-export class IndustrialClusterApi {
+export class ListIndustrialClusterApi {
     code: number
     message: string
     data: IndustrialCluster[]
 }
-export class IndustrialClusterIdApi {
+export class IndustrialClusterApi {
     code: number
     message: string
-    data: IndustrialCluster[]
+    data: IndustrialCluster
+}
+export class ListMallApi {
+    code: number
+    message: string
+    data: Mall[]
 }
 export class MallApi {
     code: number
     message: string
-    data: Mall[]
+    data: Mall
+}
+export class ListMarketApi {
+    code: number
+    message: string
+    data: Market[]
 }
 
 export class MarketApi {
     code: number
     message: string
-    data: Market[]
+    data: Market
 }
 //#endregion
 
@@ -141,13 +151,7 @@ export class Mall {
     phoneNumber: string
     investor: string
     area: number
-    kind: {
-        id: string
-        createdAt: string
-        code: string
-        name: string
-        objClass: string
-    }
+    kind: Kind
     management: string
     functions: string
     note: string
@@ -176,13 +180,7 @@ export class Market {
     phoneNumber: string
     type: Type
     area: number
-    kind: {
-        id: string
-        createdAt: string
-        code: string
-        name: string
-        objClass: string
-    }
+    kind: Kind
     management: string
     managementRoles: string
     proceeds: number
@@ -214,6 +212,13 @@ export class Type {
     objClass: string
 }
 
+export class Kind {
+    id: string
+    createdAt: string
+    code: string
+    name: string
+    objClass: string
+}
 export class District {
     id: string
     createdAt: string
@@ -221,16 +226,16 @@ export class District {
     name: string
     nameEn: string
     level: string
-    province: {
-        id: string
-        createdAt: string
-        code: string
-        name: string
-        nameEn: string
-        level: string
-    }
+    province: Province
 }
-
+export class Province {
+    id: string
+    createdAt: string
+    code: string
+    name: string
+    nameEn: string
+    level: string
+}
 export class Ward {
     id: string
     createdAt: string

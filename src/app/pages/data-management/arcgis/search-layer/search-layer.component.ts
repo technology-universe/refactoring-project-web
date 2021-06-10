@@ -49,6 +49,7 @@ export class SearchLayerComponent implements OnInit {
       "lastUpdate": "14/05/2021"
     }
   ]
+  public loadSearch = true;
   public page: number = 1;
   public pageSize: number = 5;
   public totalResultSearch: number = 0;
@@ -65,6 +66,7 @@ export class SearchLayerComponent implements OnInit {
     this.searchQuery = event
   }
   public search() {
+    this.loadSearch = false;
     this.page = 1;
     this.mapService.getPagingDataLayer(this.page, this.pageSize, 'asc', 'id', this.searchQuery['search_string'], this.layerTabAttr.value)
       .subscribe(rs => {
@@ -81,6 +83,7 @@ export class SearchLayerComponent implements OnInit {
           })
         }
         this.listResultSearchAttr = collectBag
+        this.loadSearch = true
       })
   }
   public changeTab($event) {
@@ -93,7 +96,8 @@ export class SearchLayerComponent implements OnInit {
     this.listMethod['moveTo'](this.listResultSearchAttr[idx]["coordinates"], 14)
   }
   public editData(id, idx) {
-    this.moveToPoint(idx)
+    this.moveToPoint(idx - ((this.page - 1) * this.pageSize + 1))
+    console.log(id)
     this.sendData.emit({
       "id": id,
       "layer": this.layerTabAttr.value
@@ -133,14 +137,15 @@ export class SearchLayerComponent implements OnInit {
 
   }
   public getFormTabAttr(event) {
-    this.layerTabAttr.setValue(event)
+    this.layerTabAttr.setValue(event.value)
   }
   public getFormTabArea(event) {
-    this.layerTabArea.setValue(event)
+    this.layerTabArea.setValue(event.value)
   }
 
   public changePage($event) {
     this.page = $event as number;
+    this.loadSearch = false
     this.mapService.getPagingDataLayer(this.page, this.pageSize, 'asc', 'id', this.searchQuery['search_string'], this.layerTabAttr.value)
       .subscribe(rs => {
         const collectBag: any[] = []
@@ -150,10 +155,12 @@ export class SearchLayerComponent implements OnInit {
             "order": index + (this.page - 1) * this.pageSize + 1,
             "name": element['name'],
             "address": element['address'],
+            "coordinates": element['shape']['coordinates'],
             "updatedAt": element['updatedAt']
           })
         }
         this.listResultSearchAttr = collectBag
+        this.loadSearch = true
       })
   }
 }

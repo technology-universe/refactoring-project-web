@@ -303,7 +303,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
   moveTo(coordinates, zoom) {
-    console.log(coordinates)
     this.view.graphics.removeAll()
     const point = {
       type: 'point', // autocasts as /Point
@@ -322,7 +321,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       geometry: point,
       symbol: symb
     });
-    console.log(graphic)
     this.view.graphics.add(graphic);
 
     this.view.goTo({
