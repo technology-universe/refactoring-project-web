@@ -17,35 +17,18 @@ export class NationalityComponent implements OnInit {
   pageSize: number = 10;
 
   searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+  sortBy: string = 'name';
+  sortOrder: string = 'asc';
   
   constructor(private router: Router, private nationalityService: NationalityService, public toast: ToastrService) { }
 
   ngOnInit(): void {
-    this.loadData();
-  }
-
-  loadData() {
-    try {
-      this.nationalityService.getAllNationalitys().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allNationalitys = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
     try {
-      this.nationalityService.searchNationalitys(sortOrder, sortBy, searchKey).subscribe(rs => {
+      this.nationalityService.searchNationalitys(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allNationalitys = result.data;
