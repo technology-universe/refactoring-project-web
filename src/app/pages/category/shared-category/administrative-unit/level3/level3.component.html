@@ -4,38 +4,42 @@
             <div class="col">
                 <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
                     translate}}:</label>
-                <select id="se-option" class="custom-select" style="width: 25%;">
+                <select id="se-option" class="custom-select">
                     <option>{{'category-every-day' | translate}}</option>
                     <option>{{'category-every-week' | translate}}</option>
                     <option>{{'category-every-month' | translate}}</option>
+                    <option hidden>Thành phố Phan Rang - Tháp Chàm</option>
                 </select>
-                <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i
+                <button class="btn btn-success group-right-items btnHeader"><i
                         class="mdi mdi-check"></i>
                     {{"global_submit" | translate}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-province-name' |
+                <label for="se-option" style="font-weight: bold; padding-right: 13px;">{{'category-province-name' |
                     translate}}:</label>
 
-                <select (change)="getDistrict($event.target.value)" class="custom-select">
+                <select id="se-option" (change)="getDistrict($event.target.value)" class="custom-select">
                     <option value="" disabled selected></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
                     </option>
+                    <option hidden>Thành phố Phan Rang - Tháp Chàm</option>
                 </select>
             </div>
-
-            <div class="col" style="padding-left: 10px;">
-                <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-district-name' |
+        </div>
+        <div class="row">
+            <div class="col">
+                <label for="se-option" style="font-weight: bold; padding-right: 28px;">{{'category-district-name' |
                     translate}}:</label>
 
-                <select (change)="loadData($event.target.value)" class="custom-select">
-                    <option value=""></option>
+                <select id="se-option" (change)="loadData($event.target.value)" class="custom-select">
+                    <option value="" disabled selected></option>
                     <option *ngFor="let district of listDistrict" [value]="district.code">
                         {{district.name}}
                     </option>
+                    <option hidden>Thành phố Phan Rang - Tháp Chàm</option>
                 </select>
             </div>
         </div>
