@@ -24,6 +24,7 @@ export class MapComponent implements AfterViewInit {
   _data: any = [];
   _iconUrl: string = "";
   _crs_BDG: any;
+  _basemapImage: MapImageLayer;
   clickData: object = {};
   @ViewChild(PopupDataComponent) popup;
   @Input() data: any;
@@ -42,16 +43,13 @@ export class MapComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    let basemapImage = new MapImageLayer({
-      url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh/MapServer"
-    });
-    this._map.add(basemapImage); 
+    this._basemapImage = this.mapService.initBasemapImage();
 
-    var featureLayer = new FeatureLayer({
-      url: MapDefaultConfig.arcgisServerSettings.url + "/t12/FeatureServer/0",
-      outFields: MapDefaultConfig.arcgisServerSettings.fields,
-    });
-    this._map.add(featureLayer);
+    // var featureLayer = new FeatureLayer({
+    //   url: MapDefaultConfig.arcgisServerSettings.url + "/t12/FeatureServer/0",
+    //   outFields: MapDefaultConfig.arcgisServerSettings.fields,
+    // });
+    // this._map.add(featureLayer);
 
     this.mapService.onClick((e) => {
       this.clickData = e;
