@@ -22,9 +22,10 @@ import { LegalDocumentTypeComponent } from './shared-category/document-type/lega
 import { AdministrativeDocumentTypeComponent } from './shared-category/document-type/administrative-document-type/administrative-document-type.component';
 import { ProcessTimeComponent } from './shared-category/process-time/process-time.component';
 import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
+import { FileStatusComponent } from './shared-category/file-status/file-status.component';
 
 @NgModule({
-  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent, ProcessTimeComponent, AttachedFileTypeComponent],
+  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent, ProcessTimeComponent, AttachedFileTypeComponent, FileStatusComponent],
   imports: [
     CommonModule,
     CategoryRoutingModule,
