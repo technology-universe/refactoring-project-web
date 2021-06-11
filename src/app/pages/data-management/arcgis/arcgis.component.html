@@ -47,7 +47,7 @@
                 </div>
                 <div class="card-body" style="padding: 0">
                     <update-layer [flagChange]="flagChangeAddMenu" [listData]="updateMenuData"
-                        [listMethod]="updateMenuMethods">
+                        [listMethod]="updateMenuMethods" (sendData)="getCreateData($event)">
                     </update-layer>
                 </div>
             </div>

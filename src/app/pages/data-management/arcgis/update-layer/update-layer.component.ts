@@ -1,4 +1,7 @@
-import { Component, OnInit, Input, OnChanges, AfterContentInit, ViewChild, ElementRef, SimpleChanges } from '@angular/core';
+import { 
+  Component, OnInit, Input, OnChanges, AfterContentInit, 
+  ViewChild, ElementRef, SimpleChanges, 
+  Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { UpdateLayerMenu, Ward } from "../../shared/models/menu"
 
@@ -16,9 +19,10 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   @Input() listMethod: {
     "draw": () => void,
     "clear": () => void,
-    "moveTo": (coordinates, zoom) => void
+    "moveTo": (coordinates, zoom) => void,
+    "changeMenu": () => void
   };
-
+  @Output('sendData') sendData = new EventEmitter<Object>()
   public fileName: string = "No File";
   public isExcelFile: boolean;
   public wardDataForm;
@@ -64,7 +68,12 @@ export class UpdateLayerComponent implements OnInit, OnChanges, AfterContentInit
   }
   public updateDataOfLayer(action) {
     if (action === "basic") {
+      this.sendData.emit({
+        "id": "10ef0022-5455-43d1-9944-078cfb994d28",
+        "layer": this.wardDataForm.value["layer"]
+      })
       console.log(this.wardDataForm.value)
+      this.listMethod['changeMenu']()
     } else if (action === "advance") {
       console.log(this.importWards)
       console.log(this.updateAdvance.value)

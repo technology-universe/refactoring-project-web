@@ -54,10 +54,13 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
               this.formDetail.removeControl(key);
             }
             for (let key in rs['data']) {
-              this.formDetail.addControl(`${key}`, new FormControl(rs['data'][key]['value']));
+              if(rs['data'][key]['required']){
+                this.formDetail.addControl(`${key}`, new FormControl(rs['data'][key]['value'], Validators.required));
+              } else {
+                this.formDetail.addControl(`${key}`, new FormControl(rs['data'][key]['value']));
+              }             
               this.selector[key] = rs['data'][key]['selector'];
               if (this.selector[key]) {
-                // this.listValueSelect[key] = [{ value: rs[key]['value'], name: rs[key]['name']}]
                 this.loadListOption(key);
               }
             }
@@ -128,7 +131,7 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
   public getOptionValue(event) {
     this.formDetail.patchValue({ [event.name]: event.value })
   }
-  updateData() {
+  public updateData() {
     this.loadingDetail = false;
     this.loadingSuccess = false;
     this.mapService.flattenApi_update(this.cache['layer'], this.cache['id'], this.formDetail.value)
@@ -166,5 +169,9 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
           console.log(err)
         }
       )
+  }
+
+  get detailFormComtrol() {
+    return this.formDetail.controls
   }
 }

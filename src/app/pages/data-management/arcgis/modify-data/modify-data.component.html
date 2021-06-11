@@ -13,16 +13,23 @@
             <div *ngIf="!selector[item.key]">
                 <label for="{{item.key}}">{{item.key}}:</label>
                 <input id="{{item.key}}" class="form-control" type="text" formControlName="{{item.key}}" placeholder="">
+                <div *ngIf="detailFormComtrol[item.key]['invalid'] && (detailFormComtrol[item.key]['dirty'] || detailFormComtrol[item.key]['touched'])"
+                    class="error-status">
+                    <div *ngIf="detailFormComtrol[item.key]['errors']['required']">
+                        {{'map-request' | translate}}
+                    </div>
+                </div>
             </div>
             <div *ngIf="selector[item.key]">
                 <label for="{{item.key}}" style="color: red;">{{item.key}}:</label>
-                <map-selectbox [listData]="listValueSelect[item.key]" (selectedItem)="getOptionValue($event)" [nameSelector]="item.key"
-                    [defaultValue]="item.value"></map-selectbox>
+                <map-selectbox [listData]="listValueSelect[item.key]" (selectedItem)="getOptionValue($event)"
+                    [nameSelector]="item.key" [defaultValue]="item.value"></map-selectbox>
             </div>
         </div>
         <div class="d-flex flex-row-reverse">
             <div class="p2">
-                <button type="submit" class="btn btn-danger" (click)="removeData()">{{'map-remove' | translate}}</button>
+                <button type="submit" class="btn btn-danger" (click)="removeData()">{{'map-remove' |
+                    translate}}</button>
             </div>
             <div class="p2">
                 <button #submitButton type="submit" class="btn btn-primary" (click)="updateData()">{{'map-update' |

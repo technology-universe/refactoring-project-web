@@ -86,8 +86,8 @@ export class SearchLayerComponent implements OnInit, OnChanges {
     this.listMethod['moveTo'](this.listResultSearchAttr[idx]["coordinates"], 14)
   }
   public editData(id, idx) {
-    this.moveToPoint(idx - ((this.page - 1) * this.pageSize + 1))
-    console.log(id)
+    // this.moveToPoint(idx - ((this.page - 1) * this.pageSize + 1))
+    // console.log(id)
     this.sendData.emit({
       "id": id,
       "layer": this.layerTabAttr.value

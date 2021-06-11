@@ -129,6 +129,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     "moveTo": (coordinates, zoom) => {
       this.moveTo(coordinates, zoom)
+    },
+    "changeMenu": () => {
+      this.changeShowMenu('edit')
     }
   }
   public updateMenuData: UpdateLayerMenu = {
@@ -295,10 +298,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       geometry: point,
       symbol: symb
     });
+    console.log(point)
     this.view.graphics.add(graphic);
-
+    const test = projection.project(new Point(point), this.mapService.spatialReferenceVn2000BDG())
     this.view.goTo({
-      center: point
+      center: [test['x'], test['y']]
     })
   }
 
@@ -498,6 +502,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
   getSearchData(event) {
+    this.editMenuData['id'] = event['id'];
+    this.editMenuData['layer'] = event['layer'];
+    this.flagChangeEditMenu = !this.flagChangeEditMenu;
+  }
+  getCreateData(event) {
     this.editMenuData['id'] = event['id'];
     this.editMenuData['layer'] = event['layer'];
     this.flagChangeEditMenu = !this.flagChangeEditMenu;
