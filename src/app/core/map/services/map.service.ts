@@ -226,6 +226,7 @@ export class MapService {
     let view = this.mapView;
     view.on("click", function(evt){
       var screenPoint = evt.screenPoint;
+      console.log(evt.mapPoint.latitude)
       view.hitTest(screenPoint)
         .then(function(response){
           if (response.results.length) {
@@ -242,5 +243,20 @@ export class MapService {
     });
     this.map.add(basemapImage); 
     return basemapImage;
+  }
+
+  public initFeatureLayer(url){
+    var featureLayer = new FeatureLayer({
+      url: MapDefaultConfig.arcgisServerSettings.url + url,
+      outFields: MapDefaultConfig.arcgisServerSettings.fields,
+    });
+    return featureLayer;
+  }
+
+  public zoomToLayer(layer) {
+    let view = this.mapView;
+    layer.when(function() {
+      view.goTo(layer.fullExtent);
+    });
   }
 }
