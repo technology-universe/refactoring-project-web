@@ -2,6 +2,7 @@ import { Component, OnInit, Input, ViewChild, OnChanges, OnDestroy } from '@angu
 import { FormControl, FormGroup, FormBuilder, Validators } from '@angular/forms'
 
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { ArcgisService } from '../../shared/services/arcgis.service'
 @Component({
   selector: 'modify-data',
@@ -11,8 +12,11 @@ import { ArcgisService } from '../../shared/services/arcgis.service'
 export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
   @Input('flagChange') flagChange: boolean;
   @Input('listData') listData: any;
-  @Input('listMethod') listMethod: any;
+  @Input('listMethod') listMethod: {
+    "return": () => void
+  };
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(NotifyModalComponent) notifyModal;
   constructor(private mapService: ArcgisService, private fB: FormBuilder) {
   }
   private cache = {
@@ -42,12 +46,12 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
       this.mapService.flattenApi_getById(this.listData['id'], this.listData['layer'])
         .subscribe(
           rs => {
-            for (let key in this.formDetail.value) {
-              this.formDetail.removeControl(key);
-            }
             if (rs["code"] != 0) {
               this.loadingDetail = true;
               return;
+            }
+            for (let key in this.formDetail.value) {
+              this.formDetail.removeControl(key);
             }
             for (let key in rs['data']) {
               this.formDetail.addControl(`${key}`, new FormControl(rs['data'][key]['value']));
@@ -93,14 +97,31 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
   public removeData() {
     this.title = "Xóa dữ liệu";
     this.subTitle = "Bạn có chắc chắn xóa";
-    this.modalType = "warning";
+    this.modalType = "danger";
     this.deleteModal.open();
   }
-  submit() {
+  submitDelete() {
     this.deleteModal.close()
     this.mapService.deleteDataLayer(this.listData['layer'], this.listData['id']).subscribe(
       rs => {
-
+        if(rs.code != 0){
+          this.title = "Dữ liệu chưa được xóa";
+          this.subTitle = "";
+          this.modalType = "warning";
+          this.notifyModal.open();
+          return
+        }
+        this.title = "Dữ liệu đã xóa";
+        this.subTitle = "";
+        this.modalType = "success";
+        this.notifyModal.open();
+        this.listMethod['return']()
+      },
+      err => {
+        this.title = "Dữ liệu chưa được xóa";
+        this.subTitle = "";
+        this.modalType = "warning";
+        this.notifyModal.open();
       }
     )
   }
@@ -108,25 +129,21 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
     this.formDetail.patchValue({ [event.name]: event.value })
   }
   updateData() {
-    const processUpdate = () => {
-      return {
-        "name": this.formDetail.value["name"],
-        "address": this.formDetail.value["address"],
-        "area": parseFloat(this.formDetail.value["area"])
-      }
-    }
     this.loadingDetail = false;
     this.loadingSuccess = false;
-    this.mapService.flattenApi_update(this.cache['layer'], this.cache['id'], processUpdate())
+    this.mapService.flattenApi_update(this.cache['layer'], this.cache['id'], this.formDetail.value)
       .subscribe(
         rs => {
-          for (let key in this.formDetail.value) {
-            this.formDetail.removeControl(key);
-          }
-          console.log(rs)
           if (rs["code"] != 0) {
             this.loadingDetail = true;
+            this.title = "Cập nhật thất bại";
+            this.subTitle = "";
+            this.modalType = "warning";
+            this.notifyModal.open();
             return;
+          }
+          for (let key in this.formDetail.value) {
+            this.formDetail.removeControl(key);
           }
           for (let key in rs['data']) {
             this.formDetail.addControl(`${key}`, new FormControl(rs['data'][key]['value']));
@@ -142,6 +159,10 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
         },
         err => {
           this.loadingDetail = true;
+          this.title = "Cập nhật thất bại";
+          this.subTitle = "";
+          this.modalType = "warning";
+          this.notifyModal.open();
           console.log(err)
         }
       )

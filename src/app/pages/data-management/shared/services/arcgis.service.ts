@@ -17,8 +17,7 @@ import {
 } from '../models/menu'
 import { MappingApi } from '../utils/mapping-api'
 import { Observable } from 'rxjs';
-import { map, retry, catchError } from 'rxjs/operators';
-import { data } from 'jquery';
+import { map, retry, catchError } from 'rxjs/operators'
 @Injectable({
   providedIn: 'root'
 })
@@ -232,13 +231,17 @@ export class ArcgisService {
     if (typeof data === "object") {
       if (key in processObj) return processObj[key](data);
       else return {
+        require: false,
         selector: false,
         value: "",
+        name: key
       }
     }
     return {
+      require: false,
       selector: false,
-      value: data
+      value: data,
+      name: key
     }
   }
   public getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -268,11 +271,13 @@ export class ArcgisService {
 
   private convertDistrictForm(data: any): any {
     if (!data) return {
+      require: true,
       selector: true,
       value: "",
       name: ""
     }
     return {
+      require: true,
       selector: true,
       value: data['code'],
       name: data['name']
@@ -280,11 +285,13 @@ export class ArcgisService {
   }
   private convertWardForm(data: any): any {
     if (!data) return {
+      require: true,
       selector: true,
       value: "",
       name: ""
     }
     return {
+      require: true,
       selector: true,
       value: data['code'],
       name: data['name']
@@ -293,6 +300,7 @@ export class ArcgisService {
   private convertShape(data: object): any {
     const result = data["type"] + `(${data['coordinates'].toString()})`
     return {
+      require: true,
       selector: false,
       value: result,
       // name: data["type"]
@@ -324,9 +332,28 @@ export class ArcgisService {
 
     return hashReturn[layer](data)
   }
+  private convertDataModify(data: Object): Object {
+    const result = {}
+    const cvtObject = {
+      "shape": () => { return ""}
+    }
+    for (const [key, value] of Object.entries(data)) {
+      if (["name", "address", "geoLocAdvantages", "functions"].includes(key)) {
+        result[key] = value;
+      } else if (["area", "establishYear", "landRentPrice", "factoryRentPrice",
+                  "constructPrice", "laborCosts", "status"].includes(key)) {
+        result[key] = parseFloat(value);
+      } else if (["shape"].includes(key)){
+        console.log(value.split('(')[1].slice(0, -1))
+        continue;
+      } else {
+        continue;
+      }
+    }
+    return result;
+  }
   public flattenApi_update(layer: string, id: string, data: any): Observable<any> {
-    console.log(data)
-    return this.update(layer, id, data).pipe(
+    return this.update(layer, id, this.convertDataModify(data)).pipe(
       map((rs) => {
         if (rs['code'] !== 0) {
           return rs;
@@ -342,7 +369,6 @@ export class ArcgisService {
       catchError((err) => { throw new Error("Can't get respond!") })
     )
   }
-
   public createDataLayer(layer: string, data: any): any {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

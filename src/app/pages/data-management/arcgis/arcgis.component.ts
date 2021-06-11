@@ -147,7 +147,12 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     "id": '',
     "layer": ''
   }
-  public editMenuMethod = {}
+  public editMenuMethod = {
+    "return": () => {
+      this.changeShowMenu('search');
+      this.flagChangeSearchMenu = !this.flagChangeSearchMenu
+    }
+  }
   //#endregion
   constructor(private location: Location, private MapServiceCore: MapService) {
     esriConfig.apiKey = "YOUR-API-KEY";
@@ -159,10 +164,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngOnInit(): any {
-    this.initMap();
+    
   }
 
   ngAfterViewInit(): void {
+    this.initMap();
     // if (!this.active) this.active = "system";
     // this.tabset.select(this.active);
   }

@@ -34,4 +34,5 @@
     <!-- </div> -->
 </form>
 <!-- <industrial-form></industrial-form> -->
-<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal (onClick)="submitDelete()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<notify-modal [title]="title" [content]="subTitle" [type]="modalType"></notify-modal>
