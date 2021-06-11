@@ -31,19 +31,19 @@
 
     <div class="row mt-4">
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" (onNodeExpand)="onNodeExpand($event)" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 180px;">{{'category-ins-trade-target-code' | translate}}</th>
+                        <th style="width: 100px;">{{'category-ins-trade-target-code' | translate}}</th>
                         <th>{{'category-ins-trade-target-name' | translate}}</th>
                         <th class="text-center">{{'sync-date' | translate}}</th>
-                        <th style="width: 8%" class="text-center">{{'hide-show' | translate}}</th>
+                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                     <tr>
-                        <td>
+                        <td style="white-space: nowrap;">
                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                             {{rowData.code}}
                         </td>
