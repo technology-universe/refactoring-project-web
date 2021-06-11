@@ -30,7 +30,7 @@ export class MainComponent implements OnInit {
   allLayers: LayerListModel[] = [];
   selectedLayerId: string = "";
   selectedLayerData: any = [];
-  selectedLayerIconUrl: string = "";
+  selectedLayerUrl: string = "";
   layerAttributes: string[] = [];
 
 
@@ -42,7 +42,7 @@ export class MainComponent implements OnInit {
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
         this.selectedLayerId = data.layerId ? data.layerId : "";
-        this.selectedLayerIconUrl = data.iconUrl ? data.iconUrl : "";
+        this.selectedLayerUrl = data.layerUrl ? data.layerUrl : "";
         if (this.selectedLayerId) this.la_getList(this.selectedLayerId);
       })
 
@@ -71,8 +71,8 @@ export class MainComponent implements OnInit {
       key: "layerId",
       value: this.selectedLayerId
     },{
-      key: "iconUrl",
-      value: this.selectedLayerIconUrl
+      key: "layerUrl",
+      value: this.selectedLayerUrl
     }] as ChangeURLModel[];
 
     this.basicService.replaceUrlParams(this.currentUrl, data);
@@ -109,7 +109,7 @@ export class MainComponent implements OnInit {
 
   ll_onSelect(layer){
     this.selectedLayerId = layer.id;
-    this.selectedLayerIconUrl = layer.iconUrl.replace("assets/icon-layer/","");
+    this.selectedLayerUrl = layer.layerUrl;
     this.la_page = 1;
     this.changeUrl();
     this.la_getList(this.selectedLayerId);
@@ -137,7 +137,7 @@ export class MainComponent implements OnInit {
           }
           this.selectedLayerData = {
             layerId: this.selectedLayerId,
-            iconUrl: this.selectedLayerIconUrl,
+            layerUrl: this.selectedLayerUrl,
             data: result.data
           };
         } else {

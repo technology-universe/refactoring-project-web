@@ -1,0 +1,40 @@
+<div class="card popup-extend" [hidden]="isHiddenPopup">
+    <div class="card-header">
+        <p class="mb-0 pb-0"><b>{{'popup-info-modal-title' | translate}}</b></p> 
+        <span class="popup-subtitle">{{'data-management-'.concat(title) | translate}}</span>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+    </div>
+    <div class="card-body p-1">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="table-responsive mt-2">
+                <table class="table table-borderless table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 15%;">#</th>                            
+                            <th style="width: 85%;">{{'popup-info-modal-title_name' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="showingData.length > 0">
+                        <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                            <td style="height: 40px;">{{data.code}}</td>
+                            <td class="p-1">{{data.name}}</td>
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="showingData.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <div *ngIf="showingData.length">
+                    <ngb-pagination 
+                        [(page)]="page" 
+                        [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+                    ></ngb-pagination>
+                </div>    
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <!-- <div class="card-footer text-right">
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+    </div> -->
+</div>

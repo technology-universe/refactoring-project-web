@@ -240,4 +240,8 @@ export const Constant = {
     ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
     ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
 
+    // FILE STATUS
+    FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    FILE_STATUS_GET_BY_ID: "FileStatus/{id}",
+    FILE_STATUS_LIST_PAGING: "FileStatus/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
 }

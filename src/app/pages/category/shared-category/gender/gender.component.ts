@@ -18,35 +18,18 @@ export class GenderComponent implements OnInit {
   pageSize: number = 10;
 
   searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+  sortBy: string = 'code';
+  sortOrder: string = 'asc';
   
   constructor(private router: Router, private genderService: GenderService, public toast: ToastrService) { }
 
   ngOnInit(): void {
-    this.loadData();
-  }
-
-  loadData() {
-    try {
-      this.genderService.getAllGenders().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allGenders = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
     try {
-      this.genderService.searchGenders(sortOrder, sortBy, searchKey).subscribe(rs => {
+      this.genderService.searchGenders(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allGenders = result.data;
