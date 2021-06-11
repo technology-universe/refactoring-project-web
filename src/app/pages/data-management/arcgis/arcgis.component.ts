@@ -9,14 +9,10 @@ import esriConfig from '@arcgis/core/config.js';
 import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline, SpatialReference } from "@arcgis/core/geometry";
-import { Extent } from '@arcgis/core/geometry'
-import ScaleBar from '@arcgis/core/widgets/ScaleBar';
-import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
-import { FormControl, FormGroup } from '@angular/forms';
-import * as projection from '@arcgis/core/geometry/projection'
+import * as projection from '@arcgis/core/geometry/projection';
+import { MapService } from "@core/map/services/map.service";
+import { UpdateLayerMenu } from "../shared/models/menu";
 
-import { MapService } from "@core/map/services/map.service"
-import { UpdateLayerMenu } from "../shared/models/menu"
 @Component({
   selector: 'app-arcgis',
   templateUrl: './arcgis.component.html',
@@ -32,6 +28,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   private view: any = null;
   private map: any;
   private genenrateDraw;
+  _basemapImage: MapImageLayer;
 
   //#endregion
 
@@ -149,7 +146,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   public editMenuMethod = {}
   //#endregion
-  constructor(private location: Location, private MapServiceCore: MapService) {
+  constructor(private location: Location, private mapService: MapService) {
     esriConfig.apiKey = "YOUR-API-KEY";
     esriConfig.assetsPath = "../assets";
     for (let id in this.listLayer) {
@@ -176,44 +173,15 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   //#region Feature of Map
   initMap() {
     const container = this.mapViewEl.nativeElement;
-
-    this.map = new Map({
-      basemap: this.curBasemap //topo, satellite, dark-gray, national-geographic. osm
+    this.mapService.initDefaultMap(this.mapViewEl, {
+      showZoom: false
     });
-
-    this.view = new MapView({
-      container,
-      map: this.map,
-      center: [106.66900634765626, 11.168971058888856], // Longitude, latitude
-      zoom: 10,
-      // spatialReference: { wkid: 4756 }
-    });
-    this.view.spatialReference = new SpatialReference({ "wkid": 102100 })
-    // this.view.extent = new Extent({
-    //   xmin: -9177882,
-    //   ymin: 4246761,
-    //   xmax: -9176720,
-    //   ymax: 4247967,
-    //   spatialReference: new SpatialReference({wkid:102667})
-    // });
-    // this.view.on("click", function(event){
-    //   console.log(event.mapPoint.latitude, event.mapPoint.longitude)
-    //   const action = draw.create("polyline");
-    // });
-
-    var scaleBar = new ScaleBar({
-      view: this.view,
-      unit: "dual",
-      style: "ruler"
-    });
-
-    this.view.ui._removeComponents(["zoom"]);
-    // this.view.ui.add(["compass"], "bottom-left");
-    this.view.ui.add(scaleBar, {
-      position: "bottom-right"
-    });
-    // this.addFeature();
+    this.mapService.addAllMapWidgets();
+    this.map = this.mapService.map;
+    this.view = this.mapService.mapView;
+    this._basemapImage = this.mapService.initBasemapImage();
   }
+
   showLayer(id) {
     if (id === -1) {
       this.showAll = !this.showAll;
@@ -303,13 +271,12 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
   moveTo(coordinates, zoom) {
-    console.log(coordinates)
     this.view.graphics.removeAll()
     const point = {
       type: 'point', // autocasts as /Point
       longitude: coordinates[0],
       latitude: coordinates[1],
-      spatialReference: this.MapServiceCore.spatialReferenceVn2000BDG()
+      spatialReference: this.mapService.spatialReferenceVn2000BDG()
     };
     const symb = {
       type: "simple-marker",
@@ -322,7 +289,6 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       geometry: point,
       symbol: symb
     });
-    console.log(graphic)
     this.view.graphics.add(graphic);
 
     this.view.goTo({

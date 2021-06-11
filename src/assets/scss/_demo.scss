@@ -45,11 +45,13 @@ table.table {
         font-size: .8rem;
         height: 35px;
         line-height: 1.3rem;
-        width: 100px;
+        width: 30%!important;
       }
       &.popup-content-value {
         font-size: .8rem;
         line-height: 1.3rem;
+        padding-right: .5rem;
+        width: 70%!important;
       }
     }
   }
@@ -123,5 +125,22 @@ table.table {
   .card-footer {
     background-color: white;
     border-top: unset;
+  }
+}
+/*----Button----*/
+.btn-close{
+  position: absolute;
+  right: .5rem;
+  top: .5rem;
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  color: #000;
+  border: 0;
+  border-radius: .25rem;
+  opacity: .5;
+  background-color: transparent;
+  &:hover {
+      opacity: 1;
   }
 }
