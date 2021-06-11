@@ -1,6 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
 
 @Component({
   selector: 'app-business-process-config',
@@ -8,7 +6,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
   styleUrls: ['./business-process-config.component.scss']
 })
 export class BusinessProcessConfigComponent implements OnInit {
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
   selectedStepId: string = "";
 
   constructor() { }

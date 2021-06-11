@@ -12,16 +12,11 @@
         </nav>
     </div>
     <div class="row">
-        <div class="col-lg-9 col-12 p-1 d-flex">
-            <perfect-scrollbar [config]="scrollbarConfig">
-                <bpc-step (onSelect)="changeSelectData($event)"></bpc-step>
-            </perfect-scrollbar>
+        <div class="col-lg-9 col-12 p-1 stretch-card">
+            <bpc-step (onSelect)="changeSelectData($event)" style="width:100%"></bpc-step>
         </div>
-    
-        <div class="col-lg-3 col-12 p-1 d-flex">
-            <perfect-scrollbar [config]="scrollbarConfig">
-                <bpc-recipient [stepId]="selectedStepId"></bpc-recipient>
-            </perfect-scrollbar>
+        <div class="col-lg-3 col-12 p-1 stretch-card">
+            <bpc-recipient [stepId]="selectedStepId" style="width:100%"></bpc-recipient>
         </div>
     </div>
 </div>

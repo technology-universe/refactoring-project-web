@@ -2,11 +2,13 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges }
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { MapDefaultConfig } from '@core/map/map-config.constant';
 import { Point, Polygon } from "@arcgis/core/geometry";
+import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import Graphic from '@arcgis/core/Graphic';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
-import GeometryService from '@arcgis/core/tasks/GeometryService';
-import ProjectParameters from '@arcgis/core/tasks/support/ProjectParameters';
+import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
+import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 
 @Component({
   selector: 'data-sharing-maps',
@@ -22,18 +24,37 @@ export class MapComponent implements AfterViewInit {
   _data: any = [];
   _iconUrl: string = "";
   _crs_BDG: any;
-
+  _basemapImage: MapImageLayer;
+  clickData: object = {};
+  @ViewChild(PopupDataComponent) popup;
   @Input() data: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
+  ngOnInit(): void {
+  }
+
   ngAfterViewInit(): void {
-    this.mapService.initDefaultMap(this.mapElementRef);
+    this.mapService.initDefaultMap(this.mapElementRef, {
+      showZoom: false
+    });
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
+    this._basemapImage = this.mapService.initBasemapImage();
+
+    // var featureLayer = new FeatureLayer({
+    //   url: MapDefaultConfig.arcgisServerSettings.url + "/t12/FeatureServer/0",
+    //   outFields: MapDefaultConfig.arcgisServerSettings.fields,
+    // });
+    // this._map.add(featureLayer);
+
+    this.mapService.onClick((e) => {
+      this.clickData = e;
+      this.popup.open();
+    })
   }
 
   ngOnDestroy(): void {
@@ -46,10 +67,7 @@ export class MapComponent implements AfterViewInit {
     this._data = changes.data.currentValue.data;
     this._layerId = changes.data.currentValue.layerId;
     this._iconUrl = "assets/icon-layer/" + changes.data.currentValue.iconUrl;
-    console.log(changes.data.currentValue);
     this.loadMapData(this._data)
-    // You can also use layerId.previousValue and 
-    // layerId.firstChange for comparing old and new values
   }
 
   loadMapData(data){
@@ -73,24 +91,9 @@ export class MapComponent implements AfterViewInit {
             geometry: point,
             symbol: symbol,
             attributes: item,
-            popupTemplate: {
-              // autocasts as new PopupTemplate()
-              title: "{name}",
-              content: [
-                {
-                  type: "fields",
-                  fieldInfos: [
-                    {
-                      fieldName: "name"
-                    },
-                    {
-                      fieldName: "address"
-                    }
-                  ]
-                }
-              ]
-            }
+            //popupTemplate: this.mapService.createPopupContent("", item)
           });  
+
           this._view.graphics.addMany([pointGraphic]);
         } else if (item.shape.type === "Polygon"){
       
@@ -101,12 +104,10 @@ export class MapComponent implements AfterViewInit {
             spatialReference: this._crs_BDG 
           });
   
-          // Create a symbol for rendering the graphic
           const fillSymbol = {
-            type: "simple-fill", // autocasts as new SimpleFillSymbol()
+            type: "simple-fill",
             color: [227, 139, 79, 0.8],
             outline: {
-              // autocasts as new SimpleLineSymbol()
               color: [255, 255, 255],
               width: 1
             }
@@ -114,33 +115,15 @@ export class MapComponent implements AfterViewInit {
 
           delete item['shape'];
 
-          // Add the geometry and symbol to a new graphic
           const polygonGraphic = new Graphic({
             geometry: polygon,
             symbol: fillSymbol,
             attributes: item,
-            popupTemplate: {
-              // autocasts as new PopupTemplate()
-              title: "{name}",
-              content: [
-                {
-                  type: "fields",
-                  fieldInfos: [
-                    {
-                      fieldName: "name"
-                    },
-                    {
-                      fieldName: "address"
-                    }
-                  ]
-                }
-              ]
-            }
+            //popupTemplate: this.mapService.createPopupContent("", item)
           });
 
           this._view.graphics.addMany([polygonGraphic]);
         }
-
       }
     }
   }

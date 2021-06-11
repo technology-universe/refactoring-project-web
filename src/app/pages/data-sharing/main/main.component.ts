@@ -110,6 +110,7 @@ export class MainComponent implements OnInit {
   ll_onSelect(layer){
     this.selectedLayerId = layer.id;
     this.selectedLayerIconUrl = layer.iconUrl.replace("assets/icon-layer/","");
+    this.la_page = 1;
     this.changeUrl();
     this.la_getList(this.selectedLayerId);
   }
