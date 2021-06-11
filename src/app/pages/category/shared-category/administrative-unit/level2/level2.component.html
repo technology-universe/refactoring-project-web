@@ -2,27 +2,29 @@
     <div class="card-body">
         <div class="row">
             <div class="col">
-                <label for="se-option" class="col-2"
-                    style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
+                <label for="se-option"
+                    style="font-weight: bold; padding-right: 26px;">{{'category-auto-update' |
                     translate}}:</label>
-                <select id="se-option" class="col-3 custom-select" style="width: 25%; padding-left: 10px;">
+                <select id="se-option" class="custom-select" style="width: max-content;">
                     <option>{{'category-every-day' | translate}}</option>
                     <option>{{'category-every-week' | translate}}</option>
                     <option>{{'category-every-month' | translate}}</option>
+                    <option hidden>Thành phố Hồ Chí Minh</option>
+                    <option hidden>Tỉnh Bà Rịa - Vũng Tàu</option>
                 </select>
-                <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i
+                <button class="btn btn-success group-right-items btnHeader"><i
                         class="mdi mdi-check"></i>
                     {{"global_submit" | translate}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col">
-                <label for="se-option" class="col-2"
+                <label for="se-option"
                     style="font-weight: bold; padding-right: 20px;">{{'category-province-name' |
                     translate}}:</label>
                 <!-- <span>&nbsp;&nbsp;</span> -->
-                <select (change)="loadData($event.target.value)" class="col-3 custom-select"
-                    style="width: 25%; padding-left: 10px;">
+                <select (change)="loadData($event.target.value)" class="custom-select"
+                    style="width: max-content;">
                     <option value="" disabled selected class="text-center"></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}

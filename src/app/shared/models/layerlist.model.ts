@@ -4,4 +4,5 @@ export class LayerListModel {
     id: string
     name: string
     iconUrl: string
+    layerUrl: string
 }

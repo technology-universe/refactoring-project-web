@@ -4,19 +4,20 @@ import { Constant } from '@core/constant/api-map/Constant';
 import { CacheAll } from '@core/lib/cache';
 import {
   ResultSearch,
-  IndustrialClusterIdApi,
-  IndustrialCluster,
   IndustrialClusterApi,
+  IndustrialCluster,
+  ListIndustrialClusterApi,
   PagingIndustrialClusterApi,
   MarketApi,
+  ListMarketApi,
   PagingMarketApi,
   MallApi,
+  ListMallApi,
   PagingMallApi
 } from '../models/menu'
 import { MappingApi } from '../utils/mapping-api'
 import { Observable } from 'rxjs';
-import { map, retry, catchError } from 'rxjs/operators';
-import { data } from 'jquery';
+import { map, retry, catchError } from 'rxjs/operators'
 @Injectable({
   providedIn: 'root'
 })
@@ -45,13 +46,13 @@ export class ArcgisService {
 
     const hashReturn = {
       "industrial-cluster": () => {
-        return this.http.get<IndustrialClusterApi>(url, { headers: headers });
+        return this.http.get<ListIndustrialClusterApi>(url, { headers: headers });
       },
       "mall": () => {
-        return this.http.get<MallApi>(url, { headers: headers });
+        return this.http.get<ListMallApi>(url, { headers: headers });
       },
       "market": () => {
-        return this.http.get<MarketApi>(url, { headers: headers });
+        return this.http.get<ListMarketApi>(url, { headers: headers });
       }
     }
     return hashReturn[layer]()
@@ -115,7 +116,7 @@ export class ArcgisService {
     });
     const url = hashLayerUrl[layer].replace('{id}', id)
 
-    return this.http.get<IndustrialClusterIdApi>(url, { headers: headers });
+    return this.http.get<IndustrialClusterApi>(url, { headers: headers });
   }
 
   // public getIndustrial(id: string, layer: string): Observable<any> {
@@ -177,45 +178,92 @@ export class ArcgisService {
   //   )
   // }
 
-  public flattenApiGetById(id: string, layer: string): Observable<Object> {
+  public flattenApi_getById(id: string, layer: string): Observable<Object> {
     return this.getById(id, layer).pipe(
       map((rs) => {
         if (rs['code'] !== 0) {
           return rs;
         }
-
-        const collectAttr = {}
-        const collectObj = {}
-
-        const processAttr = {}
-        const processObj = {
-          "district": this.convertDistrictForm,
-          "ward": this.convertWardForm,
-          "shape": this.convertShape
-        }
-        for (let key in rs.data) {
-          if (typeof rs.data[key] === "object") {
-            if (key in processObj) collectObj[`${key}`] = processObj[key](rs.data[key]);
-            continue
-          };
-          collectAttr[`${key}`] = {
-            selector: false,
-            value: rs.data[key]
-          }
-        }
+        const collectBag = {};
+        for (let key in rs.data) collectBag[key] = this.convertData(key, rs.data[key]);
         return {
           code: 0,
           message: "Thành công",
-          data: {
-            ...collectAttr,
-            ...collectObj
-          }
+          data: collectBag
         }
+        // const collectAttr = {}
+        // const collectObj = {}
+
+        // const processAttr = {}
+        // const processObj = {
+        //   "district": this.convertDistrictForm,
+        //   "ward": this.convertWardForm,
+        //   "shape": this.convertShape
+        // }
+        // for (let key in rs.data) {
+        //   if (typeof rs.data[key] === "object") {
+        //     if (key in processObj) collectObj[`${key}`] = processObj[key](rs.data[key]);
+        //     continue
+        //   };
+        //   collectAttr[`${key}`] = {
+        //     selector: false,
+        //     value: rs.data[key]
+        //   }
+        // }
+        // return {
+        //   code: 0,
+        //   message: "Thành công",
+        //   data: {
+        //     ...collectAttr,
+        //     ...collectObj
+        //   }
       }),
       catchError((err) => { throw new Error("Can't get respond!") })
     )
   }
-
+  private convertData(key: string, data: any) {
+    const extend = {
+      required: false,
+      selector: false
+    }
+    const processAttr = {}
+    const getSelectList = {
+      "district": this.convertDistrictForm,
+      "ward": this.convertWardForm,
+    }
+    const getAttr = {
+      "shape": this.convertShape
+    }
+    const listRequirement = [
+      "name", "address", "shape", "district", "ward"
+    ]
+    if (listRequirement.includes(key)) extend['required'] = true;
+    if (typeof data === "object") {
+      if (key in getSelectList) {
+        extend['selector'] = true;
+        return {
+          ...extend,
+          ...getSelectList[key](data)
+        }
+      }
+      if (key in getAttr) {
+        return {
+          ...extend,
+          ...getAttr[key](data)
+        }
+      }
+      return {
+        ...extend,
+        value: "",
+        name: key
+      }
+    }
+    return {
+      ...extend,
+      value: data,
+      name: key
+    }
+  }
   public getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -243,24 +291,20 @@ export class ArcgisService {
 
   private convertDistrictForm(data: any): any {
     if (!data) return {
-      selector: true,
       value: "",
       name: ""
     }
     return {
-      selector: true,
       value: data['code'],
       name: data['name']
     }
   }
   private convertWardForm(data: any): any {
     if (!data) return {
-      selector: true,
       value: "",
       name: ""
     }
     return {
-      selector: true,
       value: data['code'],
       name: data['name']
     }
@@ -268,47 +312,95 @@ export class ArcgisService {
   private convertShape(data: object): any {
     const result = data["type"] + `(${data['coordinates'].toString()})`
     return {
-      selector: false,
       value: result,
-      // name: data["type"]
+      name: "shape"
     }
   }
 
-  public putDataLayer(layer: string, id: string, data: any) {
+  public update(layer: string, id: string, data: any): Observable<any> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     const hashReturn = {
-      "industrial-cluster": (bag) => {
-        return this.http.put<any>(url, bag, { headers: headers });
+      "industrial-cluster": (bag): Observable<IndustrialClusterApi> => {
+        return this.http.put<IndustrialClusterApi>(url, bag, { headers: headers });
       },
-      "mall": (bag) => {
-        return this.http.put<any>(url, bag, { headers: headers });
+      "mall": (bag): Observable<MallApi> => {
+        return this.http.put<MallApi>(url, bag, { headers: headers });
       },
-      "market": (bag) => {
-        return this.http.put<any>(url, bag, { headers: headers });
+      "market": (bag): Observable<MarketApi> => {
+        return this.http.put<MarketApi>(url, bag, { headers: headers });
       }
     }
-    const url = `${this.apiURl}/${Constant.UPDATE_DATA}`
-      .replace('{layer', layer)
-      .replace('{id}', id)
-    const cvtData = this.convertDatauUpdate(data)
+    const hashURL = {
+      "industrial-cluster": `${this.apiURl}/${Constant.UPDATE_INDUSTRIAL_CLUSTER}`,
+      "mall": `${this.apiURl}/${Constant.UPDATE_MALL}`,
+      "market": `${this.apiURl}/${Constant.UPDATE_MARKET}`,
+    }
+    const url = hashURL[layer].replace('{id}', id)
 
-    return hashReturn["industrial-cluster"](cvtData)
+    return hashReturn[layer](data)
   }
-
-  private convertDatauUpdate(data: any): any {
-    return {}
+  private convertDataModify(data: Object): Object {
+    const result = {}
+    const cvtObject = {
+      "shape": () => { return "" }
+    }
+    for (const [key, value] of Object.entries(data)) {
+      if (["name", "address", "geoLocAdvantages", "functions"].includes(key)) {
+        result[key] = value;
+      } else if (["area", "establishYear", "landRentPrice", "factoryRentPrice",
+        "constructPrice", "laborCosts", "status"].includes(key)) {
+        result[key] = parseFloat(value);
+      } else if (["shape"].includes(key)) {
+        console.log(value.split('(')[1].slice(0, -1))
+        continue;
+      } else {
+        continue;
+      }
+    }
+    return result;
   }
-
+  public flattenApi_update(layer: string, id: string, data: any): Observable<any> {
+    return this.update(layer, id, this.convertDataModify(data)).pipe(
+      map((rs) => {
+        if (rs['code'] !== 0) {
+          return rs;
+        }
+        const collectBag = {};
+        for (let key in rs.data) collectBag[key] = this.convertData(key, rs.data[key]);
+        return {
+          code: 0,
+          message: "Thành công",
+          data: collectBag
+        }
+      }),
+      catchError((err) => { throw new Error("Can't get respond!") })
+    )
+  }
   public createDataLayer(layer: string, data: any): any {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = `${this.apiURl}/${Constant.CREATE_DATA}`
-      .replace('{layer}', layer)
+    const hashReturn = {
+      "industrial-cluster": (bag): Observable<IndustrialClusterApi> => {
+        return this.http.post<IndustrialClusterApi>(url, bag, { headers: headers });
+      },
+      "mall": (bag): Observable<MallApi> => {
+        return this.http.post<MallApi>(url, bag, { headers: headers });
+      },
+      "market": (bag): Observable<MarketApi> => {
+        return this.http.post<MarketApi>(url, bag, { headers: headers });
+      }
+    }
+    const hashURL = {
+      "industrial-cluster": `${this.apiURl}/${Constant.CREATE_INDUSTRIAL_CLUSTER}`,
+      "mall": `${this.apiURl}/${Constant.CREATE_MALL}`,
+      "market": `${this.apiURl}/${Constant.CREATE_MARKET}`,
+    }
+    const url = hashURL[layer]
     const bag = data
 
     return this.http.post<any>(url, bag, { headers: headers })
@@ -319,8 +411,12 @@ export class ArcgisService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = `${this.apiURl}/${Constant.DELETE_DATA}`
-      .replace('{layer}', layer)
+    const hashURL = {
+      "industrial-cluster": `${this.apiURl}/${Constant.DELETE_INDUSTRIAL_CLUSTER}`,
+      "mall": `${this.apiURl}/${Constant.DELETE_MALL}`,
+      "market": `${this.apiURl}/${Constant.DELETE_MARKET}`,
+    }
+    const url = hashURL[layer]
       .replace('{id}', id)
 
     return this.http.delete<any>(url, { headers: headers })

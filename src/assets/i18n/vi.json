@@ -4,6 +4,7 @@
     "global_create": "Tạo mới",
     "global_submit": "Xác nhận",
     "global_cancel": "Hủy",
+    "global_close": "Đóng",
     "global_back": "Trở về",
     "global_name": "Tên",
     "global_desc": "Mô tả",
@@ -50,6 +51,7 @@
     "global_create_min": "Thêm",
     "global_delete_min": "Xóa",
     "global_share": "Chia sẻ",
+    "global_view-detail": "Xem chi tiết",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -112,6 +114,7 @@
     "sidebar-menu-system_management_mail": "Cấu hình hệ thống mail",
     "sidebar-menu-system_management_log": "Nhật ký",
     "sidebar-menu-system_management_backup": "Cấu hình sao lưu",
+    "sidebar-menu-system_management_sync-config": "Cấu hình đồng bộ",
     "sidebar-menu-category": "Danh mục",
     "sidebar-menu-category_shared": "Dùng chung",
     "sidebar-menu-category_iat": "Công thương",
@@ -432,10 +435,10 @@
     "data-management-address": "Địa chỉ",
     "data-management-email": "Thư điện tử",
     "data-management-ward": "Phường/Xã",
-    "data-management-district": "Quận/Huyện/TP",
+    "data-management-district": "Quận / Huyện / TP",
     "data-management-phoneNumber": "Số điện thoại",
     "data-management-type": "Kiểu",
-    "data-management-area": "Diện tích",
+    "data-management-area": "Diện tích (m2)",
     "data-management-kind": "Loại",
     "data-management-term": "Quy định",
     "data-management-management": "Ban quản lý",
@@ -522,7 +525,12 @@
     "data-management-safeDistance": "Khoảng cách an toàn",
     "data-management-safeDistanceList": "Danh sách khoảng cách an toàn",
     "data-management-proj4112": "Hệ tọa độ 4112",
+    "data-management-enviProtectDoc": "Tài liệu bảo vệ môi trường",
     "data-management-": "",
+
+    "popup-data-title": "Thông tin lớp",
+    "popup-info-modal-title": "Thông tin mở rộng",
+    "popup-info-modal-title_name": "Tên",
 
     "map-layer-menu": "Lớp bản đồ",
     "map-basemap": "Lớp bản đồ nền",
@@ -646,7 +654,7 @@
 
     "category-product-sector_category_title": "Ngành sản phẩm",
     "category-product-sector-name": "Tên ngành",
-    "category-product-sector-code": "Mã ngành sản phẩm",
+    "category-product-sector-code": "Mã ngành",
     "category-product-sector-parent": "Ngành sản phẩm cha",
     "category-product-sector-parentcode": "Tên ngành sản phẩm cha",
     "category-product-sector-create": "Tạo mới ngành sản phẩm",
@@ -838,7 +846,11 @@
     "category-attached-file-type_title": "Dữ liệu thành phần hồ sơ đính kèm của thủ tục hành chính",
     "category-attached-file-type-name": "Tên",
     "category-attached-file-type-code": "Mã",
-    "category-attached-file-type-description": "Mô tả"
+    "category-attached-file-type-description": "Mô tả",
+
+    "category-file-status_category_title": "Tình trạng hồ sơ",
+    "category-file-status-name": "Tên",
+    "category-file-status-code": "Mã"
 
 
 }

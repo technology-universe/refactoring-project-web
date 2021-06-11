@@ -7,9 +7,10 @@ import { SelectList } from '../../shared/models/menu'
   styleUrls: ['./selectbox.component.scss']
 })
 export class SelectboxComponent implements OnInit, AfterViewInit, OnChanges {
+  @Input() nameSelector: string = "";
   @Input() listData: SelectList[] = []
   @Input() defaultValue: string = "";
-  @Output() selectedItem = new EventEmitter<string>()
+  @Output() selectedItem = new EventEmitter<{name: string, value: string}>()
   public selectItem: any;
 
   constructor() {
@@ -18,7 +19,10 @@ export class SelectboxComponent implements OnInit, AfterViewInit, OnChanges {
   ngOnInit(): void {
     this.selectItem = new FormControl(this.defaultValue, [Validators.required]);
     this.selectItem.valueChanges.subscribe(value => {
-      this.selectedItem.emit(value)
+      this.selectedItem.emit({ 
+        name: this.nameSelector,
+        value: value
+      })
     })
   }
   ngOnChanges(): void {

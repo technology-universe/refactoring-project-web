@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {SharedModule} from '../shared/shared.module';
+import { SharedModule } from '../shared/shared.module';
 
 import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 import { SelectboxComponent } from './selectbox/selectbox.component';
@@ -9,6 +9,8 @@ import { SearchboxComponent } from './searchbox/searchbox.component';
 import { CollapseListComponent } from './collapse-list/collapse-list.component';
 import { ConfirmInputModalComponent } from './confirm-input-modal/confirm-input-modal.component';
 import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-modal.component';
+import { PopupDataComponent } from './popup-data/popup-data.component';
+import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,9 @@ import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-
     SearchboxComponent, 
     CollapseListComponent, 
     ConfirmInputModalComponent, 
-    ChangeAvatarModalComponent
+    ChangeAvatarModalComponent, 
+    PopupDataComponent, 
+    PopupExtendComponent
   ],
   imports: [
     CommonModule,
@@ -31,7 +35,8 @@ import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-
     SearchboxComponent,
     CollapseListComponent,
     ConfirmInputModalComponent,
-    ChangeAvatarModalComponent
+    ChangeAvatarModalComponent,
+    PopupDataComponent
   ]
 })
 export class ReusedModule { }

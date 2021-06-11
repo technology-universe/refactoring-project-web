@@ -11,7 +11,7 @@
             </ol>
         </nav>
     </div>
-    <div class="card">
+    <div class="card full-height">
         <div class="card-body">
             <div class="row">
                 <div class="col-12">
@@ -78,15 +78,18 @@
                         <div class="mt-2" *ngIf="listMails.length == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
                         </div>
-                        <div *ngIf="allMails.length">
-                            <ngb-pagination 
-                                [(page)]="page" (pageChange)="changePage($event)"
-                                [pageSize]="pageSize" [collectionSize]="allMails.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                            </ngb-pagination>
-                        </div>
+                        
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="allMails.length">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="allMails.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
         </div>
     </div>
