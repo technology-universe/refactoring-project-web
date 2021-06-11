@@ -10,6 +10,7 @@ import { CollapseListComponent } from './collapse-list/collapse-list.component';
 import { ConfirmInputModalComponent } from './confirm-input-modal/confirm-input-modal.component';
 import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-modal.component';
 import { PopupDataComponent } from './popup-data/popup-data.component';
+import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { PopupDataComponent } from './popup-data/popup-data.component';
     CollapseListComponent, 
     ConfirmInputModalComponent, 
     ChangeAvatarModalComponent, 
-    PopupDataComponent
+    PopupDataComponent, 
+    PopupExtendComponent
   ],
   imports: [
     CommonModule,

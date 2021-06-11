@@ -12,6 +12,8 @@ import Graphic from '@arcgis/core/Graphic';
 import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference } from "@arcgis/core/geometry";
 import { TranslateService } from '@ngx-translate/core';
+import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
+
 
 @Injectable({
   providedIn: 'root'
@@ -232,5 +234,13 @@ export class MapService {
           }
         }.bind(this));
     }.bind(this));
+  }
+
+  public initBasemapImage(){
+    let basemapImage = new MapImageLayer({
+      url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh30/MapServer"
+    });
+    this.map.add(basemapImage); 
+    return basemapImage;
   }
 }

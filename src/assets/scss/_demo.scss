@@ -127,3 +127,20 @@ table.table {
     border-top: unset;
   }
 }
+/*----Button----*/
+.btn-close{
+  position: absolute;
+  right: .5rem;
+  top: .5rem;
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  color: #000;
+  border: 0;
+  border-radius: .25rem;
+  opacity: .5;
+  background-color: transparent;
+  &:hover {
+      opacity: 1;
+  }
+}

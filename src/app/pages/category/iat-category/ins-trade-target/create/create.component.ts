@@ -27,6 +27,7 @@ export class CreateComponent implements OnInit {
     hideTree: boolean;
     loading: boolean;
     treeNodes: TreeNode[] = [];
+    selectedNode: TreeNode;
 
     constructor(public service: InsTradeTargetService, public toast: ToastrService
         , private routerService: Router
@@ -274,7 +275,8 @@ export class CreateComponent implements OnInit {
             "parentId": "",
             "parentText": ""
         });
-        this.hideTree = true;   
+        this.hideTree = true;
+        this.selectedNode = null;
     }
 
 

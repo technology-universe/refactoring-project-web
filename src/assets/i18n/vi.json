@@ -438,7 +438,7 @@
     "data-management-district": "Quận / Huyện / TP",
     "data-management-phoneNumber": "Số điện thoại",
     "data-management-type": "Kiểu",
-    "data-management-area": "Diện tích",
+    "data-management-area": "Diện tích (m2)",
     "data-management-kind": "Loại",
     "data-management-term": "Quy định",
     "data-management-management": "Ban quản lý",
@@ -525,9 +525,12 @@
     "data-management-safeDistance": "Khoảng cách an toàn",
     "data-management-safeDistanceList": "Danh sách khoảng cách an toàn",
     "data-management-proj4112": "Hệ tọa độ 4112",
+    "data-management-enviProtectDoc": "Tài liệu bảo vệ môi trường",
     "data-management-": "",
 
     "popup-data-title": "Thông tin lớp",
+    "popup-info-modal-title": "Thông tin mở rộng",
+    "popup-info-modal-title_name": "Tên",
 
     "map-layer-menu": "Lớp bản đồ",
     "map-basemap": "Lớp bản đồ nền",
@@ -651,7 +654,7 @@
 
     "category-product-sector_category_title": "Ngành sản phẩm",
     "category-product-sector-name": "Tên ngành",
-    "category-product-sector-code": "Mã ngành sản phẩm",
+    "category-product-sector-code": "Mã ngành",
     "category-product-sector-parent": "Ngành sản phẩm cha",
     "category-product-sector-parentcode": "Tên ngành sản phẩm cha",
     "category-product-sector-create": "Tạo mới ngành sản phẩm",
