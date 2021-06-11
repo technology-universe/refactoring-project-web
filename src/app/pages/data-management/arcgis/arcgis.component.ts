@@ -129,6 +129,9 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     "moveTo": (coordinates, zoom) => {
       this.moveTo(coordinates, zoom)
+    },
+    "changeMenu": () => {
+      this.changeShowMenu('edit')
     }
   }
   public updateMenuData: UpdateLayerMenu = {
@@ -144,7 +147,12 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     "id": '',
     "layer": ''
   }
-  public editMenuMethod = {}
+  public editMenuMethod = {
+    "return": () => {
+      this.changeShowMenu('search');
+      this.flagChangeSearchMenu = !this.flagChangeSearchMenu
+    }
+  }
   //#endregion
   constructor(private location: Location, private mapService: MapService) {
     esriConfig.apiKey = "YOUR-API-KEY";
@@ -156,10 +164,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngOnInit(): any {
-    this.initMap();
+    
   }
 
   ngAfterViewInit(): void {
+    this.initMap();
     // if (!this.active) this.active = "system";
     // this.tabset.select(this.active);
   }
@@ -289,10 +298,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
       geometry: point,
       symbol: symb
     });
+    console.log(point)
     this.view.graphics.add(graphic);
-
+    const test = projection.project(new Point(point), this.mapService.spatialReferenceVn2000BDG())
     this.view.goTo({
-      center: point
+      center: [test['x'], test['y']]
     })
   }
 
@@ -492,6 +502,11 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
   getSearchData(event) {
+    this.editMenuData['id'] = event['id'];
+    this.editMenuData['layer'] = event['layer'];
+    this.flagChangeEditMenu = !this.flagChangeEditMenu;
+  }
+  getCreateData(event) {
     this.editMenuData['id'] = event['id'];
     this.editMenuData['layer'] = event['layer'];
     this.flagChangeEditMenu = !this.flagChangeEditMenu;
