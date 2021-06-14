@@ -42,7 +42,7 @@ export class MainComponent implements OnInit {
 
     json2TreeNode(jsonNode: any) : TreeNode {
         let newNode : TreeNode = {
-            leaf: jsonNode.childCount > 0 ? false : true,
+            leaf: jsonNode.childCount == 0,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,

@@ -10,4 +10,5 @@ export class InsTradeTargetModel {
     syncStatus: string
     syncDate: string
     parent: InsTradeTargetModel
+    childCount: number
 }
