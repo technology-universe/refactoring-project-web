@@ -848,7 +848,11 @@
     "category-attached-file-type_title": "Dữ liệu thành phần hồ sơ đính kèm của thủ tục hành chính",
     "category-attached-file-type-name": "Tên",
     "category-attached-file-type-code": "Mã",
-    "category-attached-file-type-description": "Mô tả"
+    "category-attached-file-type-description": "Mô tả",
+
+    "category-file-status_category_title": "Tình trạng hồ sơ",
+    "category-file-status-name": "Tên",
+    "category-file-status-code": "Mã"
 
 
 }

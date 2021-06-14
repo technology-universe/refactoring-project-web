@@ -27,7 +27,6 @@ export class PopupDataComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges) {     
     this.data = changes.data.currentValue;
-    console.log(this.data)
   }
 
   open(){

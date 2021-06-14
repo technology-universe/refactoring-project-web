@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ElementRef, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, ElementRef, ViewChild, Output, EventEmitter, OnChanges } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 
 import { ToastrService } from 'ngx-toastr';
@@ -13,7 +13,7 @@ import { ArcgisService } from '../../shared/services/arcgis.service'
   templateUrl: './search-layer.component.html',
   styleUrls: ['./search-layer.component.scss']
 })
-export class SearchLayerComponent implements OnInit {
+export class SearchLayerComponent implements OnInit, OnChanges {
   @Input('flagChange') flagChange: boolean;
   @Input('listData') listData;
   @Input('listMethod') listMethod: {
@@ -26,29 +26,6 @@ export class SearchLayerComponent implements OnInit {
   @Output('sendData') sendData = new EventEmitter<Object>()
   public scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   public active: string;
-  public temData = [
-    {
-      "id": 0,
-      "label": "test",
-      "layer": "test",
-      "coordinate": [106.76900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 1,
-      "label": "test",
-      "layer": "test",
-      "coordinate": [106.66900634765626, 11.108971058888856],
-      "lastUpdate": "14/05/2021"
-    },
-    {
-      "id": 2,
-      "label": "test",
-      "layer": "test",
-      "coordinate": [106.56900634765626, 11.168971058888856],
-      "lastUpdate": "14/05/2021"
-    }
-  ]
   public loadSearch = true;
   public page: number = 1;
   public pageSize: number = 5;
@@ -62,6 +39,9 @@ export class SearchLayerComponent implements OnInit {
 
   public ngOnInit(): void {
   }
+  public ngOnChanges(): void {
+    if(this.layerTabAttr.value != "") this.search();  
+  }
   public getSearchQuery(event) {
     this.searchQuery = event
   }
@@ -69,22 +49,32 @@ export class SearchLayerComponent implements OnInit {
     this.loadSearch = false;
     this.page = 1;
     this.mapService.getPagingDataLayer(this.page, this.pageSize, 'asc', 'id', this.searchQuery['search_string'], this.layerTabAttr.value)
-      .subscribe(rs => {
-        this.totalResultSearch = rs.data.totalElements
-        const collectBag: any[] = []
-        for (const [index, element] of rs.data.content.entries()) {
-          collectBag.push({
-            "id": element['id'],
-            "order": index + (this.page - 1) * this.pageSize + 1,
-            "name": element['name'],
-            "address": element['address'],
-            "coordinates": element['shape']['coordinates'],
-            "updatedAt": element['updatedAt']
-          })
-        }
-        this.listResultSearchAttr = collectBag
-        this.loadSearch = true
-      })
+      .subscribe(
+        rs => {
+          if(rs.code != 0){
+            this.listResultSearchAttr = []
+            this.loadSearch = true
+            return
+          }
+          this.totalResultSearch = rs.data.totalElements
+          const collectBag: any[] = []
+          for (const [index, element] of rs.data.content.entries()) {
+            collectBag.push({
+              "id": element['id'],
+              "order": index + (this.page - 1) * this.pageSize + 1,
+              "name": element['name'],
+              "address": element['address'],
+              "coordinates": element['shape']['coordinates'],
+              "updatedAt": element['updatedAt']
+            })
+          }
+          this.listResultSearchAttr = collectBag
+          this.loadSearch = true
+        },
+        err => {
+          this.listResultSearchAttr = []
+          this.loadSearch = true
+        })
   }
   public changeTab($event) {
     this.active = $event.nextId;
@@ -96,8 +86,8 @@ export class SearchLayerComponent implements OnInit {
     this.listMethod['moveTo'](this.listResultSearchAttr[idx]["coordinates"], 14)
   }
   public editData(id, idx) {
-    this.moveToPoint(idx - ((this.page - 1) * this.pageSize + 1))
-    console.log(id)
+    // this.moveToPoint(idx - ((this.page - 1) * this.pageSize + 1))
+    // console.log(id)
     this.sendData.emit({
       "id": id,
       "layer": this.layerTabAttr.value
@@ -148,6 +138,11 @@ export class SearchLayerComponent implements OnInit {
     this.loadSearch = false
     this.mapService.getPagingDataLayer(this.page, this.pageSize, 'asc', 'id', this.searchQuery['search_string'], this.layerTabAttr.value)
       .subscribe(rs => {
+        if(rs.code != 0){
+          this.listResultSearchAttr = []
+          this.loadSearch = true;
+          return
+        }
         const collectBag: any[] = []
         for (const [index, element] of rs.data.content.entries()) {
           collectBag.push({
@@ -161,6 +156,11 @@ export class SearchLayerComponent implements OnInit {
         }
         this.listResultSearchAttr = collectBag
         this.loadSearch = true
+      },
+      err =>{
+        this.listResultSearchAttr = []
+        this.loadSearch = true
+        console.log(err)
       })
   }
 }

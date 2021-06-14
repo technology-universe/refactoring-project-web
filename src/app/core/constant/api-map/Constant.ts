@@ -18,6 +18,11 @@ export const Constant = {
     UPDATE_MALL: 'Mall/{id}',
     UPDATE_MARKET: 'Market/{id}',
 
-    CREATE_DATA: '{layer}',
-    DELETE_DATA: '{layer}/{id}'
+    CREATE_INDUSTRIAL_CLUSTER: 'IndustrialCluster',
+    CREATE_MALL: 'Mall',
+    CREATE_MARKET: 'Market',
+
+    DELETE_INDUSTRIAL_CLUSTER: 'IndustrialCluster/{id}',
+    DELETE_MALL: 'Mall/{id}',
+    DELETE_MARKET: 'Market/{id}',
 }
