@@ -422,14 +422,6 @@ span.content {
   position: fixed !important;
 }
 
-.esri-attribution__sources {
-  display: none;
-}
-
-.esri-attribution__powered-by {
-  display: none;
-}
-
 // PrimNG Tree
 p-treetable{
   table{
@@ -492,8 +484,12 @@ p-treetable{
   }
 }
 
+// select
+#se-option{
+  width: max-content !important;
+}
+
 .showhide-control{
   label{
     margin-right: 20px;
   }
-}

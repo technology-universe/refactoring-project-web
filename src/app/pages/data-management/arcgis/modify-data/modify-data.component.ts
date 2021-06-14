@@ -19,6 +19,7 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
     "id": '',
     "layer": ''
   }
+  public showData: any;
   public loadingDetail: boolean = false;
   public loadingSuccess: boolean = false;
   public formDetail: FormGroup = new FormGroup({});
@@ -32,15 +33,19 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges(): void {
     if (this.listData['id'] && this.listData['layer']) {
       if (this.listData['id'] === this.cache['id'] && this.listData['layer'] === this.cache['layer']) return;
+      this.cache = {
+        "id": this.listData['id'],
+        "layer": this.listData['layer']
+      }
       this.loadingDetail = false;
       this.loadingSuccess = false;
-      this.mapService.flattenApiGetById(this.listData['id'], this.listData['layer'])
+      this.mapService.flattenApi_getById(this.listData['id'], this.listData['layer'])
         .subscribe(
           rs => {
             for (let key in this.formDetail.value) {
               this.formDetail.removeControl(key);
             }
-            if(rs["code"] != 0) {
+            if (rs["code"] != 0) {
               this.loadingDetail = true;
               return;
             }
@@ -52,6 +57,7 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
                 this.loadListOption(key);
               }
             }
+            this.showData = this.formDetail.value
             this.loadingSuccess = true;
             this.loadingDetail = true;
           },
@@ -82,6 +88,7 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
       }
     }
     if (!this.listValueSelect[key]) hashReturn[key]();
+    else return []
   }
   public removeData() {
     this.title = "Xóa dữ liệu";
@@ -89,19 +96,54 @@ export class ModifyDataComponent implements OnInit, OnChanges, OnDestroy {
     this.modalType = "warning";
     this.deleteModal.open();
   }
-  submit(){
+  submit() {
     this.deleteModal.close()
     this.mapService.deleteDataLayer(this.listData['layer'], this.listData['id']).subscribe(
       rs => {
 
       }
     )
-    
   }
   public getOptionValue(event) {
-    return event
+    this.formDetail.patchValue({ [event.name]: event.value })
   }
-  showCheck() {
-    // console.log(this.formDetail.value)
+  updateData() {
+    const processUpdate = () => {
+      return {
+        "name": this.formDetail.value["name"],
+        "address": this.formDetail.value["address"],
+        "area": parseFloat(this.formDetail.value["area"])
+      }
+    }
+    this.loadingDetail = false;
+    this.loadingSuccess = false;
+    this.mapService.flattenApi_update(this.cache['layer'], this.cache['id'], processUpdate())
+      .subscribe(
+        rs => {
+          for (let key in this.formDetail.value) {
+            this.formDetail.removeControl(key);
+          }
+          console.log(rs)
+          if (rs["code"] != 0) {
+            this.loadingDetail = true;
+            return;
+          }
+          for (let key in rs['data']) {
+            this.formDetail.addControl(`${key}`, new FormControl(rs['data'][key]['value']));
+            this.selector[key] = rs['data'][key]['selector'];
+            if (this.selector[key]) {
+              // this.listValueSelect[key] = [{ value: rs[key]['value'], name: rs[key]['name']}]
+              this.loadListOption(key);
+            }
+          }
+          this.showData = this.formDetail.value
+          this.loadingSuccess = true;
+          this.loadingDetail = true;
+        },
+        err => {
+          this.loadingDetail = true;
+          console.log(err)
+        }
+      )
   }
 }

@@ -9,14 +9,14 @@
         <p style="color: red;">Không có dữ liệu</p>
     </div>
     <div *ngIf="loadingSuccess">
-        <div class="form-group" *ngFor="let item of formDetail.value | keyvalue">
+        <div class="form-group" *ngFor="let item of showData | keyvalue">
             <div *ngIf="!selector[item.key]">
                 <label for="{{item.key}}">{{item.key}}:</label>
                 <input id="{{item.key}}" class="form-control" type="text" formControlName="{{item.key}}" placeholder="">
             </div>
             <div *ngIf="selector[item.key]">
                 <label for="{{item.key}}" style="color: red;">{{item.key}}:</label>
-                <map-selectbox [listData]="listValueSelect[item.key]" (selectedItem)="getOptionValue($event)"
+                <map-selectbox [listData]="listValueSelect[item.key]" (selectedItem)="getOptionValue($event)" [nameSelector]="item.key"
                     [defaultValue]="item.value"></map-selectbox>
             </div>
         </div>
@@ -25,7 +25,7 @@
                 <button type="submit" class="btn btn-danger" (click)="removeData()">{{'map-remove' | translate}}</button>
             </div>
             <div class="p2">
-                <button #submitButton type="submit" class="btn btn-primary" (click)="showCheck()">{{'map-update' |
+                <button #submitButton type="submit" class="btn btn-primary" (click)="updateData()">{{'map-update' |
                     translate}}</button>
             </div>
         </div>

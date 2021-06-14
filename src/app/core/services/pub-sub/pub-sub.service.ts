@@ -31,4 +31,12 @@ export class PubSubService {
   onCollapsedSidebar(){
     this.onCollapsedSidebarSubject.next();
   }
+
+  //popup data onClosed
+  public onClosedPopupDataSubject = new Subject<boolean>();
+  onClosedPopupDataSubjectEvent = this.onClosedPopupDataSubject.asObservable();
+
+  onClosedPopupData(){
+    this.onClosedPopupDataSubject.next();
+  }
 }

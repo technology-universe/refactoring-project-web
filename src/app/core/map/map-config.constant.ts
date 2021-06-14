@@ -11,6 +11,7 @@ export const MapDefaultConfig = {
     },
     arcgisServerSettings: {
         url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
+        fields: ["*"]
     },
     defaultMapSettings: {
         centerLat: 11.168971,
@@ -25,7 +26,9 @@ export const MapDefaultConfig = {
             zoom: {
                 position: WidgetPosition.topRight,
             },
-        },
-        wkid: 102100
+            scaleBar: {
+                position: WidgetPosition.bottomRight,
+            },
+        }
     },
 }

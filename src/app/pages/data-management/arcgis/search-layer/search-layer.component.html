@@ -19,35 +19,42 @@
                 <div>
                     <button class="btn btn-info" (click)="exportToFile('test', 'result-search-layer')"
                         [disabled]="layerTabAttr.invalid"><i class="fa fa-download customIcon"></i></button>
-                </div>  
+                </div>
                 <div>
                     <button class="btn btn-primary" [disabled]="layerTabAttr.invalid" (click)="search()"><i
                             class="fa fa-search customIcon"></i></button>
                 </div>
             </div>
             <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
-                <table id="result-search-layer" class="table table-hover fixed-width">
-                    <!-- <table id="result-search-layer"> -->
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>{{'map-name' | translate}}</th>
-                            <th>{{'map-address' | translate}}</th>
-                            <th>{{'log_system-last_update' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let item of listResultSearchAttr" style="cursor: pointer;"
-                            (click)="editData(item['id'], item['order'])" style="height: 45px;">
-                            <td>{{item['order']}}</td>
-                            <td>{{item['name']}}</td>
-                            <td>{{item['address']}}</td>
-                            <td>{{item['updatedAt']}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div *ngIf="listResultSearchAttr.length == 0" class="mt-2">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                <div *ngIf="loadSearch">
+                    <table id="result-search-layer" class="table table-hover fixed-width">
+                        <!-- <table id="result-search-layer"> -->
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>{{'map-name' | translate}}</th>
+                                <th>{{'map-address' | translate}}</th>
+                                <th>{{'log_system-last_update' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of listResultSearchAttr" style="cursor: pointer;"
+                                (click)="editData(item['id'], item['order'])" style="height: 45px;">
+                                <td>{{item['order']}}</td>
+                                <td>{{item['name']}}</td>
+                                <td>{{item['address']}}</td>
+                                <td>{{item['updatedAt']}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="listResultSearchAttr.length == 0" class="mt-2">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
+                </div>
+                <div class="text-center" *ngIf="!loadSearch">
+                    <div class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
                 </div>
             </perfect-scrollbar>
             <div *ngIf="totalResultSearch">
