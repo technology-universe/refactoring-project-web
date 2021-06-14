@@ -13,7 +13,7 @@ import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference } from "@arcgis/core/geometry";
 import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-
+import Locate from '@arcgis/core/widgets/Locate';
 
 @Injectable({
   providedIn: 'root'
@@ -23,6 +23,7 @@ export class MapService {
   mapView?: MapView;
   randomPointsLayer?: FeatureLayer;
   mapOptions?: any = {};
+  _locate?: Locate;
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
             GEOGCS["GCS_VN_2000",
@@ -183,6 +184,37 @@ export class MapService {
 
   public spatialReferenceVn2000BDG(){
     return new SpatialReference({wkt: this.wkt}); 
+  }
+
+  public backToHome(){
+    this.mapView.goTo({
+      center: [MapDefaultConfig.defaultMapSettings.centerLon, MapDefaultConfig.defaultMapSettings.centerLat],
+      zoom: MapDefaultConfig.defaultMapSettings.zoomLevel
+    })
+  }
+
+  public locate(callback){
+    this._locate = new Locate({
+      viewModel: { // autocasts as new LocateViewModel()
+        view: this.mapView
+      }
+    });
+    this._locate.locate();
+    this._locate.on("locate", (e) => {
+      callback(e)
+    })
+  }
+
+  public cancelLocate(){
+    this._locate.cancelLocate();
+  }
+
+  public zoomIn(){
+    this.mapView.zoom = ++this.mapView.zoom;
+  }
+
+  public zoomOut(){
+    this.mapView.zoom = --this.mapView.zoom;
   }
 
   public createPopupContent(layername: string, data: object){

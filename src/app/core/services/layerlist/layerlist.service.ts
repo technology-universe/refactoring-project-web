@@ -96,17 +96,45 @@ export class LayerListService {
     const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST).replace("{searchKey}", searchKey);
     //return this.http.get(url, {headers: headers});
     return [{
+      id: "IndExplosivesEnt",
+      name: "DN Sử dụng chất nổ công nghiệp",
+      iconUrl: "assets/icon-layer/doanh_nghiep_vat_lieu_no_cn.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/0"
+    },{
+      id: "PetrolStation",
+      name: "Cửa hàng xăng dầu",
+      iconUrl: "assets/icon-layer/tram_xang_dau.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/1"
+    },{
+      id: "PetrolDepot",
+      name: "Thương nhân phân phối xăng dầu/tổng kho",
+      iconUrl: "assets/icon-layer/tram_xang_dau.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/2"
+    },{
       id: "Market",
       name: "Chợ",
-      iconUrl: "assets/icon-layer/cho.svg"
+      iconUrl: "assets/icon-layer/cho.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/3"
     },{
       id: "Mall",
       name: "Trung tâm thương mại - siêu thị",
-      iconUrl: "assets/icon-layer/trung_tam_thuong_main.svg"
+      iconUrl: "assets/icon-layer/trung_tam_thuong_main.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/4"
+    },{
+      id: "Association",
+      name: "Hội/Hiệp hội",
+      iconUrl: "assets/icon-layer/hiep_hoi.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/5"
+    },{
+      id: "IndustrialPark",
+      name: "Khu công nghiệp",
+      iconUrl: "assets/icon-layer/khu_cong_nghiep.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/6"
     },{
       id: "IndustrialCluster",
       name: "Cụm công nghiệp",
-      iconUrl: "assets/icon-layer/cum_cong_nghiep.svg"
+      iconUrl: "assets/icon-layer/cum_cong_nghiep.svg",
+      layerUrl: "/AllDataLayers1/FeatureServer/7"
     }] as LayerListModel[];
   }
 

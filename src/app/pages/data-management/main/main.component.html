@@ -1,1 +1,13 @@
-<p>data management side!</p>
+<div class="esri-view">
+    <div class="map-view" #map>
+        <popup-data [title]="''" [data]="clickData"></popup-data>
+        <add-on-widget></add-on-widget>
+        <layer-list (onChecked)="toggleLayer($event)"></layer-list>
+        <div class="group-btn">
+            <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
+                <i class="mdi mdi-layers mdi-18px customIcon"></i>
+            </button>
+        </div>
+    </div>
+    
+</div>
