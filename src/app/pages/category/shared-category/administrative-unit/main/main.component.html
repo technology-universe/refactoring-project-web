@@ -2,11 +2,6 @@
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                    </div>
-                </form>
                 <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
             </div>
         </div>
@@ -20,7 +15,7 @@
                         {{"category-province" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level1 [searchKey]="searchKey"></app-level1>
+                        <app-level1></app-level1>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="district">
@@ -28,7 +23,7 @@
                         {{"category-district" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level2 [searchKey]="searchKey"></app-level2>
+                        <app-level2></app-level2>
                     </ng-template>
                 </ngb-tab>
                 <ngb-tab id="ward">
@@ -36,7 +31,7 @@
                         {{"category-ward" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-level3 [searchKey]="searchKey"></app-level3>
+                        <app-level3></app-level3>
                     </ng-template>
                 </ngb-tab>
             </ngb-tabset>
