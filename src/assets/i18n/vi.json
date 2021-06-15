@@ -25,6 +25,7 @@
     "global_unlock": "Mở khóa",
     "global_copy": "Sao chép",
     "global_copy-success": "Sao chép thành công",
+    "global_search": "Tìm kiếm",
     "global_search-placeholder": "Tìm kiếm...",
     "global_translate": "Chuyển sang tiếng Anh",
     "global_requests": "Lượng Requests",
@@ -536,7 +537,13 @@
     "layer-list-zoning_layer": "Lớp dữ liệu quy hoạch",
     "layer-list-all_layers": "Tất cả các lớp",
 
+    "search-widget-attributes": "Thuộc tính",
+    "search-widget-spatial": "Không gian",
+    "search-widget-selectbox_title": "--- Chọn lớp dữ liệu ---",
+
     "map-layer_list": "Danh sách lớp bản đồ",
+    "map-search_widget": "Công cụ tìm kiếm",
+    "map-editor_widget": "Công cụ biên tập bản đồ",
     "map-basemap": "Lớp bản đồ nền",
     "map-layer-list": "Lớp bản đồ chuyên đề",
     "map-search": "Tìm kiếm",

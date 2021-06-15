@@ -16,6 +16,8 @@ import { SelectboxComponent } from './reused/selectbox/selectbox.component';
 import { ModifyDataComponent } from './arcgis/modify-data/modify-data.component';
 import { AddOnWidgetComponent } from './reused/add-on-widget/add-on-widget.component';
 import { LayerListComponent } from './layer-list/layer-list.component';
+import { SearchWidgetComponent } from './search-widget/search-widget.component';
+import { EditorWidgetComponent } from './editor-widget/editor-widget.component';
 @NgModule({
   declarations: [
     MainComponent,
@@ -26,7 +28,7 @@ import { LayerListComponent } from './layer-list/layer-list.component';
     DynamicMenuDirective, 
     ControlMenuComponent, 
     SelectboxComponent, 
-    ModifyDataComponent, AddOnWidgetComponent, LayerListComponent
+    ModifyDataComponent, AddOnWidgetComponent, LayerListComponent, SearchWidgetComponent, EditorWidgetComponent
   ],
   imports: [
     CommonModule,

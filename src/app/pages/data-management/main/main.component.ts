@@ -2,15 +2,14 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges }
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Point, Polygon } from "@arcgis/core/geometry";
 import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import { LayerListComponent } from '../layer-list/layer-list.component';
-import Graphic from '@arcgis/core/Graphic';
-import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
+import { SearchWidgetComponent } from '../search-widget/search-widget.component';
+import { EditorWidgetComponent } from '../editor-widget/editor-widget.component';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { Basic } from '@core/lib/basic';
 import { SelectedLayers } from '../shared/models/map';
+
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -22,6 +21,8 @@ export class MainComponent implements AfterViewInit {
   mapElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup;
   @ViewChild(LayerListComponent) _layerlist;
+  @ViewChild(SearchWidgetComponent) _searchWidget;
+  @ViewChild(EditorWidgetComponent) _editorWidget;
   @Input() data: any;
 
   _map: any;
@@ -31,6 +32,10 @@ export class MainComponent implements AfterViewInit {
   _layerUrl: string = "";
   _crs_BDG: any;
   _basemapImage: MapImageLayer;
+
+  isShowLayerList: boolean = false;
+  isShowSearchWidget: boolean = false;
+  isShowEditorWidget: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   clickData: object = {};
@@ -65,9 +70,11 @@ export class MainComponent implements AfterViewInit {
     this._view = this.mapService.mapView;
     this._basemapImage = this.mapService.initBasemapImage();
   }
-
+  //#region Search Widget
   openLayerlist(){
-    this._layerlist.open();
+    if (!this.isShowLayerList) this._layerlist.open();
+    else this._layerlist.close();
+    this.isShowLayerList = !this.isShowLayerList;
   }
 
   toggleLayer($event){
@@ -126,4 +133,29 @@ export class MainComponent implements AfterViewInit {
     }
     return isVisible;
   }
+  //#endregion
+
+  //#region Search Widget
+  openSearchWidget(){
+    if (!this.isShowSearchWidget) this._searchWidget.open();
+    else this._searchWidget.close();
+    this.isShowSearchWidget = !this.isShowSearchWidget;
+  }
+
+  zoomToFeature($event){
+
+  }
+  //#endregion
+
+  //#region Editor Widget
+  openEditorWidget(){
+    if (!this.isShowEditorWidget) { this._editorWidget.open(); }
+    else this._editorWidget.close();
+    this.isShowEditorWidget = !this.isShowEditorWidget;
+  }
+
+  addFeature($event){
+
+  }
+  //#endregion
 }

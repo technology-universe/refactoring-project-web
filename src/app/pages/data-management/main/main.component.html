@@ -3,11 +3,18 @@
         <popup-data [title]="''" [data]="clickData"></popup-data>
         <add-on-widget></add-on-widget>
         <layer-list (onChecked)="toggleLayer($event)"></layer-list>
+        <search-widget (onClickSearchRow)="zoomToFeature($event)"></search-widget>
+        <editor-widget (onAddFeature)="addFeature($event)"></editor-widget>
         <div class="group-btn">
             <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
-                <i class="mdi mdi-layers mdi-18px customIcon"></i>
+                <i class="mdi mdi-layers mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openSearchWidget()" title="{{'map-search_widget' | translate}}">
+                <i class="mdi mdi-magnify mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openEditorWidget()" title="{{'map-editor_widget' | translate}}">
+                <i class="mdi mdi-pencil mdi-18px"></i>
             </button>
         </div>
     </div>
-    
 </div>
