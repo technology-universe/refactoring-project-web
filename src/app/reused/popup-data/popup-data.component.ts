@@ -10,6 +10,10 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
   styleUrls: ['./popup-data.component.scss']
 })
 export class PopupDataComponent implements OnInit {
+  /********************************
+   **Component hiển thị giao diện**
+   **popup cho các lớp dữ liệu*****
+   ********************************/ 
   @Input() title:string;
   @Input() data: object;
 

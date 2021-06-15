@@ -76,23 +76,54 @@ export class MainComponent implements AfterViewInit {
     if (type == "single") {
       let data = $event.data[0];
       if (isVisible){
-        let layer = this.mapService.initFeatureLayer(data.layerUrl);    
-        this._map.add(layer);
-        this.selectedFeatureLayer.push({
-          layer: layer,
-          id: data.id
-        })
+        this.setVisibleLayer(data);
       } else {
-        this.selectedFeatureLayer = Basic.removeData(this.selectedFeatureLayer, data.id)
-        let layer;
-        for (let item of this.selectedFeatureLayer) {
-          if (item.id === data.id) layer = item.layer;
-        }
-        if (layer) this._map.remove(layer);
+        this.removeVisibleLayer(data)
       }
     } else if (type == "all"){
-      console.log("check all")
+      let data = $event.data;
+      this.removeAllVisibleLayer();
+      if (isVisible){
+        for (let item of data){
+          this.setVisibleLayer(item);
+        }
+      }
     }
-    
+    console.log(this.selectedFeatureLayer)
+  }
+
+  setVisibleLayer(data){
+    let layer = this.mapService.initFeatureLayer(data.layerUrl);    
+    if (!this.checkLayerVisible(data)){
+      this._map.add(layer);
+      this.selectedFeatureLayer.push({
+        layer: layer,
+        id: data.id
+      })
+    }
+  }
+
+  removeVisibleLayer(data){
+    let layer;
+    for (let item of this.selectedFeatureLayer) {
+      if (item.id === data.id) layer = item.layer;
+    }
+    if (layer) this._map.remove(layer);
+    this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data)
+  }
+
+  removeAllVisibleLayer(){
+    for (let item of this.selectedFeatureLayer) {
+      this._map.remove(item.layer);
+    }
+    this.selectedFeatureLayer = [];
+  }
+
+  checkLayerVisible(data){
+    let isVisible = false;
+    for (let item of this.selectedFeatureLayer) {
+      if (item.id === data.id) isVisible = true;
+    }
+    return isVisible;
   }
 }

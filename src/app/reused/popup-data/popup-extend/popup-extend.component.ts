@@ -8,6 +8,10 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
   styleUrls: ['./popup-extend.component.scss']
 })
 export class PopupExtendComponent implements OnInit {
+  /*************************************
+   **Component hiển thị giao diện*******
+   **popup mở rộng cho các lớp dữ liệu**
+   *************************************/ 
   title: string = "";
   showingData: any = [];
   page: number = 1;

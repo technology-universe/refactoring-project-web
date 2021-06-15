@@ -4,7 +4,6 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { MapService } from '@core/map/services/map.service';
 import { Basic } from '@core/lib/basic';
 
 @Component({
@@ -13,6 +12,10 @@ import { Basic } from '@core/lib/basic';
   styleUrls: ['./layer-list.component.scss']
 })
 export class LayerListComponent implements OnInit {
+  /******************************
+   **Component hiển thị đồng bộ**
+   **giao diện của layerlist*****
+   ******************************/ 
   @Output() onChecked = new EventEmitter<object>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -23,8 +26,7 @@ export class LayerListComponent implements OnInit {
   listLayers: LayerListModel[] = []
   selectedLayers: string[] = [];
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
-    private mapService: MapService) { 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService) { 
   }
 
   ngOnInit(): void {
@@ -44,13 +46,17 @@ export class LayerListComponent implements OnInit {
     this.isHiddenLayerList = true;
   }
 
+  initCheckbox(item){
+    return Basic.isArrayIncludesObject(this.selectedLayers, item)
+  }
+
   toggleAllLayer(data: LayerListModel[], isVisible: boolean){
     this.selectedLayers = [];
     for (let item of data){
       if (isVisible){
         this.selectedLayers.push(item.id);      
       } else {
-        this.selectedLayers = Basic.removeData(this.selectedLayers, item.id)
+        this.selectedLayers = Basic.removeObj(this.selectedLayers, item)
       }
     }
     this.isCheckAll = isVisible;
@@ -67,7 +73,6 @@ export class LayerListComponent implements OnInit {
     } else {
       this.selectedLayers = Basic.removeData(this.selectedLayers, data.id)
     }
-    ////check is all layer check
     this.onChecked.emit({
       type: "single",
       data: [data],

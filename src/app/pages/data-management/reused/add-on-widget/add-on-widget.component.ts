@@ -8,7 +8,10 @@ import { MapService } from '@core/map/services/map.service';
   styleUrls: ['./add-on-widget.component.scss']
 })
 export class AddOnWidgetComponent implements AfterViewInit {
-
+  /**********************************
+   **Component hiển thị giao diện****
+   **xử lý tính năng của các widget**
+   **********************************/ 
   constructor(private mapService: MapService) { }
   isLocate: boolean = false;
 
