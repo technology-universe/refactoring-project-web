@@ -116,7 +116,7 @@
     "map-layer_list": "Map",
     "map-basemap": "Basemap",
     "map-layer-list": "Layermap",
-    "map-all_layers": "All layer",
+    "layer-list-all_layers": "All layer",
     "map-search": "Search",
     "map-search-attr": "Attribute",
     "map-search-area": "Area",

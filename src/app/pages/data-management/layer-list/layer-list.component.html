@@ -5,30 +5,49 @@
     </div>
     <div class="card-body">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div class="p-2">
-                <div class="row">
-                    <div class="col-1">
-                        <input type="checkbox" class="form-group form-check-input" title="{{'map-all_layers' | translate}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
-                    </div>
-                    <div class="col-1">
-                        <img src="assets/icon-layer/all-layers.svg" height="20" width="20" class="img-fluid" alt=""> 
-                    </div>
-                    <div class="col-10 pl-3">
-                        <b style="color: #060075;" class="layer-list-content">{{'map-all_layers' | translate}}</b>
-                    </div>
+            <div class="group-layers">
+                <div class="title">
+                    <a class="cursor-pointer" (click)="collapseZoningLayer()"> 
+                        <i *ngIf="isCollapseZoningLayer" class="mdi mdi-folder text-warning pr-2"></i>
+                        <i *ngIf="!isCollapseZoningLayer" class="mdi mdi-folder-open text-warning pr-2"></i>
+                        {{'layer-list-zoning_layer' | translate}}
+                    </a>
                 </div>
             </div>
-            
-            <div *ngFor="let layer of listLayers" class="p-2" style="color: #060075;">
-                <div class="row">
-                    <div class="col-1">
-                        <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
+            <div class="group-layers">
+                <div class="title">
+                    <a class="cursor-pointer" (click)="collapseDataLayer()"> 
+                        <i *ngIf="isCollapseDataLayer" class="mdi mdi-folder text-warning pr-2"></i>
+                        <i *ngIf="!isCollapseDataLayer" class="mdi mdi-folder-open text-warning pr-2"></i>
+                        {{'layer-list-data_layer' | translate}}
+                    </a>
+                </div>
+                <div class="detail" [hidden]="isCollapseDataLayer">
+                    <div class="p-0">
+                        <div class="row">
+                            <div class="col-1">
+                                <input type="checkbox" class="form-group form-check-input" title="{{'layer-list-all_layers' | translate}}" [checked]="isCheckAll" id="checkboxAllLayer" (change)="toggleAllLayer(listLayers, checkboxAllLayer.checked)" #checkboxAllLayer>
+                            </div>
+                            <div class="col-1">
+                                <img src="assets/icon-layer/all-layers.svg" height="20" width="20" class="img-fluid" alt=""> 
+                            </div>
+                            <div class="col-10 pl-3">
+                                <label class="pl-2" class="layer-list-content" for="checkboxAllLayer"> <b>{{'layer-list-all_layers' | translate}}</b></label>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-1">
-                        <img src="{{layer.iconUrl}}" height="20" width="20" class="img-fluid" alt=""> 
-                    </div>
-                    <div class="col-10 pl-3">
-                        <label class="pl-2" class="layer-list-content" for="{{layer.id}}"> {{layer.name}}</label>
+                    <div *ngFor="let layer of listLayers" class="p-0">
+                        <div class="row">
+                            <div class="col-1">
+                                <input type="checkbox" class="form-group form-check-input" title="{{layer.name}}" [checked]="initCheckbox(layer)" (change)="toggleLayer(layer, checkboxLayer.checked)" #checkboxLayer id="{{layer.id}}">
+                            </div>
+                            <div class="col-1">
+                                <img src="{{layer.iconUrl}}" height="20" width="20" class="img-fluid" alt=""> 
+                            </div>
+                            <div class="col-10 pl-3">
+                                <label class="pl-2" class="layer-list-content" for="{{layer.id}}"> {{layer.name}}</label>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

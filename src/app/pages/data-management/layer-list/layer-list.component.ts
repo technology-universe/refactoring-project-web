@@ -25,6 +25,8 @@ export class LayerListComponent implements OnInit {
   isCheckAll: boolean = false;
   listLayers: LayerListModel[] = []
   selectedLayers: string[] = [];
+  isCollapseDataLayer: boolean = false;
+  isCollapseZoningLayer: boolean = false;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService) { 
   }
@@ -87,6 +89,14 @@ export class LayerListComponent implements OnInit {
       data.push(item.id)
     }
     return data.every(v => this.selectedLayers.includes(v));
+  }
+
+  collapseDataLayer(){
+    this.isCollapseDataLayer = !this.isCollapseDataLayer;
+  }
+
+  collapseZoningLayer(){
+    this.isCollapseZoningLayer = !this.isCollapseZoningLayer;
   }
 
 }
