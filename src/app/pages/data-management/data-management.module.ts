@@ -28,7 +28,11 @@ import { EditorWidgetComponent } from './widgets/editor-widget/editor-widget.com
     DynamicMenuDirective, 
     ControlMenuComponent, 
     SelectboxComponent, 
-    ModifyDataComponent, AddOnWidgetComponent, LayerListComponent, SearchWidgetComponent, EditorWidgetComponent
+    ModifyDataComponent, 
+    AddOnWidgetComponent, 
+    LayerListComponent, 
+    SearchWidgetComponent, 
+    EditorWidgetComponent
   ],
   imports: [
     CommonModule,
