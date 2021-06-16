@@ -6,7 +6,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { SelectboxComponent } from '@reused/selectbox/selectbox.component';
-import { SearchService } from '../shared/services/search.service';
+import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 
