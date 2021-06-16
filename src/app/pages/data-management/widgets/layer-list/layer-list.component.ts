@@ -33,6 +33,11 @@ export class LayerListComponent implements OnInit {
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
+      //subcribes when search select layer and turn layer visible
+      this.pubSubService.onSelectSearchWidgetSubjectEvent.subscribe(data=>{
+        let objData = data as LayerListModel;
+        this.toggleLayer(objData, true);
+      });
   }
 
   ngOnInit(): void {

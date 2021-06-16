@@ -1,14 +1,16 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
+import Point from '@arcgis/core/geometry/Point';
 import { Basic } from '@core/lib/basic';
 import { SelectedLayers } from '../shared/models/map';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 
 @Component({
   selector: 'app-main',
@@ -40,7 +42,7 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayer: SelectedLayers[] = [];
   clickData: object = {};
 
-  constructor(readonly mapService: MapService, public layerListService:LayerListService) {
+  constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -154,7 +156,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event){
-
+    console.log($event.shape)
+    let shape = $event.shape as ShapeModel;
+    if (shape.type === "Point"){
+      this.mapService.zoomToPoint(shape);
+    }
   }
   //#endregion
 

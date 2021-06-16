@@ -10,10 +10,13 @@ import Zoom from '@arcgis/core/widgets/Zoom';
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import Graphic from '@arcgis/core/Graphic';
 import PopupTemplate from '@arcgis/core/PopupTemplate';
-import { SpatialReference } from "@arcgis/core/geometry";
+import { SpatialReference, Point } from "@arcgis/core/geometry";
 import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import Locate from '@arcgis/core/widgets/Locate';
+import { ShapeModel } from '@shared/models/global.model';
+import * as projection from '@arcgis/core/geometry/projection';
+
 
 @Injectable({
   providedIn: 'root'
@@ -70,7 +73,7 @@ export class MapService {
       container: mapElementRef?.nativeElement,
       ui: {
         components: ['attribution'],
-      },
+      }
     });
   }
 
@@ -290,5 +293,26 @@ export class MapService {
     layer.when(function() {
       view.goTo(layer.fullExtent);
     });
+  }
+
+  public zoomToPoint(shape: ShapeModel) {
+    var point = new Point({
+      latitude: shape.coordinates[1],
+      longitude: shape.coordinates[0],
+      spatialReference: this.spatialReferenceVn2000BDG()
+    });
+
+    var options = {
+      animate: true,
+      duration: 200,
+    };
+
+    projection.load().then(function() {
+      let coord = projection.project(point, SpatialReference.WGS84)
+      this.mapView.goTo({
+        center: [coord['x'], coord['y']],
+        zoom: 15
+      }, options)
+    }.bind(this))
   }
 }

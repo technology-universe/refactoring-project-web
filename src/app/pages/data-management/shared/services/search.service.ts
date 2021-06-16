@@ -15,24 +15,24 @@ export class SearchService {
     this.token = CacheAll.getCookie("token");
   }
 
-  public searchAll(layerId: string, searchKey: string) {
+  public searchAll(layerCode: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_id}", layerId).replace("{searchKey}", searchKey);
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
   
-  public searchListPaging(layerId: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  public searchListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
-                                        .replace("{layer_id}", layerId)
+                                        .replace("{layer_code}", layerCode)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)

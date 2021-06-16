@@ -32,7 +32,7 @@
                                     </thead>
                                     <tbody>
                                         <!-- <tr *ngFor="let rs of showingResults" style="cursor: pointer;" (click)="editData(item['id'], item['order'])" style="height: 45px;"> -->
-                                        <tr *ngFor="let rs of showingResults" style="cursor: pointer;" style="height: 40px;">
+                                        <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="rowClick(rs)">
                                             <td *ngFor="let item of rs | keyvalue" style="min-width: 10rem; text-align: center;">
                                                 <span *ngIf="!item.value; else valueNotNull" class="search-result-content"><i>{{'global_no-infor' | translate}}</i></span>
                                                 <ng-template #valueNotNull>

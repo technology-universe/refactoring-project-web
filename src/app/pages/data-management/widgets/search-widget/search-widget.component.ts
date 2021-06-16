@@ -91,7 +91,8 @@ export class SearchWidgetComponent implements OnInit {
    onSelectLayer($event){
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
-    this.getLayerFields(this.selectedLayer.id)
+    this.getLayerFields(this.selectedLayer.id);
+    this.pubSubService.onSelectSearchWidget(this.selectedLayer);
    }
 
    search($event){
@@ -114,6 +115,10 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+   }
+
+   rowClick(data) {
+     this.onClickSearchRow.emit(data);
    }
 
    searchAll(){
