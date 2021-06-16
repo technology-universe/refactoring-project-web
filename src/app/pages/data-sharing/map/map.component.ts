@@ -22,7 +22,7 @@ export class MapComponent implements AfterViewInit {
 
   _map: any;
   _view: any;
-  _layerId: string;
+  _layerCode: string;
   _data: any = [];
   _layerUrl: string = "";
   _crs_BDG: any;
@@ -61,7 +61,7 @@ export class MapComponent implements AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {     
     this._data = changes.data.currentValue.data;
-    this._layerId = changes.data.currentValue.layerId;
+    this._layerCode = changes.data.currentValue.layerCode;
     this._layerUrl = changes.data.currentValue.layerUrl;
     if (this._map) this.loadMapData()
   }

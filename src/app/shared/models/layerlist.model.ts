@@ -5,4 +5,5 @@ export class LayerListModel {
     name: string
     iconUrl: string
     layerUrl: string
+    code: string
 }

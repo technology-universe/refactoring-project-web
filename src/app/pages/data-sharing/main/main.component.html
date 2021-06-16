@@ -25,7 +25,7 @@
                             <table class="table table-borderless table-hover">
                                 <tbody *ngIf="showingLayers.length > 0">
                                     <tr *ngFor="let layer of showingLayers" 
-                                        [ngClass]="{ 'active-row' : selectedLayerId === layer.id}" 
+                                        [ngClass]="{ 'active-row' : selectedLayerCode === layer.code}" 
                                         style="cursor: pointer;" 
                                         (click)="ll_onSelect(layer)">
                                         

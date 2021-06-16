@@ -15,17 +15,6 @@ export class LayerListService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL_LOCAL;
   token: string;
-  
-  // sampleMail: MailModel = {
-  //   address: "", 
-  //   host: "", 
-  //   port: 0, 
-  //   updatedAt: "", 
-  //   status: 0, 
-  //   statusUpdAt: "", 
-  //   id: "", 
-  //   createdAt: ""
-  // }
 
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
@@ -44,43 +33,57 @@ export class LayerListService {
                                         .replace("{searchKey}", searchKey);    
     //return this.http.get(url, {headers: headers});
 
-    return [{
-      id: "IndExplosivesEnt",
-      name: "DN Sử dụng chất nổ công nghiệp",
-      iconUrl: "assets/icon-layer/doanh_nghiep_vat_lieu_no_cn.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/0"
-    },{
-      id: "PetrolStation",
+    return [
+    //   {
+    //   id: "IndExplosivesEnt",
+    //   code: "IndExplosivesEnt",
+    //   name: "DN Sử dụng chất nổ công nghiệp",
+    //   iconUrl: "assets/icon-layer/doanh_nghiep_vat_lieu_no_cn.svg",
+    //   layerUrl: "/AllDataLayers1/FeatureServer/0"
+    // },
+    {
+      id: "d4b1f3d5-6c06-4463-ada0-08d92f05ec5a",
+      code: "PetrolStation",
       name: "Cửa hàng xăng dầu",
       iconUrl: "assets/icon-layer/tram_xang_dau.svg",
       layerUrl: "/AllDataLayers1/FeatureServer/1"
-    },{
-      id: "PetrolDepot",
-      name: "Thương nhân phân phối xăng dầu/tổng kho",
-      iconUrl: "assets/icon-layer/tram_xang_dau.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/2"
-    },{
-      id: "Market",
+    },
+    // {
+    //   id: "91249bb6-1a7a-497d-ada1-08d92f05ec5a",
+    //   code: "PetrolDepot",
+    //   name: "Thương nhân phân phối xăng dầu/tổng kho",
+    //   iconUrl: "assets/icon-layer/tram_xang_dau.svg",
+    //   layerUrl: "/AllDataLayers1/FeatureServer/2"
+    // },
+    {
+      id: "5cbc5138-40ee-4432-ada4-08d92f05ec5a",
+      code: "Market",
       name: "Chợ",
       iconUrl: "assets/icon-layer/cho.svg",
       layerUrl: "/AllDataLayers1/FeatureServer/3"
     },{
-      id: "Mall",
+      id: "f08b97f4-e6f4-41ab-ad9f-08d92f05ec5a",
+      code: "Mall",
       name: "Trung tâm thương mại - siêu thị",
       iconUrl: "assets/icon-layer/trung_tam_thuong_main.svg",
       layerUrl: "/AllDataLayers1/FeatureServer/4"
-    },{
-      id: "Association",
-      name: "Hội/Hiệp hội",
-      iconUrl: "assets/icon-layer/hiep_hoi.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/5"
-    },{
-      id: "IndustrialPark",
+    },
+    // {
+    //   id: "Association",
+    //   code: "Association",
+    //   name: "Hội/Hiệp hội",
+    //   iconUrl: "assets/icon-layer/hiep_hoi.svg",
+    //   layerUrl: "/AllDataLayers1/FeatureServer/5"
+    // },
+    {
+      id: "8dd7ff73-ac71-4d37-81aa-34f9f4b23061",
+      code: "IndustrialPark",
       name: "Khu công nghiệp",
       iconUrl: "assets/icon-layer/khu_cong_nghiep.svg",
       layerUrl: "/AllDataLayers1/FeatureServer/6"
     },{
-      id: "IndustrialCluster",
+      id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
+      code: "IndustrialCluster",
       name: "Cụm công nghiệp",
       iconUrl: "assets/icon-layer/cum_cong_nghiep.svg",
       layerUrl: "/AllDataLayers1/FeatureServer/7"
@@ -95,56 +98,100 @@ export class LayerListService {
     
     const url = this.systemApiUrl.concat(Constant.SM_USER_GET_LIST).replace("{searchKey}", searchKey);
     //return this.http.get(url, {headers: headers});
-    return [{
-      id: "IndExplosivesEnt",
-      name: "DN Sử dụng chất nổ công nghiệp",
-      iconUrl: "assets/icon-layer/doanh_nghiep_vat_lieu_no_cn.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/0"
-    },{
-      id: "PetrolStation",
-      name: "Cửa hàng xăng dầu",
-      iconUrl: "assets/icon-layer/tram_xang_dau.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/1"
-    },{
-      id: "PetrolDepot",
-      name: "Thương nhân phân phối xăng dầu/tổng kho",
-      iconUrl: "assets/icon-layer/tram_xang_dau.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/2"
-    },{
-      id: "Market",
-      name: "Chợ",
-      iconUrl: "assets/icon-layer/cho.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/3"
-    },{
-      id: "Mall",
-      name: "Trung tâm thương mại - siêu thị",
-      iconUrl: "assets/icon-layer/trung_tam_thuong_main.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/4"
-    },{
-      id: "Association",
-      name: "Hội/Hiệp hội",
-      iconUrl: "assets/icon-layer/hiep_hoi.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/5"
-    },{
-      id: "IndustrialPark",
-      name: "Khu công nghiệp",
-      iconUrl: "assets/icon-layer/khu_cong_nghiep.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/6"
-    },{
-      id: "IndustrialCluster",
-      name: "Cụm công nghiệp",
-      iconUrl: "assets/icon-layer/cum_cong_nghiep.svg",
-      layerUrl: "/AllDataLayers1/FeatureServer/7"
-    }] as LayerListModel[];
+    return [
+      //   {
+      //   id: "IndExplosivesEnt",
+      //   code: "IndExplosivesEnt",
+      //   name: "DN Sử dụng chất nổ công nghiệp",
+      //   iconUrl: "assets/icon-layer/doanh_nghiep_vat_lieu_no_cn.svg",
+      //   layerUrl: "/AllDataLayers1/FeatureServer/0"
+      // },
+      {
+        id: "d4b1f3d5-6c06-4463-ada0-08d92f05ec5a",
+        code: "PetrolStation",
+        name: "Cửa hàng xăng dầu",
+        iconUrl: "assets/icon-layer/tram_xang_dau.svg",
+        layerUrl: "/AllDataLayers1/FeatureServer/1"
+      },
+      // {
+      //   id: "91249bb6-1a7a-497d-ada1-08d92f05ec5a",
+      //   code: "PetrolDepot",
+      //   name: "Thương nhân phân phối xăng dầu/tổng kho",
+      //   iconUrl: "assets/icon-layer/tram_xang_dau.svg",
+      //   layerUrl: "/AllDataLayers1/FeatureServer/2"
+      // },
+      {
+        id: "5cbc5138-40ee-4432-ada4-08d92f05ec5a",
+        code: "Market",
+        name: "Chợ",
+        iconUrl: "assets/icon-layer/cho.svg",
+        layerUrl: "/AllDataLayers1/FeatureServer/3"
+      },{
+        id: "f08b97f4-e6f4-41ab-ad9f-08d92f05ec5a",
+        code: "Mall",
+        name: "Trung tâm thương mại - siêu thị",
+        iconUrl: "assets/icon-layer/trung_tam_thuong_main.svg",
+        layerUrl: "/AllDataLayers1/FeatureServer/4"
+      },
+      // {
+      //   id: "Association",
+      //   code: "Association",
+      //   name: "Hội/Hiệp hội",
+      //   iconUrl: "assets/icon-layer/hiep_hoi.svg",
+      //   layerUrl: "/AllDataLayers1/FeatureServer/5"
+      // },
+      {
+        id: "8dd7ff73-ac71-4d37-81aa-34f9f4b23061",
+        code: "IndustrialPark",
+        name: "Khu công nghiệp",
+        iconUrl: "assets/icon-layer/khu_cong_nghiep.svg",
+        layerUrl: "/AllDataLayers1/FeatureServer/6"
+      },{
+        id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
+        code: "IndustrialCluster",
+        name: "Cụm công nghiệp",
+        iconUrl: "assets/icon-layer/cum_cong_nghiep.svg",
+        layerUrl: "/AllDataLayers1/FeatureServer/7"
+      }] as LayerListModel[];
   }
 
-  getLayerAttributes(layerId: string) {
+  getLayerAttributes(layerCode: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_id}", layerId).replace("{searchKey}", "");
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_code}", layerCode).replace("{searchKey}", "");
+    return this.http.get(url, {headers: headers});
+  }
+
+  getList(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListDetail(layerId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_DETAIL).replace("{layer_id}", layerId);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getLayerFields(layerId){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_id}", layerId);
     return this.http.get(url, {headers: headers});
   }
 }

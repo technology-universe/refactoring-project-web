@@ -28,7 +28,7 @@ export class MainComponent implements OnInit {
   //data
   showingLayers: LayerListModel[] = [];
   allLayers: LayerListModel[] = [];
-  selectedLayerId: string = "";
+  selectedLayerCode: string = "";
   selectedLayerData: any = [];
   selectedLayerUrl: string = "";
   layerAttributes: string[] = [];
@@ -41,9 +41,9 @@ export class MainComponent implements OnInit {
         this.ll_searchKey = data.searchKey ? data.searchKey : "";
         this.sort = data.sort ? data.sort : "desc";
         this.sortBy = data.sortBy ? data.sortBy : "createdAt";
-        this.selectedLayerId = data.layerId ? data.layerId : "";
+        this.selectedLayerCode = data.layerId ? data.layerCode : "";
         this.selectedLayerUrl = data.layerUrl ? data.layerUrl : "";
-        if (this.selectedLayerId) this.la_getList(this.selectedLayerId);
+        if (this.selectedLayerCode) this.la_getList(this.selectedLayerCode);
       })
 
       
@@ -68,8 +68,8 @@ export class MainComponent implements OnInit {
       key: "searchKey",
       value: this.ll_searchKey
     },{
-      key: "layerId",
-      value: this.selectedLayerId
+      key: "layerCode",
+      value: this.selectedLayerCode
     },{
       key: "layerUrl",
       value: this.selectedLayerUrl
@@ -108,11 +108,11 @@ export class MainComponent implements OnInit {
   }
 
   ll_onSelect(layer){
-    this.selectedLayerId = layer.id;
+    this.selectedLayerCode = layer.code;
     this.selectedLayerUrl = layer.layerUrl;
     this.la_page = 1;
     this.changeUrl();
-    this.la_getList(this.selectedLayerId);
+    this.la_getList(this.selectedLayerCode);
   }
 
   ll_changePage($event){
@@ -127,16 +127,16 @@ export class MainComponent implements OnInit {
   //#endregion
 
   //#region  layer attributes - la
-  la_getList(layerId: string) {
+  la_getList(layerCode: string) {
     try {
-      this.layerListService.getLayerAttributes(layerId).subscribe(rs => {
+      this.layerListService.getLayerAttributes(layerCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (result.data.length > 0) { 
             this.layerAttributes = Object.keys(result.data[0]);
           }
           this.selectedLayerData = {
-            layerId: this.selectedLayerId,
+            layerCode: this.selectedLayerCode,
             layerUrl: this.selectedLayerUrl,
             data: result.data
           };

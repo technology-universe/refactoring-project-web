@@ -72,9 +72,15 @@ export class MainComponent implements AfterViewInit {
   }
   //#region Search Widget
   openLayerlist(){
-    if (!this.isShowLayerList) this._layerlist.open();
+    if (!this.isShowLayerList) {
+      this._layerlist.open();
+      this.isShowLayerList = !this.isShowLayerList;
+    }
     else this._layerlist.close();
-    this.isShowLayerList = !this.isShowLayerList;
+  }
+
+  closeLayerlist(){
+    this.isShowLayerList = false;
   }
 
   toggleLayer($event){
@@ -96,7 +102,6 @@ export class MainComponent implements AfterViewInit {
         }
       }
     }
-    console.log(this.selectedFeatureLayer)
   }
 
   setVisibleLayer(data){
@@ -137,9 +142,15 @@ export class MainComponent implements AfterViewInit {
 
   //#region Search Widget
   openSearchWidget(){
-    if (!this.isShowSearchWidget) this._searchWidget.open();
+    if (!this.isShowSearchWidget) {
+      this._searchWidget.open();
+      this.isShowSearchWidget = !this.isShowSearchWidget;
+    }
     else this._searchWidget.close();
-    this.isShowSearchWidget = !this.isShowSearchWidget;
+  }
+  
+  closeSearchWidget(){
+    this.isShowSearchWidget = false;
   }
 
   zoomToFeature($event){
@@ -149,9 +160,15 @@ export class MainComponent implements AfterViewInit {
 
   //#region Editor Widget
   openEditorWidget(){
-    if (!this.isShowEditorWidget) { this._editorWidget.open(); }
+    if (!this.isShowEditorWidget) {
+       this._editorWidget.open(); 
+       this.isShowEditorWidget = !this.isShowEditorWidget;
+    }
     else this._editorWidget.close();
-    this.isShowEditorWidget = !this.isShowEditorWidget;
+  }
+
+  closeEditorWidget(){
+    this.isShowEditorWidget = false;
   }
 
   addFeature($event){

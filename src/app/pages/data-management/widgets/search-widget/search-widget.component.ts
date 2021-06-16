@@ -21,24 +21,29 @@ export class SearchWidgetComponent implements OnInit {
    **Component hiển thị đồng bộ***
    **giao diện của search widget**
    *******************************/ 
+   @Output() onClose = new EventEmitter<any>();
    @Output() onClickSearchRow = new EventEmitter<object>();
    @ViewChild('tabset') tabset;
    @ViewChild(SelectboxComponent) _selectbox;
 
-   scrollbarConfig: PerfectScrollbarConfigInterface = {};
+   scrollbarBody: PerfectScrollbarConfigInterface =  {};
+   scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
+
    isHiddenSearchWidget: boolean = true;
-   listLayers: LayerListModel[] = []
-   selectedLayer: LayerListModel;
+   listLayers: LayerListModel[] = [];
+
    searchKey: string = "";
    selectboxTitle: string = "search-widget-selectbox_title";
    showingResults: any = [];
    allResults: any = [];
 
+   selectedLayer: LayerListModel;
+   selectedLayerFields: any;
+
    page: number = 1;
    pageSize: number = 10;
    sort: string = "asc";
    sortBy: string = "objectid";
-  
    
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
     private searchService: SearchService, private toast:ToastrService) { 
@@ -51,6 +56,24 @@ export class SearchWidgetComponent implements OnInit {
    loadData(){
      this.listLayers = this.layerListService.getListLayers("");
    }
+
+   getLayerFields(id){
+    try {
+      this.layerListService.getLayerFields(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.selectedLayerFields = result.data;
+          console.log(this.selectedLayerFields)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+   }
  
    open(){
      this.isHiddenSearchWidget = false;
@@ -58,6 +81,7 @@ export class SearchWidgetComponent implements OnInit {
  
    close(){
      this.isHiddenSearchWidget = true;
+     this.onClose.emit();
    }
 
    checkType(value){
@@ -67,6 +91,7 @@ export class SearchWidgetComponent implements OnInit {
    onSelectLayer($event){
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
+    this.getLayerFields(this.selectedLayer.id)
    }
 
    search($event){
@@ -75,11 +100,10 @@ export class SearchWidgetComponent implements OnInit {
 
    submitSearch(){
     try {
-      this.searchService.searchListPaging(this.selectedLayer.id, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
+      this.searchService.searchListPaging(this.selectedLayer.code, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingResults = result.data.content;
-          console.log(this.showingResults)
           this.searchAll();
         } else {
           this.toast.error(result.message);
@@ -94,7 +118,7 @@ export class SearchWidgetComponent implements OnInit {
 
    searchAll(){
     try {
-      this.searchService.searchAll(this.selectedLayer.id, this.searchKey).subscribe(rs => {
+      this.searchService.searchAll(this.selectedLayer.code, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allResults = result.data;
@@ -111,7 +135,6 @@ export class SearchWidgetComponent implements OnInit {
 
    changePage($event){
     this.page = $event as number;
-    console.log(this.page)
     this.submitSearch();
    }
  

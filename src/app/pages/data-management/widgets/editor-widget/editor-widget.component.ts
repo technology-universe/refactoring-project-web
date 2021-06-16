@@ -17,6 +17,7 @@ export class EditorWidgetComponent implements OnInit {
    **giao diện của layerlist*****
    ******************************/ 
    @Output() onAddFeature = new EventEmitter<object>();
+   @Output() onClose = new EventEmitter<object>();
 
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
    content: string = "";
@@ -37,7 +38,6 @@ export class EditorWidgetComponent implements OnInit {
  
    loadData(searchKey){
      this.listLayers = this.layerListService.getListLayers(searchKey);
-     console.log(this.listLayers)
    }
  
    open(){
@@ -46,6 +46,7 @@ export class EditorWidgetComponent implements OnInit {
  
    close(){
      this.isHiddenLayerList = true;
+     this.onClose.emit();
    }
  
    initCheckbox(item){

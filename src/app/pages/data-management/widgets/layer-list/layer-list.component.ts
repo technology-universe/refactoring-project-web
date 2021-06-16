@@ -4,7 +4,9 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
+import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'layer-list',
@@ -17,6 +19,7 @@ export class LayerListComponent implements OnInit {
    **giao diện của layerlist*****
    ******************************/ 
   @Output() onChecked = new EventEmitter<object>();
+  @Output() onClose = new EventEmitter<object>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -28,16 +31,34 @@ export class LayerListComponent implements OnInit {
   isCollapseDataLayer: boolean = false;
   isCollapseZoningLayer: boolean = false;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService) { 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
+    private toast:ToastrService) { 
   }
 
   ngOnInit(): void {
     this.loadData(this.searchKey);
+    this._loadData();
+  }
+
+  _loadData(){
+    try {
+      this.layerListService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          console.log(result.data)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   loadData(searchKey){
     this.listLayers = this.layerListService.getListLayers(searchKey);
-    console.log(this.listLayers)
   }
 
   open(){
@@ -46,6 +67,7 @@ export class LayerListComponent implements OnInit {
 
   close(){
     this.isHiddenLayerList = true;
+    this.onClose.emit();
   }
 
   initCheckbox(item){
