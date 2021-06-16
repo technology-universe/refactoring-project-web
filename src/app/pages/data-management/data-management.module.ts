@@ -14,10 +14,10 @@ import { DynamicMenuDirective } from './shared/directives/dynamic-menu.directive
 import { ControlMenuComponent } from './arcgis/control-menu/control-menu.component';
 import { SelectboxComponent } from './reused/selectbox/selectbox.component';
 import { ModifyDataComponent } from './arcgis/modify-data/modify-data.component';
-import { AddOnWidgetComponent } from './reused/add-on-widget/add-on-widget.component';
-import { LayerListComponent } from './layer-list/layer-list.component';
-import { SearchWidgetComponent } from './search-widget/search-widget.component';
-import { EditorWidgetComponent } from './editor-widget/editor-widget.component';
+import { AddOnWidgetComponent } from './widgets/add-on-widget/add-on-widget.component';
+import { LayerListComponent } from './widgets/layer-list/layer-list.component';
+import { SearchWidgetComponent } from './widgets/search-widget/search-widget.component';
+import { EditorWidgetComponent } from './widgets/editor-widget/editor-widget.component';
 @NgModule({
   declarations: [
     MainComponent,
