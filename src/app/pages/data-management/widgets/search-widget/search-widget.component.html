@@ -6,7 +6,7 @@
     <div class="card-body">
         <perfect-scrollbar [config]="scrollbarBody">
             <!-- <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)"> -->
-            <ngb-tabset #tabset="ngbTabset">
+            <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
                 <ngb-tab id="attributes">
                     <ng-template ngbTabTitle>
                         <span class="title"> {{"search-widget-attributes" | translate}}</span>
@@ -14,10 +14,10 @@
                     </ng-template>
                     <ng-template ngbTabContent>
                         <div class="mb-2">
-                            <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox>
+                            <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-attributes', $event)"></selectbox>
                         </div>
                         <div class="mb-2">
-                            <searchbox [id]='"searchWidgetId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                            <searchbox [id]='"searchWidgetId"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
                         </div>
                         <div class="text-right">
                             <button class="btn btn-primary" [disabled]="!selectedLayer" (click)="submitSearch()" title="{{'global_search' | translate}}"><i class="mdi mdi-magnify"></i></button>
@@ -74,8 +74,11 @@
                         <i class="mdi mdi-space-station text-danger ml-2"></i>
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <p class="text-danger"><i>{{"global_func-improving" | translate}}</i></p>
-                        <div class="spinner-border text-primary"></div>
+                        <!-- <p class="text-danger"><i>{{"global_func-improving" | translate}}</i></p>
+                        <div class="spinner-border text-primary"></div> -->
+                        <div class="mb-2">
+                            <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-spatial', $event)"></selectbox>
+                        </div>
                     </ng-template>
                 </ngb-tab>
             </ngb-tabset>

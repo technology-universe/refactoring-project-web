@@ -45,19 +45,24 @@ export class SearchWidgetComponent implements OnInit {
    sort: string = "asc";
    sortBy: string = "objectid";
    
-   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
     private searchService: SearchService, private toast:ToastrService) { 
-   }
+  }
  
-   ngOnInit(): void {
+  ngOnInit(): void {
      this.loadData();
-   }
+  }
+  //#region Main Func
  
-   loadData(){
+  loadData(){
      this.listLayers = this.layerListService.getListLayers("");
-   }
+  }
 
-   getLayerFields(id){
+  changeTab($event){
+    this.selectedLayer = null;
+  }
+
+  getLayerFields(id){
     try {
       this.layerListService.getLayerFields(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -73,33 +78,39 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-   }
+  }
  
-   open(){
+  open(){
      this.isHiddenSearchWidget = false;
-   }
+  }
  
-   close(){
+  close(){
      this.isHiddenSearchWidget = true;
      this.onClose.emit();
-   }
+  }
 
-   checkType(value){
+  checkType(value){
     return typeof value;
   }
 
-   onSelectLayer($event){
+  rowClick(data) {
+    this.onClickSearchRow.emit(data);
+  }
+  //#endregion
+
+  //#region Search
+  onSelectLayer(typeOfSearch, $event){
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
     this.getLayerFields(this.selectedLayer.id);
     this.pubSubService.onSelectSearchWidget(this.selectedLayer);
-   }
+  }
 
-   search($event){
+  onKeyUpSearch($event){
     this.searchKey = $event.search_string;
-   }
+  }
 
-   submitSearch(){
+  submitSearch(){
     try {
       this.searchService.searchListPaging(this.selectedLayer.code, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -115,13 +126,9 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-   }
+  }
 
-   rowClick(data) {
-     this.onClickSearchRow.emit(data);
-   }
-
-   searchAll(){
+  searchAll(){
     try {
       this.searchService.searchAll(this.selectedLayer.code, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -136,11 +143,11 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-   }
+  }
 
-   changePage($event){
+  changePage($event){
     this.page = $event as number;
     this.submitSearch();
-   }
+  }
  
 }
