@@ -1,0 +1,186 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/system-management/sync-config">{{'sidebar-menu-system_management_sync-config' |
+                        translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sync-config-task' |
+                        translate}}</a></li>
+                <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_update' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'global_create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'global_update' | translate}}</span>
+                </div>
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+                        <!-- Tên -->
+                        <div class="row mb-3">
+                            <label for="name"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-name-detail'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
+                                    placeholder="{{'sync-config-task-name-detail' | translate}}">
+                                <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                                    <div *ngIf="name.errors.required">
+                                        {{'sync-config-task_name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mô tả -->
+                        <div class="row mb-3">
+                            <label for="description"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-description-detail'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="description" formControlName="description"
+                                    placeholder="{{'sync-config-task-description-detail' | translate}}">
+                                <div *ngIf="description.invalid && (description.dirty || description.touched)" class="error-status">
+                                    <div *ngIf="description.errors.required">
+                                        {{'sync-config-task_description_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lớp đối tượng -->
+                        <div class="row mb-3">
+                            <label for="jobClass"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-jobName'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="form-control custom-select" formControlName="syncJob">
+                                    <option *ngFor="let job of listSyncJob" [value]="job.id">
+                                        {{job.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Trạng thái -->
+                        <div class="row mb-3">
+                            <label for="statusName"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-status'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="form-control custom-select" formControlName="syncStatus">
+                                    <option *ngFor="let status of listStatus" [value]="status.id">
+                                        {{status.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Thời gian -->
+                        <div class="row mb-3">
+                            <label for="s"
+                                class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-sync-date'
+                                | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <div class="col-lg-9 col-md-8 col-12">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-12 align-self-center">
+                                            <input type="radio" id="monthly_period" class="form-check-input"
+                                                #monthly_period [checked]="checkPeriod('MONTHLY')"
+                                                (change)="onCheckPeriod('MONTHLY')" name="periodRadio">
+                                            <label for="monthly_period"><span>{{'backup_data-monthly' |
+                                                    translate}}</span></label>
+                                        </div>
+                                        <div class="col-lg-9 col-md-8 col-12">
+                                            <div class="row">
+                                                <div class="col-6 pr-2 pl-2">
+                                                    <input class="form-control" style="padding:0 0 0 10px;" type="date"
+                                                    [value]='selectedDate()' id="date-input"
+                                                    (change)="onChangeDate($event.target.value)"
+                                                    [attr.disabled]="!checkPeriod('MONTHLY') ? '' : null">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-12 align-self-center">
+                                            <input type="radio" id="weekly_period" class="form-check-input"
+                                                #weekly_period [checked]="checkPeriod('WEEKLY')"
+                                                (change)="onCheckPeriod('WEEKLY')" name="periodRadio">
+                                            <label for="weekly_period"><span>{{'backup_data-weekly' |
+                                                    translate}}</span></label>
+                                        </div>
+                                        <div class="col-lg-9 col-md-8 col-12">
+                                            <div class="col-6 pr-2 pl-2">
+                                                <select [attr.disabled]="!checkPeriod('WEEKLY') ? '' : null"
+                                                    class="form-control custom-select"
+                                                    (change)="onChangeWeeklyDate($event.target.value)"
+                                                    [value]='selectedWeeklyDate()'>
+                                                    <option value="1">{{'backup_data-monday' | translate}}</option>
+                                                    <option value="2">{{'backup_data-tuesday' | translate}}
+                                                    </option>
+                                                    <option value="3">{{'backup_data-wednesday' | translate}}
+                                                    </option>
+                                                    <option value="4">{{'backup_data-thursday' | translate}}
+                                                    </option>
+                                                    <option value="5">{{'backup_data-friday' | translate}}</option>
+                                                    <option value="6">{{'backup_data-saturday' | translate}}
+                                                    </option>
+                                                    <option value="7">{{'backup_data-sunday' | translate}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-12 align-self-center">
+                                            <input type="radio" id="daily_period" class="form-check-input" #daily_period
+                                                [checked]="checkPeriod('DAILY')" (change)="onCheckPeriod('DAILY')"
+                                                name="periodRadio">
+                                            <label for="daily_period"><span>{{'backup_data-daily' |
+                                                    translate}}</span></label>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-12 align-self-center">
+                                            <span>{{'backup_data-on_time' | translate}}</span>
+                                        </div>
+                                        <div class="col-lg-9 col-md-8 col-12">
+                                            <div class="col-6 pr-2 pl-2">
+                                                <input class="form-control" style="padding:0 0 0 10px;" type="time"
+                                                    [value]='selectedTime()' id="example-time-input"
+                                                    (change)="onChangeTime($event.target.value)">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-success p-2" (click)="submit()" [disabled]="actionFormGroup.invalid">
+                                <span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}
+                            </button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                                <span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

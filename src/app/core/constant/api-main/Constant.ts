@@ -240,4 +240,21 @@ export const Constant = {
     ATTACHED_FILE_GET_BY_ID: "AttachedFileType/{id}",
     ATTACHED_FILE_LIST_PAGING: "AttachedFileType/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
 
+    // SYNC JOBS
+    SYNC_JOB_GET_LIST: "SyncJob?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_JOB_GET_BY_ID: "SyncJob/{id}",
+    SYNC_JOB_LIST_PAGING: "SyncJob/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_JOB_DELETE: "SyncJob/{id}",
+    SYNC_JOB_CREATE: "SyncJob",
+    SYNC_JOB_UPDATE: "SyncJob/{id}",
+    // SYNC TASK
+    SYNC_TASK_GET_LIST: "SyncTask?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_TASK_GET_BY_ID: "SyncTask/{id}",
+    SYNC_TASK_LIST_PAGING: "SyncTask/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_TASK_DELETE: "SyncTask/{id}",
+    SYNC_TASK_CREATE: "SyncTask",
+    SYNC_TASK_UPDATE: "SyncTask/{id}",
+    SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+
+
 }

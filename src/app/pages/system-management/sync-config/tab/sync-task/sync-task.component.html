@@ -1,0 +1,68 @@
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <searchbox [id]='"searchSyncTaskId"' [value]="searchKey" (onSearch)="search($event)">
+                            </searchbox>
+                        </div>
+                    </form>
+                    <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i>
+                        {{"global_create" | translate}}</button>
+                </div>
+            </div>
+        </div><br>
+        <div class="table-responsive">
+            <table class="table table-hover fixed-width">
+                <thead class="table-light">
+                    <tr>
+                        <th>{{'sync-config-task-name' | translate}}</th>
+                        <th class="text-center">{{'sync-config-task-repeat-type' | translate}}</th>
+                        <th class="text-center">{{'sync-config-task-status' | translate}}</th>
+                        <th class="text-center">{{'sync-config-task-create-at' | translate}}</th>
+                        <th class="text-center">{{'global_action' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="tasks.length > 0">
+                    <tr class="pt-2" *ngFor="let item of tasks | slice: (page-1) * pageSize : page * pageSize">
+                        <td style="height: 45px;">{{item.name}}</td>
+
+                        <!-- Repeat -->
+                        <td *ngIf="item.repeatType === 'MONTHLY'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{item.repeatType}}</label></td>
+                        <td *ngIf="item.repeatType === 'WEEKLY'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.repeatType}}</label></td>
+                        <td *ngIf="item.repeatType === 'DAILY'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.repeatType}}</label></td>
+
+                        <!-- Status -->
+                        <td *ngIf="item.syncStatus.name === 'Đã khóa'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.name === 'Đang hoạt động'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.name === 'Đã chỉ định thực thi'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.name === 'Đang thực thi'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.name === 'Thực thi thất bại'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
+                        <td *ngIf="item.syncStatus.name === 'Đã thực thi thành công'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
+
+                        <td class="text-center">{{item.createdAt}}</td>
+                        <td class="text-center">
+                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>
+                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mt-2" *ngIf="tasks.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="tasks.length" [boundaryLinks]="true"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+            [rotate]="true" [ellipses]="false"></ngb-pagination>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
