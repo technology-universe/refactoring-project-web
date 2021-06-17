@@ -256,9 +256,10 @@
     "permission-user_perm_create_fail": "Có lỗi xảy ra trong quá trình lấy thông tin nhóm quyền. Vui lòng tải lại trang và thử lại!",
 
     "data_sharing-title": "Chia sẻ dữ liệu",
-    "data_sharing-layer_list": "Danh sách lớp bản đồ",
+    "data_sharing-layer_list": "Lớp dữ liệu Công thương",
     "data_sharing-sharing_attributes": "Thuộc tính chia sẻ",
     "data_sharing-attributes": "Thuộc tính",
+    "data_sharing-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để xem các thuộc tính được chia sẻ",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
