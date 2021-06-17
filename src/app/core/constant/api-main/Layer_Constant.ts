@@ -16,4 +16,6 @@ export const LayerConstant = {
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
 
+    LAYER_ONCLICK_GET_DATA: "indTradeData/search"
+
 }

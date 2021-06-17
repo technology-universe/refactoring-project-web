@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
@@ -6,11 +6,11 @@ import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
-import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
-import Point from '@arcgis/core/geometry/Point';
 import { Basic } from '@core/lib/basic';
-import { SelectedLayers } from '../shared/models/map';
+import { SelectedLayers, ClickResultModel } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { ToastrService } from 'ngx-toastr';
+import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 
 @Component({
   selector: 'app-main',
@@ -40,9 +40,11 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
+  selectedLayersCode: string[] = [];
   clickData: object = {};
+  clickLayerName: string = "";
 
-  constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService) {
+  constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, private toast:ToastrService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -52,8 +54,11 @@ export class MainComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap();
     this.mapService.onClick((e) => {
-      this.clickData = e;
-      this._popup.open();
+      if (e) {
+        this.getClickData(e);
+      } else {
+        this._popup.close();
+      }
     })
   }
 
@@ -62,7 +67,7 @@ export class MainComponent implements AfterViewInit {
       this.mapService.mapView.destroy();
     }
   }
-
+  //#region Main Func
   initMap() {
     this.mapService.initDefaultMap(this.mapElementRef, {
       showZoom: false
@@ -72,11 +77,55 @@ export class MainComponent implements AfterViewInit {
     this._view = this.mapService.mapView;
     this._basemapImage = this.mapService.initBasemapImage();
   }
-  //#region Search Widget
+
+  getClickData(e){
+    try {
+      this.mapService.getDataOnMapClick(e.Id, this.selectedLayersCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ClickResultModel;
+          if (data.data) {
+            this.clickData = data.data;
+            this.clickLayerName = data.objClassCode;
+            this._popup.open(this.clickLayerName, this.clickData);
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  closeOtherWidgets(openWidget: string) {
+    switch (openWidget) {
+      case "layerlist":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        break;
+      case "search-widget":
+        this._layerlist.close();
+        this._editorWidget.close();
+        break;
+      case "editor-widget":
+        this._layerlist.close();
+        this._searchWidget.close();
+        break;
+      default:
+        break;
+    }
+  }
+  //#endregion
+  
+  //#region Layerlist
   openLayerlist(){
     if (!this.isShowLayerList) {
       this._layerlist.open();
       this.isShowLayerList = !this.isShowLayerList;
+      this.closeOtherWidgets("layerlist");
     }
     else this._layerlist.close();
   }
@@ -112,8 +161,9 @@ export class MainComponent implements AfterViewInit {
       this._map.add(layer);
       this.selectedFeatureLayer.push({
         layer: layer,
-        id: data.id
+        id: data.id,
       })
+      this.selectedLayersCode.push(data.code);
     }
   }
 
@@ -123,7 +173,8 @@ export class MainComponent implements AfterViewInit {
       if (item.id === data.id) layer = item.layer;
     }
     if (layer) this._map.remove(layer);
-    this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data)
+    this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
+    this.selectedLayersCode = Basic.removeData(this.selectedLayersCode, data.code)
   }
 
   removeAllVisibleLayer(){
@@ -131,6 +182,7 @@ export class MainComponent implements AfterViewInit {
       this._map.remove(item.layer);
     }
     this.selectedFeatureLayer = [];
+    this.selectedLayersCode = [];
   }
 
   checkLayerVisible(data){
@@ -147,6 +199,7 @@ export class MainComponent implements AfterViewInit {
     if (!this.isShowSearchWidget) {
       this._searchWidget.open();
       this.isShowSearchWidget = !this.isShowSearchWidget;
+      this.closeOtherWidgets("search-widget");
     }
     else this._searchWidget.close();
   }
@@ -156,10 +209,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event){
-    console.log($event.shape)
     let shape = $event.shape as ShapeModel;
     if (shape.type === "Point"){
-      this.mapService.zoomToPoint(shape);
+      this.mapService.zoomToPoint(shape, 17);
+    } else if (shape.type === "Polygon") {
+      this.mapService.zoomToPolygon(shape, 15);
     }
   }
   //#endregion
@@ -169,6 +223,7 @@ export class MainComponent implements AfterViewInit {
     if (!this.isShowEditorWidget) {
        this._editorWidget.open(); 
        this.isShowEditorWidget = !this.isShowEditorWidget;
+       this.closeOtherWidgets("editor-widget");
     }
     else this._editorWidget.close();
   }

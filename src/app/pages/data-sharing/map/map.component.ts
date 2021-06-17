@@ -49,7 +49,7 @@ export class MapComponent implements AfterViewInit {
 
     this.mapService.onClick((e) => {
       this.clickData = e;
-      this.popup.open();
+      this.popup.open("", e);
     })
   }
 

@@ -31,4 +31,29 @@ export const MapDefaultConfig = {
             },
         }
     },
+    animationOptions: {
+        animate: true,
+        duration: 200,
+    },
+    highlightFeature: {
+        point: {
+            type: "simple-marker",  
+            style: "square",
+            color: [0,0,0,0],
+            size: "20px",
+            outline: { 
+              color: "#39e0fa",
+              width: 1
+            }
+        },
+        polygon: {
+            type: "simple-fill",
+            color: [0,0,0,0],
+            style: "solid",
+            outline: {
+                color: "#39e0fa",
+                width: 1
+            }
+        }
+    }
 }

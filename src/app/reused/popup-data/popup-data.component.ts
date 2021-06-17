@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
@@ -14,8 +14,8 @@ export class PopupDataComponent implements OnInit {
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/ 
-  @Input() title:string;
-  @Input() data: object;
+  _data: object = {};
+  _title: string = "";
 
   @ViewChild(PopupExtendComponent) popupExtend;
 
@@ -29,12 +29,10 @@ export class PopupDataComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  ngOnChanges(changes: SimpleChanges) {     
-    this.data = changes.data.currentValue;
-  }
-
-  open(){
+  open(title: string, data: object){
     this.isHiddenPopup = false;
+    this._title = "" + title;
+    this._data = data;
   }
 
   close(){
@@ -48,6 +46,12 @@ export class PopupDataComponent implements OnInit {
 
   openInfoModal(title: string, data: any){
     this.popupExtend.open(title, data);
+  }
+
+  checkNotShowingField(field){
+    let notShowingFields = ["objectId", "id", "shape", "status", "statusUpdAt"];
+    if (notShowingFields.includes(field)) return false;
+    else return true;
   }
 }
 
