@@ -202,7 +202,9 @@ export class MapService {
               this.highlightFeature(geometry);
               var _graphic = response.results[0].graphic;
               callback(_graphic.attributes) 
-            } else callback(null);
+            } else {
+              callback(null);
+            }
           }.bind(this));
       }.bind(this));
     }
@@ -220,6 +222,10 @@ export class MapService {
         symbol: symbol
       });
       this.mapView.graphics.add(this.highlightLayer);
+    }
+
+    public removeHighlightFeature(){
+      if (this.highlightLayer) this.mapView.graphics.remove(this.highlightLayer);
     }
 
     public initBasemapImage(){

@@ -53,6 +53,7 @@
     "global_delete_min": "Xóa",
     "global_share": "Chia sẻ",
     "global_view-detail": "Xem chi tiết",
+    "global_func-improving": "*Tính năng đang phát triển",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -130,7 +131,7 @@
     "sidebar-menu-statistic_profile_license": "Báo cáo thống kê Hồ sơ - Giấy phép",
     "sidebar-menu-statistic_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report": "Báo cáo doanh nghiệp",
-    "sidebar-menu-business_report_form": "Mẫu báo cáo",
+    "sidebar-menu-business_report_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report_provide_infor": "Cung cấp thông tin",
     "sidebar-menu-business_report_data_synthesis": "Tổng hợp số liệu",
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
@@ -541,8 +542,8 @@
     "popup-info-modal-title": "Thông tin mở rộng",
     "popup-info-modal-title_name": "Tên",
 
-    "layer-list-data_layer": "Lớp dữ liệu chuyên ngành",
-    "layer-list-zoning_layer": "Lớp dữ liệu quy hoạch",
+    "layer-list-data_layer": "Lớp dữ liệu Công thương",
+    "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
     "layer-list-all_layers": "Tất cả các lớp",
 
     "search-widget-attributes": "Thuộc tính",

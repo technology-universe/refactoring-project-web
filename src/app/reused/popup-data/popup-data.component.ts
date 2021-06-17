@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
@@ -16,6 +16,8 @@ export class PopupDataComponent implements OnInit {
    ********************************/ 
   _data: object = {};
   _title: string = "";
+  
+  @Output() onClose = new EventEmitter<object>();
 
   @ViewChild(PopupExtendComponent) popupExtend;
 
@@ -38,6 +40,7 @@ export class PopupDataComponent implements OnInit {
   close(){
     this.isHiddenPopup = true;
     this.pubSubService.onClosedPopupData();
+    this.onClose.emit();
   }
 
   checkType(value){

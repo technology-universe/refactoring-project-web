@@ -118,6 +118,10 @@ export class MainComponent implements AfterViewInit {
         break;
     }
   }
+
+  closePopupData(){
+    this.mapService.removeHighlightFeature();
+  }
   //#endregion
   
   //#region Layerlist

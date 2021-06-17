@@ -43,7 +43,7 @@ export const MapDefaultConfig = {
             size: "20px",
             outline: { 
               color: "#39e0fa",
-              width: 1
+              width: 2
             }
         },
         polygon: {
@@ -52,7 +52,7 @@ export const MapDefaultConfig = {
             style: "solid",
             outline: {
                 color: "#39e0fa",
-                width: 1
+                width: 2
             }
         }
     }

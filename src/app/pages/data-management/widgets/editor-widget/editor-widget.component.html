@@ -1,11 +1,12 @@
 <div class="card stretch-card layer-list" [hidden]="isHiddenLayerList">
     <div class="card-header">
-        <h4>{{'map-layer_list' | translate}}</h4> 
+        <h4>{{'map-editor_widget' | translate}}</h4> 
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
     </div>
     <div class="card-body">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div class="group-layers">
+            <p class="text-danger"><i>{{"global_func-improving" | translate}}</i></p>
+            <!-- <div class="group-layers">
                 <div class="title">
                     <a class="cursor-pointer" (click)="collapseZoningLayer()"> 
                         <i *ngIf="isCollapseZoningLayer" class="mdi mdi-folder text-warning pr-2"></i>
@@ -50,7 +51,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">

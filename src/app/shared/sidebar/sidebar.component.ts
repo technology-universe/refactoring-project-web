@@ -227,8 +227,8 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Mẫu báo cáo", //"sidebar-menu-business_report_form",
-            routerLink: "/business-report/form",
+            name: "Mẫu báo cáo", //"sidebar-menu-business_report_sample",
+            routerLink: "/business-report/sample",
           },
           {
             name: "Cung cấp thông tin", //"sidebar-menu-business_report_provide_infor",
