@@ -8,6 +8,7 @@ import { MapDefaultConfig } from '../map-config.constant';
 import config from '@arcgis/core/config.js';
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
+import Draw from '@arcgis/core/views/draw/Draw';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import BasemapToggle from '@arcgis/core/widgets/BasemapToggle';
 import Zoom from '@arcgis/core/widgets/Zoom';
@@ -15,6 +16,7 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import Graphic from '@arcgis/core/Graphic';
 import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference, Point, Polygon } from "@arcgis/core/geometry";
+import * as webMercatorUtils from "@arcgis/core/geometry/support/webMercatorUtils";
 import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import Locate from '@arcgis/core/widgets/Locate';
@@ -29,10 +31,12 @@ export class MapService {
 
   map?: Map;
   mapView?: MapView;
-  randomPointsLayer?: FeatureLayer;
   mapOptions?: any = {};
   _locate?: Locate;
+  _drawTool?: Draw;
+  _drawGraphic?: Graphic;
   highlightLayer?: Graphic;
+
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
             GEOGCS["GCS_VN_2000",
@@ -285,6 +289,72 @@ export class MapService {
         }, options)
       }.bind(this))
     }
+
+    public resetDraw(){
+      this.mapView.graphics.remove(this._drawGraphic);
+      if (this._drawTool) this._drawTool.reset();
+    }
+
+    public drawPoint(callback){
+      if (!this._drawTool) {
+        this._drawTool = new Draw({
+          view: this.mapView
+        });
+      }
+
+      let action = this._drawTool.create("point", {mode: "click"});
+
+      action.on('cursor-update', (evt) => {
+        this.createPointGraphic(evt.coordinates);
+      });
+
+      action.on("draw-complete", function (evt) {
+        let spatialRef = this.spatialReferenceVn2000BDG();
+        
+        let latlngArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
+        
+        this.transformProjectionPoint(latlngArr, SpatialReference.WGS84, spatialRef, (e) => {
+          callback(e)
+        })
+      }.bind(this));
+    }
+
+    createPointGraphic(coordinates): any {
+      this.mapView.graphics.remove(this._drawGraphic);
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.mapView.spatialReference
+      };
+
+      const symb = {
+        type: "simple-marker",
+        style: 'circle',
+        color: 'red',
+        size: '16px',
+      }
+      
+      this._drawGraphic = new Graphic({
+        geometry: point,
+        symbol: symb
+      });
+      this.mapView.graphics.add( this._drawGraphic);
+      return  this._drawGraphic.geometry
+    }
+
+    transformProjectionPoint(coord, fromProj, toProj, callback){
+      var point = new Point({
+        longitude: coord[0],
+        latitude: coord[1],
+        spatialReference: fromProj
+      });
+  
+      projection.load().then(function() {
+        let coordinates = projection.project(point, toProj);
+        callback([coordinates['x'], coordinates['y']]);
+      }.bind(this))
+    }
     //#endregion
   //#endregion
 
@@ -301,6 +371,16 @@ export class MapService {
       }
         
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA);
+      return this.http.post(url, data, {headers: headers});
+    }
+
+    public addFeatureToLayer(layerCode: string, data) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+        
+      const url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode.toLowerCase());
       return this.http.post(url, data, {headers: headers});
     }
   //#endregion

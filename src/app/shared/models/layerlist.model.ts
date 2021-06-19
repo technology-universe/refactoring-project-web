@@ -6,4 +6,6 @@ export class LayerListModel {
     iconUrl: string
     layerUrl: string
     code: string
+    subCode: string
+    shapeType: string
 }

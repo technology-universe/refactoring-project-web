@@ -6,11 +6,12 @@ import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
+import { PopupEditorComponent } from '@reused/popup-editor/popup-editor.component';
 import { Basic } from '@core/lib/basic';
 import { SelectedLayers, ClickResultModel } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
-import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
+import { LayerListModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'app-main',
@@ -25,6 +26,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(LayerListComponent) _layerlist;
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
+  @ViewChild(PopupEditorComponent) _popupEditor;
   @Input() data: any;
 
   _map: any;
@@ -33,7 +35,7 @@ export class MainComponent implements AfterViewInit {
   _data: any = [];
   _layerUrl: string = "";
   _crs_BDG: any;
-  _basemapImage: MapImageLayer;
+  _basemapImage: any;
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -43,6 +45,9 @@ export class MainComponent implements AfterViewInit {
   selectedLayersCode: string[] = [];
   clickData: object = {};
   clickLayerName: string = "";
+
+  selectedLayerToEditor: LayerListModel;
+  addingFeatureData: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, private toast:ToastrService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
@@ -86,6 +91,7 @@ export class MainComponent implements AfterViewInit {
           let data = result.data as ClickResultModel;
           if (data.data) {
             this.clickData = data.data;
+            console.log(this.clickData)
             this.clickLayerName = data.objClassCode;
             this._popup.open(this.clickLayerName, this.clickData);
           }
@@ -232,12 +238,82 @@ export class MainComponent implements AfterViewInit {
     else this._editorWidget.close();
   }
 
+  onSelectLayerEditor($event){
+    console.log($event)
+    this.selectedLayerToEditor = $event
+    let shapeType = this.selectedLayerToEditor.shapeType;
+    if (shapeType == "point"){
+      this.mapService.drawPoint((e)=> {
+        console.log(e); 
+        this.addingFeatureData = e;
+        this._editorWidget.onAddingFeature(this.addingFeatureData);
+      })
+    } 
+    if (shapeType == "polygon"){
+      
+    }
+  }
+
+  onActionEditor($event){
+    console.log($event)
+    if ($event.type == "submit") {
+      this.addFeature();
+    }
+    if ($event.type == "refresh") {
+      this.mapService.resetDraw();
+      this.onSelectLayerEditor(this.selectedLayerToEditor);
+    }
+    if ($event.type == "cancel") {
+      this.mapService.resetDraw();
+    }
+  }
+
+  onSubmitPopupEditor($event){
+    console.log($event)
+  }
+
   closeEditorWidget(){
     this.isShowEditorWidget = false;
   }
 
-  addFeature($event){
+  closePopupEditor($event){
 
+  }
+
+  addFeature(){
+    let obj = {
+      objectId: 1000,
+      name: "Chợ test add from map",
+      address: "42 PNT",
+      type: {
+        code: "CHO_A"
+      },
+      shape: {
+        type: "Point",
+        coordinates: this.addingFeatureData
+      },
+      status: 1,
+      district: {
+        code: "718"
+      },
+      area: 101,
+    }
+    console.log(obj);
+    //xử lý obj trước khi thêm mới
+    try {
+      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, obj).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   //#endregion
 }

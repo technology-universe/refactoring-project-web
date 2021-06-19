@@ -5,6 +5,8 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
+import { ToastrService } from 'ngx-toastr';
+import { ApiReturnModel } from '@shared/models/global.model';
 
 @Component({
   selector: 'editor-widget',
@@ -16,20 +18,25 @@ export class EditorWidgetComponent implements OnInit {
    **Component hiển thị đồng bộ**
    **giao diện của layerlist*****
    ******************************/ 
-   @Output() onAddFeature = new EventEmitter<object>();
+   @Output() onSelectLayer = new EventEmitter<object>();
    @Output() onClose = new EventEmitter<object>();
+   @Output() onAction = new EventEmitter<object>();
 
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
-   content: string = "";
+   isHiddenEditorWidget: boolean = true;
+
    searchKey: string = "";
-   isHiddenLayerList: boolean = true;
-   isCheckAll: boolean = false;
-   listLayers: LayerListModel[] = []
-   selectedLayers: string[] = [];
-   isCollapseDataLayer: boolean = false;
-   isCollapseZoningLayer: boolean = false;
-   
-   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService) { 
+   selectboxTitle: string = "search-widget-selectbox_title";
+   listLayers: LayerListModel[] = [];
+
+   selectedLayer: LayerListModel;
+   selectedLayerFields: any;
+
+   isAddingFeature: boolean = false;
+  addingData: any;
+
+   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
+    private toast:ToastrService) { 
    }
  
    ngOnInit(): void {
@@ -41,63 +48,47 @@ export class EditorWidgetComponent implements OnInit {
    }
  
    open(){
-     this.isHiddenLayerList = false;
+     this.isHiddenEditorWidget = false;
    }
  
    close(){
-     this.isHiddenLayerList = true;
+     this.isHiddenEditorWidget = true;
      this.onClose.emit();
    }
- 
-   initCheckbox(item){
-     return Basic.isArrayIncludesObject(this.selectedLayers, item)
-   }
- 
-   toggleAllLayer(data: LayerListModel[], isVisible: boolean){
-     this.selectedLayers = [];
-     for (let item of data){
-       if (isVisible){
-         this.selectedLayers.push(item.id);      
-       } else {
-         this.selectedLayers = Basic.removeObj(this.selectedLayers, item)
-       }
-     }
-     this.isCheckAll = isVisible;
-     this.onAddFeature.emit({
-       type: "all",
-       data: this.listLayers,
-       checked: isVisible
-     })
-   }
- 
-   toggleLayer(data: LayerListModel, isVisible: boolean){
-     if (isVisible){
-       this.selectedLayers.push(data.id);      
-     } else {
-       this.selectedLayers = Basic.removeData(this.selectedLayers, data.id)
-     }
-     this.onAddFeature.emit({
-       type: "single",
-       data: [data],
-       checked: isVisible
-     })
-     this.isCheckAll = this.isCheckAllLayer();
-   }
- 
-   isCheckAllLayer(){
-     let data = [] as string[];
-     for (let item of this.listLayers){
-       data.push(item.id)
-     }
-     return data.every(v => this.selectedLayers.includes(v));
-   }
- 
-   collapseDataLayer(){
-     this.isCollapseDataLayer = !this.isCollapseDataLayer;
-   }
- 
-   collapseZoningLayer(){
-     this.isCollapseZoningLayer = !this.isCollapseZoningLayer;
-   }
 
+   onSelectLayerForEditor($event){
+    this.selectedLayer = $event.data as LayerListModel;
+    this.onSelectLayer.emit(this.selectedLayer);
+    this.pubSubService.onSelectLayerPub(this.selectedLayer);
+  }
+
+  onAddingFeature(data){
+    this.isAddingFeature = true;
+    this.addingData = data;
+  }
+
+  submitAdd(){
+    this.onAction.emit({
+      type: "submit"
+    })
+  }
+
+  refreshAdd(){
+    this.isAddingFeature = false;
+    this.addingData = null;
+
+    this.onAction.emit({
+      type: "refresh"
+    })
+  }
+
+  cancelAdd(){
+    this.isAddingFeature = false;
+    this.addingData = null;
+    this.loadData(this.searchKey);
+    this.selectedLayer = null;
+    this.onAction.emit({
+      type: "cancel"
+    })
+  }
 }

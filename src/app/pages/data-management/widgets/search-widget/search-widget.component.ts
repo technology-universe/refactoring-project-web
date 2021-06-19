@@ -62,9 +62,9 @@ export class SearchWidgetComponent implements OnInit {
     this.selectedLayer = null;
   }
 
-  getLayerFields(id){
+  getLayerFields(layerCode, layerSubCode){
     try {
-      this.layerListService.getLayerFields(id).subscribe(rs => {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data;
@@ -102,8 +102,9 @@ export class SearchWidgetComponent implements OnInit {
   onSelectLayer(typeOfSearch, $event){
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
-    this.getLayerFields(this.selectedLayer.id);
-    this.pubSubService.onSelectSearchWidget(this.selectedLayer);
+    let subCode = this.selectedLayer.subCode ? this.selectedLayer.subCode : "";
+    this.getLayerFields(this.selectedLayer.code, subCode);
+    this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
   onKeyUpSearch($event){

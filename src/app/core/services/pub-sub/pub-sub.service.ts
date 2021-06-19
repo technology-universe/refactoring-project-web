@@ -41,10 +41,10 @@ export class PubSubService {
   }
 
   //search widget onSelect
-  public onSelectSearchWidgetSubject = new Subject<object>();
-  onSelectSearchWidgetSubjectEvent = this.onSelectSearchWidgetSubject.asObservable();
+  public onSelectLayerSubject = new Subject<object>();
+  onSelectLayerSubjectEvent = this.onSelectLayerSubject.asObservable();
 
-  onSelectSearchWidget(data: object){
-    this.onSelectSearchWidgetSubject.next(data);
+  onSelectLayerPub(data: object){
+    this.onSelectLayerSubject.next(data);
   }
 }

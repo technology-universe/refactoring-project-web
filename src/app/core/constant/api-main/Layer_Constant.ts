@@ -8,8 +8,9 @@ export const LayerConstant = {
     LAYER_IMPORT_DATA: '{layer_code}/importExcel',
     LAYER_EXPORT_DATA: '{layer_code}/exportExcel',
 
-    LAYER_GET_FIELDS: 'objField/{layer_id}', 
-    LAYER_UPDATE_FIELDS: 'objField/{layer_id}',
+    LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}', 
+    LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}', 
+    LAYER_UPDATE_FIELDS: 'objField/{field_id}',
 
     LAYER_LIST_GET_ALL: 'objClass',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',

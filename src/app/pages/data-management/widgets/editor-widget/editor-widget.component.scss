@@ -1,4 +1,4 @@
-.card.layer-list {
+.card.editor-widget {
     position: absolute;
     left: 0;
     z-index: 900;
@@ -22,30 +22,35 @@
         height: calc(100% - 100px);
         max-height: calc(100% - 100px);
         overflow: auto;
-        .group-layers{
-            padding: 0 .2rem;
-            margin-bottom: 1rem;
-            .title {
-                font-weight: 600;
-                font-size: .85rem;
-                margin-bottom: .5rem;
-                a {
-                    text-decoration: none;
-                    color: rgb(0, 56, 112);
-                }
-            }
-        }
         
-        .layer-list-content{
+        .text-note{
             font-size: .8rem;
             color: rgb(0, 56, 112);
         }
-        .layer-list-row {
-            margin-bottom: .5rem;
-            min-height: 30px;
-        }
-        .layer-list-row:hover{
-            background-color: azure;
-        }
+    }
+}
+
+.card.note-box {
+    border: 1px #ccc solid;
+    border-radius: 10px;
+    .content {
+        padding: .5rem;
+        font-size: .9rem;
+        color: rgb(0, 56, 112);
+    }
+    .card-footer {
+        padding: .5rem 0 .5rem 0!important;
+        height: unset!important;
+        border-radius: 0 0 10px 10px;
+    }
+}
+
+.btn.btn-grp{
+    width: 100%;
+    &:hover {
+        background-color: #eee;
+    }
+    i {
+        font-size: 1rem!important;
     }
 }

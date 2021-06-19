@@ -4,6 +4,7 @@
     "global_create": "Tạo mới",
     "global_submit": "Xác nhận",
     "global_cancel": "Hủy",
+    "global_refresh": "Thử lại",
     "global_close": "Đóng",
     "global_back": "Trở về",
     "global_name": "Tên",
@@ -542,6 +543,13 @@
     "popup-data-title": "Thông tin lớp",
     "popup-info-modal-title": "Thông tin mở rộng",
     "popup-info-modal-title_name": "Tên",
+    "popup-editor-create_title": "Thêm mới dữ liệu lớp",
+    "popup-editor-update_title": "Chỉnh sửa dữ liệu lớp",
+    "popup-editor-note_infor": "Vui lòng thao tác trên bản đồ để thêm mới dữ liệu cho lớp",
+    "popup-editor-note_infor_vn2000": "*Lưu ý: Hệ thống sử dụng tọa độ VN2000 lấy kinh tuyến gốc tại Bình Dương.",
+    "popup-editor-add_feature1": "Bạn đã thêm mới dữ liệu cho lớp ",
+    "popup-editor-add_feature2": " tại vị trí có tọa độ là ",
+
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
