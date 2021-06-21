@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ActivatedRoute } from '@angular/router';
@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { MapComponent } from '../map/map.component';
 
 @Component({
   selector: 'app-main',
@@ -13,6 +14,7 @@ import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  @ViewChild(MapComponent) _map;
   //url
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -25,21 +27,25 @@ export class MainComponent implements OnInit {
   la_page: number = 1;
   //data
   listLayers: LayerListModel[] = [];
+
   selectedLayerCode: string = "";
   selectedLayerSubCode: string = "";
   selectedLayerData: any = [];
   selectedLayerUrl: string = "";
-  layerAttributes: LayerFieldsModel[] = [];
 
+  selectedLayer: LayerListModel;
+  selectedLayerId: string = "";
+  layerAttributes: LayerFieldsModel[] = [];
 
   constructor(public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.ll_searchKey = data.searchKey ? data.searchKey : "";
-        this.selectedLayerCode = data.layerCode ? data.layerCode : "";
-        this.selectedLayerSubCode = data.layerSubCode ? data.layerSubCode : "";
         this.ll_page = data.page ? data.page : 1;
-        if (this.selectedLayerCode) this.la_getList(this.selectedLayerCode, this.selectedLayerSubCode);
+        this.selectedLayerId = data.layerId ? data.layerId : "";
+        if (this.selectedLayerId) {
+          this.ll_getDetail(this.selectedLayerId)
+        }
       })
     }
 
@@ -50,14 +56,11 @@ export class MainComponent implements OnInit {
   //#region Global Func
   changeUrl(){
     let data = [{
+      key: "layerId",
+      value: this.selectedLayerId
+    },{
       key: "searchKey",
       value: this.ll_searchKey
-    },{
-      key: "layerCode",
-      value: this.selectedLayerCode
-    },{
-      key: "layerSubCode",
-      value: this.selectedLayerSubCode
     },{
       key: "page",
       value: this.ll_page
@@ -67,13 +70,19 @@ export class MainComponent implements OnInit {
   }
 
   checkActiveLayerlist(layer: LayerListModel){
-    if (layer.subCode) {
-      if (this.selectedLayerCode == layer.code && this.selectedLayerSubCode == layer.subCode) return true;
-      else return false;
-    } else {
-      if (this.selectedLayerCode == layer.code) return true;
-      else return false;
-    }
+    if (this.selectedLayer) {
+      if (layer.subCode) {
+        if (this.selectedLayer.code == layer.code && this.selectedLayer.subCode == layer.subCode) return true;
+        else return false;
+      } else {
+        if (this.selectedLayer.code == layer.code) return true;
+        else return false;
+      }
+    } else return false;
+  }
+
+  publishData(layer: LayerListModel){
+    this._map.subscribe(layer);
   }
   //#endregion
 
@@ -97,13 +106,32 @@ export class MainComponent implements OnInit {
     this.changeUrl();
   }
 
+  ll_getDetail(id){
+    try {
+      this.layerListService.getListDetail(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.selectedLayer = result.data as LayerListModel;
+          this.publishData(this.selectedLayer);
+          this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   ll_onSelect(layer: LayerListModel){
-    this.selectedLayerCode = layer.code;
-    this.selectedLayerSubCode = layer.subCode;
-    this.selectedLayerUrl = layer.layerUrl;
+    this.selectedLayer = layer;
+    this.publishData(this.selectedLayer);
+    this.selectedLayerId = layer.id;
     this.la_page = 1;
     this.changeUrl();
-    this.la_getList(this.selectedLayerCode, this.selectedLayerSubCode);
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
   }
 
   ll_search($event){
@@ -116,6 +144,7 @@ export class MainComponent implements OnInit {
   ll_changePage($event) {
     this.ll_page = $event as number;
   }
+
   //#endregion
 
   //#region  layer attributes - la
@@ -125,9 +154,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerData = {
-            layerCode: this.selectedLayerCode,
-            layerSubCode: this.selectedLayerSubCode,
-            layerUrl: this.selectedLayerUrl,
+            layerId: this.selectedLayerId,
             data: result.data
           };
           this.layerAttributes = result.data as LayerFieldsModel[]

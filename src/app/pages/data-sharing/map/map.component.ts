@@ -2,10 +2,8 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges }
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Point, Polygon } from "@arcgis/core/geometry";
+import { LayerListModel } from '@shared/models/layerlist.model';
 import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
-import Graphic from '@arcgis/core/Graphic';
-import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 
@@ -25,6 +23,8 @@ export class MapComponent implements AfterViewInit {
   _layerCode: string;
   _data: any = [];
   _layerUrl: string = "";
+  _layerId: string = "";
+  _layerData: LayerListModel;
   _crs_BDG: any;
   _basemapImage: MapImageLayer;
 
@@ -59,21 +59,25 @@ export class MapComponent implements AfterViewInit {
     }
   }
 
-  ngOnChanges(changes: SimpleChanges) {     
-    this._data = changes.data.currentValue.data;
-    this._layerCode = changes.data.currentValue.layerCode;
-    this._layerUrl = changes.data.currentValue.layerUrl;
-    if (this._map) this.loadMapData()
-  }
+  // ngOnChanges(changes: SimpleChanges) {     
+  //   this._data = changes.data.currentValue.data;
+  //   this._layerId = changes.data.currentValue.layerId; 
+  //   console.log(this._layerId)
+  // }
 
   loadMapData(){
     if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
 
-    this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerUrl);
+    this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
 
     this._map.add(this.selectedFeatureLayer);
 
     // this.mapService.zoomToLayer(this.selectedFeatureLayer)
+  }
+
+  subscribe(data: LayerListModel){
+    this._layerData = data;
+    if (this._map) this.loadMapData();
   }
 
 }
