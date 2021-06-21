@@ -242,14 +242,13 @@ export class MainComponent implements AfterViewInit {
     console.log($event)
     this.selectedLayerToEditor = $event;
     let shapeType = this.selectedLayerToEditor.shapeType;
-    if (shapeType == "point"){
+    if (shapeType == "Point"){
       this.mapService.drawPoint((e)=> {
-        console.log(e); 
         this.addingFeatureData = e;
         this._editorWidget.onAddingFeature(this.addingFeatureData);
       })
     } 
-    if (shapeType == "polygon"){
+    if (shapeType == "Polygon"){
       
     }
   }
