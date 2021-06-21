@@ -265,6 +265,10 @@
     "data_sharing-sharing_attributes": "Thuộc tính chia sẻ",
     "data_sharing-attributes": "Thuộc tính",
     "data_sharing-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để xem các thuộc tính được chia sẻ",
+    "data_sharing-disabled_sharing_field_success": "Bỏ chia sẻ thuộc tính thành công",
+    "data_sharing-sharing_field_success": "Chia sẻ thuộc tính thành công",
+    "data_sharing-disabled_sharing_all_fields_success": "Bỏ chia sẻ tất cả thuộc tính thành công",
+    "data_sharing-sharing_all_fields_success": "Chia sẻ tất cả thuộc tính thành công",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",

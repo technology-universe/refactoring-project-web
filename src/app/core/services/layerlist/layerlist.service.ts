@@ -230,4 +230,17 @@ export class LayerListService {
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode).replace("{layer_subCode}", layerSubCode);
     return this.http.get(url, {headers: headers});
   }
+
+  updateSharingLayerField(id: string, allowShare: boolean){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let data = {
+      allowShare: allowShare ? 1 : 0
+    }
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
 }

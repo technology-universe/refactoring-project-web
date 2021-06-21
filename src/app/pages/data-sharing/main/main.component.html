@@ -44,7 +44,7 @@
                 </div>
                 <div class="card-footer" *ngIf="listLayers.length">
                     <ngb-pagination 
-                        [(page)]="ll_page" [pageSize]="pageSize" [collectionSize]="listLayers.length" 
+                        [(page)]="ll_page" (pageChange)="ll_changePage($event)" [pageSize]="pageSize" [collectionSize]="listLayers.length" 
                         [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
                         aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  ></ngb-pagination>
                 </div>
@@ -65,7 +65,7 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>{{'data_sharing-attributes' | translate}}</th>
-                                        <th class="text-center">{{'global_share' | translate}}</th>
+                                        <th class="text-center" style="width: 90px;">{{'global_share' | translate}}</th>
                                     </tr>
                                   </thead>
                                 <tbody *ngIf="layerAttributes.length > 0">
@@ -73,8 +73,8 @@
                                         <td ></td>   
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
-                                            [checked]="true" #la_all_attr 
-                                            (change)="la_onCheckAll(la_all_attr.checked)" name="layerAllAttributesCheckbox">
+                                            [checked]="la_checkShareAll()" #la_all 
+                                            (change)="la_onCheckAll(la_all.checked)" name="layerAllAttributesCheckbox">
                                         </td>                               
                                     </tr>
                                     <tr style="height: 45px!important;" *ngFor="let attr of layerAttributes | slice: (la_page-1) * pageSize : la_page * pageSize">
@@ -83,7 +83,7 @@
                                         </td>   
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
-                                            [checked]="true" #la_attr 
+                                            [checked]="la_checkAllowShare(attr.allowShare)" #la_attr 
                                             (change)="la_onCheck(attr, la_attr.checked)" name="layerAttributesCheckbox">
                                         </td>                               
                                     </tr>
