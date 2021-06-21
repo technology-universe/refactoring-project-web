@@ -67,7 +67,7 @@
                             <span>{{'permission-perm-obj' | translate}}</span>
                             <div class="group-right-items">
                                 <button class="btn btn-success" *ngIf="Perm_isShowSaveBtn" (click)="Perm_submitSaveChanges()" title="{{'global_submit-all-changes' | translate}}"><i class="mdi mdi-content-save-outline"></i></button>
-                                <button class="btn btn-primary" (click)="PO_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <!-- <button class="btn btn-primary" (click)="PO_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button> -->
                             </div>
                         </div> 
                         <div class="mb-2">
@@ -95,7 +95,6 @@
                                         </td>   
                                         <td class="middle-right">
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="PO_openUpdateModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('permission', perm.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>                                  
                                         <td class="text-center">
                                             <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 

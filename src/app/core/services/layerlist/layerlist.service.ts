@@ -201,13 +201,13 @@ export class LayerListService {
     return this.http.get(url, {headers: headers});
   }
 
-  getList(){
+  getList(searchKey:string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL);
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 

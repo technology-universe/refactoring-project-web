@@ -240,7 +240,7 @@ export class MainComponent implements AfterViewInit {
 
   onSelectLayerEditor($event){
     console.log($event)
-    this.selectedLayerToEditor = $event
+    this.selectedLayerToEditor = $event;
     let shapeType = this.selectedLayerToEditor.shapeType;
     if (shapeType == "point"){
       this.mapService.drawPoint((e)=> {

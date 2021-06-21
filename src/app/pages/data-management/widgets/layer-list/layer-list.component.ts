@@ -26,7 +26,7 @@ export class LayerListComponent implements OnInit {
   searchKey: string = "";
   isHiddenLayerList: boolean = true;
   isCheckAll: boolean = false;
-  listLayers: LayerListModel[] = []
+  listLayers: LayerListModel[] = [];
   selectedLayers: string[] = [];
   isCollapseDataLayer: boolean = false;
   isCollapseZoningLayer: boolean = false;
@@ -41,16 +41,16 @@ export class LayerListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadData(this.searchKey);
-    this._loadData();
+    this.loadData();
   }
 
-  _loadData(){
+  loadData(){
     try {
-      this.layerListService.getList().subscribe(rs => {
+      this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           console.log(result.data)
+          this.listLayers = result.data as LayerListModel[];
         } else {
           this.toast.error(result.message);
         }
@@ -60,10 +60,6 @@ export class LayerListComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-  }
-
-  loadData(searchKey){
-    this.listLayers = this.layerListService.getListLayers(searchKey);
   }
 
   open(){

@@ -55,7 +55,20 @@ export class SearchWidgetComponent implements OnInit {
   //#region Main Func
  
   loadData(){
-     this.listLayers = this.layerListService.getListLayers("");
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   changeTab($event){

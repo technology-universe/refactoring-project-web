@@ -115,7 +115,7 @@ export class Basic {
     public static returnPermissionId(arr, object){
         let id = "";
         arr.map(a => {
-            if (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return id = a.id;
+            if (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return id = a.id;
         })
         return id;
     }
@@ -123,11 +123,11 @@ export class Basic {
     public static replaceOrAddAfterCheckPermission(target_arr, object) {
         let isInclude =  false;
         isInclude = target_arr.some(a => {
-            return (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
+            return (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
         }); 
         if (isInclude) {
             target_arr = target_arr.map(a => {
-                if (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return object;
+                if (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return object;
                 else return a;
             })
         } else {

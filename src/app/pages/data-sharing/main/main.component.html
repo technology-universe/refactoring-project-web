@@ -23,9 +23,9 @@
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <tbody *ngIf="showingLayers.length > 0">
-                                    <tr *ngFor="let layer of showingLayers" 
-                                        [ngClass]="{ 'active-row' : selectedLayerCode === layer.code}" 
+                                <tbody *ngIf="listLayers.length > 0">
+                                    <tr *ngFor="let layer of listLayers | slice: (ll_page-1) * pageSize : ll_page * pageSize" 
+                                        [ngClass]="{ 'active-row' : checkActiveLayerlist(layer)}" 
                                         style="cursor: pointer;" 
                                         (click)="ll_onSelect(layer)">
                                         
@@ -36,18 +36,17 @@
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="showingLayers.length == 0">
+                            <div class="mt-2" *ngIf="listLayers.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="card-footer" *ngIf="allLayers.length">
+                <div class="card-footer" *ngIf="listLayers.length">
                     <ngb-pagination 
-                        [(page)]="ll_page" (pageChange)="ll_changePage($event)"
-                        [pageSize]="pageSize" [collectionSize]="allLayers.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                    </ngb-pagination> 
+                        [(page)]="ll_page" [pageSize]="pageSize" [collectionSize]="listLayers.length" 
+                        [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  ></ngb-pagination>
                 </div>
             </div>
         </div>
@@ -80,7 +79,7 @@
                                     </tr>
                                     <tr style="height: 45px!important;" *ngFor="let attr of layerAttributes | slice: (la_page-1) * pageSize : la_page * pageSize">
                                         <td >
-                                            {{'data-management-' + attr | translate}} 
+                                            {{attr.name}} 
                                         </td>   
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 

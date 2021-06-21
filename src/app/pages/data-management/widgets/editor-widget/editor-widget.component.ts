@@ -25,7 +25,6 @@ export class EditorWidgetComponent implements OnInit {
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
    isHiddenEditorWidget: boolean = true;
 
-   searchKey: string = "";
    selectboxTitle: string = "search-widget-selectbox_title";
    listLayers: LayerListModel[] = [];
 
@@ -40,11 +39,24 @@ export class EditorWidgetComponent implements OnInit {
    }
  
    ngOnInit(): void {
-     this.loadData(this.searchKey);
+     this.loadData();
    }
  
-   loadData(searchKey){
-     this.listLayers = this.layerListService.getListLayers(searchKey);
+   loadData(){
+     try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
    }
  
    open(){
@@ -85,7 +97,7 @@ export class EditorWidgetComponent implements OnInit {
   cancelAdd(){
     this.isAddingFeature = false;
     this.addingData = null;
-    this.loadData(this.searchKey);
+    this.loadData();
     this.selectedLayer = null;
     this.onAction.emit({
       type: "cancel"

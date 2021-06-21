@@ -1,11 +1,26 @@
 export class LayerListModel {
-    constructor() {
-    }
-    id: string
-    name: string
-    iconUrl: string
-    layerUrl: string
-    code: string
-    subCode: string
-    shapeType: string
+    ​​​code: string;
+    createdAt: string;
+    funcModuleCode: string;
+    hasPerm: number; ​​
+    hasShape: number;  ​​
+    iconUrl: string;  ​​
+    id: string;​​
+    layerUrl: string;  ​​
+    name: string; ​​
+    nameEn: string;  ​​
+    shapeType: string;  ​​
+    subCode: string;
+}
+
+export class LayerFieldsModel {
+    allowShare: number; ​​
+    ​​​code: string;
+    createdAt: string;
+    dataType: string;​​
+    id: string;​​
+    name: string; ​​
+    nameEn: string;  ​​
+    objClassCode: string;  ​​
+    objClassSubCode: string;
 }
