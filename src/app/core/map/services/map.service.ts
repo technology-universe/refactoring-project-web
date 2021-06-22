@@ -61,7 +61,7 @@ export class MapService {
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
       // config.assetsPath = "assets/";
-      config.assetsPath = './assets';
+      config.assetsPath = '/assets';
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,
@@ -202,10 +202,13 @@ export class MapService {
         view.hitTest(screenPoint)
           .then(function(response){
             if (response.results.length) {
+              //highlight feature
               var firstLayer = response.results[0];
               var geometry = firstLayer.graphic.geometry;
               this.highlightFeature(geometry);
+              //callback result
               var _graphic = response.results[0].graphic;
+              _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
               callback(_graphic.attributes) 
             } else {
               callback(null);

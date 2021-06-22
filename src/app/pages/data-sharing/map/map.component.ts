@@ -69,7 +69,7 @@ export class MapComponent implements AfterViewInit {
           if (data.data) {
             this.clickData = data.data;
             this.clickLayerName = data.objClass.code;
-            this._popup.open(this.clickLayerName, this.clickData);
+            this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
           }
         } else {
           this.toast.error(result.message);

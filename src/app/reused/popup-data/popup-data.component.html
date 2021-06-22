@@ -9,7 +9,8 @@
                 <div *ngFor="let item of _data | keyvalue">
                     <div *ngIf="checkNotShowingField(item.key)" class="row popup-row">
                         <div class="col-4 p-1">
-                            <b>{{'data-management-'.concat(item.key) | translate}}</b>:
+                            <!-- <b>{{'data-management-'.concat(item.key) | translate}}</b>: -->
+                            <b>{{translateDic(item.key)}}</b>:
                         </div>
                         <div class="col-8 p-1">
                             <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
