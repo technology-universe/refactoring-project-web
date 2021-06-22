@@ -18,6 +18,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 })
 export class Level3Component implements OnInit {
 
+    opSelect: any
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     listWard: WardModel[] = []
@@ -68,6 +69,7 @@ export class Level3Component implements OnInit {
             if (result.code === 0) {
                 this.listDistrict = result['data']
                 this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
+                this.opSelect = ""
             }
             else {
                 this.toast.error(result.message);
