@@ -8,10 +8,10 @@ import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.co
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
 import { PopupEditorComponent } from '@reused/popup-editor/popup-editor.component';
 import { Basic } from '@core/lib/basic';
-import { SelectedLayers, ClickResultModel } from '../shared/models/map.model';
+import { SelectedLayers } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerCodeModel, ClickResultModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'app-main',
@@ -42,14 +42,15 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
-  selectedLayersCode: string[] = [];
+  selectedLayersObjClass: LayerCodeModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
 
   selectedLayerToEditor: LayerListModel;
   addingFeatureData: any;
 
-  constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, private toast:ToastrService) {
+  constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
+    private toast:ToastrService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -85,14 +86,13 @@ export class MainComponent implements AfterViewInit {
 
   getClickData(e){
     try {
-      this.mapService.getDataOnMapClick(e.Id, this.selectedLayersCode).subscribe(rs => {
+      this.mapService.getDataOnMapClick(e.Id, this.selectedLayersObjClass).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
           if (data.data) {
             this.clickData = data.data;
-            console.log(this.clickData)
-            this.clickLayerName = data.objClassCode;
+            this.clickLayerName = data.objClass.code;
             this._popup.open(this.clickLayerName, this.clickData);
           }
         } else {
@@ -165,7 +165,7 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  setVisibleLayer(data){
+  setVisibleLayer(data: LayerListModel){
     let layer = this.mapService.initFeatureLayer(data.layerUrl);    
     if (!this.checkLayerVisible(data)){
       this._map.add(layer);
@@ -173,18 +173,23 @@ export class MainComponent implements AfterViewInit {
         layer: layer,
         id: data.id,
       })
-      this.selectedLayersCode.push(data.code);
+      this.selectedLayersObjClass.push({
+        code: data.code,
+        subCode:data.subCode
+      });
+      console.log(this.selectedLayersObjClass)
+
     }
   }
 
-  removeVisibleLayer(data){
+  removeVisibleLayer(data: LayerListModel){
     let layer;
     for (let item of this.selectedFeatureLayer) {
       if (item.id === data.id) layer = item.layer;
     }
     if (layer) this._map.remove(layer);
     this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
-    this.selectedLayersCode = Basic.removeData(this.selectedLayersCode, data.code)
+    this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data)
   }
 
   removeAllVisibleLayer(){
@@ -192,7 +197,7 @@ export class MainComponent implements AfterViewInit {
       this._map.remove(item.layer);
     }
     this.selectedFeatureLayer = [];
-    this.selectedLayersCode = [];
+    this.selectedLayersObjClass = [];
   }
 
   checkLayerVisible(data){
@@ -201,6 +206,14 @@ export class MainComponent implements AfterViewInit {
       if (item.id === data.id) isVisible = true;
     }
     return isVisible;
+  }
+
+  removeObj(array: LayerCodeModel[], obj: LayerListModel) {
+    if (obj.subCode) {
+      return array.filter(item => (item.code != obj.code && item.subCode != obj.subCode));
+    } else {
+      return array.filter(item => item.code != obj.code);
+    }
   }
   //#endregion
 

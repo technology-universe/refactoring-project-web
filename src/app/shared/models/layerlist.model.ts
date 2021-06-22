@@ -24,3 +24,13 @@ export class LayerFieldsModel {
     objClassCode: string;  ​​
     objClassSubCode: string;
 }
+
+export class LayerCodeModel {
+    ​​​code: string;
+    subCode: string;​​
+}
+
+export class ClickResultModel {
+    data: any;
+    objClass: LayerCodeModel;
+}

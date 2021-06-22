@@ -28,11 +28,6 @@ export class MainComponent implements OnInit {
   //data
   listLayers: LayerListModel[] = [];
 
-  selectedLayerCode: string = "";
-  selectedLayerSubCode: string = "";
-  selectedLayerData: any = [];
-  selectedLayerUrl: string = "";
-
   selectedLayer: LayerListModel;
   selectedLayerId: string = "";
   layerAttributes: LayerFieldsModel[] = [];
@@ -88,12 +83,12 @@ export class MainComponent implements OnInit {
 
   //#region layerlist
   ll_loadData(searchKey: string){
-    this.ll_searchKey = searchKey;
     try {
       this.layerListService.getList(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          console.log(this.listLayers)
         } else {
           this.toast.error(result.message);
         }
@@ -127,7 +122,8 @@ export class MainComponent implements OnInit {
 
   ll_onSelect(layer: LayerListModel){
     this.selectedLayer = layer;
-    this.publishData(this.selectedLayer);
+    console.log(layer)
+    this.publishData(this.selectedLayer); // pub - sub between Main & Map Component //
     this.selectedLayerId = layer.id;
     this.la_page = 1;
     this.changeUrl();
@@ -153,11 +149,7 @@ export class MainComponent implements OnInit {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.selectedLayerData = {
-            layerId: this.selectedLayerId,
-            data: result.data
-          };
-          this.layerAttributes = result.data as LayerFieldsModel[]
+          this.layerAttributes = result.data as LayerFieldsModel[];
         } else {
           this.toast.error(result.message);
         }
@@ -208,11 +200,11 @@ export class MainComponent implements OnInit {
           if (!isAll) {
             if (isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_field_success"));
             if (!isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_field_success"));
-            this.la_getList(this.selectedLayerCode, this.selectedLayerSubCode);
+            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
           } else {
             if (isLast && isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_all_fields_success"));
             if (isLast && !isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_all_fields_success"));
-            this.la_getList(this.selectedLayerCode, this.selectedLayerSubCode);
+            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
           }
         } else {
           this.toast.error(result.message);

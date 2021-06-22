@@ -34,7 +34,7 @@
                                         (click)="GP_onSelect(groupPerm)">
                                         
                                         <td style="height: 45px;">{{groupPerm.name}}</td>                                     
-                                        <td class="middle-right">
+                                        <td class="middle-right" style="width: 70px;">
                                             <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="GP_changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-danger"></span></button>
                                             <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="GP_changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-success"></span></button>
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="GP_openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>

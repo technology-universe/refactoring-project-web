@@ -89,10 +89,10 @@
                                     </tr>
                                 </tbody> 
                             </table>
-                            <div class="mt-2" *ngIf="!selectedLayerCode && layerAttributes.length == 0">
+                            <div class="mt-2" *ngIf="!selectedLayer && layerAttributes.length == 0">
                                 <i class="not-found-content">{{'data_sharing-notify_select_layer' | translate}}</i>
                             </div>
-                            <div class="mt-2" *ngIf="selectedLayerCode && layerAttributes.length == 0">
+                            <div class="mt-2" *ngIf="selectedLayer && layerAttributes.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                         </div> 

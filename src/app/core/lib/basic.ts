@@ -62,6 +62,10 @@ export class Basic {
         return array.filter(item => item.id != obj.id);
     }
 
+    public static removeObjByKey(array, obj, key) {
+        return array.filter(item => item[key] != obj[key]);
+    }
+
     public static pushData(array, data) {
         if (array.includes(data)) {
             return array;
