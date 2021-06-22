@@ -32,7 +32,8 @@ export class EditorWidgetComponent implements OnInit {
    selectedLayerFields: any;
 
    isAddingFeature: boolean = false;
-  addingData: any;
+   isContinueAdding: boolean = false;
+   addingData: any;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
@@ -103,4 +104,21 @@ export class EditorWidgetComponent implements OnInit {
       type: "cancel"
     })
   }
+
+  //#region continue adding after add success
+  onAddingSuccess(){
+    this.isContinueAdding = true;
+    this.isAddingFeature = false;
+  }
+
+  continueAdding(){
+    this.isContinueAdding = false;
+    this.refreshAdd();
+  }
+
+  cancelContinueAdding(){
+    this.isContinueAdding = false;
+    this.cancelAdd();
+  }
+  //#endregion
 }

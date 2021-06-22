@@ -555,12 +555,7 @@
     "popup-data-title": "Thông tin lớp",
     "popup-info-modal-title": "Thông tin mở rộng",
     "popup-info-modal-title_name": "Tên",
-    "popup-editor-create_title": "Thêm mới dữ liệu lớp",
-    "popup-editor-update_title": "Chỉnh sửa dữ liệu lớp",
-    "popup-editor-note_infor": "Vui lòng thao tác trên bản đồ để thêm mới dữ liệu cho lớp",
-    "popup-editor-note_infor_vn2000": "*Lưu ý: Hệ thống sử dụng tọa độ VN2000 lấy kinh tuyến gốc tại Bình Dương.",
-    "popup-editor-add_feature1": "Bạn đã thêm mới dữ liệu cho lớp ",
-    "popup-editor-add_feature2": " tại vị trí có tọa độ là ",
+    
 
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
@@ -570,6 +565,16 @@
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
     "search-widget-selectbox_title": "--- Chọn lớp dữ liệu ---",
+
+    "editor-widget-create_title": "Thêm mới dữ liệu lớp",
+    "editor-widget-create_success": "Tạo mới thành công dữ liệu cho lớp ",
+    "editor-widget-update_title": "Chỉnh sửa dữ liệu lớp",
+    "editor-widget-update_success": "Cập nhật thành công dữ liệu cho lớp ",
+    "editor-widget-note_infor": "Vui lòng thao tác trên bản đồ để thêm mới dữ liệu cho lớp",
+    "editor-widget-note_infor_vn2000": "*Lưu ý: Hệ thống sử dụng tọa độ VN2000 lấy kinh tuyến gốc tại Bình Dương.",
+    "editor-widget-add_feature1": "Bạn đã thêm mới dữ liệu cho lớp ",
+    "editor-widget-add_feature2": " tại vị trí có tọa độ là ",
+    "editor-widget-note_continue_adding": "Tiếp tục thêm mới dữ liệu cho lớp",
 
     "map-layer_list": "Danh sách lớp bản đồ",
     "map-search_widget": "Công cụ tìm kiếm",

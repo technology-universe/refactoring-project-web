@@ -1,7 +1,7 @@
 <div class="card popup-extend" [hidden]="isHiddenPopup">
     <div class="card-header">
         <p class="mb-0 pb-0"><b>{{'popup-info-modal-title' | translate}}</b></p> 
-        <span class="popup-subtitle">{{'data-management-'.concat(title) | translate}}</span>
+        <span class="popup-subtitle">{{title}}</span>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
     </div>
     <div class="card-body p-1">

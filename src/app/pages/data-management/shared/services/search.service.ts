@@ -15,28 +15,31 @@ export class SearchService {
     this.token = CacheAll.getCookie("token");
   }
 
-  public searchAll(layerCode: string, searchKey: string) {
+  public searchAll(layerCode: string, layerSubCode: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey);
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey);
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     return this.http.get(url, {headers: headers});
   }
   
-  public searchListPaging(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  public searchListPaging(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
                                         .replace("{layer_code}", layerCode)
                                         .replace("{page}", "" + page)
                                         .replace("{sort}", sort)
                                         .replace("{sortBy}", sortBy)
                                         .replace("{searchKey}", searchKey);    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+
     return this.http.get(url, {headers: headers});
   }
 }

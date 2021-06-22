@@ -126,7 +126,7 @@ export class SearchWidgetComponent implements OnInit {
 
   submitSearch(){
     try {
-      this.searchService.searchListPaging(this.selectedLayer.code, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
+      this.searchService.searchListPaging(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingResults = result.data.content;
@@ -144,7 +144,7 @@ export class SearchWidgetComponent implements OnInit {
 
   searchAll(){
     try {
-      this.searchService.searchAll(this.selectedLayer.code, this.searchKey).subscribe(rs => {
+      this.searchService.searchAll(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allResults = result.data;

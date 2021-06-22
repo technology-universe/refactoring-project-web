@@ -208,7 +208,7 @@ export class MapService {
               this.highlightFeature(geometry);
               //callback result
               var _graphic = response.results[0].graphic;
-              _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+              if(_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
               callback(_graphic.attributes) 
             } else {
               callback(null);
@@ -299,6 +299,10 @@ export class MapService {
       if (this._drawTool) this._drawTool.reset();
     }
 
+    public removeDrawObj(){
+      this.mapView.graphics.remove(this._drawGraphic);
+    }
+
     public drawPoint(callback){
       if (!this._drawTool) {
         this._drawTool = new Draw({
@@ -373,18 +377,19 @@ export class MapService {
         id: id,
         objClasses: layersCode
       }
-        console.log(data)
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA);
       return this.http.post(url, data, {headers: headers});
     }
 
-    public addFeatureToLayer(layerCode: string, data) {
+    public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
       const headers = new HttpHeaders({
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + this.token
       });
         
-      const url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode.toLowerCase());
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode.toLowerCase());
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      else url = url.replace("/{layer_subCode}", "");
       return this.http.post(url, data, {headers: headers});
     }
   //#endregion

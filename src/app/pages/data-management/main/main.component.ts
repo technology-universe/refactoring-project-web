@@ -11,7 +11,9 @@ import { Basic } from '@core/lib/basic';
 import { SelectedLayers } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerCodeModel, ClickResultModel } from '@shared/models/layerlist.model';
+import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 
 @Component({
   selector: 'app-main',
@@ -47,10 +49,11 @@ export class MainComponent implements AfterViewInit {
   clickLayerName: string = "";
 
   selectedLayerToEditor: LayerListModel;
+  selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
-    private toast:ToastrService) {
+    private toast:ToastrService, private translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -215,6 +218,12 @@ export class MainComponent implements AfterViewInit {
       return array.filter(item => item.code != obj.code);
     }
   }
+
+  returnFeatureLayer(layerId: string){
+    for (let item of this.selectedFeatureLayer){
+      if (item.id === layerId) return item.layer; 
+    }
+  }
   //#endregion
 
   //#region Search Widget
@@ -252,8 +261,13 @@ export class MainComponent implements AfterViewInit {
   }
 
   onSelectLayerEditor($event){
-    console.log($event)
     this.selectedLayerToEditor = $event;
+    this.toggleLayer({
+      type: "single",
+      checked: true,
+      data: [this.selectedLayerToEditor]
+    })
+    this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
     let shapeType = this.selectedLayerToEditor.shapeType;
     if (shapeType == "Point"){
       this.mapService.drawPoint((e)=> {
@@ -267,7 +281,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   onActionEditor($event){
-    console.log($event)
     if ($event.type == "submit") {
       this.addFeature();
     }
@@ -294,9 +307,9 @@ export class MainComponent implements AfterViewInit {
 
   addFeature(){
     let obj = {
-      objectId: 1000,
-      name: "Chợ test add from map",
-      address: "42 PNT",
+      objectId: 1007,
+      name: "Chợ test 7",
+      address: "1227 Phạm Ngọc Thạch Đại Lộ BD",
       type: {
         code: "CHO_A"
       },
@@ -313,10 +326,16 @@ export class MainComponent implements AfterViewInit {
     console.log(obj);
     //xử lý obj trước khi thêm mới
     try {
-      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, obj).subscribe(rs => {
+      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          
+          this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
+          // reload featurelayer
+          this.selectedFeatureLayerToEditor.refresh();
+          // remove draw obj
+          this.mapService.removeDrawObj();
+          // publish add success to Editor Widget
+          this.publishAddingSuccess(); 
         } else {
           this.toast.error(result.message);
         }
@@ -326,6 +345,10 @@ export class MainComponent implements AfterViewInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  publishAddingSuccess(){
+    this._editorWidget.onAddingSuccess();
   }
   //#endregion
 }

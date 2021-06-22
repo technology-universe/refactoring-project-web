@@ -9,8 +9,8 @@
                 <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox>
             </div>
             <div *ngIf="selectedLayer" class="text-note">
-                <p class="mb-2"><i>{{"popup-editor-note_infor" | translate}} {{selectedLayer.name}}</i></p>
-                <p class="warning-status ml-0">{{"popup-editor-note_infor_vn2000" | translate}}</p>
+                <p class="mb-2"><i>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</i></p>
+                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
             </div>
             <div *ngIf="isAddingFeature" class="card note-box">
                 <div class="card-body content">
@@ -21,9 +21,9 @@
                         </div>
                     </div>
                     <div class="mt-4 mb-4">
-                        {{"popup-editor-add_feature1" | translate}} 
+                        {{"editor-widget-add_feature1" | translate}} 
                         <b>{{selectedLayer.name}}</b>
-                        {{"popup-editor-add_feature2" | translate}}
+                        {{"editor-widget-add_feature2" | translate}}
                         <b>[{{addingData}}]</b>
                     </div>
                 </div>
@@ -38,6 +38,20 @@
                         <div class="flex-fill">
                             <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
                         </div>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="selectedLayer && isContinueAdding" class="card note-box">
+                <div class="card-body content">
+                    <div class="mt-4 mb-4">
+                        {{"editor-widget-note_continue_adding" | translate}} 
+                        <b>{{selectedLayer.name}}</b>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <div class="text-center">
+                        <button class="btn btn-success" (click)="continueAdding()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i> Tiếp tục</button>
+                        <button class="btn btn-danger" (click)="cancelContinueAdding()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel"></i> {{'global_cancel' | translate}}</button>
                     </div>
                 </div>
             </div>

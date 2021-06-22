@@ -23,7 +23,7 @@
                                                 <span>{{'global_true' | translate}}</span>
                                             </div>
                                             <div class="col-2 pr-3 text-right">
-                                                <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(item.key, item.value)"><i class="mdi mdi-dots-vertical"></i></button>
+                                                <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(translateDic(item.key), item.value)"><i class="mdi mdi-dots-vertical"></i></button>
                                             </div>
                                         </div>
                                         <div *ngIf="!item.value[0]" class="row w-100">

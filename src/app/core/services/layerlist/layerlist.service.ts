@@ -19,16 +19,6 @@ export class LayerListService {
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
- 
-  getLayerAttributes(layerCode: string) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_code}", layerCode).replace("{searchKey}", "");
-    return this.http.get(url, {headers: headers});
-  }
 
   getList(searchKey:string){
     const headers = new HttpHeaders({
