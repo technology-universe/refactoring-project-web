@@ -66,6 +66,7 @@ export class EditorWidgetComponent implements OnInit {
  
    close(){
      this.isHiddenEditorWidget = true;
+     this.cancelAdd();
      this.onClose.emit();
    }
 

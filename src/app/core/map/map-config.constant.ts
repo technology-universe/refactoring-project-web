@@ -13,6 +13,10 @@ export const MapDefaultConfig = {
         url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
         fields: ["*"]
     },
+    assetsPath: {
+        dev: "/assets",
+        prod: "assets/"
+    },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
@@ -40,10 +44,10 @@ export const MapDefaultConfig = {
             type: "simple-marker",  
             style: "square",
             color: [0,0,0,0],
-            size: "20px",
+            size: "26px",
             outline: { 
               color: "#39e0fa",
-              width: 2
+              width: 1.5
             }
         },
         polygon: {

@@ -61,7 +61,7 @@ export class MapService {
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
       // config.assetsPath = "assets/";
-      config.assetsPath = '/assets';
+      config.assetsPath = MapDefaultConfig.assetsPath.dev;
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,

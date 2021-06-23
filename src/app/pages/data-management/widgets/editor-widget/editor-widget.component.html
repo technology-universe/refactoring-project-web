@@ -11,6 +11,9 @@
             <div *ngIf="selectedLayer" class="text-note">
                 <p class="mb-2"><i>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</i></p>
                 <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
+                <div class="text-right"> 
+                    <button class="btn btn-light" (click)="cancelAdd()"><i class="mdi mdi-close"></i> {{"editor-widget-cancel_add" | translate}}</button>
+                </div>
             </div>
             <div *ngIf="isAddingFeature" class="card note-box">
                 <div class="card-body content">
