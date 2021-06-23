@@ -4,7 +4,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -24,7 +24,7 @@ export class PopupEditorComponent implements OnInit {
   _layerData: LayerListModel;
 
   isCreatePopup: boolean = false;
-  layerFields: any;
+  layerFields: LayerFieldsModel[] = [];
    
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
@@ -34,6 +34,7 @@ export class PopupEditorComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
+  defaultTypes = ["string", "double", "int"];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
@@ -42,12 +43,12 @@ export class PopupEditorComponent implements OnInit {
   ngOnInit(): void {
   }
  
-  open(title: string, layerData: LayerListModel, data: object){
+  open(layerData: LayerListModel, data?: object){
     this.isHiddenPopup = false;
     if (data) this.isCreatePopup = false;
     else this.isCreatePopup = true;
     this._layerData = layerData;
-    this._title = "" + title;
+    this._title = this._layerData.name;
     this._data = data;
     this.getLayerFields(this._layerData.code, this._layerData.subCode)
   }
@@ -69,8 +70,8 @@ export class PopupEditorComponent implements OnInit {
   //    this.popupExtend.open(title, data);
   //  }
  
-  checkNotShowingField(field){
-    let notShowingFields = ["objectId", "id", "shape", "status", "statusUpdAt"];
+  checkNotShowingField(field: string){
+    let notShowingFields = ["Id", "CreatedAt", "StatusUpdAt","UpdatedAt"];
     if (notShowingFields.includes(field)) return false;
     else return true;
   }
@@ -80,7 +81,7 @@ export class PopupEditorComponent implements OnInit {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.layerFields = result.data;
+          this.layerFields = result.data as LayerFieldsModel[];
           console.log(this.layerFields)
         } else {
           this.toast.error(result.message);

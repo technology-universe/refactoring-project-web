@@ -284,7 +284,8 @@ export class MainComponent implements AfterViewInit {
   onActionEditor($event){
     if ($event.type == "submit") {
       this.addingFeatureData = $event.data;
-      this.addFeature();
+      //this.addFeature();
+      this.openPopupCreate(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
       this.mapService.resetDraw();
@@ -373,6 +374,12 @@ export class MainComponent implements AfterViewInit {
 
   publishAddingSuccess(){
     this._editorWidget.onAddingSuccess();
+  }
+  //#endregion
+
+  //#region Popup Create
+  openPopupCreate(layer){
+    this._popupEditor.open(layer);
   }
   //#endregion
 }

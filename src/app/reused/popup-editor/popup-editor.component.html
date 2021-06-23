@@ -6,34 +6,17 @@
     </div>
     <div class="card-body pr-0">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div *ngIf="_data" class="popup-content">
-                <div *ngFor="let item of _data | keyvalue">
-                    <div *ngIf="checkNotShowingField(item.key)" class="row popup-row">
+            <div *ngIf="layerFields" class="popup-content">
+                <div *ngFor="let item of layerFields">
+                    <!-- <div *ngIf="checkNotShowingField(item.​​​code)" class="row popup-row"> -->
+                    <div class="row popup-row">
                         <div class="col-4 p-1">
-                            <b>{{'data-management-'.concat(item.key) | translate}}</b>:
+                            <b>{{item.name}}</b>:
                         </div>
                         <div class="col-8 p-1">
-                            <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
-                            <ng-template #valueNotNull>
-                                <span *ngIf="checkType(item.value) == 'object' && item.value.name; else showArray" class="popup-content-value">{{item.value.name}}</span>
-                                <ng-template #showArray>
-                                    <div *ngIf="checkType(item.value) == 'object' && item.value.length > 0; else showValueOnly" class="popup-content-value">
-                                        <div *ngIf="item.value[0]" class="row w-100">
-                                            <div class="col-10">
-                                                <span>{{'global_true' | translate}}</span>
-                                            </div>
-                                        </div>
-                                        <div *ngIf="!item.value[0]" class="row w-100">
-                                            <div class="col-10">
-                                                <span>{{'global_false' | translate}}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <ng-template #showValueOnly>
-                                        <span class="popup-content-value">{{item.value}}</span>
-                                    </ng-template>
-                                </ng-template>
-                            </ng-template>
+                            <input *ngIf="item.dataType == 'string'" type="text" class="form-control mb-2">
+                            <input *ngIf="item.dataType == 'double' || item.dataType == 'int'" type="number" class="form-control mb-2">
+                            <input *ngIf="!defaultTypes.includes(item.dataType)" type="text" class="form-control mb-2">
                         </div>
                     </div> 
                 </div>

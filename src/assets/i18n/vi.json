@@ -561,8 +561,9 @@
     "popup-data-title": "Thông tin lớp",
     "popup-info-modal-title": "Thông tin mở rộng",
     "popup-info-modal-title_name": "Tên",
-    
 
+    "popup-editor-create_title": "Thêm mới thông tin lớp",
+    "popup-editor-update_title": "Cập nhật thông tin lớp",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
