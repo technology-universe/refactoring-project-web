@@ -88,7 +88,6 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          console.log(this.listLayers)
         } else {
           this.toast.error(result.message);
         }
@@ -122,7 +121,6 @@ export class MainComponent implements OnInit {
 
   ll_onSelect(layer: LayerListModel){
     this.selectedLayer = layer;
-    console.log(layer)
     this.publishData(this.selectedLayer); // pub - sub between Main & Map Component //
     this.selectedLayerId = layer.id;
     this.la_page = 1;

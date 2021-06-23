@@ -180,8 +180,6 @@ export class MainComponent implements AfterViewInit {
         code: data.code,
         subCode:data.subCode
       });
-      console.log(this.selectedLayersObjClass)
-
     }
   }
 

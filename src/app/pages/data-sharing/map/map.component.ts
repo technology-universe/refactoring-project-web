@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -87,12 +87,6 @@ export class MapComponent implements AfterViewInit {
       this.mapService.mapView.destroy();
     }
   }
-
-  // ngOnChanges(changes: SimpleChanges) {     
-  //   this._data = changes.data.currentValue.data;
-  //   this._layerId = changes.data.currentValue.layerId; 
-  //   console.log(this._layerId)
-  // }
 
   loadMapData(){
     if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);

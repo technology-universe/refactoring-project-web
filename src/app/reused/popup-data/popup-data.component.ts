@@ -22,6 +22,7 @@ export class PopupDataComponent implements OnInit {
   _data: object = {};
   _title: string = "";
   _dic: LayerFieldsModel[] = [];
+  _sortDic: LayerFieldsModel[] = [];
   _layerCode: string = "";
   _layerSubCode: string = "";
   @Output() onClose = new EventEmitter<object>();
@@ -37,7 +38,6 @@ export class PopupDataComponent implements OnInit {
 
   ngOnInit(): void {
     this.initDic();
-    console.log(this._dic);
   }
 
   initDic(){
@@ -64,14 +64,28 @@ export class PopupDataComponent implements OnInit {
 
   translateDic(key) {
     let name = "";
-    for (let item of this._dic){
-      if (item.code.toLowerCase() === key.toLowerCase() && item.objClassCode === this._layerCode && item.objClassSubCode === this._layerSubCode) {
+    for (let item of this._sortDic){ 
+      if (item.code.toLowerCase() === key.toLowerCase()) {
         name = item.name;
-        break;
       }
     }
-    if (name == "") return key;
-    else return name
+    if (name == "") name = key;
+    return name;
+  }
+
+  sortDic(){
+    this._sortDic = [] as LayerFieldsModel[];
+    for (let item of this._dic){
+      if (this._layerSubCode) {
+        if (item.objClassCode === this._layerCode && item.objClassSubCode === this._layerSubCode) {
+          this._sortDic.push(item);
+        }
+      } else {
+        if (item.objClassCode === this._layerCode) {
+          this._sortDic.push(item);
+        }
+      }
+    }
   }
 
   open(title: string, data: object, code: string, subCode: string){
@@ -80,6 +94,7 @@ export class PopupDataComponent implements OnInit {
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
+    this.sortDic();
   }
 
   close(){

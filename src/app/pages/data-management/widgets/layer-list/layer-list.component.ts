@@ -49,7 +49,6 @@ export class LayerListComponent implements OnInit {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
           this.listLayers = result.data as LayerListModel[];
         } else {
           this.toast.error(result.message);
