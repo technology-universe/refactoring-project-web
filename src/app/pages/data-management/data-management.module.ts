@@ -18,6 +18,7 @@ import { AddOnWidgetComponent } from './widgets/add-on-widget/add-on-widget.comp
 import { LayerListComponent } from './widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from './widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from './widgets/editor-widget/editor-widget.component';
+import { FillCoordinatesInputComponent } from './reused/fill-coordinates-input/fill-coordinates-input.component';
 @NgModule({
   declarations: [
     MainComponent,
@@ -32,7 +33,8 @@ import { EditorWidgetComponent } from './widgets/editor-widget/editor-widget.com
     AddOnWidgetComponent, 
     LayerListComponent, 
     SearchWidgetComponent, 
-    EditorWidgetComponent
+    EditorWidgetComponent, 
+    FillCoordinatesInputComponent
   ],
   imports: [
     CommonModule,

@@ -327,6 +327,36 @@ export class MapService {
       }.bind(this));
     }
 
+    public drawPolygon(callback){
+      if (!this._drawTool) {
+        this._drawTool = new Draw({
+          view: this.mapView
+        });
+      }
+
+      let action = this._drawTool.create("polygon", {mode: "hybrid"});
+
+      action.on("vertex-add", (e) => {
+        this.createPolygonGraphic(e.vertices)
+      });
+
+      //Vertex removal event
+      action.on("vertex-remove", (e) => {
+        this.createPolygonGraphic(e.vertices)
+      });
+
+      action.on('cursor-update', (e) => {
+        this.createPolygonGraphic(e.vertices);
+      });
+
+      action.on("draw-complete", function (e) {
+        let spatialRef = this.spatialReferenceVn2000BDG();
+        this.transformProjectionPolygon(e.vertices, this.mapView.spatialReference, spatialRef, (e) => {
+          callback(e)
+        })
+      }.bind(this));
+    }
+
     createPointGraphic(coordinates): any {
       this.mapView.graphics.remove(this._drawGraphic);
       const point = {
@@ -351,6 +381,33 @@ export class MapService {
       return  this._drawGraphic.geometry
     }
 
+    createPolygonGraphic(event): any {
+      this.mapView.graphics.remove(this._drawGraphic);
+
+      var vertices = event;
+      const simpleMarkerSymbol = {
+        type: "simple-fill",
+        size: "3px",
+        color: [196, 229, 255, 0.30],
+        outline: {
+          color: [0, 143, 255],
+          width: 1
+        }
+      }
+      this._drawGraphic = new Graphic({
+        geometry: new Polygon({
+          hasZ: false,
+          hasM: false,
+          rings: [vertices],
+          spatialReference: this.mapView.spatialReference
+        }),
+        symbol: simpleMarkerSymbol
+      });
+
+      this.mapView.graphics.add(this._drawGraphic);
+      return  this._drawGraphic.geometry
+    }
+
     transformProjectionPoint(coord, fromProj, toProj, callback){
       var point = new Point({
         longitude: coord[0],
@@ -361,6 +418,21 @@ export class MapService {
       projection.load().then(function() {
         let coordinates = projection.project(point, toProj);
         callback([coordinates['x'], coordinates['y']]);
+      }.bind(this))
+    }
+
+    transformProjectionPolygon(coord, fromProj, toProj, callback){
+      let polygon = new Polygon({
+        hasZ: false,
+        hasM: false,
+        rings: coord,
+        spatialReference: fromProj
+      });
+      let polygonWgs84 = webMercatorUtils.webMercatorToGeographic(polygon) as Polygon;
+
+      projection.load().then(function() {
+        let coordinates = projection.project(polygonWgs84, toProj) as Polygon;
+        callback(coordinates.rings[0]);
       }.bind(this))
     }
     //#endregion

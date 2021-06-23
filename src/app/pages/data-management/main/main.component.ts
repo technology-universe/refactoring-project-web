@@ -274,12 +274,16 @@ export class MainComponent implements AfterViewInit {
       })
     } 
     if (shapeType == "Polygon"){
-      
+      this.mapService.drawPolygon((e)=> {
+        this.addingFeatureData = [e];
+        this._editorWidget.onAddingFeature(this.addingFeatureData);
+      })
     }
   }
 
   onActionEditor($event){
     if ($event.type == "submit") {
+      this.addingFeatureData = $event.data;
       this.addFeature();
     }
     if ($event.type == "refresh") {
@@ -304,23 +308,45 @@ export class MainComponent implements AfterViewInit {
   }
 
   addFeature(){
-    let obj = {
-      objectId: 1007,
-      name: "Chợ test 7",
-      address: "1227 Phạm Ngọc Thạch Đại Lộ BD",
-      type: {
-        code: "CHO_A"
-      },
-      shape: {
-        type: "Point",
-        coordinates: this.addingFeatureData
-      },
-      status: 1,
-      district: {
-        code: "718"
-      },
-      area: 101,
-    }
+    this.mapService.resetDraw();
+    let obj
+    if (this.selectedLayerToEditor.shapeType === "Point") {
+       obj = {
+        objectId: 1010,
+        name: "Chợ test 10",
+        address: "1230 Phạm Ngọc Thạch Đại Lộ BD",
+        type: {
+          code: "CHO_A"
+        },
+        shape: {
+          type: "Point",
+          coordinates: this.addingFeatureData
+        },
+        status: 1,
+        district: {
+          code: "718"
+        },
+        area: 101,
+      }
+    } 
+    if (this.selectedLayerToEditor.shapeType === "Polygon") {
+      obj = {
+       objectId: 1000,
+       code: "KCN00100",
+       name: "KCN Test",
+       address: "1227 ĐLBD",
+       shape: {
+         type: "Polygon",
+         coordinates: this.addingFeatureData
+       },
+       humanResources: "Đa dạng",
+       investAttractSectors: "Logistics",
+       areaIndLand: 101,
+       areaIndLandComplInfra: 95,
+       areaLandLeased: 95,
+       landRentPrice: 1500000000
+     }
+    } 
     console.log(obj);
     //xử lý obj trước khi thêm mới
     try {

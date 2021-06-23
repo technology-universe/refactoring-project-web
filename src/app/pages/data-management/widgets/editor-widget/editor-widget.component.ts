@@ -33,6 +33,7 @@ export class EditorWidgetComponent implements OnInit {
 
    isAddingFeature: boolean = false;
    isContinueAdding: boolean = false;
+   isFillInput: boolean = false;
    addingData: any;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
@@ -82,7 +83,9 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   submitAdd(){
+    this.isFillInput = false;
     this.onAction.emit({
+      data: this.addingData,
       type: "submit"
     })
   }
@@ -120,6 +123,21 @@ export class EditorWidgetComponent implements OnInit {
   cancelContinueAdding(){
     this.isContinueAdding = false;
     this.cancelAdd();
+  }
+  //#endregion
+
+  //#region filling coordinates to add
+  submitFillingCoordinates(coord){
+    let data = [parseFloat(coord.longitude), parseFloat(coord.latitude)];
+    this.onAddingFeature(data)
+  }
+
+  onFillInput(){
+    this.isFillInput = true;
+  }
+
+  hideFillInput(){
+    this.isFillInput = false;
   }
   //#endregion
 }

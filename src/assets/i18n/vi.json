@@ -53,6 +53,8 @@
     "global_create_min": "Thêm",
     "global_delete_min": "Xóa",
     "global_share": "Chia sẻ",
+    "global_longitude": "Kinh độ",
+    "global_latitude": "Vĩ độ",
     "global_view-detail": "Xem chi tiết",
     "global_func-improving": "*Tính năng đang phát triển",
 
@@ -384,6 +386,10 @@
     "validate-handling-time_invalid": "Thời gian xử lý không hợp lệ (Gợi ý: Định dạng số)",
     "validate-exp-warning-time_require": "Vui lòng nhập vào Thời gian cảnh báo sắp trễ hạn",
     "validate-exp-warning-time_invalid": "Thời gian cảnh báo sắp trễ hạn không hợp lệ (Gợi ý: Định dạng số)",
+    "validate-longitude_require": "Vui lòng nhập vào Kinh độ",
+    "validate-longitude_invalid": "Kinh độ không hợp lệ (Gợi ý: Định dạng số)",
+    "validate-latitude_require": "Vui lòng nhập vào Vĩ độ",
+    "validate-latitude_invalid": "Vĩ độ không hợp lệ (Gợi ý: Định dạng số)",
 
     "error_404-title": "404 - Không tìm thấy trang",
     "error_404-desc": "Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không có sẵn.",
@@ -576,6 +582,8 @@
     "editor-widget-add_feature2": " tại vị trí có tọa độ là ",
     "editor-widget-note_continue_adding": "Tiếp tục thêm mới dữ liệu cho lớp",
     "editor-widget-cancel_add": "Hủy thao tác",
+    "editor-widget-fill_input": "Nhập tọa độ",
+    "editor-widget-cancel_fill_input": "Hủy nhập tọa độ",
 
     "map-layer_list": "Danh sách lớp bản đồ",
     "map-search_widget": "Công cụ tìm kiếm",
