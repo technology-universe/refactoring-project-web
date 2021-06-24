@@ -44,7 +44,8 @@
                 "output": "/assets/"
               },
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              "src/assets/esri/geometry/support/pe-wasm.wasm"
             ],
             "styles": [
               "src/styles.scss",
