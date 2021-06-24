@@ -1,4 +1,6 @@
 import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
+import { MapService } from '@core/map/services/map.service';
+import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
@@ -8,6 +10,7 @@ import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { CacheAll } from '@app/core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'popup-data',
@@ -26,20 +29,28 @@ export class PopupDataComponent implements OnInit {
   _layerCode: string = "";
   _layerSubCode: string = "";
   @Output() onClose = new EventEmitter<object>();
+  @Output() onDeleteFeature = new EventEmitter<object>();
 
   @ViewChild(PopupExtendComponent) popupExtend;
+   //delete modal
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  title: string;
+  subTitle: string;
+  modalType: string;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsDictionaryService) { 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsDictionaryService, 
+    private mapService: MapService, private toast: ToastrService) { 
   }
 
   ngOnInit(): void {
     this.initDic();
   }
 
+  //#region Dictionary for Popup Key
   initDic(){
     this.fieldsDicService.initDictionary();
     this._dic = this.fieldsDicService.dictionary;
@@ -87,6 +98,7 @@ export class PopupDataComponent implements OnInit {
       }
     }
   }
+  //#endregion
 
   open(title: string, data: object, code: string, subCode: string){
     this.isHiddenPopup = false;
@@ -115,6 +127,38 @@ export class PopupDataComponent implements OnInit {
     let notShowingFields = ["objectId", "id", "shape", "status", "statusUpdAt"];
     if (notShowingFields.includes(field)) return false;
     else return true;
+  }
+
+  openDeleteModal(){
+    this.title = "popup-info-modal-confirm_delete_title";
+    this.subTitle = "popup-info-modal-confirm_delete_subtitle";
+    this.modalType = "delete";
+    this.deleteModal.open(this._data);
+  }
+
+  deleteFeature($event){
+    try {
+      this.mapService.deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
+          // remove modal and popup
+          this.deleteModal.close();
+          this.close();
+          // publish add success to Main Component
+          this.onDeleteFeature.emit({
+            code: this._layerCode,
+            subCode: this._layerSubCode
+          })
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }    
   }
 }
 

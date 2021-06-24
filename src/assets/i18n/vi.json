@@ -558,12 +558,15 @@
     "data-management-totalAreaLand": "Tổng diện tích đất",
     "data-management-": "",
 
-    "popup-data-title": "Thông tin lớp",
+    "popup-data-title": "Thông tin",
     "popup-info-modal-title": "Thông tin mở rộng",
     "popup-info-modal-title_name": "Tên",
+    "popup-info-modal-confirm_delete_title": "Chắc chắn xóa dữ liệu",
+    "popup-info-modal-confirm_delete_subtitle": "Dữ liệu bị xóa sẽ không thể phục hồi lại được.",
+    "popup-info-modal-delete_success": "Xóa dữ liệu thành công",
 
-    "popup-editor-create_title": "Thêm mới thông tin lớp",
-    "popup-editor-update_title": "Cập nhật thông tin lớp",
+    "popup-editor-create_title": "Thêm mới dữ liệu",
+    "popup-editor-update_title": "Cập nhật dữ liệu",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",

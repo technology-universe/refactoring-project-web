@@ -44,7 +44,9 @@
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">
+        <button type="button" class="btn btn-danger" (click)="openDeleteModal()"><i class="mdi mdi-delete"></i> {{'global_delete' | translate}}</button>
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>
 <popup-extend></popup-extend>
+<confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

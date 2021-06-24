@@ -128,9 +128,15 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  closePopupData(){
-    this.mapService.removeHighlightFeature();
+  refreshFeatureLayer(code: string, subCode: string) {
+    let featureLayer;
+    for (let fl of this.selectedFeatureLayer) {
+      if (!subCode && fl.code === code) featureLayer = fl.layer;
+      if (subCode && fl.code === code && fl.subCode === subCode) featureLayer = fl.layer;
+    }
+    if (featureLayer) featureLayer.refresh();
   }
+
   //#endregion
   
   //#region Layerlist
@@ -175,6 +181,8 @@ export class MainComponent implements AfterViewInit {
       this.selectedFeatureLayer.push({
         layer: layer,
         id: data.id,
+        code: data.code,
+        subCode: data.subCode
       })
       this.selectedLayersObjClass.push({
         code: data.code,
@@ -350,6 +358,16 @@ export class MainComponent implements AfterViewInit {
 
   onSubmitPopupCreate($event){
     this.addFeature($event);
+  }
+  //#endregion
+
+  //#region Popup Data
+  closePopupData(){
+    this.mapService.removeHighlightFeature();
+  }
+
+  deleteFeature($event){
+    this.refreshFeatureLayer($event.code, $event.subCode)
   }
   //#endregion
 }
