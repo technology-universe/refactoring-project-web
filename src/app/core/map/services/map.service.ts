@@ -62,6 +62,7 @@ export class MapService {
       // IMPORTANT: the directory path may be different between your product app and your dev app
       // config.assetsPath = "assets/";
       config.assetsPath = MapDefaultConfig.assetsPath.prod;
+      config.apiKey = "AAPKdc52955c949f4c8885710312dca2cb563fzbfH0FPVmn7I6IRv1ASDv2wdLC6HuL7HfS5OUm6uQW8cEjcL6ZxsmxjkG70gMG";
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,
