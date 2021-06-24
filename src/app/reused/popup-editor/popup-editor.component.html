@@ -7,16 +7,15 @@
     <div class="card-body pr-0">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div *ngIf="layerFields" class="popup-content">
-                <div *ngFor="let item of layerFields">
-                    <!-- <div *ngIf="checkNotShowingField(item.​​​code)" class="row popup-row"> -->
+                <div *ngFor="let item of _returnData | keyvalue">
                     <div class="row popup-row">
                         <div class="col-4 p-1">
-                            <b>{{item.name}}</b>:
+                            <b>{{item.value.name}}</b>:
                         </div>
                         <div class="col-8 p-1">
-                            <input *ngIf="item.dataType == 'string'" type="text" class="form-control mb-2">
-                            <input *ngIf="item.dataType == 'double' || item.dataType == 'int'" type="number" class="form-control mb-2">
-                            <input *ngIf="!defaultTypes.includes(item.dataType)" type="text" class="form-control mb-2">
+                            <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                            <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                            <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2">
                         </div>
                     </div> 
                 </div>

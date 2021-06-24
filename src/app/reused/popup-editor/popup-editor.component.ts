@@ -22,6 +22,7 @@ export class PopupEditorComponent implements OnInit {
   _data: object = {};
   _title: string = "";
   _layerData: LayerListModel;
+  _returnData: object = {};
 
   isCreatePopup: boolean = false;
   layerFields: LayerFieldsModel[] = [];
@@ -59,7 +60,8 @@ export class PopupEditorComponent implements OnInit {
   }
 
   submit(){
-    this.onSubmit.emit();
+    console.log(this._returnData);
+    this.onSubmit.emit(this._returnData);
   }
  
   checkType(value){
@@ -70,7 +72,7 @@ export class PopupEditorComponent implements OnInit {
   //    this.popupExtend.open(title, data);
   //  }
  
-  checkNotShowingField(field: string){
+  checkNotShowingFields(field: string){
     let notShowingFields = ["Id", "CreatedAt", "StatusUpdAt","UpdatedAt"];
     if (notShowingFields.includes(field)) return false;
     else return true;
@@ -82,7 +84,7 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
+          this.filterNotInputFields();
         } else {
           this.toast.error(result.message);
         }
@@ -91,6 +93,36 @@ export class PopupEditorComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+
+  filterNotInputFields() {
+    this._returnData = {
+      ObjectId: {
+        type: "int",
+        name: "Object Id",
+        value: 0
+      }
+    };
+    for (let field of this.layerFields){
+      if (this.checkNotShowingFields(field.code)) {
+        if (field.dataType === "string") this._returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          value: ""
+        };
+        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          value: 0
+        };  
+
+        if (!this.defaultTypes.includes(field.dataType)) this._returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          value: null
+        };
+      }
     }
   }
 }

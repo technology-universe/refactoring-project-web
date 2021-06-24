@@ -28,7 +28,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(LayerListComponent) _layerlist;
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
-  @ViewChild(PopupEditorComponent) _popupEditor;
+  @ViewChild(PopupEditorComponent) _popupCreate;
   @Input() data: any;
 
   _map: any;
@@ -95,7 +95,7 @@ export class MainComponent implements AfterViewInit {
           let data = result.data as ClickResultModel;
           if (data.data) {
             this.clickData = data.data;
-            this.clickLayerName = data.objClass.code;
+            this.clickLayerName = data.objClass.name;
             this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
           }
         } else {
@@ -178,7 +178,8 @@ export class MainComponent implements AfterViewInit {
       })
       this.selectedLayersObjClass.push({
         code: data.code,
-        subCode:data.subCode
+        subCode:data.subCode,
+        name: data.name
       });
     }
   }
@@ -296,60 +297,20 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  onSubmitPopupEditor($event){
-    console.log($event)
-  }
-
   closeEditorWidget(){
     this.isShowEditorWidget = false;
   }
 
-  closePopupEditor($event){
-
-  }
-
-  addFeature(){
+  addFeature(data: object){
     this.mapService.resetDraw();
-    let obj
-    if (this.selectedLayerToEditor.shapeType === "Point") {
-       obj = {
-        objectId: 1010,
-        name: "Chợ test 10",
-        address: "1230 Phạm Ngọc Thạch Đại Lộ BD",
-        type: {
-          code: "CHO_A"
-        },
-        shape: {
-          type: "Point",
-          coordinates: this.addingFeatureData
-        },
-        status: 1,
-        district: {
-          code: "718"
-        },
-        area: 101,
-      }
-    } 
-    if (this.selectedLayerToEditor.shapeType === "Polygon") {
-      obj = {
-       objectId: 1000,
-       code: "KCN00100",
-       name: "KCN Test",
-       address: "1227 ĐLBD",
-       shape: {
-         type: "Polygon",
-         coordinates: this.addingFeatureData
-       },
-       humanResources: "Đa dạng",
-       investAttractSectors: "Logistics",
-       areaIndLand: 101,
-       areaIndLandComplInfra: 95,
-       areaLandLeased: 95,
-       landRentPrice: 1500000000
-     }
-    } 
-    console.log(obj);
-    //xử lý obj trước khi thêm mới
+    let obj = {};
+    obj['shape'] = {
+      type: this.selectedLayerToEditor.shapeType,
+      coordinates: this.addingFeatureData
+    }
+    for (const [key, value] of Object.entries(data)) {
+      obj[key] = value.value;
+    }
     try {
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -358,6 +319,7 @@ export class MainComponent implements AfterViewInit {
           // reload featurelayer
           this.selectedFeatureLayerToEditor.refresh();
           // remove draw obj
+          this._popupCreate.close();
           this.mapService.removeDrawObj();
           // publish add success to Editor Widget
           this.publishAddingSuccess(); 
@@ -379,7 +341,15 @@ export class MainComponent implements AfterViewInit {
 
   //#region Popup Create
   openPopupCreate(layer){
-    this._popupEditor.open(layer);
+    this._popupCreate.open(layer);
+  }
+
+  closePopupCreate($event){
+
+  }
+
+  onSubmitPopupCreate($event){
+    this.addFeature($event);
   }
   //#endregion
 }

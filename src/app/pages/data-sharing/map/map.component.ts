@@ -51,7 +51,6 @@ export class MapComponent implements AfterViewInit {
     //this._basemapImage = this.mapService.initBasemapImage();
 
     this.mapService.onClick((e) => {
-      this._popup.open("", e);
       if (e) {
         this.getClickData(e);
       } else {
@@ -68,7 +67,7 @@ export class MapComponent implements AfterViewInit {
           let data = result.data as ClickResultModel;
           if (data.data) {
             this.clickData = data.data;
-            this.clickLayerName = data.objClass.code;
+            this.clickLayerName = data.objClass.name;
             this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
           }
         } else {
@@ -103,7 +102,8 @@ export class MapComponent implements AfterViewInit {
     this.selectedLayersObjClass = [
       {
         code: data.code,
-        subCode: data.subCode
+        subCode: data.subCode,
+        name: data.name
       }
     ]
     if (this._map) this.loadMapData();

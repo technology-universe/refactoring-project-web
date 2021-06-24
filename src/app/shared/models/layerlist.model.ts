@@ -28,6 +28,7 @@ export class LayerFieldsModel {
 export class LayerCodeModel {
     ​​​code: string;
     subCode: string;​​
+    name: string;
 }
 
 export class ClickResultModel {
