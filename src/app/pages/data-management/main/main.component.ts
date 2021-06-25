@@ -369,5 +369,9 @@ export class MainComponent implements AfterViewInit {
   deleteFeature($event){
     this.refreshFeatureLayer($event.code, $event.subCode)
   }
+
+  openPopupEditFeature($event){
+    
+  }
   //#endregion
 }
