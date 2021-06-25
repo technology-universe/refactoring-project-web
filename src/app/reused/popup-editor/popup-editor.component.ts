@@ -4,7 +4,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -21,7 +21,7 @@ export class PopupEditorComponent implements OnInit {
    ****************************************/ 
   _data: object = {};
   _title: string = "";
-  _layerData: LayerListModel;
+  _layerData: LayerEditorModel;
   _returnData: object = {};
 
   isCreatePopup: boolean = false;
@@ -44,11 +44,11 @@ export class PopupEditorComponent implements OnInit {
   ngOnInit(): void {
   }
  
-  open(layerData: LayerListModel, data?: object){
+  open(layerEditor: LayerEditorModel, data?: object){
     this.isHiddenPopup = false;
     if (data) this.isCreatePopup = false;
     else this.isCreatePopup = true;
-    this._layerData = layerData;
+    this._layerData = layerEditor;
     this._title = this._layerData.name;
     this._data = data;
     this.getLayerFields(this._layerData.code, this._layerData.subCode)
@@ -62,6 +62,10 @@ export class PopupEditorComponent implements OnInit {
   submit(){
     console.log(this._returnData);
     this.onSubmit.emit(this._returnData);
+  }
+
+  submitUpdate(){
+    console.log(this._returnData);
   }
  
   checkType(value){
@@ -84,6 +88,8 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          console.log(this.layerFields);
+          console.log(this._data)
           this.filterNotInputFields();
         } else {
           this.toast.error(result.message);
@@ -97,24 +103,17 @@ export class PopupEditorComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    this._returnData = {
-      ObjectId: {
-        type: "int",
-        name: "Object Id",
-        value: 0
-      }
-    };
     for (let field of this.layerFields){
       if (this.checkNotShowingFields(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value: ""
+          value: this.isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)]
         };
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value: 0
+          value:  this.isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)]
         };  
 
         if (!this.defaultTypes.includes(field.dataType)) this._returnData[field.code] = {

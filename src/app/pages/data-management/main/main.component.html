@@ -1,6 +1,6 @@
 <div class="esri-view">
     <div class="map-view" #map>
-        <popup-data (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)"></popup-data>
+        <popup-data (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></popup-data>
         <popup-editor (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupCreate($event)"></popup-editor>
         <add-on-widget></add-on-widget>
         <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()"></layer-list>

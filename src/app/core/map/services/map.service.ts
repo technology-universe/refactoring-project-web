@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http'
 import { ShapeModel } from '@shared/models/global.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { MapDefaultConfig } from '../map-config.constant';
-import { LayerCodeModel } from "@shared/models/layerlist.model";
+import { LayerEditorModel } from "@shared/models/layerlist.model";
 import config from '@arcgis/core/config.js';
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
@@ -439,7 +439,7 @@ export class MapService {
   //#endregion
 
   //#region API Services
-    public getDataOnMapClick(id: string, layersCode: LayerCodeModel[]) {
+    public getDataOnMapClick(id: string, layersCode: LayerEditorModel[]) {
       const headers = new HttpHeaders({
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + this.token

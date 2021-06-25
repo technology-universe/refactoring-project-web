@@ -2,7 +2,7 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { LayerListModel, LayerCodeModel, ClickResultModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
 import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
@@ -30,7 +30,7 @@ export class MapComponent implements AfterViewInit {
   _basemapImage: MapImageLayer;
 
   selectedFeatureLayer: FeatureLayer;
-  selectedLayersObjClass: LayerCodeModel[] = [];
+  selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
 

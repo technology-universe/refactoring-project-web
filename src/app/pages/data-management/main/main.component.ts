@@ -12,7 +12,7 @@ import { SelectedLayers } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { LayerListModel, LayerCodeModel, ClickResultModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 
 @Component({
@@ -44,7 +44,7 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
-  selectedLayersObjClass: LayerCodeModel[] = [];
+  selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
 
@@ -218,7 +218,7 @@ export class MainComponent implements AfterViewInit {
     return isVisible;
   }
 
-  removeObj(array: LayerCodeModel[], obj: LayerListModel) {
+  removeObj(array: LayerEditorModel[], obj: LayerListModel) {
     if (obj.subCode) {
       return array.filter(item => (item.code != obj.code && item.subCode != obj.subCode));
     } else {
@@ -348,8 +348,13 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region Popup Create
-  openPopupCreate(layer){
-    this._popupCreate.open(layer);
+  openPopupCreate(layer: LayerListModel){
+    let layerEditor = {
+      name: layer.name,
+      code: layer.code,
+      subCode: layer.subCode
+    } as LayerEditorModel;
+    this._popupCreate.open(layerEditor);
   }
 
   closePopupCreate($event){
@@ -370,8 +375,10 @@ export class MainComponent implements AfterViewInit {
     this.refreshFeatureLayer($event.code, $event.subCode)
   }
 
-  openPopupEditFeature($event){
-    
+  openPopupUpdateFeature($event){
+    let layer = $event.layer as LayerEditorModel;
+    let data = $event.data
+    this._popupCreate.open(layer, data);
   }
   //#endregion
 }

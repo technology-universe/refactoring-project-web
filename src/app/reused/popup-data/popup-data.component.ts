@@ -6,11 +6,12 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsDictionaryService } from '@core/services/fields-dictionary/fields-dictionary.service';
-import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { CacheAll } from '@app/core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+
 
 @Component({
   selector: 'popup-data',
@@ -30,6 +31,7 @@ export class PopupDataComponent implements OnInit {
   _layerSubCode: string = "";
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
+  @Output() onUpdateFeature = new EventEmitter<object>();
 
   @ViewChild(PopupExtendComponent) popupExtend;
    //delete modal
@@ -159,6 +161,19 @@ export class PopupDataComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }    
+  }
+
+  updateFeature(){
+    let layer = {
+      name: this._title,
+      code: this._layerCode,
+      subCode: this._layerSubCode
+    } as LayerEditorModel;
+    
+    this.onUpdateFeature.emit({
+      layer: layer,
+      data: this._data
+    });
   }
 }
 

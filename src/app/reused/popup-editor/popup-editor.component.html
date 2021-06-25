@@ -1,7 +1,7 @@
 <div class="card stretch-card popup-data" [hidden]="isHiddenPopup">
     <div class="card-header">
-        <b *ngIf='isCreatePopup'>{{'popup-editor-create_title' | translate}} {{_title}}</b> 
-        <b *ngIf='!isCreatePopup'>{{'popup-editor-update_title' | translate}} {{_title}}</b> 
+        <h4 *ngIf='isCreatePopup'>{{'popup-editor-create_title' | translate}} {{_title}}</h4> 
+        <h4 *ngIf='!isCreatePopup'>{{'popup-editor-update_title' | translate}} {{_title}}</h4> 
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
     </div>
     <div class="card-body pr-0">
@@ -23,7 +23,8 @@
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">
-        <button type="button" class="btn btn-primary" (click)="submit()"><i class="mdi mdi-save"></i> {{'global_submit' | translate}}</button>
+        <button *ngIf="isCreatePopup" type="button" class="btn btn-primary" (click)="submit()"><i class="mdi mdi-check"></i> {{'global_submit' | translate}}</button>
+        <button *ngIf="!isCreatePopup" type="button" class="btn btn-success" (click)="submitUpdate()"><i class="mdi mdi-content-save"></i> {{'global_update' | translate}}</button>
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>

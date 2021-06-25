@@ -25,7 +25,7 @@ export class LayerFieldsModel {
     objClassSubCode: string;
 }
 
-export class LayerCodeModel {
+export class LayerEditorModel {
     ​​​code: string;
     subCode: string;​​
     name: string;
@@ -33,5 +33,5 @@ export class LayerCodeModel {
 
 export class ClickResultModel {
     data: any;
-    objClass: LayerCodeModel;
+    objClass: LayerEditorModel;
 }
