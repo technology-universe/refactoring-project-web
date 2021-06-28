@@ -778,6 +778,8 @@
     "category-exim-service_category_title": "Dịch vụ xuất nhập khẩu",
     "category-exim-service-name": "Tên dịch vụ",
     "category-exim-service-code": "Mã dịch vụ",
+    "category-exim-service-type": "Loại",
+    "category-exim-service-level": "Cấp",
     "category-exim-service-parent": "Dịch vụ xuất nhập khẩu cha",
     "category-exim-service-parentcode": "Mã dịch vụ xuất nhập khẩu cha",
     "category-exim-service-create": "Tạo dịch vụ xuất nhập khẩu",

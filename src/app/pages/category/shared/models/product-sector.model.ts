@@ -9,4 +9,5 @@ export class ProductSectorModel {
     syncDate: string
     show: number
     parent: ProductSectorModel
+    childCount: number
 }

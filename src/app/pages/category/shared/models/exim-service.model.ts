@@ -11,4 +11,5 @@ export class ExImServiceModel {
     syncStatus: string
     syncDate: string
     parent: ExImServiceModel
+    childCount: number
 }

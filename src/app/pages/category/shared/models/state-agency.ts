@@ -3,7 +3,9 @@ export class StateAgencyModel {
     code : string;
     name : string;
     parentCode: string
+    parentId: string
     lgspId: string
     syncStatus: string
     syncDate: string
+    childCount: number
   }
