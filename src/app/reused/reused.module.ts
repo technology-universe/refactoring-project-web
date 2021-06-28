@@ -12,6 +12,7 @@ import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-
 import { PopupDataComponent } from './popup-data/popup-data.component';
 import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.component';
 import { PopupEditorComponent } from './popup-editor/popup-editor.component';
+import { DropdownFieldComponent } from './popup-editor/dropdown-field/dropdown-field.component';
 
 @NgModule({
   declarations: [
@@ -24,7 +25,7 @@ import { PopupEditorComponent } from './popup-editor/popup-editor.component';
     ChangeAvatarModalComponent, 
     PopupDataComponent, 
     PopupExtendComponent, 
-    PopupEditorComponent
+    PopupEditorComponent, DropdownFieldComponent
   ],
   imports: [
     CommonModule,

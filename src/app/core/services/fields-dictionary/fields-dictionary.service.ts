@@ -57,4 +57,17 @@ export class FieldsDictionaryService {
       this.generateDictionary()
     } 
   }
+
+  getFieldsDropdownData(code: string, parentId: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.mainApiUrl.concat(LayerConstant.FIELDS_GET_DROPDOWN).replace('{code}', code);
+    if (parentId) url = url.replace('{parent_id}', parentId);
+    else url = url.replace('/{parent_id}', "");
+
+    return this.http.get(url, {headers: headers});
+  }
 }

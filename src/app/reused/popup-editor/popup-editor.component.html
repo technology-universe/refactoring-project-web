@@ -1,7 +1,8 @@
 <div class="card stretch-card popup-data" [hidden]="isHiddenPopup">
     <div class="card-header">
-        <h4 *ngIf='isCreatePopup'>{{'popup-editor-create_title' | translate}} {{_title}}</h4> 
-        <h4 *ngIf='!isCreatePopup'>{{'popup-editor-update_title' | translate}} {{_title}}</h4> 
+        <p *ngIf='isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
+        <p *ngIf='!isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
+        <span class="popup-subtitle">{{_title}}</span>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
     </div>
     <div class="card-body pr-0">
@@ -16,6 +17,10 @@
                             <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                             <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
                             <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2">
+                            <!-- <dropdown-field [code]="item.value.type" [parentId]="''" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></dropdown-field> -->
+                            <!-- <div *ngIf="!defaultTypes.includes(item.value.type)"> 
+                                <dropdown-field [code]="'Ward/of'" [parentId]="'718'" [currentValue]="'25763'" (onSelect)="item.value.value = $event"></dropdown-field>
+                            </div> -->
                         </div>
                     </div> 
                 </div>
