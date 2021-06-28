@@ -7,7 +7,7 @@
                     <h4>
                         <i (click)="changeShowMenu('layer')" class="fa fa-angle-double-up closeMenuButton"
                             aria-hidden="true"></i>
-                        {{'map-layer-menu' | translate}}
+                        {{'map-layer_list' | translate}}
                     </h4>
                 </div>
                 <div class="card-body">
@@ -47,7 +47,7 @@
                 </div>
                 <div class="card-body" style="padding: 0">
                     <update-layer [flagChange]="flagChangeAddMenu" [listData]="updateMenuData"
-                        [listMethod]="updateMenuMethods">
+                        [listMethod]="updateMenuMethods" (sendData)="getCreateData($event)">
                     </update-layer>
                 </div>
             </div>

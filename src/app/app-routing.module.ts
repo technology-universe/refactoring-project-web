@@ -14,6 +14,9 @@ const routes: Routes = [
   { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
   { path: 'statistic', canLoad:[AuthGuard], loadChildren: () => import('./pages/statistic/statistic.module').then(m => m.StatisticModule) },
   { path: 'data-sharing', canLoad:[AuthGuard], loadChildren: () => import('./pages/data-sharing/data-sharing.module').then(m => m.DataSharingModule) },
+  { path: 'major-handling', canLoad:[AuthGuard], loadChildren: () => import('./pages/major-handling/major-handling.module').then(m => m.MajorHandlingModule) },
+  { path: 'indicators', canLoad:[AuthGuard], loadChildren: () => import('./pages/indicators/indicators.module').then(m => m.IndicatorsModule) },
+  { path: 'business-report', canLoad:[AuthGuard], loadChildren: () => import('./pages/business-report/business-report.module').then(m => m.BusinessReportModule) },
   { path: '**', redirectTo: 'error'},
 ];
 

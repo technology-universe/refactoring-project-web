@@ -78,7 +78,7 @@
                     <option value="*" *ngFor="let item of listData['listLayer']">{{item.name}}</option>
                 </select>
             </div> -->
-            <label>{{'map-notify-search-area' | translate}}</label>
+            <!-- <label>{{'map-notify-search-area' | translate}}</label> -->
             <map-selectbox [listData]="listData['listLayer']" (selectedItem)="getFormTabArea($event)"
                 [defaultValue]="layerTabArea.value">
             </map-selectbox>
@@ -92,9 +92,8 @@
                         [disabled]="layerTabArea.invalid"><i class="mdi mdi-shape-polygon-plus customIcon"></i></button>
                 </div>
             </div>
-            <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
+            <!-- <perfect-scrollbar style="margin-top: 2em;" [config]="scrollbarConfig">
                 <table id="result-search-layer" class="table table-hover fixed-width">
-                    <!-- <table id="result-search-layer"> -->
                     <thead>
                         <tr>
                             <th>#</th>
@@ -116,14 +115,14 @@
                 <div *ngIf="listResultSearchAttr.length == 0" class="mt-2">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-            </perfect-scrollbar>
-            <div *ngIf="allResultSearchAttr.length">
+            </perfect-scrollbar> -->
+            <!-- <div *ngIf="allResultSearchAttr.length">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
                     [collectionSize]="allResultSearchAttr.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
                     [ellipses]="false" aria-label="Default pagination"
                     class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
-            </div>
+            </div> -->
         </ng-template>
     </ngb-tab>
 </ngb-tabset>

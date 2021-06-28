@@ -12,6 +12,7 @@ import { StateAgencyComponent } from './shared-category/state-agency/state-agenc
 import { DocumentTypeComponent } from './shared-category/document-type/document-type.component';
 import { ProcessTimeComponent } from './shared-category/process-time/process-time.component';
 import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
+import { FileStatusComponent } from './shared-category/file-status/file-status.component';
 
 const routes: Routes = [
   {
@@ -24,6 +25,7 @@ const routes: Routes = [
         { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
         { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
+        { path: 'shared/10', canActivate: [AuthGuard], component: FileStatusComponent },
         { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
         { path: 'shared/13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },

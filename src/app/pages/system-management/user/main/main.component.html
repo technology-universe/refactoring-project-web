@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account"></i></span> 
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account-cog mdi-18px"></i></span> 
             {{'user-title' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -12,7 +12,7 @@
         </nav>
     </div>
     
-    <div class="card full-height">
+    <div class="card full-height" style=" min-width: 60rem;">
         <div class="card-body">
             <div class="row">
                 <div class="col-12">
@@ -63,7 +63,7 @@
                                         <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(user.id)"><span class="mdi mdi-eye text-success"></span></button>
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(user.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(user.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                        <button class="btn btn-action" title="{{'global_more' | translate}}" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
+                                        <button class="btn btn-action" title="{{'global_more' | translate}}" data-boundary="viewport" ngbDropdownToggle><span class="mdi mdi-dots-vertical"></span></button>
                                         <div class="dropdown-menu dropdown-menu-end navbar-dropdown custom-dropdown" ngbDropdownMenu aria-labelledby="profileDropdown">
                                             <a *ngIf="user.status === 1" class="dropdown-item" (click)="toogleActiveUser(false, user.id)">
                                                 <i class="mdi mdi-lock mr-2 text-danger"></i>

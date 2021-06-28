@@ -31,4 +31,20 @@ export class PubSubService {
   onCollapsedSidebar(){
     this.onCollapsedSidebarSubject.next();
   }
+
+  //popup data onClosed
+  public onClosedPopupDataSubject = new Subject<boolean>();
+  onClosedPopupDataSubjectEvent = this.onClosedPopupDataSubject.asObservable();
+
+  onClosedPopupData(){
+    this.onClosedPopupDataSubject.next();
+  }
+
+  //search widget onSelect
+  public onSelectLayerSubject = new Subject<object>();
+  onSelectLayerSubjectEvent = this.onSelectLayerSubject.asObservable();
+
+  onSelectLayerPub(data: object){
+    this.onSelectLayerSubject.next(data);
+  }
 }

@@ -166,7 +166,7 @@ export class SidebarComponent implements OnInit {
         child: []
       }, {
         name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
-        routerLink: "/data-management/map",
+        routerLink: "/data-management",
         icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
@@ -227,8 +227,8 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Mẫu báo cáo", //"sidebar-menu-business_report_form",
-            routerLink: "/business-report/form",
+            name: "Mẫu báo cáo", //"sidebar-menu-business_report_sample",
+            routerLink: "/business-report/sample",
           },
           {
             name: "Cung cấp thông tin", //"sidebar-menu-business_report_provide_infor",

@@ -231,6 +231,17 @@ export class Validator{
     }
     else return null;
   }
+
+  public static CoordinateValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    let valid = !isNaN(parseFloat(type));
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid Coordinates' }
+      }
+    }
+    else return null;
+  }
 }
 
 export function MustMatch(controlName: string, matchingControlName: string) {

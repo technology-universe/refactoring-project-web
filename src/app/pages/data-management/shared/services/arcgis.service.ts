@@ -17,8 +17,7 @@ import {
 } from '../models/menu'
 import { MappingApi } from '../utils/mapping-api'
 import { Observable } from 'rxjs';
-import { map, retry, catchError } from 'rxjs/operators';
-import { data } from 'jquery';
+import { map, retry, catchError } from 'rxjs/operators'
 @Injectable({
   providedIn: 'root'
 })
@@ -223,22 +222,46 @@ export class ArcgisService {
     )
   }
   private convertData(key: string, data: any) {
+    const extend = {
+      required: false,
+      selector: false
+    }
     const processAttr = {}
-    const processObj = {
+    const getSelectList = {
       "district": this.convertDistrictForm,
       "ward": this.convertWardForm,
+    }
+    const getAttr = {
       "shape": this.convertShape
     }
+    const listRequirement = [
+      "name", "address", "shape", "district", "ward"
+    ]
+    if (listRequirement.includes(key)) extend['required'] = true;
     if (typeof data === "object") {
-      if (key in processObj) return processObj[key](data);
-      else return {
-        selector: false,
+      if (key in getSelectList) {
+        extend['selector'] = true;
+        return {
+          ...extend,
+          ...getSelectList[key](data)
+        }
+      }
+      if (key in getAttr) {
+        return {
+          ...extend,
+          ...getAttr[key](data)
+        }
+      }
+      return {
+        ...extend,
         value: "",
+        name: key
       }
     }
     return {
-      selector: false,
-      value: data
+      ...extend,
+      value: data,
+      name: key
     }
   }
   public getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -268,24 +291,20 @@ export class ArcgisService {
 
   private convertDistrictForm(data: any): any {
     if (!data) return {
-      selector: true,
       value: "",
       name: ""
     }
     return {
-      selector: true,
       value: data['code'],
       name: data['name']
     }
   }
   private convertWardForm(data: any): any {
     if (!data) return {
-      selector: true,
       value: "",
       name: ""
     }
     return {
-      selector: true,
       value: data['code'],
       name: data['name']
     }
@@ -293,9 +312,8 @@ export class ArcgisService {
   private convertShape(data: object): any {
     const result = data["type"] + `(${data['coordinates'].toString()})`
     return {
-      selector: false,
       value: result,
-      // name: data["type"]
+      name: "shape"
     }
   }
 
@@ -324,9 +342,28 @@ export class ArcgisService {
 
     return hashReturn[layer](data)
   }
+  private convertDataModify(data: Object): Object {
+    const result = {}
+    const cvtObject = {
+      "shape": () => { return "" }
+    }
+    for (const [key, value] of Object.entries(data)) {
+      if (["name", "address", "geoLocAdvantages", "functions"].includes(key)) {
+        result[key] = value;
+      } else if (["area", "establishYear", "landRentPrice", "factoryRentPrice",
+        "constructPrice", "laborCosts", "status"].includes(key)) {
+        result[key] = parseFloat(value);
+      } else if (["shape"].includes(key)) {
+        console.log(value.split('(')[1].slice(0, -1))
+        continue;
+      } else {
+        continue;
+      }
+    }
+    return result;
+  }
   public flattenApi_update(layer: string, id: string, data: any): Observable<any> {
-    console.log(data)
-    return this.update(layer, id, data).pipe(
+    return this.update(layer, id, this.convertDataModify(data)).pipe(
       map((rs) => {
         if (rs['code'] !== 0) {
           return rs;
@@ -342,14 +379,28 @@ export class ArcgisService {
       catchError((err) => { throw new Error("Can't get respond!") })
     )
   }
-
   public createDataLayer(layer: string, data: any): any {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = `${this.apiURl}/${Constant.CREATE_DATA}`
-      .replace('{layer}', layer)
+    const hashReturn = {
+      "industrial-cluster": (bag): Observable<IndustrialClusterApi> => {
+        return this.http.post<IndustrialClusterApi>(url, bag, { headers: headers });
+      },
+      "mall": (bag): Observable<MallApi> => {
+        return this.http.post<MallApi>(url, bag, { headers: headers });
+      },
+      "market": (bag): Observable<MarketApi> => {
+        return this.http.post<MarketApi>(url, bag, { headers: headers });
+      }
+    }
+    const hashURL = {
+      "industrial-cluster": `${this.apiURl}/${Constant.CREATE_INDUSTRIAL_CLUSTER}`,
+      "mall": `${this.apiURl}/${Constant.CREATE_MALL}`,
+      "market": `${this.apiURl}/${Constant.CREATE_MARKET}`,
+    }
+    const url = hashURL[layer]
     const bag = data
 
     return this.http.post<any>(url, bag, { headers: headers })
@@ -360,8 +411,12 @@ export class ArcgisService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = `${this.apiURl}/${Constant.DELETE_DATA}`
-      .replace('{layer}', layer)
+    const hashURL = {
+      "industrial-cluster": `${this.apiURl}/${Constant.DELETE_INDUSTRIAL_CLUSTER}`,
+      "mall": `${this.apiURl}/${Constant.DELETE_MALL}`,
+      "market": `${this.apiURl}/${Constant.DELETE_MARKET}`,
+    }
+    const url = hashURL[layer]
       .replace('{id}', id)
 
     return this.http.delete<any>(url, { headers: headers })
