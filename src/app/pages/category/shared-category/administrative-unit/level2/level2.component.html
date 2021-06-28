@@ -1,35 +1,33 @@
 <div class="card">
     <div class="card-body">
         <div class="row">
-            <div class="col">
-                <label for="se-option"
-                    style="font-weight: bold; padding-right: 26px;">{{'category-auto-update' |
-                    translate}}:</label>
-                <select id="se-option" class="custom-select" style="width: max-content;">
+            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 26px;">{{'category-auto-update' | translate}}:</label>
+            <div class="col-4">
+                <select id="se-option" class="custom-select" style="width: 90% !important">
                     <option>{{'category-every-day' | translate}}</option>
                     <option>{{'category-every-week' | translate}}</option>
                     <option>{{'category-every-month' | translate}}</option>
-                    <option hidden>Thành phố Hồ Chí Minh</option>
-                    <option hidden>Tỉnh Bà Rịa - Vũng Tàu</option>
                 </select>
-                <button class="btn btn-success group-right-items btnHeader"><i
-                        class="mdi mdi-check"></i>
-                    {{"global_submit" | translate}}</button>
+            </div>
+            <div class="col-6">
+                <button class="btn btn-success btnHeader" style="height: 38px !important;"><i class="mdi mdi-check"></i> {{"global_submit" | translate}}</button>
             </div>
         </div>
         <div class="row">
-            <div class="col">
-                <label for="se-option"
-                    style="font-weight: bold; padding-right: 20px;">{{'category-province-name' |
-                    translate}}:</label>
-                <!-- <span>&nbsp;&nbsp;</span> -->
-                <select (change)="loadData($event.target.value)" class="custom-select"
-                    style="width: max-content;">
+            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-province-name' | translate}}:</label>
+            <div class="col-4">
+                <select (change)="loadData($event.target.value)" class="custom-select" style="width: 90% !important">
                     <option value="" disabled selected class="text-center"></option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
                     </option>
                 </select>
+            </div>
+        </div>
+        <div class="row">
+            <label class="col-2" for="search" style="font-weight: bold; padding-right: 20px;">{{'global_search' | translate}}:</label>
+            <div class="col-4">
+                <input type="text" class="form-control" style="width: 90% !important" [value]="searchKey" (keyup)="search($event)">
             </div>
         </div>
     </div>
