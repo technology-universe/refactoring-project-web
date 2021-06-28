@@ -7,6 +7,7 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 })
 export class SelectboxComponent implements OnInit {
   @Input() data: any;
+  @Input() title: string;
   @Output() onSelect = new EventEmitter<any>();
 
   constructor() { }
@@ -15,12 +16,14 @@ export class SelectboxComponent implements OnInit {
   }
 
   onChange($event){
-    let selectedIndex:number = $event.target["selectedIndex"];
-    let id = $event.target.options[selectedIndex].getAttribute("ser_id");
-    let name = $event.target.value;
+    let id = $event.target.value;
+    let data;
+    for (let item of this.data){
+      if (item.id === id) data = item;
+    }
     this.onSelect.emit({
-      ser_id: id,
-      ser_name: name
+      id: id,
+      data: data
     })
   }
 

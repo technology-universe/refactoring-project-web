@@ -15,5 +15,6 @@ export const CacheConst = {
     USER_ID: "user_id",
     USER_IMAGE: "user:image_url",
     RESETPASS_MAIL: "repass:mail",
-    SIDEBAR_COLLAPSED: "sidebar:collapsed"
+    SIDEBAR_COLLAPSED: "sidebar:collapsed",
+    DICTIONARY_FIELDS: "dictionary:fields"
 }

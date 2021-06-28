@@ -4,7 +4,8 @@ import {
   GroupPermissionModel, GroupPermissionActionModel,
   PermissionObjectModel, PermissionObjectActionModel, 
   _PermissionModel, PermissionActionModel,
-  UserPermissionModel
+  UserPermissionModel,
+  ObjClassModel, ObjClassActionModel
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { UsersModel } from '../../shared/models/user.model';
@@ -61,8 +62,8 @@ export class MainComponent implements OnInit {
   GP_actionType: string = "";
   GP_selectedData: GroupPermissionModel;
   @ViewChild(CreateGroupPermissionComponent) GP_actionModal;
-  ////permission obj
-  PO_showingData: PermissionObjectModel[] = [];
+  ////permission obj -- obj class
+  PO_showingData: ObjClassModel[] = [];
   PO_actionType: string = "";
   @ViewChild(CreatePermissionObjComponent) PO_actionModal;
   ////permission
@@ -137,8 +138,6 @@ export class MainComponent implements OnInit {
     this.deleteModal.close();
     if ($event.type === "group-permission"){
       this.GP_delete($event.id);
-    } else if ($event.type === "permission") {
-      this.PO_delete($event.id);
     } else if ($event.type === "user" || $event.type === "multi-users"){
       this.UP_delete($event.id)
     }
@@ -185,6 +184,7 @@ export class MainComponent implements OnInit {
   GP_onSelect(data: GroupPermissionModel){
     this.GP_selectedData = data;
     this.groupPermissionId = data.id;
+    console.log(this.GP_selectedData)
     //sync permission object
     this.PO_loadData(this.PO_searchKey);
     //sync permission
@@ -310,13 +310,13 @@ export class MainComponent implements OnInit {
   }
   //#endregion
   
-  //#region Permission Object
+  //#region Permission Object -- Object Class
   PO_loadData(searchKey: string){
     try {
-      this.permService.PO_getList(searchKey).subscribe(rs => {
+      this.permService.OC_getList(searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.PO_showingData = result.data as PermissionObjectModel[];
+          this.PO_showingData = result.data as ObjClassModel[];
         } else {
           this.toast.error(result.message);
         }
@@ -334,76 +334,22 @@ export class MainComponent implements OnInit {
     this.PO_loadData(this.PO_searchKey);
   }
 
-  PO_openCreateModal(){
-    this.PO_actionType = "create";
-    let data = {
-      action: this.PO_actionType,
-      id: ""
-    }
-    this.PO_actionModal.open(data);
-  }
-
   PO_openUpdateModal(id: string){
-    this.PO_actionType = "update";
-    let data = {
-      action: this.PO_actionType,
-      id: id
-    }
-    this.PO_actionModal.open(data);
+    this.PO_actionModal.open(id);
   }
 
   PO_submitAction($event){
     this.PO_actionModal.close();
-    let data = {
-      type: $event.form.type,
-      name: $event.form.name
-    } as PermissionObjectActionModel;
-    if ($event.action === "create") this.PO_create(data);
-    else if ($event.action === "update") this.PO_update($event.form.id, data);
+    let data = $event.form as ObjClassActionModel;
+    this.PO_update($event.id, data);
   }
 
-  PO_create(data: PermissionObjectActionModel){
+  PO_update(id: string, data: ObjClassActionModel){
     try {
-      this.permService.PO_create(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('permission-perm_obj_create_success'));
-          this.PO_loadData(this.PO_searchKey);
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  PO_update(id: string, data: PermissionObjectActionModel){
-    try {
-      this.permService.PO_update(id, data).subscribe(rs => {
+      this.permService.OC_update(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_obj_update_success'));
-          this.PO_loadData(this.PO_searchKey);
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  PO_delete(id: string){
-    try {
-      this.permService.PO_delete(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('permission-perm_obj_delete_success'));
           this.PO_loadData(this.PO_searchKey);
         } else {
           this.toast.error(result.message);
@@ -424,6 +370,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
+          console.log(this.Perm_listPermissionByGroup)
         } else {
           this.toast.error(result.message);
         }
@@ -441,7 +388,7 @@ export class MainComponent implements OnInit {
     if (this.Perm_listPermissionByGroup.length == 0) return false; 
     else {
       for (let item of this.Perm_listPermissionByGroup){
-        if (item.permObject.id == id) {
+        if (item.objClass.id == id) {
           switch (action) {
             case "view":
               if (item.allowView == 1) check = true;
@@ -471,7 +418,7 @@ export class MainComponent implements OnInit {
     if (!this.groupPermissionId) return true;
    
     for (let item of this.Perm_listPermissionByGroup){
-      if (item.permObject.id == id) {
+      if (item.objClass.id == id) {
         switch (action) {
           case "view":
             if (item.allowView == 2) disabled = true;
@@ -494,7 +441,7 @@ export class MainComponent implements OnInit {
     return disabled;
   }
 
-  Perm_onCheck(PO_data: PermissionObjectModel, checkView: boolean, checkCreate: boolean, checkUpdate: boolean, checkDelete: boolean){
+  Perm_onCheck(PO_data: ObjClassModel, checkView: boolean, checkCreate: boolean, checkUpdate: boolean, checkDelete: boolean){
     this.Perm_isShowSaveBtn = true;
 
     let data = {
@@ -502,7 +449,7 @@ export class MainComponent implements OnInit {
       allowDelete: checkDelete ? 1 : 0,
       ​​​allowUpdate: checkUpdate ? 1 : 0,
       ​​​allowView: checkView ? 1 : 0,
-      ​​​permObject: PO_data,
+      objClass: PO_data,
       ​​​permissionGroup: this.GP_selectedData
     } as PermissionActionModel;
 

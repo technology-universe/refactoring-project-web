@@ -1,15 +1,16 @@
 <div class="card stretch-card popup-data" [hidden]="isHiddenPopup">
     <div class="card-header">
-        <b>{{'popup-data-title' | translate}} {{title}}</b> 
+        <p class="mb-0 pb-0"><b>{{'popup-data-title' | translate}}</b></p> 
+        <span class="popup-subtitle">{{_title}}</span>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
     </div>
     <div class="card-body pr-0">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div *ngIf="data" class="popup-content">
-                <div *ngFor="let item of data | keyvalue">
-                    <div *ngIf="item.key != 'shape'" class="row popup-row">
+            <div *ngIf="_data" class="popup-content">
+                <div *ngFor="let item of _data | keyvalue">
+                    <div *ngIf="checkNotShowingField(item.key)" class="row popup-row">
                         <div class="col-4 p-1">
-                            <b>{{'data-management-'.concat(item.key) | translate}}</b>:
+                            <b>{{translateDic(item.key)}}</b>:
                         </div>
                         <div class="col-8 p-1">
                             <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
@@ -22,7 +23,7 @@
                                                 <span>{{'global_true' | translate}}</span>
                                             </div>
                                             <div class="col-2 pr-3 text-right">
-                                                <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(item.key, item.value)"><i class="mdi mdi-dots-vertical"></i></button>
+                                                <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(translateDic(item.key), item.value)"><i class="mdi mdi-dots-vertical"></i></button>
                                             </div>
                                         </div>
                                         <div *ngIf="!item.value[0]" class="row w-100">
@@ -43,7 +44,10 @@
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">
+        <button type="button" class="btn btn-primary" (click)="updateFeature()"><i class="mdi mdi-pencil"></i> {{'global_update_min' | translate}}</button>
+        <button type="button" class="btn btn-danger" (click)="openDeleteModal()"><i class="mdi mdi-delete"></i> {{'global_delete' | translate}}</button>
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>
 <popup-extend></popup-extend>
+<confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

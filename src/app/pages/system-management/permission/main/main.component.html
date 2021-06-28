@@ -1,7 +1,7 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account-group-outline"></i></span> 
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-account-group-outline mdi-18px"></i></span> 
             {{'permission-title' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -34,7 +34,7 @@
                                         (click)="GP_onSelect(groupPerm)">
                                         
                                         <td style="height: 45px;">{{groupPerm.name}}</td>                                     
-                                        <td class="middle-right">
+                                        <td class="middle-right" style="width: 70px;">
                                             <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="GP_changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-danger"></span></button>
                                             <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="GP_changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-success"></span></button>
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="GP_openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -67,7 +67,7 @@
                             <span>{{'permission-perm-obj' | translate}}</span>
                             <div class="group-right-items">
                                 <button class="btn btn-success" *ngIf="Perm_isShowSaveBtn" (click)="Perm_submitSaveChanges()" title="{{'global_submit-all-changes' | translate}}"><i class="mdi mdi-content-save-outline"></i></button>
-                                <button class="btn btn-primary" (click)="PO_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <!-- <button class="btn btn-primary" (click)="PO_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button> -->
                             </div>
                         </div> 
                         <div class="mb-2">
@@ -95,29 +95,28 @@
                                         </td>   
                                         <td class="middle-right">
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="PO_openUpdateModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="delete('permission', perm.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>                                  
-                                        <td>
+                                        <td class="text-center">
                                             <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'view')" #perm_view 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
-                                         <td>
+                                         <td class="text-center">
                                             <input [disabled]=" Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'create')" #perm_create 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
-                                        <td>
+                                        <td class="text-center">
                                             <input [disabled]="Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'update')" #perm_update 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
-                                        <td>
+                                        <td class="text-center">
                                             <input [disabled]="Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'delete')" #perm_delete 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
-                                        <!-- <td>
+                                        <!-- <td class="text-center">
                                             <input [disabled]="!groupPermissionId || Perm_disabled(perm.permission_action.sync)" type="checkbox" class="form-check-input my-auto" [checked]="Perm_checkBox(perm.permission_action.sync)" #perm_sync (change)="Perm_onCheck(perm, 'sync', perm_sync.checked)" name="permissionCheckbox">
                                         </td> -->
                                     </tr>

@@ -6,7 +6,7 @@ import { PermissionService } from '../../shared/services/permission.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { PermissionObjectModel } from '../../shared/models/permission.model';
+import { ObjClassModel } from '../../shared/models/permission.model';
 
 @Component({
   selector: 'create-permission-obj',
@@ -22,42 +22,58 @@ export class CreatePermissionObjComponent implements OnInit {
   modalReference: NgbModalRef;
 
   actionFormGroup: FormGroup;
-  isCreateModal: boolean = true;
+  isCreateModal: boolean = false;
   actionType: string;
 
-  permissionObjId: string;
-  permissionObjData: PermissionObjectModel = this.permService.PO_sampleData;
+  id: string;
+  data: ObjClassModel = this.permService.OC_sampleData;
 
   constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
-    if (!this.actionType) this.actionType = 'create';
+    if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TypeValidator]),
-      type: new FormControl('', [Validators.required, Validator.TypeValidator]),
+      name: new FormControl('', [Validators.required, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
+      code: new FormControl('', [Validators.required, Validator.TextValidator]),
+      subCode: new FormControl('', [Validator.CodeValidator]),
+      iconUrl: new FormControl('', [Validators.required]),
+      layerUrl: new FormControl('', [Validators.required]),
     })
   }
 
   ngOnInit(): void {
+    
   }
 
   get name() {
     return this.actionFormGroup.get('name');
   }
-  get type() {
-    return this.actionFormGroup.get('type');
+  get nameEn() {
+    return this.actionFormGroup.get('nameEn');
+  }
+  get code() {
+    return this.actionFormGroup.get('code');
+  }
+  get subCode() {
+    return this.actionFormGroup.get('subCode');
+  }
+  get iconUrl() {
+    return this.actionFormGroup.get('iconUrl');
+  }
+  get layerUrl() {
+    return this.actionFormGroup.get('layerUrl');
   }
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    form.id = this.permissionObjId;
     let returnData = {
-      action: this.actionType,
+      id: this.id,
       form: form
     }
     this.onClick.emit(returnData);
   }
 
-  open(data) {
+  open(id) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: false,
@@ -68,9 +84,9 @@ export class CreatePermissionObjComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
-    this.actionType = data.action;
-    this.permissionObjId = data.id;
-    this.checkActionType();
+    this.actionType = "update";
+    this.id = id;
+    this.loadData(this.id);
   }
 
   private getDismissReason(reason: any): string {
@@ -87,35 +103,29 @@ export class CreatePermissionObjComponent implements OnInit {
     this.modalReference.close();
   }
 
-  checkActionType(){
-    if (this.actionType == "create") {
-      this.isCreateModal = true;
-      this.actionFormGroup.setValue({
-        name: "",
-        type: ""
-      })
-    }
-    else if (this.actionType == "update" && this.permissionObjId) {
-      //if edit call load data
-      this.isCreateModal = false;
-      try {
-        this.permService.PO_detail(this.permissionObjId).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.permissionObjData = result.data as PermissionObjectModel;
-            this.actionFormGroup.setValue({
-              name: this.permissionObjData.name,
-              type: this.permissionObjData.type ? this.permissionObjData.type : ""
-            })
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
+  loadData(id){
+    try {
+      this.permService.OC_detail(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.data = result.data as ObjClassModel;
+          this.actionFormGroup.setValue({
+            name: this.data.name,
+            nameEn: this.data.nameEn,
+            code: this.data.code,
+            subCode: this.data.subCode ? this.data.subCode : "",
+            iconUrl: this.data.iconUrl,
+            layerUrl: this.data.layerUrl
+          })
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
         this.toast.error(error.statusText);
-      }
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
   }
+
 }

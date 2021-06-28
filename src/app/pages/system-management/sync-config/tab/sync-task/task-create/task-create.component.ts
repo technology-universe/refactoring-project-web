@@ -1,0 +1,300 @@
+import { Component, OnInit } from '@angular/core';
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { SyncDataModel, SyncTaskModel, SyncStatusModel } from '../../../../shared/models/sync-task.model';
+import { SyncTaskService } from '../../../../shared/services/sync-task.service';
+import { SyncJobModel } from '@app/pages/system-management/shared/models/sync-job.model';
+import { SyncJobService } from '@app/pages/system-management/shared/services/sync-job.service';
+import { formatDate } from '@angular/common';
+
+@Component({
+    selector: 'app-task-create',
+    templateUrl: './task-create.component.html',
+    styleUrls: ['./task-create.component.scss']
+})
+export class TaskCreateComponent implements OnInit {
+    // create from job tab
+    jobById: string
+
+    today: string = formatDate(new Date().toISOString(), 'yyyy-MM-dd', 'en-US')
+    data: SyncDataModel = {
+        period: "MONTHLY",
+        time: "08:00:00",
+        weekly_day: "1",
+        monthly_day: this.today,
+    };
+    // danh sách Sync_Jobs 
+    listSyncJob: SyncJobModel[] = []
+    // danh sách Sync_SyncStatus
+    listStatus: SyncStatusModel[] = []
+    isCreatePage: boolean = true;
+    actionFormGroup: FormGroup;
+    activeUrl: string;
+    taskId: string;
+    taskDetail: SyncTaskModel = this.taskService.sampleTask
+    isShowPassword: boolean = false;
+
+    constructor(private routerService: Router, private activatedRoute: ActivatedRoute,
+        private taskService: SyncTaskService, private jobService: SyncJobService,
+        public toast: ToastrService, public translate: TranslateService) {
+        this.activatedRoute.params.subscribe(params => {
+            this.taskId = params.id;
+        })
+        this.routerService.events.subscribe((val) => {
+            if (val instanceof NavigationEnd) {
+                this.activeUrl = val.url;
+                if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+                else this.isCreatePage = false;
+            }
+        })
+    }
+
+    ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            name: new FormControl('', [Validators.required]),
+            description: new FormControl('', [Validators.required]),
+            syncJob: new FormControl(''),
+            syncStatus: new FormControl(''),
+        })
+        if (this.taskService.createFromJobId == '') {} 
+        else {
+            this.actionFormGroup.patchValue({
+                syncJob: this.taskService.createFromJobId,
+            })
+        }
+        this.checkUrl()
+        if (!this.isCreatePage && this.taskId) {
+            this.loadData()
+        }
+
+        this.getListJob()
+        this.getListStatus()
+
+    }
+
+    get name() {
+        return this.actionFormGroup.get('name');
+    }
+    get description() {
+        return this.actionFormGroup.get('description');
+    }
+    get syncJob() {
+        return this.actionFormGroup.get('syncJob');
+    }
+    get syncStatus() {
+        return this.actionFormGroup.get('syncStatus');
+    }
+
+    back() {
+        this.routerService.navigate(['system-management/sync-config/task'], { queryParams: {} });
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let createAt = new Date().toISOString()
+        // Tạo mới
+        if (this.isCreatePage) {
+            let data = {
+                name: form.name,
+                description: form.description,
+                syncJobId: form.syncJob,
+                syncStatusId: form.syncStatus,
+                createdAt: createAt,
+                repeatType: this.data.period,
+                execTime: this.data.time
+            } as SyncTaskModel
+            if (data.repeatType == "MONTHLY") {
+                data.execDate = this.data.monthly_day
+                data.daysOfMonth = data.execDate.slice(8)
+            }
+            else if (data.repeatType == "WEEKLY") {
+                data.daysOfWeek = this.selectedWeeklyDate()
+                data.execDate = this.today
+            }
+            else if (data.repeatType == "DAILY") {
+                data.execDate = this.today
+            }
+            try {
+                this.taskService.create(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("sync-config-task-create_success"));
+                        this.back();
+                    } else {
+                        if (!form.syncjob) {
+                            this.toast.error(this.translate.instant("sync-config-task_jobName_require"));
+                        }
+                        if (!form.syncStatus) {
+                            this.toast.error(this.translate.instant("sync-config-task_statusName_require"))
+                        }
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+            // Chỉnh sửa
+        } else {
+            let data = {
+                id: this.taskId,
+                name: form.name,
+                description: form.description,
+                syncJobId: form.syncJob,
+                syncStatusId: form.syncStatus,
+                repeatType: this.data.period,
+                execTime: this.data.time,
+                createdAt: this.taskDetail.createdAt,
+            } as SyncTaskModel
+
+            if (data.repeatType == "MONTHLY") {
+                data.execDate = this.data.monthly_day
+                data.daysOfMonth = data.execDate.slice(8)
+                data.daysOfWeek = null
+            }
+            else if (data.repeatType == "WEEKLY") {
+                data.daysOfWeek = this.selectedWeeklyDate()
+                data.daysOfMonth = null
+                data.execDate = this.today
+            }
+            else if (data.repeatType == "DAILY") {
+                data.daysOfMonth = null
+                data.daysOfWeek = null
+                data.execDate = this.today
+            }
+            try {
+                this.taskService.update(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("sync-config-task-update_success"));
+                        this.back();
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+    }
+
+    checkUrl() {
+        this.activeUrl = this.routerService.url;
+        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
+    }
+
+    loadData() {
+        try {
+            this.taskService.getById(this.taskId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.taskDetail = result.data;
+                    // Thời gian thực thi
+                    this.data.time = this.taskDetail.execTime
+                    // Ngày trong tuần
+                    this.data.weekly_day = this.taskDetail.daysOfWeek
+                    // Lâp lại
+                    this.data.period = this.taskDetail.repeatType
+                    if (this.taskDetail.repeatType == "MONTHLY") {
+                        // Ngày trong tháng
+                        let monthlyDate = this.taskDetail.execDate.slice(0, 10)
+                        var dateRegex = /(\d{2})\/(\d{2})\/(\d{4})/;
+                        monthlyDate = new Date(monthlyDate.replace(dateRegex, '$3-$2-$1')).toISOString().slice(0, 10)
+
+                        this.checkPeriod("MONTHLY")
+                        // set giá trị mặc định
+                        this.data.weekly_day = '1'
+                    }
+                    else if (this.taskDetail.repeatType == "WEEKLY") {
+                        this.checkPeriod("WEEKLY")
+                        // set giá trị mặc định
+                        this.data.monthly_day = this.today
+                    }
+                    else {
+                        this.checkPeriod("DAILY")
+                        // set giá trị mặc định
+                        this.data.weekly_day = '1'
+                        this.data.monthly_day = this.today
+                    }
+                    this.actionFormGroup.setValue({
+                        name: this.taskDetail.name,
+                        description: this.taskDetail.description,
+                        syncJob: this.taskDetail.syncJobId,
+                        syncStatus: this.taskDetail.syncStatusId
+                    })
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    checkPeriod(period: string) {
+        if (this.data.period === period) return true;
+        else return false;
+    }
+
+    onCheckPeriod(period: string) {
+        this.data.period = period;
+    }
+
+    onChangeWeeklyDate(value) {
+        this.data.weekly_day = value;
+    }
+
+    selectedWeeklyDate() {
+        return this.data.weekly_day;
+    }
+
+    selectedTime() {
+        return this.data.time;
+    }
+
+    onChangeTime(value) {
+        this.data.time = value;
+    }
+
+    selectedDate() {
+        return this.data.monthly_day
+    }
+
+    onChangeDate(value) {
+        this.data.monthly_day = value
+    }
+
+    getListJob() {
+        this.jobService.getList('name', 'asc', '').subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                this.listSyncJob = result.data
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+
+    getListStatus() {
+        this.taskService.getListStatus('code', 'asc', '').subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                // get status when code = 0 and code = 1
+                this.listStatus = result.data.filter(status => status.code < 2)
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+}
