@@ -1,4 +1,7 @@
-<div class="card popup-extend" [hidden]="isHiddenPopup">
+<div class="card popup-extend"
+    [ngClass]="{'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
+    [hidden]="isHiddenPopup"
+>
     <div class="card-header">
         <p class="mb-0 pb-0"><b>{{'popup-info-modal-title' | translate}}</b></p> 
         <span class="popup-subtitle">{{title}}</span>

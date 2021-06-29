@@ -99,5 +99,5 @@
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>
-<popup-extend></popup-extend>
+<popup-extend [position]="position"></popup-extend>
 <confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
