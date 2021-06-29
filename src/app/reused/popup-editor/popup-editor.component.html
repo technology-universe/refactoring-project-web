@@ -3,7 +3,7 @@
         <p *ngIf='isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
         <p *ngIf='!isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
         <span class="popup-subtitle">{{_title}}</span>
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
     <div class="card-body pr-0">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">

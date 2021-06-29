@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -34,8 +34,13 @@ export class PopupDataComponent implements OnInit {
   _notShowingFields: string[] = PopupConfig.notShowingFields;
   _basicInforData: object;
   _detailInforData: object;
+  
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
+  _isMinimizePopup: boolean = false;
+
+  @Input() position:string;
+
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
@@ -56,6 +61,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
     this.initDic();
   }
 
@@ -197,6 +203,10 @@ export class PopupDataComponent implements OnInit {
 
   toggleDetailInfor(){
     this._isShowDetailInfor = !this._isShowDetailInfor;
+  }
+
+  tooglePopupSize(){
+    this._isMinimizePopup = !this._isMinimizePopup;
   }
 }
 
