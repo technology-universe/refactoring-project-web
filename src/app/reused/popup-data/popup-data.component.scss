@@ -29,11 +29,21 @@
         height: calc(100% - 100px);
         max-height: calc(100% - 100px);
         overflow: auto;
-        .popup-content{
+        p.title-group-data {
+            font-weight: bold;
+            font-size: .85rem;
+            margin-top: .5rem;
+            margin-bottom: .5rem;
+        }
+        .popup-content-value{
             font-size: .8rem;
         }
+        .popup-content-title{
+            font-size: .8rem;
+            font-weight: 600;
+        }
         .popup-row {
-            margin-bottom: .5rem;
+            margin-left: .5rem;
             min-height: 30px;
         }
         .popup-row:hover{
@@ -50,4 +60,14 @@
     width: 20rem!important;
     background-color: white; 
 }
+
+.btn-action{
+    padding: 0!important;
+    margin-left: .2rem;
+    &:hover{
+        background-color: #ccc;
+        border-radius: 50%;
+    }
+}
+
 

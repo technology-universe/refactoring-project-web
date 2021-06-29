@@ -560,6 +560,8 @@
     "data-management-": "",
 
     "popup-data-title": "Thông tin dữ liệu",
+    "popup-data-title_basic": "Thông tin Cơ bản",
+    "popup-data-title_detail": "Thông tin Chi tiết",
     "popup-info-modal-title": "Thông tin mở rộng",
     "popup-info-modal-title_name": "Tên",
     "popup-info-modal-confirm_delete_title": "Chắc chắn xóa dữ liệu",

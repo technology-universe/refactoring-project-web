@@ -5,13 +5,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { FieldsDictionaryService } from '@core/services/fields-dictionary/fields-dictionary.service';
+import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { CacheAll } from '@app/core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-
+import { PopupConfig } from './poup-data.config';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'popup-data',
@@ -29,6 +30,12 @@ export class PopupDataComponent implements OnInit {
   _sortDic: LayerFieldsModel[] = [];
   _layerCode: string = "";
   _layerSubCode: string = "";
+  _basicInforFields: string[] = PopupConfig.basicInforFields;
+  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  _basicInforData: object;
+  _detailInforData: object;
+  _isShowBasicInfor: boolean = true;
+  _isShowDetailInfor: boolean = true;
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
@@ -44,7 +51,7 @@ export class PopupDataComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsDictionaryService, 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
     private mapService: MapService, private toast: ToastrService) { 
   }
 
@@ -100,6 +107,11 @@ export class PopupDataComponent implements OnInit {
       }
     }
   }
+
+  originalOrder(){
+    return 0;
+  }
+  
   //#endregion
 
   open(title: string, data: object, code: string, subCode: string){
@@ -108,6 +120,10 @@ export class PopupDataComponent implements OnInit {
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
+    this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
+    this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    this._isShowBasicInfor = true;
+    this._isShowDetailInfor = true;
     this.sortDic();
   }
 
@@ -125,9 +141,8 @@ export class PopupDataComponent implements OnInit {
     this.popupExtend.open(title, data);
   }
 
-  checkNotShowingField(field){
-    let notShowingFields = ["objectId", "id", "shape", "status", "statusUpdAt"];
-    if (notShowingFields.includes(field)) return false;
+  checkNotShowingField(field: string){
+    if (this._notShowingFields.includes(field)) return false;
     else return true;
   }
 
@@ -174,6 +189,14 @@ export class PopupDataComponent implements OnInit {
       layer: layer,
       data: this._data
     });
+  }
+
+  toggleBasicInfor(){
+    this._isShowBasicInfor = !this._isShowBasicInfor;
+  }
+
+  toggleDetailInfor(){
+    this._isShowDetailInfor = !this._isShowDetailInfor;
   }
 }
 

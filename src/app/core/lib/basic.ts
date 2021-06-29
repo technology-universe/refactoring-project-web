@@ -142,6 +142,54 @@ export class Basic {
 
     public static lowercaseFirstLetter(string: string) {
         return string.charAt(0).toLowerCase() + string.slice(1);
-      }
+    }
+
+    public static sortArrayByArray(arrTarget: any, arrSort: string[]) {
+        
+        let result = [];
+        
+        arrSort.forEach(function(key) {
+            var found = false;
+            arrTarget = arrTarget.filter(function(item) {
+                if(!found && item[0].key.toLowerCase() == key) {
+                    result.push(item);
+                    found = true;
+                    return false;
+                } else 
+                    return true;
+            })
+        })
+
+        return result;
+    }
+
+    public static sortObjectByArray(object: object, arrSort: string[]) {
+        
+        var objToArr = Object.keys(object).map((key) => [{
+            key: key,
+            value: object[key]
+        }]);
+        
+        let intersectArr  = this.sortArrayByArray(objToArr, arrSort);
+
+        let returnObjIntersect = {}
+        for (let item of intersectArr){
+            returnObjIntersect[item[0].key] = item[0].value;
+        }
+        return returnObjIntersect;
+    }
+
+
+    public static diffenceBetweenObjects(objTarget: object, objRemove: object) {
+        var result = {};
+        var keys = Object.keys(objRemove);
+
+        for (var key in objTarget) {
+            if (!keys.includes(key)) {
+                result[key] = objTarget[key];
+            }
+        }
+        return result
+    }
 }
 

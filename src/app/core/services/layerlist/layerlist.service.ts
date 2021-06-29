@@ -26,7 +26,7 @@ export class LayerListService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey);
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url, {headers: headers});
   }
 

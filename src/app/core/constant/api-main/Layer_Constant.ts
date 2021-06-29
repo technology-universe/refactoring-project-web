@@ -15,7 +15,7 @@ export const LayerConstant = {
     LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}', 
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
 
-    LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}',
+    LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',

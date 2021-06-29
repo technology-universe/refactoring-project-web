@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
@@ -11,8 +10,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 @Injectable({
   providedIn: 'root'
 })
-export class FieldsDictionaryService {
-  //auth
+export class FieldsService {
+  //this service use to init dictionary and dropdown for fields of Popup Component
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL_LOCAL;
   token: string;
