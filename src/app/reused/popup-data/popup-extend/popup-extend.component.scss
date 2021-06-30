@@ -9,19 +9,19 @@
     background-color: white; 
     &.top-left {
         left: 20rem;
-        height: 50%;
-        max-height: 50%;
+        height: 30rem;
+        max-height: 30rem;
     }
 
     &.top-right{
         right: 24rem;
         top: 70px;
-        height: 50%;
-        max-height: 50%;
+        height: 30rem;
+        max-height: 30rem;
     }
 
     .card-footer {
-        height: 50px!important;
+        height: 70px!important;
         padding-left: 1rem;
         padding-right: .5rem;
     } 

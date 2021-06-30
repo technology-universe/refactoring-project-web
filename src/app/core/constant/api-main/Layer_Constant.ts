@@ -6,7 +6,7 @@ export const LayerConstant = {
     LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_DELETE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_IMPORT_DATA: '{layer_code}/{layer_subCode}/importExcel',
-    LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel',
+    LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel?searchKey={searchKey}',
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 

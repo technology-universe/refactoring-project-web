@@ -9,7 +9,8 @@ import { SelectboxComponent } from '@reused/selectbox/selectbox.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
-
+import { MapService } from '@core/map/services/map.service';
+import { SearchWidgetConfig } from './search-widget.config';
 
 @Component({
   selector: 'search-widget',
@@ -33,6 +34,7 @@ export class SearchWidgetComponent implements OnInit {
    listLayers: LayerListModel[] = [];
 
    searchKey: string = "";
+   searchKeyForDownload: string = "";
    selectboxTitle: string = "search-widget-selectbox_title";
    showingResults: any = [];
    allResults: any = [];
@@ -40,13 +42,15 @@ export class SearchWidgetComponent implements OnInit {
    selectedLayer: LayerListModel;
    selectedLayerFields: any;
 
+   isSearchAttributes: boolean = true;
+
    page: number = 1;
    pageSize: number = 10;
    sort: string = "asc";
    sortBy: string = "objectid";
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
-    private searchService: SearchService, private toast:ToastrService) { 
+    private searchService: SearchService, private toast:ToastrService, private mapService: MapService) { 
   }
  
   ngOnInit(): void {
@@ -109,28 +113,50 @@ export class SearchWidgetComponent implements OnInit {
   rowClick(data) {
     this.onClickSearchRow.emit(data);
   }
-  //#endregion
 
-  //#region Search
   onSelectLayer(typeOfSearch, $event){
+    if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
+    else this.isSearchAttributes = false;
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
-    let subCode = this.selectedLayer.subCode ? this.selectedLayer.subCode : "";
-    this.getLayerFields(this.selectedLayer.code, subCode);
+    this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
+  changePage($event){
+    this.page = $event as number;
+    if (this.isSearchAttributes) {
+      this.submitSearchAttributes();
+    } else {
+      //call func search spatial
+    }
+  }
+
+  downloadExcel(){
+    console.log(this.selectedLayer.subCode)
+    try {
+      this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+        Basic.exportExcel(rs, this.selectedLayer.code);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }  
+  }
+  //#endregion
+
+  //#region Search Attributes
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
   }
 
-  submitSearch(){
+  submitSearchAttributes(){
     try {
+      this.searchKeyForDownload = this.searchKey;
       this.searchService.searchListPaging(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingResults = result.data.content;
-          this.searchAll();
+          this.searchAttributesAll();
         } else {
           this.toast.error(result.message);
         }
@@ -142,7 +168,7 @@ export class SearchWidgetComponent implements OnInit {
     }
   }
 
-  searchAll(){
+  searchAttributesAll(){
     try {
       this.searchService.searchAll(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -157,11 +183,6 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-  }
-
-  changePage($event){
-    this.page = $event as number;
-    this.submitSearch();
   }
  
 }

@@ -1,13 +1,39 @@
-
 .card.popup-data {
     position: absolute;
-    left: 0;
     z-index: 1000;
     width: 20rem!important;
     background-color: white; 
-    height: 100%;
-    max-height: 100%;
     box-shadow: 5px 0 5px -2px rgba(0,0,0,0.1) !important;
+
+    &.top-left {
+        height: 100%;
+        max-height: 100%;
+        &.minimize{
+            height: 50px!important;
+            right: 24rem;
+            bottom: 0;
+        }
+        &.maximize{
+            height: 100%!important;
+            left: 0;
+        }
+    }
+
+    &.top-right{
+        height: calc(100% - 140px);
+        max-height: calc(100% - 140px);
+        &.minimize{
+            height: 50px!important;
+            right: 24rem;
+            bottom: 0;
+        }
+        &.maximize{
+            height: calc(100% - 140px)!important;
+            right: 4rem;
+            top: 70px;
+        }
+    }
+
     .card-footer {
         height: 50px!important;
         padding-left: 1rem;
@@ -29,11 +55,21 @@
         height: calc(100% - 100px);
         max-height: calc(100% - 100px);
         overflow: auto;
-        .popup-content{
+        p.title-group-data {
+            font-weight: bold;
+            font-size: .85rem;
+            margin-top: .5rem;
+            margin-bottom: .5rem;
+        }
+        .popup-content-value{
             font-size: .8rem;
         }
+        .popup-content-title{
+            font-size: .8rem;
+            font-weight: 600;
+        }
         .popup-row {
-            margin-bottom: .5rem;
+            margin-left: .5rem;
             min-height: 30px;
         }
         .popup-row:hover{
@@ -41,12 +77,12 @@
         }
     }
 }
-.popup-extend {
-    position: absolute;
-    left: 20rem;
-    z-index: 900;
-    box-shadow: 5px 0 5px -2px rgba(0,0,0,0.1) !important;
-    background-color: white; 
-    width: 20rem!important;
-    background-color: white; 
+
+.btn-action{
+    padding: 0!important;
+    margin-left: .2rem;
+    &:hover{
+        background-color: #ccc;
+        border-radius: 50%;
+    }
 }

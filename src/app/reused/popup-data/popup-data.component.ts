@@ -11,7 +11,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { PopupConfig } from './poup-data.config';
+import { PopupConfig } from '../shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 
 @Component({
@@ -24,7 +24,7 @@ export class PopupDataComponent implements OnInit {
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/ 
-  _data: object = {};
+  _data: any = {};
   _title: string = "";
   _dic: LayerFieldsModel[] = [];
   _sortDic: LayerFieldsModel[] = [];
@@ -122,6 +122,8 @@ export class PopupDataComponent implements OnInit {
 
   open(title: string, data: object, code: string, subCode: string){
     this.isHiddenPopup = false;
+    this._isMinimizePopup = false;
+
     this._title = "" + title;
     this._data = data;
     this._layerCode = code;
@@ -197,6 +199,38 @@ export class PopupDataComponent implements OnInit {
     });
   }
 
+  downloadExcel(){
+    console.log(this._data)
+    try {
+      this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
+        let fileName = "downloadfile.xlsx"
+            var newBlob = new Blob([rs], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
+            
+            if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+                window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+                return;
+            }
+            
+            const data = window.URL.createObjectURL(newBlob);
+            
+            var link = document.createElement('a');
+            link.href = data;
+            link.download = fileName;
+
+            link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+            
+            setTimeout(function () {
+                window.URL.revokeObjectURL(data);
+                link.remove();
+            }, 100);
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }  
+  }
+
   toggleBasicInfor(){
     this._isShowBasicInfor = !this._isShowBasicInfor;
   }
@@ -207,6 +241,10 @@ export class PopupDataComponent implements OnInit {
 
   tooglePopupSize(){
     this._isMinimizePopup = !this._isMinimizePopup;
+  }
+
+  headerClick(){
+    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
 }
 

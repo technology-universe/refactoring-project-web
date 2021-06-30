@@ -191,5 +191,29 @@ export class Basic {
         }
         return result
     }
+
+    public static exportExcel(data: any, title: string) {
+        let date = new Date().getTime();
+        let fileName = "ExportData_" + title + "_" + date + ".xlsx";
+        var newBlob = new Blob([data], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
+            
+        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+            window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+            return;
+        }
+        
+        const exportData = window.URL.createObjectURL(newBlob);
+        
+        var link = document.createElement('a');
+        link.href = exportData;
+        link.download = fileName;
+
+        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        
+        setTimeout(function () {
+            window.URL.revokeObjectURL(exportData);
+            link.remove();
+        }, 100);
+    }
 }
 

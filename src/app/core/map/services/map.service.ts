@@ -482,5 +482,22 @@ export class MapService {
 
       return this.http.delete(url, {headers: headers});
     }
+
+    public downloadFeatureFromLayer(layerCode: string, layerSubCode: string, searchKey: string) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token,
+        
+      });
+        
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_EXPORT_DATA)
+                                .replace("{layer_code}", layerCode.toLowerCase())
+                                .replace("{searchKey}", searchKey);
+
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.get(url, {headers: headers, responseType: 'blob'});
+    }
   //#endregion
 }
