@@ -23,6 +23,8 @@ export class LayerFieldsModel {
     nameEn: string;  ​​
     objClassCode: string;  ​​
     objClassSubCode: string;
+    apiURL: string;
+    componentUI: string;
 }
 
 export class LayerEditorModel {

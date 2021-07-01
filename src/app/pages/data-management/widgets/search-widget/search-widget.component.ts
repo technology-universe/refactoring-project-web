@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { SelectboxComponent } from '@reused/selectbox/selectbox.component';
 import { SearchService } from '../../shared/services/search.service';
@@ -31,23 +31,27 @@ export class SearchWidgetComponent implements OnInit {
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
 
    isHiddenSearchWidget: boolean = true;
+   isSearchAttributes: boolean = true;
+   
    listLayers: LayerListModel[] = [];
-
-   searchKey: string = "";
-   searchKeyForDownload: string = "";
-   selectboxTitle: string = "search-widget-selectbox_title";
+   selectedLayer: LayerListModel;
+   selectedLayerFields: LayerFieldsModel[];
    showingResults: any = [];
    allResults: any = [];
-
-   selectedLayer: LayerListModel;
-   selectedLayerFields: any;
-
-   isSearchAttributes: boolean = true;
 
    page: number = 1;
    pageSize: number = 10;
    sort: string = "asc";
    sortBy: string = "objectid";
+
+   // Search Attributes
+   searchKey: string = "";
+   searchKeyForDownload: string = "";
+   selectboxTitle: string = "search-widget-selectbox_title";
+
+  //Search Spatial
+   selectedSearchSpatialType: string = "";
+   searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
     private searchService: SearchService, private toast:ToastrService, private mapService: MapService) { 
@@ -57,7 +61,6 @@ export class SearchWidgetComponent implements OnInit {
      this.loadData();
   }
   //#region Main Func
- 
   loadData(){
     try {
       this.layerListService.getList("").subscribe(rs => {
@@ -77,6 +80,11 @@ export class SearchWidgetComponent implements OnInit {
 
   changeTab($event){
     this.selectedLayer = null;
+    this.selectedSearchSpatialType = "";
+    this.searchKey = "";
+    this.searchKeyForDownload = "";
+    this.showingResults = [];
+    this.allResults = [];
   }
 
   getLayerFields(layerCode, layerSubCode){
@@ -84,7 +92,7 @@ export class SearchWidgetComponent implements OnInit {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.selectedLayerFields = result.data;
+          this.selectedLayerFields = result.data as LayerFieldsModel[];
           console.log(this.selectedLayerFields)
         } else {
           this.toast.error(result.message);
@@ -133,7 +141,6 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   downloadExcel(){
-    console.log(this.selectedLayer.subCode)
     try {
       this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
         Basic.exportExcel(rs, this.selectedLayer.code);
@@ -184,5 +191,26 @@ export class SearchWidgetComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  //#endregion
+
+  //#region Search Spatial
+  onSelectSpatialType(type: string) {
+    this.selectedSearchSpatialType =  type;
+    switch (this.selectedSearchSpatialType) {
+      case this.searchSpatialType.rectangle:
+        
+        break;
+        
+      case this.searchSpatialType.circle:
+        
+        break;
+      
+      case this.searchSpatialType.lasso:
+        
+        break;
+    }
+  }
+
+  //#endregion
  
 }

@@ -25,7 +25,7 @@ export class PopupEditorComponent implements OnInit {
   _layerData: LayerEditorModel;
   _returnData: object = {};
   _basicInforFields: string[] = PopupConfig.basicInforFields;
-  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
   _basicInforData: object;
   _detailInforData: object;
 
@@ -96,8 +96,7 @@ export class PopupEditorComponent implements OnInit {
   //  }
  
   checkNotShowingField(field: string){
-    let notShowingFields = ["Id", "CreatedAt", "StatusUpdAt","UpdatedAt"];
-    if (notShowingFields.includes(field)) return false;
+    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
@@ -107,6 +106,7 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          console.log(this.layerFields)
           this.filterNotInputFields();
         } else {
           this.toast.error(result.message);
@@ -127,6 +127,7 @@ export class PopupEditorComponent implements OnInit {
           name: field.name,
           value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)]
         };
+        
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,

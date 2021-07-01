@@ -181,5 +181,12 @@ table.table {
       &:hover{
           background-color: rgba(231, 231, 231, 0.7);
       }
+      
+      &.active {
+        &.text-secondary{
+          color: white!important;
+          background-color: #51b0f8;
+        }
+      }
   }
 } 

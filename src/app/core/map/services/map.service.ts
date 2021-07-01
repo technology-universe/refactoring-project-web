@@ -6,8 +6,10 @@ import { ShapeModel } from '@shared/models/global.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { MapDefaultConfig } from '../map-config.constant';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
+import { SketchType } from "../interfaces/iMapPoint";
 import config from '@arcgis/core/config.js';
 import Map from '@arcgis/core/Map';
+import Basemap from '@arcgis/core/Basemap';
 import MapView from '@arcgis/core/views/MapView';
 import Draw from '@arcgis/core/views/draw/Draw';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
@@ -20,8 +22,10 @@ import { SpatialReference, Point, Polygon } from "@arcgis/core/geometry";
 import * as webMercatorUtils from "@arcgis/core/geometry/support/webMercatorUtils";
 import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
+import WebTileLayer from '@arcgis/core/layers/WebTileLayer';
 import Locate from '@arcgis/core/widgets/Locate';
 import * as projection from '@arcgis/core/geometry/projection';
+import Sketch from '@arcgis/core/widgets/Sketch';
 
 @Injectable({
   providedIn: 'root'
@@ -36,6 +40,7 @@ export class MapService {
   _locate?: Locate;
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
+  _sketchGraphic?: Graphic = new Graphic();
   highlightLayer?: Graphic;
 
   wkt: string =
@@ -60,11 +65,13 @@ export class MapService {
     //#region Initmap and Widgets
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
-      // config.assetsPath = "assets/";
-      //config.assetsPath = MapDefaultConfig.assetsPath.dev;
+      // config.assetsPath = MapDefaultConfig.assetsPath.dev;
+
+      // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.url, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,
+        // basemap: basemap,
       });
 
       if (options) {
@@ -93,6 +100,23 @@ export class MapService {
           components: ['attribution'],
         }
       });
+    }
+
+    public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {
+
+      var tiledLayer = new WebTileLayer({
+        urlTemplate: url
+      });
+
+      let basemap = new Basemap({
+        baseLayers: [
+          tiledLayer
+        ],
+        thumbnailUrl: imgUrl,
+        title: basemapName,
+        id: basemapName,
+      });
+      return basemap;
     }
 
     public addAllMapWidgets(): void {
@@ -202,14 +226,18 @@ export class MapService {
         view.hitTest(screenPoint)
           .then(function(response){
             if (response.results.length) {
-              //highlight feature
               var firstLayer = response.results[0];
-              var geometry = firstLayer.graphic.geometry;
-              this.highlightFeature(geometry);
-              //callback result
-              var _graphic = response.results[0].graphic;
-              if(_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
-              callback(_graphic.attributes) 
+              if (firstLayer.graphic.geometry) {
+                var geometry = firstLayer.graphic.geometry;
+                //highlight feature
+                this.highlightFeature(geometry);
+                //callback result
+                var _graphic = response.results[0].graphic;
+                if(_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+                callback(_graphic.attributes) 
+              } else {
+                callback(null);
+              }
             } else {
               callback(null);
             }
@@ -498,6 +526,13 @@ export class MapService {
       else url = url.replace("/{layer_subCode}", "");
 
       return this.http.get(url, {headers: headers, responseType: 'blob'});
+    }
+
+    public sketch(type: SketchType, callback){
+      let sketch = new Sketch({
+        layer: this._sketchGraphic,
+        view: this.mapView,
+      });
     }
   //#endregion
 }

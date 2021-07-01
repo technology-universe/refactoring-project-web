@@ -17,11 +17,16 @@ export const MapDefaultConfig = {
         dev: "/assets",
         prod: "assets/"
     },
+    basemapConfig: {
+        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        name: "Street Map",
+        iconUrl: "assets/icon-layer/basemap/map_streets.png"
+    },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
-        zoomLevel: 10,
-        basemapId: BasemapId.topo,
+        zoomLevel: 9,
+        basemapId: BasemapId.streetsNavigationVector,
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,
