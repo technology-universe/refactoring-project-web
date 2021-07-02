@@ -37,7 +37,8 @@ export class MainComponent implements AfterViewInit {
   _data: any = [];
   _layerUrl: string = "";
   _crs_BDG: any;
-  _basemapImage: any;
+  _districtBasemapImage: any;
+  _wardFeatureLayer: any;
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -51,6 +52,7 @@ export class MainComponent implements AfterViewInit {
   selectedLayerToEditor: LayerListModel;
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
+  addingFeatureDistWard: any;
 
   selectedLayerToSearchSpatial: LayerListModel;
   selectedFeatureLayerToSearchSpatial: FeatureLayer;
@@ -59,9 +61,6 @@ export class MainComponent implements AfterViewInit {
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
     private toast:ToastrService, private translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
-  }
-
-  ngOnInit(): void {
   }
 
   ngAfterViewInit(): void {
@@ -88,7 +87,8 @@ export class MainComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    this._basemapImage = this.mapService.initBasemapImage();
+    this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+    this._wardFeatureLayer = this.mapService.initWardFeatureLayer();
   }
 
   getClickData(e){
@@ -294,13 +294,35 @@ export class MainComponent implements AfterViewInit {
     if (shapeType == "Point"){
       this.mapService.drawPoint((coord, geometry)=> {
         this.addingFeatureData = coord;
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
+        this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+          this.addingFeatureDistWard = e;
+          let result = {
+            distWard: this.addingFeatureDistWard,
+            coord: this.addingFeatureData
+          }
+          this._editorWidget.onAddingFeature(result);
+        })
       })
     } 
     if (shapeType == "Polygon"){
       this.mapService.drawPolygon("click", (coord, geometry)=> {
         this.addingFeatureData = [coord];
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
+        this.addingFeatureDistWard = {
+          district: {
+            name: "",
+            code: "",
+            type: ""
+          },
+          ward: {
+            name: "",
+            code: ""
+          }
+        }
+        let result = {
+          distWard: this.addingFeatureDistWard,
+          coord: this.addingFeatureData
+        }
+        this._editorWidget.onAddingFeature(result);
       })
     }
   }
@@ -327,9 +349,19 @@ export class MainComponent implements AfterViewInit {
   addFeature(data: object){
     this.mapService.resetDraw();
     let obj = {};
+    //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
       coordinates: this.addingFeatureData
+    }
+    //create distward
+    if (this.selectedLayerToEditor.shapeType === "Point"){
+      obj['district'] = {
+        code: this.addingFeatureDistWard.district.code,
+      }
+      obj['ward'] = {
+        code: this.addingFeatureDistWard.ward.code,
+      }
     }
     for (const [key, value] of Object.entries(data)) {
       obj[key] = value.value;

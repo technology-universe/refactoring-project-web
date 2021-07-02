@@ -7,6 +7,7 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { MapService } from '@core/map/services/map.service';
 
 @Component({
   selector: 'editor-widget',
@@ -35,9 +36,10 @@ export class EditorWidgetComponent implements OnInit {
    isContinueAdding: boolean = false;
    isFillInput: boolean = false;
    addingData: any;
+   distWard: any;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService) { 
+    private toast:ToastrService, private mapService:MapService) { 
    }
  
    ngOnInit(): void {
@@ -83,12 +85,14 @@ export class EditorWidgetComponent implements OnInit {
   onAddingFeature(data){
     this.isFillInput = false;
     this.isAddingFeature = true;
-    this.addingData = data;
+    this.addingData = data.coord;
+    this.distWard = data.distWard;
   }
 
   submitAdd(){
     this.onAction.emit({
       data: this.addingData,
+      distWard: this.distWard,
       type: "submit"
     })
   }
@@ -132,7 +136,14 @@ export class EditorWidgetComponent implements OnInit {
   //#region filling coordinates to add
   submitFillingCoordinates(coord){
     let data = [parseFloat(coord.longitude), parseFloat(coord.latitude)];
-    this.onAddingFeature(data)
+    let geom = this.mapService.getGeometryFromCoordinates(data);
+    this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+      let result = {
+        distWard: e,
+        coord: data
+      }
+      this.onAddingFeature(result);
+    })
   }
 
   onFillInput(){

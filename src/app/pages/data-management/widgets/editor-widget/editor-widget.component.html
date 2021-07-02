@@ -29,10 +29,17 @@
                         </div>
                     </div>
                     <div class="mt-4 mb-4">
-                        {{"editor-widget-add_feature1" | translate}} 
+                        {{"editor-widget-add_feature_1" | translate}} 
                         <b>{{selectedLayer.name}}</b>
-                        {{"editor-widget-add_feature2" | translate}}
+                        {{"editor-widget-add_feature_2" | translate}}
                         <b>[{{addingData}}]</b>
+                        <span *ngIf="selectedLayer.shapeType === 'Point'">
+                            {{"editor-widget-add_feature_3" | translate}}
+                            <b>{{distWard.ward.name ? distWard.ward.name : ('global_unknown' | translate)}}</b>, 
+                            {{distWard.district.type}}
+                            <b> {{distWard.district.name ? distWard.district.name : ('global_unknown' | translate)}}</b>.
+                        </span>
+                        
                     </div>
                 </div>
                 <div class="card-footer border-top text-center">

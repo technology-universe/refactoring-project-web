@@ -188,7 +188,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     this.mapService.addAllMapWidgets();
     this.map = this.mapService.map;
     this.view = this.mapService.mapView;
-    this._basemapImage = this.mapService.initBasemapImage();
+    this._basemapImage = this.mapService.initDistrictBasemapImage();
   }
 
   showLayer(id) {

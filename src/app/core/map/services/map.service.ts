@@ -7,6 +7,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { MapDefaultConfig } from '../map-config.constant';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
 import config from '@arcgis/core/config.js';
+import { District } from '../constants/district.const';
 import Map from '@arcgis/core/Map';
 import Basemap from '@arcgis/core/Basemap';
 import MapView from '@arcgis/core/views/MapView';
@@ -263,12 +264,21 @@ export class MapService {
       if (this.highlightLayer) this.mapView.graphics.remove(this.highlightLayer);
     }
 
-    public initBasemapImage(){
+    public initDistrictBasemapImage(){
       let basemapImage = new MapImageLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh30/MapServer"
+        url: MapDefaultConfig.arcgisServerSettings.url + "/district/MapServer"
       });
       this.map.add(basemapImage); 
       return basemapImage;
+    }
+
+    public initWardFeatureLayer(){
+      var featureLayer = new FeatureLayer({
+        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
+        outFields: MapDefaultConfig.arcgisServerSettings.fields,
+      });
+      this.map.add(featureLayer); 
+      return featureLayer;
     }
 
     public initFeatureLayer(url){
@@ -328,6 +338,19 @@ export class MapService {
 
     public clearDraw(){
       this.mapView.graphics.remove(this._drawGraphic);
+    }
+
+    public getGeometryFromCoordinates(coord: number[]){
+      const point = {
+        type: 'point',
+        x: coord[0],
+        y: coord[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
+      let graphic = new Graphic({
+        geometry: point,
+      });
+      return graphic.geometry;
     }
 
     public drawPoint(callback){
@@ -565,6 +588,50 @@ export class MapService {
         let coordinates = projection.project(polygonWgs84, toProj) as Polygon;
         callback(coordinates.rings[0]);
       }.bind(this))
+    }
+
+    public spatialQueryGetWardDistrict(geometry, callback) {
+      let fl = new FeatureLayer({
+        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
+        outFields: MapDefaultConfig.arcgisServerSettings.fields,
+      });
+      let query = fl.createQuery();
+      query.geometry = geometry;  // the point location of the pointer
+      query.spatialRelationship = "intersects";  // this is the default
+      query.returnGeometry = true;
+      query.outFields = [ "*" ];
+    
+      fl.queryFeatures(query).then(function(response){
+        if (response.features.length > 0){
+          let returnData = response.features[0].attributes;
+          let district;
+
+          for (let dis of District){
+            if (dis.code === returnData.DistrictCode) district = dis;
+          }
+          let cbResult = {
+            district: district,
+            ward: {
+              name: returnData.Name,
+              code: returnData.Code
+            }
+          }
+          callback(cbResult)
+        } else {
+          let cbResult = {
+            district: {
+              name: "",
+              code: "",
+              type: ""
+            },
+            ward: {
+              name: "",
+              code: ""
+            }
+          }
+          callback(cbResult)
+        }
+      }.bind(this));
     }
 
     public spatialQueryFeaturelayer(featureLayer: FeatureLayer, geometry, layerType: string, callback) {

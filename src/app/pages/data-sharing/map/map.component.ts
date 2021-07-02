@@ -48,7 +48,7 @@ export class MapComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    //this._basemapImage = this.mapService.initBasemapImage();
+    //this._basemapImage = this.mapService.initDistrictBasemapImage();
 
     this.mapService.onClick((e) => {
       if (e) {
