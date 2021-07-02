@@ -38,7 +38,7 @@ export class MainComponent implements AfterViewInit {
   _layerUrl: string = "";
   _crs_BDG: any;
   _districtBasemapImage: any;
-  _wardFeatureLayer: any;
+  _wardBasemapImage: any;
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -88,7 +88,7 @@ export class MainComponent implements AfterViewInit {
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
     this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
-    this._wardFeatureLayer = this.mapService.initWardFeatureLayer();
+    this._wardBasemapImage = this.mapService.initWardBasemapImage();
   }
 
   getClickData(e){

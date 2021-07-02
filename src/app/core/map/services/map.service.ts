@@ -272,12 +272,19 @@ export class MapService {
       return basemapImage;
     }
 
+    public initWardBasemapImage(){
+      let basemapImage = new MapImageLayer({
+        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/MapServer"
+      });
+      this.map.add(basemapImage); 
+      return basemapImage;
+    }
+
     public initWardFeatureLayer(){
       var featureLayer = new FeatureLayer({
         url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
         outFields: MapDefaultConfig.arcgisServerSettings.fields,
       });
-      this.map.add(featureLayer); 
       return featureLayer;
     }
 
