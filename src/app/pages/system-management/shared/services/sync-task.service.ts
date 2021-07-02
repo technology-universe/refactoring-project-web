@@ -40,7 +40,8 @@ export class SyncTaskService {
             name: "",
             objClass: "",
             syncURL: '',
-            description:'' 
+            description:'',
+            apiMain: '' 
         },
         syncStatus: {
             id: '',

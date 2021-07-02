@@ -925,13 +925,15 @@
     "sync-config-job-description": "Mô tả",
     "sync-config-job-description-detail": "Mô tả chi tiết",
     "sync-config-job-obj-class": "Lớp đối tượng",
-    "sync-config-job-URL": "Đường dẫn",
+    "sync-config-job-URL": "Đường dẫn API.LGSP",
+    "sync-config-job-api-main": "Đường dẫn API.MAIN",
     "sync-config-job-confirmdelete_title": "Chắc chắn xóa công việc này?",
     "sync-config-job-confirmdelete_subtitle": "Sau khi xóa thành công, công việc này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "sync-config-job_name_require": "Vui lòng nhập tên công việc",
     "sync-config-job_description_require": "Vui lòng nhập mô tả công việc",
     "sync-config-job_objClass_require": "Vui lòng nhập lớp đối tượng",
-    "sync-config-job_syncURL_require": "Vui lòng nhập đường dẫn",
+    "sync-config-job_syncURL_require": "Vui lòng nhập đường dẫn API.LGSP",
+    "sync-config-job_api_main_require": "Vui lòng nhập đường dẫn API.MAIN",
     "sync-config-job-create_success": "Tạo mới công việc thành công",
     "sync-config-job-update_success": "Cập nhật công việc thành công",
     "sync-config-job-delete_success": "Xóa công việc thành công",
@@ -961,6 +963,6 @@
     "sync-config-task_statusName_require": "Vui lòng nhập trạng thái",
     "sync-config-task-create_success": "Tạo mới tác vụ thành công",
     "sync-config-task-update_success": "Cập nhật tác vụ thành công",
-    "sync-config-task-delete_success": "Xóa tác vụ thành công"
-
+    "sync-config-task-delete_success": "Xóa tác vụ thành công",
+    "sync-config-task-create": "Tạo mới tác vụ"
 }
