@@ -64,5 +64,43 @@ export const MapDefaultConfig = {
                 width: 2
             }
         }
+    },
+    drawGraphic: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: 'red',
+            size: '12px',
+          },
+        polygon: {
+            type: "simple-fill",
+            size: "3px",
+            color: [196, 229, 255, 0.30],
+            outline: {
+              color: [0, 143, 255],
+              width: 1
+            }
+          } 
+    },
+    spatialQueryResult: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: [ 41, 242, 71, 0.5 ],
+            size: '12px',
+            outline: {
+              color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        },
+        polygon: {
+            type: "simple-fill",
+            color: [ 41, 242, 71, 0.5 ],
+            style: "solid",
+            outline: {
+              color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        } 
     }
 }

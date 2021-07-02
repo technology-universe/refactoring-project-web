@@ -585,7 +585,8 @@
     "search-widget-spatial_rectangle": "Tìm kiếm thuộc đa giác",
     "search-widget-spatial_circle": "Tìm kiếm thuộc đường tròn",
     "search-widget-spatial_lasso": "Tìm kiếm thuộc vùng vẽ tay",
-
+    "search-widget-results_infor_1": "Tìm thấy",
+    "search-widget-results_infor_2": "kết quả.",
 
     "editor-widget-create_title": "Thêm mới dữ liệu lớp",
     "editor-widget-create_success": "Tạo mới thành công dữ liệu cho lớp ",

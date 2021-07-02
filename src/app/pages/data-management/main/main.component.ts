@@ -52,6 +52,10 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
 
+  selectedLayerToSearchSpatial: LayerListModel;
+  selectedFeatureLayerToSearchSpatial: FeatureLayer;
+  searchSpatialResultData: any;
+
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
     private toast:ToastrService, private translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
@@ -247,6 +251,17 @@ export class MainComponent implements AfterViewInit {
     this.isShowSearchWidget = false;
   }
 
+  querySpatial($event){
+    let geometry = $event.geometry;
+    this.selectedLayerToSearchSpatial = $event.layerData;
+    this.selectedFeatureLayerToSearchSpatial = this.returnFeatureLayer(this.selectedLayerToSearchSpatial.id);
+    this.mapService.spatialQueryFeaturelayer(this.selectedFeatureLayerToSearchSpatial, geometry,  this.selectedLayerToSearchSpatial.shapeType, (rs) => {
+      console.log(rs)
+      //return data after call api get search spatial data
+      this._searchWidget.onSpatialQueryResults(rs);
+    })
+  }
+
   zoomToFeature($event){
     let shape = $event.shape as ShapeModel;
     if (shape.type === "Point"){
@@ -277,14 +292,14 @@ export class MainComponent implements AfterViewInit {
     this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
     let shapeType = this.selectedLayerToEditor.shapeType;
     if (shapeType == "Point"){
-      this.mapService.drawPoint((e)=> {
-        this.addingFeatureData = e;
+      this.mapService.drawPoint((coord, geometry)=> {
+        this.addingFeatureData = coord;
         this._editorWidget.onAddingFeature(this.addingFeatureData);
       })
     } 
     if (shapeType == "Polygon"){
-      this.mapService.drawPolygon((e)=> {
-        this.addingFeatureData = [e];
+      this.mapService.drawPolygon("click", (coord, geometry)=> {
+        this.addingFeatureData = [coord];
         this._editorWidget.onAddingFeature(this.addingFeatureData);
       })
     }
@@ -328,7 +343,7 @@ export class MainComponent implements AfterViewInit {
           this.selectedFeatureLayerToEditor.refresh();
           // remove draw obj
           this._popupCreate.close();
-          this.mapService.removeDrawObj();
+          this.mapService.clearDraw();
           // publish add success to Editor Widget
           this.publishAddingSuccess(); 
         } else {

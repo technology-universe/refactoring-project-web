@@ -6,7 +6,6 @@ import { ShapeModel } from '@shared/models/global.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 import { MapDefaultConfig } from '../map-config.constant';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
-import { SketchType } from "../interfaces/iMapPoint";
 import config from '@arcgis/core/config.js';
 import Map from '@arcgis/core/Map';
 import Basemap from '@arcgis/core/Basemap';
@@ -19,13 +18,13 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import Graphic from '@arcgis/core/Graphic';
 import PopupTemplate from '@arcgis/core/PopupTemplate';
 import { SpatialReference, Point, Polygon } from "@arcgis/core/geometry";
+import Circle from "@arcgis/core/geometry/Circle";
 import * as webMercatorUtils from "@arcgis/core/geometry/support/webMercatorUtils";
 import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import WebTileLayer from '@arcgis/core/layers/WebTileLayer';
 import Locate from '@arcgis/core/widgets/Locate';
 import * as projection from '@arcgis/core/geometry/projection';
-import Sketch from '@arcgis/core/widgets/Sketch';
 
 @Injectable({
   providedIn: 'root'
@@ -40,7 +39,7 @@ export class MapService {
   _locate?: Locate;
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
-  _sketchGraphic?: Graphic = new Graphic();
+  _searchSpatialGraphic?: Graphic[] = [];
   highlightLayer?: Graphic;
 
   wkt: string =
@@ -327,7 +326,7 @@ export class MapService {
       if (this._drawTool) this._drawTool.reset();
     }
 
-    public removeDrawObj(){
+    public clearDraw(){
       this.mapView.graphics.remove(this._drawGraphic);
     }
 
@@ -348,27 +347,28 @@ export class MapService {
         let spatialRef = this.spatialReferenceVn2000BDG();
         
         let latlngArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
+
+        let geometry = this.createPointGraphic(evt.coordinates);
         
-        this.transformProjectionPoint(latlngArr, SpatialReference.WGS84, spatialRef, (e) => {
-          callback(e)
+        this.transformProjectionPoint(latlngArr, SpatialReference.WGS84, spatialRef, (coord) => {
+          callback(coord, geometry)
         })
       }.bind(this));
     }
 
-    public drawPolygon(callback){
+    public drawPolygon(type, callback){
       if (!this._drawTool) {
         this._drawTool = new Draw({
           view: this.mapView
         });
       }
 
-      let action = this._drawTool.create("polygon", {mode: "click"});
+      let action = this._drawTool.create("polygon", {mode: type});
 
       action.on("vertex-add", (e) => {
         this.createPolygonGraphic(e.vertices)
       });
 
-      //Vertex removal event
       action.on("vertex-remove", (e) => {
         this.createPolygonGraphic(e.vertices)
       });
@@ -379,13 +379,60 @@ export class MapService {
 
       action.on("draw-complete", function (e) {
         let spatialRef = this.spatialReferenceVn2000BDG();
-        this.transformProjectionPolygon(e.vertices, this.mapView.spatialReference, spatialRef, (e) => {
-          callback(e)
+        let geometry = this.createPolygonGraphic(e.vertices);
+        this.transformProjectionPolygon(e.vertices, this.mapView.spatialReference, spatialRef, (coord) => {
+          callback(coord, geometry);
         })
       }.bind(this));
     }
 
-    createPointGraphic(coordinates): any {
+    public drawRectangle(callback){
+      if (!this._drawTool) {
+        this._drawTool = new Draw({
+          view: this.mapView
+        });
+      }
+
+      let action = this._drawTool.create("rectangle", {mode: "click"});
+
+      action.on("vertex-remove", (e) => {
+        this.createRectangleGraphic(e.vertices)
+      });
+
+      action.on("cursor-update", (e) => {
+        this.createRectangleGraphic(e.vertices)
+      });
+
+      action.on("draw-complete", (e) => {
+        let geometry = this.createRectangleGraphic(e.vertices);
+        callback(e.vertices, geometry);
+      });
+    }
+
+    public drawCircle(callback){
+      if (!this._drawTool) {
+        this._drawTool = new Draw({
+          view: this.mapView
+        });
+      }
+
+      let action = this._drawTool.create("circle", {mode: "click"});
+
+      action.on("vertex-remove", (e) => {
+        this.createCircleGraphic(e.vertices)
+      });
+
+      action.on("cursor-update", (e) => {
+        this.createCircleGraphic(e.vertices)
+      });
+
+      action.on("draw-complete", (e) => {
+        let geometry = this.createCircleGraphic(e.vertices);
+        callback(e.vertices, geometry);
+      });
+    }
+
+    public createPointGraphic(coordinates): any {
       this.mapView.graphics.remove(this._drawGraphic);
       const point = {
         type: 'point',
@@ -394,34 +441,22 @@ export class MapService {
         spatialReference: this.mapView.spatialReference
       };
 
-      const symb = {
-        type: "simple-marker",
-        style: 'circle',
-        color: 'red',
-        size: '16px',
-      }
+      const symb = MapDefaultConfig.drawGraphic.point;
       
       this._drawGraphic = new Graphic({
         geometry: point,
         symbol: symb
       });
       this.mapView.graphics.add( this._drawGraphic);
-      return  this._drawGraphic.geometry
+      return  this._drawGraphic.geometry;
     }
 
-    createPolygonGraphic(event): any {
+    public createPolygonGraphic(event): any {
       this.mapView.graphics.remove(this._drawGraphic);
 
       var vertices = event;
-      const simpleMarkerSymbol = {
-        type: "simple-fill",
-        size: "3px",
-        color: [196, 229, 255, 0.30],
-        outline: {
-          color: [0, 143, 255],
-          width: 1
-        }
-      }
+      const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
+
       this._drawGraphic = new Graphic({
         geometry: new Polygon({
           hasZ: false,
@@ -436,7 +471,75 @@ export class MapService {
       return  this._drawGraphic.geometry
     }
 
-    transformProjectionPoint(coord, fromProj, toProj, callback){
+    public createRectangleGraphic(event) {
+      this.mapView.graphics.remove(this._drawGraphic);
+
+      const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
+
+      var vertices = event;
+      
+      if(vertices.length<2){
+        return
+      }
+
+      var rings=[vertices[0],[vertices[0][0],vertices[1][1]],vertices[1],[vertices[1][0],vertices[0][1]]];
+
+      this._drawGraphic = new Graphic({
+        geometry: new Polygon({
+          hasZ: false,
+          hasM: false,
+          rings: [rings],
+          spatialReference: this.mapView.spatialReference
+        }),
+        symbol: simpleMarkerSymbol
+      });
+
+      this.mapView.graphics.add(this._drawGraphic);
+      return  this._drawGraphic.geometry;
+    }
+
+    public createCircleGraphic(event) {
+      this.mapView.graphics.remove(this._drawGraphic);
+      var vertices = event;
+      if(vertices.length<2){
+        return
+      }
+  
+      var center = new Point({
+        hasZ: false,
+        hasM: false,
+        x:vertices[0][0],
+        y:vertices[0][1],
+        spatialReference: this.mapView.spatialReference
+      });
+
+      var dis = center.distance(new Point({
+        hasZ: false,
+        hasM: false,
+        x:vertices[1][0],
+        y:vertices[1][1],
+        spatialReference: this.mapView.spatialReference
+      }));
+
+      const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
+
+      this._drawGraphic = new Graphic({
+        geometry: new Circle({
+        hasZ: false,
+        hasM: false,
+        center: center,
+        radius: dis,
+        spatialReference: this.mapView.spatialReference
+      }),
+        symbol: simpleMarkerSymbol
+      });
+
+      this.mapView.graphics.add(this._drawGraphic);
+
+      return  this._drawGraphic.geometry;
+    }
+
+    public transformProjectionPoint(coord, fromProj, toProj, callback){
       var point = new Point({
         longitude: coord[0],
         latitude: coord[1],
@@ -449,7 +552,7 @@ export class MapService {
       }.bind(this))
     }
 
-    transformProjectionPolygon(coord, fromProj, toProj, callback){
+    public transformProjectionPolygon(coord, fromProj, toProj, callback){
       let polygon = new Polygon({
         hasZ: false,
         hasM: false,
@@ -462,6 +565,46 @@ export class MapService {
         let coordinates = projection.project(polygonWgs84, toProj) as Polygon;
         callback(coordinates.rings[0]);
       }.bind(this))
+    }
+
+    public spatialQueryFeaturelayer(featureLayer: FeatureLayer, geometry, layerType: string, callback) {
+      let query = featureLayer.createQuery();
+      query.geometry = geometry;  // the point location of the pointer
+      query.spatialRelationship = "intersects";  // this is the default
+      query.returnGeometry = true;
+      query.outFields = [ "*" ];
+    
+      featureLayer.queryFeatures(query).then(function(response){
+        let returnData = []
+        for (let item of response.features) {
+          returnData.push(item.attributes)
+        }
+        callback(returnData)
+        this.showSpatialQueryResults(layerType, response);
+      }.bind(this));
+    }
+
+    public showSpatialQueryResults(type, results){
+      this.clearSpatialQueryResults();
+      let symbol;
+      if (type == "Point") symbol = MapDefaultConfig.spatialQueryResult.point;
+      if (type == "Polygon") symbol = MapDefaultConfig.spatialQueryResult.polygon;
+
+      results.features.map((feature: Graphic) => {
+        feature.symbol = symbol;
+      });
+
+      this._searchSpatialGraphic = results.features;
+
+      this.mapView.graphics.addMany(this._searchSpatialGraphic);
+    }
+
+    public clearSpatialQueryResults(){
+      if (this._searchSpatialGraphic.length > 0){
+        for (let item of this._searchSpatialGraphic){
+          this.mapView.graphics.remove(item);
+        }
+      }  
     }
     //#endregion
   //#endregion
@@ -526,13 +669,6 @@ export class MapService {
       else url = url.replace("/{layer_subCode}", "");
 
       return this.http.get(url, {headers: headers, responseType: 'blob'});
-    }
-
-    public sketch(type: SketchType, callback){
-      let sketch = new Sketch({
-        layer: this._sketchGraphic,
-        view: this.mapView,
-      });
     }
   //#endregion
 }

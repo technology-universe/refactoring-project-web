@@ -7,5 +7,10 @@ export const SearchWidgetConfig = {
     rectangle: "rectangle",
     circle: "circle",
     lasso: "lasso"
+  },
+  drawPolygonType: {
+    click: "click",
+    lasso: "freehand",
+    hybrid: "hybrid"
   }
 }

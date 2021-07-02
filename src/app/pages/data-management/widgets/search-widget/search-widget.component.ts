@@ -23,7 +23,8 @@ export class SearchWidgetComponent implements OnInit {
    **giao diện của search widget**
    *******************************/ 
    @Output() onClose = new EventEmitter<any>();
-   @Output() onClickSearchRow = new EventEmitter<object>();
+   @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
+   @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
    @ViewChild('tabset') tabset;
    @ViewChild(SelectboxComponent) _selectbox;
 
@@ -52,13 +53,14 @@ export class SearchWidgetComponent implements OnInit {
   //Search Spatial
    selectedSearchSpatialType: string = "";
    searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
+   allSpatialQueryResults : any = [];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
     private searchService: SearchService, private toast:ToastrService, private mapService: MapService) { 
   }
  
   ngOnInit(): void {
-     this.loadData();
+     
   }
   //#region Main Func
   loadData(){
@@ -80,11 +82,8 @@ export class SearchWidgetComponent implements OnInit {
 
   changeTab($event){
     this.selectedLayer = null;
-    this.selectedSearchSpatialType = "";
-    this.searchKey = "";
-    this.searchKeyForDownload = "";
-    this.showingResults = [];
-    this.allResults = [];
+    this.clearAttributesSearch()   
+    this.clearSpatialSearch();
   }
 
   getLayerFields(layerCode, layerSubCode){
@@ -93,7 +92,6 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data as LayerFieldsModel[];
-          console.log(this.selectedLayerFields)
         } else {
           this.toast.error(result.message);
         }
@@ -106,11 +104,15 @@ export class SearchWidgetComponent implements OnInit {
   }
  
   open(){
-     this.isHiddenSearchWidget = false;
+    this.loadData();
+    this.isHiddenSearchWidget = false;
   }
  
   close(){
      this.isHiddenSearchWidget = true;
+     this.selectedLayer = null;
+     this.clearAttributesSearch()   
+     this.clearSpatialSearch();
      this.onClose.emit();
   }
 
@@ -125,6 +127,9 @@ export class SearchWidgetComponent implements OnInit {
   onSelectLayer(typeOfSearch, $event){
     if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
     else this.isSearchAttributes = false;
+
+    this.clearAttributesSearch()   
+    this.clearSpatialSearch();
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
@@ -148,6 +153,13 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }  
+  }
+
+  clearAttributesSearch(){
+    this.searchKey = "";
+    this.searchKeyForDownload = "";
+    this.showingResults = [];
+    this.allResults = [];
   }
   //#endregion
 
@@ -198,19 +210,50 @@ export class SearchWidgetComponent implements OnInit {
     this.selectedSearchSpatialType =  type;
     switch (this.selectedSearchSpatialType) {
       case this.searchSpatialType.rectangle:
-        
+        this.mapService.drawRectangle((e, geometry)=> {
+          let returnData = {
+            type: this.searchSpatialType.rectangle,
+            geometry: geometry,
+            layerData: this.selectedLayer
+          }
+          this.onSpatialSearch.emit(returnData)
+        })
         break;
         
       case this.searchSpatialType.circle:
-        
+        this.mapService.drawCircle((e, geometry)=> {
+          let returnData = {
+            type: this.searchSpatialType.circle,
+            geometry: geometry,
+            layerData: this.selectedLayer
+          }
+          this.onSpatialSearch.emit(returnData)
+        })
         break;
       
       case this.searchSpatialType.lasso:
-        
+        this.mapService.drawPolygon(SearchWidgetConfig.drawPolygonType.lasso, (e, geometry)=> {
+          let returnData = {
+            type: this.searchSpatialType.lasso,
+            geometry: geometry,
+            layerData: this.selectedLayer
+          }
+          this.onSpatialSearch.emit(returnData)
+        })
         break;
     }
   }
 
+  clearSpatialSearch(){
+    this.selectedSearchSpatialType = "";
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+  }
+
+  onSpatialQueryResults($event){
+    this.allSpatialQueryResults = $event;
+  }
   //#endregion
  
 }

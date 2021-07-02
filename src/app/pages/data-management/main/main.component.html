@@ -4,7 +4,7 @@
         <popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupCreate($event)"></popup-editor>
         <add-on-widget></add-on-widget>
         <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()"></layer-list>
-        <search-widget (onClickSearchRow)="zoomToFeature($event)" (onClose)="closeSearchWidget()"></search-widget>
+        <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <div class="group-btn">
             <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
