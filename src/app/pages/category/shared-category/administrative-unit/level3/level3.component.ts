@@ -18,6 +18,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 })
 export class Level3Component implements OnInit {
 
+    opSelect: any
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     listWard: WardModel[] = []
@@ -27,10 +28,11 @@ export class Level3Component implements OnInit {
     pageSize: number = 10;
 
     districtCode: string
-    @Input() searchKey: string
+    searchKey: string
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
+
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -67,6 +69,7 @@ export class Level3Component implements OnInit {
             if (result.code === 0) {
                 this.listDistrict = result['data']
                 this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
+                this.opSelect = ""
             }
             else {
                 this.toast.error(result.message);
@@ -114,4 +117,11 @@ export class Level3Component implements OnInit {
         }] as ChangeURLModel[];
         this.basicService.replaceUrlParams(currentUrl, data);
     }
+
+    search($event) {
+        this.page = 1
+        this.searchKey = $event.target.value;
+        this.getWard(this.districtCode);
+    }
+
 }

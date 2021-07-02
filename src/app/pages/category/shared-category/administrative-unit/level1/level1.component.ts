@@ -18,10 +18,11 @@ export class Level1Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    @Input() searchKey: string
+    searchKey: string
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
+
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -79,6 +80,12 @@ export class Level1Component implements OnInit {
             value: this.searchKey
         }] as ChangeURLModel[];
         this.basicService.replaceUrlParams(currentUrl, data);
+    }
+
+    search($event) {
+        this.page = 1
+        this.searchKey = $event.target.value;
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
 }

@@ -54,7 +54,7 @@ export class _PermissionModel {
   ​​​allowView: number
   ​​​createdAt: string
   ​​​id: string
-  ​​​permObject: PermissionObjectModel
+  objClass: ObjClassModel
   ​​​permissionGroup: GroupPermissionModel
   ​​​updatedAt: string
 }
@@ -64,7 +64,7 @@ export class PermissionActionModel {
   allowDelete: number
   ​​​allowUpdate: number
   ​​​allowView: number
-  ​​​permObject: PermissionObjectModel
+  objClass: ObjClassModel
   ​​​permissionGroup: GroupPermissionModel
 }
 
@@ -78,3 +78,32 @@ export class UserPermissionActionModel {
   ​​​permissionGroup: GroupPermissionModel;
   user: UsersModel
 }
+
+export class ObjClassModel {
+  ​​​code: string;
+  createdAt: string;
+  funcModuleCode: string;
+  hasPerm: number; ​​
+  hasShape: number;  ​​
+  iconUrl: string;  ​​
+  id: string;​​
+  layerUrl: string;  ​​
+  name: string; ​​
+  nameEn: string;  ​​
+  shapeType: string;  ​​
+  subCode: string;
+}
+
+export class ObjClassActionModel {
+  ​​​code: string;
+  subCode: string;
+  name: string; ​​
+  nameEn: string; 
+  hasPerm: number; ​​
+  hasShape: number;
+  funcModuleCode: string;
+  ​​shapeType: string;
+  iconUrl: string;  ​​
+  layerUrl: string;  ​​
+}
+

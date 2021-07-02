@@ -1,10 +1,25 @@
 export const LayerConstant = {
-    LAYER_GET_LIST_DATA: '{layer_id}?searchKey={searchKey}',
-    LAYER_GET_LIST_PAGING_DATA: '{layer_id}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    LAYER_DETAIL_DATA: '{layer_id}/{data_id}',
-    LAYER_CREATE_DATA: '{layer_id}',
-    LAYER_UPDATE_DATA: '{layer_id}/{data_id}',
-    LAYER_DELETE_DATA: '{layer_id}/{data_id}',
-    LAYER_IMPORT_DATA: '{layer_id}/importExcel',
-    LAYER_EXPORT_DATA: '{layer_id}/exportExcel',
+    LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
+    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
+    LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
+    LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
+    LAYER_DELETE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
+    LAYER_IMPORT_DATA: '{layer_code}/{layer_subCode}/importExcel',
+    LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel?searchKey={searchKey}',
+
+    FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
+
+    LAYER_GET_ALL_FIELDS: 'objField', 
+    LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}', 
+    LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}', 
+    LAYER_UPDATE_FIELDS: 'objField/{field_id}',
+
+    LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}',
+    LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
+    LAYER_LIST_UPDATE: 'objClass/{layer_id}',
+    LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
+
+    LAYER_ONCLICK_GET_DATA: "indTradeData/search"
+
 }

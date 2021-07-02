@@ -1,0 +1,15 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from '@core/guard/auth.guard';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'planning', pathMatch: 'full' },
+  { path: 'planning', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
+  { path: 'report', canLoad:[AuthGuard], loadChildren: () => import('./report/report.module').then(m => m.ReportModule) },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class IndicatorsRoutingModule { }

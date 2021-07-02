@@ -1,1 +1,21 @@
-<p>data management side!</p>
+<div class="esri-view">
+    <div class="map-view" #map>
+        <popup-data [position]="'top-right'" (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></popup-data>
+        <popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupCreate($event)"></popup-editor>
+        <add-on-widget></add-on-widget>
+        <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()"></layer-list>
+        <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
+        <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
+        <div class="group-btn">
+            <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
+                <i class="mdi mdi-layers mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openSearchWidget()" title="{{'map-search_widget' | translate}}">
+                <i class="mdi mdi-magnify mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openEditorWidget()" title="{{'map-editor_widget' | translate}}">
+                <i class="mdi mdi-pencil mdi-18px"></i>
+            </button>
+        </div>
+    </div>
+</div>

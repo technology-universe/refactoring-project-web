@@ -113,10 +113,10 @@
     "mail-method": "Method",
     "mail-detail": "Detailed information",
 
-    "map-layer-menu": "Map",
+    "map-layer_list": "Map",
     "map-basemap": "Basemap",
     "map-layer-list": "Layermap",
-    "map-all-layer": "All layer",
+    "layer-list-all_layers": "All layer",
     "map-search": "Search",
     "map-search-attr": "Attribute",
     "map-search-area": "Area",

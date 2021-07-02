@@ -62,6 +62,10 @@ export class Basic {
         return array.filter(item => item.id != obj.id);
     }
 
+    public static removeObjByKey(array, obj, key) {
+        return array.filter(item => item[key] != obj[key]);
+    }
+
     public static pushData(array, data) {
         if (array.includes(data)) {
             return array;
@@ -115,7 +119,7 @@ export class Basic {
     public static returnPermissionId(arr, object){
         let id = "";
         arr.map(a => {
-            if (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return id = a.id;
+            if (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return id = a.id;
         })
         return id;
     }
@@ -123,17 +127,93 @@ export class Basic {
     public static replaceOrAddAfterCheckPermission(target_arr, object) {
         let isInclude =  false;
         isInclude = target_arr.some(a => {
-            return (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
+            return (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id);
         }); 
         if (isInclude) {
             target_arr = target_arr.map(a => {
-                if (a.​​​permObject.id === object.​​​permObject.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return object;
+                if (a.objClass.id === object.objClass.id && a.​​​permissionGroup.id === object.​​​permissionGroup.id) return object;
                 else return a;
             })
         } else {
             target_arr.push(object);
         }
         return target_arr;
+    }
+
+    public static lowercaseFirstLetter(string: string) {
+        return string.charAt(0).toLowerCase() + string.slice(1);
+    }
+
+    public static sortArrayByArray(arrTarget: any, arrSort: string[]) {
+        
+        let result = [];
+        
+        arrSort.forEach(function(key) {
+            var found = false;
+            arrTarget = arrTarget.filter(function(item) {
+                if(!found && item[0].key.toLowerCase() == key) {
+                    result.push(item);
+                    found = true;
+                    return false;
+                } else 
+                    return true;
+            })
+        })
+
+        return result;
+    }
+
+    public static sortObjectByArray(object: object, arrSort: string[]) {
+        
+        var objToArr = Object.keys(object).map((key) => [{
+            key: key,
+            value: object[key]
+        }]);
+        
+        let intersectArr  = this.sortArrayByArray(objToArr, arrSort);
+
+        let returnObjIntersect = {}
+        for (let item of intersectArr){
+            returnObjIntersect[item[0].key] = item[0].value;
+        }
+        return returnObjIntersect;
+    }
+
+
+    public static diffenceBetweenObjects(objTarget: object, objRemove: object) {
+        var result = {};
+        var keys = Object.keys(objRemove);
+
+        for (var key in objTarget) {
+            if (!keys.includes(key)) {
+                result[key] = objTarget[key];
+            }
+        }
+        return result
+    }
+
+    public static exportExcel(data: any, title: string) {
+        let date = new Date().getTime();
+        let fileName = "ExportData_" + title + "_" + date + ".xlsx";
+        var newBlob = new Blob([data], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
+            
+        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+            window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+            return;
+        }
+        
+        const exportData = window.URL.createObjectURL(newBlob);
+        
+        var link = document.createElement('a');
+        link.href = exportData;
+        link.download = fileName;
+
+        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        
+        setTimeout(function () {
+            window.URL.revokeObjectURL(exportData);
+            link.remove();
+        }, 100);
     }
 }
 

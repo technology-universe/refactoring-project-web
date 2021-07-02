@@ -6,6 +6,13 @@ export class ApiReturnModel {
     data: any;
 }
 
+export class ShapeModel {
+    constructor() {
+    }
+    type: string;
+    coordinates: any;
+}
+
 export class ChangeURLModel {
     constructor() {
     }

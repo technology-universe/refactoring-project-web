@@ -1,11 +1,10 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, Input, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { Point, Polygon } from "@arcgis/core/geometry";
+import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
-import Graphic from '@arcgis/core/Graphic';
-import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
+import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 
@@ -17,21 +16,25 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 export class MapComponent implements AfterViewInit {
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
-  @ViewChild(PopupDataComponent) popup;
+  @ViewChild(PopupDataComponent) _popup;
   @Input() data: any;
 
   _map: any;
   _view: any;
-  _layerId: string;
+  _layerCode: string;
   _data: any = [];
   _layerUrl: string = "";
+  _layerId: string = "";
+  _layerData: LayerListModel;
   _crs_BDG: any;
   _basemapImage: MapImageLayer;
 
   selectedFeatureLayer: FeatureLayer;
+  selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
+  clickLayerName: string = "";
 
-  constructor(readonly mapService: MapService, public layerListService:LayerListService) {
+  constructor(readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -45,12 +48,37 @@ export class MapComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    //this._basemapImage = this.mapService.initBasemapImage();
+    //this._basemapImage = this.mapService.initDistrictBasemapImage();
 
     this.mapService.onClick((e) => {
-      this.clickData = e;
-      this.popup.open();
+      if (e) {
+        this.getClickData(e);
+      } else {
+        this._popup.close();
+      }
     })
+  }
+
+  getClickData(e){
+    try {
+      this.mapService.getDataOnMapClick(e.Id, this.selectedLayersObjClass).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ClickResultModel;
+          if (data.data) {
+            this.clickData = data.data;
+            this.clickLayerName = data.objClass.name;
+            this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   ngOnDestroy(): void {
@@ -59,21 +87,30 @@ export class MapComponent implements AfterViewInit {
     }
   }
 
-  ngOnChanges(changes: SimpleChanges) {     
-    this._data = changes.data.currentValue.data;
-    this._layerId = changes.data.currentValue.layerId;
-    this._layerUrl = changes.data.currentValue.layerUrl;
-    if (this._map) this.loadMapData()
-  }
-
   loadMapData(){
     if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
+    if (this._layerData.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+      this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
+      this._map.add(this.selectedFeatureLayer);
+      // this.mapService.zoomToLayerExtent(this.selectedFeatureLayer)
+    }
+    
+  }
 
-    this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerUrl);
+  subscribe(data: LayerListModel){
+    this._layerData = data;
+    this.selectedLayersObjClass = [
+      {
+        code: data.code,
+        subCode: data.subCode,
+        name: data.name
+      }
+    ]
+    if (this._map) this.loadMapData();
+  }
 
-    this._map.add(this.selectedFeatureLayer);
-
-    // this.mapService.zoomToLayer(this.selectedFeatureLayer)
+  closePopupData(){
+    this.mapService.removeHighlightFeature();
   }
 
 }

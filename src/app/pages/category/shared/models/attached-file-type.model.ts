@@ -8,4 +8,5 @@ export class AttachedFileTypeModel {
     lgspId: string
     syncStatus: string
     syncDate: string
+    childCount: number
 }

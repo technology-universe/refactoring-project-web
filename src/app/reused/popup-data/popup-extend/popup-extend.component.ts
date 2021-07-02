@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { PopupConfig } from '../../shared/config/popup.config';
 
 @Component({
   selector: 'popup-extend',
@@ -8,6 +9,12 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
   styleUrls: ['./popup-extend.component.scss']
 })
 export class PopupExtendComponent implements OnInit {
+  /*************************************
+   **Component hiển thị giao diện*******
+   **popup mở rộng cho các lớp dữ liệu**
+   *************************************/ 
+  @Input() position:string;
+
   title: string = "";
   showingData: any = [];
   page: number = 1;
@@ -22,6 +29,7 @@ export class PopupExtendComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
   }
 
 

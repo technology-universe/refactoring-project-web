@@ -3,7 +3,8 @@ import {
   GroupPermissionModel, GroupPermissionActionModel, 
   PermissionObjectModel, PermissionObjectActionModel, 
   PermissionActionModel,
-  UserPermissionActionModel
+  UserPermissionActionModel,
+  ObjClassActionModel, ObjClassModel
 } from '../models/permission.model';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -38,6 +39,21 @@ export class PermissionService {
     statusUpdAt: "",
     name: "",
     type: ""
+  }
+
+  OC_sampleData: ObjClassModel = {
+    code: "",
+    createdAt: "",
+    funcModuleCode: "",
+    hasPerm: 0,​​
+    hasShape: 0, ​​
+    iconUrl: "",  ​​
+    id: "",​​
+    layerUrl: "",  ​​
+    name: "", ​​
+    nameEn: "",  ​​
+    shapeType: "",  ​​
+    subCode: "",
   }
 
   //truyền thêm token xác thực khi gọi api ở comp
@@ -179,6 +195,36 @@ export class PermissionService {
     });
     const url = this.systemApiUrl.concat(Constant.SM_PO_DELETE).replace("{id}", id);    
     return this.http.delete(url, {headers: headers});
+  }
+  //#endregion
+
+  //#region Object Class
+  OC_getList(searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_GET_LIST)
+                                        .replace("{searchKey}", searchKey);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  OC_detail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_DETAIL).replace("{id}", id);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  OC_update(id: string, data: ObjClassActionModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_UPDATE).replace("{id}", id);    
+    return this.http.put(url, data, {headers: headers});
   }
   //#endregion
   //#region Perm_Permission

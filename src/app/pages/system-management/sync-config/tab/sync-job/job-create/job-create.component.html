@@ -1,0 +1,92 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sidebar-menu-system_management_sync-config' | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sync-config-job' | translate}}</a></li>
+                <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_update' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'global_create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'global_update' | translate}}</span>
+                </div>
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+                        <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-name-detail' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'sync-config-job-name-detail' | translate}}">
+                                <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                                    <div *ngIf="name.errors.required">
+                                        {{'sync-config-job_name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-description-detail' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="description" formControlName="description" placeholder="{{'sync-config-job-description-detail' | translate}}">
+                                <div *ngIf="description.invalid && (description.dirty || description.touched)" class="error-status">
+                                    <div *ngIf="description.errors.required">
+                                        {{'sync-config-job_description_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="objClass" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-obj-class' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="objClass" formControlName="objClass" placeholder="{{'sync-config-job-obj-class' | translate}}">
+                                <div *ngIf="objClass.invalid && (objClass.dirty || objClass.touched)" class="error-status">
+                                    <div *ngIf="objClass.errors.required">
+                                        {{'sync-config-job_objClass_require' | translate}}
+                                    </div>
+                                    <!-- <div *ngIf="!objClass.errors.required && objClass.invalid">
+                                        {{'validate-host_invalid' | translate}}
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="syncURL" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-URL' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="syncURL" formControlName="syncURL" placeholder="{{'sync-config-job-URL' | translate}}">
+                                <div *ngIf="syncURL.invalid && (syncURL.dirty || syncURL.touched)" class="error-status">
+                                    <div *ngIf="syncURL.errors.required">
+                                        {{'sync-config-job_syncURL_require' | translate}}
+                                    </div>
+                                    <!-- <div *ngIf="!syncURL.errors.required && syncURL.invalid">
+                                        {{'validate-mail_port_invalid' | translate}}
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-success p-2" (click)="submit()" [disabled]="actionFormGroup.invalid">
+                                <span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}
+                            </button>
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()">
+                                <span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -11,4 +11,5 @@ export class ExImGoodModel {
     type: number
     unit: string
     parent: ExImGoodModel
+    childCount: number
 }

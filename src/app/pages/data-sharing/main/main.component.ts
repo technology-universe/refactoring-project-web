@@ -1,13 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
+import { MapComponent } from '../map/map.component';
 
 @Component({
   selector: 'app-main',
@@ -15,6 +14,7 @@ import { LayerListModel } from '@shared/models/layerlist.model';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  @ViewChild(MapComponent) _map;
   //url
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -26,120 +26,129 @@ export class MainComponent implements OnInit {
   ll_page: number = 1;
   la_page: number = 1;
   //data
-  showingLayers: LayerListModel[] = [];
-  allLayers: LayerListModel[] = [];
+  listLayers: LayerListModel[] = [];
+
+  selectedLayer: LayerListModel;
   selectedLayerId: string = "";
-  selectedLayerData: any = [];
-  selectedLayerUrl: string = "";
-  layerAttributes: string[] = [];
+  layerAttributes: LayerFieldsModel[] = [];
 
-
-  constructor(private routerService: Router, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
+  constructor(public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
-        this.ll_page = data.page ? parseInt(data.page) : 1;
         this.ll_searchKey = data.searchKey ? data.searchKey : "";
-        this.sort = data.sort ? data.sort : "desc";
-        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.ll_page = data.page ? data.page : 1;
         this.selectedLayerId = data.layerId ? data.layerId : "";
-        this.selectedLayerUrl = data.layerUrl ? data.layerUrl : "";
-        if (this.selectedLayerId) this.la_getList(this.selectedLayerId);
+        if (this.selectedLayerId) {
+          this.ll_getDetail(this.selectedLayerId)
+        }
       })
-
-      
     }
 
   ngOnInit(): void {
-    this.ll_loadData(this.ll_page, this.sort, this.sortBy, this.ll_searchKey);
+    this.ll_loadData(this.ll_searchKey);
   }
 
   //#region Global Func
   changeUrl(){
     let data = [{
-      key: "page",
-      value: this.ll_page
-    },{
-      key: "sort",
-      value: this.sort
-    },{
-      key: "sortBy",
-      value: this.sortBy
+      key: "layerId",
+      value: this.selectedLayerId
     },{
       key: "searchKey",
       value: this.ll_searchKey
     },{
-      key: "layerId",
-      value: this.selectedLayerId
-    },{
-      key: "layerUrl",
-      value: this.selectedLayerUrl
+      key: "page",
+      value: this.ll_page
     }] as ChangeURLModel[];
 
     this.basicService.replaceUrlParams(this.currentUrl, data);
   }
+
+  checkActiveLayerlist(layer: LayerListModel){
+    if (this.selectedLayer) {
+      if (layer.subCode) {
+        if (this.selectedLayer.code == layer.code && this.selectedLayer.subCode == layer.subCode) return true;
+        else return false;
+      } else {
+        if (this.selectedLayer.code == layer.code) return true;
+        else return false;
+      }
+    } else return false;
+  }
+
+  publishData(layer: LayerListModel){
+    this._map.subscribe(layer);
+  }
   //#endregion
 
   //#region layerlist
-  ll_loadData(page: number, sort: string, sortBy:string, searchKey: string){
-    // try {
-    //   this.layerListService.getListPagingLayers(page, sort, sortBy, searchKey).subscribe(rs => {
-    //     let result = rs as ApiReturnModel;
-    //     if (result.code == 0) {
-    //       this.changeUrl();
-    //       this.ll_getList(searchKey);
-    //       if (result.data.content) this.showingLayers = result.data.content as any[];
-    //     } else {
-    //       this.toast.error(result.message);
-    //     }
-    //   }, error => {
-    //     this.toast.error(error.statusText);
-    //   })
-    // } catch (error) {
-    //   this.toast.error(error.statusText);
-    // }
-
-    this.showingLayers = this.layerListService.getListPagingLayers(page, sort, sortBy, searchKey);
+  ll_loadData(searchKey: string){
+    try {
+      this.layerListService.getList(searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
     this.changeUrl();
-    this.ll_getList(searchKey);
   }
 
-  ll_getList(searchKey: string) {
-    this.allLayers = this.layerListService.getListLayers(searchKey);
+  ll_getDetail(id){
+    try {
+      this.layerListService.getListDetail(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.selectedLayer = result.data as LayerListModel;
+          this.publishData(this.selectedLayer);
+          this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
-  ll_onSelect(layer){
+  ll_onSelect(layer: LayerListModel){
+    this.selectedLayer = layer;
+    this.publishData(this.selectedLayer); // pub - sub between Main & Map Component //
     this.selectedLayerId = layer.id;
-    this.selectedLayerUrl = layer.layerUrl;
     this.la_page = 1;
     this.changeUrl();
-    this.la_getList(this.selectedLayerId);
-  }
-
-  ll_changePage($event){
-    console.log($event)
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
   }
 
   ll_search($event){
+    this.ll_page = 1;
     this.ll_searchKey = $event.search_string;
     this.changeUrl();
-    this.ll_loadData(this.ll_page, this.sort, this.sortBy, this.ll_searchKey);
+    this.ll_loadData(this.ll_searchKey);
   }
+
+  ll_changePage($event) {
+    this.ll_page = $event as number;
+  }
+
   //#endregion
 
   //#region  layer attributes - la
-  la_getList(layerId: string) {
+  la_getList(layerCode: string, layerSubCode: string) {
     try {
-      this.layerListService.getLayerAttributes(layerId).subscribe(rs => {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (result.data.length > 0) { 
-            this.layerAttributes = Object.keys(result.data[0]);
-          }
-          this.selectedLayerData = {
-            layerId: this.selectedLayerId,
-            layerUrl: this.selectedLayerUrl,
-            data: result.data
-          };
+          this.layerAttributes = result.data as LayerFieldsModel[];
+          console.log(this.layerAttributes)
         } else {
           this.toast.error(result.message);
         }
@@ -153,17 +162,58 @@ export class MainComponent implements OnInit {
 
   la_search($event){
     this.la_searchKey = $event.search_string;
-    // this.changeUrl();
-    // this.ll_loadData(this.ll_page, this.sort, this.sortBy, this.ll_searchKey);
+    this.la_page = 1;
   }
 
-  la_onCheck(attributes: string, isCheck: boolean){
-    console.log(attributes + "is sharing:" + isCheck)
+  la_onCheck(fields: LayerFieldsModel, isCheck: boolean){
+    this.la_changeAllowSharing(fields, isCheck, false, false)
   }
 
   la_onCheckAll(isCheck: boolean){
-    console.log(isCheck)
+    for (const [i, fields] of this.layerAttributes.entries()) {
+      if (i === this.layerAttributes.length - 1) {
+        this.la_changeAllowSharing(fields, isCheck, true, true);
+      } else {
+        this.la_changeAllowSharing(fields, isCheck, true, false)
+      }
+    }
   }
 
+  la_checkAllowShare(allowShare: number){
+    if (allowShare == 1) return true;
+    if (allowShare == 0) return false;
+  }
+
+  la_checkShareAll(){
+    let result = this.layerAttributes.every(function (e) {
+        return e.allowShare === 1;
+    });
+    return result;
+  }
+
+  la_changeAllowSharing(fields: LayerFieldsModel, isCheck: boolean, isAll: boolean, isLast: boolean){
+    try {
+      this.layerListService.updateSharingLayerField(fields.id, isCheck).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (!isAll) {
+            if (isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_field_success"));
+            if (!isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_field_success"));
+            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+          } else {
+            if (isLast && isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_all_fields_success"));
+            if (isLast && !isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_all_fields_success"));
+            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   //#endregion
 }

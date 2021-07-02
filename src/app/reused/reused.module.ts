@@ -11,6 +11,8 @@ import { ConfirmInputModalComponent } from './confirm-input-modal/confirm-input-
 import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-modal.component';
 import { PopupDataComponent } from './popup-data/popup-data.component';
 import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.component';
+import { PopupEditorComponent } from './popup-editor/popup-editor.component';
+import { DropdownFieldComponent } from './popup-editor/dropdown-field/dropdown-field.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +24,8 @@ import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.com
     ConfirmInputModalComponent, 
     ChangeAvatarModalComponent, 
     PopupDataComponent, 
-    PopupExtendComponent
+    PopupExtendComponent, 
+    PopupEditorComponent, DropdownFieldComponent
   ],
   imports: [
     CommonModule,
@@ -36,7 +39,8 @@ import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.com
     CollapseListComponent,
     ConfirmInputModalComponent,
     ChangeAvatarModalComponent,
-    PopupDataComponent
+    PopupDataComponent,
+    PopupEditorComponent
   ]
 })
 export class ReusedModule { }
