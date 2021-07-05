@@ -266,7 +266,7 @@ export class MapService {
 
     public initDistrictBasemapImage(){
       let basemapImage = new MapImageLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/district4/MapServer"
+        url: MapDefaultConfig.arcgisServerSettings.url + "/district/MapServer"
       });
       this.map.add(basemapImage); 
       return basemapImage;
