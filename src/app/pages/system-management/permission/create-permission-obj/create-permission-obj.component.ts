@@ -37,7 +37,7 @@ export class CreatePermissionObjComponent implements OnInit {
       code: new FormControl('', [Validators.required, Validator.TextValidator]),
       subCode: new FormControl('', [Validator.CodeValidator]),
       iconUrl: new FormControl('', [Validator.AvatarUrlValidator]),
-      layerUrl: new FormControl('', [Validator.UrlValidator]),
+      layerUrl: new FormControl('', [Validator.UrlValidator])
     })
   }
 
