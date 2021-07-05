@@ -219,9 +219,21 @@ export class Validator{
     else return null;
   }
 
+  public static UrlValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    let pattern = new RegExp(/(http(s)?:\/\/.)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/g);
+    let valid =  pattern.test(type);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid URL' }
+      }
+    }
+    else return null;
+  }
+
   public static AvatarUrlValidator: ValidatorFn = (control: AbstractControl) => {
     let type = control.value;
-    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif)$/);
+    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif|svg)$/);
     //(https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|www\\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9]+\\.[^\\s]{2,}|www\\.[a-zA-Z0-9]+\\.[^\\s]{2,});
     let valid =  pattern.test(type);
     if (!valid) {

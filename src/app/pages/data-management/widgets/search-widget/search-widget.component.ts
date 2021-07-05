@@ -208,6 +208,9 @@ export class SearchWidgetComponent implements OnInit {
   //#region Search Spatial
   onSelectSpatialType(type: string) {
     this.selectedSearchSpatialType =  type;
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
     switch (this.selectedSearchSpatialType) {
       case this.searchSpatialType.rectangle:
         this.mapService.drawRectangle((e, geometry)=> {
@@ -246,6 +249,13 @@ export class SearchWidgetComponent implements OnInit {
 
   clearSpatialSearch(){
     this.selectedSearchSpatialType = "";
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+  }
+
+  refreshSpatialSearch(){
+    this.onSelectSpatialType(this.selectedSearchSpatialType)
     this.allSpatialQueryResults = [];
     this.mapService.clearSpatialQueryResults();
     this.mapService.clearDraw();

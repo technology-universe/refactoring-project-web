@@ -87,8 +87,8 @@ export class MainComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
     this._wardBasemapImage = this.mapService.initWardBasemapImage();
+    this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
   }
 
   getClickData(e){

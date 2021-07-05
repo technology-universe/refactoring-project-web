@@ -29,15 +29,15 @@ export class CreatePermissionObjComponent implements OnInit {
   data: ObjClassModel = this.permService.OC_sampleData;
 
   constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.TextValidator]),
       subCode: new FormControl('', [Validator.CodeValidator]),
-      iconUrl: new FormControl('', [Validators.required]),
-      layerUrl: new FormControl('', [Validators.required]),
+      iconUrl: new FormControl('', [Validator.AvatarUrlValidator]),
+      layerUrl: new FormControl('', [Validator.UrlValidator]),
     })
   }
 
