@@ -114,8 +114,8 @@ export class CreatePermissionObjComponent implements OnInit {
             nameEn: this.data.nameEn,
             code: this.data.code,
             subCode: this.data.subCode ? this.data.subCode : "",
-            iconUrl: this.data.iconUrl,
-            layerUrl: this.data.layerUrl
+            iconUrl: this.data.iconUrl ? this.data.iconUrl : "",
+            layerUrl: this.data.layerUrl ? this.data.layerUrl : ""
           })
         } else {
           this.toast.error(result.message);

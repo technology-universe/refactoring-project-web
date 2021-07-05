@@ -30,10 +30,11 @@ export class ResetPasswordComponent implements OnInit {
 
     this.activatedRoute.params.subscribe(params => {
       this.securedId = params.id;
-    })
-    this.email = CacheAll.getCookie(CacheConst.RESETPASS_MAIL);
-    
+      this.email = params.email;
+
+    })    
     if (!this.email || !this.securedId) {
+      this.toast.error(this.translate.instant('auth_forget-pass-notify-url'));
       this.routerService.navigate(['auth/forget-password'], {queryParams: {}})
     }
   }

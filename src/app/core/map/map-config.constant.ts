@@ -30,7 +30,7 @@ export const MapDefaultConfig = {
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,
-                nextBasemap: BasemapId.hybrid,
+                nextBasemap: BasemapId.satellite,
             },
             zoom: {
                 position: WidgetPosition.topRight,

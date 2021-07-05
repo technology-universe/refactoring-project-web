@@ -1,4 +1,5 @@
 import { Component, OnInit, Output, Input, EventEmitter } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
@@ -13,7 +14,18 @@ import { PopupConfig } from '../shared/config/popup.config';
 @Component({
   selector: 'popup-editor',
   templateUrl: './popup-editor.component.html',
-  styleUrls: ['./popup-editor.component.scss']
+  styleUrls: ['./popup-editor.component.scss'],
+  animations: [
+    trigger('popupAnimations', [      
+      transition(':enter', [
+        style({transform: 'translateY(-100%)'}),
+        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+      ])
+    ])
+  ]
 })
 export class PopupEditorComponent implements OnInit {
   /****************************************
@@ -74,13 +86,11 @@ export class PopupEditorComponent implements OnInit {
   }
 
   submit(){
-    console.log(this._returnData);
     this.onSubmit.emit(this._returnData);
   }
 
   submitUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
-    console.log(editResult)
   }
  
   checkType(value){
@@ -106,7 +116,6 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
           this.filterNotInputFields();
         } else {
           this.toast.error(result.message);
@@ -141,7 +150,6 @@ export class PopupEditorComponent implements OnInit {
         };
       }
     }
-    console.log(this._returnData);
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }

@@ -1,5 +1,5 @@
 <div class="card stretch-card popup-data" 
-    [hidden]="isHiddenPopup"
+    *ngIf="!isHiddenPopup" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
     [ngClass]="{'minimize': _isMinimizePopup, 'maximize': !_isMinimizePopup, 'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
 >
     <div class="card-header">
