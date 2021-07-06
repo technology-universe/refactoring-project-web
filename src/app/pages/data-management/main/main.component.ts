@@ -28,7 +28,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(LayerListComponent) _layerlist;
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
-  @ViewChild(PopupEditorComponent) _popupCreate;
+  @ViewChild(PopupEditorComponent) _popupEditor;
   @Input() data: any;
 
   _map: any;
@@ -53,6 +53,8 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
   addingFeatureDistWard: any;
+
+  selectedLayerToUpdate: LayerEditorModel;
 
   selectedLayerToSearchSpatial: LayerListModel;
   selectedFeatureLayerToSearchSpatial: FeatureLayer;
@@ -100,7 +102,7 @@ export class MainComponent implements AfterViewInit {
           if (data.data) {
             this.clickData = data.data;
             this.clickLayerName = data.objClass.name;
-            this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
+            this.openPopupData(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
           }
         } else {
           this.toast.error(result.message);
@@ -256,7 +258,6 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToSearchSpatial = $event.layerData;
     this.selectedFeatureLayerToSearchSpatial = this.returnFeatureLayer(this.selectedLayerToSearchSpatial.id);
     this.mapService.spatialQueryFeaturelayer(this.selectedFeatureLayerToSearchSpatial, geometry,  this.selectedLayerToSearchSpatial.shapeType, (rs) => {
-      console.log(rs)
       //return data after call api get search spatial data
       this._searchWidget.onSpatialQueryResults(rs);
     })
@@ -330,8 +331,7 @@ export class MainComponent implements AfterViewInit {
   onActionEditor($event){
     if ($event.type == "submit") {
       this.addingFeatureData = $event.data;
-      //this.addFeature();
-      this.openPopupCreate(this.selectedLayerToEditor);
+      this.openPopupCreateFeature(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
       this.mapService.resetDraw();
@@ -374,10 +374,37 @@ export class MainComponent implements AfterViewInit {
           // reload featurelayer
           this.selectedFeatureLayerToEditor.refresh();
           // remove draw obj
-          this._popupCreate.close();
+          this._popupEditor.close();
           this.mapService.clearDraw();
           // publish add success to Editor Widget
           this.publishAddingSuccess(); 
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
+    let obj = {};
+    
+    for (const [key, value] of Object.entries(data)) {
+      obj[key] = value.value;
+    }
+
+    try {
+      this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
+          // reload featurelayer
+          // this.selectedFeatureLayerToEditor.refresh();
+          //refresh popup
+          this.getClickData({Id: featureId})
         } else {
           this.toast.error(result.message);
         }
@@ -394,38 +421,43 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
-  //#region Popup Create
-  openPopupCreate(layer: LayerListModel){
+  //#region Popup Editor
+  openPopupCreateFeature(layer: LayerListModel){
     let layerEditor = {
       name: layer.name,
       code: layer.code,
       subCode: layer.subCode
     } as LayerEditorModel;
-    this._popupCreate.open(layerEditor);
+    this._popupEditor.open(layerEditor);
   }
-
-  closePopupCreate($event){
-
+  
+  openPopupUpdateFeature($event){
+    this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
+    let data = $event.data;
+    this._popupEditor.open(this.selectedLayerToUpdate, data);
   }
 
   onSubmitPopupCreate($event){
     this.addFeature($event);
   }
+
+  onSavePopupUpdate($event){
+    this.updateFeature(this.selectedLayerToUpdate.code, this.selectedLayerToUpdate.subCode, $event.id, $event.data)
+  }
   //#endregion
 
   //#region Popup Data
+  openPopupData(layerName: string, layerCode:string, layerSubCode: string, data: any){
+    this._popup.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditor.close();
+  }
+
   closePopupData(){
     this.mapService.removeHighlightFeature();
   }
 
   deleteFeature($event){
     this.refreshFeatureLayer($event.code, $event.subCode)
-  }
-
-  openPopupUpdateFeature($event){
-    let layer = $event.layer as LayerEditorModel;
-    let data = $event.data
-    this._popupCreate.open(layer, data);
   }
   //#endregion
 }

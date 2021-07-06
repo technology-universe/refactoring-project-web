@@ -704,12 +704,26 @@ export class MapService {
         'Authorization': 'Bearer ' + this.token
       });
         
-      let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode.toLowerCase());
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode);
       
-      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
       else url = url.replace("/{layer_subCode}", "");
 
       return this.http.post(url, data, {headers: headers});
+    }
+
+    public updateFeatureToLayer(layerCode: string, layerSubCode: string, featureId: string, updateData) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+        
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA).replace("{layer_code}", layerCode).replace("{data_id}", featureId);
+      
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.put(url, updateData, {headers: headers});
     }
 
     public deleteFeatureFromLayer(layerCode: string, layerSubCode: string, featureId: string) {

@@ -69,7 +69,7 @@
     <div class="card-footer text-right" [hidden]="_isMinimizePopup">
         <div class="btn-action-group">
             <button *ngIf="_isCreatePopup" class="btn-action-popup text-primary" (click)="submit()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
-            <button *ngIf="!_isCreatePopup" class="btn-action-popup text-success" (click)="submitUpdate()" title="{{'global_submit-changes' | translate}}"><i class="mdi mdi-content-save"></i></button>
+            <button *ngIf="!_isCreatePopup" class="btn-action-popup text-success" (click)="saveUpdate()" title="{{'global_submit-changes' | translate}}"><i class="mdi mdi-content-save"></i></button>
             <button type="button" class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
         </div>
     </div>
