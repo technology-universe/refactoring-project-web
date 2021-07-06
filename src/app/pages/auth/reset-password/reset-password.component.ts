@@ -9,6 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { AuthService } from '@core/services/auth/auth.service';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Crypto } from '@core/lib/crypto';
 
 @Component({
   selector: 'app-reset-password',
@@ -33,6 +34,9 @@ export class ResetPasswordComponent implements OnInit {
       this.email = params.email;
 
     })    
+    let key = "Y6XrqcqSNQy83eeAgZ6ABECPm4i1UfRyxuY9p4ZjWS[i]U1[i]j[i]G[i]tH0C3PsXkOVd60XLUHWmOSVYzAbA8Zrn598uAxcFcp5O8zSQbly2C0pzXYXXGWSslSt8gKEMOesqK+";
+    Crypto.decodeUrl(key)
+    
     if (!this.email || !this.securedId) {
       this.toast.error(this.translate.instant('auth_forget-pass-notify-url'));
       this.routerService.navigate(['auth/forget-password'], {queryParams: {}})
