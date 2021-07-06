@@ -31,6 +31,7 @@ export class Validator{
   public static TextValidator: ValidatorFn = (control: AbstractControl) => {
       
     let text = control.value;
+    if (!text) return null;
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ\s;,.\/\-_'\()]+$/);
     let valid =  pattern.test(text);
     if (!valid) {
@@ -222,7 +223,7 @@ export class Validator{
   public static UrlValidator: ValidatorFn = (control: AbstractControl) => {
     let type = control.value;
     if (!type) return null
-    let pattern = new RegExp(/(http(s)?:\/\/.)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/g);
+    let pattern = new RegExp(/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/g);
     let valid =  pattern.test(type);
     if (!valid) {
       return  {

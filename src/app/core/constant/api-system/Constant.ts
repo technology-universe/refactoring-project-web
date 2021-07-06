@@ -53,10 +53,12 @@ export const Constant = {
     SM_PO_UPDATE: 'permObject/{id}',
     SM_PO_DETAIL: 'permObject/{id}',
     //OBJECT CLASS
-    OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}',
+    OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}&sortBy=funcModuleCode',
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',
+    //FUNC MODULE
+    FUNC_MODULE_GET_LIST: 'funcModule',
     //PERMISSION
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
     SM_PERM_GET_LIST: 'permission',
