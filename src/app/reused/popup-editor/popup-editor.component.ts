@@ -122,6 +122,7 @@ export class PopupEditorComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          console.log(this.layerFields)
           this.filterNotInputFields();
         } else {
           this.toast.error(result.message);

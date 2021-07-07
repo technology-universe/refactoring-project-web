@@ -8,7 +8,7 @@ import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.co
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
 import { PopupEditorComponent } from '@reused/popup-editor/popup-editor.component';
 import { Basic } from '@core/lib/basic';
-import { SelectedLayers } from '../shared/models/map.model';
+import { SelectedLayersModal, ListFeatureLayersModal } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -44,7 +44,10 @@ export class MainComponent implements AfterViewInit {
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
 
-  selectedFeatureLayer: SelectedLayers[] = [];
+  listLayers: LayerListModel[] = [];
+  listFeatureLayers: ListFeatureLayersModal[] = [];
+
+  selectedFeatureLayer: SelectedLayersModal[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   clickData: object = {};
   clickLayerName: string = "";
@@ -67,6 +70,7 @@ export class MainComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initMap();
+    this.addAllLayersToMap();
     this.mapService.onClick((e) => {
       if (e) {
         this.getClickData(e);
@@ -91,6 +95,34 @@ export class MainComponent implements AfterViewInit {
     this._view = this.mapService.mapView;
     this._wardBasemapImage = this.mapService.initWardBasemapImage();
     this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+  }
+
+  addAllLayersToMap(){
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+          for (let item of this.listLayers){
+            if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+              let layer = this.mapService.initFeatureLayer(item.layerUrl);    
+              layer.visible = false;
+              this.listFeatureLayers.push({
+                data: item,
+                layer: layer
+              });
+              this._map.add(layer);
+            }
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   getClickData(e){
@@ -143,6 +175,20 @@ export class MainComponent implements AfterViewInit {
     if (featureLayer) featureLayer.refresh();
   }
 
+  removeObj(array: LayerEditorModel[], obj: LayerListModel) {
+    if (obj.subCode) {
+      return array.filter(item => (item.code != obj.code && item.subCode != obj.subCode));
+    } else {
+      return array.filter(item => item.code != obj.code);
+    }
+  }
+
+  returnFeatureLayer(layerId: string){
+    for (let item of this.selectedFeatureLayer){
+      if (item.id === layerId) return item.layer; 
+    }
+  }
+
   //#endregion
   
   //#region Layerlist
@@ -174,68 +220,50 @@ export class MainComponent implements AfterViewInit {
       this.removeAllVisibleLayer();
       if (isVisible){
         for (let item of data){
-          this.setVisibleLayer(item);
+          if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+            this.setVisibleLayer(item);
+          }
         }
       }
     }
   }
 
   setVisibleLayer(data: LayerListModel){
-    let layer = this.mapService.initFeatureLayer(data.layerUrl);    
-    if (!this.checkLayerVisible(data)){
-      this._map.add(layer);
-      this.selectedFeatureLayer.push({
-        layer: layer,
-        id: data.id,
-        code: data.code,
-        subCode: data.subCode
-      })
-      this.selectedLayersObjClass.push({
-        code: data.code,
-        subCode:data.subCode,
-        name: data.name
-      });
+    let layer;
+    for (let item of this.listFeatureLayers){
+      if (item.data.id === data.id) layer = item.layer;
     }
+    layer.visible = true;
+    this.selectedFeatureLayer.push({
+      layer: layer,
+      id: data.id,
+      code: data.code,
+      subCode: data.subCode
+    })
+
+    this.selectedLayersObjClass.push({
+      code: data.code,
+      subCode:data.subCode,
+      name: data.name
+    });
   }
 
   removeVisibleLayer(data: LayerListModel){
     let layer;
-    for (let item of this.selectedFeatureLayer) {
-      if (item.id === data.id) layer = item.layer;
+    for (let item of this.listFeatureLayers){
+      if (item.data.id === data.id) layer = item.layer;
     }
-    if (layer) this._map.remove(layer);
+    layer.visible = false;
     this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
     this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data)
   }
 
   removeAllVisibleLayer(){
     for (let item of this.selectedFeatureLayer) {
-      this._map.remove(item.layer);
+      item.layer.visible = false;
     }
     this.selectedFeatureLayer = [];
     this.selectedLayersObjClass = [];
-  }
-
-  checkLayerVisible(data){
-    let isVisible = false;
-    for (let item of this.selectedFeatureLayer) {
-      if (item.id === data.id) isVisible = true;
-    }
-    return isVisible;
-  }
-
-  removeObj(array: LayerEditorModel[], obj: LayerListModel) {
-    if (obj.subCode) {
-      return array.filter(item => (item.code != obj.code && item.subCode != obj.subCode));
-    } else {
-      return array.filter(item => item.code != obj.code);
-    }
-  }
-
-  returnFeatureLayer(layerId: string){
-    for (let item of this.selectedFeatureLayer){
-      if (item.id === layerId) return item.layer; 
-    }
   }
   //#endregion
 

@@ -1,8 +1,14 @@
 import FeatureLayer from "@arcgis/core/layers/FeatureLayer";
+import { LayerListModel } from '@shared/models/layerlist.model';
 
-export class SelectedLayers {
+export class SelectedLayersModal {
     id: string;
     code: string;
     subCode: string;
+    layer: FeatureLayer;
+}
+
+export class ListFeatureLayersModal {
+    data: LayerListModel;
     layer: FeatureLayer;
 }

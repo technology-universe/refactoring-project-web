@@ -212,7 +212,6 @@ export class PopupDataComponent implements OnInit {
   }
 
   downloadExcel(){
-    console.log(this._data)
     try {
       this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
         let fileName = "downloadfile.xlsx"
