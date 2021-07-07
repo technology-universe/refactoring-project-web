@@ -142,6 +142,11 @@ table.table {
   }
 }
 /*----Button----*/
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: all !important;
+}
+
 .btn-close{
   position: absolute;
   right: .5rem;

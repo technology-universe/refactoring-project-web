@@ -742,6 +742,24 @@ export class MapService {
       return this.http.delete(url, {headers: headers});
     }
 
+    public importFeatureByExcelToLayer(layerCode: string, layerSubCode: string, file: any) {
+      const headers = new HttpHeaders({
+        'Authorization': 'Bearer ' + this.token,
+        'Accept': 'application/json'
+      });
+        
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_IMPORT_DATA)
+                                .replace("{layer_code}", layerCode.toLowerCase());
+
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      else url = url.replace("/{layer_subCode}", "");
+
+      const formData = new FormData();
+      formData.append('File', file);
+
+      return this.http.post(url, formData, {headers: headers});
+    }
+
     public downloadFeatureFromLayer(layerCode: string, layerSubCode: string, searchKey: string) {
       const headers = new HttpHeaders({
         'Content-Type': 'application/json',

@@ -607,6 +607,13 @@
     "editor-widget-cancel_add": "Hủy thao tác",
     "editor-widget-fill_input": "Nhập tọa độ",
     "editor-widget-cancel_fill_input": "Hủy nhập tọa độ",
+    "editor-widget-create_by_handmade": "Thêm mới thủ công",
+    "editor-widget-create_by_import": "Tải lên tệp Excel",
+    "editor-widget-import_infor": "Tải lên tệp Excel để thêm mới",
+    "editor-widget-import_choosing_file": "Chọn tệp Excel để tải lên",
+    "editor-widget-download_sample_file": "Tải về tệp mẫu",
+    "editor-widget-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là xlsx.",
+    "editor-widget-import_file_success": "Thêm mới dữ liệu từ tệp Excel thành công.",
 
     "map-layer_list": "Danh sách lớp bản đồ",
     "map-search_widget": "Công cụ tìm kiếm",
