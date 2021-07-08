@@ -25,6 +25,7 @@ import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import WebTileLayer from '@arcgis/core/layers/WebTileLayer';
 import Locate from '@arcgis/core/widgets/Locate';
+import Query from '@arcgis/core/tasks/support/Query';
 import * as projection from '@arcgis/core/geometry/projection';
 
 @Injectable({
@@ -41,7 +42,9 @@ export class MapService {
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
   _searchSpatialGraphic?: Graphic[] = [];
+  allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
+  resultOfClickData: any;
 
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
@@ -100,6 +103,7 @@ export class MapService {
           components: ['attribution'],
         }
       });
+      // let allLayers = this.initAllImageLayers("https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/MapServer", [5,4,3]);
     }
 
     public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {
@@ -117,6 +121,29 @@ export class MapService {
         id: basemapName,
       });
       return basemap;
+    }
+
+    public initAllImageLayers(sublayerIds: number[]) {
+      if (this.allImageLayers) this.map.remove(this.allImageLayers);
+
+      let sublayersToShow = sublayerIds.sort(function(a, b){return b - a}); //fix dynamicLayer error
+      let sublayersConfig = []
+      for (let i of sublayersToShow){
+        sublayersConfig.push({
+          id: i,
+          visible: false
+        })
+      }
+
+      this.allImageLayers = new MapImageLayer({
+        url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl,
+        sublayers: sublayersConfig
+      });
+      this.map.add(this.allImageLayers); 
+      // let id = 5
+      // const sublayer = mapLayers.findSublayerById(id);
+      // console.log(sublayer)
+      return this.allImageLayers;
     }
 
     public addAllMapWidgets(): void {
@@ -233,6 +260,7 @@ export class MapService {
                 this.highlightFeature(geometry);
                 //callback result
                 var _graphic = response.results[0].graphic;
+
                 if(_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
                 callback(_graphic.attributes) 
               } else {
@@ -244,6 +272,64 @@ export class MapService {
           }.bind(this));
       }.bind(this));
     }
+
+    public queryData(geometry, selectedLayers, callback){
+      this.resultOfClickData = null;
+      var query = new Query(); 
+      query.geometry = geometry; 
+      query.spatialRelationship = "intersects"; 
+      query.distance = 1000;
+      query.units = "meters";
+      query.outFields = ["*"];
+      query.returnGeometry = true;
+
+      for (let _layer of selectedLayers){
+        let lyrView = _layer.layer as FeatureLayer;
+        lyrView.queryFeatures(query).then(function(results){   
+          if (results.features.length) {
+            // console.log(results.features[0].attributes)
+            this.resultOfClickData = results.features[0].attributes
+            callback(this.resultOfClickData)
+            return
+          } else {
+            console.log('xét tiếp')
+          }
+          
+        }.bind(this));
+      }
+      if (!this.resultOfClickData) callback(null)
+      
+    }
+
+    async queryLayers(geometry, selectedLayers, callback) {
+      this.resultOfClickData = null;
+      var query = new Query(); 
+      query.geometry = geometry; 
+      query.spatialRelationship = "intersects"; 
+      query.distance = 1000;
+      query.units = "meters";
+      query.outFields = ["*"];
+      query.returnGeometry = true;
+      for (let _layer of selectedLayers) {
+        await this.queryEachLayer(_layer, query, callback);
+        if (this.resultOfClickData) {
+          break;
+        }  
+      }
+    }
+
+     queryEachLayer(layer, query, callback){
+      return new Promise(resolve => {
+        let lyrView = layer.layer as FeatureLayer;
+        lyrView.queryFeatures(query).then(function(results){   
+          if (results.features.length) {
+            this.resultOfClickData = results.features[0].attributes;
+            console.log(this.resultOfClickData)
+            callback(this.resultOfClickData)
+          } 
+        }.bind(this))
+       });
+     }
 
     public highlightFeature(geometry){
       let symbol;

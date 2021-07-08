@@ -47,9 +47,13 @@ export class MainComponent implements AfterViewInit {
 
   listLayers: LayerListModel[] = [];
   listFeatureLayers: ListFeatureLayersModal[] = [];
-
+  /**to show/hide MapImageLayer*/
+  listMapServerId: number[] = []; 
+  allImageLayers: any;
+  /**to query spatial get click data*/
   selectedFeatureLayer: SelectedLayersModal[] = [];
-  selectedLayersObjClass: LayerEditorModel[] = [];
+  /**to call API get click data*/
+  selectedLayersObjClass: LayerEditorModel[] = []; 
   clickData: object = {};
   clickLayerName: string = "";
 
@@ -78,6 +82,12 @@ export class MainComponent implements AfterViewInit {
       } else {
         this._popup.close();
       }
+    })
+    this._view.on("click", (evt)=>{
+      // console.log(this.mapService.queryLayers(evt.mapPoint, this.selectedFeatureLayer))
+      this.mapService.queryLayers(evt.mapPoint, this.selectedFeatureLayer, e => {
+        console.log(e)
+      })
     })
   }
 
@@ -112,9 +122,11 @@ export class MainComponent implements AfterViewInit {
                 data: item,
                 layer: layer
               });
-              this._map.add(layer);
+              this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
+              // this._map.add(layer);
             }
           }
+          this.allImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
         } else {
           this.toast.error(result.message);
         }
@@ -190,6 +202,15 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  returnMapServerId(layerUrl: string): number{
+    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/FeatureServer/","");
+    return parseInt(idStr)
+  }
+
+  setVisibleImageLayer(id:number, visible: boolean){
+    const sublayer = this.allImageLayers.findSublayerById(id);
+    sublayer.visible = visible;
+  }
   //#endregion
   
   //#region Layerlist
@@ -212,29 +233,32 @@ export class MainComponent implements AfterViewInit {
     if (type == "single") {
       let data = $event.data[0];
       if (isVisible){
-        this.setVisibleLayer(data);
+        this.visibleLayer(data);
       } else {
-        this.removeVisibleLayer(data)
+        this.invisibleLayer(data)
       }
     } else if (type == "all"){
       let data = $event.data;
-      this.removeAllVisibleLayer();
+      this.invisibleAllLayers();
       if (isVisible){
         for (let item of data){
           if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
-            this.setVisibleLayer(item);
+            this.visibleLayer(item);
           }
         }
+        console.log(this.selectedFeatureLayer)
       }
     }
   }
 
-  setVisibleLayer(data: LayerListModel){
+  visibleLayer(data: LayerListModel){
     let layer;
     for (let item of this.listFeatureLayers){
       if (item.data.id === data.id) layer = item.layer;
     }
-    layer.visible = true;
+
+    this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), true);
+
     this.selectedFeatureLayer.push({
       layer: layer,
       id: data.id,
@@ -249,20 +273,19 @@ export class MainComponent implements AfterViewInit {
     });
   }
 
-  removeVisibleLayer(data: LayerListModel){
-    let layer;
-    for (let item of this.listFeatureLayers){
-      if (item.data.id === data.id) layer = item.layer;
-    }
-    layer.visible = false;
+  invisibleLayer(data: LayerListModel){
+    // let layer;
+    // for (let item of this.listFeatureLayers){
+    //   if (item.data.id === data.id) layer = item.layer;
+    // }
+    // layer.visible = false;
     this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
-    this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data)
+    this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data);
+    this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), false);
   }
 
-  removeAllVisibleLayer(){
-    for (let item of this.selectedFeatureLayer) {
-      item.layer.visible = false;
-    }
+  invisibleAllLayers(){
+    this.allImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
     this.selectedFeatureLayer = [];
     this.selectedLayersObjClass = [];
   }
