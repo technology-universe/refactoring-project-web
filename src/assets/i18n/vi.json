@@ -618,6 +618,8 @@
     "map-layer_list": "Danh sách lớp bản đồ",
     "map-search_widget": "Công cụ tìm kiếm",
     "map-editor_widget": "Công cụ biên tập bản đồ",
+    "map-toogle_to_street": "Chuyển sang bản đồ đường phố",
+    "map-toogle_to_imagery": "Chuyển sang bản đồ vệ tinh",
     "map-basemap": "Lớp bản đồ nền",
     "map-layer-list": "Lớp bản đồ chuyên đề",
     "map-search": "Tìm kiếm",

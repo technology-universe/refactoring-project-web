@@ -200,3 +200,20 @@ button:disabled {
       }
   }
 } 
+
+.btn {
+  &.btn-image {
+    border-radius: 50%;
+    height: 44px;
+    width: 44px;
+    padding: 0;
+    .img-btn-light{
+      border-radius: 50%;
+      border: 1px #ddd solid;
+    }
+    .img-btn-dark{
+      border-radius: 50%;
+      border: 1px rgb(37, 34, 34) solid;
+    }
+  }
+}

@@ -40,6 +40,7 @@ export class MainComponent implements AfterViewInit {
   _crs_BDG: any;
   _districtBasemapImage: any;
   _wardBasemapImage: any;
+  _nextBasemap: string = "streets";
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -99,7 +100,8 @@ export class MainComponent implements AfterViewInit {
   //#region Main Func
   initMap() {
     this.mapService.initDefaultMap(this.mapElementRef, {
-      showZoom: false
+      showZoom: false, 
+      showBasemapToggle: false
     });
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
@@ -210,6 +212,12 @@ export class MainComponent implements AfterViewInit {
   setVisibleImageLayer(id:number, visible: boolean){
     const sublayer = this.allImageLayers.findSublayerById(id);
     sublayer.visible = visible;
+  }
+
+  toogleBasemap(type){
+    this._nextBasemap = type;
+    if (this._nextBasemap === 'streets') this._map.basemap = 'streets-navigation-vector';
+    else this._map.basemap = 'satellite';
   }
   //#endregion
   
