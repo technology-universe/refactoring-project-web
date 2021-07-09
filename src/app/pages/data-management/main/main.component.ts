@@ -48,13 +48,14 @@ export class MainComponent implements AfterViewInit {
 
   listLayers: LayerListModel[] = [];
   listFeatureLayers: ListFeatureLayersModal[] = [];
-  /**to show/hide MapImageLayer*/
-  listMapServerId: number[] = []; 
-  allImageLayers: any;
   /**to query spatial get click data*/
-  selectedFeatureLayer: SelectedLayersModal[] = [];
+  listVisibleLayers: SelectedLayersModal[] = [];
+  mapImageLayers: any;
   /**to call API get click data*/
-  selectedLayersObjClass: LayerEditorModel[] = []; 
+  listVisibleObjClasses: LayerEditorModel[] = []; 
+  /**to gen SubLayers and show/hide MapImageLayer*/
+  listMapServerId: number[] = []; 
+  
   clickData: object = {};
   clickLayerName: string = "";
 
@@ -84,12 +85,12 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     })
-    this._view.on("click", (evt)=>{
-      // console.log(this.mapService.queryLayers(evt.mapPoint, this.selectedFeatureLayer))
-      this.mapService.queryLayers(evt.mapPoint, this.selectedFeatureLayer, e => {
+
+    this._view.on("click", function(event){ 
+      this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
         console.log(e)
       })
-    })
+    }.bind(this))
   }
 
   ngOnDestroy(): void {
@@ -128,7 +129,7 @@ export class MainComponent implements AfterViewInit {
               // this._map.add(layer);
             }
           }
-          this.allImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
+          this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
         } else {
           this.toast.error(result.message);
         }
@@ -142,7 +143,7 @@ export class MainComponent implements AfterViewInit {
 
   getClickData(e){
     try {
-      this.mapService.getDataOnMapClick(e.Id, this.selectedLayersObjClass).subscribe(rs => {
+      this.mapService.getDataOnMapClick(e.Id, this.listVisibleObjClasses).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
@@ -183,7 +184,7 @@ export class MainComponent implements AfterViewInit {
 
   refreshFeatureLayer(code: string, subCode: string) {
     let featureLayer;
-    for (let fl of this.selectedFeatureLayer) {
+    for (let fl of this.listVisibleLayers) {
       if (!subCode && fl.code === code) featureLayer = fl.layer;
       if (subCode && fl.code === code && fl.subCode === subCode) featureLayer = fl.layer;
     }
@@ -199,7 +200,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnFeatureLayer(layerId: string){
-    for (let item of this.selectedFeatureLayer){
+    for (let item of this.listVisibleLayers){
       if (item.id === layerId) return item.layer; 
     }
   }
@@ -210,10 +211,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   setVisibleImageLayer(id:number, visible: boolean){
-    const sublayer = this.allImageLayers.findSublayerById(id);
+    const sublayer = this.mapImageLayers.findSublayerById(id);
     sublayer.visible = visible;
   }
+  //#endregion
 
+  //#region Toggle Basemap
   toogleBasemap(type){
     this._nextBasemap = type;
     if (this._nextBasemap === 'streets') this._map.basemap = 'streets-navigation-vector';
@@ -254,7 +257,6 @@ export class MainComponent implements AfterViewInit {
             this.visibleLayer(item);
           }
         }
-        console.log(this.selectedFeatureLayer)
       }
     }
   }
@@ -267,14 +269,15 @@ export class MainComponent implements AfterViewInit {
 
     this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), true);
 
-    this.selectedFeatureLayer.push({
+    this.listVisibleLayers.push({
       layer: layer,
       id: data.id,
       code: data.code,
-      subCode: data.subCode
+      subCode: data.subCode,
+      mapImageId: this.returnMapServerId(data.layerUrl)
     })
 
-    this.selectedLayersObjClass.push({
+    this.listVisibleObjClasses.push({
       code: data.code,
       subCode:data.subCode,
       name: data.name
@@ -287,15 +290,15 @@ export class MainComponent implements AfterViewInit {
     //   if (item.data.id === data.id) layer = item.layer;
     // }
     // layer.visible = false;
-    this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
-    this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data);
+    this.listVisibleLayers = Basic.removeObj(this.listVisibleLayers, data);
+    this.listVisibleObjClasses = this.removeObj(this.listVisibleObjClasses, data);
     this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), false);
   }
 
   invisibleAllLayers(){
-    this.allImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
-    this.selectedFeatureLayer = [];
-    this.selectedLayersObjClass = [];
+    this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
+    this.listVisibleLayers = [];
+    this.listVisibleObjClasses = [];
   }
   //#endregion
 
