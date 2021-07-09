@@ -56,7 +56,9 @@ export const Constant = {
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_SEARCH: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
-
+    AS_CREATE: 'AdmstrProcedSector',
+    AS_UPDATE: 'AdmstrProcedSector/{id}',
+    
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: 'LegalDocType',
     LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

@@ -964,5 +964,8 @@
     "sync-config-task-create_success": "Tạo mới tác vụ thành công",
     "sync-config-task-update_success": "Cập nhật tác vụ thành công",
     "sync-config-task-delete_success": "Xóa tác vụ thành công",
-    "sync-config-task-create": "Tạo mới tác vụ"
+    "sync-config-task-create": "Tạo mới tác vụ",
+
+    "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
+    "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa"
 }
