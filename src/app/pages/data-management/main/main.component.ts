@@ -88,7 +88,11 @@ export class MainComponent implements AfterViewInit {
 
     this._view.on("click", function(event){ 
       this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
-        console.log(e)
+        if (e) {
+          this.highlightFeatureAndShowPopup(e);
+        } else {
+          this._popup.close();
+        }
       })
     }.bind(this))
   }
@@ -216,6 +220,39 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
+  //#region Click Infor
+  highlightFeatureAndShowPopup(evt: any){
+    let featureId = evt.featureId;
+    let layerInfor = evt.layer as LayerListModel;
+    let geom = evt.geometry;
+    this.mapService.highlightFeature(geom);
+    this.getFeatureDataOfLayer(featureId, layerInfor)
+  }
+
+  getFeatureDataOfLayer(featureId: string, layer: LayerListModel){
+    console.log(layer)
+    try {
+      this.mapService.getFeatureOfLayerById(featureId, layer.code, layer.subCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ClickResultModel;
+          if (data) {
+            this.clickData = data;
+            this.clickLayerName = layer.name;
+            this.openPopupData(this.clickLayerName, layer.code, layer.subCode, this.clickData)
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  //#endregion
+
   //#region Toggle Basemap
   toogleBasemap(type){
     this._nextBasemap = type;
@@ -274,6 +311,7 @@ export class MainComponent implements AfterViewInit {
       id: data.id,
       code: data.code,
       subCode: data.subCode,
+      name: data.name,
       mapImageId: this.returnMapServerId(data.layerUrl)
     })
 

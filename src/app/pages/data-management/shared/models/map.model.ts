@@ -5,6 +5,7 @@ export class SelectedLayersModal {
     id: string;
     code: string;
     subCode: string;
+    name: string;
     layer: FeatureLayer;
     mapImageId: number;
 }

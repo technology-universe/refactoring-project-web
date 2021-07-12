@@ -301,7 +301,6 @@ export class MapService {
     }
     /**await, async, for loop*/
     public async queryEachLayer(evt, selectedLayer){
-      console.log(selectedLayer)
       this.resultOfClickData = null;
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
@@ -318,7 +317,14 @@ export class MapService {
         if (this.resultOfClickData) return this.resultOfClickData;
         await queryTask.execute(query)
         .then(function(results){
-          if (results.features[0]) this.resultOfClickData = results.features[0].attributes;
+          if (results.features[0]){
+            let id = results.features[0].attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+            this.resultOfClickData = {
+              layer: item,
+              featureId: id,
+              geometry: results.features[0].geometry
+            };
+          } 
         }.bind(this))
         .catch(err => {
           this.resultOfClickData = null
@@ -865,6 +871,21 @@ export class MapService {
       }
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA);
       return this.http.post(url, data, {headers: headers});
+    }
+
+    public getFeatureOfLayerById(featureId: string, layerCode: string, layerSubCode: string) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+                               .replace("{layer_code}", layerCode)
+                               .replace("{data_id}", featureId);
+      
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.get(url, {headers: headers});
     }
 
     public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
