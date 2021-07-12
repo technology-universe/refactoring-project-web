@@ -1,34 +1,58 @@
-import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { FieldsDictionaryService } from '@core/services/fields-dictionary/fields-dictionary.service';
+import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { CacheAll } from '@app/core/lib/cache';
 import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-
+import { PopupConfig } from '../shared/config/popup.config';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'popup-data',
   templateUrl: './popup-data.component.html',
-  styleUrls: ['./popup-data.component.scss']
+  styleUrls: ['./popup-data.component.scss'],
+  animations: [
+    trigger('popupAnimations', [      
+      transition(':enter', [
+        style({transform: 'translateY(-100%)'}),
+        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+      ])
+    ])
+  ]
 })
 export class PopupDataComponent implements OnInit {
   /********************************
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/ 
-  _data: object = {};
+  _data: any = {};
   _title: string = "";
   _dic: LayerFieldsModel[] = [];
   _sortDic: LayerFieldsModel[] = [];
   _layerCode: string = "";
   _layerSubCode: string = "";
+  _basicInforFields: string[] = PopupConfig.basicInforFields;
+  _notShowingFields: string[] = PopupConfig.notShowingFields;
+  _basicInforData: object;
+  _detailInforData: object;
+  
+  _isShowBasicInfor: boolean = true;
+  _isShowDetailInfor: boolean = true;
+  _isMinimizePopup: boolean = false;
+
+  @Input() position:string;
+
   @Output() onClose = new EventEmitter<object>();
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
@@ -44,11 +68,12 @@ export class PopupDataComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsDictionaryService, 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
     private mapService: MapService, private toast: ToastrService) { 
   }
 
   ngOnInit(): void {
+    if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
     this.initDic();
   }
 
@@ -100,14 +125,25 @@ export class PopupDataComponent implements OnInit {
       }
     }
   }
+
+  originalOrder(){
+    return 0;
+  }
+  
   //#endregion
 
   open(title: string, data: object, code: string, subCode: string){
     this.isHiddenPopup = false;
+    this._isMinimizePopup = false;
+
     this._title = "" + title;
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
+    this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
+    this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    this._isShowBasicInfor = true;
+    this._isShowDetailInfor = true;
     this.sortDic();
   }
 
@@ -125,9 +161,8 @@ export class PopupDataComponent implements OnInit {
     this.popupExtend.open(title, data);
   }
 
-  checkNotShowingField(field){
-    let notShowingFields = ["objectId", "id", "shape", "status", "statusUpdAt"];
-    if (notShowingFields.includes(field)) return false;
+  checkNotShowingField(field: string){
+    if (this._notShowingFields.includes(field)) return false;
     else return true;
   }
 
@@ -174,6 +209,53 @@ export class PopupDataComponent implements OnInit {
       layer: layer,
       data: this._data
     });
+  }
+
+  downloadExcel(){
+    try {
+      this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
+        let fileName = "downloadfile.xlsx"
+            var newBlob = new Blob([rs], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
+            
+            if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+                window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+                return;
+            }
+            
+            const data = window.URL.createObjectURL(newBlob);
+            
+            var link = document.createElement('a');
+            link.href = data;
+            link.download = fileName;
+
+            link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+            
+            setTimeout(function () {
+                window.URL.revokeObjectURL(data);
+                link.remove();
+            }, 100);
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }  
+  }
+
+  toggleBasicInfor(){
+    this._isShowBasicInfor = !this._isShowBasicInfor;
+  }
+
+  toggleDetailInfor(){
+    this._isShowDetailInfor = !this._isShowDetailInfor;
+  }
+
+  tooglePopupSize(){
+    this._isMinimizePopup = !this._isMinimizePopup;
+  }
+
+  headerClick(){
+    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
 }
 

@@ -3,13 +3,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { SelectboxComponent } from '@reused/selectbox/selectbox.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
-
+import { MapService } from '@core/map/services/map.service';
+import { SearchWidgetConfig } from './search-widget.config';
 
 @Component({
   selector: 'search-widget',
@@ -22,7 +23,8 @@ export class SearchWidgetComponent implements OnInit {
    **giao diện của search widget**
    *******************************/ 
    @Output() onClose = new EventEmitter<any>();
-   @Output() onClickSearchRow = new EventEmitter<object>();
+   @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
+   @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
    @ViewChild('tabset') tabset;
    @ViewChild(SelectboxComponent) _selectbox;
 
@@ -30,30 +32,37 @@ export class SearchWidgetComponent implements OnInit {
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
 
    isHiddenSearchWidget: boolean = true;
+   isSearchAttributes: boolean = true;
+   
    listLayers: LayerListModel[] = [];
-
-   searchKey: string = "";
-   selectboxTitle: string = "search-widget-selectbox_title";
+   selectedLayer: LayerListModel;
+   selectedLayerFields: LayerFieldsModel[];
    showingResults: any = [];
    allResults: any = [];
-
-   selectedLayer: LayerListModel;
-   selectedLayerFields: any;
 
    page: number = 1;
    pageSize: number = 10;
    sort: string = "asc";
    sortBy: string = "objectid";
+
+   // Search Attributes
+   searchKey: string = "";
+   searchKeyForDownload: string = "";
+   selectboxTitle: string = "search-widget-selectbox_title";
+
+  //Search Spatial
+   selectedSearchSpatialType: string = "";
+   searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
+   allSpatialQueryResults : any = [];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
-    private searchService: SearchService, private toast:ToastrService) { 
+    private searchService: SearchService, private toast:ToastrService, private mapService: MapService) { 
   }
  
   ngOnInit(): void {
-     this.loadData();
+     
   }
   //#region Main Func
- 
   loadData(){
     try {
       this.layerListService.getList("").subscribe(rs => {
@@ -73,6 +82,8 @@ export class SearchWidgetComponent implements OnInit {
 
   changeTab($event){
     this.selectedLayer = null;
+    this.clearAttributesSearch()   
+    this.clearSpatialSearch();
   }
 
   getLayerFields(layerCode, layerSubCode){
@@ -80,8 +91,7 @@ export class SearchWidgetComponent implements OnInit {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.selectedLayerFields = result.data;
-          console.log(this.selectedLayerFields)
+          this.selectedLayerFields = result.data as LayerFieldsModel[];
         } else {
           this.toast.error(result.message);
         }
@@ -94,11 +104,15 @@ export class SearchWidgetComponent implements OnInit {
   }
  
   open(){
-     this.isHiddenSearchWidget = false;
+    this.loadData();
+    this.isHiddenSearchWidget = false;
   }
  
   close(){
      this.isHiddenSearchWidget = true;
+     this.selectedLayer = null;
+     this.clearAttributesSearch()   
+     this.clearSpatialSearch();
      this.onClose.emit();
   }
 
@@ -109,28 +123,59 @@ export class SearchWidgetComponent implements OnInit {
   rowClick(data) {
     this.onClickSearchRow.emit(data);
   }
-  //#endregion
 
-  //#region Search
   onSelectLayer(typeOfSearch, $event){
+    if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
+    else this.isSearchAttributes = false;
+
+    this.clearAttributesSearch()   
+    this.clearSpatialSearch();
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
-    let subCode = this.selectedLayer.subCode ? this.selectedLayer.subCode : "";
-    this.getLayerFields(this.selectedLayer.code, subCode);
+    this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
+  changePage($event){
+    this.page = $event as number;
+    if (this.isSearchAttributes) {
+      this.submitSearchAttributes();
+    } else {
+      //call func search spatial
+    }
+  }
+
+  downloadExcel(){
+    try {
+      this.mapService.downloadFeatureFromLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKeyForDownload).subscribe(rs => {
+        Basic.exportExcel(rs, this.selectedLayer.code);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }  
+  }
+
+  clearAttributesSearch(){
+    this.searchKey = "";
+    this.searchKeyForDownload = "";
+    this.showingResults = [];
+    this.allResults = [];
+  }
+  //#endregion
+
+  //#region Search Attributes
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
   }
 
-  submitSearch(){
+  submitSearchAttributes(){
     try {
+      this.searchKeyForDownload = this.searchKey;
       this.searchService.searchListPaging(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingResults = result.data.content;
-          this.searchAll();
+          this.searchAttributesAll();
         } else {
           this.toast.error(result.message);
         }
@@ -142,7 +187,7 @@ export class SearchWidgetComponent implements OnInit {
     }
   }
 
-  searchAll(){
+  searchAttributesAll(){
     try {
       this.searchService.searchAll(this.selectedLayer.code, this.selectedLayer.subCode, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -158,10 +203,67 @@ export class SearchWidgetComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  //#endregion
 
-  changePage($event){
-    this.page = $event as number;
-    this.submitSearch();
+  //#region Search Spatial
+  onSelectSpatialType(type: string) {
+    this.selectedSearchSpatialType =  type;
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+    switch (this.selectedSearchSpatialType) {
+      case this.searchSpatialType.rectangle:
+        this.mapService.drawRectangle((e, geometry)=> {
+          let returnData = {
+            type: this.searchSpatialType.rectangle,
+            geometry: geometry,
+            layerData: this.selectedLayer
+          }
+          this.onSpatialSearch.emit(returnData)
+        })
+        break;
+        
+      case this.searchSpatialType.circle:
+        this.mapService.drawCircle((e, geometry)=> {
+          let returnData = {
+            type: this.searchSpatialType.circle,
+            geometry: geometry,
+            layerData: this.selectedLayer
+          }
+          this.onSpatialSearch.emit(returnData)
+        })
+        break;
+      
+      case this.searchSpatialType.lasso:
+        this.mapService.drawPolygon(SearchWidgetConfig.drawPolygonType.lasso, (e, geometry)=> {
+          let returnData = {
+            type: this.searchSpatialType.lasso,
+            geometry: geometry,
+            layerData: this.selectedLayer
+          }
+          this.onSpatialSearch.emit(returnData)
+        })
+        break;
+    }
   }
+
+  clearSpatialSearch(){
+    this.selectedSearchSpatialType = "";
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+  }
+
+  refreshSpatialSearch(){
+    this.onSelectSpatialType(this.selectedSearchSpatialType)
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+  }
+
+  onSpatialQueryResults($event){
+    this.allSpatialQueryResults = $event;
+  }
+  //#endregion
  
 }

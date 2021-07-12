@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { FieldsDictionaryService } from '@core/services/fields-dictionary/fields-dictionary.service';
+import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 
 @Component({
@@ -17,7 +17,7 @@ export class DropdownFieldComponent implements OnInit {
 
   dropdownData: any = [];
 
-  constructor(private fieldsDictionaryService: FieldsDictionaryService) { }
+  constructor(private fieldsService: FieldsService) { }
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-title";
@@ -31,7 +31,7 @@ export class DropdownFieldComponent implements OnInit {
 
   loadData(){
     try {
-      this.fieldsDictionaryService.getFieldsDropdownData(this.code, this.parentId).subscribe(rs => {
+      this.fieldsService.getFieldsDropdownData(this.code, this.parentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.dropdownData = result.data;

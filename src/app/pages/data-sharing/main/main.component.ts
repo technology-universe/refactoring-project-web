@@ -148,6 +148,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerAttributes = result.data as LayerFieldsModel[];
+          console.log(this.layerAttributes)
         } else {
           this.toast.error(result.message);
         }

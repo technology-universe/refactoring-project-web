@@ -11,21 +11,27 @@ export const MapDefaultConfig = {
     },
     arcgisServerSettings: {
         url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
-        fields: ["*"]
+        fields: ["*"], 
+        imageLayerUrl: 'https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/MapServer'
     },
     assetsPath: {
         dev: "/assets",
         prod: "assets/"
     },
+    basemapConfig: {
+        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        name: "Street Map",
+        iconUrl: "assets/icon-layer/basemap/map_streets.png"
+    },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
-        zoomLevel: 10,
-        basemapId: BasemapId.topo,
+        zoomLevel: 9,
+        basemapId: BasemapId.streetsNavigationVector,
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,
-                nextBasemap: BasemapId.hybrid,
+                nextBasemap: BasemapId.satellite,
             },
             zoom: {
                 position: WidgetPosition.topRight,
@@ -59,5 +65,43 @@ export const MapDefaultConfig = {
                 width: 2
             }
         }
+    },
+    drawGraphic: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: 'red',
+            size: '12px',
+          },
+        polygon: {
+            type: "simple-fill",
+            size: "3px",
+            color: [196, 229, 255, 0.30],
+            outline: {
+              color: [0, 143, 255],
+              width: 1
+            }
+          } 
+    },
+    spatialQueryResult: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: [ 41, 242, 71, 0.5 ],
+            size: '12px',
+            outline: {
+              color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        },
+        polygon: {
+            type: "simple-fill",
+            color: [ 41, 242, 71, 0.5 ],
+            style: "solid",
+            outline: {
+              color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        } 
     }
 }

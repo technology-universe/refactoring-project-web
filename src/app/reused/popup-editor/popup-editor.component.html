@@ -1,19 +1,36 @@
-<div class="card stretch-card popup-data" [hidden]="isHiddenPopup">
+<div class="card stretch-card popup-data" 
+    *ngIf="!isHiddenPopup" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+    [ngClass]="{'minimize': _isMinimizePopup, 'maximize': !_isMinimizePopup, 'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
+>
     <div class="card-header">
-        <p *ngIf='isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
-        <p *ngIf='!isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
-        <span class="popup-subtitle">{{_title}}</span>
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+        <div class="row p-0 pl-3">
+            <div class="col-10 pt-1" (click)="headerClick()">
+                <p *ngIf='_isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
+                <p *ngIf='!_isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
+                <span class="popup-subtitle">{{_title}}</span>
+            </div>
+            <div class="col-2">
+                <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="tooglePopupSize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
+                <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="tooglePopupSize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
+            </div>
+        </div>
     </div>
-    <div class="card-body pr-0">
+    <div class="card-body pr-0"  [hidden]="_isMinimizePopup">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div *ngIf="layerFields" class="popup-content">
-                <div *ngFor="let item of _returnData | keyvalue">
-                    <div class="row popup-row">
-                        <div class="col-4 p-1">
-                            <b>{{item.value.name}}</b>:
+                <p class="title-group-data">{{'popup-data-title_basic' | translate}} 
+                    <button class="btn btn-action" (click)="toggleBasicInfor()">
+                        <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
+                        <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
+                    </button>
+                </p>
+                <div *ngFor="let item of _basicInforData | keyvalue: originalOrder" [hidden]="!_isShowBasicInfor">
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="popup-content-title">{{item.value.name}}</span>:
                         </div>
-                        <div class="col-8 p-1">
+                        <div class="col-7 p-1">
                             <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                             <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
                             <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2">
@@ -24,12 +41,36 @@
                         </div>
                     </div> 
                 </div>
+                <p class="title-group-data">{{'popup-data-title_detail' | translate}} 
+                    <button class="btn btn-action" (click)="toggleDetailInfor()">
+                        <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
+                        <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
+                    </button>
+                </p>
+                <div *ngFor="let item of _detailInforData | keyvalue" [hidden]="!_isShowDetailInfor">
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="popup-content-title">{{item.value.name}}</span>:
+                        </div>
+                        <div class="col-7 p-1">
+                            <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                            <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                            <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2">
+                            <!-- <dropdown-field [code]="item.value.type" [parentId]="''" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></dropdown-field> -->
+                            <!-- <div *ngIf="!defaultTypes.includes(item.value.type)"> 
+                                <dropdown-field [code]="'Ward/of'" [parentId]="'718'" [currentValue]="'25763'" (onSelect)="item.value.value = $event"></dropdown-field>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </perfect-scrollbar>
     </div>
-    <div class="card-footer text-right">
-        <button *ngIf="isCreatePopup" type="button" class="btn btn-primary" (click)="submit()"><i class="mdi mdi-check"></i> {{'global_submit' | translate}}</button>
-        <button *ngIf="!isCreatePopup" type="button" class="btn btn-success" (click)="submitUpdate()"><i class="mdi mdi-content-save"></i> {{'global_update' | translate}}</button>
-        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+    <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+        <div class="btn-action-group">
+            <button *ngIf="_isCreatePopup" class="btn-action-popup text-primary" (click)="submit()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
+            <button *ngIf="!_isCreatePopup" class="btn-action-popup text-success" (click)="saveUpdate()" title="{{'global_submit-changes' | translate}}"><i class="mdi mdi-content-save"></i></button>
+            <button type="button" class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
+        </div>
     </div>
 </div>

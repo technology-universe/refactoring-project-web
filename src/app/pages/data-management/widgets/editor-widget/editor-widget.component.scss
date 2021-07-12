@@ -54,3 +54,18 @@
         font-size: 1rem!important;
     }
 }
+
+/*when a value is selected, this class removes the content */
+.custom-file-input.selected:lang(en)::after {
+    content: "" !important;
+  }
+  
+  .custom-file {
+    overflow: hidden;
+  }
+  .custom-file-input {
+    white-space: nowrap;
+  }
+  .custom-file-label {
+    font-size: .8rem;
+  }

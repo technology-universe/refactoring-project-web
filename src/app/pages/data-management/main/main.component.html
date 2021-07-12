@@ -1,10 +1,10 @@
 <div class="esri-view">
     <div class="map-view" #map>
-        <popup-data (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></popup-data>
-        <popup-editor (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupCreate($event)"></popup-editor>
+        <popup-data [position]="'top-right'" (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></popup-data>
+        <popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onSave)="onSavePopupUpdate($event)"></popup-editor>
         <add-on-widget></add-on-widget>
         <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()"></layer-list>
-        <search-widget (onClickSearchRow)="zoomToFeature($event)" (onClose)="closeSearchWidget()"></search-widget>
+        <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <div class="group-btn">
             <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
@@ -15,6 +15,12 @@
             </button>
             <button class="btn btn-action" (click)="openEditorWidget()" title="{{'map-editor_widget' | translate}}">
                 <i class="mdi mdi-pencil mdi-18px"></i>
+            </button>
+            <button class="btn btn-image" title="{{'map-toogle_to_street' | translate}}" *ngIf="_nextBasemap === 'imagery'" (click)="toogleBasemap('streets')">
+                <img src="assets/icon-layer/basemap/map_streets.png" class="img-btn-light" alt="" width="44" height="44">
+            </button>
+            <button class="btn btn-image" title="{{'map-toogle_to_imagery' | translate}}" *ngIf="_nextBasemap === 'streets'" (click)="toogleBasemap('imagery')">
+                <img src="assets/icon-layer/basemap/map_sat.png" class="img-btn-dark" alt="" width="44" height="44">
             </button>
         </div>
     </div>

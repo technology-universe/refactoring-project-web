@@ -12,7 +12,7 @@ const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'forget-password', component: ForgetPasswordComponent },
-  { path: 'reset-password/:id', component: ResetPasswordComponent },
+  { path: 'reset-password/:email/:id', component: ResetPasswordComponent },
   { path: 'verify-account', component: VerifyAccountComponent }
 ];
 

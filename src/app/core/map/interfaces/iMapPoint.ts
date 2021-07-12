@@ -3,3 +3,7 @@ export interface IMapPoint {
   lat: number;
   lon: number;
 }
+
+export interface SketchType {
+  "point", "polyline","polygon","circle","rectangle","move","transform","reshape","rectangle-selection","lasso-selection"
+}

@@ -6,7 +6,7 @@ import { PermissionService } from '../../shared/services/permission.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { ObjClassModel } from '../../shared/models/permission.model';
+import { ObjClassModel, FuncModuleModel } from '../../shared/models/permission.model';
 
 @Component({
   selector: 'create-permission-obj',
@@ -27,22 +27,24 @@ export class CreatePermissionObjComponent implements OnInit {
 
   id: string;
   data: ObjClassModel = this.permService.OC_sampleData;
+  listFuncModules: FuncModuleModel[] = [];
 
   constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
-    if (!this.size) this.size = 'md'; //size: sm, md, lg
+    if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.TextValidator]),
       subCode: new FormControl('', [Validator.CodeValidator]),
-      iconUrl: new FormControl('', [Validators.required]),
-      layerUrl: new FormControl('', [Validators.required]),
+      funcModuleCode: new FormControl('', []),
+      iconUrl: new FormControl('', [Validator.AvatarUrlValidator]),
+      layerUrl: new FormControl('', [Validator.UrlValidator])
     })
   }
 
   ngOnInit(): void {
-    
+    this.getFuncModuleList();
   }
 
   get name() {
@@ -56,6 +58,9 @@ export class CreatePermissionObjComponent implements OnInit {
   }
   get subCode() {
     return this.actionFormGroup.get('subCode');
+  }
+  get funcModuleCode() {
+    return this.actionFormGroup.get('funcModuleCode');
   }
   get iconUrl() {
     return this.actionFormGroup.get('iconUrl');
@@ -114,9 +119,28 @@ export class CreatePermissionObjComponent implements OnInit {
             nameEn: this.data.nameEn,
             code: this.data.code,
             subCode: this.data.subCode ? this.data.subCode : "",
-            iconUrl: this.data.iconUrl,
-            layerUrl: this.data.layerUrl
+            funcModuleCode: this.data.funcModuleCode ? this.data.funcModuleCode : "",
+            iconUrl: this.data.iconUrl ? this.data.iconUrl : "",
+            layerUrl: this.data.layerUrl ? this.data.layerUrl : ""
           })
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getFuncModuleList(){
+    try {
+      this.permService.OC_getListFuncModule().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listFuncModules = result.data;
+          console.log(this.listFuncModules)
         } else {
           this.toast.error(result.message);
         }

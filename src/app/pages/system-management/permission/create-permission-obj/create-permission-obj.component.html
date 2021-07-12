@@ -61,12 +61,23 @@
                 </div>
             </div>
             <div class="row mb-1 pt-0 pb-0">
+                <label for="funcModuleCode" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-perm_obj_funcmodulecode' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="funcModuleCode" class="form-control form-control-lg custom-select" name="funcModuleCode">
+                        <option value="">{{'permission-perm_obj_select-funcmodulecode' | translate}}</option>  
+                        <option *ngFor="let fnModule of listFuncModules" [value]="fnModule.code">
+                            {{fnModule.name}}
+                        </option>                        
+                    </select> 
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
                 <label for="iconUrl" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-perm_obj_icon_url' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="iconUrl" formControlName="iconUrl" placeholder="{{'permission-perm_obj_icon_url' | translate}}">
                     <div *ngIf="iconUrl.invalid && (iconUrl.dirty || iconUrl.touched)" class="error-status">
-                        <div *ngIf="iconUrl.errors.required">
-                            {{'validate-avatar_url_require' | translate}}
+                        <div *ngIf="!iconUrl.errors.required && iconUrl.invalid">
+                            {{'validate-avatar_url_invalid' | translate}}
                         </div>
                     </div>
                 </div>
@@ -76,8 +87,8 @@
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="layerUrl" formControlName="layerUrl" placeholder="{{'permission-perm_obj_layer_url' | translate}}">
                     <div *ngIf="layerUrl.invalid && (layerUrl.dirty || layerUrl.touched)" class="error-status">
-                        <div *ngIf="layerUrl.errors.required">
-                            {{'validate-layer_url_require' | translate}}
+                        <div *ngIf="!layerUrl.errors.required && layerUrl.invalid">
+                            {{'validate-layer_url_invalid' | translate}}
                         </div>
                     </div>
                 </div>
