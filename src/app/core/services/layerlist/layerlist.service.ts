@@ -13,7 +13,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class LayerListService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
   token: string;
 
   constructor(private http: HttpClient) { 

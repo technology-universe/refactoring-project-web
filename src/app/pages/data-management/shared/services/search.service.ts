@@ -9,7 +9,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class SearchService {
   token: string;
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");

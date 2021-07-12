@@ -14,7 +14,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class SyncJobService {
-    apiUrl = environment.MAIN_API_URL_LOCAL
+    apiUrl = environment.MAIN_API_URL
     apiSystem = environment.SYSTEM_API_URL
     token: string
 

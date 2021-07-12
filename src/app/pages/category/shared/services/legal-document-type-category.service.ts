@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
   providedIn: 'root'
 })
 export class LegalDocumentTypeService {
-  systemApiUrl = environment.MAIN_API_URL_LOCAL;
+  systemApiUrl = environment.MAIN_API_URL;
   //auth
   token: string;
   userId: string;

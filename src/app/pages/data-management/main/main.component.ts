@@ -86,13 +86,18 @@ export class MainComponent implements AfterViewInit {
     //   }
     // })
     this._view.on("click", function(event){ 
-      this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
-        if (e) {
-          this.highlightFeatureAndShowPopup(e);
-        } else {
-          this._popup.close();
-        }
-      })
+      let currentZoom = this._view.zoom as Number;
+      if (currentZoom >= 12){
+        this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
+          if (e) {
+            this.highlightFeatureAndShowPopup(e);
+          } else {
+            this._popup.close();
+          }
+        })
+      } else {
+        this._popup.close();
+      }
     }.bind(this))
   }
 
@@ -552,7 +557,8 @@ export class MainComponent implements AfterViewInit {
   }
 
   deleteFeature($event){
-    this.refreshFeatureLayer($event.code, $event.subCode)
+    // reload layer
+    this.mapImageLayers.refresh();
   }
   //#endregion
 }

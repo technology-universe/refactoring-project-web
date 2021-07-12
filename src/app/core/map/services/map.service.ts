@@ -34,7 +34,7 @@ import * as projection from '@arcgis/core/geometry/projection';
 })
 export class MapService {
   token: string = "";
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   map?: Map;
   mapView?: MapView;
@@ -280,7 +280,7 @@ export class MapService {
       var query = new Query(); 
       query.geometry = geometry; 
       query.spatialRelationship = "intersects"; 
-      query.distance = 1000;
+      query.distance = 200;
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
@@ -305,7 +305,7 @@ export class MapService {
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
       query.spatialRelationship = "intersects"; 
-      query.distance = 150;
+      query.distance = 200;
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
@@ -339,7 +339,7 @@ export class MapService {
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
       query.spatialRelationship = "intersects"; 
-      query.distance = 150;
+      query.distance = 200;
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
@@ -396,7 +396,7 @@ export class MapService {
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
       query.spatialRelationship = "intersects"; 
-      query.distance = 150;
+      query.distance = 200;
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
