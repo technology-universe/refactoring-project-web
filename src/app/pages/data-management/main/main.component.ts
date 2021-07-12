@@ -552,7 +552,8 @@ export class MainComponent implements AfterViewInit {
   }
 
   deleteFeature($event){
-    this.refreshFeatureLayer($event.code, $event.subCode)
+    // reload layer
+    this.mapImageLayers.refresh();
   }
   //#endregion
 }

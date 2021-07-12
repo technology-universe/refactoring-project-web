@@ -87,7 +87,7 @@ export class PopupDataComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this._dic = result.data as LayerFieldsModel[];
-            CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this._dic), 3, TTL.DEVICEID);
+            CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this._dic), 3, TTL.DICTIONARY);
           } else {
             console.error(result.message);
           }

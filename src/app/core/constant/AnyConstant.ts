@@ -1,6 +1,7 @@
 export const TTL = {
     TOKEN: 1000*60*60*2,
-    DEVICEID: 1000*60*60*24*30
+    DEVICEID: 1000*60*60*24*30,
+    DICTIONARY: 1000*60*60*24
 }
 
 export const Constant = {

@@ -244,7 +244,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/data-sharing",
         icon: "mdi-share-variant",
         isExpand: false,
-        isAdmin: false,
+        isAdmin: true,
         child: []
       }
     ];
