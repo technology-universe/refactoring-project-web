@@ -78,14 +78,13 @@ export class MainComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap();
     this.addAllLayersToMap();
-    this.mapService.onClick((e) => {
-      if (e) {
-        this.getClickData(e);
-      } else {
-        this._popup.close();
-      }
-    })
-
+    // this.mapService.onClick((e) => {
+    //   if (e) {
+    //     this.getClickData(e);
+    //   } else {
+    //     this._popup.close();
+    //   }
+    // })
     this._view.on("click", function(event){ 
       this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
         if (e) {
@@ -130,7 +129,6 @@ export class MainComponent implements AfterViewInit {
                 layer: layer
               });
               this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
-              // this._map.add(layer);
             }
           }
           this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
@@ -230,7 +228,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   getFeatureDataOfLayer(featureId: string, layer: LayerListModel){
-    console.log(layer)
     try {
       this.mapService.getFeatureOfLayerById(featureId, layer.code, layer.subCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -323,11 +320,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   invisibleLayer(data: LayerListModel){
-    // let layer;
-    // for (let item of this.listFeatureLayers){
-    //   if (item.data.id === data.id) layer = item.layer;
-    // }
-    // layer.visible = false;
     this.listVisibleLayers = Basic.removeObj(this.listVisibleLayers, data);
     this.listVisibleObjClasses = this.removeObj(this.listVisibleObjClasses, data);
     this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), false);
@@ -388,7 +380,7 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToEditor = $event.data;
     let mode = $event.mode;
     if (mode == EditorWidgetConfig.mode.handmade) {
-      this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
+      // this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
       let shapeType = this.selectedLayerToEditor.shapeType;
       if (shapeType == "Point"){
         this.mapService.drawPoint((coord, geometry)=> {
@@ -473,8 +465,9 @@ export class MainComponent implements AfterViewInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
-          // reload featurelayer
-          this.selectedFeatureLayerToEditor.refresh();
+          // reload layer
+          this.mapImageLayers.refresh();
+          // this.selectedFeatureLayerToEditor.refresh();
           // remove draw obj
           this._popupEditor.close();
           this.mapService.clearDraw();
@@ -503,8 +496,8 @@ export class MainComponent implements AfterViewInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
-          // reload featurelayer
-          // this.selectedFeatureLayerToEditor.refresh();
+          // reload layer
+          this.mapImageLayers.refresh();
           //refresh popup
           this.getClickData({Id: featureId})
         } else {
