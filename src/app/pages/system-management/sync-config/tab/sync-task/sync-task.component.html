@@ -21,7 +21,7 @@
                         <th>{{'sync-config-task-name' | translate}}</th>
                         <th class="text-center">{{'sync-config-task-repeat-type' | translate}}</th>
                         <th class="text-center">{{'sync-config-task-status' | translate}}</th>
-                        <th class="text-center">{{'sync-config-task-create-at' | translate}}</th>
+                        <th class="text-center">{{'sync-config-task-status-upd' | translate}}</th>
                         <th class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
@@ -42,7 +42,9 @@
                         <td *ngIf="item.syncStatus.name === 'Thực thi thất bại'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
                         <td *ngIf="item.syncStatus.name === 'Đã thực thi thành công'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
 
-                        <td class="text-center">{{item.createdAt}}</td>
+                        <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt}}</td>
+                        <td *ngIf="!item.statusUpdAt" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
+
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
                                 (click)="detail(item.id)"><span class="mdi mdi-eye text-success"></span></button>

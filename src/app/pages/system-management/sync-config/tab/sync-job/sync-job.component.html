@@ -19,6 +19,7 @@
                 <thead class="table-light">
                     <tr>
                         <th>{{'sync-config-job-name' | translate}}</th>
+                        <th>{{'sync-config-job-description' | translate}}</th>
                         <th>{{'sync-config-job-obj-class' | translate}}</th>
                         <th class="text-center">{{'global_action' | translate}}</th>
                     </tr>
@@ -26,6 +27,7 @@
                 <tbody *ngIf="jobs.length > 0">
                     <tr class="pt-2" *ngFor="let item of jobs | slice: (page-1) * pageSize : page * pageSize">
                         <td style="height: 45px;">{{item.name}}</td>
+                        <td>{{item.description}}</td>
                         <td>{{item.objClass}}</td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
@@ -34,7 +36,7 @@
                                 (click)="update(item.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="delete(item.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                            <button class="btn btn-action" title="{{'global_create' | translate}}"
+                            <button class="btn btn-action" title="{{'sync-config-task-create' | translate}}"
                                 (click)="taskCreate(item.id)"><span class="mdi mdi-plus text-primary"></span></button>
                         </td>
                     </tr>

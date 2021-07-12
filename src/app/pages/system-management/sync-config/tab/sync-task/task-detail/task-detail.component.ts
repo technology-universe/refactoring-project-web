@@ -41,7 +41,7 @@ export class TaskDetailComponent implements OnInit {
             this.taskService.getById(this.taskId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    result.data.execDate = result.data.execDate.slice(0, 10)
+                    result.data.execDate = formatDate(result.data.execDate, 'd/M/yyyy', 'en-US')
                     this.taskDetail = result.data;
                 } else {
                     this.toast.error(result.message);
@@ -87,5 +87,4 @@ export class TaskDetailComponent implements OnInit {
     back() {
         this.routerService.navigate(['system-management/sync-config/task'], { queryParams: {} });
     }
-
 }
