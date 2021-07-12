@@ -13,7 +13,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 export class FieldsService {
   //this service use to init dictionary and dropdown for fields of Popup Component
   systemApiUrl = environment.SYSTEM_API_URL;
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
   token: string;
   dictionary: LayerFieldsModel[] = [];
 

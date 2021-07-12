@@ -9,7 +9,7 @@ import { InsTradeTargetModel } from '../models/ins-trade-target.model';
     providedIn: 'root'
 })
 export class InsTradeTargetService {
-    apiUrl = environment.MAIN_API_URL_LOCAL;
+    apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {

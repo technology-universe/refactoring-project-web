@@ -10,7 +10,7 @@ import { ProductSectorModel } from '../models/product-sector.model';
     providedIn: 'root'
 })
 export class ProductSectorService {
-    apiUrl = environment.MAIN_API_URL_LOCAL;
+    apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {

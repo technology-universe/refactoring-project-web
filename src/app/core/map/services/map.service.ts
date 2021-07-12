@@ -34,7 +34,7 @@ import * as projection from '@arcgis/core/geometry/projection';
 })
 export class MapService {
   token: string = "";
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   map?: Map;
   mapView?: MapView;

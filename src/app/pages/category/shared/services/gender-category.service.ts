@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
   providedIn: 'root'
 })
 export class GenderService {
-  systemApiUrl = environment.MAIN_API_URL_LOCAL;
+  systemApiUrl = environment.MAIN_API_URL;
   
   token: string;
   userId: string;

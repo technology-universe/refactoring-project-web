@@ -10,7 +10,7 @@ import { InsTradeSectorModel } from '../models/ins-trade-sector.model';
     providedIn: 'root'
 })
 export class InsTradeSectorService {
-    apiUrl = environment.MAIN_API_URL_LOCAL;
+    apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
