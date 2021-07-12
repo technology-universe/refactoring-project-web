@@ -87,17 +87,7 @@ export class SyncJobComponent implements OnInit {
     }
 
     delete(id: string) {
-        function checkExist(){
-            this.tasks.forEach(ele => {
-                if(ele == id){
-                    return true
-                }
-                else{
-                    return false
-                }
-            })
-        } 
-        if (checkExist) {
+        if (this.tasks.includes(id)) {
             this.toast.error(this.translate.instant('sync-config-job-cannot-delete'));
         }
         else {

@@ -8,68 +8,96 @@
             <div class="mb-2">
                 <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox>
             </div>
-            <div *ngIf="selectedLayer" class="text-note">
-                <p class="mb-2"><i>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</i></p>
-                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
-                <div class="mb-2" *ngIf="selectedLayer.shapeType === 'Point' && isFillInput">
-                    <fill-coordinates-input (onSubmit)="submitFillingCoordinates($event)"></fill-coordinates-input>
-                </div>
-                <div class="text-right mb-2" *ngIf="!isAddingFeature"> 
-                    <button class="btn btn-primary" *ngIf="selectedLayer.shapeType === 'Point'  && !isFillInput" (click)="onFillInput()" title="{{'editor-widget-fill_input' | translate}}"><i class="mdi mdi-pencil-box-outline"></i></button>
-                    <button class="btn btn-secondary" *ngIf="selectedLayer.shapeType === 'Point'  && isFillInput" (click)="hideFillInput()" title="{{'editor-widget-cancel_fill_input' | translate}}"><i class="mdi mdi-pencil-off"></i></button>
-                    <button class="btn btn-light" (click)="cancelAdd()" title=" {{'editor-widget-cancel_add' | translate}}"><i class="mdi mdi-close"></i></button>
+            <div class="mb-2 text-center">
+                <div class="btn-action-group">
+                    <button [disabled]="!selectedLayer" class="btn-action-popup text-secondary" [ngClass]="{'active': selectedAddingMode === addingMode.handmade}" (click)="onSelectAddingType(addingMode.handmade)"  title="{{'editor-widget-create_by_handmade' | translate}}">
+                        <i class="mdi mdi-hand-pointing-up"></i>
+                    </button>
+                    <button [disabled]="!selectedLayer" class="btn-action-popup text-secondary" [ngClass]="{'active': selectedAddingMode === addingMode.import}" (click)="onSelectAddingType(addingMode.import)" title="{{'editor-widget-create_by_import' | translate}}">
+                        <i class="mdi mdi-microsoft-excel"></i>
+                    </button>
                 </div>
             </div>
-            <div *ngIf="isAddingFeature" class="card note-box">
-                <div class="card-body content">
-                    <div class="text-center">
+            <div *ngIf="selectedLayer && selectedAddingMode === addingMode.handmade">
+                <div class="text-note">
+                    <p class="mb-2"><i>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</i></p>
+                    <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
+                    <div class="mb-2" *ngIf="selectedLayer.shapeType === 'Point' && isFillInputAddingMode">
+                        <fill-coordinates-input (onSubmit)="submitFillingCoordinates($event)"></fill-coordinates-input>
+                    </div>
+                    <div class="text-right mb-2" *ngIf="!isAddingFeature"> 
+                        <button class="btn btn-primary" *ngIf="selectedLayer.shapeType === 'Point'  && !isFillInputAddingMode" (click)="onFillInput()" title="{{'editor-widget-fill_input' | translate}}"><i class="mdi mdi-pencil-box-outline"></i></button>
+                        <button class="btn btn-secondary" *ngIf="selectedLayer.shapeType === 'Point'  && isFillInputAddingMode" (click)="hideFillInput()" title="{{'editor-widget-cancel_fill_input' | translate}}"><i class="mdi mdi-pencil-off"></i></button>
+                        <button class="btn btn-light" (click)="cancelAdd()" title=" {{'editor-widget-cancel_add' | translate}}"><i class="mdi mdi-close"></i></button>
+                    </div>
+                </div>
+                <div *ngIf="isAddingFeature" class="card note-box">
+                    <div class="card-body content">
+                        <div class="text-center">
+                            <div class="mt-4 mb-4">
+                                <i *ngIf="selectedLayer.shapeType === 'Point'" class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
+                                <i *ngIf="selectedLayer.shapeType === 'Polygon'" class="mdi mdi-map-plus mdi-36px text-primary"></i>
+                            </div>
+                        </div>
                         <div class="mt-4 mb-4">
-                            <i *ngIf="selectedLayer.shapeType === 'Point'" class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
-                            <i *ngIf="selectedLayer.shapeType === 'Polygon'" class="mdi mdi-map-plus mdi-36px text-primary"></i>
+                            {{"editor-widget-add_feature_1" | translate}} 
+                            <b>{{selectedLayer.name}}</b>
+                            {{"editor-widget-add_feature_2" | translate}}
+                            <b>[{{addingData}}]</b>
+                            <span *ngIf="selectedLayer.shapeType === 'Point'">
+                                {{"editor-widget-add_feature_3" | translate}}
+                                <b>{{distWard.ward.name ? distWard.ward.name : ('global_unknown' | translate)}}</b>, 
+                                {{distWard.district.type}}
+                                <b> {{distWard.district.name ? distWard.district.name : ('global_unknown' | translate)}}</b>.
+                            </span>
+                            
                         </div>
                     </div>
-                    <div class="mt-4 mb-4">
-                        {{"editor-widget-add_feature_1" | translate}} 
-                        <b>{{selectedLayer.name}}</b>
-                        {{"editor-widget-add_feature_2" | translate}}
-                        <b>[{{addingData}}]</b>
-                        <span *ngIf="selectedLayer.shapeType === 'Point'">
-                            {{"editor-widget-add_feature_3" | translate}}
-                            <b>{{distWard.ward.name ? distWard.ward.name : ('global_unknown' | translate)}}</b>, 
-                            {{distWard.district.type}}
-                            <b> {{distWard.district.name ? distWard.district.name : ('global_unknown' | translate)}}</b>.
-                        </span>
-                        
-                    </div>
-                </div>
-                <div class="card-footer border-top text-center">
-                    <div class="d-flex">
-                        <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
-                        </div>
-                        <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>
-                        </div>
-                        <div class="flex-fill">
-                            <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
+                    <div class="card-footer border-top text-center">
+                        <div class="d-flex">
+                            <div class="flex-fill">
+                                <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
+                            </div>
+                            <div class="flex-fill">
+                                <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>
+                            </div>
+                            <div class="flex-fill">
+                                <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div *ngIf="selectedLayer && isContinueAdding" class="card note-box">
-                <div class="card-body content">
-                    <div class="mt-4 mb-4">
-                        {{"editor-widget-note_continue_adding" | translate}} 
-                        <b>{{selectedLayer.name}}</b>
+                <div *ngIf="isContinueAdding" class="card note-box">
+                    <div class="card-body content">
+                        <div class="mt-4 mb-4">
+                            {{"editor-widget-note_continue_adding" | translate}} 
+                            <b>{{selectedLayer.name}}</b>
+                        </div>
                     </div>
-                </div>
-                <div class="card-footer text-center">
-                    <div class="text-center">
-                        <button class="btn btn-success" (click)="continueAdding()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i> Tiếp tục</button>
-                        <button class="btn btn-danger" (click)="cancelContinueAdding()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel"></i> {{'global_cancel' | translate}}</button>
+                    <div class="card-footer text-center">
+                        <div class="text-center">
+                            <button class="btn btn-success" (click)="continueAdding()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i> Tiếp tục</button>
+                            <button class="btn btn-danger" (click)="cancelContinueAdding()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel"></i> {{'global_cancel' | translate}}</button>
+                        </div>
                     </div>
                 </div>
             </div>
+            <div *ngIf="selectedLayer && selectedAddingMode === addingMode.import">
+                <div class="text-note">
+                    <p class="mb-2"><i>{{"editor-widget-import_infor" | translate}} {{selectedLayer.name}}</i></p>
+                    <div class="mb-2 custom-file">
+                        <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                        <label class="custom-file-label" for="fileInput">{{"editor-widget-import_choosing_file" | translate}}</label>
+                    </div>
+                    <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
+                    
+                    <div class="text-right mb-2"> 
+                        <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
+                        <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><i class="mdi mdi-file-download"></i></button>
+                        <button class="btn btn-light" (click)="cancelAdd()" title="{{'editor-widget-cancel_add' | translate}}"><i class="mdi mdi-close"></i></button>
+                    </div>
+                </div>
+            </div> 
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">

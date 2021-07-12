@@ -226,6 +226,15 @@ export class PermissionService {
     const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_UPDATE).replace("{id}", id);    
     return this.http.put(url, data, {headers: headers});
   }
+
+  OC_getListFuncModule(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);    
+    return this.http.get(url, {headers: headers});
+  }
   //#endregion
   //#region Perm_Permission
   Perm_getListByGroupPermission(id: string){

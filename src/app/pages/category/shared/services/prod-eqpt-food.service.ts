@@ -9,7 +9,7 @@ import { ProdEqptFoodModel } from '../models/pro-eqpt-food.model';
     providedIn: 'root'
 })
 export class ProdEqptFoodService {
-    apiUrl = environment.MAIN_API_URL_LOCAL;
+    apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {

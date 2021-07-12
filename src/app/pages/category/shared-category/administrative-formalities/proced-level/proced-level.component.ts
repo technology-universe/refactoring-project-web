@@ -8,77 +8,82 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
 
 @Component({
-  selector: 'app-proced-level',
-  templateUrl: './proced-level.component.html',
-  styleUrls: ['./proced-level.component.scss']
+    selector: 'app-proced-level',
+    templateUrl: './proced-level.component.html',
+    styleUrls: ['./proced-level.component.scss']
 })
 export class ProcedLevelComponent implements OnInit {
 
-  //pagination
-  page: number = 1;
-  pageSize: number = 10;
+    //pagination
+    page: number = 1;
+    pageSize: number = 10;
 
-  listLevel: AdmstrProcedLevelModel[] = []
-  @Input() searchKey: string
+    listLevel: AdmstrProcedLevelModel[] = []
+    searchKey: string = "";
 
-  sortBy: string = 'code'
-  sortOrder: string = 'asc'
-  constructor(private router: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,
-      private basicService: BasicService, public activatedRoute: ActivatedRoute) {
-      this.activatedRoute.queryParams.subscribe(data => {
-          this.page = data.page ? parseInt(data.page) : 1;
-          this.searchKey = data.searchKey ? data.searchKey : "";
-          this.sortOrder = data.sort ? data.sort : "asc";
-          this.sortBy = data.sortBy ? data.sortBy : "code";
-      })
-  }
+    sortBy: string = 'code'
+    sortOrder: string = 'asc'
+    constructor(private router: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,
+        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        this.activatedRoute.queryParams.subscribe(data => {
+            this.page = data.page ? parseInt(data.page) : 1;
+            this.searchKey = data.searchKey ? data.searchKey : "";
+            this.sortOrder = data.sort ? data.sort : "asc";
+            this.sortBy = data.sortBy ? data.sortBy : "code";
+        })
+    }
 
-  ngOnInit(): void {
-      this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+    ngOnInit(): void {
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
 
-  ngOnChanges(changes: SimpleChange) {
-      this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+    ngOnChanges(changes: SimpleChange) {
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
 
-  getList(sortBy: string, sortOrder: string, searchKey: string) {
-      this.service.getList(sortBy, sortOrder, searchKey).subscribe(data => {
-          let result = data as ApiReturnModel
-          if (result.code === 0) {
-              this.listLevel = result['data']
-          }
-          else {
-              this.toast.error(result.message);
-          }
-      })
-  }
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
+        this.service.getList(sortBy, sortOrder, searchKey).subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                this.listLevel = result['data']
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
 
-  loadData(sortOrder: string, sortBy: string, searchKey: string) {
-      try {
-          // this.changeUrl();
-          this.getList(sortBy, sortOrder, searchKey);
+    loadData(sortOrder: string, sortBy: string, searchKey: string) {
+        try {
+            // this.changeUrl();
+            this.getList(sortBy, sortOrder, searchKey);
 
-      } catch (error) {
-          this.toast.error(error.statusText);
-      }
-  }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 
-  changeUrl() {
-      let currentUrl = window.location.pathname;
-      let data = [{
-          key: "page",
-          value: this.page
-      }, {
-          key: "sort",
-          value: this.sortOrder
-      }, {
-          key: "sortBy",
-          value: this.sortBy
-      }, {
-          key: "searchKey",
-          value: this.searchKey
-      }] as ChangeURLModel[];
-      this.basicService.replaceUrlParams(currentUrl, data);
-  }
+    changeUrl() {
+        let currentUrl = window.location.pathname;
+        let data = [{
+            key: "page",
+            value: this.page
+        }, {
+            key: "sort",
+            value: this.sortOrder
+        }, {
+            key: "sortBy",
+            value: this.sortBy
+        }, {
+            key: "searchKey",
+            value: this.searchKey
+        }] as ChangeURLModel[];
+        this.basicService.replaceUrlParams(currentUrl, data);
+    }
+    search($event) {
+        this.page = 1
+        this.searchKey = $event['search_string'];
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
 
 }

@@ -107,3 +107,11 @@ export class ObjClassActionModel {
   layerUrl: string;  ​​
 }
 
+export class FuncModuleModel {
+  id: string;
+  createdAt: string;
+  code: string;
+  name: string;
+  nameEn: string;
+}
+

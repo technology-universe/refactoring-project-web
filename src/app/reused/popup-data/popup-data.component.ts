@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,7 +18,18 @@ import { Basic } from '@app/core/lib/basic';
 @Component({
   selector: 'popup-data',
   templateUrl: './popup-data.component.html',
-  styleUrls: ['./popup-data.component.scss']
+  styleUrls: ['./popup-data.component.scss'],
+  animations: [
+    trigger('popupAnimations', [      
+      transition(':enter', [
+        style({transform: 'translateY(-100%)'}),
+        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+      ])
+    ])
+  ]
 })
 export class PopupDataComponent implements OnInit {
   /********************************
@@ -75,7 +87,7 @@ export class PopupDataComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this._dic = result.data as LayerFieldsModel[];
-            CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this._dic), 3, TTL.DEVICEID);
+            CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this._dic), 3, TTL.DICTIONARY);
           } else {
             console.error(result.message);
           }
@@ -200,7 +212,6 @@ export class PopupDataComponent implements OnInit {
   }
 
   downloadExcel(){
-    console.log(this._data)
     try {
       this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
         let fileName = "downloadfile.xlsx"

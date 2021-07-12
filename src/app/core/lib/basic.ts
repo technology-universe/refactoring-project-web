@@ -58,6 +58,10 @@ export class Basic {
         }
     }
 
+    public static removeItem(array, item) {
+        return array.filter(i => i != item);
+    }
+
     public static removeObj(array, obj) {
         return array.filter(item => item.id != obj.id);
     }

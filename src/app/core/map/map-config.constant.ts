@@ -11,7 +11,8 @@ export const MapDefaultConfig = {
     },
     arcgisServerSettings: {
         url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
-        fields: ["*"]
+        fields: ["*"], 
+        imageLayerUrl: 'https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/MapServer'
     },
     assetsPath: {
         dev: "/assets",
@@ -30,7 +31,7 @@ export const MapDefaultConfig = {
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,
-                nextBasemap: BasemapId.hybrid,
+                nextBasemap: BasemapId.satellite,
             },
             zoom: {
                 position: WidgetPosition.topRight,

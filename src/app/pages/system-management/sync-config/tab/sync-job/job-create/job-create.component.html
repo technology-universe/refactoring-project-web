@@ -47,16 +47,13 @@
                         </div>
                         <div class="row mb-3">
                             <label for="objClass" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-obj-class' | translate}}:</label>
+                            
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="objClass" formControlName="objClass" placeholder="{{'sync-config-job-obj-class' | translate}}">
-                                <div *ngIf="objClass.invalid && (objClass.dirty || objClass.touched)" class="error-status">
-                                    <div *ngIf="objClass.errors.required">
-                                        {{'sync-config-job_objClass_require' | translate}}
-                                    </div>
-                                    <!-- <div *ngIf="!objClass.errors.required && objClass.invalid">
-                                        {{'validate-host_invalid' | translate}}
-                                    </div> -->
-                                </div>
+                                <select class="form-control custom-select" formControlName="objClass">
+                                    <option *ngFor="let class of listObjClass" [value]="class.code">
+                                        {{class.code}}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                         <div class="row mb-3">
@@ -67,9 +64,17 @@
                                     <div *ngIf="syncURL.errors.required">
                                         {{'sync-config-job_syncURL_require' | translate}}
                                     </div>
-                                    <!-- <div *ngIf="!syncURL.errors.required && syncURL.invalid">
-                                        {{'validate-mail_port_invalid' | translate}}
-                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="apiMain" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-api-main' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="apiMain" formControlName="apiMain" placeholder="{{'sync-config-job-api-main' | translate}}">
+                                <div *ngIf="apiMain.invalid && (apiMain.dirty || apiMain.touched)" class="error-status">
+                                    <div *ngIf="apiMain.errors.required">
+                                        {{'sync-config-job_api_main_require' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>

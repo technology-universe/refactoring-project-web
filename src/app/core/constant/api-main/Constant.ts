@@ -56,7 +56,9 @@ export const Constant = {
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_SEARCH: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
-
+    AS_CREATE: 'AdmstrProcedSector',
+    AS_UPDATE: 'AdmstrProcedSector/{id}',
+    
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: 'LegalDocType',
     LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -261,4 +263,6 @@ export const Constant = {
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
+    // OBJCLASS
+    OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA"
 }

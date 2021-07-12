@@ -25,6 +25,8 @@ import { TranslateService } from '@ngx-translate/core';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import WebTileLayer from '@arcgis/core/layers/WebTileLayer';
 import Locate from '@arcgis/core/widgets/Locate';
+import Query from '@arcgis/core/tasks/support/Query';
+import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
 
 @Injectable({
@@ -32,7 +34,7 @@ import * as projection from '@arcgis/core/geometry/projection';
 })
 export class MapService {
   token: string = "";
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   map?: Map;
   mapView?: MapView;
@@ -41,7 +43,9 @@ export class MapService {
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
   _searchSpatialGraphic?: Graphic[] = [];
+  allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
+  resultOfClickData: any;
 
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
@@ -100,6 +104,7 @@ export class MapService {
           components: ['attribution'],
         }
       });
+      // let allLayers = this.initAllImageLayers("https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/MapServer", [5,4,3]);
     }
 
     public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {
@@ -117,6 +122,30 @@ export class MapService {
         id: basemapName,
       });
       return basemap;
+    }
+
+    public initAllImageLayers(sublayerIds: number[]) {
+      if (this.allImageLayers) this.map.remove(this.allImageLayers);
+
+      let sublayersToShow = sublayerIds.sort(function(a, b){return b - a}); //fix dynamicLayer error
+      let sublayersConfig = []
+      for (let i of sublayersToShow){
+        sublayersConfig.push({
+          id: i,
+          visible: false,
+          fields: ['Id']
+        })
+      }
+
+      this.allImageLayers = new MapImageLayer({
+        url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl,
+        sublayers: sublayersConfig
+      });
+      this.map.add(this.allImageLayers); 
+      // let id = 5
+      // const sublayer = mapLayers.findSublayerById(id);
+      // console.log(sublayer)
+      return this.allImageLayers;
     }
 
     public addAllMapWidgets(): void {
@@ -233,6 +262,7 @@ export class MapService {
                 this.highlightFeature(geometry);
                 //callback result
                 var _graphic = response.results[0].graphic;
+
                 if(_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
                 callback(_graphic.attributes) 
               } else {
@@ -243,6 +273,151 @@ export class MapService {
             }
           }.bind(this));
       }.bind(this));
+    }
+    /**for loop*/
+    public queryData(geometry, selectedLayers, callback){
+      this.resultOfClickData = null;
+      var query = new Query(); 
+      query.geometry = geometry; 
+      query.spatialRelationship = "intersects"; 
+      query.distance = 200;
+      query.units = "meters";
+      query.outFields = ["*"];
+      query.returnGeometry = true;
+
+      for (let _layer of selectedLayers){
+        let lyrView = _layer.layer as FeatureLayer;
+        lyrView.queryFeatures(query).then(function(results){   
+          if (results.features.length) {
+            this.resultOfClickData = results.features[0].attributes
+            callback(this.resultOfClickData)
+            return
+          } else {
+            console.log('xét tiếp')
+          }
+        }.bind(this));
+      }
+      if (!this.resultOfClickData) callback(null)
+    }
+    /**await, async, for loop*/
+    public async queryEachLayer(evt, selectedLayer){
+      this.resultOfClickData = null;
+      var query = new Query(); 
+      query.geometry = evt.mapPoint; 
+      query.spatialRelationship = "intersects"; 
+      query.distance = 200;
+      query.units = "meters";
+      query.outFields = ["*"];
+      query.returnGeometry = true;
+
+      for (let item of selectedLayer){
+        var queryTask = new QueryTask({
+          url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + item.mapImageId
+        })
+        if (this.resultOfClickData) return this.resultOfClickData;
+        await queryTask.execute(query)
+        .then(function(results){
+          if (results.features[0]){
+            let id = results.features[0].attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+            this.resultOfClickData = {
+              layer: item,
+              featureId: id,
+              geometry: results.features[0].geometry
+            };
+          } 
+        }.bind(this))
+        .catch(err => {
+          this.resultOfClickData = null
+        });
+      }
+      return this.resultOfClickData;
+    }
+    /**await, async, for loop, concurrently*/
+    public async queryEachLayer2(evt, selectedLayer){
+      this.resultOfClickData = null;
+      let returnData = [];
+      var query = new Query(); 
+      query.geometry = evt.mapPoint; 
+      query.spatialRelationship = "intersects"; 
+      query.distance = 200;
+      query.units = "meters";
+      query.outFields = ["*"];
+      query.returnGeometry = true;
+      const wait = layer => {
+          var queryTask = new QueryTask({
+            url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + layer.mapImageId
+          })
+          
+          return new Promise(resolve => queryTask.execute(query).then(function(results){
+          
+            if (results.features[0]) {
+              console.log(results.features[0].attributes)
+              returnData.push(results.features[0].attributes);
+            }
+          }.bind(this))
+          .catch(err => {
+            console.log(err)
+          }))
+      }
+      
+      const someFn = async (item) => {
+        await wait(item)
+      }
+      
+      await Promise.all(selectedLayer.map(itm => 
+        someFn(itm))
+      )
+      return returnData
+      
+
+      // const wait = time => {
+      //   return new Promise(resolve => setTimeout(resolve, time))
+      // }
+      
+      // const someFn = async (item) => {
+      //   await wait(2000)
+      //   returnData.push(item)
+      //   console.log(item)
+      // }
+      
+      // // concurrently
+      // await Promise.all(['first', 'second', 'third'].map(itm => someFn(itm)))
+      // return returnData
+    }
+    
+    public showingQueryResult(graphic){
+      var geometry = graphic.geometry;
+      //highlight feature
+      this.highlightFeature(geometry);
+    }
+
+    public onclick_new1(evt, selectedLayer){
+      this.resultOfClickData = null;
+      var query = new Query(); 
+      query.geometry = evt.mapPoint; 
+      query.spatialRelationship = "intersects"; 
+      query.distance = 200;
+      query.units = "meters";
+      query.outFields = ["*"];
+      query.returnGeometry = true;
+      Promise.all(
+        selectedLayer.map(item => {
+          return new Promise((resolve) => {
+            var queryTask = new QueryTask({
+              url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + item.mapImageId
+            })
+            if (this.resultOfClickData) return this.resultOfClickData;
+            queryTask.execute(query)
+            .then(function(results){
+              if (results.features[0]) this.resultOfClickData = results.features[0].attributes;
+            }.bind(this))
+            .catch(err => {
+              this.resultOfClickData = null
+            });
+        })
+      })
+      )
+      return this.resultOfClickData;
     }
 
     public highlightFeature(geometry){
@@ -698,18 +873,47 @@ export class MapService {
       return this.http.post(url, data, {headers: headers});
     }
 
+    public getFeatureOfLayerById(featureId: string, layerCode: string, layerSubCode: string) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+                               .replace("{layer_code}", layerCode)
+                               .replace("{data_id}", featureId);
+      
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.get(url, {headers: headers});
+    }
+
     public addFeatureToLayer(layerCode: string, layerSubCode: string, data) {
       const headers = new HttpHeaders({
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + this.token
       });
         
-      let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode.toLowerCase());
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_CREATE_DATA).replace("{layer_code}", layerCode);
       
-      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
       else url = url.replace("/{layer_subCode}", "");
 
       return this.http.post(url, data, {headers: headers});
+    }
+
+    public updateFeatureToLayer(layerCode: string, layerSubCode: string, featureId: string, updateData) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+        
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA).replace("{layer_code}", layerCode).replace("{data_id}", featureId);
+      
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.put(url, updateData, {headers: headers});
     }
 
     public deleteFeatureFromLayer(layerCode: string, layerSubCode: string, featureId: string) {
@@ -726,6 +930,24 @@ export class MapService {
       else url = url.replace("/{layer_subCode}", "");
 
       return this.http.delete(url, {headers: headers});
+    }
+
+    public importFeatureByExcelToLayer(layerCode: string, layerSubCode: string, file: any) {
+      const headers = new HttpHeaders({
+        'Authorization': 'Bearer ' + this.token,
+        'Accept': 'application/json'
+      });
+        
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_IMPORT_DATA)
+                                .replace("{layer_code}", layerCode.toLowerCase());
+
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
+      else url = url.replace("/{layer_subCode}", "");
+
+      const formData = new FormData();
+      formData.append('File', file);
+
+      return this.http.post(url, formData, {headers: headers});
     }
 
     public downloadFeatureFromLayer(layerCode: string, layerSubCode: string, searchKey: string) {

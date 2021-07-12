@@ -9,7 +9,7 @@ import { ProdEqptChemicalModel } from '../models/pro-eqpt-chemical.model';
     providedIn: 'root'
 })
 export class ProdEqptChemicalService {
-    apiUrl = environment.MAIN_API_URL_LOCAL;
+    apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {

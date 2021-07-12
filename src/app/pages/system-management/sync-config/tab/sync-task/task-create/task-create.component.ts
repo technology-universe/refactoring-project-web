@@ -10,6 +10,7 @@ import { SyncTaskService } from '../../../../shared/services/sync-task.service';
 import { SyncJobModel } from '@app/pages/system-management/shared/models/sync-job.model';
 import { SyncJobService } from '@app/pages/system-management/shared/services/sync-job.service';
 import { formatDate } from '@angular/common';
+import { NullTemplateVisitor } from '@angular/compiler';
 
 @Component({
     selector: 'app-task-create',
@@ -31,6 +32,8 @@ export class TaskCreateComponent implements OnInit {
     listSyncJob: SyncJobModel[] = []
     // danh sách Sync_SyncStatus
     listStatus: SyncStatusModel[] = []
+    activeStatus: SyncStatusModel[] = []
+    //
     isCreatePage: boolean = true;
     actionFormGroup: FormGroup;
     activeUrl: string;
@@ -95,7 +98,7 @@ export class TaskCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let createAt = new Date().toISOString()
+        let createAt = formatDate(new Date(), 'dd/MM/yyyy HH:mm:ss', 'en-US')
         // Tạo mới
         if (this.isCreatePage) {
             let data = {
@@ -103,13 +106,14 @@ export class TaskCreateComponent implements OnInit {
                 description: form.description,
                 syncJobId: form.syncJob,
                 syncStatusId: form.syncStatus,
-                createdAt: createAt,
+                createdAt: createAt.toString(),
                 repeatType: this.data.period,
                 execTime: this.data.time
             } as SyncTaskModel
             if (data.repeatType == "MONTHLY") {
                 data.execDate = this.data.monthly_day
-                data.daysOfMonth = data.execDate.slice(8)
+                data.daysOfMonth = new Date(formatDate(data.execDate, 'yyyy-MM-dd', 'en-US')).getDate().toString()
+
             }
             else if (data.repeatType == "WEEKLY") {
                 data.daysOfWeek = this.selectedWeeklyDate()
@@ -125,10 +129,10 @@ export class TaskCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("sync-config-task-create_success"));
                         this.back();
                     } else {
-                        if (!form.syncjob) {
+                        if (!this.actionFormGroup.get('syncJob')) {
                             this.toast.error(this.translate.instant("sync-config-task_jobName_require"));
                         }
-                        if (!form.syncStatus) {
+                        if (!this.actionFormGroup.get("syncStatus")) {
                             this.toast.error(this.translate.instant("sync-config-task_statusName_require"))
                         }
                     }
@@ -140,6 +144,10 @@ export class TaskCreateComponent implements OnInit {
             }
             // Chỉnh sửa
         } else {
+            if (!this.listStatus.some(s => s.id == form.syncStatus))
+            {
+                form.syncStatus = this.listStatus.find(s => s.code == '1').id
+            }
             let data = {
                 id: this.taskId,
                 name: form.name,
@@ -153,7 +161,7 @@ export class TaskCreateComponent implements OnInit {
 
             if (data.repeatType == "MONTHLY") {
                 data.execDate = this.data.monthly_day
-                data.daysOfMonth = data.execDate.slice(8)
+                data.daysOfMonth = new Date(formatDate(data.execDate, 'yyyy-MM-dd', 'en-US')).getDate().toString()
                 data.daysOfWeek = null
             }
             else if (data.repeatType == "WEEKLY") {
@@ -196,19 +204,19 @@ export class TaskCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.taskDetail = result.data;
+
                     // Thời gian thực thi
                     this.data.time = this.taskDetail.execTime
                     // Ngày trong tuần
                     this.data.weekly_day = this.taskDetail.daysOfWeek
+                    
                     // Lâp lại
                     this.data.period = this.taskDetail.repeatType
                     if (this.taskDetail.repeatType == "MONTHLY") {
                         // Ngày trong tháng
-                        let monthlyDate = this.taskDetail.execDate.slice(0, 10)
-                        var dateRegex = /(\d{2})\/(\d{2})\/(\d{4})/;
-                        monthlyDate = new Date(monthlyDate.replace(dateRegex, '$3-$2-$1')).toISOString().slice(0, 10)
-
                         this.checkPeriod("MONTHLY")
+                        this.data.monthly_day = formatDate(this.taskDetail.execDate, 'yyyy-MM-dd', 'en-US')
+
                         // set giá trị mặc định
                         this.data.weekly_day = '1'
                     }

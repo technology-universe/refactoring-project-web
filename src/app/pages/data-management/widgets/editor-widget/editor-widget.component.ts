@@ -8,6 +8,7 @@ import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '@core/map/services/map.service';
+import { EditorWidgetConfig } from '../../shared/configs/editor-widget.config';
 
 @Component({
   selector: 'editor-widget',
@@ -29,24 +30,29 @@ export class EditorWidgetComponent implements OnInit {
    selectboxTitle: string = "search-widget-selectbox_title";
    listLayers: LayerListModel[] = [];
 
+   addingMode = EditorWidgetConfig.mode;
    selectedLayer: LayerListModel;
    selectedLayerFields: any;
+   selectedAddingMode: string = "";
 
    isAddingFeature: boolean = false;
    isContinueAdding: boolean = false;
-   isFillInput: boolean = false;
+   isFillInputAddingMode: boolean = false;
    addingData: any;
    distWard: any;
+
+   fileUpload: any;
+   isDisabledSubmitImport: boolean = true;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private mapService:MapService) { 
    }
  
-   ngOnInit(): void {
-     this.loadData();
-   }
+  ngOnInit(): void {
+    this.loadData();
+  }
  
-   loadData(){
+  loadData(){
      try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -61,29 +67,53 @@ export class EditorWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-   }
- 
-   open(){
-     this.isHiddenEditorWidget = false;
-   }
- 
-   close(){
-     this.isHiddenEditorWidget = true;
-     this.cancelAdd();
-     this.onClose.emit();
-   }
+  }
 
-   onSelectLayerForEditor($event){
-    this.isFillInput = false;
-    this.isAddingFeature = false;
-    this.isContinueAdding = false;
+  onSelectLayerForEditor($event){
+    this.selectedAddingMode = "";
+    this.fileUpload = null;
     this.selectedLayer = $event.data as LayerListModel;
-    this.onSelectLayer.emit(this.selectedLayer);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
+  onSelectAddingType(mode: string){
+    this.selectedAddingMode = mode;
+    if (mode == EditorWidgetConfig.mode.handmade){
+      this.addingByHandmade();
+    }
+    if (mode == EditorWidgetConfig.mode.import){
+      this.addingByImportExcel();
+    }
+    this.onSelectLayer.emit({
+      data: this.selectedLayer,
+      mode: this.selectedAddingMode
+    });
+  }
+ 
+  addingByHandmade(){
+    this.isFillInputAddingMode = false;
+    this.isAddingFeature = false;
+    this.isContinueAdding = false;
+  }
+
+  addingByImportExcel(){
+    this.isDisabledSubmitImport = true;
+    this.fileUpload = null;
+    this.mapService.resetDraw();
+  }
+
+  open(){
+    this.isHiddenEditorWidget = false;
+  }
+ 
+  close(){
+    this.isHiddenEditorWidget = true;
+    this.cancelAdd();
+    this.onClose.emit();
+  }
+
   onAddingFeature(data){
-    this.isFillInput = false;
+    this.isFillInputAddingMode = false;
     this.isAddingFeature = true;
     this.addingData = data.coord;
     this.distWard = data.distWard;
@@ -108,9 +138,10 @@ export class EditorWidgetComponent implements OnInit {
 
   cancelAdd(){
     this.isAddingFeature = false;
+    this.selectedAddingMode = "";
     this.addingData = null;
-    this.loadData();
     this.selectedLayer = null;
+    this.loadData();
     this.onAction.emit({
       type: "cancel"
     })
@@ -128,6 +159,7 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   cancelContinueAdding(){
+    this.selectedAddingMode = "";
     this.isContinueAdding = false;
     this.cancelAdd();
   }
@@ -147,11 +179,57 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   onFillInput(){
-    this.isFillInput = true;
+    this.isFillInputAddingMode = true;
   }
 
   hideFillInput(){
-    this.isFillInput = false;
+    this.isFillInputAddingMode = false;
+  }
+  //#endregion
+
+  //#region IMPORT EXCEL
+  onFileSelected($event){
+    if (this.fileUpload) this.fileUpload = null;
+    this.fileUpload = $event.target.files[0];
+    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.isDisabledSubmitImport = false;
+    else {
+      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+      this.isDisabledSubmitImport = true;
+    }
+    //review file name
+    var fileName = this.fileUpload.name;
+    var nextSibling = $event.target.nextElementSibling;
+    nextSibling.innerText = fileName;
+  }
+
+  submitImportExcel(){
+    try {
+      this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("editor-widget-import_file_success"));
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  downloadSampleFile(){
+    console.log(this.selectedLayer);
+    let tmp = new Date().getTime();
+    let fileName = this.selectedLayer.code + "_";
+    if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
+    fileName += tmp;
+
+    let link = document.createElement("a");
+        link.download = fileName;
+        link.href = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx";
+        link.click();
   }
   //#endregion
 }

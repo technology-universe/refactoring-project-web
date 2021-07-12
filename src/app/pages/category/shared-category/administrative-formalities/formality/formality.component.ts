@@ -21,7 +21,7 @@ export class FormalityComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    @Input() searchKey: string
+    searchKey: string = "";
 
     listFormality: FormalityModel[] = []
 
@@ -86,5 +86,10 @@ export class FormalityComponent implements OnInit {
         this.basicService.replaceUrlParams(currentUrl, data);
     }
 
+    search($event) {
+        this.page = 1
+        this.searchKey = $event['search_string'];
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
 
 }

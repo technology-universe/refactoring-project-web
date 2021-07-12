@@ -1,4 +1,5 @@
 import { Component, OnInit, Output, Input, EventEmitter } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
@@ -13,14 +14,25 @@ import { PopupConfig } from '../shared/config/popup.config';
 @Component({
   selector: 'popup-editor',
   templateUrl: './popup-editor.component.html',
-  styleUrls: ['./popup-editor.component.scss']
+  styleUrls: ['./popup-editor.component.scss'],
+  animations: [
+    trigger('popupAnimations', [      
+      transition(':enter', [
+        style({transform: 'translateY(-100%)'}),
+        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+      ])
+    ])
+  ]
 })
 export class PopupEditorComponent implements OnInit {
   /****************************************
    **Component hiển thị giao diện popup****
    **chỉnh sửa + thêm mới các lớp dữ liệu**
    ****************************************/ 
-  _data: object = {};
+  _data: any;
   _title: string = "";
   _layerData: LayerEditorModel;
   _returnData: object = {};
@@ -40,6 +52,7 @@ export class PopupEditorComponent implements OnInit {
    
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
+  @Output() onSave = new EventEmitter<object>();
  
   //  @ViewChild(PopupEditorExtendComponent) popupExtend;
  
@@ -74,13 +87,16 @@ export class PopupEditorComponent implements OnInit {
   }
 
   submit(){
-    console.log(this._returnData);
     this.onSubmit.emit(this._returnData);
   }
 
-  submitUpdate(){
+  saveUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
-    console.log(editResult)
+    let returnData = {
+      data: editResult,
+      id: this._data.id
+    }
+    this.onSave.emit(returnData);
   }
  
   checkType(value){
@@ -131,7 +147,7 @@ export class PopupEditorComponent implements OnInit {
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value:  this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)]
+          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)]
         };  
 
         if (!this.defaultTypes.includes(field.dataType)) this._returnData[field.code] = {
@@ -141,7 +157,6 @@ export class PopupEditorComponent implements OnInit {
         };
       }
     }
-    console.log(this._returnData);
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }

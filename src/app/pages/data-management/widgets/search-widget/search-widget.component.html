@@ -26,7 +26,7 @@
                         <div  class="mt-2">
                             <i *ngIf="selectedLayer && showingResults.length == 0" class="not-found-content">{{'global_not-found' | translate}}</i>
                             <i *ngIf="selectedLayer && showingResults.length > 0" class="success-found-content">
-                                {{'search-widget-results_infor_1' | translate}}  <b>{{showingResults.length}}</b> {{'search-widget-results_infor_2' | translate}}
+                                {{'search-widget-results_infor_1' | translate}}  <b>{{allResults.length}}</b> {{'search-widget-results_infor_2' | translate}}
                             </i>
                         </div>
                         <perfect-scrollbar [config]="scrollbarConfig">
@@ -96,6 +96,7 @@
                         </div>
                         <div class="text-right">
                             <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
+                            <button class="btn btn-light" *ngIf="selectedSearchSpatialType" (click)="refreshSpatialSearch()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i></button>
                         </div>
                         <div  class="mt-2">
                             <i *ngIf="selectedLayer && allSpatialQueryResults.length == 0" class="not-found-content">{{'global_not-found' | translate}}</i>
