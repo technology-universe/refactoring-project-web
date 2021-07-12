@@ -6,7 +6,8 @@
     <div class="card-body">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="mb-2">
-                <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox>
+                <!-- <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox> -->
+                <selectbox-w-search  [searchId]="'editorDropdownSearchId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox-w-search>
             </div>
             <div class="mb-2 text-center">
                 <div class="btn-action-group">
