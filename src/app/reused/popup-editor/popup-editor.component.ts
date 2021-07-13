@@ -10,6 +10,7 @@ import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '../shared/config/popup.config';
+import { PopupEditorInputModel } from "../shared/models/popup.model";
 
 @Component({
   selector: 'popup-editor',
@@ -59,7 +60,7 @@ export class PopupEditorComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
-  defaultTypes = ["string", "double", "int"];
+  defaultTypes = ["string", "double", "int", "ObjType"];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
@@ -141,20 +142,34 @@ export class PopupEditorComponent implements OnInit {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)]
-        };
+          value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel;
+
+        if (field.dataType === "ObjType") this._returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          value: this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)].code,//check lại
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel;
         
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)]
-        };  
+          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel;
 
         if (!this.defaultTypes.includes(field.dataType)) this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value: null
-        };
+          value: null,//change after create selectbox
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel;
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);

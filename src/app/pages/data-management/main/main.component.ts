@@ -481,10 +481,17 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
     let obj = {};
-    
+    console.log(data)
     for (const [key, value] of Object.entries(data)) {
-      obj[key] = value.value;
+      if (value.type == "ObjType" && value.componentUi == "Combobox(SingleChoice)" && value.value) {
+        obj[key] = {
+          code: value.value.code
+        }
+      } else {
+        obj[key] = value.value;
+      }
     }
+    console.log(obj)
 
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
