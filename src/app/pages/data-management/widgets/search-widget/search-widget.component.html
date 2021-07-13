@@ -14,7 +14,8 @@
                     </ng-template>
                     <ng-template ngbTabContent>
                         <div class="mb-2">
-                            <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-attributes', $event)"></selectbox>
+                            <!-- <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-attributes', $event)"></selectbox> -->
+                            <selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-attributes', $event)"></selectbox-w-search>
                         </div>
                         <div class="mb-2">
                             <searchbox [id]='"searchWidgetId"' [value]="searchKey" (onSearch)="onKeyUpSearch($event)"></searchbox>
@@ -79,7 +80,8 @@
                     </ng-template>
                     <ng-template ngbTabContent>
                         <div class="mb-2">
-                            <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-spatial', $event)"></selectbox>
+                            <!-- <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-spatial', $event)"></selectbox> -->
+                            <selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayer('search-spatial', $event)"></selectbox-w-search>
                         </div>
                         <div class="mb-2 text-center">
                             <div class="btn-action-group">

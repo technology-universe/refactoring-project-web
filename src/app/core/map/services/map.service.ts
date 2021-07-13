@@ -70,12 +70,10 @@ export class MapService {
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
       // config.assetsPath = MapDefaultConfig.assetsPath.dev;
-
       // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.url, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,
-        // basemap: basemap,
       });
 
       if (options) {
@@ -104,7 +102,6 @@ export class MapService {
           components: ['attribution'],
         }
       });
-      // let allLayers = this.initAllImageLayers("https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/MapServer", [5,4,3]);
     }
 
     public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {
@@ -142,9 +139,6 @@ export class MapService {
         sublayers: sublayersConfig
       });
       this.map.add(this.allImageLayers); 
-      // let id = 5
-      // const sublayer = mapLayers.findSublayerById(id);
-      // console.log(sublayer)
       return this.allImageLayers;
     }
 
@@ -274,31 +268,7 @@ export class MapService {
           }.bind(this));
       }.bind(this));
     }
-    /**for loop*/
-    public queryData(geometry, selectedLayers, callback){
-      this.resultOfClickData = null;
-      var query = new Query(); 
-      query.geometry = geometry; 
-      query.spatialRelationship = "intersects"; 
-      query.distance = 200;
-      query.units = "meters";
-      query.outFields = ["*"];
-      query.returnGeometry = true;
 
-      for (let _layer of selectedLayers){
-        let lyrView = _layer.layer as FeatureLayer;
-        lyrView.queryFeatures(query).then(function(results){   
-          if (results.features.length) {
-            this.resultOfClickData = results.features[0].attributes
-            callback(this.resultOfClickData)
-            return
-          } else {
-            console.log('xét tiếp')
-          }
-        }.bind(this));
-      }
-      if (!this.resultOfClickData) callback(null)
-    }
     /**await, async, for loop*/
     public async queryEachLayer(evt, selectedLayer){
       this.resultOfClickData = null;
@@ -332,8 +302,9 @@ export class MapService {
       }
       return this.resultOfClickData;
     }
-    /**await, async, for loop, concurrently*/
-    public async queryEachLayer2(evt, selectedLayer){
+
+    /**await, async, for loop, concurrently = PromiseAll*/
+    public async queryEachLayerConcurrently(evt, selectedLayer){
       this.resultOfClickData = null;
       let returnData = [];
       var query = new Query(); 
@@ -343,81 +314,31 @@ export class MapService {
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
-      const wait = layer => {
-          var queryTask = new QueryTask({
-            url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + layer.mapImageId
-          })
-          
-          return new Promise(resolve => queryTask.execute(query).then(function(results){
-          
-            if (results.features[0]) {
-              console.log(results.features[0].attributes)
-              returnData.push(results.features[0].attributes);
-            }
-          }.bind(this))
-          .catch(err => {
-            console.log(err)
-          }))
+     
+      let fnPromise = [];
+      for (let item of selectedLayer) {
+        var queryTask = new QueryTask({
+          url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + item.mapImageId
+        })
+        fnPromise.push(queryTask.execute(query))
       }
-      
-      const someFn = async (item) => {
-        await wait(item)
-      }
-      
-      await Promise.all(selectedLayer.map(itm => 
-        someFn(itm))
-      )
-      return returnData
-      
 
-      // const wait = time => {
-      //   return new Promise(resolve => setTimeout(resolve, time))
-      // }
-      
-      // const someFn = async (item) => {
-      //   await wait(2000)
-      //   returnData.push(item)
-      //   console.log(item)
-      // }
-      
-      // // concurrently
-      // await Promise.all(['first', 'second', 'third'].map(itm => someFn(itm)))
-      // return returnData
+      await Promise.all(fnPromise).then(function(results) {
+        for (let data of results){
+          if (data.features[0]) {
+            returnData.push(data.features[0].attributes)
+          } else returnData.push(null)
+        }
+      }.bind(this))
+      .catch(err => {})
+
+      return returnData
     }
     
     public showingQueryResult(graphic){
       var geometry = graphic.geometry;
       //highlight feature
       this.highlightFeature(geometry);
-    }
-
-    public onclick_new1(evt, selectedLayer){
-      this.resultOfClickData = null;
-      var query = new Query(); 
-      query.geometry = evt.mapPoint; 
-      query.spatialRelationship = "intersects"; 
-      query.distance = 200;
-      query.units = "meters";
-      query.outFields = ["*"];
-      query.returnGeometry = true;
-      Promise.all(
-        selectedLayer.map(item => {
-          return new Promise((resolve) => {
-            var queryTask = new QueryTask({
-              url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + item.mapImageId
-            })
-            if (this.resultOfClickData) return this.resultOfClickData;
-            queryTask.execute(query)
-            .then(function(results){
-              if (results.features[0]) this.resultOfClickData = results.features[0].attributes;
-            }.bind(this))
-            .catch(err => {
-              this.resultOfClickData = null
-            });
-        })
-      })
-      )
-      return this.resultOfClickData;
     }
 
     public highlightFeature(geometry){

@@ -60,7 +60,6 @@ export class MainComponent implements AfterViewInit {
   clickLayerName: string = "";
 
   selectedLayerToEditor: LayerListModel;
-  selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
   addingFeatureDistWard: any;
 
@@ -78,13 +77,6 @@ export class MainComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap();
     this.addAllLayersToMap();
-    // this.mapService.onClick((e) => {
-    //   if (e) {
-    //     this.getClickData(e);
-    //   } else {
-    //     this._popup.close();
-    //   }
-    // })
     this._view.on("click", function(event){ 
       let currentZoom = this._view.zoom as Number;
       if (currentZoom >= 12){
@@ -385,7 +377,6 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToEditor = $event.data;
     let mode = $event.mode;
     if (mode == EditorWidgetConfig.mode.handmade) {
-      // this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
       let shapeType = this.selectedLayerToEditor.shapeType;
       if (shapeType == "Point"){
         this.mapService.drawPoint((coord, geometry)=> {
@@ -472,7 +463,6 @@ export class MainComponent implements AfterViewInit {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
           // reload layer
           this.mapImageLayers.refresh();
-          // this.selectedFeatureLayerToEditor.refresh();
           // remove draw obj
           this._popupEditor.close();
           this.mapService.clearDraw();
