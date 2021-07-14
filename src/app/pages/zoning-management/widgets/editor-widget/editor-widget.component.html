@@ -1,0 +1,49 @@
+<div class="card stretch-card editor-widget" [hidden]="isHiddenEditorWidget">
+    <div class="card-header">
+        <h4>{{'map-editor_widget' | translate}}</h4> 
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+    </div>
+    <div class="card-body">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="mb-2">
+                <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox>
+            </div>
+            <div *ngIf="selectedLayer" class="text-note">
+                <p class="mb-2"><i>{{"popup-editor-note_infor" | translate}} {{selectedLayer.name}}</i></p>
+                <p class="warning-status ml-0">{{"popup-editor-note_infor_vn2000" | translate}}</p>
+            </div>
+            <div *ngIf="isAddingFeature" class="card note-box">
+                <div class="card-body content">
+                    <div class="text-center">
+                        <div class="mt-4 mb-4">
+                            <i class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
+                            <!-- mdi-map-plus -->
+                        </div>
+                    </div>
+                    <div class="mt-4 mb-4">
+                        {{"popup-editor-add_feature1" | translate}} 
+                        <b>{{selectedLayer.name}}</b>
+                        {{"popup-editor-add_feature2" | translate}}
+                        <b>[{{addingData}}]</b>
+                    </div>
+                </div>
+                <div class="card-footer border-top text-center">
+                    <div class="d-flex">
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
+                        </div>
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>
+                        </div>
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right">
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+    </div>
+</div>
