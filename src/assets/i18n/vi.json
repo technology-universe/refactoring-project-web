@@ -62,6 +62,7 @@
     "global_view-detail": "Xem chi tiết",
     "global_func-improving": "*Tính năng đang phát triển",
     "global_selectbox-title": "--- Lựa chọn dữ liệu ---",
+    "global_selectbox-multichoice-title": "--- Chọn một hoặc nhiều dữ liệu ---",
     "global_unknown": "Không xác định",
 
     "footer_copyright": "Bản quyền bởi",
@@ -580,6 +581,7 @@
 
     "popup-editor-create_title": "Thêm mới dữ liệu",
     "popup-editor-update_title": "Cập nhật dữ liệu",
+    "popup-editor-multi_select_title": " dữ liệu đang được chọn",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
