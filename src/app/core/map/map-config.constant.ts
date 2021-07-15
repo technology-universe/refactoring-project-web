@@ -2,7 +2,8 @@ import { BasemapId } from './enums/basemapId';
 import { WidgetPosition } from './enums/widgetPosition';
 
 const arcgisVersion = '4.18';
-const arcgisServerFolder = 'AllLayes';
+const arcgisServerDataManagementFolder = 'DataManagement';
+const arcgisServerAdministrativeFolder = 'Administrative';
 
 export const MapDefaultConfig = { 
     arcgisJsApiSettings: {
@@ -10,9 +11,10 @@ export const MapDefaultConfig = {
         cssUrl: `https://js.arcgis.com/${arcgisVersion}/esri/css/main.css`,
     },
     arcgisServerSettings: {
-        url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
+        administrativeUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
+        dataLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
         fields: ["*"], 
-        imageLayerUrl: 'https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/MapServer'
+        imageLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
     },
     assetsPath: {
         dev: "/assets",

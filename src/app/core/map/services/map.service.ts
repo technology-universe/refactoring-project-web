@@ -364,7 +364,7 @@ export class MapService {
 
     public initDistrictBasemapImage(){
       let basemapImage = new MapImageLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/district/MapServer"
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/district/MapServer"
       });
       this.map.add(basemapImage); 
       return basemapImage;
@@ -372,7 +372,7 @@ export class MapService {
 
     public initWardBasemapImage(){
       let basemapImage = new MapImageLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/MapServer"
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/MapServer"
       });
       this.map.add(basemapImage); 
       return basemapImage;
@@ -380,7 +380,7 @@ export class MapService {
 
     public initWardFeatureLayer(){
       var featureLayer = new FeatureLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/FeatureServer/0",
         outFields: MapDefaultConfig.arcgisServerSettings.fields,
       });
       return featureLayer;
@@ -697,7 +697,7 @@ export class MapService {
 
     public spatialQueryGetWardDistrict(geometry, callback) {
       let fl = new FeatureLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/FeatureServer/0",
         outFields: MapDefaultConfig.arcgisServerSettings.fields,
       });
       let query = fl.createQuery();

@@ -12,7 +12,6 @@ import { ChangeAvatarModalComponent } from './change-avatar-modal/change-avatar-
 import { PopupDataComponent } from './popup-data/popup-data.component';
 import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.component';
 import { PopupEditorComponent } from './popup-editor/popup-editor.component';
-import { DropdownFieldComponent } from './popup-editor/dropdown-field/dropdown-field.component';
 import { SelectboxWSearchComponent } from './selectbox-w-search/selectbox-w-search.component';
 import { SelecboxSingleChoiceComponent } from './popup-editor/selecbox-single-choice/selecbox-single-choice.component';
 import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
@@ -29,8 +28,9 @@ import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choi
     PopupDataComponent, 
     PopupExtendComponent, 
     PopupEditorComponent, 
-    DropdownFieldComponent, 
-    SelectboxWSearchComponent, SelecboxSingleChoiceComponent, SelecboxMultiChoiceComponent
+    SelectboxWSearchComponent, 
+    SelecboxSingleChoiceComponent, 
+    SelecboxMultiChoiceComponent
   ],
   imports: [
     CommonModule,

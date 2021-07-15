@@ -205,7 +205,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnMapServerId(layerUrl: string): number{
-    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/FeatureServer/","");
+    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
     return parseInt(idStr)
   }
 
