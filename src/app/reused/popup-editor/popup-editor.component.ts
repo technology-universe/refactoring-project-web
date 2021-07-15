@@ -10,6 +10,7 @@ import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '../shared/config/popup.config';
+import { PopupEditorInputModel } from "../shared/models/popup.model";
 
 @Component({
   selector: 'popup-editor',
@@ -44,6 +45,7 @@ export class PopupEditorComponent implements OnInit {
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
+  _popupSize: string = 'md';
 
   _isCreatePopup: boolean = false;
   layerFields: LayerFieldsModel[] = [];
@@ -59,7 +61,7 @@ export class PopupEditorComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
-  defaultTypes = ["string", "double", "int"];
+  defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
@@ -67,26 +69,10 @@ export class PopupEditorComponent implements OnInit {
  
   ngOnInit(): void {
   }
- 
-  open(layerEditor: LayerEditorModel, data?: object){
 
-    this.isHiddenPopup = false;
-    this._isMinimizePopup = false;
-    if (data) this._isCreatePopup = false;
-    else this._isCreatePopup = true;
+  //#region Main Fn
 
-    this._layerData = layerEditor;
-    this._title = this._layerData.name;
-    this._data = data;
-    this.getLayerFields(this._layerData.code, this._layerData.subCode)
-  }
- 
-  close(){
-    this.isHiddenPopup = true;
-    this.onClose.emit();
-  }
-
-  submit(){
+  submitCreate(){
     this.onSubmit.emit(this._returnData);
   }
 
@@ -106,23 +92,60 @@ export class PopupEditorComponent implements OnInit {
   originalOrder(){
     return 0;
   }
+  //#endregion
  
-  //  openInfoModal(title: string, data: any){
-  //    this.popupExtend.open(title, data);
-  //  }
+  //#region Animation Layout
+  open(layerEditor: LayerEditorModel, data?: object){
+    this.isHiddenPopup = false;
+    this._isMinimizePopup = false;
+    
+    if (data) this._isCreatePopup = false;
+    else this._isCreatePopup = true;
+
+    this._layerData = layerEditor;
+    this._title = this._layerData.name;
+    this._data = data;
+    this.getLayerFields(this._layerData.code, this._layerData.subCode)
+  }
  
-  checkNotShowingField(field: string){
-    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
-    else return true;
+  close(){
+    this.isHiddenPopup = true;
+    this._data = null;
+    this._title = "";
+    this._returnData = {};
+    this._basicInforData = {};
+    this._detailInforData = {};
+    this.onClose.emit();
   }
 
+  toggleBasicInfor(){
+    this._isShowBasicInfor = !this._isShowBasicInfor;
+  }
+
+  toggleDetailInfor(){
+    this._isShowDetailInfor = !this._isShowDetailInfor;
+  }
+
+  togglePopupMinimize(){
+    this._isMinimizePopup = !this._isMinimizePopup;
+  }
+
+  togglePopupSize(size: string){
+    this._popupSize = size;
+  }
+
+  headerClick(){
+    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
+  }
+  //#endregion
+
+  //#region Generate Input
   getLayerFields(layerCode, layerSubCode){
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
           this.filterNotInputFields();
         } else {
           this.toast.error(result.message);
@@ -135,45 +158,71 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
+  checkNotShowingField(field: string){
+    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
+    else return true;
+  }
+
   filterNotInputFields() {
     for (let field of this.layerFields){
       if (this.checkNotShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)]
-        };
+          value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel;
+
+        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
+          let value;
+          if (this._isCreatePopup)  value = null
+          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
+          
+          this._returnData[field.code] = {
+            type: field.dataType,
+            name: field.name,
+            value: value,
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : ""
+          } as PopupEditorInputModel;
+        }
+
+        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
+          let value;
+          if (this._isCreatePopup)  {
+            value = null
+          } else {
+            let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
+            if (currentValue.length){
+              value = [];
+              for (let item of currentValue){
+                value.push(item.code)
+              }
+            } else {
+              value = null;
+            }
+          } 
+          this._returnData[field.code] = {
+            type: "ArrayObjType",
+            name: field.name,
+            value: this._isCreatePopup ? null : value,//dạng string[]
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : ""
+          } as PopupEditorInputModel;
+        }
         
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)]
-        };  
-
-        if (!this.defaultTypes.includes(field.dataType)) this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          value: null
-        };
+          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel;
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }
-
-  toggleBasicInfor(){
-    this._isShowBasicInfor = !this._isShowBasicInfor;
-  }
-
-  toggleDetailInfor(){
-    this._isShowDetailInfor = !this._isShowDetailInfor;
-  }
-
-  tooglePopupSize(){
-    this._isMinimizePopup = !this._isMinimizePopup;
-  }
-
-  headerClick(){
-    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
-  }
+  //#endregion
 }

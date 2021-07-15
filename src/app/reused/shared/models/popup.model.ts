@@ -1,0 +1,9 @@
+export class PopupEditorInputModel {
+    constructor() {
+    }
+    type: string;
+    name: string;
+    value:  any;
+    componentUi: string;
+    apiUrl: string;
+}

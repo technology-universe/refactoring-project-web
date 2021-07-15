@@ -13,6 +13,9 @@ import { PopupDataComponent } from './popup-data/popup-data.component';
 import { PopupExtendComponent } from './popup-data/popup-extend/popup-extend.component';
 import { PopupEditorComponent } from './popup-editor/popup-editor.component';
 import { DropdownFieldComponent } from './popup-editor/dropdown-field/dropdown-field.component';
+import { SelectboxWSearchComponent } from './selectbox-w-search/selectbox-w-search.component';
+import { SelecboxSingleChoiceComponent } from './popup-editor/selecbox-single-choice/selecbox-single-choice.component';
+import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
 
 @NgModule({
   declarations: [
@@ -25,7 +28,9 @@ import { DropdownFieldComponent } from './popup-editor/dropdown-field/dropdown-f
     ChangeAvatarModalComponent, 
     PopupDataComponent, 
     PopupExtendComponent, 
-    PopupEditorComponent, DropdownFieldComponent
+    PopupEditorComponent, 
+    DropdownFieldComponent, 
+    SelectboxWSearchComponent, SelecboxSingleChoiceComponent, SelecboxMultiChoiceComponent
   ],
   imports: [
     CommonModule,
@@ -35,7 +40,8 @@ import { DropdownFieldComponent } from './popup-editor/dropdown-field/dropdown-f
     ConfirmModalComponent,
     SelectboxComponent,
     NotifyModalComponent,
-    SearchboxComponent,
+    SearchboxComponent, 
+    SelectboxWSearchComponent,
     CollapseListComponent,
     ConfirmInputModalComponent,
     ChangeAvatarModalComponent,

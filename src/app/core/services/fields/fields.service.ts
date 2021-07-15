@@ -69,4 +69,15 @@ export class FieldsService {
 
     return this.http.get(url, {headers: headers});
   }
+
+  getSelectboxForPopupEditor(apiUrl: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
+
+    return this.http.get(url, {headers: headers});
+  }
 }
