@@ -264,5 +264,15 @@ export const Constant = {
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     // OBJCLASS
-    OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA"
+    OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA",
+
+    // ZONING MANAGEMENT
+    ZONING_MAP: "IndTradePlan/MapServer",
+    // ITPINDUSTRIAL CLUSTER
+    ZONING_INDUSTRIAL_CLUSTER_LIST: "ITPIndustrialCluster",
+    ZONING_INDUSTRIAL_CLUSTER_MAP: "ITPIndustrialCluster/MapServer",
+
+    // ITPINDUSTRIAL PARK
+    ZONING_INDUSTRIAL_PARK_LIST: "ITPIndustrialPark",
+    ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
 }
