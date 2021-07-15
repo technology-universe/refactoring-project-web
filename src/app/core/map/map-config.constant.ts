@@ -3,6 +3,7 @@ import { WidgetPosition } from './enums/widgetPosition';
 
 const arcgisVersion = '4.18';
 const arcgisServerDataManagementFolder = 'DataManagement';
+const arcgisServerZoningManagementFolder = 'ZoningManagement';
 const arcgisServerAdministrativeFolder = 'Administrative';
 
 export const MapDefaultConfig = { 
@@ -13,6 +14,7 @@ export const MapDefaultConfig = {
     arcgisServerSettings: {
         administrativeUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
         dataLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
+        zoningLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerZoningManagementFolder}`,
         fields: ["*"], 
         imageLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
     },
