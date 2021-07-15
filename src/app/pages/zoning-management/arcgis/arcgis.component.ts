@@ -12,8 +12,6 @@ import { Point, Polygon, Polyline, SpatialReference } from "@arcgis/core/geometr
 import * as projection from '@arcgis/core/geometry/projection';
 import { MapService } from "../shared/services/map.service";
 import { UpdateLayerMenu } from "../shared/models/menu";
-import { environment } from '@env/environment';
-import { Constant } from '@core/constant/api-main/Constant';
 
 @Component({
   selector: 'app-arcgis',
@@ -21,9 +19,6 @@ import { Constant } from '@core/constant/api-main/Constant';
   styleUrls: ['./arcgis.component.scss']
 })
 export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
-
-  apiUrl = environment.MAIN_API_URL;
-
   //#region variable of map
   @ViewChild('mapViewNode', { static: true }) private mapViewEl: ElementRef;
   @ViewChild('layerMenu', { static: true }) private layerMenu: ElementRef;
@@ -34,6 +29,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
   private map: any;
   private genenrateDraw;
   _basemapImage: MapImageLayer;
+
   //#endregion
 
   //#region variable of main menu
@@ -47,22 +43,19 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       name: "Cụm công nghiệp",
       icon: "assets/icon-layer/cum_cong_nghiep.svg",
-      //url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      url: this.apiUrl + Constant.ZONING_MAP,
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
       value: "industrial-cluster"
     },
     {
       name: "Chợ",
       icon: "assets/icon-layer/cho.svg",
-      //url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      url: this.apiUrl + Constant.ZONING_MAP,
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
       value: "market"
     },
     {
       name: "Trung tâm thương mại",
       icon: "assets/icon-layer/co_so_san_xuat_nho_le.svg",
-      //url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
-      url: this.apiUrl + Constant.ZONING_MAP,
+      url: "https://113.161.160.168:6443/arcgis/rest/services/NenBD/NenBD/MapServer",
       value: "mall"
     }
   ]
