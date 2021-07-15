@@ -267,6 +267,7 @@ export const Constant = {
     OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA",
 
     // ZONING MANAGEMENT
+    ZONING_MAP: "IndTradePlan/MapServer",
     // ITPINDUSTRIAL CLUSTER
     ZONING_INDUSTRIAL_CLUSTER_LIST: "ITPIndustrialCluster",
     ZONING_INDUSTRIAL_CLUSTER_MAP: "ITPIndustrialCluster/MapServer",

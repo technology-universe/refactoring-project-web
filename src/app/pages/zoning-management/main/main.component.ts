@@ -70,11 +70,6 @@ export class MainComponent implements AfterViewInit {
     this.mapService.onClick((e) => {
       if (e) {
         this.getClickData(e.attributes);
-        // const isShowPopupUpdate = this._popupCreate.getHiddenPopup();
-        // if (isShowPopupUpdate) {
-        // const shape = this.mapService.getShapeUpdate();
-        //   // console.log(shape);
-        // }
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
         shape.coordinates = e.geometry.rings[0];
@@ -85,10 +80,6 @@ export class MainComponent implements AfterViewInit {
       }
     })
 
-    // this.mapService.onSketchViewUpdate((e) => {
-    //   console.log({onSketchViewUpdate_main: e})
-    // });
-    
   }
 
   ngOnDestroy(): void {
