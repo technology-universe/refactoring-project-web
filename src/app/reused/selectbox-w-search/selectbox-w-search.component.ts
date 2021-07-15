@@ -16,12 +16,13 @@ export class SelectboxWSearchComponent implements OnInit {
   searchKey: string = "";
   scrollbarConfig: PerfectScrollbarConfigInterface =  {};
   showingData: any = [];
+  firstTitle: string = "";
 
   constructor() {
   }
 
   ngOnInit(): void {
-   
+   this.firstTitle = this.title;
   }
 
   onClickDropdown(){
@@ -66,4 +67,7 @@ export class SelectboxWSearchComponent implements OnInit {
     }
   }
 
+  refresh(){
+    this.title = this.firstTitle;
+  }
 }

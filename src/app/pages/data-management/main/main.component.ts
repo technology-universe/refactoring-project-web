@@ -436,6 +436,32 @@ export class MainComponent implements AfterViewInit {
     this.isShowEditorWidget = false;
   }
 
+  //#endregion
+
+  //#region Popup Editor
+  openPopupCreateFeature(layer: LayerListModel){
+    let layerEditor = {
+      name: layer.name,
+      code: layer.code,
+      subCode: layer.subCode
+    } as LayerEditorModel;
+    this._popupEditor.open(layerEditor);
+  }
+  
+  openPopupUpdateFeature($event){
+    this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
+    let data = $event.data;
+    this._popupEditor.open(this.selectedLayerToUpdate, data);
+  }
+
+  onSubmitPopupCreate($event){
+    this.addFeature($event);
+  }
+
+  onSavePopupUpdate($event){
+    this.updateFeature(this.selectedLayerToUpdate.code, this.selectedLayerToUpdate.subCode, $event.id, $event.data)
+  }
+
   addFeature(data: object){
     this.mapService.resetDraw();
     let obj = this.dataProcessingForActionObj(data);
@@ -533,31 +559,6 @@ export class MainComponent implements AfterViewInit {
 
   publishAddingSuccess(){
     this._editorWidget.onAddingSuccess();
-  }
-  //#endregion
-
-  //#region Popup Editor
-  openPopupCreateFeature(layer: LayerListModel){
-    let layerEditor = {
-      name: layer.name,
-      code: layer.code,
-      subCode: layer.subCode
-    } as LayerEditorModel;
-    this._popupEditor.open(layerEditor);
-  }
-  
-  openPopupUpdateFeature($event){
-    this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
-    let data = $event.data;
-    this._popupEditor.open(this.selectedLayerToUpdate, data);
-  }
-
-  onSubmitPopupCreate($event){
-    this.addFeature($event);
-  }
-
-  onSavePopupUpdate($event){
-    this.updateFeature(this.selectedLayerToUpdate.code, this.selectedLayerToUpdate.subCode, $event.id, $event.data)
   }
   //#endregion
 

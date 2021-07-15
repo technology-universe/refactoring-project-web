@@ -28,6 +28,7 @@ import Locate from '@arcgis/core/widgets/Locate';
 import Query from '@arcgis/core/tasks/support/Query';
 import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
+import { Basic } from '@app/core/lib/basic';
 
 @Injectable({
   providedIn: 'root'
@@ -279,6 +280,7 @@ export class MapService {
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
+      selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
 
       for (let item of selectedLayer){
         var queryTask = new QueryTask({
