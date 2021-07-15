@@ -270,7 +270,7 @@ export class MapService {
 
   public initBasemapImage() {
     let basemapImage = new MapImageLayer({
-      url: MapDefaultConfig.arcgisServerSettings.url + "/HanhChinh30/MapServer"
+      url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/district/MapServer"
     });
     this.map.add(basemapImage);
     return basemapImage;
