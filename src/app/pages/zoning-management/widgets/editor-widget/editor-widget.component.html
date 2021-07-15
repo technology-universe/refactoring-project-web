@@ -9,8 +9,8 @@
                 <selectbox [data]="listLayers" [title]="selectboxTitle" (onSelect)="onSelectLayerForEditor($event)"></selectbox>
             </div>
             <div *ngIf="selectedLayer" class="text-note">
-                <p class="mb-2"><i>{{"popup-editor-note_infor" | translate}} {{selectedLayer.name}}</i></p>
-                <p class="warning-status ml-0">{{"popup-editor-note_infor_vn2000" | translate}}</p>
+                <p class="mb-2"><i>{{"editor-widget-note_infor" | translate}} {{selectedLayer.name}}</i></p>
+                <p class="warning-status ml-0">{{"editor-widget-note_infor_vn2000" | translate}}</p>
             </div>
             <div *ngIf="isAddingFeature" class="card note-box">
                 <div class="card-body content">
@@ -21,9 +21,9 @@
                         </div>
                     </div>
                     <div class="mt-4 mb-4">
-                        {{"popup-editor-add_feature1" | translate}} 
+                        {{"editor-widget-add_feature_1" | translate}} 
                         <b>{{selectedLayer.name}}</b>
-                        {{"popup-editor-add_feature2" | translate}}
+                        {{"editor-widget-add_feature_2" | translate}}
                         <b>[{{addingData}}]</b>
                     </div>
                 </div>
