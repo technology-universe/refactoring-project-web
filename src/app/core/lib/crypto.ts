@@ -45,7 +45,5 @@ export class Crypto {
         string = string.replace(/\[i\]/g, '/')
         let rsData = Crypto.decode(string) as string;
         let rs = rsData.split('&&')
-        console.log(rs)
-        console.log(atob(rs[1]))
     }
 }

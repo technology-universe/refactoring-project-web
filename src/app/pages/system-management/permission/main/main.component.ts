@@ -184,7 +184,6 @@ export class MainComponent implements OnInit {
   GP_onSelect(data: GroupPermissionModel){
     this.GP_selectedData = data;
     this.groupPermissionId = data.id;
-    console.log(this.GP_selectedData)
     //sync permission object
     this.PO_loadData(this.PO_searchKey);
     //sync permission
@@ -370,7 +369,6 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
-          console.log(this.Perm_listPermissionByGroup)
         } else {
           this.toast.error(result.message);
         }

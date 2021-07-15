@@ -205,7 +205,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnMapServerId(layerUrl: string): number{
-    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers_v1/FeatureServer/","");
+    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
     return parseInt(idStr)
   }
 
@@ -436,86 +436,6 @@ export class MainComponent implements AfterViewInit {
     this.isShowEditorWidget = false;
   }
 
-  addFeature(data: object){
-    this.mapService.resetDraw();
-    let obj = {};
-    //create shape
-    obj['shape'] = {
-      type: this.selectedLayerToEditor.shapeType,
-      coordinates: this.addingFeatureData
-    }
-    //create distward
-    if (this.selectedLayerToEditor.shapeType === "Point"){
-      obj['district'] = {
-        code: this.addingFeatureDistWard.district.code,
-      }
-      obj['ward'] = {
-        code: this.addingFeatureDistWard.ward.code,
-      }
-    }
-    for (const [key, value] of Object.entries(data)) {
-      obj[key] = value.value;
-    }
-    try {
-      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
-          // reload layer
-          this.mapImageLayers.refresh();
-          // remove draw obj
-          this._popupEditor.close();
-          this.mapService.clearDraw();
-          // publish add success to Editor Widget
-          this.publishAddingSuccess(); 
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
-    let obj = {};
-    console.log(data)
-    for (const [key, value] of Object.entries(data)) {
-      if (value.type == "ObjType" && value.componentUi == "Combobox(SingleChoice)" && value.value) {
-        obj[key] = {
-          code: value.value.code
-        }
-      } else {
-        obj[key] = value.value;
-      }
-    }
-    console.log(obj)
-
-    try {
-      this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
-          // reload layer
-          this.mapImageLayers.refresh();
-          //refresh popup
-          this.getClickData({Id: featureId})
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  publishAddingSuccess(){
-    this._editorWidget.onAddingSuccess();
-  }
   //#endregion
 
   //#region Popup Editor
@@ -540,6 +460,105 @@ export class MainComponent implements AfterViewInit {
 
   onSavePopupUpdate($event){
     this.updateFeature(this.selectedLayerToUpdate.code, this.selectedLayerToUpdate.subCode, $event.id, $event.data)
+  }
+
+  addFeature(data: object){
+    this.mapService.resetDraw();
+    let obj = this.dataProcessingForActionObj(data);
+    //create shape
+    obj['shape'] = {
+      type: this.selectedLayerToEditor.shapeType,
+      coordinates: this.addingFeatureData
+    }
+    //create dist/ward
+    if (this.selectedLayerToEditor.shapeType === "Point"){
+      obj['district'] = {
+        code: this.addingFeatureDistWard.district.code,
+      }
+      obj['ward'] = {
+        code: this.addingFeatureDistWard.ward.code,
+      }
+    }
+
+    try {
+      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
+          // reload layer
+          this.mapImageLayers.refresh();
+          // remove draw obj
+          this._popupEditor.close();
+          this.mapService.clearDraw();
+          // publish add success to Editor Widget
+          this.publishAddingSuccess(); 
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
+    let obj = this.dataProcessingForActionObj(data);
+    try {
+      this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
+          // reload layer
+          this.mapImageLayers.refresh();
+          //refresh popup
+          this.getClickData({Id: featureId})
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  dataProcessingForActionObj(data){
+    let obj = {}
+    for (const [key, value] of Object.entries(data)) {
+      let _value = value as any
+      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = {
+            code: _value.value
+          }
+        } else {
+          obj[key] = null
+        }
+      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
+        if (_value.value) {
+          let stringArr = _value.value as string[];
+          let arr = [];
+          for (let i of stringArr) {
+            arr.push({
+              code: i
+            })
+          }
+          obj[key] = arr;
+        } else {
+          obj[key] = null
+        }
+      } else {
+        obj[key] = _value.value;
+      }
+    }
+    return obj;
+  }
+
+  publishAddingSuccess(){
+    this._editorWidget.onAddingSuccess();
   }
   //#endregion
 

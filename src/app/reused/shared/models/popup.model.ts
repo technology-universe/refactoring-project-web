@@ -3,7 +3,7 @@ export class PopupEditorInputModel {
     }
     type: string;
     name: string;
-    value:  string;
+    value:  any;
     componentUi: string;
     apiUrl: string;
 }

@@ -141,7 +141,8 @@ export class EditorWidgetComponent implements OnInit {
     this.selectedAddingMode = "";
     this.addingData = null;
     this.selectedLayer = null;
-    this.loadData();
+    // this.loadData();
+    this.selectboxTitle = "search-widget-selectbox_title";
     this.onAction.emit({
       type: "cancel"
     })
@@ -220,7 +221,6 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   downloadSampleFile(){
-    console.log(this.selectedLayer);
     let tmp = new Date().getTime();
     let fileName = this.selectedLayer.code + "_";
     if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";

@@ -28,6 +28,7 @@ import Locate from '@arcgis/core/widgets/Locate';
 import Query from '@arcgis/core/tasks/support/Query';
 import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
+import { Basic } from '@app/core/lib/basic';
 
 @Injectable({
   providedIn: 'root'
@@ -279,6 +280,7 @@ export class MapService {
       query.units = "meters";
       query.outFields = ["*"];
       query.returnGeometry = true;
+      selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
 
       for (let item of selectedLayer){
         var queryTask = new QueryTask({
@@ -362,7 +364,7 @@ export class MapService {
 
     public initDistrictBasemapImage(){
       let basemapImage = new MapImageLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/district/MapServer"
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/district/MapServer"
       });
       this.map.add(basemapImage); 
       return basemapImage;
@@ -370,7 +372,7 @@ export class MapService {
 
     public initWardBasemapImage(){
       let basemapImage = new MapImageLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/MapServer"
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/MapServer"
       });
       this.map.add(basemapImage); 
       return basemapImage;
@@ -378,7 +380,7 @@ export class MapService {
 
     public initWardFeatureLayer(){
       var featureLayer = new FeatureLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/FeatureServer/0",
         outFields: MapDefaultConfig.arcgisServerSettings.fields,
       });
       return featureLayer;
@@ -695,7 +697,7 @@ export class MapService {
 
     public spatialQueryGetWardDistrict(geometry, callback) {
       let fl = new FeatureLayer({
-        url: MapDefaultConfig.arcgisServerSettings.url + "/ward/FeatureServer/0",
+        url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/FeatureServer/0",
         outFields: MapDefaultConfig.arcgisServerSettings.fields,
       });
       let query = fl.createQuery();

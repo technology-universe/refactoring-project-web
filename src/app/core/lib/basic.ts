@@ -49,6 +49,12 @@ export class Basic {
         return Array(password.length + 1).join("*");
     }
 
+    public static sort(array, byField, type) {
+        if (type = "asc") array.sort((a, b) => parseFloat(a[byField]) - parseFloat(b[byField]));
+        else if (type = "desc") array.sort((a, b) => parseFloat(b[byField]) - parseFloat(a[byField]));
+        return array;
+    }
+
     public static pushObj(array, obj) {
         if (array.some(data => data.id === obj.id)) {
             return array;
