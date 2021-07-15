@@ -140,7 +140,6 @@ export class CreatePermissionObjComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listFuncModules = result.data;
-          console.log(this.listFuncModules)
         } else {
           this.toast.error(result.message);
         }

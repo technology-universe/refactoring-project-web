@@ -221,7 +221,6 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   downloadSampleFile(){
-    console.log(this.selectedLayer);
     let tmp = new Date().getTime();
     let fileName = this.selectedLayer.code + "_";
     if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";

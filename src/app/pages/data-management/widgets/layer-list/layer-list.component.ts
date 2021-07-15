@@ -50,7 +50,6 @@ export class LayerListComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          console.log(this.listLayers)
         } else {
           this.toast.error(result.message);
         }
