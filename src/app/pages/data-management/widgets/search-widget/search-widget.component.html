@@ -82,13 +82,13 @@
                         </div>
                         <div class="mb-2 text-center">
                             <div class="btn-action-group">
-                                <button [disabled]="!selectedLayer" class="btn-action-popup text-secondary" [ngClass]="{'active': selectedSearchSpatialType === searchSpatialType.rectangle}" (click)="onSelectSpatialType(searchSpatialType.rectangle)"  title="{{'search-widget-spatial_rectangle' | translate}}">
+                                <button [disabled]="!selectedLayer" class="btn-action-popup" [ngClass]="{'active': selectedSearchSpatialType === searchSpatialType.rectangle}" (click)="onSelectSpatialType(searchSpatialType.rectangle)"  title="{{'search-widget-spatial_rectangle' | translate}}">
                                     <i class="mdi mdi-rectangle-outline"></i>
                                 </button>
-                                <button [disabled]="!selectedLayer" class="btn-action-popup text-secondary" [ngClass]="{'active': selectedSearchSpatialType === searchSpatialType.circle}" (click)="onSelectSpatialType(searchSpatialType.circle)" title="{{'search-widget-spatial_circle' | translate}}">
+                                <button [disabled]="!selectedLayer" class="btn-action-popup" [ngClass]="{'active': selectedSearchSpatialType === searchSpatialType.circle}" (click)="onSelectSpatialType(searchSpatialType.circle)" title="{{'search-widget-spatial_circle' | translate}}">
                                     <i class="mdi mdi-circle-outline"></i>
                                 </button>
-                                <button [disabled]="!selectedLayer" class="btn-action-popup text-secondary" [ngClass]="{'active': selectedSearchSpatialType === searchSpatialType.lasso}" (click)="onSelectSpatialType(searchSpatialType.lasso)" title="{{'search-widget-spatial_lasso' | translate}}">
+                                <button [disabled]="!selectedLayer" class="btn-action-popup" [ngClass]="{'active': selectedSearchSpatialType === searchSpatialType.lasso}" (click)="onSelectSpatialType(searchSpatialType.lasso)" title="{{'search-widget-spatial_lasso' | translate}}">
                                     <i class="mdi mdi-lasso"></i>
                                 </button>
                             </div>

@@ -203,17 +203,15 @@ button:disabled {
       background-color: transparent;
       padding: .35rem .55rem;
       border: 0;
-      color: #ccc;
+      color: #444;
       border-radius: .25rem;
       &:hover{
           background-color: rgba(231, 231, 231, 0.7);
       }
       
       &.active {
-        &.text-secondary{
-          color: white!important;
-          background-color: #51b0f8;
-        }
+        color: white!important;
+        background-color: #51b0f8;
       }
   }
 } 

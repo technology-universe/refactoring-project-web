@@ -1,4 +1,6 @@
 /* IT2 Custom Esri Styles */
+.esri-view .esri-view-surface--inset-outline:focus::after {  outline: none !important;}
+
 .esri-attribution__sources {
   display: none;
 }
