@@ -118,6 +118,8 @@
     "auth_otp-content": "Vui lòng nhập vào 6 chữ số được gởi tự động đến địa chỉ email đăng ký của tài khoản.",
     "auth_otp-not-receive": "Không nhận được mã xác thực?",
     "auth_otp-resend": "Gởi lại",
+    "auth_otp-resend-success": "Gợi lại OTP thành công, vui lòng kiểm tra email!",
+    "auth_otp-resend-fail": "Có lỗi xảy ra trong quá trình gởi lại OTP. Vui lòng đăng nhập lại, xin cảm ơn!",
     "auth_otp-reset": "Nhập lại",
 
     "sidebar-menu-system_management": "Quản trị hệ thống",

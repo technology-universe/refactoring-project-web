@@ -102,7 +102,25 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   resendOTP(){
-    console.log("add resend");
+    try {
+      this.authService.login(this.loginData).subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.toast.success(this.translate.instant('auth_otp-resend-success'));
+        } 
+        else {
+          this.toast.error(this.translate.instant('auth_otp-resend-fail'));
+          this.routerService.navigate(['auth']);
+        }
+      }, (error) => {
+        this.toast.error(this.translate.instant('auth_otp-resend-fail'));
+        this.routerService.navigate(['auth']);
+        console.error(error)
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant('auth_otp-resend-fail'));
+      this.routerService.navigate(['auth']);
+    }
   }
 
   onPaste($event: ClipboardEvent) {
