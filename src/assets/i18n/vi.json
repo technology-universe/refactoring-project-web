@@ -236,7 +236,7 @@
     "permission-title": "Phân quyền",
     "permission-group": "Nhóm quyền",
     "permission-perm-obj": "Chức năng",
-    "permission-user": "Người dùng có quyền",
+    "permission-user": "Thêm người dùng",
     "permission-group_perm_delete_title": "Chắc chắn xóa Nhóm quyền?",
     "permission-group_perm_delete_subtitle": "Sau khi xóa thành công, nhóm quyền sẽ không thể khôi phục lại được và sẽ không còn hiệu lực nữa.",
     "permission-group_perm_delete_success": "Xóa Nhóm quyền thành công",
