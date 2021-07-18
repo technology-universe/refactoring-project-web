@@ -7,6 +7,8 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { environment } from '@env/environment';
+import { Constant } from '@core/constant/api-main/Constant';
 
 @Component({
   selector: 'editor-widget',
@@ -32,7 +34,9 @@ export class EditorWidgetComponent implements OnInit {
    selectedLayerFields: any;
 
    isAddingFeature: boolean = false;
-  addingData: any;
+   addingData: any;
+
+   apiUrl = environment.MAIN_API_URL;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
@@ -43,20 +47,41 @@ export class EditorWidgetComponent implements OnInit {
    }
  
    loadData(){
-     try {
-      this.layerListService.getList("").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    let listLayers = [
+      {
+        code: "IndustrialCluster",
+        createdAt: null,
+        funcModuleCode: "FMITDA",
+        hasPerm: 1,
+        hasShape: 1,
+        iconUrl: "/assets/icon-layer/png/khu-cong-nghiep.png",
+        id: "8dd7ff73-ac71-4d37-81aa-34f9f4b23061",
+        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/1",
+        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_CLUSTER_MAP,
+        name: "Cụm công nghiệp",
+        nameEn: "Industrial Cluster",
+        shapeType: "Polygon",
+        subCode: null
+      },
+      {
+        code: "IndustrialPark",
+        createdAt: null,
+        funcModuleCode: "FMITDA",
+        hasPerm: 1,
+        hasShape: 1,
+        iconUrl: "/assets/icon-layer/png/cum-cong-nghiep.png",
+        id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
+        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/0",
+        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
+        name: "Khu công nghiệp",
+        nameEn: "Industrial Park",
+        shapeType: "Polygon",
+        subCode: null
+      }
+    ]
+
+    this.listLayers = listLayers as LayerListModel[];
+
    }
  
    open(){

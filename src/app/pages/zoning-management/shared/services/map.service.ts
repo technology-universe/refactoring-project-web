@@ -215,32 +215,9 @@ export class MapService {
             this.highlightFeature(geometry, attributes);
             //callback result
             var _graphic = response.results[0].graphic;
-            if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+            //if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
             callback(_graphic)
-
             
-            if (this._sketchViewModel) {
-              response.results.forEach(result => {
-                if (result.graphic.geometry === this._sketchViewModel.layer.graphics.items[0].geometry) {
-                  let graphicUpdate: any;
-                  for (let graphic of this.map.layers.items) {
-                    if (graphic.type === "graphics") {
-                      graphicUpdate = graphic.graphics.items[0];
-                    }
-                  }
-                  this._sketchViewModel.layer.add(graphicUpdate);
-                  this._sketchViewModel.update([graphicUpdate], { tool: "reshape" });
-                }
-              });
-            }
-            // get shape modal when click
-            this._shapeUpdate = new ShapeModel();
-            this._shapeUpdate.type = geometry.type;
-            if (this._shapeUpdate.type === 'polygon') {
-              this._shapeUpdate.coordinates = geometry.rings[0]
-            }
-
-
           } else {
             callback(null);
           }
@@ -480,7 +457,7 @@ export class MapService {
     };
   }
 
-  addSketchToMap() { // shape: ShapeModel
+  addSketchToMap() {
     this._graphicLayerSketchView = new GraphicsLayer();
     // this._graphicLayerSketchView.addMany([this.highlightLayer]);
     // console.log({ shape_addSketchToMap: shape })
@@ -503,7 +480,7 @@ export class MapService {
       this._sketchViewModel.update([this.highlightLayer], { tool: "reshape" });
     }
 
-/*     this._sketchViewModel.on("update", (event) => {
+    /* this._sketchViewModel.on("update", (event) => {
       // on complete
       if (event.state === "complete") {
         console.log({after: this._graphicLayerSketchView});
