@@ -275,4 +275,20 @@ export const Constant = {
     // ITPINDUSTRIAL PARK
     ZONING_INDUSTRIAL_PARK_LIST: "ITPIndustrialPark",
     ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
+
+    // ITP Industrial Cluster
+    ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster',
+    ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_CLUSTER_DETAIL: 'ITPIndustrialCluster/{id}',
+    ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
+    ITP_INDUSTRIAL_CLUSTER_UPDATE: "ITPIndustrialCluster/{id}",
+    ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
+    
+    // ITP Industrial Park
+    ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark',
+    ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_PARK_DETAIL: 'ITPIndustrialPark/{id}',
+    ITP_INDUSTRIAL_PARK_CREATE: "ITPIndustrialPark",
+    ITP_INDUSTRIAL_PARK_UPDATE: "ITPIndustrialPark/{id}",
+    ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
 }

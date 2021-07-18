@@ -514,14 +514,14 @@ export class MapService {
     return this.http.post(url, data, { headers: headers });
   }
 
-  public getDataOnMapClick_Zoning(id: string, layersCode: LayerEditorModel[]) {
+  public getDataOnMapClick_Zoning(objectId: string, layersCode: LayerEditorModel[]) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
     let data = {
-      id: id,
+      objectId: objectId,
       objClasses: layersCode
     }
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);

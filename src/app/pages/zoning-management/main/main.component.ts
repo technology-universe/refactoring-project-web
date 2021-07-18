@@ -19,6 +19,9 @@ import { Polygon } from '@arcgis/core/geometry';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import Graphic from '@arcgis/core/Graphic';
 
+import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
+import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
+
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -60,7 +63,8 @@ export class MainComponent implements AfterViewInit {
   inputShapeEditor: ShapeModel;
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService, 
-    private toast: ToastrService, private translate: TranslateService, private cdRef:ChangeDetectorRef) {
+    private toast: ToastrService, private translate: TranslateService, private cdRef:ChangeDetectorRef,
+    private industrialClusterService : ITPIndustrialClusterService, private industrialParkService: ITPIndustrialParkService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
@@ -105,7 +109,7 @@ export class MainComponent implements AfterViewInit {
     try {
       this._objectId = e.OBJECTID;
 
-      this.mapService.getDataOnMapClick_Zoning(e.Id, this.selectedLayersObjClass).subscribe(rs => {
+      this.mapService.getDataOnMapClick_Zoning(e.OBJECTID, this.selectedLayersObjClass).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
@@ -130,7 +134,7 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  getClickData_Gis(e) {
+  getClickData_ArcGIS(e) {
     try {
       this._objectId = e.OBJECTID;
 
@@ -361,8 +365,8 @@ export class MainComponent implements AfterViewInit {
 
   }
 
-  addFeature(data) {
-    /* this.mapService.resetDraw();
+  addFeature_old(data: object){
+    this.mapService.resetDraw();
     let obj = {};
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
@@ -391,8 +395,10 @@ export class MainComponent implements AfterViewInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
-    } */
+    }
+  }
 
+  addFeature(data) {
     try {
       const selid = this.selectedLayerToEditor.id;
       const featureLayer = this.returnFeatureLayer(selid);
@@ -402,7 +408,7 @@ export class MainComponent implements AfterViewInit {
       attributes["Name"] = data.Name.value;
       attributes["Code"] = data.Code.value;
       attributes["Address"] = data.Address.value;
-      attributes["Status"] = 1;
+      //attributes["Status"] = 1;
       
       let geometry = (this.mapService.highlightLayer.geometry as Polygon);
 
@@ -415,12 +421,49 @@ export class MainComponent implements AfterViewInit {
       
       featureLayer.applyEdits(addData).then((result) => {
         this.toast.success(this.translate.instant("update-success"));
+        this._popupCreate.close();
+        this._editorWidget.close();
+
+        this.selectedFeatureLayerToEditor.refresh();
+        //this.mapService.removeDrawObj();
+        this._editorWidget.refreshAdd();
       }).catch((error) => {
         this.toast.error(error.statusText);
       })
 
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+
+  addFeature_MainAPI(data){
+    try {
+
+      let shape = (this.mapService.highlightLayer.geometry as Polygon);
+
+      const reqObjectData = {
+          "code": data.Code.value,
+          "name": data.Name.value,
+          "address": data.Address.value,
+          "shape": {
+            type: shape.type,
+            coordinates: shape.rings
+          }
+      }
+
+      this.industrialClusterService.create(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+              this.toast.success(this.translate.instant("create-success"));
+
+          } else {
+              this.toast.error(result.message);
+          }
+      }, error => {
+          this.toast.error(error.statusText);
+      })
+    } catch (error) {
+        this.toast.error(error.statusText);
     }
   }
 
