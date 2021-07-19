@@ -77,7 +77,9 @@
                             <table class="table table-borderless table-hover">
                                 <thead>
                                     <tr>
-                                        <th></th>
+                                        <th class="pl-0 pb-1">
+                                            <selectbox [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
+                                        </th>
                                         <th class="w-20px pl-0 pr-0"></th>
                                         <th class="w-50px">{{'global_view_min' | translate}}</th>
                                         <th class="w-50px">{{'global_create_min' | translate}}</th>
@@ -129,7 +131,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="PO_page" [pageSize]="pageSize" [collectionSize]="PO_showingData.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="PO_page" [pageSize]="pageSize" [collectionSize]="PO_showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div>

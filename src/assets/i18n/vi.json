@@ -261,6 +261,7 @@
     "permission-perm_obj_subcode": "Mã con",
     "permission-perm_obj_funcmodulecode": "Phân hệ chức năng",
     "permission-perm_obj_select-funcmodulecode": "--- Chọn phân hệ chức năng ---",
+    "permission-perm_obj_select-funcmodulecode_all": "Tất cả phân hệ chức năng",
     "permission-perm_obj_icon_url": "Đường dẫn ảnh đại diện",
     "permission-perm_obj_layer_url": "Đường dẫn lớp dữ liệu",
     "permission-perm_action_success": "Cập nhật chức năng cho nhóm quyền thành công",

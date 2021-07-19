@@ -5,7 +5,8 @@ import {
   PermissionObjectModel, PermissionObjectActionModel, 
   _PermissionModel, PermissionActionModel,
   UserPermissionModel,
-  ObjClassModel, ObjClassActionModel
+  ObjClassModel, ObjClassActionModel, 
+  FuncModuleModel
 } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { UsersModel } from '../../shared/models/user.model';
@@ -77,8 +78,10 @@ export class MainComponent implements OnInit {
   //check users on group select
   UP_selectedUser: string[] = [];
   UP_isCheckAll: boolean = false;
-  
-
+  // func modules
+  listFuncModules: FuncModuleModel[] = [];
+  selectedFuncModuleCode: string = "";
+  selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
@@ -92,7 +95,8 @@ export class MainComponent implements OnInit {
 
   ngOnInit(): void {
     this.GP_loadData(this.GP_page, this.sort, this.sortBy, this.GP_searchKey);
-    this.PO_loadData(this.PO_searchKey);
+    this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
+    this.getFuncModuleList();
   }
   //#region Global Func
   changeUrl(){
@@ -185,7 +189,7 @@ export class MainComponent implements OnInit {
     this.GP_selectedData = data;
     this.groupPermissionId = data.id;
     //sync permission object
-    this.PO_loadData(this.PO_searchKey);
+    this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
     //sync permission
     this.Perm_isShowSaveBtn = false;
     this.Perm_loadData(this.groupPermissionId);
@@ -310,9 +314,9 @@ export class MainComponent implements OnInit {
   //#endregion
   
   //#region Permission Object -- Object Class
-  PO_loadData(searchKey: string){
+  PO_loadData(searchKey: string, funcModuleCode: string){
     try {
-      this.permService.OC_getList(searchKey).subscribe(rs => {
+      this.permService.OC_getList(searchKey, funcModuleCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.PO_showingData = result.data as ObjClassModel[];
@@ -330,7 +334,7 @@ export class MainComponent implements OnInit {
   PO_search($event){
     this.PO_page = 1;
     this.PO_searchKey = $event.search_string;
-    this.PO_loadData(this.PO_searchKey);
+    this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
   }
 
   PO_openUpdateModal(id: string){
@@ -349,7 +353,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_obj_update_success'));
-          this.PO_loadData(this.PO_searchKey);
+          this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
         } else {
           this.toast.error(result.message);
         }
@@ -359,6 +363,30 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  getFuncModuleList(){
+    try {
+      this.permService.OC_getListFuncModule().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listFuncModules = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  onSelectFuncModule(data: any){
+    if (data.data) this.selectedFuncModuleCode = data.data.code;
+    else this.selectedFuncModuleCode = "";
+
+    this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
   }
   //#endregion
   
