@@ -23,15 +23,17 @@ export const MapDefaultConfig = {
         prod: "assets/"
     },
     basemapConfig: {
-        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        cartoUrl: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        ggMapUrl: "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+        ggMapOnlyRoadUrl: "https://mt0.google.com/vt/lyrs=r&hl=en&x={x}&y={y}&z={z}",
         name: "Street Map",
         iconUrl: "assets/icon-layer/basemap/map_streets.png"
     },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
-        zoomLevel: 9,
-        basemapId: BasemapId.streetsNavigationVector,
+        zoomLevel: 9.5,
+        basemapId: BasemapId.grayVector,
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,

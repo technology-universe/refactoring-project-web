@@ -250,7 +250,7 @@ export class MainComponent implements AfterViewInit {
   //#region Toggle Basemap
   toogleBasemap(type){
     this._nextBasemap = type;
-    if (this._nextBasemap === 'streets') this._map.basemap = 'streets-navigation-vector';
+    if (this._nextBasemap === 'streets') this._map.basemap = 'gray-vector';
     else this._map.basemap = 'satellite';
   }
   //#endregion
