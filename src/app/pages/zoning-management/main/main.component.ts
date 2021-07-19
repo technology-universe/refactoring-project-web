@@ -89,9 +89,6 @@ export class MainComponent implements AfterViewInit {
         this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
 
         this.getClickData_MainAPI(e.attributes);
-        //this.getClickData_ArcGIS(e.attributes);
-        //this._popup.open(e.attributes.name, e.attributes, this.clickLayer.code, this.clickLayer.subCode);
-
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
         shape.coordinates = e.geometry.rings[0];
@@ -135,7 +132,7 @@ export class MainComponent implements AfterViewInit {
             }
             //this.clickData = data.data;
             //this.clickLayerName = data.objClass.name;
-            this._popup.open(this.clickLayer.layer, data.data, data.objClass.code, data.objClass.subCode);
+            this._popup.open(data.objClass.name, data.data, data.objClass.code, data.objClass.subCode);
           }
         } else {
           this.toast.error(result.message);

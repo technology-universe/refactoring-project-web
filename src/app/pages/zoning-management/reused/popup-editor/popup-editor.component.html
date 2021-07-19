@@ -1,28 +1,11 @@
 <div class="card stretch-card popup-data" [hidden]="isHiddenPopup">
     <div class="card-header">
-        <p *ngIf='isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
-        <p *ngIf='!isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
+        <p *ngIf='_isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
+        <p *ngIf='!_isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
         <span class="popup-subtitle">{{_title}}</span>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
     <div class="card-body pr-0">
-        <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div *ngIf="layerFields" class="popup-content">
-                <div *ngFor="let item of _returnData | keyvalue">
-                    <div class="row popup-row">
-                        <div class="col-4 p-1">
-                            <b>{{item.value.name}}</b>:
-                        </div>
-                        <div class="col-8 p-1">
-                            <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                            <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2">
-                        </div>
-                    </div> 
-                </div>
-            </div>
-        </perfect-scrollbar> -->
-
          <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
             <ngb-tab id="attributes">
                 <ng-template ngbTabTitle>
@@ -32,19 +15,57 @@
                 <ng-template ngbTabContent>
                     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
                         <div *ngIf="layerFields" class="popup-content">
-                            <div *ngFor="let item of _returnData | keyvalue">
-                                <div class="row popup-row">
-                                    <div class="col-4 p-1">
-                                        <b>{{item.value.name}}</b>:
+                            <p class="title-group-data">{{'popup-data-title_basic' | translate}} 
+                                <button class="btn btn-action" (click)="toggleBasicInfor()">
+                                    <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
+                                    <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
+                                </button>
+                            </p>
+                            <div *ngFor="let item of _basicInforData | keyvalue: originalOrder" [hidden]="!_isShowBasicInfor">
+                                <div class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span class="popup-content-title">{{item.value.name}}</span>:
                                     </div>
-                                    <div class="col-8 p-1">
-                                        <input *ngIf="item.value.type == 'string'" type="text"
-                                            [(ngModel)]="item.value.value" class="form-control mb-2">
-                                        <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                            [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                                        <input *ngIf="!defaultTypes.includes(item.value.type)"
-                                            [(ngModel)]="item.value.value" type="text" class="form-control mb-2">
+                                    <div class="col-7 p-1">
+                                        <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                                        <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                        <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"> 
+                                            <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                        </div>
+                                        <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"> 
+                                        <selecbox-multi-choice 
+                                            [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                            (onSelect)="item.value.value = $event">
+                                        </selecbox-multi-choice>
+                                        </div>
+                                        <!-- <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2"> -->
                                     </div>
+                                </div> 
+                            </div>
+                            <p class="title-group-data">{{'popup-data-title_detail' | translate}} 
+                                <button class="btn btn-action" (click)="toggleDetailInfor()">
+                                    <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
+                                    <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
+                                </button>
+                            </p>
+                            <div *ngFor="let item of _detailInforData | keyvalue" [hidden]="!_isShowDetailInfor">
+                                <div class="row popup-row align-items-center">
+                                    <div class="col-5 p-1">
+                                        <span class="popup-content-title">{{item.value.name}}</span>:
+                                    </div>
+                                    <div class="col-7 p-1">
+                                        <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                                        <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                        <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"> 
+                                            <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
+                                        </div>
+                                        <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"> 
+                                            <selecbox-multi-choice 
+                                                [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                                (onSelect)="item.value.value = $event">
+                                            </selecbox-multi-choice>
+                                        </div>
+                                    </div>                        
                                 </div>
                             </div>
                         </div>
@@ -66,8 +87,8 @@
 
     </div>
     <div class="card-footer text-right">
-        <button *ngIf="isCreatePopup" type="button" class="btn btn-primary" (click)="submit()"><i class="mdi mdi-check"></i> {{'global_submit' | translate}}</button>
-        <button *ngIf="!isCreatePopup" type="button" class="btn btn-success" (click)="submitUpdate()"><i class="mdi mdi-content-save"></i> {{'global_update' | translate}}</button>
+        <button *ngIf="_isCreatePopup" type="button" class="btn btn-primary" (click)="submit()"><i class="mdi mdi-check"></i> {{'global_submit' | translate}}</button>
+        <button *ngIf="!_isCreatePopup" type="button" class="btn btn-success" (click)="submitUpdate()"><i class="mdi mdi-content-save"></i> {{'global_update' | translate}}</button>
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
     </div>
 </div>
