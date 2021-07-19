@@ -45,7 +45,6 @@ export class MainComponent implements AfterViewInit {
   _layerUrl: string = "";
   _crs_BDG: any;
   _basemapImage: any;
-  _objectId: number;
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -53,14 +52,21 @@ export class MainComponent implements AfterViewInit {
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
-  clickData: object = {};
-  clickLayerName: string = "";
 
   selectedLayerToEditor: LayerListModel;
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
 
   inputShapeEditor: ShapeModel;
+
+  // Click Event
+  _objectId: number;
+  clickLayer : SelectedLayers;
+  clickAttributes: any;
+  clickObjClass: LayerEditorModel;
+  //clickData: object = {};
+  //clickLayerName: string = "";
+
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService, 
     private toast: ToastrService, private translate: TranslateService, private cdRef:ChangeDetectorRef,
@@ -76,7 +82,16 @@ export class MainComponent implements AfterViewInit {
     this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
       if (e) {
-        this.getClickData(e.attributes);
+        let layer: FeatureLayer =  e.layer;
+        this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
+        this._objectId = e.attributes.OBJECTID;
+        this.clickAttributes = e.attributes;
+        this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
+
+        this.getClickData_MainAPI(e.attributes);
+        //this.getClickData_ArcGIS(e.attributes);
+        //this._popup.open(e.attributes.name, e.attributes, this.clickLayer.code, this.clickLayer.subCode);
+
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
         shape.coordinates = e.geometry.rings[0];
@@ -94,6 +109,7 @@ export class MainComponent implements AfterViewInit {
       this.mapService.mapView.destroy();
     }
   }
+
   //#region Main Func
   initMap() {
     this.mapService.initDefaultMap(this.mapElementRef, {
@@ -105,11 +121,9 @@ export class MainComponent implements AfterViewInit {
     this._basemapImage = this.mapService.initBasemapImage();
   }
 
-  getClickData(e) {
+  getClickData_MainAPI(e) {
     try {
-      this._objectId = e.OBJECTID;
-
-      this.mapService.getDataOnMapClick_Zoning(e.OBJECTID, this.selectedLayersObjClass).subscribe(rs => {
+      this.mapService.getDataOnMapClick(this._objectId, [this.clickObjClass]).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
@@ -119,9 +133,9 @@ export class MainComponent implements AfterViewInit {
                 this.selectedLayerToEditor = layer;
               }
             }
-            this.clickData = data.data;
-            this.clickLayerName = data.objClass.name;
-            this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
+            //this.clickData = data.data;
+            //this.clickLayerName = data.objClass.name;
+            this._popup.open(this.clickLayer.layer, data.data, data.objClass.code, data.objClass.subCode);
           }
         } else {
           this.toast.error(result.message);
@@ -136,10 +150,9 @@ export class MainComponent implements AfterViewInit {
 
   getClickData_ArcGIS(e) {
     try {
-      this._objectId = e.OBJECTID;
-
       let feature: any;
-      const featureLayer = this.selectedFeatureLayer[0].layer;
+      //const featureLayer = this.selectedFeatureLayer[0].layer;
+      const featureLayer = this.clickLayer.layer;
       const query = featureLayer.createQuery();
       query.objectIds = [e.OBJECTID];
       featureLayer.queryFeatures(query)
@@ -148,8 +161,8 @@ export class MainComponent implements AfterViewInit {
 
           //this.clickData = b;
           //this.clickData = { code: "aa" };
-          //this.clickLayerName = "data.objClass.name";
-          //this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
+          this.clickLayerName = "data.objClass.name";
+          this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
 
         });
 

@@ -77,6 +77,36 @@ export class EditorWidgetComponent implements OnInit {
         nameEn: "Industrial Park",
         shapeType: "Polygon",
         subCode: null
+      },
+      {
+        code: "Market",
+        createdAt: null,
+        funcModuleCode: "FMITDA",
+        hasPerm: 1,
+        hasShape: 1,
+        iconUrl: "/assets/icon-layer/png/cho.png",
+        id: "5cbc5138-40ee-4432-ada4-08d92f05ec5a",
+        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/0",
+        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
+        name: "Chợ",
+        nameEn: "Market",
+        shapeType: "Point",
+        subCode: null
+      },
+      {
+        code: "Mall",
+        createdAt: null,
+        funcModuleCode: "FMITDA",
+        hasPerm: 1,
+        hasShape: 1,
+        iconUrl: "/assets/icon-layer/png/trung-tam-th%C6%B0%C6%A1ng-mai.png",
+        id: "f08b97f4-e6f4-41ab-ad9f-08d92f05ec5a",
+        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/0",
+        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
+        name: "Trung tâm thương mại",
+        nameEn: "Shopping mall",
+        shapeType: "Point",
+        subCode: null
       }
     ]
 

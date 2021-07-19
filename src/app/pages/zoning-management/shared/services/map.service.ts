@@ -42,8 +42,7 @@ export class MapService {
   highlightLayer?: Graphic;
   _sketchViewModel?: SketchViewModel;
   _graphicLayerSketchView?: GraphicsLayer;
-  _shapeUpdate?: ShapeModel;
-
+  
   wkt: string =
     `PROJCS["BINHDUONG_VN2000",
             GEOGCS["GCS_VN_2000",
@@ -216,7 +215,8 @@ export class MapService {
             //callback result
             var _graphic = response.results[0].graphic;
             //if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
-            callback(_graphic)
+            //callback(_graphic)
+            callback(_graphic);
             
           } else {
             callback(null);
@@ -489,32 +489,12 @@ export class MapService {
     }); */
 
   }
-
-  getShapeUpdate () {
-    return this._shapeUpdate;
-  }
-
-
   //#endregion
 
   //#endregion
 
   //#region API Services
-  public getDataOnMapClick(id: string, layersCode: LayerEditorModel[]) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-
-    let data = {
-      id: id,
-      objClasses: layersCode
-    }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA);
-    return this.http.post(url, data, { headers: headers });
-  }
-
-  public getDataOnMapClick_Zoning(objectId: string, layersCode: LayerEditorModel[]) {
+  public getDataOnMapClick(objectId: number, layersCode: LayerEditorModel[]) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -523,6 +503,20 @@ export class MapService {
     let data = {
       objectId: objectId,
       objClasses: layersCode
+    }
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);
+    return this.http.post(url, data, { headers: headers });
+  }
+
+  public getDataOnMapClick_byCode(objectId: number, layerCode: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let data = {
+      objectId: objectId,
+      layerCode: layerCode
     }
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_ONCLICK_GET_DATA_ZONING);
     return this.http.post(url, data, { headers: headers });

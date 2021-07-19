@@ -291,4 +291,20 @@ export const Constant = {
     ITP_INDUSTRIAL_PARK_CREATE: "ITPIndustrialPark",
     ITP_INDUSTRIAL_PARK_UPDATE: "ITPIndustrialPark/{id}",
     ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
+
+    // ITP Market
+    ITP_MARKET_LIST: 'ITPMarket',
+    ITP_MARKET_SEARCH: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_DETAIL: 'ITPMarket/{id}',
+    ITP_MARKET_CREATE: "ITPMarket",
+    ITP_MARKET_UPDATE: "ITPMarket/{id}",
+    ITP_MARKET_DELETE: "ITPMarket/{id}",
+
+    // ITP Mall
+    ITP_MALL_LIST: 'ITPMall',
+    ITP_MALL_SEARCH: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MALL_DETAIL: 'ITPMall/{id}',
+    ITP_MALL_CREATE: "ITPMall",
+    ITP_MALL_UPDATE: "ITPMall/{id}",
+    ITP_MALL_DELETE: "ITPMall/{id}",
 }
