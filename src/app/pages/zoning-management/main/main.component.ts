@@ -13,14 +13,16 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
+import { Polygon, Point } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
-import { Polygon } from '@arcgis/core/geometry';
-
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import Graphic from '@arcgis/core/Graphic';
+import * as webMercatorUtils from "@arcgis/core/geometry/support/webMercatorUtils";
 
 import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
 import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
+
+
 
 @Component({
   selector: 'app-main',
@@ -350,7 +352,7 @@ export class MainComponent implements AfterViewInit {
 
   onActionEditor($event) {
     if ($event.type == "submit") {
-      this.addingFeatureData = $event.data;
+      //this.addingFeatureData = $event.data;
       //this.addFeature();
       this.openPopupCreate(this.selectedLayerToEditor);
     }
@@ -410,17 +412,36 @@ export class MainComponent implements AfterViewInit {
 
   addFeature(data) {
     try {
-      const selid = this.selectedLayerToEditor.id;
-      const featureLayer = this.returnFeatureLayer(selid);
-
       const attributes = {};
       //attributes["Id"] = this.guid();
       attributes["Name"] = data.Name.value;
       attributes["Code"] = data.Code.value;
       attributes["Address"] = data.Address.value;
-      //attributes["Status"] = 1;
-      
-      let geometry = (this.mapService.highlightLayer.geometry as Polygon);
+
+      let geometry;
+      if(this.selectedLayerToEditor.shapeType == 'Polygon'){
+        geometry = new Polygon({
+          hasZ: false,
+          hasM: false,
+          rings: this.addingFeatureData,
+          spatialReference: this.mapService.spatialReferenceVn2000BDG()
+        });
+      } else if(this.selectedLayerToEditor.shapeType == 'Point'){
+          /* geometry = new Point({
+          longitude: this.addingFeatureData[0],
+          latitude: this.addingFeatureData[1],
+          spatialReference: this.mapService.spatialReferenceVn2000BDG()
+        }); */
+
+          geometry = new Point({
+          hasZ: false,
+          hasM: false,
+          x:this.addingFeatureData[0],
+          y:this.addingFeatureData[1],
+          spatialReference: this.mapService.spatialReferenceVn2000BDG()
+        });
+        
+      }
 
       const addFeature =  new Graphic({
         geometry: geometry,
@@ -429,7 +450,7 @@ export class MainComponent implements AfterViewInit {
       
       const addData = { addFeatures: [addFeature] };
       
-      featureLayer.applyEdits(addData).then((result) => {
+      this.selectedFeatureLayerToEditor.applyEdits(addData).then((result) => {
         this.toast.success(this.translate.instant("update-success"));
         this._popupCreate.close();
         this._editorWidget.close();

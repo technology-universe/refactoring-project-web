@@ -203,23 +203,21 @@ export class MapService {
     let view = this.mapView;
     view.on("click", function (evt) {
       var screenPoint = evt.screenPoint;
-      //console.log(evt.mapPoint.latitude)
       view.hitTest(screenPoint)
         .then(function (response) {
           if (response.results.length) {
-            //highlight feature
-            var firstLayer = response.results[0];
-            var geometry = firstLayer.graphic.geometry;
-            var attributes = firstLayer.graphic.attributes;
-            this.highlightFeature(geometry, attributes);
-            //callback result
-            var _graphic = response.results[0].graphic;
-            //if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
-            //callback(_graphic)
-            callback(_graphic);
-            
-          } else {
-            callback(null);
+            if(!this._drawTool){
+              //highlight feature
+              var firstLayer = response.results[0];
+              var geometry = firstLayer.graphic.geometry;
+              var attributes = firstLayer.graphic.attributes;
+              this.highlightFeature(geometry, attributes);
+
+              //callback result
+              var _graphic = response.results[0].graphic;
+              //if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+              callback(_graphic);
+            }
           }
         }.bind(this));
     }.bind(this));
