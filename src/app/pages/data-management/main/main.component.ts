@@ -354,7 +354,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event){
-    let shape = $event.shape as ShapeModel;
+    let shape = $event.shape.value as ShapeModel;
     if (shape.type === "Point"){
       this.mapService.zoomToPoint(shape, 17);
     } else if (shape.type === "Polygon") {
