@@ -523,17 +523,17 @@ export class MainComponent implements AfterViewInit {
     else
       this.addFeature($event);
   }
+
   updateFeature(data) {
     try {
-      let feature: any;
-      const selid = this.selectedLayerToEditor.id;
-      const featureLayer = this.returnFeatureLayer(selid);
+      const featureLayer = this.clickLayer.layer;
       const query = featureLayer.createQuery();
       query.objectIds = [this._objectId];
       featureLayer.queryFeatures(query)
         .then((response) => {
-          feature = response.features[0];
+          let feature = response.features[0];
 
+          feature.attributes.Name = data.Name.value;
           feature.attributes.Code = data.Code.value;
           feature.attributes.Address = data.Address.value;
           feature.attributes.AreaIndLand = (data.AreaIndLand === undefined ? undefined : data.AreaIndLand.value);
@@ -581,7 +581,22 @@ export class MainComponent implements AfterViewInit {
   }
 
   deleteFeature($event) {
-    this.refreshFeatureLayer($event.code, $event.subCode)
+
+    const featureLayer = this.clickLayer.layer;
+    const query = featureLayer.createQuery();
+    query.objectIds = [this._objectId];
+    featureLayer.queryFeatures(query)
+      .then((response) => {
+        let feature = response.features[0];
+        const deleteData = { deleteFeatures: [feature] };
+
+        this.clickLayer.layer.applyEdits(deleteData).then((result) => {
+          this.toast.success(this.translate.instant("delete-success"));
+        }).catch((error) => {
+          this.toast.error(error.statusText);
+        })
+
+    });
   }
 
   openPopupUpdateFeature($event) {
