@@ -405,6 +405,7 @@
     "validate-longitude_invalid": "Kinh độ không hợp lệ (Gợi ý: Định dạng số)",
     "validate-latitude_require": "Vui lòng nhập vào Vĩ độ",
     "validate-latitude_invalid": "Vĩ độ không hợp lệ (Gợi ý: Định dạng số)",
+    "validate_url_invalid": "Đường dẫn không hợp lệ",
 
     "error_404-title": "404 - Không tìm thấy trang",
     "error_404-desc": "Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không có sẵn.",
@@ -1011,6 +1012,9 @@
     "sync-config-task-update_success": "Cập nhật tác vụ thành công",
     "sync-config-task-delete_success": "Xóa tác vụ thành công",
     "sync-config-task-create": "Tạo mới tác vụ",
+    "sync-config-task-select-jobname": "--- Chọn tên công việc ---",
+    "sync-config-task-select-repeat-type": "--- Chọn trạng thái ---",
+    "sync-config-job-select-objclass": "--- Chọn lớp đối tượng ---",
 
     "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
     "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa"
