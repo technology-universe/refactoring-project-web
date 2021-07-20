@@ -42,6 +42,11 @@ export class TaskDetailComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     result.data.execDate = formatDate(result.data.execDate, 'd/M/yyyy', 'en-US')
+                    result.data.startedAt = formatDate(result.data.startedAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
+                    result.data.doneAt = formatDate(result.data.doneAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
+                    result.data.statusUpdAt = formatDate(result.data.statusUpdAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
+                    result.data.createdAt = formatDate(result.data.createdAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
+
                     this.taskDetail = result.data;
                 } else {
                     this.toast.error(result.message);

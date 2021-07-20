@@ -25,6 +25,8 @@ export class SectorComponent implements OnInit {
     //
     createCount: number = 0;
     updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
     //
     @ViewChild(ConfirmModalComponent) notifyModal;
 
@@ -114,16 +116,26 @@ export class SectorComponent implements OnInit {
     }
 
     async submit() {
+        let createMes = 0
+        let updateMes = 0
         for (let lgsp of this.lgspList){
             let data = {
                 'code': lgsp.MaLinhVuc,
                 'name': lgsp.TenLinhVuc,
                 'lgspId': lgsp.LinhVucID.toString(),
                 'syncStatus': '1',
-                'syncDate': formatDate(new Date(), 'dd/MM/yyyy HH:mm:ss', 'en-US')
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as SectorModel
+            console.log(data)
             if (this.listSector.length == 0){
-                await this.service.create(data)
+                await this.service.create(data).then(rs =>{
+                    if (rs['code'] == 0){
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
             }
             else {
                 let exist = 0
@@ -131,7 +143,14 @@ export class SectorComponent implements OnInit {
                     if (sector.lgspId == lgsp.LinhVucID){
                         exist = 1;
                         if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
-                            await this.service.update(data, sector.id)
+                            await this.service.update(data, sector.id).then(rs =>  {
+                                if (rs['code'] == 0){
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
                         }
                         break
                     }
@@ -141,11 +160,35 @@ export class SectorComponent implements OnInit {
                 }
                 
                 if (exist == 0){
-                    await this.service.create(data)
+                    await this.service.create(data).then(rs => {
+                        if (rs['code'] == 0){
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
                 }
             }
         }
+        if (this.createCheck > 0){
+            if (createMes == 0){
+                this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
+            }    
+        }
         
+        if (this.updateCheck > 0) {
+            if (updateMes == 0 && this.updateCount > 0) {
+                this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
+            }    
+        }
+
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
         this.notifyModal.close();
     }
@@ -183,6 +226,8 @@ export class SectorComponent implements OnInit {
         this.modalType = "normal";
         this.notifyModal.open();
 
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
     }
