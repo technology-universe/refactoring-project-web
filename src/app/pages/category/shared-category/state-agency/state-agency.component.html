@@ -14,20 +14,6 @@
         </div>
     </div>
 
-    <div class="row">
-        <div class="col">
-            <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' |
-                translate}}:</label>
-            <select id="se-option" class="custom-select" style="width: 25%;">
-                <option>{{'category-every-day' | translate}}</option>
-                <option>{{'category-every-week' | translate}}</option>
-                <option>{{'category-every-month' | translate}}</option>
-            </select>
-            <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i class="mdi mdi-check"></i>
-                {{"global_submit" | translate}}</button>
-        </div>
-    </div>
-
     <div class="row mt-4">
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
@@ -35,7 +21,6 @@
                     <tr>
                         <th style="width: 100px;">{{'category-state-agency-code' | translate}}</th>
                         <th>{{'category-state-agency-name' | translate}}</th>
-                        <th class="text-center" style="width: 15%;">{{'sync-date' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -45,7 +30,6 @@
                             {{rowData.code}}
                         </td>
                         <td>{{rowData.name}}</td>
-                        <td class="text-center"></td>
                     </tr>
                 </ng-template>
             </p-treeTable>

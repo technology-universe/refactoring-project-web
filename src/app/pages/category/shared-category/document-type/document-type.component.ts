@@ -15,7 +15,6 @@ export class DocumentTypeComponent implements OnInit {
   active: string;
   @ViewChild('tabset') tabset;
 
-  searchKey: string = "";
 
   constructor(private location: Location, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute) {
@@ -27,17 +26,12 @@ export class DocumentTypeComponent implements OnInit {
   }
 
   ngAfterViewInit(): void {
-      if (!this.active) this.active = "province";
+      if (!this.active) this.active = "legal";
       this.tabset.select(this.active);
   }
 
   changeTab($event) {
       this.active = $event.nextId;
-      this.location.replaceState("category/shared/1");
+      this.location.replaceState("category/shared/12");
   }
-
-  search($event: any){
-    this.searchKey = $event.search_string
-  }
-
 }
