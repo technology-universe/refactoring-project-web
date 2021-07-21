@@ -5,7 +5,7 @@
         <span class="popup-subtitle">{{_title}}</span>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
-    <div class="card-body pr-0">
+    <div id="popup-editor_body" class="card-body pr-0">
          <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
             <ngb-tab id="attributes">
                 <ng-template ngbTabTitle>

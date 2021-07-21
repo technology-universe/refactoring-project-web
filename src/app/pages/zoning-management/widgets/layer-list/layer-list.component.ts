@@ -51,7 +51,7 @@ export class LayerListComponent implements OnInit {
   loadData() {
     let listLayers = [
       {
-        code: "IndustrialCluster",
+        code: "ITPIndustrialCluster",
         createdAt: null,
         funcModuleCode: "FMITDA",
         hasPerm: 1,
@@ -66,7 +66,7 @@ export class LayerListComponent implements OnInit {
         subCode: null
       },
       {
-        code: "IndustrialPark",
+        code: "ITPIndustrialPark",
         createdAt: null,
         funcModuleCode: "FMITDA",
         hasPerm: 1,
@@ -81,7 +81,7 @@ export class LayerListComponent implements OnInit {
         subCode: null
       },
       {
-        code: "Market",
+        code: "ITPMarket",
         createdAt: null,
         funcModuleCode: "FMITDA",
         hasPerm: 1,
@@ -96,7 +96,7 @@ export class LayerListComponent implements OnInit {
         subCode: null
       },
       {
-        code: "Mall",
+        code: "ITPMall",
         createdAt: null,
         funcModuleCode: "FMITDA",
         hasPerm: 1,
