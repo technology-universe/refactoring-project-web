@@ -387,6 +387,7 @@ export class MainComponent implements OnInit {
     else this.selectedFuncModuleCode = "";
 
     this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
+    this.PO_page = 1;
   }
   //#endregion
   

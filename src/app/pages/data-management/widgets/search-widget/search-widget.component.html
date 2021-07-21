@@ -42,7 +42,10 @@
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="rowClick(rs)">
-                                            <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">{{item.value.value | translate}}</td>
+                                            <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
+                                                <p *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
+                                                <p *ngIf="item.key !== 'shape'"> {{item.value.value | translate}}</p>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>

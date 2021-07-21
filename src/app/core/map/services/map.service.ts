@@ -276,11 +276,11 @@ export class MapService {
       this.resultOfClickData = null;
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
-      query.spatialRelationship = "intersects"; 
-      query.distance = 200;
-      query.units = "meters";
-      query.outFields = ["*"];
-      query.returnGeometry = true;
+      query.spatialRelationship = MapDefaultConfig.queryOptions.relationship; 
+      query.distance = MapDefaultConfig.queryOptions.distance;
+      query.units = MapDefaultConfig.queryOptions.units;
+      query.outFields = MapDefaultConfig.queryOptions.outFields;
+      query.returnGeometry = MapDefaultConfig.queryOptions.returnGeometry;
       selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
 
       for (let item of selectedLayer){
@@ -312,12 +312,13 @@ export class MapService {
       let returnData = [];
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
-      query.spatialRelationship = "intersects"; 
-      query.distance = 200;
-      query.units = "meters";
-      query.outFields = ["*"];
-      query.returnGeometry = true;
-     
+      query.spatialRelationship = MapDefaultConfig.queryOptions.relationship; 
+      query.distance = MapDefaultConfig.queryOptions.distance;
+      query.units = MapDefaultConfig.queryOptions.units;
+      query.outFields = MapDefaultConfig.queryOptions.outFields;
+      query.returnGeometry = MapDefaultConfig.queryOptions.returnGeometry;
+      selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
+      
       let fnPromise = [];
       for (let item of selectedLayer) {
         var queryTask = new QueryTask({

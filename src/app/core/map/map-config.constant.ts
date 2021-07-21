@@ -1,5 +1,7 @@
 import { BasemapId } from './enums/basemapId';
 import { WidgetPosition } from './enums/widgetPosition';
+import { SpatialRelationship } from './enums/spatialRelationship';
+import { Units } from './enums/units';
 
 const arcgisVersion = '4.18';
 const arcgisServerDataManagementFolder = 'DataManagement';
@@ -46,6 +48,13 @@ export const MapDefaultConfig = {
                 position: WidgetPosition.bottomRight,
             },
         }
+    },
+    queryOptions: {
+        relationship: SpatialRelationship.intersects,
+        distance: 200,
+        units: Units.meters,
+        outFields: ["*"],
+        returnGeometry: true
     },
     animationOptions: {
         animate: true,
