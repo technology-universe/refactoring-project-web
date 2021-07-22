@@ -165,16 +165,16 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: []
       }, {
-        name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
-        routerLink: "/data-management",
-        icon: "mdi-layers-outline",
+        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+        routerLink: "/major-handling",
+        icon: "mdi-checkbox-multiple-marked-outline",
         isExpand: false,
         isAdmin: false,
         child: []
       }, {
-        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
-        icon: "mdi-checkbox-multiple-marked-outline",
+        name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
+        routerLink: "/data-management",
+        icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
         child: []

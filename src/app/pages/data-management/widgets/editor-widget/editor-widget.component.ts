@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '@core/map/services/map.service';
 import { EditorWidgetConfig } from '../../shared/configs/editor-widget.config';
+import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 
 @Component({
   selector: 'editor-widget',
@@ -23,6 +24,8 @@ export class EditorWidgetComponent implements OnInit {
    @Output() onSelectLayer = new EventEmitter<object>();
    @Output() onClose = new EventEmitter<object>();
    @Output() onAction = new EventEmitter<object>();
+
+   @ViewChild(SelectboxWSearchComponent) _selectbox;
 
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
    isHiddenEditorWidget: boolean = true;
@@ -103,6 +106,7 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   open(){
+    this._selectbox.refresh();
     this.isHiddenEditorWidget = false;
   }
  

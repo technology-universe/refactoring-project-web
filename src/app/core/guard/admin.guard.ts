@@ -10,12 +10,15 @@ import { TranslateService } from '@ngx-translate/core';
   providedIn: 'root'
 })
 export class AdminGuard implements CanActivate, CanLoad {
+  currentUrl: string = ""
 
   constructor(private authService: AuthService, public routerService: Router, public toast: ToastrService, public translate:TranslateService) {}  
 
   canActivate() :boolean {
     //get current user and check valid token
     //check token if need
+    this.currentUrl = this.routerService.url;
+
     if (this.authService.isLoginUser()) {
       if (this.authService.isAdmin()) return true;
       else {
@@ -25,12 +28,14 @@ export class AdminGuard implements CanActivate, CanLoad {
     }
     else {
       this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm");
-      this.routerService.navigate(["auth"])
+      this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
   }
 
   canLoad() :boolean {
+    this.currentUrl = this.routerService.url;
+    
     if (this.authService.isLoginUser()) {
       if (this.authService.isAdmin()) return true;
       else {
@@ -40,7 +45,7 @@ export class AdminGuard implements CanActivate, CanLoad {
     }
     else {
       this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm");
-      this.routerService.navigate(["auth"])
+      this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
   }

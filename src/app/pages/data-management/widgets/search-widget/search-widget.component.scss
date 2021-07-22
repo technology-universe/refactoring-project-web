@@ -39,7 +39,13 @@
             font-size: .8rem;
             color: rgb(0, 56, 112);
         }
-        
-        
     }
+}
+
+.auto-break {
+    // word-wrap: break-word;
+    // overflow-wrap: break-word;
+    width: 100px!important;
+    padding: .2rem;
+    text-align: left;
 }
