@@ -41,12 +41,17 @@ export class TaskDetailComponent implements OnInit {
             this.taskService.getById(this.taskId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    result.data.execDate = formatDate(result.data.execDate, 'd/M/yyyy', 'en-US')
-                    result.data.startedAt = formatDate(result.data.startedAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
-                    result.data.doneAt = formatDate(result.data.doneAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
-                    result.data.statusUpdAt = formatDate(result.data.statusUpdAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
-                    result.data.createdAt = formatDate(result.data.createdAt, 'd/M/yyyy HH:mm:ss a', 'en-US')
-
+                    result.data.execDate = formatDate(result.data.execDate, 'yyyy-MM-dd', 'en-US')
+                    result.data.createdAt = formatDate(result.data.createdAt, 'yyyy-MM-dd HH:mm:ss', 'en-US')
+                    if (result.data.statusUpdAt != ""){
+                        result.data.statusUpdAt = formatDate(result.data.statusUpdAt, 'yyyy-MM-dd HH:mm:ss', 'en-US')
+                    }
+                    if (result.data.startedAt != ""){
+                        result.data.startedAt = formatDate(result.data.startedAt, 'yyyy-MM-dd HH:mm:ss', 'en-US')
+                    }
+                    if (result.data.doneAt != ""){
+                        result.data.doneAt = formatDate(result.data.doneAt, 'yyyy-MM-dd HH:mm:ss', 'en-US')
+                    }
                     this.taskDetail = result.data;
                 } else {
                     this.toast.error(result.message);

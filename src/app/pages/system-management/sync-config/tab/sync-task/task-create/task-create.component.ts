@@ -98,7 +98,7 @@ export class TaskCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let createAt = formatDate(new Date(), 'dd/MM/yyyy HH:mm:ss', 'en-US')
+        let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
         // Tạo mới
         if (this.isCreatePage) {
             let data = {

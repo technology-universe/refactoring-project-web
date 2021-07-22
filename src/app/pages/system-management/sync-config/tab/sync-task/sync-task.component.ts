@@ -49,7 +49,6 @@ export class SyncTaskComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.tasks = result['data']
-                console.log(this.tasks)
             }
             else {
                 this.toast.error(result.message);
