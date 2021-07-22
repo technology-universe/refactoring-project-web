@@ -71,10 +71,11 @@ export class MapService {
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
       // config.assetsPath = MapDefaultConfig.assetsPath.dev;
-      // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.url, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
+      // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.ggMapOnlyRoadUrl, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,
+        // basemap: basemap
       });
 
       if (options) {
@@ -275,11 +276,11 @@ export class MapService {
       this.resultOfClickData = null;
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
-      query.spatialRelationship = "intersects"; 
-      query.distance = 200;
-      query.units = "meters";
-      query.outFields = ["*"];
-      query.returnGeometry = true;
+      query.spatialRelationship = MapDefaultConfig.queryOptions.relationship; 
+      query.distance = MapDefaultConfig.queryOptions.distance;
+      query.units = MapDefaultConfig.queryOptions.units;
+      query.outFields = MapDefaultConfig.queryOptions.outFields;
+      query.returnGeometry = MapDefaultConfig.queryOptions.returnGeometry;
       selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
 
       for (let item of selectedLayer){
@@ -311,12 +312,13 @@ export class MapService {
       let returnData = [];
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
-      query.spatialRelationship = "intersects"; 
-      query.distance = 200;
-      query.units = "meters";
-      query.outFields = ["*"];
-      query.returnGeometry = true;
-     
+      query.spatialRelationship = MapDefaultConfig.queryOptions.relationship; 
+      query.distance = MapDefaultConfig.queryOptions.distance;
+      query.units = MapDefaultConfig.queryOptions.units;
+      query.outFields = MapDefaultConfig.queryOptions.outFields;
+      query.returnGeometry = MapDefaultConfig.queryOptions.returnGeometry;
+      selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
+      
       let fnPromise = [];
       for (let item of selectedLayer) {
         var queryTask = new QueryTask({

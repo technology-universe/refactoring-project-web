@@ -77,12 +77,14 @@
                             <table class="table table-borderless table-hover">
                                 <thead>
                                     <tr>
-                                        <th></th>
-                                        <th class="w-80px"></th>
-                                        <th class="w-60px">{{'global_view_min' | translate}}</th>
-                                        <th class="w-60px">{{'global_create_min' | translate}}</th>
-                                        <th class="w-60px">{{'global_update_min' | translate}}</th>
-                                        <th class="w-60px">{{'global_delete_min' | translate}}</th>
+                                        <th class="pl-0 pb-1">
+                                            <selectbox [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
+                                        </th>
+                                        <th class="w-20px pl-0 pr-0"></th>
+                                        <th class="w-50px">{{'global_view_min' | translate}}</th>
+                                        <th class="w-50px">{{'global_create_min' | translate}}</th>
+                                        <th class="w-50px">{{'global_update_min' | translate}}</th>
+                                        <th class="w-50px">{{'global_delete_min' | translate}}</th>
                                         <!-- <th class="w-80px">Đồng bộ</th>                         -->
                                     </tr>
                                   </thead>
@@ -129,7 +131,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <ngb-pagination [(page)]="PO_page" [pageSize]="pageSize" [collectionSize]="PO_showingData.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
+                    <ngb-pagination [(page)]="PO_page" [pageSize]="pageSize" [collectionSize]="PO_showingData.length" [boundaryLinks]="true" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
                 </div>
             </div>
         </div>
@@ -141,7 +143,7 @@
                         <div class="title">
                             <span>{{'permission-user' | translate}}</span>
                             <div class="group-right-items">
-                                <button class="btn btn-primary" (click)="UP_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                                <button class="btn btn-primary" (click)="UP_openCreateModal()" title="{{'permission-user_perm_create_title' | translate}}"><i class="mdi mdi-plus"></i></button>
                                 <button class="btn btn-danger" *ngIf="UP_selectedUser.length > 0" (click)="delete('multi-users','')" title="{{'global_delete-all' | translate}}"><i class="mdi mdi-delete"></i></button>
                             </div>
                         </div> 

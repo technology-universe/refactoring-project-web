@@ -12,5 +12,6 @@ export const SearchWidgetConfig = {
     click: "click",
     lasso: "freehand",
     hybrid: "hybrid"
-  }
+  },
+  notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Id"]
 }
