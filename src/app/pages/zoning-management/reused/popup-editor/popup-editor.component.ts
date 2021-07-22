@@ -221,7 +221,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
       this.mapService._sketchViewModel.on("update", (event) => {
         // on complete
         if (event.state === "complete") {
-          //console.log("_sketchViewModel: " + event);
           let geo = event.graphics[0].geometry as any;
           this.shapeFillInput.coordinates = geo.rings[0];
         }

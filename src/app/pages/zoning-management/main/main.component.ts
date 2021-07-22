@@ -93,7 +93,13 @@ export class MainComponent implements AfterViewInit {
         this.getClickData_MainAPI(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
-        shape.coordinates = e.geometry.rings[0];
+        if(e.geometry.type == 'polygon') {
+          shape.coordinates = e.geometry.rings[0];
+        } else if(e.geometry.type == 'point'){
+          shape.coordinates = [];
+          shape.coordinates[0] = e.geometry.longitude;
+          shape.coordinates[1] = e.geometry.latitude;
+        }
         this.inputShapeEditor = shape;
         this._popupCreate.inputShape = this.inputShapeEditor;
       } else {
