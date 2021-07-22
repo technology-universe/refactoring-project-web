@@ -5,7 +5,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
-import { SelectboxComponent } from '@reused/selectbox/selectbox.component';
+import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -26,7 +26,7 @@ export class SearchWidgetComponent implements OnInit {
    @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
    @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
    @ViewChild('tabset') tabset;
-   @ViewChild(SelectboxComponent) _selectbox;
+   @ViewChild(SelectboxWSearchComponent) _selectbox;
 
    scrollbarBody: PerfectScrollbarConfigInterface =  {};
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
@@ -45,6 +45,7 @@ export class SearchWidgetComponent implements OnInit {
    sort: string = "asc";
    sortBy: string = "objectid";
 
+   isSearching: boolean = false;
    // Search Attributes
    searchKey: string = "";
    searchKeyForDownload: string = "";
@@ -92,6 +93,7 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data as LayerFieldsModel[];
+          this.filterNotShowingAndSharingFields();
         } else {
           this.toast.error(result.message);
         }
@@ -102,9 +104,19 @@ export class SearchWidgetComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  filterNotShowingAndSharingFields(){
+    for (let item of this.selectedLayerFields) { 
+      if (SearchWidgetConfig.notShowingFields.includes(item.code) || item.allowShare == 0) {
+        this.selectedLayerFields = Basic.removeObj(this.selectedLayerFields, item);
+      }
+    }
+
+  }
  
   open(){
     this.loadData();
+    this._selectbox.refresh();
     this.isHiddenSearchWidget = false;
   }
  
@@ -118,6 +130,10 @@ export class SearchWidgetComponent implements OnInit {
 
   checkType(value){
     return typeof value;
+  }
+
+  originalOrder(){
+    return 0;
   }
 
   rowClick(data) {
@@ -170,11 +186,37 @@ export class SearchWidgetComponent implements OnInit {
 
   submitSearchAttributes(){
     try {
+      this.isSearching = true;
       this.searchKeyForDownload = this.searchKey;
       this.searchService.searchListPaging(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
+        this.isSearching = false;
         let result = rs as ApiReturnModel;
+        this.showingResults = [];
         if (result.code == 0) {
-          this.showingResults = result.data.content;
+          if (result.data.content.length) {
+            for (let item of result.data.content){
+              let obj = {};
+              for (let field of this.selectedLayerFields) {
+                let code = Basic.lowercaseFirstLetter(field.code);
+                // let value = item[code];
+                let value = "";
+                if (item[code]) {
+                  if (typeof item[code] === "object" && code === "shape") value = item[code];
+                  else if (typeof item[code] === "object" && item[code].name) value = item[code].name;
+                  else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
+                  else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
+                  else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+                } else {
+                  value = 'global_no-infor';
+                }
+                obj[code] = {
+                  name: field.name,
+                  value: value
+                }
+              }
+              this.showingResults.push(obj);
+            }
+          }
           this.searchAttributesAll();
         } else {
           this.toast.error(result.message);

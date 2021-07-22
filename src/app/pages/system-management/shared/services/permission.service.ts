@@ -199,13 +199,14 @@ export class PermissionService {
   //#endregion
 
   //#region Object Class
-  OC_getList(searchKey: string){
+  OC_getList(searchKey: string, funcModuleCode: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     const url = this.systemApiUrl.concat(Constant.OBJECT_CLASS_GET_LIST)
-                                        .replace("{searchKey}", searchKey);    
+                                        .replace("{searchKey}", searchKey)
+                                        .replace("{funcModuleCode}", funcModuleCode);    
     return this.http.get(url, {headers: headers});
   }
 

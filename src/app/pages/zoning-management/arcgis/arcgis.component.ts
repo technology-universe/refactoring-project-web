@@ -10,7 +10,7 @@ import Graphic from '@arcgis/core/Graphic';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import { Point, Polygon, Polyline, SpatialReference } from "@arcgis/core/geometry";
 import * as projection from '@arcgis/core/geometry/projection';
-import { MapService } from "@core/map/services/map.service";
+import { MapService } from "../shared/services/map.service";
 import { UpdateLayerMenu } from "../shared/models/menu";
 
 @Component({
@@ -188,7 +188,7 @@ export class ArcgisComponent implements OnInit, OnDestroy, AfterViewInit {
     this.mapService.addAllMapWidgets();
     this.map = this.mapService.map;
     this.view = this.mapService.mapView;
-    this._basemapImage = this.mapService.initDistrictBasemapImage();
+    this._basemapImage = this.mapService.initBasemapImage();
   }
 
   showLayer(id) {

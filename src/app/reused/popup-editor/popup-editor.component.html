@@ -6,12 +6,12 @@
 >
     <div class="card-header">
         <div class="row p-0 pl-3">
-            <div class="col-9 pt-1" (click)="headerClick()">
-                <p *ngIf='_isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-create_title' | translate}}</b></p> 
-                <p *ngIf='!_isCreatePopup' class="mb-0 pb-0"><b>{{'popup-editor-update_title' | translate}}</b></p> 
-                <span class="popup-subtitle">{{_title}}</span>
+            <div class="col-11 pt-1" (click)="headerClick()">
+                <p *ngIf='_isCreatePopup' class="mb-0 pb-0 text-success text-center"><b>{{'popup-editor-create_title' | translate}}</b></p> 
+                <p *ngIf='!_isCreatePopup' class="mb-0 pb-0 text-warning text-center"><b>{{'popup-editor-update_title' | translate}}</b></p> 
+                <span title="{{_title}}" class="popup-subtitle text-overflow text-center">{{_title}}</span>
             </div>
-            <div class="col-3">
+            <div class="col-1">
                 <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="togglePopupMinimize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
                 <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="togglePopupMinimize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
                 <button *ngIf="_popupSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
@@ -23,7 +23,7 @@
     <div class="card-body pr-0"  [hidden]="_isMinimizePopup">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div *ngIf="layerFields" class="popup-content">
-                <p class="title-group-data">{{'popup-data-title_basic' | translate}} 
+                <p class="title-group-data bg-title-basic p-2">{{'popup-data-title_basic' | translate}} 
                     <button class="btn btn-action" (click)="toggleBasicInfor()">
                         <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
                         <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
@@ -41,16 +41,16 @@
                                 <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
                             </div>
                             <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"> 
-                            <selecbox-multi-choice 
-                                [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
-                                (onSelect)="item.value.value = $event">
-                            </selecbox-multi-choice>
+                                <selecbox-multi-choice 
+                                    [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
+                                    (onSelect)="item.value.value = $event">
+                                </selecbox-multi-choice>
                             </div>
                             <!-- <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2"> -->
                         </div>
                     </div> 
                 </div>
-                <p class="title-group-data">{{'popup-data-title_detail' | translate}} 
+                <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}} 
                     <button class="btn btn-action" (click)="toggleDetailInfor()">
                         <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
                         <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>

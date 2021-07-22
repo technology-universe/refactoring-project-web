@@ -1,0 +1,36 @@
+<div class="d-flex align-items-end flex-column-reverse custom-widget">
+    <div class="widget">
+        <div class="p-0">
+            <button class="btn btn-light top-button" title="{{'map-zoom_in' | translate}}" (click)="setZoomMap('up')">
+                <i class="mdi mdi-plus mdi-18px"></i>
+            </button>
+        </div>
+        <div class="p-0">
+            <button class="btn btn-light bottom-button" title="{{'map-zoom_out' | translate}}" (click)="setZoomMap('down')">
+                <i class="mdi mdi-minus mdi-18px customIcon"></i>
+            </button>
+        </div>
+        
+    </div>
+
+    <div class="widget">
+        <div class="p-0">
+            <button class="btn btn-light top-button" *ngIf="!isLocate" title="{{'map-locate' | translate}}" (click)="locate()">
+                <i class="mdi mdi-map-marker mdi-18px" aria-hidden="true"></i>
+            </button>
+            <button class="btn btn-light top-button" *ngIf="isLocate" title="{{'map-locate_cancel' | translate}}" (click)="cancelLocate()">
+                <i class="mdi mdi-image-filter-tilt-shift mdi-18px" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="p-0">
+            <button class="btn btn-light between-button" title="{{'map-back_to_home' | translate}}" (click)="backToHome()">
+                <i class="mdi mdi-home-map-marker mdi-18px" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="p-0">
+            <button class="btn btn-light bottom-button" title="{{'map-infor' | translate}}">
+                <i class="mdi mdi-information-outline mdi-18px" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</div>

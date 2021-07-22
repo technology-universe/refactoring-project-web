@@ -1,8 +1,11 @@
 import { BasemapId } from './enums/basemapId';
 import { WidgetPosition } from './enums/widgetPosition';
+import { SpatialRelationship } from './enums/spatialRelationship';
+import { Units } from './enums/units';
 
 const arcgisVersion = '4.18';
 const arcgisServerDataManagementFolder = 'DataManagement';
+const arcgisServerZoningManagementFolder = 'ZoningManagement';
 const arcgisServerAdministrativeFolder = 'Administrative';
 
 export const MapDefaultConfig = { 
@@ -13,6 +16,7 @@ export const MapDefaultConfig = {
     arcgisServerSettings: {
         administrativeUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
         dataLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
+        zoningLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerZoningManagementFolder}`,
         fields: ["*"], 
         imageLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
     },
@@ -21,15 +25,17 @@ export const MapDefaultConfig = {
         prod: "assets/"
     },
     basemapConfig: {
-        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        cartoUrl: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        ggMapUrl: "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+        ggMapOnlyRoadUrl: "https://mt0.google.com/vt/lyrs=r&hl=en&x={x}&y={y}&z={z}",
         name: "Street Map",
         iconUrl: "assets/icon-layer/basemap/map_streets.png"
     },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
-        zoomLevel: 9,
-        basemapId: BasemapId.streetsNavigationVector,
+        zoomLevel: 9.5,
+        basemapId: BasemapId.grayVector,
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topLeft,
@@ -42,6 +48,13 @@ export const MapDefaultConfig = {
                 position: WidgetPosition.bottomRight,
             },
         }
+    },
+    queryOptions: {
+        relationship: SpatialRelationship.intersects,
+        distance: 200,
+        units: Units.meters,
+        outFields: ["*"],
+        returnGeometry: true
     },
     animationOptions: {
         animate: true,

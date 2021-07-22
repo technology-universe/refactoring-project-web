@@ -1,0 +1,26 @@
+.custom-widget {
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    bottom: 4rem;
+    right: 1rem;
+    z-index: 1000;
+    .widget {
+        padding: .5rem 0;
+        .top-button {
+            border-radius: 5px 5px 0 0;
+            padding: 0.25rem;
+            opacity: .8;
+        }
+        .between-button {
+            border-radius: 0;
+            padding: 0.25rem;
+            opacity: .8;
+        }
+        .bottom-button {
+            border-radius:  0 0 5px 5px;
+            padding: 0.25rem;
+            opacity: .8;
+        }
+    }
+}
