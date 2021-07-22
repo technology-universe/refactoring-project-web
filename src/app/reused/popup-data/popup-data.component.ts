@@ -14,6 +14,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '../shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
 
 @Component({
   selector: 'popup-data',
@@ -69,7 +70,7 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService) { 
+    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService) { 
   }
 
   ngOnInit(): void {
@@ -142,6 +143,7 @@ export class PopupDataComponent implements OnInit {
     this._layerSubCode = subCode;
     this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    this.getLayerFields(this._layerCode, this._layerSubCode);
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
     this.sortDic();
@@ -152,6 +154,36 @@ export class PopupDataComponent implements OnInit {
     this.pubSubService.onClosedPopupData();
     this.onClose.emit();
   }
+
+  getLayerFields(layerCode, layerSubCode){
+    try {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let layerFields = result.data as LayerFieldsModel[];
+          //console.log(layerFields)
+          this.checkNotSharingFields(layerFields);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  checkNotSharingFields(layerFields: LayerFieldsModel[]) {
+    for (let field of layerFields){
+      for (const [key, value] of Object.entries(this._basicInforData)) {
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
+      }
+      for (const [key, value] of Object.entries(this._detailInforData)) {
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
+      }
+    }
+  } 
 
   checkType(value){
     return typeof value;

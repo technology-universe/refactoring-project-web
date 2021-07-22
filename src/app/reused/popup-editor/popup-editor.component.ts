@@ -158,67 +158,72 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
-  checkNotShowingField(field: string){
+  checkShowingField(field: string){
     if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
   filterNotInputFields() {
     for (let field of this.layerFields){
-      if (this.checkNotShowingField(field.code)) {
-        if (field.dataType === "string") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
-        } as PopupEditorInputModel;
-
-        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this._isCreatePopup)  value = null
-          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
-          this._returnData[field.code] = {
+      if (this.checkShowingField(field.code)) {
+        //kiểm tra 
+        //nếu Popup chỉnh sửa => chỉ show allowshare == 1
+        //nếu Popup thêm mới => show all
+        if ((!this._isCreatePopup && field.allowShare === 1) || this._isCreatePopup) {
+          if (field.dataType === "string") this._returnData[field.code] = {
             type: field.dataType,
             name: field.name,
-            value: value,
+            value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : ""
           } as PopupEditorInputModel;
-        }
-
-        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
-          let value;
-          if (this._isCreatePopup)  {
-            value = null
-          } else {
-            let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue.length){
-              value = [];
-              for (let item of currentValue){
-                value.push(item.code)
-              }
+  
+          if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
+            let value;
+            if (this._isCreatePopup)  value = null
+            else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
+            
+            this._returnData[field.code] = {
+              type: field.dataType,
+              name: field.name,
+              value: value,
+              apiUrl: field.apiURL ? field.apiURL : "",
+              componentUi: field.componentUI ? field.componentUI : ""
+            } as PopupEditorInputModel;
+          }
+  
+          if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
+            let value;
+            if (this._isCreatePopup)  {
+              value = null
             } else {
-              value = null;
-            }
-          } 
-          this._returnData[field.code] = {
-            type: "ArrayObjType",
+              let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
+              if (currentValue.length){
+                value = [];
+                for (let item of currentValue){
+                  value.push(item.code)
+                }
+              } else {
+                value = null;
+              }
+            } 
+            this._returnData[field.code] = {
+              type: "ArrayObjType",
+              name: field.name,
+              value: this._isCreatePopup ? null : value,//dạng string[]
+              apiUrl: field.apiURL ? field.apiURL : "",
+              componentUi: field.componentUI ? field.componentUI : ""
+            } as PopupEditorInputModel;
+          }
+          
+          if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
+            type: field.dataType,
             name: field.name,
-            value: this._isCreatePopup ? null : value,//dạng string[]
+            value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : ""
           } as PopupEditorInputModel;
         }
-        
-        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
-        } as PopupEditorInputModel;
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);

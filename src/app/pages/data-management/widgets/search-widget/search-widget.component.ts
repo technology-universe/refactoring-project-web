@@ -5,7 +5,7 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
-import { SelectboxComponent } from '@reused/selectbox/selectbox.component';
+import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -26,7 +26,7 @@ export class SearchWidgetComponent implements OnInit {
    @Output() onClickSearchRow = new EventEmitter<object>();//onSpatialSearch
    @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
    @ViewChild('tabset') tabset;
-   @ViewChild(SelectboxComponent) _selectbox;
+   @ViewChild(SelectboxWSearchComponent) _selectbox;
 
    scrollbarBody: PerfectScrollbarConfigInterface =  {};
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
@@ -116,6 +116,7 @@ export class SearchWidgetComponent implements OnInit {
  
   open(){
     this.loadData();
+    this._selectbox.refresh();
     this.isHiddenSearchWidget = false;
   }
  
