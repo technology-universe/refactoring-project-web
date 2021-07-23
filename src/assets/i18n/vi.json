@@ -585,6 +585,8 @@
     "popup-editor-create_title": "Thêm mới dữ liệu",
     "popup-editor-update_title": "Cập nhật dữ liệu",
     "popup-editor-multi_select_title": " dữ liệu đang được chọn",
+    "popup-editor-coordinates_lon": "Kinh độ",
+    "popup-editor-coordinates_lat": "Vĩ độ",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",

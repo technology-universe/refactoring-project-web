@@ -177,10 +177,10 @@ export class PopupDataComponent implements OnInit {
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     for (let field of layerFields){
       for (const [key, value] of Object.entries(this._basicInforData)) {
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
+        // if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
       }
       for (const [key, value] of Object.entries(this._detailInforData)) {
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
+        // if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
       }
     }
   } 

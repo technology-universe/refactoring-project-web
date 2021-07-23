@@ -250,7 +250,7 @@ export class MainComponent implements AfterViewInit {
   //#region Toggle Basemap
   toogleBasemap(type){
     this._nextBasemap = type;
-    if (this._nextBasemap === 'streets') this._map.basemap = 'streets-vector';
+    if (this._nextBasemap === 'streets') this._map.basemap = 'topo-vector';
     else this._map.basemap = 'satellite';
   }
   //#endregion
@@ -504,16 +504,29 @@ export class MainComponent implements AfterViewInit {
   }
 
   updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
-    let obj = this.dataProcessingForActionObj(data);
+    let obj = this.dataProcessingForActionObj(data) as any;
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.mapService.removeDragGraphic();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
-          // reload layer
+          //refresh popup and load layer
           this.mapImageLayers.refresh();
-          //refresh popup
-          this.getClickData({Id: featureId})
+          if (obj.shape){
+            let evt = {
+              featureId: featureId,
+              layer: this.selectedLayerToEditor,
+              geometry: this.mapService.getGeometryFromCoordinates(obj.shape.coordinates)
+            }
+            setTimeout(() => {
+              this.mapService.zoomToPoint(obj.shape, this._view.zoom);
+              this.highlightFeatureAndShowPopup(evt);
+              // this.getClickData({Id: featureId});
+            }, 1000);
+          } else {
+            this.getClickData({Id: featureId})
+          }
         } else {
           this.toast.error(result.message);
         }
@@ -553,7 +566,22 @@ export class MainComponent implements AfterViewInit {
       } else {
         obj[key] = _value.value;
       }
+      //edit coordinates/district/ward
+      if (key === "district"|| key === "shape") {
+        obj["District"] = {
+          code: _value.code
+        };
+      }
+      if ( key === "ward") {
+        obj["Ward"] = {
+          code: _value.code
+        };
+      }
+      if ( key === "shape") {
+        obj["Shape"] = _value;
+      }
     }
+
     return obj;
   }
 
