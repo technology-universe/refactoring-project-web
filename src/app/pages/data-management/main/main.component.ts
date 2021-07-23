@@ -15,6 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'app-main',
@@ -32,6 +33,10 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) _popupEditor;
   @Input() data: any;
 
+  //permission
+  _isAdmin: boolean = false;
+  _currentRole: string = "";
+  //main
   _map: any;
   _view: any;
   _layerId: string;
@@ -70,11 +75,15 @@ export class MainComponent implements AfterViewInit {
   searchSpatialResultData: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
-    private toast:ToastrService, private translate: TranslateService) {
+    private toast:ToastrService, private translate: TranslateService, private authService: AuthService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
   ngAfterViewInit(): void {
+    //check permission
+    this._isAdmin = this.authService.isAdmin();
+    this._currentRole = this.authService.getCurrentPermission();
+
     this.initMap();
     this.addAllLayersToMap();
     this._view.on("click", function(event){ 
