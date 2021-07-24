@@ -2,7 +2,7 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { LayerListService } from '../../shared/services/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
@@ -48,72 +48,21 @@ export class LayerListComponent implements OnInit {
     this.loadData();
   }
 
-  loadData() {
-    let listLayers = [
-      {
-        code: "ITPIndustrialCluster",
-        createdAt: null,
-        funcModuleCode: "FMITDA",
-        hasPerm: 1,
-        hasShape: 1,
-        iconUrl: "/assets/icon-layer/png/khu-cong-nghiep.png",
-        id: "8dd7ff73-ac71-4d37-81aa-34f9f4b23061",
-        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/1",
-        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_CLUSTER_MAP,
-        name: "Cụm công nghiệp",
-        nameEn: "Industrial Cluster",
-        shapeType: "Polygon",
-        subCode: null
-      },
-      {
-        code: "ITPIndustrialPark",
-        createdAt: null,
-        funcModuleCode: "FMITDA",
-        hasPerm: 1,
-        hasShape: 1,
-        iconUrl: "/assets/icon-layer/png/cum-cong-nghiep.png",
-        id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
-        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/0",
-        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
-        name: "Khu công nghiệp",
-        nameEn: "Industrial Park",
-        shapeType: "Polygon",
-        subCode: null
-      },
-      {
-        code: "ITPMarket",
-        createdAt: null,
-        funcModuleCode: "FMITDA",
-        hasPerm: 1,
-        hasShape: 1,
-        iconUrl: "/assets/icon-layer/png/cho.png",
-        id: "5cbc5138-40ee-4432-ada4-08d92f05ec5a",
-        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/2",
-        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
-        name: "Chợ",
-        nameEn: "Market",
-        shapeType: "Point",
-        subCode: null
-      },
-      {
-        code: "ITPMall",
-        createdAt: null,
-        funcModuleCode: "FMITDA",
-        hasPerm: 1,
-        hasShape: 1,
-        iconUrl: "/assets/icon-layer/png/trung-tam-th%C6%B0%C6%A1ng-mai.png",
-        id: "f08b97f4-e6f4-41ab-ad9f-08d92f05ec5a",
-        layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers/FeatureServer/3",
-        //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
-        name: "Trung tâm thương mại",
-        nameEn: "Shopping mall",
-        shapeType: "Point",
-        subCode: null
-      }
-    ]
-
-    this.listLayers = listLayers as LayerListModel[];
-
+  loadData(){
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   open() {
