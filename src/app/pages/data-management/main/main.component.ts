@@ -363,12 +363,17 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event){
-    let shape = $event.shape.value as ShapeModel;
-    if (shape.type === "Point"){
-      this.mapService.zoomToPoint(shape, 17);
-    } else if (shape.type === "Polygon") {
-      this.mapService.zoomToPolygon(shape, 15);
+    if ($event.shape) {
+      let shape = $event.shape.value as ShapeModel;
+      if (shape.type === "Point"){
+        this.mapService.zoomToPoint(shape, 17);
+      } else if (shape.type === "Polygon") {
+        this.mapService.zoomToPolygon(shape, 15);
+      }
+    } else {
+      this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
+    
   }
   //#endregion
 

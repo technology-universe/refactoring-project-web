@@ -977,5 +977,19 @@ export class MapService {
 
       return this.http.get(url, {headers: headers, responseType: 'blob'});
     }
+
+    public getSearchSpatialData(ids: string[], layerData: LayerEditorModel) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+
+      let data = {
+        ids: ids,
+        objClass: layerData
+      }
+      const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+      return this.http.post(url, data, {headers: headers});
+    }
   //#endregion
 }

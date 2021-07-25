@@ -39,11 +39,11 @@ export const MapDefaultConfig = {
         basemapId: BasemapId.topoVector,
         widgets: {
             basemapToggle: {
-                position: WidgetPosition.topLeft,
+                position: WidgetPosition.topRight,
                 nextBasemap: BasemapId.satellite,
             },
             zoom: {
-                position: WidgetPosition.topRight,
+                position: WidgetPosition.topLeft,
             },
             scaleBar: {
                 position: WidgetPosition.bottomRight,
