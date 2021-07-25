@@ -1,0 +1,1487 @@
+{
+    "code": 0,
+    "message": "Thành công",
+    "data": {
+        "modelCode": "PARENT",
+        "statistical": [
+            {
+                "type": "Proj4112",
+                "code": "PL1",
+                "value": "Giữ nguyên hiện trạng",
+                "sum": 0
+            },
+            {
+                "type": "Proj4112",
+                "code": "PL3",
+                "value": "Cần cải tạo, nâng cấp",
+                "sum": 0
+            },
+            {
+                "type": "Proj4112",
+                "code": "PL2",
+                "value": "Chưa đảm bảo đủ điều kiện, mất an toàn",
+                "sum": 0
+            }
+        ],
+        "list": [
+            {
+                "code": "81300091103",
+                "name": "Út Tuyền",
+                "abbrName": null,
+                "address": "698 CMT8, khu 6, Hiệp Thành, Thủ Dầu Một;",
+                "ward": {
+                    "code": "25831",
+                    "name": "Xã Hưng Hòa",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "5e381a38-de7c-4326-ac4f-0f56cc323e9f",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": null,
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": null,
+                "certIssuedDate": "2021-03-24",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": null,
+                "appraisalFPFF": null,
+                "eligibleFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "trafficConnect": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": null,
+                "tankCapacity": null,
+                "gasolineCapacity": null,
+                "oilCapacity": null,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": null,
+                "hasIncidentRespEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": null,
+                "eqptStatus": {
+                    "code": "UNTESTED",
+                    "name": "Chưa kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "30f655c1-8d6a-4973-92ce-cd2bb000ea99",
+                    "createdAt": null
+                },
+                "safeDistance": null,
+                "safeDistanceList": null,
+                "safeDoc": null,
+                "proj4112": null,
+                "id": "629b8485-20b8-4b02-e6e8-08d9372a27f8",
+                "objectId": 12,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        603104.2183999997,
+                        1241012.3113000002
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:27",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:27",
+                "createdAt": "2021-06-24 23:07:27"
+            },
+            {
+                "code": "81300091093",
+                "name": "Trường An Lộc",
+                "abbrName": "TAL",
+                "address": "105 Quốc lộ 13, tổ 4, ấp Đồng Sổ, xã Lai Uyên, huyện Bàu Bàng",
+                "ward": {
+                    "code": "25822",
+                    "name": "Thị trấn Lai Uyên",
+                    "nameEn": null,
+                    "level": "Thị trấn",
+                    "district": null,
+                    "id": "3370e261-b687-45c4-bcee-2ebf6c788d04",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": null,
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "CERT",
+                    "name": "Đã được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "175f7152-d358-4544-bb8a-228eb33656ab",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": "Cơ quan cấp giấy chứng nhận 01",
+                "certIssuedDate": "2021-03-22",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": "Xây dựng",
+                "area": null,
+                "constructPolicyDoc": "lsfoiwr",
+                "buildingPermits": "Pẻmlsof",
+                "asBuilt": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "eligibleFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "trafficConnect": null,
+                "enviProtectDoc": "http://qoeiqprotect.vn/doc1.docx",
+                "numOfTanks": 4,
+                "tankCapacity": 18203.54,
+                "gasolineCapacity": 88173.98,
+                "oilCapacity": 139903.82,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": "Nhà cung cấp 01",
+                "hasStoreRecoverSellEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "TESTED",
+                    "name": "Đã kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "32847eaa-cd79-48c0-9e18-d05a892479fd",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "STD",
+                    "name": "Đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "65e7668f-3681-4929-82bb-58ef077c534c",
+                    "createdAt": null
+                },
+                "safeDistanceList": "điều kiện về khoảng cách an toàn 1",
+                "safeDoc": "https://safedoc.vn/sfdc.xlsx",
+                "proj4112": {
+                    "code": "PL1",
+                    "name": "Giữ nguyên hiện trạng",
+                    "objClass": "Proj4112",
+                    "id": "9c6987b1-d9db-42b6-8940-ec549faf282e",
+                    "createdAt": null
+                },
+                "id": "de0d1829-5ebf-408f-e6de-08d9372a27f8",
+                "objectId": 2,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        595174.0668000001,
+                        1248826.8398000002
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:25",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:25",
+                "createdAt": "2021-06-24 23:07:25"
+            },
+            {
+                "code": "81300091100",
+                "name": "Công Bình",
+                "abbrName": null,
+                "address": " Quốc lộ 13, ấp Cây Sắn,  xã Lai Uyên, huyện Bàu Bàng, tỉnh Bình Dương;",
+                "ward": {
+                    "code": "25822",
+                    "name": "Thị trấn Lai Uyên",
+                    "nameEn": null,
+                    "level": "Thị trấn",
+                    "district": null,
+                    "id": "3370e261-b687-45c4-bcee-2ebf6c788d04",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": null,
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": "Cơ quan cấp giấy chứng nhận 02",
+                "certIssuedDate": "2021-03-23",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "eligibleFPFF": null,
+                "trafficConnect": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": 33,
+                "tankCapacity": 68812.65,
+                "gasolineCapacity": 29894.09,
+                "oilCapacity": 347009.36,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "TESTED",
+                    "name": "Đã kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "32847eaa-cd79-48c0-9e18-d05a892479fd",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "STD",
+                    "name": "Đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "65e7668f-3681-4929-82bb-58ef077c534c",
+                    "createdAt": null
+                },
+                "safeDistanceList": null,
+                "safeDoc": "http://safedoc.vn/sd.docx",
+                "proj4112": {
+                    "code": "PL1",
+                    "name": "Giữ nguyên hiện trạng",
+                    "objClass": "Proj4112",
+                    "id": "9c6987b1-d9db-42b6-8940-ec549faf282e",
+                    "createdAt": null
+                },
+                "id": "111b3418-873d-44da-e6e5-08d9372a27f8",
+                "objectId": 9,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        595681.8218,
+                        1249930.3794
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:26",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:26",
+                "createdAt": "2021-06-24 23:07:26"
+            },
+            {
+                "code": "81300091096",
+                "name": "Petrolimex - CH 13 (Lai Khê)",
+                "abbrName": "PTCH13",
+                "address": "Số 8 CMT8, P. Phú Thọ, Thủ Dầu Một ;",
+                "ward": {
+                    "code": "25846",
+                    "name": "Phường Thới Hòa",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "e34f062d-3716-40a7-9309-3ed748fd4a74",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "721",
+                    "name": "Bến Cát",
+                    "nameEn": "Ben Cat",
+                    "level": null,
+                    "province": null,
+                    "id": "a2aa86a2-956f-49ac-a7c6-8c8ab3be1f9d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": "0988331030",
+                "email": "bf123@gmail.com",
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": "0084819832",
+                "certAuthority": "Cơ quan cấp giấy chứng nhận 02",
+                "certIssuedDate": "2021-03-22",
+                "certExpDate": "2021-10-01",
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": "alfwjr2roiw",
+                "buildingPermits": null,
+                "asBuilt": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "eligibleFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "trafficConnect": null,
+                "enviProtectDoc": "http://qoeiqprotect.vn/doc3.docx",
+                "numOfTanks": 25,
+                "tankCapacity": 45680.09,
+                "gasolineCapacity": 88173.98,
+                "oilCapacity": 19398.909,
+                "consumpPetrol": 99.36,
+                "consumpGasoline": 103.365,
+                "consumpOil": 88.23,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "UNTESTED",
+                    "name": "Chưa kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "30f655c1-8d6a-4973-92ce-cd2bb000ea99",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "NOT_STD",
+                    "name": "Không đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "9ce12677-515b-46a8-9720-f35b25ff5507",
+                    "createdAt": null
+                },
+                "safeDistanceList": "điều kiện về khoảng cách an toàn 1",
+                "safeDoc": null,
+                "proj4112": {
+                    "code": "PL1",
+                    "name": "Giữ nguyên hiện trạng",
+                    "objClass": "Proj4112",
+                    "id": "9c6987b1-d9db-42b6-8940-ec549faf282e",
+                    "createdAt": null
+                },
+                "id": "f699fdcd-eee2-4629-e6e1-08d9372a27f8",
+                "objectId": 5,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        593954.9084999999,
+                        1227293.6380000003
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:26",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:26",
+                "createdAt": "2021-06-24 23:07:26"
+            },
+            {
+                "code": "81300091101",
+                "name": "CN Phú Sang",
+                "abbrName": null,
+                "address": "145 Huỳnh Văn Cù, phường Phú Cường;",
+                "ward": {
+                    "code": "25825",
+                    "name": "Xã Tân Hưng",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "70bd5acb-31e3-43bf-a8f5-450c5633a8c0",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": null,
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "CERT",
+                    "name": "Đã được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "175f7152-d358-4544-bb8a-228eb33656ab",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": null,
+                "certIssuedDate": "2021-03-24",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": null,
+                "appraisalFPFF": null,
+                "eligibleFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "trafficConnect": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": null,
+                "tankCapacity": null,
+                "gasolineCapacity": null,
+                "oilCapacity": null,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": null,
+                "hasIncidentRespEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "UNTESTED",
+                    "name": "Chưa kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "30f655c1-8d6a-4973-92ce-cd2bb000ea99",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "NOT_STD",
+                    "name": "Không đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "9ce12677-515b-46a8-9720-f35b25ff5507",
+                    "createdAt": null
+                },
+                "safeDistanceList": null,
+                "safeDoc": null,
+                "proj4112": {
+                    "code": "PL2",
+                    "name": "Chưa đảm bảo đủ điều kiện, mất an toàn",
+                    "objClass": "Proj4112",
+                    "id": "c5fa1e26-3f89-474e-addb-5a58c3e284d2",
+                    "createdAt": null
+                },
+                "id": "15e89537-7694-42af-e6e6-08d9372a27f8",
+                "objectId": 10,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        599061.8805999998,
+                        1244547.4207000006
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:27",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:27",
+                "createdAt": "2021-06-24 23:07:27"
+            },
+            {
+                "code": "81300091094",
+                "name": "Kim Hương",
+                "abbrName": "KH",
+                "address": "Cụm công nghiệp Tân Bình, Phường Tân Bình",
+                "ward": {
+                    "code": "25828",
+                    "name": "Xã Long Nguyên",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "9e765755-48f6-4d7a-9521-75e83f95ac83",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": null,
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": "Cơ quan cấp giấy chứng nhận 02",
+                "certIssuedDate": "2021-03-23",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": "Nhà ở",
+                "area": null,
+                "constructPolicyDoc": "laoroiwor.,am",
+                "buildingPermits": "alfkasoiwr",
+                "asBuilt": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "eligibleFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "trafficConnect": null,
+                "enviProtectDoc": "http://qoeiqprotect.vn/doc1.docx",
+                "numOfTanks": 5,
+                "tankCapacity": 28787.16,
+                "gasolineCapacity": 288919.28,
+                "oilCapacity": 138794.87,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": "Nhà cung cấp 02",
+                "hasStoreRecoverSellEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "UNTESTED",
+                    "name": "Chưa kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "30f655c1-8d6a-4973-92ce-cd2bb000ea99",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "NOT_STD",
+                    "name": "Không đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "9ce12677-515b-46a8-9720-f35b25ff5507",
+                    "createdAt": null
+                },
+                "safeDistanceList": "điều kiện về khoảng cách an toàn 2",
+                "safeDoc": "http://safedoc.vn/sd.docx",
+                "proj4112": {
+                    "code": "PL2",
+                    "name": "Chưa đảm bảo đủ điều kiện, mất an toàn",
+                    "objClass": "Proj4112",
+                    "id": "c5fa1e26-3f89-474e-addb-5a58c3e284d2",
+                    "createdAt": null
+                },
+                "id": "6130c132-7bd0-4950-e6df-08d9372a27f8",
+                "objectId": 3,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        587285.8296999997,
+                        1240300.9554999992
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:25",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:25",
+                "createdAt": "2021-06-24 23:07:25"
+            },
+            {
+                "code": "81300091098",
+                "name": "Ngọc Hùng",
+                "abbrName": null,
+                "address": "Thửa đất số 1054, tờ bản đồ số 43, xã Long Nguyên, huyện Bàu Bàng, tỉnh Bình Dương",
+                "ward": {
+                    "code": "25828",
+                    "name": "Xã Long Nguyên",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "9e765755-48f6-4d7a-9521-75e83f95ac83",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": "0988331032",
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": "1389819833",
+                "certAuthority": null,
+                "certIssuedDate": "2021-03-24",
+                "certExpDate": "2021-04-13",
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "eligibleFPFF": null,
+                "trafficConnect": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": 32,
+                "tankCapacity": 8719.78,
+                "gasolineCapacity": 734878.67,
+                "oilCapacity": 498692.123,
+                "consumpPetrol": 33.26,
+                "consumpGasoline": 77.98,
+                "consumpOil": 97.97,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": null,
+                "eqptStatus": {
+                    "code": "UNTESTED",
+                    "name": "Chưa kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "30f655c1-8d6a-4973-92ce-cd2bb000ea99",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "STD",
+                    "name": "Đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "65e7668f-3681-4929-82bb-58ef077c534c",
+                    "createdAt": null
+                },
+                "safeDistanceList": "điều kiện về khoảng cách an toàn 3",
+                "safeDoc": "https://safedoc.vn/sfdc.xlsx",
+                "proj4112": {
+                    "code": "PL3",
+                    "name": "Cần cải tạo, nâng cấp",
+                    "objClass": "Proj4112",
+                    "id": "1b995616-12bf-4414-95fa-db70705b8ba3",
+                    "createdAt": null
+                },
+                "id": "3458bcd0-0af4-43d7-e6e3-08d9372a27f8",
+                "objectId": 7,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        588504.9845000003,
+                        1238356.1582999993
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:26",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:26",
+                "createdAt": "2021-06-24 23:07:26"
+            },
+            {
+                "code": "TEST",
+                "name": "001 Test 13",
+                "abbrName": "T",
+                "address": "449 Yersin, P. Phú Cường, TP Thủ Dầu Một, Bình Dương Test",
+                "ward": {
+                    "code": "25744",
+                    "name": "Phường Phú Lợi",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "db9e7bbb-3dc7-4759-9322-8f3c317511cd",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "718",
+                    "name": "Thủ Dầu Một",
+                    "nameEn": "Thu Dau Mot",
+                    "level": null,
+                    "province": null,
+                    "id": "7dbf5d42-cf05-4b7e-b1d8-eb8f18cc8745",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": "0987987987",
+                "email": "ttn@gmail.com",
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": "1039803492",
+                "certAuthority": "Cơ quan ban hành GCN 1",
+                "certIssuedDate": "2021-01-15",
+                "certExpDate": "2021-12-15",
+                "inforCLUR": null,
+                "usingLandPurpose": "Thổ cư",
+                "area": null,
+                "constructPolicyDoc": "cstr.policy.doc",
+                "buildingPermits": "Giấy phép xây dựng 01",
+                "asBuilt": null,
+                "appraisalFPFF": null,
+                "eligibleFPFF": null,
+                "trafficConnect": null,
+                "enviProtectDoc": null,
+                "numOfTanks": 63,
+                "tankCapacity": 1210.6,
+                "gasolineCapacity": null,
+                "oilCapacity": null,
+                "consumpPetrol": 7.84,
+                "consumpGasoline": 9.81,
+                "consumpOil": 6.32,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": null,
+                "hasIncidentRespEqpt": null,
+                "hasLightningProtectEqpt": null,
+                "eqptStatus": null,
+                "safeDistance": null,
+                "safeDistanceList": "lsafoioijwr",
+                "safeDoc": "https://safedoc.vn/sfdc.xlsx",
+                "proj4112": null,
+                "id": "0bab2ed1-e87b-4e4a-e6dd-08d9372a27f8",
+                "objectId": 1,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        601041.0311000003,
+                        1215055.5201999992
+                    ]
+                },
+                "updatedAt": "2021-07-22 10:04:13",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:24",
+                "createdAt": "2021-06-24 23:07:24"
+            },
+            {
+                "code": "81300091099",
+                "name": "Anh Ngọc",
+                "abbrName": null,
+                "address": "211 ô 10 ấp 2 xã Tân Hưng;",
+                "ward": {
+                    "code": "25840",
+                    "name": "Xã An Điền",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "0a900d8e-a001-43a6-930d-e6281c42a1ee",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "721",
+                    "name": "Bến Cát",
+                    "nameEn": "Ben Cat",
+                    "level": null,
+                    "province": null,
+                    "id": "a2aa86a2-956f-49ac-a7c6-8c8ab3be1f9d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": "0988331033",
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "CERT",
+                    "name": "Đã được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "175f7152-d358-4544-bb8a-228eb33656ab",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": "Cơ quan cấp giấy chứng nhận 01",
+                "certIssuedDate": "2021-03-22",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "eligibleFPFF": null,
+                "trafficConnect": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": 12,
+                "tankCapacity": 71119.9,
+                "gasolineCapacity": 18706.63,
+                "oilCapacity": 568394.54,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "UNTESTED",
+                    "name": "Chưa kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "30f655c1-8d6a-4973-92ce-cd2bb000ea99",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "NOT_STD",
+                    "name": "Không đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "9ce12677-515b-46a8-9720-f35b25ff5507",
+                    "createdAt": null
+                },
+                "safeDistanceList": null,
+                "safeDoc": "http://safedoc.vn/sd.docx",
+                "proj4112": null,
+                "id": "922a7436-ff95-4b8a-e6e4-08d9372a27f8",
+                "objectId": 8,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        590609.6645,
+                        1228526.9737
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:26",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:26",
+                "createdAt": "2021-06-24 23:07:26"
+            },
+            {
+                "code": "81300091097",
+                "name": "Hạnh Phúc (Bàu Bàng)",
+                "abbrName": null,
+                "address": "Số 698 Cách Mạng Tháng Tám, Khu 6, Phường Hiệp Thành, Thành phố Thủ Dầu Một,  tỉnh Bình Dương",
+                "ward": {
+                    "code": "25741",
+                    "name": "Phường Hiệp Thành",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "6992624a-f444-4a5d-90e4-feab4564a958",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "718",
+                    "name": "Thủ Dầu Một",
+                    "nameEn": "Thu Dau Mot",
+                    "level": null,
+                    "province": null,
+                    "id": "7dbf5d42-cf05-4b7e-b1d8-eb8f18cc8745",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": "0988331031",
+                "email": "bb154@gmail.com",
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "CERT",
+                    "name": "Đã được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "175f7152-d358-4544-bb8a-228eb33656ab",
+                    "createdAt": null
+                },
+                "certNumber": "7898982438",
+                "certAuthority": null,
+                "certIssuedDate": "2021-03-23",
+                "certExpDate": "2021-05-03",
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "eligibleFPFF": null,
+                "trafficConnect": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": 34,
+                "tankCapacity": 71833.45,
+                "gasolineCapacity": 288919.28,
+                "oilCapacity": 34598.74,
+                "consumpPetrol": 100.23,
+                "consumpGasoline": 26.872,
+                "consumpOil": 103.78,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": null,
+                "eqptStatus": {
+                    "code": "TESTED",
+                    "name": "Đã kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "32847eaa-cd79-48c0-9e18-d05a892479fd",
+                    "createdAt": null
+                },
+                "safeDistance": null,
+                "safeDistanceList": "điều kiện về khoảng cách an toàn 2",
+                "safeDoc": "http://safedoc.vn/sd.docx",
+                "proj4112": {
+                    "code": "PL2",
+                    "name": "Chưa đảm bảo đủ điều kiện, mất an toàn",
+                    "objClass": "Proj4112",
+                    "id": "c5fa1e26-3f89-474e-addb-5a58c3e284d2",
+                    "createdAt": null
+                },
+                "id": "2e2c8383-058b-42cd-e6e2-08d9372a27f8",
+                "objectId": 6,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        599092.8184000002,
+                        1216267.8772999998
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:26",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:26",
+                "createdAt": "2021-06-24 23:07:26"
+            },
+            {
+                "code": "81300091095",
+                "name": "Petrolimex - CH 15 (Trừ Văn Thố)",
+                "abbrName": "PTCH15",
+                "address": "Đường ĐT750, xã Trừ Văn Thố, huyện Bàu Bàng, tỉnh Bình Dương",
+                "ward": {
+                    "code": "25816",
+                    "name": "Xã Trừ Văn Thố",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "a6c0b103-571a-40e4-b930-ffb533eb24fd",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": "0988331029",
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "CERT",
+                    "name": "Đã được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "175f7152-d358-4544-bb8a-228eb33656ab",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": "Cơ quan cấp giấy chứng nhận 01",
+                "certIssuedDate": "2021-03-24",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": "Trồng trọt",
+                "area": null,
+                "constructPolicyDoc": "àoiwr",
+                "buildingPermits": null,
+                "asBuilt": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "appraisalFPFF": {
+                    "code": "IMPL",
+                    "name": "Đã thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "cc4ab445-97aa-4d0e-ac10-8a1b958e8c74",
+                    "createdAt": null
+                },
+                "eligibleFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "trafficConnect": null,
+                "enviProtectDoc": "http://qoeiqprotect.vn/doc2.docx",
+                "numOfTanks": 10,
+                "tankCapacity": 17633.11,
+                "gasolineCapacity": 734878.67,
+                "oilCapacity": 123789.264,
+                "consumpPetrol": 9.81,
+                "consumpGasoline": 6.32,
+                "consumpOil": 7.84,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasIncidentRespEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "TESTED",
+                    "name": "Đã kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "32847eaa-cd79-48c0-9e18-d05a892479fd",
+                    "createdAt": null
+                },
+                "safeDistance": {
+                    "code": "STD",
+                    "name": "Đảm bảo theo quy chuẩn",
+                    "objClass": "StdOrNot",
+                    "id": "65e7668f-3681-4929-82bb-58ef077c534c",
+                    "createdAt": null
+                },
+                "safeDistanceList": "điều kiện về khoảng cách an toàn 3",
+                "safeDoc": "http://safedoc.vn/sd.docx",
+                "proj4112": {
+                    "code": "PL3",
+                    "name": "Cần cải tạo, nâng cấp",
+                    "objClass": "Proj4112",
+                    "id": "1b995616-12bf-4414-95fa-db70705b8ba3",
+                    "createdAt": null
+                },
+                "id": "b666864b-759b-452f-e6e0-08d9372a27f8",
+                "objectId": 4,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        595992.7078,
+                        1255030.2333000004
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:25",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:25",
+                "createdAt": "2021-06-24 23:07:25"
+            },
+            {
+                "code": "81300091102",
+                "name": "CN số 1 (Ngọc Hương)",
+                "abbrName": null,
+                "address": "Số 14 ĐT 750, tổ 6, ấp 3, xã Trừ Văn Thố, huyện Bàu Bàng, tỉnh Bình Dương",
+                "ward": {
+                    "code": "25816",
+                    "name": "Xã Trừ Văn Thố",
+                    "nameEn": null,
+                    "level": "Xã",
+                    "district": null,
+                    "id": "a6c0b103-571a-40e4-b930-ffb533eb24fd",
+                    "createdAt": null
+                },
+                "district": {
+                    "code": "719",
+                    "name": "Bàu Bàng",
+                    "nameEn": "Bau Bang",
+                    "level": null,
+                    "province": null,
+                    "id": "b064969b-c8c8-497f-a5d3-c4ee58c5e04d",
+                    "createdAt": null
+                },
+                "legalRep": null,
+                "phoneNumber": null,
+                "email": null,
+                "economicSectors": [],
+                "certStatus": {
+                    "code": "NOT_CERT",
+                    "name": "Chưa được cấp GCN đủ điều kiện",
+                    "objClass": "CertOrNot",
+                    "id": "aac8c1a4-bd6a-46a1-ac10-353d9521f4db",
+                    "createdAt": null
+                },
+                "certNumber": null,
+                "certAuthority": null,
+                "certIssuedDate": "2021-03-24",
+                "certExpDate": null,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "area": null,
+                "constructPolicyDoc": null,
+                "buildingPermits": null,
+                "asBuilt": null,
+                "appraisalFPFF": null,
+                "eligibleFPFF": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "trafficConnect": {
+                    "code": "NOT_IMPL",
+                    "name": "Chưa thực hiện",
+                    "objClass": "ImplOrNot",
+                    "id": "6716fc5c-a7e8-4b54-80bc-5aecaaf6c55e",
+                    "createdAt": null
+                },
+                "enviProtectDoc": null,
+                "numOfTanks": null,
+                "tankCapacity": null,
+                "gasolineCapacity": null,
+                "oilCapacity": null,
+                "consumpPetrol": null,
+                "consumpGasoline": null,
+                "consumpOil": null,
+                "level": null,
+                "supplier": null,
+                "hasStoreRecoverSellEqpt": null,
+                "hasIncidentRespEqpt": {
+                    "code": "NO",
+                    "name": "Không",
+                    "objClass": "YesOrNo",
+                    "id": "03db4547-0c20-428a-9207-be3f25e14d49",
+                    "createdAt": null
+                },
+                "hasLightningProtectEqpt": {
+                    "code": "YES",
+                    "name": "Có",
+                    "objClass": "YesOrNo",
+                    "id": "0a811b72-5f9c-4879-8a00-9e476cd79cdf",
+                    "createdAt": null
+                },
+                "eqptStatus": {
+                    "code": "TESTED",
+                    "name": "Đã kiểm định",
+                    "objClass": "TestedOrUn",
+                    "id": "32847eaa-cd79-48c0-9e18-d05a892479fd",
+                    "createdAt": null
+                },
+                "safeDistance": null,
+                "safeDistanceList": null,
+                "safeDoc": "http://safedoc.vn/sd.docx",
+                "proj4112": {
+                    "code": "PL3",
+                    "name": "Cần cải tạo, nâng cấp",
+                    "objClass": "Proj4112",
+                    "id": "1b995616-12bf-4414-95fa-db70705b8ba3",
+                    "createdAt": null
+                },
+                "id": "a5d04ae4-ba7b-4d03-e6e7-08d9372a27f8",
+                "objectId": 11,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        593984.6856000004,
+                        1255105.227
+                    ]
+                },
+                "updatedAt": "2021-06-24 23:07:27",
+                "status": 1,
+                "statusUpdAt": "2021-06-24 23:07:27",
+                "createdAt": "2021-06-24 23:07:27"
+            }
+        ]
+    }
+}
