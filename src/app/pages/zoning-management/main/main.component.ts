@@ -377,6 +377,7 @@ export class MainComponent implements AfterViewInit {
 
   closeEditorWidget() {
     this.isShowEditorWidget = false;
+    this.mapService.resetDraw();
   }
 
   closePopupEditor($event) {
@@ -464,6 +465,9 @@ export class MainComponent implements AfterViewInit {
         this.selectedFeatureLayerToEditor.refresh();
         //this.mapService.removeDrawObj();
         this._editorWidget.refreshAdd();
+        
+        this.isShowEditorWidget = false;
+        this.mapService.resetDraw();
       }).catch((error) => {
         this.toast.error(error.statusText);
       })
