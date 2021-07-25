@@ -19,6 +19,9 @@ export const Constant = {
     STATISTIC_GET_LIST: "statistic",
     STATISTIC_GET_LIST_DATA: "statistic/data",
     STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
+    STATISTIC_GET_CREATEREPORT: 'CreateReport',
+
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',

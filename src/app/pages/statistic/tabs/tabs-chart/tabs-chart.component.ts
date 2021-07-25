@@ -6,8 +6,11 @@ import { jsPDF } from 'jspdf';
 import { Label } from 'ng2-charts';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
-import { dataexample, dataTable } from '../../shared/sharemodles/models';
+import { dataexample, dataexample1, dataExample2, dataExample3, dataTable } from '../../shared/sharemodles/models';
 import * as fs from 'file-saver';
+import * as Chart from 'chart.js';
+
+
 
 @Component({
   selector: 'stats-tabs-chart',
@@ -21,7 +24,9 @@ export class TabsChartComponent implements OnInit {
   dataTable = [];
   allDataTable = [];
 
-  dataExample: dataTable = dataexample;
+  // chart: any;
+
+  // dataExample = dataExample3;
 
   public barChartOptions: ChartOptions = {
     scales: {
@@ -94,10 +99,14 @@ export class TabsChartComponent implements OnInit {
   ngOnInit(): void {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
-        // bug
-        this.dataCallApi = res;
-        this.dataTable = this.dataExample.dataChart;
-        this.loadData(this.dataTable);
+
+        // this.chart.detroy();
+        if (res.data.modelCode == 'MODELPARENT') {
+          this.dataTable = res.data.statistical;
+          this.loadData(this.dataTable);
+          // this.chart.update();
+        }
+
       }
 
     })
@@ -106,13 +115,23 @@ export class TabsChartComponent implements OnInit {
     this.barChartData[0].data = [];
     this.barChartLabels = [];
     for (let i = 0; i < data.length; i++) {
-      this.barChartData[0].data.push(data[i].countRecord);
-      this.barChartLabels.push(data[i].name)
+      this.barChartData[0].data.push(data[i].sum);
+      this.barChartLabels.push(data[i].value)
     }
     this.titleChart = this.dataCallApi.name;
-
+    // this.chart = new Chart('barChart', {
+    //   type: this.barChartType,
+    //   data: {
+    //     labels: this.barChartLabels,
+    //     datasets: [{
+    //       data: this.barChartData[0].data
+    //     }]
+    //   },
+    //   options: this.barChartOptions        
+    // })
 
   }
+
   SavePDF() {
     jsPdfTable.openSanFont();
     const doc = new jsPDF();

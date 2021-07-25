@@ -12,6 +12,7 @@ import autoTable from 'jspdf-autotable';
 import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { dataCreateApi } from '../sharemodles/models';
 
 @Injectable()
 export class ReportService {
@@ -26,6 +27,8 @@ export class ReportService {
     private statistic = new BehaviorSubject<any>('');
     statisticOb = this.statistic.asObservable();
 
+
+    
     token: string;
 
     constructor(private http: HttpClient,
@@ -45,7 +48,8 @@ export class ReportService {
     }
 
     systemApiUrl = environment.SYSTEM_API_URL;
-
+    mainApiUrl = environment.MAIN_API_URL;
+    reportAPI = environment.REPORT_API_URL;
 
 
 
@@ -58,6 +62,25 @@ export class ReportService {
 
         const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
         return this.http.get(url, { headers: headers });
+    }
+    getListCriterion(searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_CRITERION).replace("{code}", searchKey);
+        console.log(url)
+        return this.http.get(url, { headers: headers });
+    }
+    createReportCtrol(data:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_CREATEREPORT);
+        return this.http.post(url, data, { headers: headers });
     }
 
     getListStatistic() {

@@ -22,15 +22,14 @@
                             <h5>{{"statistic-data" | translate }}</h5>
                             <select class="form-control custom-select mb-3" (change)="onChangeLayer($event)">
                                 <option class="title" value="">{{'statistic-select-layer' | translate}}</option>
-                                <option *ngFor="let item of layer" value="{{item.name}}">{{item.name}}</option>
+                                <option *ngFor="let item of layer" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
                         <div class="ml-2">
                             <h5>{{"statistic-criterion" | translate }}</h5>
                             <select class="form-control custom-select mb-3" [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)">
                                 <option class="title" value="">{{'statistic-select-criterion' | translate}}</option>
-                                <option value="M">{{'user-gender_m' | translate}}</option>
-                                <option value="F">{{'user-gender_f' | translate}}</option>
+                                <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.code}}</option>
                             </select>
                         </div>
                         <!-- Range -->
@@ -40,7 +39,7 @@
                             <div class="mb-3 p-2">
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
                                 <select class="form-control custom-select" (change)="onChangeRangeByTime($event)" ([ngModel])="statisticByTimeId">
-                                    <option class="title" value="">{{'statistic-range_by_time-selectbox_title' | translate}}</option>
+                                    <option class="title" value="null">{{'statistic-range_by_time-selectbox_title' | translate}}</option>
                                     <option value="d2d">{{'statistic-range_by_time-d2d' | translate}}</option>
                                     <option value="month">{{'statistic-range_by_time-month' | translate}}</option>
                                     <option value="quarter">{{'statistic-range_by_time-quarter' | translate}}</option>
@@ -70,44 +69,46 @@
                                  <!-- monnth -->
                                 <div class="row" *ngIf="statisticByTimeId === 'month'">
                                     <div class="col-md-6 col-12 pr-1">
-                                        <label for="select-month-month">{{'statistic-range_by_time-month_name' | translate}}</label>
-                                        <select class="form-control custom-select" (change)="onChangeMonth($event)" id="select-month-month">
-                                            <option class="title" value="">{{'statistic-range_by_time-month_selectbox_title' | translate}}</option>
-                                            <option *ngFor="let month of monthsOfYear" value="{{month.id}}">{{'statistic-range_by_time-month_name' | translate}} {{month.value}}</option>
+                                        <label for="select-month-year">{{'statistic-range_by_time-year_name' | translate}}</label>
+                                        <select class="form-control custom-select" (change)="onChangeYear($event)" id="select-month-year">
+                                            <option class="title" value="null">{{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
+                                            <option *ngFor="let item of years" value="{{item}}">{{'statistic-range_by_time-year_name' | translate}} {{item}}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6 col-12 pl-1">
-                                        <label for="select-month-year">{{'statistic-range_by_time-year_name' | translate}}</label>
-                                        <select class="form-control custom-select" (change)="onChangeYear($event)" id="select-month-year">
-                                            <option class="title" value="">{{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
-                                            <option value="2021">{{'statistic-range_by_time-year_name' | translate}} 2021</option>
+                                        <label for="select-month-month">{{'statistic-range_by_time-month_name' | translate}}</label>
+                                        <select class="form-control custom-select" (change)="onChangeMonth($event)" id="select-month-month">
+                                            <option class="title" value="null">{{'statistic-range_by_time-month_selectbox_title' | translate}}</option>
+                                            <option *ngFor="let month of monthsOfYear" value="{{month}}">{{'statistic-range_by_time-month_name' | translate}} {{month}}</option>
                                         </select>
                                     </div>
+
                                 </div>
                                 <!-- quarter -->
                                 <div class="row" *ngIf="statisticByTimeId === 'quarter'">
                                     <div class="col-md-6 col-12 pr-1">
-                                        <label for="select-quarter-quarter">{{'statistic-range_by_time-quarter_name' | translate}}</label>
-                                        <select class="form-control custom-select" (change)="onChangeQuarter($event)" id="select-quarter-quarter">
-                                            <option class="title" value="">{{'statistic-range_by_time-quarter_selectbox_title' | translate}}</option>
-                                            <option *ngFor="let quarter of quartersOfYear" value="{{quarter.id}}">{{'statistic-range_by_time-quarter_name' | translate}} {{quarter.value}}</option>
+                                        <label for="select-quarter-year">{{'statistic-range_by_time-year_name' | translate}}</label>
+                                        <select class="form-control custom-select" (change)="onChangeYear($event)" id="select-quarter-year">
+                                            <option class="title" value="null">{{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
+                                            <option *ngFor="let item of years" value="{{item}}">{{'statistic-range_by_time-year_name' | translate}} {{item}}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6 col-12 pl-1">
-                                        <label for="select-quarter-year">{{'statistic-range_by_time-year_name' | translate}}</label>
-                                        <select class="form-control custom-select" (change)="onChangeYear($event)" id="select-quarter-year">
-                                            <option class="title" value="">{{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
-                                            <option value="2021">{{'statistic-range_by_time-year_name' | translate}} 2021</option>
+                                        <label for="select-quarter-quarter">{{'statistic-range_by_time-quarter_name' | translate}}</label>
+                                        <select class="form-control custom-select" (change)="onChangeQuarter($event)" id="select-quarter-quarter">
+                                            <option class="title" value="null">{{'statistic-range_by_time-quarter_selectbox_title' | translate}}</option>
+                                            <option *ngFor="let quarter of quartersOfYear" value="{{quarter.id}}">{{'statistic-range_by_time-quarter_name' | translate}} {{quarter.value}}</option>
                                         </select>
                                     </div>
+
                                 </div>
                                 <!-- year -->
                                 <div class="row" *ngIf="statisticByTimeId === 'year'">
                                     <div class="col-md-6 col-12 pr-1">
                                         <label for="select-year">{{'statistic-range_by_time-year_name' | translate}}</label>
-                                        <select class="form-control custom-select" id="select-year">
-                                            <option class="title" value="">{{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
-                                            <option value="2021">{{'statistic-range_by_time-year_name' | translate}} 2021</option>
+                                        <select class="form-control custom-select" id="select-year" (change)="onChangeYear($event)">
+                                            <option class="title" value="null">{{'statistic-range_by_time-year_selectbox_title' | translate}}</option>
+                                            <option *ngFor="let item of years" value="{{item}}">{{'statistic-range_by_time-year_name' | translate}} {{item}}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -117,11 +118,12 @@
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
                                 <select class="form-control custom-select mb-3" (change)="onChangeDistrict($event)">
                                     <option class="title" value="">{{'statistic-range_by_zone-district' | translate}}</option>
-                                    <option *ngFor="let item of districtName " value="{{item.name}}">{{item.name}}</option>
+                                    <option class="title" value="all">{{'statistic-range-all' | translate}}</option>
+                                    <option *ngFor="let item of districtName " value="{{item.id2}}">{{item.name}}</option>
                                 </select>
                                 <select class="custom-select form-control mb-3" [attr.disabled]="selectionDistrict ? null : true" (change)="onChangeWard($event)">
                                     <option class="title" value="">{{'statistic-range_by_zone-ward' | translate}}</option>
-                                    <option *ngFor="let item of wardNames" value="{{item.name}}">{{item.name}}</option>
+                                    <option *ngFor="let item of wardNames" value="{{item.id3}}">{{item.name}}</option>
                                 </select>
                             </div>
                         </div>
