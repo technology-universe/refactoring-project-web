@@ -14,6 +14,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '../shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'popup-data',
@@ -36,6 +38,10 @@ export class PopupDataComponent implements OnInit {
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/ 
+  //permission
+  _isAdmin: boolean = false;
+  _currentRole: string = "";
+  //popup
   _data: any = {};
   _title: string = "";
   _dic: LayerFieldsModel[] = [];
@@ -69,10 +75,14 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService) { 
+    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
   }
 
   ngOnInit(): void {
+    //check permission
+    this._isAdmin = this.authService.isAdmin();
+    this._currentRole = this.authService.getCurrentPermission();
+
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
     this.initDic();
   }
@@ -142,6 +152,7 @@ export class PopupDataComponent implements OnInit {
     this._layerSubCode = subCode;
     this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    this.getLayerFields(this._layerCode, this._layerSubCode);
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
     this.sortDic();
@@ -152,6 +163,36 @@ export class PopupDataComponent implements OnInit {
     this.pubSubService.onClosedPopupData();
     this.onClose.emit();
   }
+
+  getLayerFields(layerCode, layerSubCode){
+    try {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let layerFields = result.data as LayerFieldsModel[];
+          //console.log(layerFields)
+          this.checkNotSharingFields(layerFields);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  checkNotSharingFields(layerFields: LayerFieldsModel[]) {
+    for (let field of layerFields){
+      for (const [key, value] of Object.entries(this._basicInforData)) {
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
+      }
+      for (const [key, value] of Object.entries(this._detailInforData)) {
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
+      }
+    }
+  } 
 
   checkType(value){
     return typeof value;

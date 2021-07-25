@@ -41,6 +41,17 @@ export class AuthService {
     return false;
   }
 
+  getCurrentPermission(): string{
+    if (this.userDetail == null) {
+      this.userDetail = this.getCurrentUser();
+    }
+    if (this.userDetail && this.userDetail.role) {
+      return this.userDetail.role.code;
+    } else {
+      return null
+    }
+  }
+
   getCurrentUser(){
     if (CacheAll.getCookie(CacheConst.USER_DETAIL)) return JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
     else return null;

@@ -655,6 +655,8 @@
     "popup-editor-create_title": "Thêm mới dữ liệu",
     "popup-editor-update_title": "Cập nhật dữ liệu",
     "popup-editor-multi_select_title": " dữ liệu đang được chọn",
+    "popup-editor-coordinates_lon": "Kinh độ",
+    "popup-editor-coordinates_lat": "Vĩ độ",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
@@ -669,6 +671,7 @@
     "search-widget-loading": "Đang tìm kiếm dữ liệu...",
     "search-widget-results_infor_1": "Tìm thấy",
     "search-widget-results_infor_2": "kết quả.",
+    "search-widget-coordinates_not_sharing": "Không thể phóng tới dữ liệu do dữ liệu không tồn tại hoặc không được chia sẻ tọa độ!",
 
     "editor-widget-create_title": "Thêm mới dữ liệu lớp",
     "editor-widget-create_success": "Tạo mới thành công dữ liệu cho lớp ",

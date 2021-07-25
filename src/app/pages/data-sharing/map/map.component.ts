@@ -4,6 +4,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
+import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
@@ -16,7 +17,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 export class MapComponent implements AfterViewInit {
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
-  @ViewChild(PopupDataComponent) _popup;
+  @ViewChild(PopupComponent) _popup;
   @Input() data: any;
 
   _map: any;
