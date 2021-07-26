@@ -20,16 +20,13 @@
                         <div class="line mt-3 mb-4"></div>
                         <div class="ml-2">
                             <h5>{{"statistic-data" | translate }}</h5>
-                            <select class="form-control custom-select mb-3" (change)="onChangeLayer($event)">
-                                <option class="title" value="">{{'statistic-select-layer' | translate}}</option>
-                                <option *ngFor="let item of layer" value="{{item.code}}">{{item.name}}</option>
-                            </select>
+                            <selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="layer" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
                         </div>
                         <div class="ml-2">
                             <h5>{{"statistic-criterion" | translate }}</h5>
                             <select class="form-control custom-select mb-3" [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)">
                                 <option class="title" value="">{{'statistic-select-criterion' | translate}}</option>
-                                <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.code}}</option>
+                                <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                             </select>
                         </div>
                         <!-- Range -->
