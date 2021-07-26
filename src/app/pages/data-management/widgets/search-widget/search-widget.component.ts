@@ -12,6 +12,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '@core/map/services/map.service';
 import { SearchWidgetConfig } from './search-widget.config';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'search-widget',
@@ -28,6 +29,10 @@ export class SearchWidgetComponent implements OnInit {
    @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
    @ViewChild('tabset') tabset;
    @ViewChild(SelectboxWSearchComponent) _selectbox;
+
+   //permission
+  _isAdmin: boolean = false;
+  _currentRole: string = "";
 
    scrollbarBody: PerfectScrollbarConfigInterface =  {};
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
@@ -59,11 +64,13 @@ export class SearchWidgetComponent implements OnInit {
    allResultIds : string[] = [];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
-    private searchService: SearchService, private toast:ToastrService, private mapService: MapService) { 
+    private searchService: SearchService, private toast:ToastrService, private mapService: MapService, private authService: AuthService) { 
   }
  
   ngOnInit(): void {
-     
+     //check permission
+    this._isAdmin = this.authService.isAdmin();
+    this._currentRole = this.authService.getCurrentPermission();
   }
   //#region Main Func
   loadData(){
@@ -95,7 +102,8 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.selectedLayerFields = result.data as LayerFieldsModel[];
-          this.filterNotShowingAndSharingFields();
+          if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
+          else this.filterNotShowingFields();
         } else {
           this.toast.error(result.message);
         }
@@ -113,7 +121,14 @@ export class SearchWidgetComponent implements OnInit {
         this.selectedLayerFields = Basic.removeObj(this.selectedLayerFields, item);
       }
     }
+  }
 
+  filterNotShowingFields(){
+    for (let item of this.selectedLayerFields) { 
+      if (SearchWidgetConfig.notShowingFields.includes(item.code)) {
+        this.selectedLayerFields = Basic.removeObj(this.selectedLayerFields, item);
+      }
+    }
   }
  
   open(){
