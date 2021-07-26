@@ -11,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '@core/map/services/map.service';
 import { SearchWidgetConfig } from './search-widget.config';
+import { LayerEditorModel } from "@shared/models/layerlist.model";
 
 @Component({
   selector: 'search-widget',
@@ -55,6 +56,7 @@ export class SearchWidgetComponent implements OnInit {
    selectedSearchSpatialType: string = "";
    searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
    allSpatialQueryResults : any = [];
+   allResultIds : string[] = [];
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
     private searchService: SearchService, private toast:ToastrService, private mapService: MapService) { 
@@ -185,6 +187,7 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   submitSearchAttributes(){
+    this.page = 1;
     try {
       this.isSearching = true;
       this.searchKeyForDownload = this.searchKey;
@@ -195,25 +198,7 @@ export class SearchWidgetComponent implements OnInit {
         if (result.code == 0) {
           if (result.data.content.length) {
             for (let item of result.data.content){
-              let obj = {};
-              for (let field of this.selectedLayerFields) {
-                let code = Basic.lowercaseFirstLetter(field.code);
-                // let value = item[code];
-                let value = "";
-                if (item[code]) {
-                  if (typeof item[code] === "object" && code === "shape") value = item[code];
-                  else if (typeof item[code] === "object" && item[code].name) value = item[code].name;
-                  else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
-                  else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
-                  else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
-                } else {
-                  value = 'global_no-infor';
-                }
-                obj[code] = {
-                  name: field.name,
-                  value: value
-                }
-              }
+              let obj = this.resultDataProcessing(item);
               this.showingResults.push(obj);
             }
           }
@@ -304,8 +289,69 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   onSpatialQueryResults($event){
+    this.isSearching = true;
+    this.allResultIds = [];
+    this.showingResults = [];
     this.allSpatialQueryResults = $event;
-  }
+
+    for (let item of this.allSpatialQueryResults) {
+      let id = item.Id.replace("{", "").replace("}", "").toLowerCase();
+      this.allResultIds.push(id);
+    }
+
+    let searchLayer = {
+      code: this.selectedLayer.code,
+      subCode: this.selectedLayer.subCode,
+      name: this.selectedLayer.name
+    } as LayerEditorModel;
+
+    if (this.allResultIds.length > 0) {
+      try {
+        this.mapService.getSearchSpatialData(this.allResultIds, searchLayer).subscribe(rs => {
+          this.isSearching = false;
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {          
+            if (result.data.data){
+              for (let item of result.data.data){
+                let obj = this.resultDataProcessing(item);
+                this.showingResults.push(obj);
+              }
+            }
+          } else {
+            console.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    } else {
+      this.isSearching = false;
+      this.showingResults = [];
+    }
+  } 
   //#endregion
+  resultDataProcessing(item){
+    let obj = {};
+    for (let field of this.selectedLayerFields) {
+      let code = Basic.lowercaseFirstLetter(field.code);
+      let value = "";
+      if (item[code]) {
+        if (typeof item[code] === "object" && code === "shape") value = item[code];
+        else if (typeof item[code] === "object" && item[code].name) value = item[code].name;
+        else if (typeof item[code] === "object" && item[code].length === 0) value = 'global_false';
+        else if (typeof item[code] === "object" && item[code].length > 0) value = 'global_true';
+        else if (typeof item[code] === "string" || typeof item[code] === "number") value = item[code];
+      } else {
+        value = 'global_no-infor';
+      }
+      obj[code] = {
+        name: field.name,
+        value: value
+      }
+    }
+    return obj;
+  }
  
 }
