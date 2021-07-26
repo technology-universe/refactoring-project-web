@@ -1,5 +1,6 @@
 import { newArray } from '@angular/compiler/src/util';
 import { Component, OnInit } from '@angular/core';
+import { Basic } from '@app/core/lib/basic';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { KeyObject } from 'crypto';
@@ -24,7 +25,7 @@ export class TabsCountComponent implements OnInit {
   rowCriterion: any[];
   colCriterion: number;
   // dataExample = dataExample3;
-  objectData = [];
+  objectData = "";
   page: number = 1;
   pageSize: number = 10;
   //search
@@ -85,8 +86,9 @@ export class TabsCountComponent implements OnInit {
 
   }
   dataTables(data) {
-    this.objectData = data[0].type
-    console.log(this.objectData)
+    // this.objectData = data[0].type
+    // console.log(this.objectData)
+    this.objectData = Basic.lowercaseFirstLetter(data[0].type);
   }
   // changePage() {
   //   this.dataTable = this.allDataTable.map((user, i) => ({ id: i + 1, ...user }))
