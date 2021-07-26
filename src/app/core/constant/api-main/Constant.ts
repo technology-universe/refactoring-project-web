@@ -10,24 +10,32 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
 
-
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     // ADMINISTRATIVE UNIT CATEGORY
     PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PROVINCE_CREATE: 'Province',
+    PROVINCE_UPDATE: 'Province/{id}',
     DISTRICT_OF: 'District/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    DISTRICT_GET: 'District',
+    DISTRICT_CREATE: 'District',
+    DISTRICT_UPDATE: 'District/{id}',
     WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-
+    WARD_GET: '',
+    WARD_CREATE: 'WARD',
+    WARD_UPDATE: 'WARD/{id}',
     // ETHNIC CATEGORY
     ETH_GET_LIST: "Ethnic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ETH_GET_BY_ID: "Ethnic/{id}",
     ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-
+    ETH_CREATE: 'Ethnic',
+    ETH_UPDATE: 'Ethnic/{id}',
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     RC_GET_BY_ID: "Religion/{id}",
     RC_LIST_PAGING: "Religion/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-
+    RC_CREATE: 'Religion',
+    RC_UPDATE: 'Religion/{id}',
     //NATINALITY CATEGORY
     NATINALITY_LIST: 'Nationality',
     NATINALITY_SEARCH: "Nationality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -36,8 +44,8 @@ export const Constant = {
     //GENDER CATEGORY
     GENDER_LIST: 'Gender',
     GENDER_SEARCH: "Gender?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    GENDER_DETAIL: 'Gender/{id}',
-
+    GENDER_CREATE: 'Gender',
+    GENDER_UPDATE: 'Gender/{id}',
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector",
     EC_LIST_PAGING: "EconomicSector/listPaging",

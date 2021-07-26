@@ -1,10 +1,14 @@
-import { Component, Input, OnInit, SimpleChange } from '@angular/core';
+import { Component, Input, OnInit, SimpleChange, ViewChild } from '@angular/core';
 import { ProvinceModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { formatDate } from '@angular/common';
+import { LgspProvince } from '@app/pages/category/shared/models/lgsp.model';
 
 @Component({
     selector: 'app-level1',
@@ -18,13 +22,26 @@ export class Level1Component implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    searchKey: string
+    searchKey: string = ""
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    title: string;
+    subTitle: string;
+    modalType: string;
+
+    lgspList: LgspProvince[] = []
+
+    @ViewChild(ConfirmModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -84,8 +101,125 @@ export class Level1Component implements OnInit {
 
     search($event) {
         this.page = 1
-        this.searchKey = $event.target.value;
+        this.searchKey = $event['search_string'];
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
+    //
+    async submit() {
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList){
+            let data = {
+                'code': lgsp.MATINHTHANH.toString(),
+                'name': lgsp.TENTINHTHANH.toString(),
+                'lgspId': lgsp.MATINHTHANH.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            } as ProvinceModel
+            console.log(data)
+            if (this.listProvince.length == 0){
+                await this.service.createProvince(data).then(rs =>{
+                    if (rs['code'] == 0){
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let province of this.listProvince){
+                    if (province.lgspId == lgsp.MATINHTHANH){
+                        exist = 1;
+                        if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)){
+                            await this.service.updateProvince(data, province.id).then(rs =>  {
+                                if (rs['code'] == 0){
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    await this.service.createProvince(data).then(rs => {
+                        if (rs['code'] == 0){
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0){
+            if (createMes == 0){
+                this.toast.success(this.translate.instant("category-province-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-province-create-failed"));
+            }    
+        }
+        
+        if (this.updateCheck > 0) {
+            if (updateMes == 0 && this.updateCount > 0) {
+                this.toast.success(this.translate.instant("category-province-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-province-update-failed"))
+            }    
+        }
+
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.close();
+    }
+
+    notify(){
+        let exist = 0
+        for (let lgsp of this.lgspList){
+            if (this.listProvince.length == 0){
+                this.createCount++
+            }
+            else {
+                for (let province of this.listProvince){
+                    if (province.lgspId == lgsp.MATINHTHANH){
+                        exist = 1;
+                        if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)){
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    this.createCount++
+                }
+            }
+        }
+    }
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
+
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
+    }
 }

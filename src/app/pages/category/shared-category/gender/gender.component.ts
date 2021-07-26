@@ -5,69 +5,184 @@ import { GenderService } from '../../shared/services/gender-category.service';
 import { GenderModel } from '../../shared/models/gender.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { formatDate } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
+import { LgspGender } from '../../shared/models/lgsp.model';
 
 @Component({
-  selector: 'app-gender',
-  templateUrl: './gender.component.html',
-  styleUrls: ['./gender.component.scss']
+    selector: 'app-gender',
+    templateUrl: './gender.component.html',
+    styleUrls: ['./gender.component.scss']
 })
 export class GenderComponent implements OnInit {
-  allGenders: GenderModel[] = [];
+    allGenders: GenderModel[] = [];
 
-  page: number = 1;
-  pageSize: number = 10;
+    page: number = 1;
+    pageSize: number = 10;
 
-  searchKey: string = "";
-  sortBy: string = 'code';
-  sortOrder: string = 'asc';
-  
-  constructor(private router: Router, private genderService: GenderService, public toast: ToastrService) { }
+    searchKey: string = "";
+    sortBy: string = 'code';
+    sortOrder: string = 'asc';
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    title: string;
+    subTitle: string;
+    modalType: string;
 
-  ngOnInit(): void {
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+    lgspList: LgspGender[] = []
 
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.genderService.searchGenders(sortBy, sortOrder, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allGenders = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+    @ViewChild(ConfirmModalComponent) notifyModal;
+
+    constructor(private router: Router, private genderService: GenderService, 
+            public toast: ToastrService, public translate: TranslateService) { }
+
+    ngOnInit(): void {
+        this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
-  }
 
-  search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string'];
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+    searchData(sortOrder: string, sortBy: string, searchKey: string) {
+        try {
+            this.genderService.searchGenders(sortBy, sortOrder, searchKey).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.allGenders = result.data;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 
-  detail(id: string){
+    search($event) {
+        this.page = 1
+        this.searchKey = $event['search_string'];
+        this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    }
 
-  }
+    //
+    async submit() {
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList) {
+            let data = {
+                'code': lgsp.GIOITINH.toString(),
+                'name': lgsp.TENGIOITINH.toString(),
+                'lgspId': lgsp.GIOITINH.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            } as GenderModel
+            console.log(data)
+            if (this.allGenders.length == 0) {
+                await this.genderService.create(data).then(rs => {
+                    if (rs['code'] == 0) {
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let gender of this.allGenders) {
+                    if (gender.lgspId == lgsp.GIOITINH) {
+                        exist = 1;
+                        if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
+                            await this.genderService.update(data, gender.id).then(rs => {
+                                if (rs['code'] == 0) {
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
 
-  create() {
+                if (exist == 0) {
+                    await this.genderService.create(data).then(rs => {
+                        if (rs['code'] == 0) {
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
+                this.toast.success(this.translate.instant("category-province-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-province-create-failed"));
+            }
+        }
 
-  }
+        if (this.updateCheck > 0) {
+            if (updateMes == 0 && this.updateCount > 0) {
+                this.toast.success(this.translate.instant("category-province-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-province-update-failed"))
+            }
+        }
 
-  edit(id: string) {
+        this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.close();
+    }
 
-  }
+    notify() {
+        let exist = 0
+        for (let lgsp of this.lgspList) {
+            if (this.allGenders.length == 0) {
+                this.createCount++
+            }
+            else {
+                for (let gender of this.allGenders) {
+                    if (gender.lgspId == lgsp.GIOITINH) {
+                        exist = 1;
+                        if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
 
-  delete(id: string){
+                if (exist == 0) {
+                    this.createCount++
+                }
+            }
+        }
+    }
+    
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
 
-  }
-
-  submit($event){
-
-  }
-  
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
+    }
 }
