@@ -15,6 +15,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { PopupConfig } from '../shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'popup-data',
@@ -37,6 +38,10 @@ export class PopupDataComponent implements OnInit {
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/ 
+  //permission
+  _isAdmin: boolean = false;
+  _currentRole: string = "";
+  //popup
   _data: any = {};
   _title: string = "";
   _dic: LayerFieldsModel[] = [];
@@ -70,10 +75,14 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService) { 
+    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
   }
 
   ngOnInit(): void {
+    //check permission
+    this._isAdmin = this.authService.isAdmin();
+    this._currentRole = this.authService.getCurrentPermission();
+
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
     this.initDic();
   }
@@ -177,10 +186,10 @@ export class PopupDataComponent implements OnInit {
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     for (let field of layerFields){
       for (const [key, value] of Object.entries(this._basicInforData)) {
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
       }
       for (const [key, value] of Object.entries(this._detailInforData)) {
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }
   } 

@@ -28,22 +28,22 @@ export const MapDefaultConfig = {
         cartoUrl: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
         ggMapUrl: "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
         ggMapOnlyRoadUrl: "https://mt0.google.com/vt/lyrs=r&hl=en&x={x}&y={y}&z={z}",
-        mapbox: "https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw",
+        mapbox: "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw",
         name: "Street Map",
         iconUrl: "assets/icon-layer/basemap/map_streets.png"
     },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
-        zoomLevel: 9.5,
-        basemapId: BasemapId.streetsVector,
+        zoomLevel: 10,
+        basemapId: BasemapId.topoVector,
         widgets: {
             basemapToggle: {
-                position: WidgetPosition.topLeft,
+                position: WidgetPosition.topRight,
                 nextBasemap: BasemapId.satellite,
             },
             zoom: {
-                position: WidgetPosition.topRight,
+                position: WidgetPosition.topLeft,
             },
             scaleBar: {
                 position: WidgetPosition.bottomRight,
@@ -98,6 +98,16 @@ export const MapDefaultConfig = {
               width: 1
             }
           } 
+    },
+    draggablePointGraphic: {
+        type: 'simple-marker',
+        style: 'circle',
+        color: 'red',
+        size: '20px',
+        outline: {
+            color: [255, 255, 255],
+            width: 2
+        }
     },
     spatialQueryResult: {
         point: {
