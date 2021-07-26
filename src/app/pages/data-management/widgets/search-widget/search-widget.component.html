@@ -33,9 +33,9 @@
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
                                 <table class="table table-hover fixed-width">
-                                    <thead>
+                                    <thead class="table-light">
                                         <tr class="p-1">
-                                            <th *ngFor="let field of selectedLayerFields" class="p-1">
+                                            <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
                                         </tr>
@@ -85,14 +85,10 @@
                         </div>
                         <div class="text-right">
                             <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
-                            <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
+                            <!-- <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button> -->
                             <button class="btn btn-light" *ngIf="selectedSearchSpatialType" (click)="refreshSpatialSearch()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i></button>
                         </div>
                         <div  class="mt-2">
-                            <!-- <i *ngIf="selectedLayer && allSpatialQueryResults.length == 0" class="not-found-content">{{'global_not-found' | translate}}</i>
-                            <i *ngIf="selectedLayer && allSpatialQueryResults.length > 0" class="success-found-content">
-                                {{'search-widget-results_infor_1' | translate}}  <b>{{allSpatialQueryResults.length}}</b> {{'search-widget-results_infor_2' | translate}}
-                            </i> -->
                             <i *ngIf="selectedLayer && isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</i>
                             <i *ngIf="selectedLayer && allSpatialQueryResults.length == 0 && !isSearching" class="not-found-content">{{'global_not-found' | translate}}</i>
                             <i *ngIf="selectedLayer && allSpatialQueryResults.length > 0 && !isSearching" class="success-found-content">
@@ -102,9 +98,9 @@
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <div *ngIf="selectedLayer && allSpatialQueryResults.length > 0" class="table-responsive">
                                 <table class="table table-hover fixed-width">
-                                    <thead>
+                                    <thead class="table-light">
                                         <tr class="p-1">
-                                            <th *ngFor="let field of selectedLayerFields" class="p-1">
+                                            <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
                                                 <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
                                         </tr>

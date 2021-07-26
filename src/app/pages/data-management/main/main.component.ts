@@ -521,24 +521,21 @@ export class MainComponent implements AfterViewInit {
     let obj = this.dataProcessingForActionObj(data) as any;
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
+        
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.mapService.removeDragGraphic();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
-          this.mapImageLayers.refresh();
           if (obj.shape){
-            let evt = {
-              featureId: featureId,
-              layer: this.selectedLayerToEditor,
-              geometry: this.mapService.getGeometryFromCoordinates(obj.shape.coordinates)
-            }
-            setTimeout(() => {
-              this.mapService.zoomToPoint(obj.shape, this._view.zoom);
-              this.highlightFeatureAndShowPopup(evt);
-              // this.getClickData({Id: featureId});
-            }, 1000);
+            this.mapImageLayers.refresh();
+            setTimeout(() => { 
+              this.mapService.promiseZoomToPoint(obj.shape, this._view.zoom, (e) => {
+                this.getClickData({Id: featureId});
+              });   
+            }, 1000)
           } else {
+            this.mapImageLayers.refresh();
             this.getClickData({Id: featureId})
           }
         } else {
@@ -582,17 +579,17 @@ export class MainComponent implements AfterViewInit {
       }
       //edit coordinates/district/ward
       if (key === "district"|| key === "shape") {
-        obj["District"] = {
+        obj["district"] = {
           code: _value.code
         };
       }
       if ( key === "ward") {
-        obj["Ward"] = {
+        obj["ward"] = {
           code: _value.code
         };
       }
       if ( key === "shape") {
-        obj["Shape"] = _value;
+        obj["shape"] = _value;
       }
     }
 

@@ -47,6 +47,7 @@ export class MapService {
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
+  _dragEvent: any;
   resultOfClickData: any;
 
   wkt: string =
@@ -430,6 +431,26 @@ export class MapService {
       }.bind(this))
     }
 
+    public promiseZoomToPoint(shape: ShapeModel, zoom: number, callback) {
+      var point = new Point({
+        latitude: shape.coordinates[1],
+        longitude: shape.coordinates[0],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      });
+
+      var options = MapDefaultConfig.animationOptions;
+
+      projection.load().then(function() {
+        let coord = projection.project(point, SpatialReference.WGS84)
+        this.mapView.goTo({
+          center: [coord['x'], coord['y']],
+          zoom: zoom
+        }, options).then(function(e) {
+          callback(e)
+        })
+      }.bind(this))
+    }
+
     public zoomToPolygon(shape: ShapeModel, zoom: number) {
       var polygon = new Polygon({
         rings: shape.coordinates,
@@ -679,6 +700,7 @@ export class MapService {
     }
 
     public dragPoint(shape, callback) {
+      this.removeDragGraphic();
       let coordinates = shape.coordinates;
       const point = {
         type: 'point',
@@ -702,7 +724,7 @@ export class MapService {
       let draggingGraphic;
       let tempGraphic;
       
-      this.mapView.on("drag", function(evt) {       
+      this._dragEvent = this.mapView.on("drag", function(evt) {       
         if (evt.action === 'start'){
           this.mapView.hitTest(evt).then(resp => {
             if (resp.results[0].graphic) { 
@@ -751,6 +773,10 @@ export class MapService {
 
     public removeDragGraphic(){
       this.mapView.graphics.remove(this._dragGraphic);
+      if (this._dragEvent) {
+        this._dragEvent.remove();
+        this._dragEvent = null;
+      }
     }
     //#endregion
 
