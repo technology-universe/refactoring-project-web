@@ -8,6 +8,7 @@ import { dataexample, dataexample1, dataExample2, dataExample3, dataTable } from
 import autoTable from 'jspdf-autotable'
 import { jsPdfTable } from '../../shared/sharemodles/font';
 import * as XLSX from 'xlsx';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -33,7 +34,9 @@ export class TabsRecordComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-
+  scrollbarBody: PerfectScrollbarConfigInterface =  {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
@@ -50,6 +53,8 @@ export class TabsRecordComponent implements OnInit {
           this.allDataTable = res.data.list;
           this.collectionSize = this.allDataTable.length;
           this.objectData = Object.keys(this.allDataTable[0]);
+          const valueToRemove = ["shape","objectId"];
+          // const new_arr = arr.filter(item => item !== valueToRemove);
           for (let i = 0; i < this.allDataTable.length; i++){
             for (let key of this.objectData) {
               const obj = this.allDataTable[i][key];

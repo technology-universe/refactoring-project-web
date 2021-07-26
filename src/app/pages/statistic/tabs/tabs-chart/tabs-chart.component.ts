@@ -6,9 +6,10 @@ import { jsPDF } from 'jspdf';
 import { Label } from 'ng2-charts';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
-import { dataexample, dataexample1, dataExample2, dataExample3, dataTable } from '../../shared/sharemodles/models';
 import * as fs from 'file-saver';
 import * as Chart from 'chart.js';
+// import Chart from 'chart.js/auto';
+
 
 
 
@@ -118,7 +119,6 @@ export class TabsChartComponent implements OnInit {
       this.barChartData[0].data.push(data[i].sum);
       this.barChartLabels.push(data[i].value)
     }
-    this.titleChart = this.dataCallApi.name;
     // this.chart = new Chart('barChart', {
     //   type: this.barChartType,
     //   data: {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -12,6 +12,7 @@ import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
 import { ReportSaveModalComponent } from '../report-save-modal/report-save-modal.component';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 
 const moment = _moment;
@@ -52,6 +53,12 @@ export class MainComponent implements OnInit {
   timeSatistic: any;
   areaSatistic: any;
   critrrionSatistic: any;
+  @ViewChild(SelectboxWSearchComponent) _selectbox;
+  @Output() onClose = new EventEmitter<object>();
+
+  isHiddenEditorWidget: boolean = true;
+  selectboxTitle: string = "search-widget-selectbox_title";
+
   constructor(
     private statistictService: ReportService,
     public activatedRoute: ActivatedRoute,
@@ -124,7 +131,7 @@ export class MainComponent implements OnInit {
       classCode: this.selectionDataId,
       classSubCode: null,
       time: this.timeSatistic,
-      area:this.areaSatistic,
+      area: this.areaSatistic,
       criteria: this.critrrionSatistic
     }
     this.callApi(this.data);
@@ -196,8 +203,8 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
   }
 
-  onChangeLayer($event) {
-    this.selectionDataId = $event.target.value;
+  onSelectLayer($event) {
+    this.selectionDataId = $event.data.code;
     console.log(this.selectionDataId)
     this.getListCriterion(this.selectionDataId);
   }
@@ -258,28 +265,41 @@ export class MainComponent implements OnInit {
   }
 
   isDisabledStatisticBtn() {
-    //   if (this.selectionDataId == "") {
-    //     return true
-    //   } else {
-    //     switch (this.statisticByTimeId) {
-    //       case "d2d":
-    //         if (this.selectionFromDate && this.selectionToDate) return false;
-    //         else return true;
-    //       case "month":
-    //         if(this.selectionYear == 'null') return true
-    //         if (this.selectionMonth && this.selectionYear) return false;
-    //         else return true;
-    //       case "quarter":
-    //         if (this.selectionQuarter && this.selectionYear) return false;
-    //         if(this.selectionYear == 'null') return true
-    //         else return true;
-    //       case "year":
-    //         if (this.selectionYear) return false;
-    //         else return true;
-    //       default:
-    //         return true;
-    //     }
-    //   }
-    //   return false;
+    if (this.selectionDataId == "") {
+      return true
+    }
+    else if (this.selectionCriterionId) {
+      return false
+    }
+    else if (this.selectionDistrict) {
+      return false
+    }
+    else {
+      switch (this.statisticByTimeId) {
+        case "d2d":
+          if (this.selectionFromDate && this.selectionToDate) return false;
+          else return true;
+        case "month":
+          // if(this.selectionYear == null) return true
+          if (this.selectionMonth && this.selectionYear) return false;
+          else return true;
+        case "quarter":
+          if (this.selectionQuarter && this.selectionYear) return false;
+          // if(this.selectionYear == null) return true
+          else return true;
+        case "year":
+          if (this.selectionYear) return false;
+          else return true;
+        default:
+          return true;
+      }
+    }
+
+    return false;
   }
+  open(){
+    this._selectbox.refresh();
+    this.isHiddenEditorWidget = false;
+  }
+
 }

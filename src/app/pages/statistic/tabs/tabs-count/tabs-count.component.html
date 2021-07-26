@@ -68,20 +68,20 @@
                 <table class="table table-hover" #exportTableCount id="exportTableCount">
                     <thead>
                         <tr *ngIf="objectData.length > 0">
-                            <th scope="col">{{'statistic-data-'+ objectData | translate}}
+                            <th class="text-center" scope="col">{{'statistic-data-'+ objectData | translate}}
                             </th>
-                            <th scope="col">{{'statistic-data-sum' | translate}}
+                            <th class="text-center" scope="col">{{'statistic-data-sum' | translate}}
                             </th>
                         </tr>
                     </thead>
                     <tbody *ngIf="allDataTable.length > 0">
                         <tr *ngFor="let row of allDataTable">
-                            <td  height="30">{{row.value}}</td>
-                            <td  height="30">{{row.sum}}</td>
+                            <td class="text-center" height="30">{{row.value}}</td>
+                            <td class="text-center" height="30">{{row.sum}}</td>
                         </tr>
                     </tbody>
                 </table>
-                <div class="mt-2" *ngIf="dataTable.length == 0">
+                <div class="mt-2" *ngIf="allDataTable.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
                 <div *ngIf="dataTable.length">
