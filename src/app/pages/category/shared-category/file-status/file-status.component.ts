@@ -55,6 +55,7 @@ export class FileStatusComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortBy, this.sortOrder, this.searchKey);
+        this.getListFromLgspDVC()
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
@@ -105,7 +106,6 @@ export class FileStatusComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as FileStatusModel
-            console.log(data)
             if (this.listFileStatus.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {

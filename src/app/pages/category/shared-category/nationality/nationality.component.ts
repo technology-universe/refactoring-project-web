@@ -92,7 +92,6 @@ export class NationalityComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as NationalityModel
-            console.log(data)
             if (this.allNationalitys.length == 0) {
                 await this.nationalityService.create(data).then(rs => {
                     if (rs['code'] == 0) {

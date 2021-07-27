@@ -127,7 +127,6 @@ export class EthnicComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as EthnicModel
-            console.log(data)
             if (this.listEthnic.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {

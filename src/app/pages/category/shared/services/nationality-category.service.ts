@@ -10,7 +10,9 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
   providedIn: 'root'
 })
 export class NationalityService {
-  systemApiUrl = environment.MAIN_API_URL;
+  //systemApiUrl = environment.MAIN_API_URL;
+  systemApiUrl = "http://localhost:9978/doit-api-main/v1/"
+
   //auth
   token: string;
   userId: string;

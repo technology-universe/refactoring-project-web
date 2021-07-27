@@ -129,7 +129,6 @@ export class ReligionComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as ReligionModel
-            console.log(data)
             if (this.listReligion.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {

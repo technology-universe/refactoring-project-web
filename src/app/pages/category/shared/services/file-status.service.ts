@@ -10,7 +10,8 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class FileStatusService {
-    systemApiUrl = environment.MAIN_API_URL
+    //systemApiUrl = environment.MAIN_API_URL
+    systemApiUrl = "http://localhost:9978/doit-api-main/v1/"
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {

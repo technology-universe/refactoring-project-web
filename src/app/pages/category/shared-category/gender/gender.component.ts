@@ -91,7 +91,6 @@ export class GenderComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as GenderModel
-            console.log(data)
             if (this.allGenders.length == 0) {
                 await this.genderService.create(data).then(rs => {
                     if (rs['code'] == 0) {
