@@ -13,7 +13,8 @@
     <div class="card">
         <div class="card-body" >
             <h4 class="card-title text-center">{{titleChart}}</h4>
-            <canvas  id="exportChart" #exportChart baseChart [datasets]="barChartData" [labels]="barChartLabels" [options]="barChartOptions"
+            <!-- <canvas id="barChart"></canvas> -->
+            <canvas class="exportChart" id="exportChart" #exportChart baseChart [datasets]="barChartData" [labels]="barChartLabels" [options]="barChartOptions"
             [plugins]="barChartPlugins" [legend]="barChartLegend" [chartType]="barChartType" [colors]="barChartColors">
         </canvas>
         </div>

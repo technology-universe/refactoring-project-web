@@ -146,7 +146,7 @@ export class EditorWidgetComponent implements OnInit {
     this.addingData = null;
     this.selectedLayer = null;
     // this.loadData();
-    this.selectboxTitle = "search-widget-selectbox_title";
+    this._selectbox.refresh();
     this.onAction.emit({
       type: "cancel"
     })

@@ -33,18 +33,19 @@
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <div *ngIf="selectedLayer && showingResults.length > 0" class="table-responsive">
                                 <table class="table table-hover fixed-width">
-                                    <thead>
+                                    <thead class="table-light">
                                         <tr class="p-1">
-                                            <th *ngFor="let field of selectedLayerFields" class="p-1">
-                                                <p title="{{field.name}}" class="auto-break">{{field.name}}</p>
+                                            <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
+                                                <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="rowClick(rs)">
                                             <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
-                                                <p *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
-                                                <p *ngIf="item.key !== 'shape'"> {{item.value.value | translate}}</p>
+                                                <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
+                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
+                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -53,10 +54,10 @@
                         </perfect-scrollbar>
                         <div *ngIf="allResults.length > 0">
                             <ngb-pagination 
-                            [(page)]="page" (pageChange)="changePage($event)"
-                            [pageSize]="pageSize" [collectionSize]="allResults.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-                            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                        </ngb-pagination> 
+                                [(page)]="page" (pageChange)="changePage($event)"
+                                [pageSize]="pageSize" [collectionSize]="allResults.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                            </ngb-pagination> 
                         </div>
                     </ng-template>
                 </ngb-tab>
@@ -83,14 +84,46 @@
                             </div>
                         </div>
                         <div class="text-right">
-                            <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
+                            <div *ngIf="isSearching" class="spinner-border spinner-border-sm text-primary"></div>
+                            <button class="btn btn-success" *ngIf="allSpatialQueryResults.length > 0" (click)="exportSearchSpatialResults()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button>
                             <button class="btn btn-light" *ngIf="selectedSearchSpatialType" (click)="refreshSpatialSearch()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i></button>
                         </div>
                         <div  class="mt-2">
-                            <i *ngIf="selectedLayer && allSpatialQueryResults.length == 0" class="not-found-content">{{'global_not-found' | translate}}</i>
-                            <i *ngIf="selectedLayer && allSpatialQueryResults.length > 0" class="success-found-content">
+                            <i *ngIf="selectedLayer && isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</i>
+                            <i *ngIf="selectedLayer && allSpatialQueryResults.length == 0 && !isSearching" class="not-found-content">{{'global_not-found' | translate}}</i>
+                            <i *ngIf="selectedLayer && allSpatialQueryResults.length > 0 && !isSearching" class="success-found-content">
                                 {{'search-widget-results_infor_1' | translate}}  <b>{{allSpatialQueryResults.length}}</b> {{'search-widget-results_infor_2' | translate}}
                             </i>
+                        </div>
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <div *ngIf="selectedLayer && allSpatialQueryResults.length > 0" class="table-responsive">
+                                <table class="table table-hover fixed-width">
+                                    <thead class="table-light">
+                                        <tr class="p-1">
+                                            <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
+                                                <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let rs of showingResults  | slice: (page-1) * pageSize : page * pageSize" class="cursor-pointer" (click)="rowClick(rs)">
+                                            <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
+                                                <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
+                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
+                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </perfect-scrollbar>
+                        <div *ngIf="allSpatialQueryResults.length > 0">
+                            <ngb-pagination 
+                                [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingResults.length"
+                                [boundaryLinks]="false" aria-label=""
+                                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true"
+                                [ellipses]="false">
+                            </ngb-pagination>
                         </div>
                     </ng-template>
                 </ngb-tab>

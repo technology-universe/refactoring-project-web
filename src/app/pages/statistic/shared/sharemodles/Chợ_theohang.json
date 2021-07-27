@@ -1,0 +1,869 @@
+{
+    "code": 0,
+    "message": "Thành công",
+    "data": {
+        "modelCode": "PARENT",
+        "statistical": [
+            {
+                "type": "Kind",
+                "code": "HANG_II",
+                "value": "Hạng II",
+                "sum": 1
+            },
+            {
+                "type": "Kind",
+                "code": "HANG_I",
+                "value": "Hạng I",
+                "sum": 1
+            },
+            {
+                "type": "Kind",
+                "code": "HANG_III",
+                "value": "Hạng III",
+                "sum": 7
+            }
+        ],
+        "list": [
+            {
+                "name": "Chợ Đông Phú I",
+                "code": "11.05.09",
+                "address": "Thuận Giao,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25972",
+                    "name": "Phường Thuận Giao",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "a12fbae9-06c2-4c09-be9e-0c3674b26777",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "WHOLE_MKT",
+                    "name": "Chợ đầu mối",
+                    "objClass": "Market",
+                    "id": "bf2827fd-22ae-4054-ac8f-7013472b0049",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 9865,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 120,
+                "kiot": 200,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "c9ae2248-12d5-4aae-b3f9-53b0df14e78b",
+                "objectId": 20,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        604902.9417000003,
+                        1212858.2623999994
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Lái Thiêu",
+                "code": "11.05.03",
+                "address": "Lái Thiêu,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25966",
+                    "name": "Phường Lái Thiêu",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "8a64b12a-a43f-4d3e-90b6-2b17ae61ea2a",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "TRADI_MKT",
+                    "name": "Chợ truyền thống",
+                    "objClass": "Market",
+                    "id": "3db44c94-6fa4-4a94-a80d-8697184d5c66",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 1667,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 250,
+                "kiot": 20,
+                "kind": {
+                    "code": "HANG_I",
+                    "name": "Hạng I",
+                    "objClass": "Kind",
+                    "id": "3182c4b7-c4de-460b-a78e-bb5e9e587e87",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "LOCAL",
+                    "name": " Địa  phương",
+                    "objClass": "ManagementRoles",
+                    "id": "9e42bada-69c7-45c4-8a29-200cd93b5e85",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "D",
+                    "name": "Xuống cấp",
+                    "objClass": "MarketEqptStatus",
+                    "id": "b066b6dc-5df8-4378-ab0c-05d51b51ae92",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "d9a4f6bd-af69-4e8a-a0ac-827ab2268453",
+                "objectId": 16,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        603689.1977000004,
+                        1205958.6587000005
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Thạnh Bình",
+                "code": "11_05_02",
+                "address": "An Thạnh,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25963",
+                    "name": "Phường An Thạnh",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "05a483a8-98e2-4c76-b296-3d275094015d",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "TRADI_MKT",
+                    "name": "Chợ truyền thống",
+                    "objClass": "Market",
+                    "id": "3db44c94-6fa4-4a94-a80d-8697184d5c66",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 2510,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 85,
+                "kiot": 10,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": "Hoạt động lúc 3:00 AM",
+                "id": "4d76676c-3220-4606-8ec5-a22e07b96519",
+                "objectId": 15,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        603069.0755000003,
+                        1212183.2937000003
+                    ]
+                },
+                "updatedAt": "2021-07-22 14:45:21",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Đức Huy (Thông Dụng)",
+                "code": "11.05.11",
+                "address": "An Phú,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25975",
+                    "name": "Phường An Phú",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "27ee6a7d-821a-4b7b-a37a-44c764938293",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "WHOLE_MKT",
+                    "name": "Chợ đầu mối",
+                    "objClass": "Market",
+                    "id": "bf2827fd-22ae-4054-ac8f-7013472b0049",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 1100,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 35,
+                "kiot": 20,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "02d4e33f-74e4-4075-95b9-749797e9f256",
+                "objectId": 21,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        608627.7797999997,
+                        1209549.5113999993
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Phú An",
+                "code": "11.05.12",
+                "address": "An Phú,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25975",
+                    "name": "Phường An Phú",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "27ee6a7d-821a-4b7b-a37a-44c764938293",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "WHOLE_MKT",
+                    "name": "Chợ đầu mối",
+                    "objClass": "Market",
+                    "id": "bf2827fd-22ae-4054-ac8f-7013472b0049",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 1400,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": null,
+                "kiot": 10,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "7d2fbb75-8adc-4d92-9cab-f73e68e99a86",
+                "objectId": 22,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        609326.2758,
+                        1212807.8608999997
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Phú Lợi 1",
+                "code": "CHOPHULOI1",
+                "address": "Đường Phú Lợi",
+                "district": {
+                    "code": "718",
+                    "name": "Thủ Dầu Một",
+                    "nameEn": "Thu Dau Mot",
+                    "level": null,
+                    "province": null,
+                    "id": "7dbf5d42-cf05-4b7e-b1d8-eb8f18cc8745",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25744",
+                    "name": "Phường Phú Lợi",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "db9e7bbb-3dc7-4759-9322-8f3c317511cd",
+                    "createdAt": null
+                },
+                "yearsActive": 0,
+                "type": {
+                    "code": "TRADI_MKT",
+                    "name": "Chợ truyền thống",
+                    "objClass": "Market",
+                    "id": "3db44c94-6fa4-4a94-a80d-8697184d5c66",
+                    "createdAt": null
+                },
+                "phoneNumber": "0909123456",
+                "landArea": 0,
+                "marketArea": 0,
+                "inforCLUR": "",
+                "usingLandPurpose": "",
+                "staNumber": 0,
+                "kiot": 0,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": null,
+                "management": null,
+                "nameofInvestor": "",
+                "eqptStatus": {
+                    "code": "D",
+                    "name": "Xuống cấp",
+                    "objClass": "MarketEqptStatus",
+                    "id": "b066b6dc-5df8-4378-ab0c-05d51b51ae92",
+                    "createdAt": null
+                },
+                "statusMarket": null,
+                "revenue": 0,
+                "rules": null,
+                "note": "Mở cửa 4:00 AM",
+                "id": "8556aae5-61b2-43f3-8505-08d94ce7cb24",
+                "objectId": 39,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        602283.0661376903,
+                        1215349.6251312366
+                    ]
+                },
+                "updatedAt": "2021-07-23 17:31:59",
+                "status": 1,
+                "statusUpdAt": "2021-07-22 15:09:56",
+                "createdAt": "2021-07-22 15:09:56"
+            },
+            {
+                "name": "Chợ Bình Chuẩn",
+                "code": "11.05.05",
+                "address": "Bình Chuẩn,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25969",
+                    "name": "Phường Bình Chuẩn",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "4dea101e-b525-462b-a795-bdeabc635e04",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "TRADI_MKT",
+                    "name": "Chợ truyền thống",
+                    "objClass": "Market",
+                    "id": "3db44c94-6fa4-4a94-a80d-8697184d5c66",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 2000,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 220,
+                "kiot": 20,
+                "kind": {
+                    "code": "HANG_II",
+                    "name": "Hạng II",
+                    "objClass": "Kind",
+                    "id": "8accefb6-cbaa-4884-8737-daf45a638505",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "a23a47b9-0b5a-47ba-aab5-aa31ec179ca4",
+                "objectId": 17,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        604472.2746000001,
+                        1215572.7172999997
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Bình Phước B",
+                "code": "11.05.06",
+                "address": "Bình Chuẩn,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25969",
+                    "name": "Phường Bình Chuẩn",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "4dea101e-b525-462b-a795-bdeabc635e04",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "TRADI_MKT",
+                    "name": "Chợ truyền thống",
+                    "objClass": "Market",
+                    "id": "3db44c94-6fa4-4a94-a80d-8697184d5c66",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 1760,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 90,
+                "kiot": null,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "b1538221-1f94-4448-83ae-59ca93daa707",
+                "objectId": 18,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        606847.7424999997,
+                        1214163.1377000008
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            },
+            {
+                "name": "Chợ Phú Phong",
+                "code": "11.05.07",
+                "address": "Bình Chuẩn,  Thành phố Thuận An",
+                "district": {
+                    "code": "725",
+                    "name": "Thuận An",
+                    "nameEn": "Thuan An",
+                    "level": null,
+                    "province": null,
+                    "id": "c561859f-0833-44fb-b74d-90af36b4912d",
+                    "createdAt": null
+                },
+                "ward": {
+                    "code": "25969",
+                    "name": "Phường Bình Chuẩn",
+                    "nameEn": null,
+                    "level": "Phường",
+                    "district": null,
+                    "id": "4dea101e-b525-462b-a795-bdeabc635e04",
+                    "createdAt": null
+                },
+                "yearsActive": null,
+                "type": {
+                    "code": "WHOLE_MKT",
+                    "name": "Chợ đầu mối",
+                    "objClass": "Market",
+                    "id": "bf2827fd-22ae-4054-ac8f-7013472b0049",
+                    "createdAt": null
+                },
+                "phoneNumber": null,
+                "landArea": null,
+                "marketArea": 1250,
+                "inforCLUR": null,
+                "usingLandPurpose": null,
+                "staNumber": 100,
+                "kiot": 10,
+                "kind": {
+                    "code": "HANG_III",
+                    "name": "Hạng III",
+                    "objClass": "Kind",
+                    "id": "66f74628-01d2-4f3f-874f-7f987787060e",
+                    "createdAt": null
+                },
+                "managementRoles": {
+                    "code": "PRIVATE",
+                    "name": " Tư  nhân",
+                    "objClass": "ManagementRoles",
+                    "id": "ded86c05-7eb7-4c4c-ba5f-57838a7b66db",
+                    "createdAt": null
+                },
+                "management": {
+                    "code": "BPC",
+                    "name": "UBND huyện",
+                    "objClass": "Management",
+                    "id": "c3a47d91-2a63-4f08-90e1-e9fea7cc58df",
+                    "createdAt": null
+                },
+                "nameofInvestor": null,
+                "eqptStatus": {
+                    "code": "G",
+                    "name": "Tốt",
+                    "objClass": "MarketEqptStatus",
+                    "id": "c9d72968-cf32-4109-9dbb-5631a1386ffd",
+                    "createdAt": null
+                },
+                "statusMarket": {
+                    "code": "ACTI",
+                    "name": "Hoạt động",
+                    "objClass": "MarketStatus",
+                    "id": "df3e852b-e959-4033-b3df-0b325b367b6c",
+                    "createdAt": null
+                },
+                "revenue": null,
+                "rules": {
+                    "code": "APPROVE",
+                    "name": "Đã phê duyệt",
+                    "objClass": "Rules",
+                    "id": "1ac75a0b-9b6b-4d82-895c-a34b42addce2",
+                    "createdAt": null
+                },
+                "note": null,
+                "id": "6b13710f-ee72-4e80-a430-bd6e8e64a60b",
+                "objectId": 19,
+                "shape": {
+                    "type": "Point",
+                    "coordinates": [
+                        608196.5104999999,
+                        1213515.0757
+                    ]
+                },
+                "updatedAt": "2021-07-16 10:41:31",
+                "status": 1,
+                "statusUpdAt": "2021-07-16 10:41:24",
+                "createdAt": "2021-07-16 10:41:17"
+            }
+        ]
+    }
+}
