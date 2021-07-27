@@ -28,23 +28,23 @@
                     <div *ngFor="let item of _basicInforData | keyvalue: originalOrder" [hidden]="!_isShowBasicInfor">
                         <div class="row popup-row align-items-center">
                             <div class="col-5 p-1">
-                                <span class="popup-content-title">{{translateDic(item.key)}}</span>:
+                                <span class="popup-content-title">{{item.value.name}}</span>:
                             </div>
                             <div class="col-7 p-1">
-                                <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                <span *ngIf="!item.value.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
                                 <ng-template #valueNotNull>
-                                    <span *ngIf="checkType(item.value) == 'object' && item.value.name; else showArray" class="popup-content-value">{{item.value.name}}</span>
+                                    <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray" class="popup-content-value">{{item.value.value.name}}</span>
                                     <ng-template #showArray>
-                                        <div *ngIf="checkType(item.value) == 'object' && item.value.length > 0; else showValueOnly" class="popup-content-value">
-                                            <div *ngIf="item.value[0]" class="row w-100">
+                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length > 0; else showValueOnly" class="popup-content-value">
+                                            <div *ngIf="item.value.value[0]" class="row w-100">
                                                 <span>{{'global_true' | translate}}</span>
                                             </div>
-                                            <div *ngIf="!item.value[0]" class="row w-100">
+                                            <div *ngIf="!item.value.value[0]" class="row w-100">
                                                 <span>{{'global_false' | translate}}</span>
                                             </div>
                                         </div>
                                         <ng-template #showValueOnly>
-                                            <span class="popup-content-value">{{item.value}}</span>
+                                            <span class="popup-content-value">{{item.value.value}}</span>
                                         </ng-template>
                                     </ng-template>
                                 </ng-template>
@@ -62,25 +62,25 @@
                     <div *ngFor="let item of _detailInforData | keyvalue" [hidden]="!_isShowDetailInfor">
                         <div *ngIf="checkNotShowingField(item.key)" class="row popup-row align-items-center">
                             <div class="col-5 p-1">
-                                <span class="popup-content-title">{{translateDic(item.key)}}</span>:
+                                <span class="popup-content-title">{{item.value.name}}</span>:
                             </div>
                             <div class="col-7 p-1">
-                                <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                <span *ngIf="!item.value.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
                                 <ng-template #valueNotNull>
-                                    <span *ngIf="item.key == 'shape'; else checkNext" class="popup-content-value">{{item.value.type}}</span>
+                                    <span *ngIf="item.key == 'shape'; else checkNext" class="popup-content-value">{{item.value.value.type}}</span>
                                     <ng-template #checkNext>
-                                        <span *ngIf="item.key != 'shape' && checkType(item.value) == 'object' && item.value.name; else showArray" class="popup-content-value">{{item.value.name}}</span>
+                                        <span *ngIf="item.key != 'shape' && checkType(item.value.value) == 'object' && item.value.value.name; else showArray" class="popup-content-value">{{item.value.value.name}}</span>
                                         <ng-template #showArray>
                                             <div *ngIf="checkType(item.value) == 'object' && item.value.length > 0; else showValueOnly" class="popup-content-value">
-                                                <div *ngIf="item.value[0]" class="row w-100">
+                                                <div *ngIf="item.value.value[0]" class="row w-100">
                                                     <span>{{'global_true' | translate}}</span>
                                                 </div>
-                                                <div *ngIf="!item.value[0]" class="row w-100">
+                                                <div *ngIf="!item.value.value[0]" class="row w-100">
                                                     <span>{{'global_false' | translate}}</span>
                                                 </div>
                                             </div>
                                             <ng-template #showValueOnly>
-                                                <span class="popup-content-value">{{item.value}}</span>
+                                                <span class="popup-content-value">{{item.value.value}}</span>
                                             </ng-template>
                                         </ng-template>
                                     </ng-template>

@@ -84,57 +84,9 @@ export class PopupDataComponent implements OnInit {
     this._currentRole = this.authService.getCurrentPermission();
 
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
-    this.initDic();
   }
 
-  //#region Dictionary for Popup Key
-  initDic(){
-    this.fieldsDicService.initDictionary();
-    this._dic = this.fieldsDicService.dictionary;
-    if (this._dic.length === 0) {
-      try {
-        this.fieldsDicService.getDictionaryForAllFields().subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._dic = result.data as LayerFieldsModel[];
-            CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this._dic), 3, TTL.DICTIONARY);
-          } else {
-            console.error(result.message);
-          }
-        }, error => {
-          console.error(error.statusText);
-        })
-      } catch (error) {
-        console.error(error.statusText);
-      }
-    }
-  }
-
-  translateDic(key) {
-    let name = "";
-    for (let item of this._sortDic){ 
-      if (item.code.toLowerCase() === key.toLowerCase()) {
-        name = item.name;
-      }
-    }
-    if (name == "") name = key;
-    return name;
-  }
-
-  sortDic(){
-    this._sortDic = [] as LayerFieldsModel[];
-    for (let item of this._dic){
-      if (this._layerSubCode) {
-        if (item.objClassCode === this._layerCode && item.objClassSubCode === this._layerSubCode) {
-          this._sortDic.push(item);
-        }
-      } else {
-        if (item.objClassCode === this._layerCode) {
-          this._sortDic.push(item);
-        }
-      }
-    }
-  }
+  //#region sort original when show data
 
   originalOrder(){
     return 0;
@@ -150,12 +102,9 @@ export class PopupDataComponent implements OnInit {
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
-    this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
-    this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
     this.getLayerFields(this._layerCode, this._layerSubCode);
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
-    this.sortDic();
   }
 
   close(){
@@ -170,7 +119,6 @@ export class PopupDataComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let layerFields = result.data as LayerFieldsModel[];
-          //console.log(layerFields)
           this.checkNotSharingFields(layerFields);
         } else {
           this.toast.error(result.message);
@@ -184,11 +132,28 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
+    //create basic data and detail data
+    this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
+    this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+
+    //init dic and filter not showing fields
     for (let field of layerFields){
       for (const [key, value] of Object.entries(this._basicInforData)) {
+        if (key.toLowerCase() == field.code.toLowerCase()) {
+          this._basicInforData[key] = {
+            value: value,
+            name: field.name
+          }
+        } 
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
       }
       for (const [key, value] of Object.entries(this._detailInforData)) {
+        if (key.toLowerCase() == field.code.toLowerCase()) {
+          this._detailInforData[key] = {
+            value: value,
+            name: field.name
+          }
+        } 
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }
