@@ -35,7 +35,7 @@
                                 <ng-template #valueNotNull>
                                     <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray" class="popup-content-value">{{item.value.value.name}}</span>
                                     <ng-template #showArray>
-                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length > 0; else showValueOnly" class="popup-content-value">
+                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length >= 0; else showValueOnly" class="popup-content-value">
                                             <div *ngIf="item.value.value[0]" class="row w-100">
                                                 <span>{{'global_true' | translate}}</span>
                                             </div>
@@ -71,7 +71,7 @@
                                     <ng-template #checkNext>
                                         <span *ngIf="item.key != 'shape' && checkType(item.value.value) == 'object' && item.value.value.name; else showArray" class="popup-content-value">{{item.value.value.name}}</span>
                                         <ng-template #showArray>
-                                            <div *ngIf="checkType(item.value) == 'object' && item.value.length > 0; else showValueOnly" class="popup-content-value">
+                                            <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length >= 0; else showValueOnly" class="popup-content-value">
                                                 <div *ngIf="item.value.value[0]" class="row w-100">
                                                     <span>{{'global_true' | translate}}</span>
                                                 </div>

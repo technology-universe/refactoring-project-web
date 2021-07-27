@@ -102,9 +102,10 @@ export class PopupDataComponent implements OnInit {
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
-    this.getLayerFields(this._layerCode, this._layerSubCode);
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
+
+    this.getLayerFields(this._layerCode, this._layerSubCode);
   }
 
   close(){
@@ -132,28 +133,38 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
-    //create basic data and detail data
-    this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
-    this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
-
-    //init dic and filter not showing fields
-    for (let field of layerFields){
-      for (const [key, value] of Object.entries(this._basicInforData)) {
+     //create basic data and detail data
+     this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
+     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    //format data to accept null layerfields
+    for (const [key, value] of Object.entries(this._basicInforData)) {
+      this._basicInforData[key] = {
+        value: value,
+        name: key
+      }
+      for (let field of layerFields){ 
         if (key.toLowerCase() == field.code.toLowerCase()) {
           this._basicInforData[key] = {
             value: value,
             name: field.name
           }
-        } 
+        }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
       }
-      for (const [key, value] of Object.entries(this._detailInforData)) {
+    }
+
+    for (const [key, value] of Object.entries(this._detailInforData)) {
+      this._detailInforData[key] = {
+        value: value,
+        name: key
+      }
+      for (let field of layerFields){ 
         if (key.toLowerCase() == field.code.toLowerCase()) {
           this._detailInforData[key] = {
             value: value,
             name: field.name
           }
-        } 
+        }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }

@@ -137,8 +137,34 @@ export class PopupComponent implements OnInit {
     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
     
     //init dic and filter not showing fields
-    for (let field of layerFields){
-      for (const [key, value] of Object.entries(this._basicInforData)) {
+    // for (let field of layerFields){
+    //   for (const [key, value] of Object.entries(this._basicInforData)) {
+    //     if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
+    //       this._basicInforData[key] = {
+    //         value: value,
+    //         name: field.name
+    //       }
+    //     } 
+    //     else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
+    //   }
+      
+    //   for (const [key, value] of Object.entries(this._detailInforData)) {
+    //     if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
+    //       this._detailInforData[key] = {
+    //         value: value,
+    //         name: field.name
+    //       }
+    //     } 
+    //     else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
+    //   }
+    // }
+
+    for (const [key, value] of Object.entries(this._basicInforData)) {
+      this._basicInforData[key] = {
+        value: value,
+        name: key
+      }
+      for (let field of layerFields){ 
         if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
           this._basicInforData[key] = {
             value: value,
@@ -147,8 +173,14 @@ export class PopupComponent implements OnInit {
         } 
         else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
       }
-      
-      for (const [key, value] of Object.entries(this._detailInforData)) {
+    }
+
+    for (const [key, value] of Object.entries(this._detailInforData)) {
+      this._detailInforData[key] = {
+        value: value,
+        name: key
+      }
+      for (let field of layerFields){ 
         if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
           this._detailInforData[key] = {
             value: value,
@@ -158,6 +190,8 @@ export class PopupComponent implements OnInit {
         else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
       }
     }
+
+    console.log(this._detailInforData)
   } 
 
   checkType(value){
