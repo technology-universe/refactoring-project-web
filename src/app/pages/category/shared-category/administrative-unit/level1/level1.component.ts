@@ -9,6 +9,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { TranslateService } from '@ngx-translate/core';
 import { formatDate } from '@angular/common';
 import { LgspProvince } from '@app/pages/category/shared/models/lgsp.model';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 
 @Component({
     selector: 'app-level1',
@@ -41,7 +42,8 @@ export class Level1Component implements OnInit {
     @ViewChild(ConfirmModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute, 
+        public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -52,7 +54,7 @@ export class Level1Component implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-
+        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -103,6 +105,17 @@ export class Level1Component implements OnInit {
         this.page = 1
         this.searchKey = $event['search_string'];
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            if (res['error_code'] === "0"){
+                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTinhThanh').subscribe(data => {
+                    var result = data["result"]
+                    this.lgspList = result as LgspProvince[] 
+                })    
+            }
+        })
     }
 
     //

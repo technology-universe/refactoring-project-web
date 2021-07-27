@@ -35,3 +35,13 @@ export class LgspWard {
   TENPHUONGXA: string
   MAQUANHUYEN: string
 }
+
+export class LgspNationality {
+  MAQUOCGIA: string
+  TEN: string
+}
+
+export class LgspFileStatus {
+  TRANGTHAIHOSO: string
+  TENTRANGTHAI: string
+}

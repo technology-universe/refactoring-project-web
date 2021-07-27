@@ -9,6 +9,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspReligion } from '../../shared/models/lgsp.model';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 
 @Component({
     selector: 'app-religion',
@@ -40,7 +41,8 @@ export class ReligionComponent implements OnInit {
     @ViewChild(ConfirmModalComponent) notifyModal;
 
     constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute, 
+        public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -51,6 +53,7 @@ export class ReligionComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getListFromLgspDVC()
     }
 
     getReligion(sortBy: string, sortOrder: string, searchKey: string) {
@@ -104,6 +107,16 @@ export class ReligionComponent implements OnInit {
         this.changeUrl()
     }
 
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            if (res['error_code'] === "0"){
+                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTonGiao').subscribe(data => {
+                    var result = data["result"]
+                    this.lgspList = result as LgspReligion[] 
+                })    
+            }
+        })
+    }
     //
     async submit() {
         let createMes = 0
@@ -163,19 +176,19 @@ export class ReligionComponent implements OnInit {
         }
         if (this.createCheck > 0) {
             if (createMes == 0) {
-                this.toast.success(this.translate.instant("category-province-create-success"));
+                this.toast.success(this.translate.instant("category-religion-create-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-province-create-failed"));
+                this.toast.error(this.translate.instant("category-religion-create-failed"));
             }
         }
 
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
-                this.toast.success(this.translate.instant("category-province-update-success"));
+                this.toast.success(this.translate.instant("category-religion-update-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-province-update-failed"))
+                this.toast.error(this.translate.instant("category-religion-update-failed"))
             }
         }
 

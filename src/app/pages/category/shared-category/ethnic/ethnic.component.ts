@@ -52,7 +52,7 @@ export class EthnicComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgsp()
+        this.getListFromLgspDVC()
     }
 
     getEthnic(sortBy: string, sortOrder: string, searchKey: string) {
@@ -105,16 +105,14 @@ export class EthnicComponent implements OnInit {
         this.changeUrl()
     }
 
-    getListFromLgsp(){
-        this.lgspService.loginLgsp().subscribe(res => {
-            console.log(res)
-            // if (res['error_code'] === "0"){
-            //     this.lgspService.getListFromLgsp(res['session'], 'LayDanhMucDanToc').subscribe(data => {
-            //         var result = data["result"]
-            //         this.lgspList = JSON.parse(result) as LgspEthnic[] 
-            //         console.log(this.lgspList)
-            //     })    
-            // }
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            if (res['error_code'] === "0"){
+                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucDanToc').subscribe(data => {
+                    var result = data["result"]
+                    this.lgspList = result as LgspEthnic[] 
+                })    
+            }
         })
     }
     // 
@@ -176,19 +174,19 @@ export class EthnicComponent implements OnInit {
         }
         if (this.createCheck > 0) {
             if (createMes == 0) {
-                this.toast.success(this.translate.instant("category-province-create-success"));
+                this.toast.success(this.translate.instant("category-ethnic-create-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-province-create-failed"));
+                this.toast.error(this.translate.instant("category-ethnic-create-failed"));
             }
         }
 
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
-                this.toast.success(this.translate.instant("category-province-update-success"));
+                this.toast.success(this.translate.instant("category-ethnic-update-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-province-update-failed"))
+                this.toast.error(this.translate.instant("category-ethnic-update-failed"))
             }
         }
 

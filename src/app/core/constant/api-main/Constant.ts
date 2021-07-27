@@ -40,6 +40,8 @@ export const Constant = {
     NATINALITY_LIST: 'Nationality',
     NATINALITY_SEARCH: "Nationality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     NATINALITY_DETAIL: 'nationality/{id}',
+    NATINALITY_CREATE: 'Nationality',
+    NATINALITY_UPDATE: 'Nationality/{id}',
 
     //GENDER CATEGORY
     GENDER_LIST: 'Gender',
@@ -254,6 +256,8 @@ export const Constant = {
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     FILE_STATUS_GET_BY_ID: "FileStatus/{id}",
     FILE_STATUS_LIST_PAGING: "FileStatus/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    FILE_STATUS_CREATE: "FileStatus",
+    FILE_STATUS_UPDATE: "FileStatus/{id}",
 
     // SYNC JOBS
     SYNC_JOB_GET_LIST: "SyncJob?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

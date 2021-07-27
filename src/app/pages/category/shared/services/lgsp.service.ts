@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { TranslateService } from '@ngx-translate/core';
+import {from, Observable} from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -14,10 +15,11 @@ export class LgspService {
     constructor(private http: HttpClient, public translate: TranslateService) { 
     }
 
-    loginLgsp(){
+    loginLgspDVC() : Observable<any>{
         const url = this.tokenDVC
         const headers = new HttpHeaders({
-            'Content-type': 'application/json',
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
             'dstcode': 'VN:GOV:000.00.00.G22:vpcpdvcprovider',
         });
         const body = {
@@ -27,12 +29,12 @@ export class LgspService {
         return this.http.post(url, body, {headers: headers})
     }
 
-    getListFromLgsp(session: string, service: string){
+    getListFromLgspDVC(session: string, service: string){
         const url = this.lgspApiUrl
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin':'*',
             'dstcode': 'VN:GOV:000.00.00.G22:vpcpdvcprovider',
-            
         });
         const body = {
             'session': session,

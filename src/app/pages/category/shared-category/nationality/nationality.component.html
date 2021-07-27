@@ -7,7 +7,7 @@
                         <searchbox [id]='"searchNationality"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
             </div>
         </div>
     </div>
@@ -19,14 +19,12 @@
                     <thead>
                         <tr>
                             <th>{{'category-nationality-code2' | translate}}</th>
-                            <th>{{'category-nationality-code3' | translate}}</th>
                             <th>{{'category-nationality-name' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let nationality of allNationalitys | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 45px;">{{nationality.code2}}</td>
-                            <td>{{nationality.code3}}</td>
                             <td>{{nationality.name}}</td>
                         </tr>
                     </tbody>
@@ -42,3 +40,4 @@
         </div>
     </div>
 </div>
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

@@ -53,7 +53,7 @@ export class SectorComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgsp()
+        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -106,9 +106,9 @@ export class SectorComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgsp(){
-        this.lgspService.loginLgsp().subscribe(res => {
-            this.lgspService.getListFromLgsp('WSDanhSachLinhVuc', res["access_token"]).subscribe(data => {
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            this.lgspService.getListFromLgspDVC('WSDanhSachLinhVuc', res["access_token"]).subscribe(data => {
                 var result = data["resultObject"]
                 this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[] 
             })

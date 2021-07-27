@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspGender } from '../../shared/models/lgsp.model';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 
 @Component({
     selector: 'app-gender',
@@ -38,10 +39,11 @@ export class GenderComponent implements OnInit {
     @ViewChild(ConfirmModalComponent) notifyModal;
 
     constructor(private router: Router, private genderService: GenderService, 
-            public toast: ToastrService, public translate: TranslateService) { }
+            public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getListFromLgspDVC();
     }
 
     searchData(sortOrder: string, sortBy: string, searchKey: string) {
@@ -67,6 +69,16 @@ export class GenderComponent implements OnInit {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            if (res['error_code'] === "0"){
+                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucGioiTinh').subscribe(data => {
+                    var result = data["result"]
+                    this.lgspList = result as LgspGender[] 
+                })    
+            }
+        })
+    }
     //
     async submit() {
         let createMes = 0
@@ -126,19 +138,19 @@ export class GenderComponent implements OnInit {
         }
         if (this.createCheck > 0) {
             if (createMes == 0) {
-                this.toast.success(this.translate.instant("category-province-create-success"));
+                this.toast.success(this.translate.instant("category-gender-create-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-province-create-failed"));
+                this.toast.error(this.translate.instant("category-gender-create-failed"));
             }
         }
 
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
-                this.toast.success(this.translate.instant("category-province-update-success"));
+                this.toast.success(this.translate.instant("category-gender-update-success"));
             }
             else {
-                this.toast.error(this.translate.instant("category-province-update-failed"))
+                this.toast.error(this.translate.instant("category-gender-update-failed"))
             }
         }
 

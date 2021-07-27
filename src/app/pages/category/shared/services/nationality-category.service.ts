@@ -1,9 +1,9 @@
-import {Injectable } from '@angular/core';
-import {NationalityModel} from '../models/nationality.model';
-import {environment} from '@env/environment';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {CacheAll } from '@core/lib/cache';
-import {Constant} from '@core/constant/api-main/Constant';
+import { Injectable } from '@angular/core';
+import { NationalityModel } from '../models/nationality.model';
+import { environment } from '@env/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { CacheAll } from '@core/lib/cache';
+import { Constant } from '@core/constant/api-main/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
@@ -14,8 +14,8 @@ export class NationalityService {
   //auth
   token: string;
   userId: string;
-  
-  constructor( private http: HttpClient) {
+
+  constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
   }
@@ -25,37 +25,41 @@ export class NationalityService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    
+
     const url = this.systemApiUrl.concat(Constant.NATINALITY_LIST);
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url, { headers: headers });
   }
 
   searchNationalitys(sortBy: string, sortOrder: string, searchKey: string) {
     const url = this.systemApiUrl.concat(Constant.NATINALITY_SEARCH).replace("{sortBy}", sortBy)
-                                                    .replace("{sortOrder}", sortOrder)
-                                                    .replace("{searchKey}", searchKey)
+      .replace("{sortOrder}", sortOrder)
+      .replace("{searchKey}", searchKey)
     const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
     });
-    
-    return this.http.get(url, {headers: headers})
+
+    return this.http.get(url, { headers: headers })
   }
 
-  getNationalityDetail(id: string) {
+  create(data: any) {
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
+    let url = this.systemApiUrl.concat(Constant.NATINALITY_CREATE);
+    return this.http.post(url, data, { headers: headers }).toPromise()
   }
 
-  updateNationality(data: NationalityModel){
+  update(data: any, id: string) {
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
-  }
-
-  createNationality(data: any){
-
-  }
-
-  delete(id: string){
-
+    let url = this.systemApiUrl.concat(Constant.NATINALITY_UPDATE).replace('{id}', id);
+    return this.http.put(url, data, { headers: headers }).toPromise()
   }
 
 }

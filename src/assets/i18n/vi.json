@@ -827,6 +827,10 @@
     "category-nationality-code2" : "Mã 2 ký tự",
     "category-nationality-code3" : "Mã 3 ký tự",
     "category-nationality-name" : "Tên quốc gia, quốc tịch",
+    "category-nationality-create-success": "Tạo mới quốc gia, quốc tịch thành công",
+    "category-nationality-create-failed": "Tạo mới quốc gia, quốc tịch thất bại",
+    "category-nationality-update-success": "Cập nhật quốc gia, quốc tịch thành công",
+    "category-nationality-update-failed": "Cập nhật quốc gia, quốc tịch thất bại",
 
     "category-gender_category_title": "Giới tính",
     "category-gender-id" : "Id giới tính",
@@ -1057,6 +1061,10 @@
     "category-file-status_category_title": "Tình trạng hồ sơ",
     "category-file-status-name": "Tên",
     "category-file-status-code": "Mã",
+    "category-file-status-create-success": "Tạo mới tình trạng hồ sơ thành công",
+    "category-file-status-create-failed": "Tạo mới tình trạng hồ sơ thất bại",
+    "category-file-status-update-success": "Cập nhật tình trạng hồ sơ thành công",
+    "category-file-status-update-failed": "Cập nhật tình trạng hồ sơ thất bại",
 
     "sync-config-job": "Công việc",
     "sync-config-job-name": "Tên",
