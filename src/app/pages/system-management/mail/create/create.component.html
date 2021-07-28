@@ -72,7 +72,7 @@
                         <div class="row mb-3">
                             <label for="protocol" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'mail-protocol' | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
-                                <select formControlName="protocol" class="form-control custom-select" name="protocol">
+                                <select formControlName="protocol" class="form-control custom-select edit-form" name="protocol">
                                     <option class="title" value="">{{'mail-select_protocol' | translate}}</option>
                                     <option *ngFor="let protocol of listProtocols" value="{{protocol.id}}">{{protocol.name}}</option>          
                                 </select>
