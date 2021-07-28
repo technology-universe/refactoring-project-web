@@ -120,7 +120,7 @@ export class Level3Component implements OnInit {
 
     search($event) {
         this.page = 1
-        this.searchKey = $event.target.value;
+        this.searchKey = $event['search_string'];
         this.getWard(this.districtCode);
     }
 

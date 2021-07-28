@@ -75,9 +75,9 @@
                         </div>
                         <div class="table-responsive">
                             <table class="table table-borderless table-hover">
-                                <thead>
+                                <thead class="table-light">
                                     <tr>
-                                        <th class="pl-0 pb-1">
+                                        <th class="p-1">
                                             <selectbox [data]="listFuncModules" [title]="selectboxFuncModuleTitle" (onSelect)="onSelectFuncModule($event)"></selectbox>
                                         </th>
                                         <th class="w-20px pl-0 pr-0"></th>
@@ -89,6 +89,35 @@
                                     </tr>
                                   </thead>
                                 <tbody *ngIf="PO_showingData.length > 0">
+                                    <!-- <tr style="height: 45px!important;">
+                                        <td>{{'global_all' | translate}}
+                                        </td>   
+                                        <td class="middle-right"></td>                                  
+                                        <td class="text-center">
+                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                            #perm_view_all 
+                                            [checked]="Perm_checkboxAll('view')"
+                                            (change)="Perm_onCheckAll('view', perm_view_all.checked)" name="permissionCheckbox">
+                                        </td>
+                                         <td class="text-center">
+                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                            #perm_create_all
+                                            [checked]="Perm_checkboxAll('create')"
+                                            (change)="Perm_onCheckAll('create', perm_create_all.checked)" name="permissionCheckbox">
+                                        </td>
+                                        <td class="text-center">
+                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                            #perm_update_all
+                                            [checked]="Perm_checkboxAll('update')"
+                                            (change)="Perm_onCheckAll('update', perm_update_all.checked)" name="permissionCheckbox">
+                                        </td>
+                                        <td class="text-center">
+                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                            #perm_delete_all
+                                            [checked]="Perm_checkboxAll('delete')"
+                                            (change)="Perm_onCheckAll('delete', perm_delete_all.checked)" name="permissionCheckbox">
+                                        </td>
+                                    </tr> -->
                                     <tr style="height: 45px!important;" *ngFor="let perm of PO_showingData | slice: (PO_page-1) * pageSize : PO_page * pageSize">
                                         <td >
                                             {{perm.name}} 
@@ -99,12 +128,12 @@
                                             <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="PO_openUpdateModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         </td>                                  
                                         <td class="text-center">
-                                            <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
+                                            <input [disabled]="Perm_disabled(perm.id, 'view')" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'view')" #perm_view 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
                                          <td class="text-center">
-                                            <input [disabled]=" Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                            <input [disabled]="Perm_disabled(perm.id, 'create')" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'create')" #perm_create 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
@@ -114,7 +143,7 @@
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>
                                         <td class="text-center">
-                                            <input [disabled]="Perm_disabled(perm.id, 'update')" type="checkbox" class="form-check-input my-auto" 
+                                            <input [disabled]="Perm_disabled(perm.id, 'delete')" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="Perm_checkBox(perm.id, 'delete')" #perm_delete 
                                             (change)="Perm_onCheck(perm, perm_view.checked, perm_create.checked, perm_update.checked, perm_delete.checked)" name="permissionCheckbox">
                                         </td>

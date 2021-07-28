@@ -98,7 +98,7 @@ export class TaskCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let createAt = formatDate(new Date(), 'dd/MM/yyyy HH:mm:ss', 'en-US')
+        let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
         // Tạo mới
         if (this.isCreatePage) {
             let data = {
@@ -129,10 +129,10 @@ export class TaskCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("sync-config-task-create_success"));
                         this.back();
                     } else {
-                        if (!this.actionFormGroup.get('syncJob')) {
+                        if (!this.actionFormGroup.get('syncJob') || this.actionFormGroup.get('syncJob').value == "") {
                             this.toast.error(this.translate.instant("sync-config-task_jobName_require"));
                         }
-                        if (!this.actionFormGroup.get("syncStatus")) {
+                        if (!this.actionFormGroup.get("syncStatus") || this.actionFormGroup.get('syncStatus').value == "") {
                             this.toast.error(this.translate.instant("sync-config-task_statusName_require"))
                         }
                     }
