@@ -662,6 +662,7 @@
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
     "layer-list-all_layers": "Tất cả các lớp",
+    "layer-list-zoom_to_layer": "Phóng tới lớp dữ liệu",
 
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
