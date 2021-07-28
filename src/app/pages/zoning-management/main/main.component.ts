@@ -85,7 +85,7 @@ export class MainComponent implements AfterViewInit {
     this.initMap();
     this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
-      if (e) {
+      if (e.geometry) {
         let layer: FeatureLayer = e.layer;
         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
         this._objectId = e.attributes.OBJECTID;
@@ -358,44 +358,40 @@ export class MainComponent implements AfterViewInit {
   }
 
   onSelectLayerEditor($event) {
-    this.selectedLayerToEditor = $event.data;
-    let mode = $event.mode;
-    if (mode == EditorWidgetConfig.mode.handmade) {
-      let shapeType = this.selectedLayerToEditor.shapeType;
-      if (shapeType == "Point") {
-        this.mapService.drawPoint((coord, geometry) => {
-          this.addingFeatureData = coord;
-          this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
-            this.addingFeatureDistWard = e;
-            let result = {
-              distWard: this.addingFeatureDistWard,
-              coord: this.addingFeatureData
-            }
-            this._editorWidget.onAddingFeature(result);
-          })
-        })
-      }
-      if (shapeType == "Polygon") {
-        this.mapService.drawPolygon("click", (coord, geometry) => {
-          this.addingFeatureData = [coord];
-          this.addingFeatureDistWard = {
-            district: {
-              name: "",
-              code: "",
-              type: ""
-            },
-            ward: {
-              name: "",
-              code: ""
-            }
+    this.selectedLayerToEditor = $event;
+    this.toggleLayer({
+      type: "single",
+      checked: true,
+      data: [this.selectedLayerToEditor]
+    })
+    this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
+    let shapeType = this.selectedLayerToEditor.shapeType;
+    if (shapeType == "Point") {
+      this.mapService.drawPoint((e) => {
+        this.addingFeatureData = e;
+        this._editorWidget.onAddingFeature(this.addingFeatureData);
+      })
+    }
+    if (shapeType == "Polygon") {
+      this.mapService.drawPolygon("click", (coord, geometry) => {
+        this.addingFeatureData = [coord];
+        this.addingFeatureDistWard = {
+          district: {
+            name: "",
+            code: "",
+            type: ""
+          },
+          ward: {
+            name: "",
+            code: ""
           }
-          let result = {
-            distWard: this.addingFeatureDistWard,
-            coord: this.addingFeatureData
-          }
-          this._editorWidget.onAddingFeature(result);
-        })
-      }
+        }
+        let result = {
+          distWard: this.addingFeatureDistWard,
+          coord: this.addingFeatureData
+        }
+        this._editorWidget.onAddingFeature(this.addingFeatureData);
+      })
     }
   }
 
