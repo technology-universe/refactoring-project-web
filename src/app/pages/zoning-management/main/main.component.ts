@@ -15,13 +15,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
 import { Polygon, Point } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
-import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import Graphic from '@arcgis/core/Graphic';
-import * as webMercatorUtils from "@arcgis/core/geometry/support/webMercatorUtils";
-
 import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
 import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
-
+import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
 
 
 @Component({
@@ -58,8 +55,12 @@ export class MainComponent implements AfterViewInit {
   selectedLayerToEditor: LayerListModel;
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
-
+  addingFeatureDistWard: any;
   inputShapeEditor: ShapeModel;
+
+  selectedLayerToSearchSpatial: LayerListModel;
+  selectedFeatureLayerToSearchSpatial: FeatureLayer;
+  searchSpatialResultData: any;
 
   // Click Event
   _objectId: number;
@@ -88,7 +89,10 @@ export class MainComponent implements AfterViewInit {
         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
         this._objectId = e.attributes.OBJECTID;
         this.clickAttributes = e.attributes;
-        this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
+        if (this.clickLayer) {
+          this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
+        }
+        
 
         this.getClickData_MainAPI(e.attributes);
         const shape = new ShapeModel();
@@ -313,6 +317,16 @@ export class MainComponent implements AfterViewInit {
     this.isShowSearchWidget = false;
   }
 
+  querySpatial($event){
+    let geometry = $event.geometry;
+    this.selectedLayerToSearchSpatial = $event.layerData;
+    this.selectedFeatureLayerToSearchSpatial = this.returnFeatureLayer(this.selectedLayerToSearchSpatial.id);
+    this.mapService.spatialQueryFeaturelayer(this.selectedFeatureLayerToSearchSpatial, geometry,  this.selectedLayerToSearchSpatial.shapeType, (rs) => {
+      //return data after call api get search spatial data
+      this._searchWidget.onSpatialQueryResults(rs);
+    })
+  }
+
   zoomToFeature($event) {
     let shape = $event.shape as ShapeModel;
     if (shape.type === "Point") {
@@ -333,26 +347,45 @@ export class MainComponent implements AfterViewInit {
     else this._editorWidget.close();
   }
 
-  onSelectLayerEditor($event) {
-    this.selectedLayerToEditor = $event;
-    this.toggleLayer({
-      type: "single",
-      checked: true,
-      data: [this.selectedLayerToEditor]
-    })
-    this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
-    let shapeType = this.selectedLayerToEditor.shapeType;
-    if (shapeType == "Point") {
-      this.mapService.drawPoint((e) => {
-        this.addingFeatureData = e;
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
-      })
-    }
-    if (shapeType == "Polygon") {
-      this.mapService.drawPolygon((e) => {
-        this.addingFeatureData = [e];
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
-      })
+  onSelectLayerEditor($event){
+    this.selectedLayerToEditor = $event.data;
+    let mode = $event.mode;
+    if (mode == EditorWidgetConfig.mode.handmade) {
+      let shapeType = this.selectedLayerToEditor.shapeType;
+      if (shapeType == "Point"){
+        this.mapService.drawPoint((coord, geometry)=> {
+          this.addingFeatureData = coord;
+          this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+            this.addingFeatureDistWard = e;
+            let result = {
+              distWard: this.addingFeatureDistWard,
+              coord: this.addingFeatureData
+            }
+            this._editorWidget.onAddingFeature(result);
+          })
+        })
+      } 
+      if (shapeType == "Polygon"){
+        this.mapService.drawPolygon("click", (coord, geometry)=> {
+          this.addingFeatureData = [coord];
+          this.addingFeatureDistWard = {
+            district: {
+              name: "",
+              code: "",
+              type: ""
+            },
+            ward: {
+              name: "",
+              code: ""
+            }
+          }
+          let result = {
+            distWard: this.addingFeatureDistWard,
+            coord: this.addingFeatureData
+          }
+          this._editorWidget.onAddingFeature(result);
+        })
+      }
     }
   }
 
