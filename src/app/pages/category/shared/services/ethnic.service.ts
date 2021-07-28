@@ -14,8 +14,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class EthnicService {
-    //systemApiUrl = environment.MAIN_API_URL;
-    systemApiUrl = "http://localhost:9978/doit-api-main/v1/"
+    systemApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {

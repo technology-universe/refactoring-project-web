@@ -10,8 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class GenderService {
-    //systemApiUrl = environment.MAIN_API_URL;
-    systemApiUrl = "http://localhost:9978/doit-api-main/v1/"
+    systemApiUrl = environment.MAIN_API_URL;
 
     token: string;
     userId: string;
