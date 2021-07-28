@@ -42,8 +42,8 @@ export class JobCreateComponent implements OnInit {
             name: new FormControl('', [Validators.required]),
             description: new FormControl('', [Validators.required]),
             objClass: new FormControl('', [Validators.required]),
-            syncURL: new FormControl('', [Validators.required]),
-            apiMain: new FormControl('', [Validators.required])
+            syncURL: new FormControl('', [Validators.required, Validator.UrlValidator]),
+            apiMain: new FormControl('', [Validators.required, Validator.UrlValidator])
         })
         this.checkUrl()
         if (!this.isCreatePage && this.jobId) this.loadData();

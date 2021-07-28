@@ -18,7 +18,7 @@ export class LegalDocumentTypeComponent implements OnInit {
 
   sortBy: string = '';
   sortOrder: string = '';
-  @Input() searchKey: string
+  searchKey: string = "";
 
   constructor(private router: Router, private legalDocumentTypeService: LegalDocumentTypeService, public toast: ToastrService) { }
 
@@ -49,7 +49,7 @@ export class LegalDocumentTypeComponent implements OnInit {
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
     try {
-      this.legalDocumentTypeService.searchAllLegalDocumentTypes(sortOrder, sortBy, searchKey).subscribe(rs => {
+      this.legalDocumentTypeService.searchAllLegalDocumentTypes(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allLegalDocumentTypes = result.data;
@@ -64,24 +64,8 @@ export class LegalDocumentTypeComponent implements OnInit {
     }
   }
 
-  detail(id: string){
-
+  search($event: any){
+    this.searchKey = $event.search_string
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey)
   }
-
-  create() {
-
-  }
-
-  edit(id: string) {
-
-  }
-
-  delete(id: string){
-
-  }
-
-  submit($event){
-
-  }
-  
 }

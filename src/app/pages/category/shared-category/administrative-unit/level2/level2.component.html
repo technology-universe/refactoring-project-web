@@ -1,33 +1,28 @@
 <div class="card">
     <div class="card-body">
         <div class="row">
-            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 26px;">{{'category-auto-update' | translate}}:</label>
-            <div class="col-4">
-                <select id="se-option" class="custom-select" style="width: 90% !important">
-                    <option>{{'category-every-day' | translate}}</option>
-                    <option>{{'category-every-week' | translate}}</option>
-                    <option>{{'category-every-month' | translate}}</option>
-                </select>
-            </div>
-            <div class="col-6">
-                <button class="btn btn-success btnHeader" style="height: 38px !important;"><i class="mdi mdi-check"></i> {{"global_submit" | translate}}</button>
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <searchbox [id]='"searchLevel2"' [value]="searchKey" (onSearch)="search($event)">
+                            </searchbox>
+                        </div>
+                    </form>
+                    <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" |
+                        translate}}</button>
+                </div>
             </div>
         </div>
         <div class="row">
             <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-province-name' | translate}}:</label>
             <div class="col-4">
                 <select (change)="loadData($event.target.value)" class="custom-select" style="width: 90% !important">
-                    <option value="" disabled selected class="text-center"></option>
+                    <option value="" disabled selected class="text-center">{{'category-level-1-select' | translate}}</option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
                     </option>
                 </select>
-            </div>
-        </div>
-        <div class="row">
-            <label class="col-2" for="search" style="font-weight: bold; padding-right: 20px;">{{'global_search' | translate}}:</label>
-            <div class="col-4">
-                <input type="text" class="form-control" style="width: 90% !important" [value]="searchKey" (keyup)="search($event)">
             </div>
         </div>
     </div>
@@ -39,17 +34,12 @@
                 <tr>
                     <th scope="col" class="text-center">{{'category-district-code' | translate}}</th>
                     <th scope="col" class="text-center">{{'category-district-name' | translate}}</th>
-                    <th scope="col" class="text-center">{{'category-level' | translate}}
-                    </th>
-                    <th scope="col" class="text-center">{{'sync-date' | translate}}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let district of listDistrict | slice: (page-1) * pageSize : page * pageSize">
                     <td class="text-center" style="height: 45px;">{{district.code}}</td>
                     <td class="text-center">{{district.name}}</td>
-                    <td class="text-center">{{district.level}}</td>
-                    <td class="text-center"></td>
                 </tr>
             </tbody>
         </table>
