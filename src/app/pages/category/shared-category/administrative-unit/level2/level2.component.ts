@@ -5,6 +5,11 @@ import { ToastrService } from 'ngx-toastr';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
+import { LgspDistrict } from '@app/pages/category/shared/models/lgsp.model';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { formatDate } from '@angular/common';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 
 
 @Component({
@@ -15,7 +20,7 @@ import { Router, ActivatedRoute } from '@angular/router'
 export class Level2Component implements OnInit {
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
-    
+    allDistricts: DistrictModel[] = []
     //pagination
     page: number = 1;
     pageSize: number = 10;
@@ -26,8 +31,23 @@ export class Level2Component implements OnInit {
     sortBy: string = 'code'
     sortOrder: string = 'asc'
 
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    title: string;
+    subTitle: string;
+    modalType: string;
+
+    lgspList: LgspDistrict[] = []
+
+    @ViewChild(ConfirmModalComponent) notifyModal;
+
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute,
+        public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -38,7 +58,8 @@ export class Level2Component implements OnInit {
 
     ngOnInit(): void {
         this.getProvince()
-        // this.loadData(this.provinceCode);
+        this.getAllDistrict()
+        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChanges){
@@ -102,6 +123,150 @@ export class Level2Component implements OnInit {
         this.page = 1
         this.searchKey = $event['search_string'];
         this.getDistrict(this.provinceCode);
+    }
+
+    getAllDistrict(){
+        this.service.getAllDistrict().subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                this.allDistricts = result['data']
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            if (res['error_code'] === "0"){
+                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucQuanHuyen').subscribe(data => {
+                    var result = data["result"]
+                    this.lgspList = result as LgspDistrict[] 
+                })    
+            }
+        })
+    }
+
+    //
+    async submit() {
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList){
+            let data = {
+                'code': lgsp.MAQUANHUYEN.toString(),
+                'name': lgsp.TENQUANHUYEN.toString(),
+                'province' : {
+                    'code': lgsp.MATINHTHANH.toString()
+                },
+                'lgspId': lgsp.MAQUANHUYEN.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            }
+            if (this.allDistricts.length == 0){
+                this.service.createDistrict(data).then(rs =>{
+                    if (rs['code'] == 0){
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                        console.log(rs['message'])
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let district of this.allDistricts){
+                    if (district.lgspId == lgsp.MAQUANHUYEN){
+                        exist = 1;
+                        if (!(district.code == lgsp.MAQUANHUYEN && district.name == lgsp.TENQUANHUYEN)){
+                            await this.service.updateDistrict(data, district.id).then(rs =>  {
+                                if (rs['code'] == 0){
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    await this.service.createDistrict(data).then(rs => {
+                        if (rs['code'] == 0){
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0){
+            if (createMes == 0){
+                this.toast.success(this.translate.instant("category-district-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-district-create-failed"));
+            }    
+        }
+        
+        if (this.updateCheck > 0) {
+            if (updateMes == 0) {
+                this.toast.success(this.translate.instant("category-district-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-district-update-failed"))
+            }    
+        }
+
+        this.loadData(this.provinceCode);        
+        this.notifyModal.close();
+    }
+
+    notify(){
+        let exist = 0
+        for (let lgsp of this.lgspList){
+            if (this.allDistricts.length == 0){
+                this.createCount++
+            }
+            else {
+                for (let district of this.allDistricts){
+                    if (district.lgspId == lgsp.MAQUANHUYEN){
+                        exist = 1;
+                        if (!(district.code == lgsp.MAQUANHUYEN && district.name == lgsp.TENQUANHUYEN)){
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    this.createCount++
+                }
+            }
+        }
+    }
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
+
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
     }
 
 }

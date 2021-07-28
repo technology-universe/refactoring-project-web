@@ -181,7 +181,7 @@ export class EthnicComponent implements OnInit {
         }
 
         if (this.updateCheck > 0) {
-            if (updateMes == 0 && this.updateCount > 0) {
+            if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-ethnic-update-success"));
             }
             else {
