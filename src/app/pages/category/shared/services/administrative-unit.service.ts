@@ -99,12 +99,20 @@ export class AdministrativeUnitService {
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 
+    getAllDistrict() {
+        const url = this.systemApiUrl.concat(Constant.DISTRICT_GET)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        return this.http.get(url, { headers: headers })
+    }
+
     createWard(data: any) {
         let headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
-
         let url = this.systemApiUrl.concat(Constant.WARD_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
@@ -114,8 +122,17 @@ export class AdministrativeUnitService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
-
         let url = this.systemApiUrl.concat(Constant.WARD_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
+
+    getAllWard() {
+        const url = this.systemApiUrl.concat(Constant.WARD_GET)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        return this.http.get(url, { headers: headers })
+    }
+
 }

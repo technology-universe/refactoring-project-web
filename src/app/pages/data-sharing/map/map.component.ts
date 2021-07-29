@@ -93,7 +93,18 @@ export class MapComponent implements AfterViewInit {
     if (this._layerData.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
       this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
       this._map.add(this.selectedFeatureLayer);
-      // this.mapService.zoomToLayerExtent(this.selectedFeatureLayer)
+      //zoom to layer
+      let query = this.selectedFeatureLayer.createQuery();          
+      query.where = "1=1";
+      query.outSpatialReference = this._view.spatialReference;
+      this.selectedFeatureLayer.queryFeatures(query).then(function(response){   
+        this._view.goTo(response.features, {
+          zoom: 13
+        }).then(() => {
+          let zoom = this._view.zoom;
+          if (zoom < 13) this._view.zoom = 13
+        });       
+      }.bind(this));
     }
     
   }
