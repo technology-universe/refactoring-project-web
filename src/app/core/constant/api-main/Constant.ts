@@ -10,34 +10,44 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
 
-
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     // ADMINISTRATIVE UNIT CATEGORY
     PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PROVINCE_CREATE: 'Province',
+    PROVINCE_UPDATE: 'Province/{id}',
     DISTRICT_OF: 'District/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    DISTRICT_GET: 'District',
+    DISTRICT_CREATE: 'District',
+    DISTRICT_UPDATE: 'District/{id}',
     WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-
+    WARD_GET: 'Ward',
+    WARD_CREATE: 'Ward',
+    WARD_UPDATE: 'Ward/{id}',
     // ETHNIC CATEGORY
     ETH_GET_LIST: "Ethnic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ETH_GET_BY_ID: "Ethnic/{id}",
     ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-
+    ETH_CREATE: 'Ethnic',
+    ETH_UPDATE: 'Ethnic/{id}',
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     RC_GET_BY_ID: "Religion/{id}",
     RC_LIST_PAGING: "Religion/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-
+    RC_CREATE: 'Religion',
+    RC_UPDATE: 'Religion/{id}',
     //NATINALITY CATEGORY
     NATINALITY_LIST: 'Nationality',
     NATINALITY_SEARCH: "Nationality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     NATINALITY_DETAIL: 'nationality/{id}',
+    NATINALITY_CREATE: 'Nationality',
+    NATINALITY_UPDATE: 'Nationality/{id}',
 
     //GENDER CATEGORY
     GENDER_LIST: 'Gender',
     GENDER_SEARCH: "Gender?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    GENDER_DETAIL: 'Gender/{id}',
-
+    GENDER_CREATE: 'Gender',
+    GENDER_UPDATE: 'Gender/{id}',
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector",
     EC_LIST_PAGING: "EconomicSector/listPaging",
@@ -246,6 +256,8 @@ export const Constant = {
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     FILE_STATUS_GET_BY_ID: "FileStatus/{id}",
     FILE_STATUS_LIST_PAGING: "FileStatus/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    FILE_STATUS_CREATE: "FileStatus",
+    FILE_STATUS_UPDATE: "FileStatus/{id}",
 
     // SYNC JOBS
     SYNC_JOB_GET_LIST: "SyncJob?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -275,4 +287,36 @@ export const Constant = {
     // ITPINDUSTRIAL PARK
     ZONING_INDUSTRIAL_PARK_LIST: "ITPIndustrialPark",
     ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
+
+    // ITP Industrial Cluster
+    ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster',
+    ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_CLUSTER_DETAIL: 'ITPIndustrialCluster/{id}',
+    ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
+    ITP_INDUSTRIAL_CLUSTER_UPDATE: "ITPIndustrialCluster/{id}",
+    ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
+    
+    // ITP Industrial Park
+    ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark',
+    ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_PARK_DETAIL: 'ITPIndustrialPark/{id}',
+    ITP_INDUSTRIAL_PARK_CREATE: "ITPIndustrialPark",
+    ITP_INDUSTRIAL_PARK_UPDATE: "ITPIndustrialPark/{id}",
+    ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
+
+    // ITP Market
+    ITP_MARKET_LIST: 'ITPMarket',
+    ITP_MARKET_SEARCH: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_DETAIL: 'ITPMarket/{id}',
+    ITP_MARKET_CREATE: "ITPMarket",
+    ITP_MARKET_UPDATE: "ITPMarket/{id}",
+    ITP_MARKET_DELETE: "ITPMarket/{id}",
+
+    // ITP Mall
+    ITP_MALL_LIST: 'ITPMall',
+    ITP_MALL_SEARCH: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MALL_DETAIL: 'ITPMall/{id}',
+    ITP_MALL_CREATE: "ITPMall",
+    ITP_MALL_UPDATE: "ITPMall/{id}",
+    ITP_MALL_DELETE: "ITPMall/{id}",
 }

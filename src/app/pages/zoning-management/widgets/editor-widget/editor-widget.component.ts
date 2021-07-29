@@ -2,11 +2,13 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { LayerListService } from '../../shared/services/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { environment } from '@env/environment';
+import { Constant } from '@core/constant/api-main/Constant';
 
 @Component({
   selector: 'editor-widget',
@@ -32,7 +34,9 @@ export class EditorWidgetComponent implements OnInit {
    selectedLayerFields: any;
 
    isAddingFeature: boolean = false;
-  addingData: any;
+   addingData: any;
+
+   apiUrl = environment.MAIN_API_URL;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService) { 
@@ -43,7 +47,7 @@ export class EditorWidgetComponent implements OnInit {
    }
  
    loadData(){
-     try {
+    try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -57,7 +61,7 @@ export class EditorWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-   }
+  }
  
    open(){
      this.isHiddenEditorWidget = false;

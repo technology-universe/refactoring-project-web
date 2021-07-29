@@ -480,7 +480,56 @@ export class MainComponent implements OnInit {
       ​​​permissionGroup: this.GP_selectedData
     } as PermissionActionModel;
 
-    this.Perm_listActionPermissions = Basic.replaceOrAddAfterCheckPermission(this.Perm_listActionPermissions, data)
+    this.Perm_listActionPermissions = Basic.replaceOrAddAfterCheckPermission(this.Perm_listActionPermissions, data);
+    // this.Perm_submitSaveChanges();
+  }
+
+  Perm_checkboxAll(type: string){
+    let check;
+    let arr = [];
+    for (let objClass of this.PO_showingData) {
+      for (let perm of this.Perm_listPermissionByGroup){ 
+        if (objClass.id == perm.objClass.id) arr.push(perm);
+      }
+    }
+    if (type == "view") {
+      check = arr.every(function (e) {
+        return e.allowView === 1;
+      });
+    }
+    if (type == "create") {
+      check = arr.every(function (e) {
+        return e.allowCreate === 1;
+      });
+     }
+     if (type == "update") {
+      check = arr.every(function (e) {
+        return e.​​​allowUpdate === 1;
+      });
+     }
+     if (type == "delete") {
+      check = arr.every(function (e) {
+        return e.allowDelete === 1;
+      });
+     }
+    
+    return check;
+  }
+
+  Perm_onCheckAll(type: string, isCheck: boolean) {
+    // this.Perm_isShowSaveBtn = true;
+    for (let obj of this.PO_showingData){
+      let data = {
+        objClass: obj,
+        ​​​permissionGroup: this.GP_selectedData
+      }
+      if (type == "view") data​​['allowView'] = isCheck ? 1 : 0;
+      if (type == "create") data​​['allowCreate'] = isCheck ? 1 : 0;
+      if (type == "update") data​​['​​​allowUpdate'] = isCheck ? 1 : 0;
+      if (type == "delete") data​​['allowDelete'] = isCheck ? 1 : 0;
+      this.Perm_listActionPermissions = Basic.replaceOrAddAfterCheckPermission(this.Perm_listActionPermissions, data);
+    }
+    this.Perm_submitSaveChanges();
   }
 
   Perm_submitSaveChanges(){
@@ -496,6 +545,7 @@ export class MainComponent implements OnInit {
             } else this.Perm_create(item);
           }
           this.Perm_isShowSaveBtn = false;
+          this.Perm_loadData(this.groupPermissionId); // new code
         } else {
           this.toast.error(result.message);
         }

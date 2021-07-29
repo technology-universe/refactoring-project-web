@@ -1,0 +1,13 @@
+{
+    "/login": {
+        "target": "https://api.binhduong.gov.vn:8687/API-DVCQG/1.0/mapi",
+        "secure": false,
+        "changeOrigin": true
+    },
+
+    "/call": {
+        "target": "https://api.binhduong.gov.vn:8687/API-DVCQG/1.0/mapi",
+        "secure": false,
+        "changeOrigin": true
+    }
+}

@@ -222,6 +222,22 @@ export class MainComponent implements AfterViewInit {
     const sublayer = this.mapImageLayers.findSublayerById(id);
     sublayer.visible = visible;
   }
+
+  zoomToSublayerBound(layerUrl: string){
+    let id = this.returnMapServerId(layerUrl);
+    const sublayer = this.mapImageLayers.findSublayerById(id);
+    let query = sublayer.createQuery();          
+    query.where = "1=1";
+    query.outSpatialReference = this._view.spatialReference;
+    sublayer.queryFeatures(query).then(function(response){   
+      this._view.goTo(response.features, {
+        zoom: 13
+      }).then(() => {
+        let zoom = this._view.zoom;
+        if (zoom < 13) this._view.zoom = 13
+      });       
+    }.bind(this));
+  }
   //#endregion
 
   //#region Click Infor

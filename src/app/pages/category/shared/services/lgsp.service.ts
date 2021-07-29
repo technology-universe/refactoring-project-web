@@ -1,39 +1,40 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/constant/api-main/Constant';
 import { TranslateService } from '@ngx-translate/core';
-import { CacheAll } from '@core/lib/cache';
-
+import {from, Observable} from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
 })
 export class LgspService {
-    lgspApiUrl = environment.LGSP_API_URL;
-    lgspToken: any
     
     constructor(private http: HttpClient, public translate: TranslateService) { 
     }
 
-    loginLgsp(){
-        const url = 'https://api.binhduong.gov.vn:8687/token?grant_type=client_credentials'
+    loginLgspDVC() : Observable<any>{
         const headers = new HttpHeaders({
-            'Authorization': 'Basic ' + btoa("hiNYM0LxClqfzROdjhB8eB5RZ18a:umigtkYxjok19t6DYdASazVB4fUa")
-        });
-        return this.http.post(url, null, {headers: headers})
-    }
-
-    getListFromLgsp(obj: string, token: string){
-        const url = this.lgspApiUrl.concat(obj)
-        const headers = new HttpHeaders({
-            'Authorization': 'Bearer ' + token
+            'Content-Type': 'application/json',
+            'Access-Control-Expose-Headers': '*',
+            'dstcode': 'VN:GOV:000.00.00.G22:vpcpdvcprovider',
         });
         const body = {
-            'key': 'MOTCUA',
-            'secretkey': 'AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5',
-            'DonViID': '5'
+            username: 'dailv',
+            password: 'dailv'
         }
-        return this.http.post(url, body, {headers: headers})
+        return this.http.post('/login', body, {headers: headers})
+    }
+
+    getListFromLgspDVC(session: string, service: string){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Access-Control-Expose-Headers': '*',
+            'dstcode': 'VN:GOV:000.00.00.G22:vpcpdvcprovider',
+        });
+        const body = {
+            'session': session,
+            'service': service,
+        }
+        return this.http.post('/call', body, {headers: headers})
     }
 }

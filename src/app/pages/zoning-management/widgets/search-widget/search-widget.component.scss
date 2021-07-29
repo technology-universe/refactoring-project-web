@@ -39,7 +39,22 @@
             font-size: .8rem;
             color: rgb(0, 56, 112);
         }
-        
-        
+
+        .search-table-title, .search-table-content {
+            font-size: .8rem!important;
+        }
     }
+}
+
+.auto-break {
+    // word-wrap: break-word;
+    // overflow-wrap: break-word;
+    width: 100px!important;
+    padding: .2rem;
+    text-align: left;
+}
+
+.center-title {
+    vertical-align: middle; 
+    text-align: center;
 }
