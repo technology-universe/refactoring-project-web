@@ -1,0 +1,92 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-format-list-bulleted mdi-18px"></i></span>
+            {{'sidebar-menu-category' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-target' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <span *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</span>
+                </div>  
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+
+                        <input type="hidden" formControlName="id">
+
+                        <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
+                                <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
+                                    <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                                        {{'indicator-target-name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-description' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="description" formControlName="description">
+                            </div>
+                        </div>
+
+
+                        <div class="row mb-3">
+                            <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-parent' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <div class="dropdownTree_container">
+                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="parentText"
+                                        autocomplete="off" (click)="hideTree = !hideTree" readonly>
+                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
+                                    <div class="dropdownTree_content" [hidden]="hideTree">
+
+                                        <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
+                                            (onNodeExpand)="onNodeExpand($event)" (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
+                                            <ng-template pTemplate="header">
+                                                <tr>
+                                                    <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>
+                                                    <th>{{'category-economic-sector-name' | translate}}</th>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                                <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                                    <td style="white-space: nowrap;">
+                                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                        {{rowData.code}}
+                                                    </td>
+                                                    <td>{{rowData.name}}</td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-treeTable>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
