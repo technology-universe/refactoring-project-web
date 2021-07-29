@@ -64,6 +64,7 @@
     "global_selectbox-title": "--- Lựa chọn dữ liệu ---",
     "global_selectbox-multichoice-title": "--- Chọn một hoặc nhiều dữ liệu ---",
     "global_unknown": "Không xác định",
+    "global_more_detail": "Tìm hiểu thêm",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -210,6 +211,12 @@
     "user-choose_file": "Chọn ảnh tải lên",
     "user-upload_avatar-fail": "Có lỗi xảy ra trong quá trình tải lên ảnh đại diện. Vui lòng thử lại hoặc tải lên ảnh khác!",
     "user-upload_avatar-invalid_format": "Định dạng tệp tải lên không được hỗ trợ. Vui lòng tải lên ảnh có định dạng '.png', '.jpg' hoặc '.gif'!",
+
+    "role-infor-modal_title": "Mô tả chi tiết vai trò",
+    "role-infor-modal_admin_detail": "Vai trò Quản trị viên, có toàn quyền sử dụng các tính năng của hệ thống.",
+    "role-infor-modal_operator_detail": "Vai trò Cán bộ vận hành, xử lý tất cả nghiệp vụ chính (trừ một số nghiệp vụ Quản trị hệ thống của Quản trị viên).",
+    "role-infor-modal_lgsp_detail": "Vai trò Liên thông trục, xử lý các nghiệp vụ liên quan đến Chia sẻ dữ liệu.",
+    "role-infor-modal_other_detail": "Các vai trò khác",
 
     "mail-title": "Cấu hình mail",
     "mail-port": "Port",
