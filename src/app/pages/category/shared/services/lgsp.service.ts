@@ -1,40 +1,33 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { TranslateService } from '@ngx-translate/core';
-import {from, Observable} from 'rxjs';
+import { CacheAll } from '@core/lib/cache';
+import { Constant } from '@core/constant/api-main/Constant';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
     providedIn: 'root'
 })
 export class LgspService {
-    
-    constructor(private http: HttpClient, public translate: TranslateService) { 
+
+    //systemApiUrl = environment.MAIN_API_URL;
+    systemApiUrl = 'http://localhost:9978/doit-api-main/v1/'
+    //auth
+    token: string;
+    userId: string;
+
+    constructor(private http: HttpClient) {
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     }
 
-    loginLgspDVC() : Observable<any>{
+    getLGSP_DVCQG(service: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            'Access-Control-Expose-Headers': '*',
-            'dstcode': 'VN:GOV:000.00.00.G22:vpcpdvcprovider',
+            'Authorization': 'Bearer ' + this.token
         });
-        const body = {
-            username: 'dailv',
-            password: 'dailv'
-        }
-        return this.http.post('/login', body, {headers: headers})
-    }
 
-    getListFromLgspDVC(session: string, service: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Access-Control-Expose-Headers': '*',
-            'dstcode': 'VN:GOV:000.00.00.G22:vpcpdvcprovider',
-        });
-        const body = {
-            'session': session,
-            'service': service,
-        }
-        return this.http.post('/call', body, {headers: headers})
+        const url = this.systemApiUrl.concat(Constant.CONNECT_LGSP_DVCQG).replace('{service}', service)
+        return this.http.get(url, { headers: headers });
     }
 }

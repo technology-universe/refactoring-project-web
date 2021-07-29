@@ -71,13 +71,9 @@ export class NationalityComponent implements OnInit {
     }
 
     getListFromLgspDVC() {
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            if (res['error_code'] === "0") {
-                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucQuocGia').subscribe(data => {
-                    var result = data["result"]
-                    this.lgspList = result as LgspNationality[]
-                })
-            }
+        this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspNationality[]
         })
     }
     //

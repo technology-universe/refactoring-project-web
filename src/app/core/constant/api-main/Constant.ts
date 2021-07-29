@@ -287,4 +287,7 @@ export const Constant = {
     // ITPINDUSTRIAL PARK
     ZONING_INDUSTRIAL_PARK_LIST: "ITPIndustrialPark",
     ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
+
+    // CONNECT LGSP
+    CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}"
 }
