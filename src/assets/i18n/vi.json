@@ -488,11 +488,11 @@
     "statistic-data-managementRoles":"Hình thức quản lý",
     "statistic-data-nameofInvestor":"Tên chủ đầu tư",
     "statistic-data-eqptStatus":"Thực trạng cơ sở vật chất",
-    "statistic-data-statusMarket ":"Tình trạng hoạt động",
+    "statistic-data-statusMarket":"Tình trạng hoạt động",
     "statistic-data-revenue":"Doanh thu",
     "statistic-data-rules":"Tình trạng phê duyệt nội quy",
     "statistic-data-Rules":"Tình trạng phê duyệt nội quy",
-
+    "statistic-data-Level" : "Cấp cửa hàng xăng dầu",
     "statistic-data-investmentPolicyDoc":"Văn bản chủ trương đầu tư",
     "statistic-data-price":"Giá hàng hóa",
     "statistic-data-note":"Ghi chú",
@@ -533,7 +533,33 @@
     "statistic-data-proj4112":"Thuộc danh sách cửa hàng xăng dầu theo đề án 4112",
     "statistic-data-Proj4112":"Thuộc danh sách cửa hàng xăng dầu theo đề án 4112",
     "statistic-range-all":"Tất cả",
+    "statistic-data-year":"Năm",
+    "statistic-data-SafeDistance": "Điều kiện về khoảng cách an toàn",
+    "statistic-data-CertStatus": "Tình trạng cấp giấy chứng nhận đủ điều kiện",
+    "statistic-data-EligibleFPFF": "Điều kiện PCCC, nghiệm thu PCCC",
+    "statistic-data-TrafficConnect": "Đầu nối giao thông",
+    "statistic-data-AppraisalFPFF": "Thẩm duyệt PCCC",
+    "statistic-data-AsBuilt": "Hoàn công công trình đưa vào sử dụng",
+    "statistic-data-HasIncidentRespEqpt": "Trang thiết bị ứng phó sự cố cháy nổ",
+    "statistic-data-EqptStatus": "Tình trạng thiết bị",
+    "statistic-data-ManagementRoles": "Đơn vị quản lý",
+    "statistic-data-Management": "Hình thức quản lý",
+    "statistic-data-Type": "Loại siêu thị",
+    "statistic-data-StatusMarket":"Tình trạng hoạt động",
+    "statistic-data-HasStoreRecoverSellEqpt": "Trang thiết bị chứa thu hồi và bán xăng dầu",
+    "statistic-data-HasLightningProtectEqpt": "Trang thiết bị chống sét và nối đất",
+    "statistic-data-ChemSafTrnSitu": "Tình hình huấn luyện an toàn hóa chất",
 
+    "statistic-data-PlanStatus": "Tình trạng xây dựng kế hoạch biện pháp",
+    "statistic-data-Incident": "Tình hình sự cố",
+    "statistic-data-Depot": "Kho chứa",
+    "statistic-data-HasEqpt": "Trang thiết bị ứng phó sự cố",
+    "statistic-data-Situation": "Tình hình diễn tập định kỳ ứng phó sự cố",
+    "statistic-data-LicenseStatus": "Tình trạng cấp giấy phép hạn chế",
+
+
+
+    
 
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
@@ -651,6 +677,11 @@
     "data-management-totalAreaLand": "Tổng diện tích đất",
     "data-management-": "",
 
+
+
+
+
+    
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",

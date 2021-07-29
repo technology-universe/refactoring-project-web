@@ -34,9 +34,9 @@ export class TabsRecordComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  scrollbarBody: PerfectScrollbarConfigInterface =  {};
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  
+
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
@@ -49,26 +49,32 @@ export class TabsRecordComponent implements OnInit {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
         this.allDataTable = [];
-        if (res.data.modelCode == 'MODELPARENT') {
+        if (res.data.modelCode == 1 || res.data.modelCode == 2) {
           this.allDataTable = res.data.list;
-          this.collectionSize = this.allDataTable.length;
-          this.objectData = Object.keys(this.allDataTable[0]);
-          const valueToRemove = ["shape","objectId"];
-          // const new_arr = arr.filter(item => item !== valueToRemove);
-          for (let i = 0; i < this.allDataTable.length; i++){
-            for (let key of this.objectData) {
-              const obj = this.allDataTable[i][key];
-              // console.log(obj);
-              if (obj instanceof Object) {
-                this.allDataTable[i][key] = obj.name;
-                // console.log(this.allDataTable[i][key]);
+          if (this.allDataTable.length > 0) {
+            this.collectionSize = this.allDataTable.length;
+            this.objectData = Object.keys(this.allDataTable[0]);
+            const valueToRemove = ["shape", "objectId"];
+
+            for (let a = 0; a < valueToRemove.length; a++) {
+              this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+              // console.log(this.objectData)
+            }
+            for (let i = 0; i < this.allDataTable.length; i++) {
+              for (let key of this.objectData) {
+                const obj = this.allDataTable[i][key];
+                // console.log(obj);
+                if (obj instanceof Object) {
+                  this.allDataTable[i][key] = obj.name;
+                  // console.log(this.allDataTable[i][key]);
+                }
               }
             }
+            this.changePage();
           }
-          this.changePage();
+
         }
 
-        // this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
       }
 
     });
