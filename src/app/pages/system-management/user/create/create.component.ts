@@ -9,6 +9,7 @@ import { UserService } from '../../shared/services/user.service';
 import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
 import { RoleModel } from "@shared/models/auth.model";
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -29,8 +30,10 @@ export class CreateComponent implements OnInit {
   listRoles: RoleModel[] = [];
   listPositions: RoleModel[] = [];
   listDepartments: RoleModel[] = [];
-   //confirm reset modal
+   //change avt modal
    @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
+   //role infor modal
+   @ViewChild(RoleInfoModalComponent) roleInforModal;
 
   constructor(public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
@@ -310,6 +313,10 @@ export class CreateComponent implements OnInit {
 
   openChangeAvtModal(){
     this.changeAvtModal.open();
+  }
+
+  openRoleInforModal(){
+    this.roleInforModal.open();
   }
 
   submitChangeAvt($event){

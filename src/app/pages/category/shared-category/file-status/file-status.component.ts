@@ -85,13 +85,9 @@ export class FileStatusComponent implements OnInit {
     }
 
     getListFromLgspDVC(){
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            if (res['error_code'] === "0"){
-                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTrangThaiHoSo').subscribe(data => {
-                    var result = data["result"]
-                    this.lgspList = result as LgspFileStatus[] 
-                })    
-            }
+        this.lgspService.getLGSP_DVCQG('LayDanhMucTrangThaiHoSo').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspFileStatus[]
         })
     }
     // 
@@ -160,7 +156,7 @@ export class FileStatusComponent implements OnInit {
         }
 
         if (this.updateCheck > 0) {
-            if (updateMes == 0 && this.updateCount > 0) {
+            if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-file-status-update-success"));
             }
             else {

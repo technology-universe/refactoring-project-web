@@ -64,6 +64,7 @@
     "global_selectbox-title": "--- Lựa chọn dữ liệu ---",
     "global_selectbox-multichoice-title": "--- Chọn một hoặc nhiều dữ liệu ---",
     "global_unknown": "Không xác định",
+    "global_more_detail": "Tìm hiểu thêm",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -211,6 +212,12 @@
     "user-choose_file": "Chọn ảnh tải lên",
     "user-upload_avatar-fail": "Có lỗi xảy ra trong quá trình tải lên ảnh đại diện. Vui lòng thử lại hoặc tải lên ảnh khác!",
     "user-upload_avatar-invalid_format": "Định dạng tệp tải lên không được hỗ trợ. Vui lòng tải lên ảnh có định dạng '.png', '.jpg' hoặc '.gif'!",
+
+    "role-infor-modal_title": "Mô tả chi tiết vai trò",
+    "role-infor-modal_admin_detail": "Vai trò Quản trị viên, có toàn quyền sử dụng các tính năng của hệ thống.",
+    "role-infor-modal_operator_detail": "Vai trò Cán bộ vận hành, xử lý tất cả nghiệp vụ chính (trừ một số nghiệp vụ Quản trị hệ thống của Quản trị viên).",
+    "role-infor-modal_lgsp_detail": "Vai trò Liên thông trục, xử lý các nghiệp vụ liên quan đến Chia sẻ dữ liệu.",
+    "role-infor-modal_other_detail": "Các vai trò khác",
 
     "mail-title": "Cấu hình mail",
     "mail-port": "Port",
@@ -482,11 +489,11 @@
     "statistic-data-managementRoles":"Hình thức quản lý",
     "statistic-data-nameofInvestor":"Tên chủ đầu tư",
     "statistic-data-eqptStatus":"Thực trạng cơ sở vật chất",
-    "statistic-data-statusMarket ":"Tình trạng hoạt động",
+    "statistic-data-statusMarket":"Tình trạng hoạt động",
     "statistic-data-revenue":"Doanh thu",
     "statistic-data-rules":"Tình trạng phê duyệt nội quy",
     "statistic-data-Rules":"Tình trạng phê duyệt nội quy",
-
+    "statistic-data-Level" : "Cấp cửa hàng xăng dầu",
     "statistic-data-investmentPolicyDoc":"Văn bản chủ trương đầu tư",
     "statistic-data-price":"Giá hàng hóa",
     "statistic-data-note":"Ghi chú",
@@ -527,7 +534,33 @@
     "statistic-data-proj4112":"Thuộc danh sách cửa hàng xăng dầu theo đề án 4112",
     "statistic-data-Proj4112":"Thuộc danh sách cửa hàng xăng dầu theo đề án 4112",
     "statistic-range-all":"Tất cả",
+    "statistic-data-year":"Năm",
+    "statistic-data-SafeDistance": "Điều kiện về khoảng cách an toàn",
+    "statistic-data-CertStatus": "Tình trạng cấp giấy chứng nhận đủ điều kiện",
+    "statistic-data-EligibleFPFF": "Điều kiện PCCC, nghiệm thu PCCC",
+    "statistic-data-TrafficConnect": "Đầu nối giao thông",
+    "statistic-data-AppraisalFPFF": "Thẩm duyệt PCCC",
+    "statistic-data-AsBuilt": "Hoàn công công trình đưa vào sử dụng",
+    "statistic-data-HasIncidentRespEqpt": "Trang thiết bị ứng phó sự cố cháy nổ",
+    "statistic-data-EqptStatus": "Tình trạng thiết bị",
+    "statistic-data-ManagementRoles": "Đơn vị quản lý",
+    "statistic-data-Management": "Hình thức quản lý",
+    "statistic-data-Type": "Loại siêu thị",
+    "statistic-data-StatusMarket":"Tình trạng hoạt động",
+    "statistic-data-HasStoreRecoverSellEqpt": "Trang thiết bị chứa thu hồi và bán xăng dầu",
+    "statistic-data-HasLightningProtectEqpt": "Trang thiết bị chống sét và nối đất",
+    "statistic-data-ChemSafTrnSitu": "Tình hình huấn luyện an toàn hóa chất",
 
+    "statistic-data-PlanStatus": "Tình trạng xây dựng kế hoạch biện pháp",
+    "statistic-data-Incident": "Tình hình sự cố",
+    "statistic-data-Depot": "Kho chứa",
+    "statistic-data-HasEqpt": "Trang thiết bị ứng phó sự cố",
+    "statistic-data-Situation": "Tình hình diễn tập định kỳ ứng phó sự cố",
+    "statistic-data-LicenseStatus": "Tình trạng cấp giấy phép hạn chế",
+
+
+
+    
 
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
@@ -645,6 +678,11 @@
     "data-management-totalAreaLand": "Tổng diện tích đất",
     "data-management-": "",
 
+
+
+
+
+    
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",
@@ -663,6 +701,7 @@
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
     "layer-list-all_layers": "Tất cả các lớp",
+    "layer-list-zoom_to_layer": "Phóng tới lớp dữ liệu",
 
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
@@ -768,6 +807,14 @@
     "category-province-create-failed": "Tạo mới tỉnh/thành phố thất bại",
     "category-province-update-success": "Cập nhật tỉnh/thành phố thành công",
     "category-province-update-failed": "Cập nhật tỉnh/thành phố thất bại",
+    "category-district-create-success": "Tạo mới quận/huyện thành công",
+    "category-district-create-failed": "Tạo mới quận/huyện phố thất bại",
+    "category-district-update-success": "Cập nhật quận/huyện phố thành công",
+    "category-district-update-failed": "Cập nhật quận/huyện phố thất bại",
+    "category-ward-create-success": "Tạo mới phường/xã thành công",
+    "category-ward-create-failed": "Tạo mới phường/xã thất bại",
+    "category-ward-update-success": "Cập nhật phường/xã thành công",
+    "category-ward-update-failed": "Cập nhật phường/xã thất bại",
 
     "category-ethnic_category_title": "Dân tộc",
     "category-ethnic-name": "Tên dân tộc",

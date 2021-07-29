@@ -108,14 +108,12 @@ export class Level1Component implements OnInit {
     }
 
     getListFromLgspDVC(){
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            if (res['error_code'] === "0"){
-                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTinhThanh').subscribe(data => {
-                    var result = data["result"]
-                    this.lgspList = result as LgspProvince[] 
-                })    
-            }
+        this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspProvince[]
+            console.log(this.lgspList[0].MATINHTHANH)
         })
+
     }
 
     //
@@ -184,7 +182,7 @@ export class Level1Component implements OnInit {
         }
         
         if (this.updateCheck > 0) {
-            if (updateMes == 0 && this.updateCount > 0) {
+            if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-province-update-success"));
             }
             else {

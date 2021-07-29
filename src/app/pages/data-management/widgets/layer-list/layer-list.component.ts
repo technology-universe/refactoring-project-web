@@ -19,6 +19,7 @@ export class LayerListComponent implements OnInit {
    **giao diện của layerlist*****
    ******************************/ 
   @Output() onChecked = new EventEmitter<object>();
+  @Output() onZoomToLayer = new EventEmitter<string>();
   @Output() onClose = new EventEmitter<object>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -121,4 +122,7 @@ export class LayerListComponent implements OnInit {
     this.isCollapseZoningLayer = !this.isCollapseZoningLayer;
   }
 
+  zoomToLayer(layerId: string){
+    this.onZoomToLayer.emit(layerId)
+  }
 }

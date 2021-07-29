@@ -2,13 +2,15 @@ import { Component, OnInit, ViewChild, SimpleChanges, Input} from '@angular/core
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { DistrictModel, ProvinceModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel,ChangeURLModel } from '@shared/models/global.model';
-import { Location } from '@angular/common';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
 import { BasicService } from '@core/services/basic/basic.service';
+import { LgspWard } from '@app/pages/category/shared/models/lgsp.model';
+import { formatDate } from '@angular/common';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 
 
 @Component({
@@ -22,7 +24,7 @@ export class Level3Component implements OnInit {
     listDistrict: DistrictModel[] = []
     listProvince: ProvinceModel[] = []
     listWard: WardModel[] = []
-
+    allWards: WardModel[] = []
     //pagination
     page: number = 1;
     pageSize: number = 10;
@@ -33,8 +35,23 @@ export class Level3Component implements OnInit {
     sortBy: string = 'code'
     sortOrder: string = 'asc'
 
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    title: string;
+    subTitle: string;
+    modalType: string;
+
+    lgspList: LgspWard[] = []
+
+    @ViewChild(ConfirmModalComponent) notifyModal;
+
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute,
+        public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -45,6 +62,8 @@ export class Level3Component implements OnInit {
 
     ngOnInit(): void {
         this.getProvince()
+        this.getAllWard()
+        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChanges){
@@ -124,4 +143,142 @@ export class Level3Component implements OnInit {
         this.getWard(this.districtCode);
     }
 
+    getAllWard(){
+        this.service.getAllWard().subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                this.allWards = result['data']
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+
+    getListFromLgspDVC(){
+        this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspWard[]
+        })
+    }
+
+    //
+    async submit() {
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList){
+            let data = {
+                'code': lgsp.MAPHUONGXA.toString(),
+                'name': lgsp.TENPHUONGXA.toString(),
+                'district' : {
+                    'code': lgsp.MAQUANHUYEN.toString()
+                },
+                'lgspId': lgsp.MAPHUONGXA.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            }
+            if (this.allWards.length == 0){
+                await this.service.createWard(data).then(rs =>{
+                    if (rs['code'] == 0){
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let ward of this.allWards){
+                    if (ward.lgspId === lgsp.MAPHUONGXA.toString()){
+                        exist = 1;
+                        if (!(ward.code === lgsp.MAPHUONGXA.toString() && ward.name === lgsp.TENPHUONGXA.toString())){
+                            await this.service.updateWard(data, ward.id).then(rs =>  {
+                                if (rs['code'] == 0){
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    await this.service.createWard(data).then(rs => {
+                        if (rs['code'] == 0){
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0){
+            if (createMes == 0){
+                this.toast.success(this.translate.instant("category-ward-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-ward-create-failed"));
+            }    
+        }
+        
+        if (this.updateCheck > 0) {
+            if (updateMes == 0) {
+                this.toast.success(this.translate.instant("category-ward-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-ward-update-failed"))
+            }    
+        }
+
+        this.getWard(this.districtCode)        
+        this.notifyModal.close();
+    }
+
+    notify(){
+        let exist = 0
+        for (let lgsp of this.lgspList){
+            if (this.allWards.length == 0){
+                this.createCount++
+            }
+            else {
+                for (let ward of this.allWards){
+                    if (ward.lgspId == lgsp.MAPHUONGXA.toString()){
+                        exist = 1;
+                        if (!(ward.code == lgsp.MAPHUONGXA && ward.name == lgsp.TENPHUONGXA)){
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    this.createCount++
+                }
+            }
+        }
+    }
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
+
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
+    }
 }

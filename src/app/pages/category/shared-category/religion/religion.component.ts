@@ -108,13 +108,9 @@ export class ReligionComponent implements OnInit {
     }
 
     getListFromLgspDVC(){
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            if (res['error_code'] === "0"){
-                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTonGiao').subscribe(data => {
-                    var result = data["result"]
-                    this.lgspList = result as LgspReligion[] 
-                })    
-            }
+        this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspReligion[]
         })
     }
     //
@@ -183,7 +179,7 @@ export class ReligionComponent implements OnInit {
         }
 
         if (this.updateCheck > 0) {
-            if (updateMes == 0 && this.updateCount > 0) {
+            if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-religion-update-success"));
             }
             else {
