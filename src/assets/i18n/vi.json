@@ -1119,7 +1119,7 @@
 
     "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
     "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa",
-
+    
     "indicator-plan": "Kế hoạch",
     "indicator-plan-create": "Tạo kế hoạch",
     "indicator-plan-update": "Cập nhật thông tin kế hoạch",

@@ -22,19 +22,19 @@ export class PlanService {
         // Tạo dữ liệu mẫu
         let plan1: PlanModel = new PlanModel();
         plan1.id = '1';
-        plan1.name = 'Chỉ số công nghiệp 01/2021';
+        plan1.name = 'Chỉ số công nghiệp 2021';
 
         let plan2: PlanModel = new PlanModel();
         plan2.id = '2';
-        plan2.name = 'Kinh ngạch xuất khẩu - 6 tháng đầu năm';
+        plan2.name = 'Kinh ngạch xuất khẩu 2021';
 
         let plan3: PlanModel = new PlanModel();
         plan3.id = '3';
-        plan3.name = 'Kinh ngạch nhập khẩu - 6 tháng đầu năm';
+        plan3.name = 'Kinh ngạch nhập khẩu 2021';
 
         let plan4: PlanModel = new PlanModel();
         plan4.id = '4';
-        plan4.name = 'Tổng mức bán lẻ hàng hóa và dịch vụ 01/2021';
+        plan4.name = 'Tổng mức bán lẻ hàng hóa và dịch vụ 2021';
 
         this.plans.push(plan1);
         this.plans.push(plan2);

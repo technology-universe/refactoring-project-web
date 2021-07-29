@@ -11,6 +11,9 @@ import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
 
+import { TimeModel } from '../../shared/models/time.model';
+import { TimeService } from '../../shared/services/time.service';
+
 @Component({
   selector: 'app-view-data',
   templateUrl: './view-data.component.html',
@@ -33,6 +36,8 @@ export class ViewDataComponent implements OnInit {
   modalType: string;
 
   reportId: string;
+
+  times: TimeModel[] = [];
   
   constructor(private router: Router
     , private reportService: ReportService
@@ -40,10 +45,13 @@ export class ViewDataComponent implements OnInit {
     , public toast: ToastrService
     , private routerService: Router
     , public translate: TranslateService
-    , public activatedRoute: ActivatedRoute) {
+    , public activatedRoute: ActivatedRoute
+    , public timeService: TimeService) {
       this.activatedRoute.params.subscribe(params => {
         this.reportId = params.id;
       })
+
+      this.times = this.timeService.getList();
 
     }
 
@@ -77,6 +85,10 @@ export class ViewDataComponent implements OnInit {
     this.routerService.navigate(['indicators/report/view-data', id], { queryParams: {} });
   }
 
+  back() {
+    this.routerService.navigate(['indicators/report/'], { queryParams: {} });
+  }
+
   delete(id: string){
     this.title = "category-business-admstr-unit-type-confirmdelete_title";
     this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
@@ -87,5 +99,7 @@ export class ViewDataComponent implements OnInit {
   submit($event){
 
   }
+
+
 
 }

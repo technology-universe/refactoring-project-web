@@ -1,8 +1,9 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-format-list-bulleted mdi-18px"></i></span>
-            {{'sidebar-menu-category' | translate}}
+            
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -15,21 +16,25 @@
         <div class="col-12 stretch-card">
             <div class="card">
                 <div class="card-body">
+
+                    <div class="title">
+                        <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                        <span>{{'indicator-report' | translate}}</span>   
+                    </div>  
                         
 
+                    <div class="row mb-3">
+                        <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <select class="custom-select" style="width: 25%;">
+                                <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
+                            </select>
+                        </div>
+                    </div>
 
 
-<div class="row">
-    <div class="col-12">
-        <div class="group-right-items row">
-            <form class="app-search mr-2">
-                <div class="position-relative">
-                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+
+
 
 <div class="row mt-4">
     <div class="col-12">
@@ -39,20 +44,16 @@
                     <tr>
                         <th>{{'indicator-target-name' | translate}}</th>
 
-                        <th>Tháng 01/2021</th>
-                        <th>Tháng 02/2021</th>
-                        <th>Tháng 03/2021</th>
-                        <th>Tháng 04/2021</th>
-                        <th>Tháng 05/2021</th>
-                        <th>Tháng 06/2021</th>
+                        <th>Số lượng</th>
+                        <th>Đơn vị tính</th>
+                        <th>Giá trị</th>
+                        <th>Đơn vị tính</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let report of reports | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{report.name}}</td>
                         
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
                         <td class="text-center"></td>
                         <td class="text-center"></td>
                         <td class="text-center"></td>
