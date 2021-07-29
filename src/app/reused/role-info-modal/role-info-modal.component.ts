@@ -38,20 +38,6 @@ export class RoleInfoModalComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
 
-  onFileSelected($event){
-    this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "image/gif" || this.fileUpload.type === "image/png" || this.fileUpload.type === "image/jpeg") this.isDisabled = false;
-    else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"))
-    //review avatar name
-    var fileName = this.fileUpload.name;
-    var nextSibling = $event.target.nextElementSibling;
-    nextSibling.innerText = fileName;
-    //review avatar
-    const reader = new FileReader();
-    reader.onload = e => this.imgUrl = reader.result;
-    reader.readAsDataURL(this.fileUpload);
-  }
-
   clickLink(){
     try {
       this.userService.uploadAvatar(this.fileUpload).subscribe(rs => {
