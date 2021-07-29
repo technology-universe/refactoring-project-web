@@ -289,5 +289,36 @@ export const Constant = {
     ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
 
     // CONNECT LGSP
-    CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}"
+    CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}",
+    // ITP Industrial Cluster
+    ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster',
+    ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_CLUSTER_DETAIL: 'ITPIndustrialCluster/{id}',
+    ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
+    ITP_INDUSTRIAL_CLUSTER_UPDATE: "ITPIndustrialCluster/{id}",
+    ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
+    
+    // ITP Industrial Park
+    ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark',
+    ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_PARK_DETAIL: 'ITPIndustrialPark/{id}',
+    ITP_INDUSTRIAL_PARK_CREATE: "ITPIndustrialPark",
+    ITP_INDUSTRIAL_PARK_UPDATE: "ITPIndustrialPark/{id}",
+    ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
+
+    // ITP Market
+    ITP_MARKET_LIST: 'ITPMarket',
+    ITP_MARKET_SEARCH: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_DETAIL: 'ITPMarket/{id}',
+    ITP_MARKET_CREATE: "ITPMarket",
+    ITP_MARKET_UPDATE: "ITPMarket/{id}",
+    ITP_MARKET_DELETE: "ITPMarket/{id}",
+
+    // ITP Mall
+    ITP_MALL_LIST: 'ITPMall',
+    ITP_MALL_SEARCH: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MALL_DETAIL: 'ITPMall/{id}',
+    ITP_MALL_CREATE: "ITPMall",
+    ITP_MALL_UPDATE: "ITPMall/{id}",
+    ITP_MALL_DELETE: "ITPMall/{id}",
 }

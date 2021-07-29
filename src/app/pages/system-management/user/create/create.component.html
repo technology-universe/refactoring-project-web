@@ -52,8 +52,8 @@
                                     </div>
                                     <div class="col-lg-1 col-md-2">
                                         <button class="btn" (click)="togglePassword()">
-                                            <i *ngIf="!isShowPassword" class="mdi mdi-eye-off"></i>
-                                            <i *ngIf="isShowPassword" class="mdi mdi-eye"></i>
+                                            <i *ngIf="!isShowPassword" class="mdi mdi-eye-off text-danger"></i>
+                                            <i *ngIf="isShowPassword" class="mdi mdi-eye text-success"></i>
                                         </button>
                                     </div>
                                 </div>  
@@ -137,7 +137,7 @@
                                         </div> 
                                     </div>
                                     <div class="col-1">
-                                        <button class="btn btn-icon" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload"></i></button>
+                                        <button class="btn btn-icon text-info" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload"></i></button>
                                     </div>
                                 </div>
                                 <div class="row mb-3">
@@ -173,6 +173,9 @@
                                                 {{'validate-role_require' | translate}}
                                             </div>
                                         </div>  
+                                    </div>
+                                    <div class="col-1">
+                                        <button class="btn btn-icon text-primary" title="{{'global_more_detail' | translate}}" (click)="openRoleInforModal()"><i class="mdi mdi-information-outline"></i></button>
                                     </div>
                                 </div>
                                 <div class="row mb-3">
@@ -214,3 +217,4 @@
     </div>
 </div>
 <change-avatar-modal (onClick)="submitChangeAvt($event)"></change-avatar-modal>
+<role-info-modal></role-info-modal>
