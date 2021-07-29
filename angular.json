@@ -90,11 +90,13 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "demo1:build"
+            "browserTarget": "demo1:build",
+            "proxyConfig": "src/proxy.conf.json"
           },
           "configurations": {
             "production": {
-              "browserTarget": "demo1:build:production"
+              "browserTarget": "demo1:build:production",
+              "proxyConfig": "src/proxy.conf.json"
             }
           }
         },

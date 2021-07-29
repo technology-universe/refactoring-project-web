@@ -9,7 +9,7 @@
                             </searchbox>
                         </div>
                     </form>
-                    <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" |
+                    <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" |
                         translate}}</button>
                 </div>
             </div>
@@ -52,3 +52,4 @@
         </ngb-pagination>
     </div>
 </div>
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
