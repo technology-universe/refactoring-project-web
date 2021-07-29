@@ -2,7 +2,7 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { LayerListService } from '../../shared/services/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
@@ -45,60 +45,43 @@ export class LayerListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadData();
+    // this.loadData();
+    this.loadData1();
   }
 
   loadData() {
-    // try {
-    //   this.layerListService.getList("").subscribe(rs => {
-    //     let result = rs as ApiReturnModel;
-    //     console.log({layerListService_getList: result});
-    //     if (result.code == 0) {
-    //       // console.log(result.data)
-    //       this.listLayers = result.data as LayerListModel[];
-    //     } else {
-    //       this.toast.error(result.message);
-    //     }
-    //   }, error => {
-    //     this.toast.error(error.statusText);
-    //   })
-    // } catch (error) {
-    //   this.toast.error(error.statusText);
-    // }
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 
-    let listLayers = [
-      {
-        code: "IndustrialCluster",
-        createdAt: null,
-        funcModuleCode: "FMITDA",
-        hasPerm: 1,
-        hasShape: 1,
-        iconUrl: "http://113.161.160.168:7444/assets/icon-layer/png/khu-cong-nghiep.png",
-        id: "8dd7ff73-ac71-4d37-81aa-34f9f4b23061",
-        //layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers1/FeatureServer/1",
-        layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_CLUSTER_MAP,
-        name: "Cụm công nghiệp",
-        nameEn: "Industrial Cluster",
-        shapeType: "Polygon",
-        subCode: null
-      },
-      {
-        code: "IndustrialPark",
-        createdAt: null,
-        funcModuleCode: "FMITDA",
-        hasPerm: 1,
-        hasShape: 1,
-        iconUrl: "http://113.161.160.168:7444/assets/icon-layer/png/cum-cong-nghiep.png",
-        id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
-        //layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/AllLayes/AllDataLayers1/FeatureServer/0",
-        layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
-        name: "Khu công nghiệp",
-        nameEn: "Industrial Park",
-        shapeType: "Polygon",
-        subCode: null
-      }
-    ]
-
+  loadData1() {
+    let listLayers = [{
+      code: "ITPIndustrialPark",
+      createdAt: null,
+      funcModuleCode: "FMITDP",
+      hasPerm: 1,
+      hasShape: 1,
+      iconUrl: "/assets/icon-layer/png/cum-cong-nghiep.png",
+      id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
+      layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers_v1/FeatureServer/0",
+      //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
+      name: "Khu công nghiệp",
+      nameEn: "Industrial Park",
+      shapeType: "Polygon",
+      subCode: null
+    }];
     this.listLayers = listLayers as LayerListModel[];
 
   }
