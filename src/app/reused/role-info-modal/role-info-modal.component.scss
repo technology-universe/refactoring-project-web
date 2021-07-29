@@ -1,0 +1,50 @@
+.verti-timeline {
+    // border-left: 3px dashed #f6f6f6;
+    margin: 0 10px;
+    .event-list {
+        position: relative;
+        padding-bottom: 40px;
+        .event-timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: -7px;
+            z-index: 9;
+            font-size: 16px;
+        }
+    }
+    
+}
+.list-unstyled {
+    padding-left: 0;
+    list-style: none;
+}
+
+.me-3 {
+    margin-right: 1rem !important;
+}
+.flex-shrink-0 {
+    -ms-flex-negative: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.flex-grow-1 {
+    -webkit-box-flex: 1 !important;
+    -ms-flex-positive: 1 !important;
+    flex-grow: 1 !important;
+}
+
+.font-size-14 {
+    font-size: 14px !important;
+}
+
+.font-size-16 {
+    font-size: 16px !important;
+}
+
+.list-unstyled {
+    list-style: none;
+}
+
+.detail-role{
+    font-size: .8rem!important;
+}
