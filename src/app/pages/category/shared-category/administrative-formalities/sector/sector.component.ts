@@ -107,12 +107,12 @@ export class SectorComponent implements OnInit {
     }
 
     getListFromLgspDVC(){
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            this.lgspService.getListFromLgspDVC('WSDanhSachLinhVuc', res["access_token"]).subscribe(data => {
-                var result = data["resultObject"]
-                this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[] 
-            })
-        })
+        // this.lgspService.loginLgspDVC().subscribe(res => {
+        //     this.lgspService.getListFromLgspDVC('WSDanhSachLinhVuc', res["access_token"]).subscribe(data => {
+        //         var result = data["resultObject"]
+        //         this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[] 
+        //     })
+        // })
     }
 
     async submit() {
