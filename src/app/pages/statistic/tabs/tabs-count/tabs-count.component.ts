@@ -47,8 +47,12 @@ export class TabsCountComponent implements OnInit {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
         this.allDataTable = [];
-        if (res.data.modelCode == 'MODELPARENT') {
+        if (res.data.modelCode == 1 ) {
           this.allDataTable = res.data.statistical;
+          this.dataTables(this.allDataTable);
+        }
+        if (res.data.modelCode == 2 ) {
+          this.allDataTable = res.data.statistical[0].child;
           this.dataTables(this.allDataTable);
         }
 

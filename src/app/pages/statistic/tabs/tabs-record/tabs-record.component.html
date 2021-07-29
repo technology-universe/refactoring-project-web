@@ -1,4 +1,16 @@
-<div class="btn-group location" role="group">
+<div class="btn-group location d-flex justify-content-end" role="group">
+
+    <div class="col-lg-6 col-md-4 col-sm-2 p-0">
+        <div class="">
+            <form class="app-search mr-2">
+                <div>
+                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                </div>
+            </form>
+        </div>
+
+    </div>
     <div ngbDropdown>
         <button class="btn btn-primary" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
             {{"statistic-export" | translate}}
@@ -10,18 +22,7 @@
     </div>
 </div>
 <div class="card">
-    <div class="row">
-        <div class="col-12 p-0">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
-                        </searchbox>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+
     <div class="row mt-1" style="overflow-x:auto; ">
         <div class="col-12">
             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
