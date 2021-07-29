@@ -139,6 +139,7 @@
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Kế hoạch",
+    "sidebar-menu-indicators_target": "Chỉ tiêu",
     "sidebar-menu-indicators_report": "Báo cáo",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Báo cáo thống kê Dữ liệu",
@@ -1164,5 +1165,22 @@
     "sync-config-job-select-objclass": "--- Chọn lớp đối tượng ---",
 
     "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
-    "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa"
+    "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa",
+    
+    "indicator-plan": "Kế hoạch",
+    "indicator-plan-create": "Tạo kế hoạch",
+    "indicator-plan-update": "Cập nhật thông tin kế hoạch",
+    "indicator-plan-name": "Tên kế hoạch",
+    "indicator-plan-name_require": "Tên kế hoạch là bắt buộc",
+    "indicator-plan-target": "Danh sách chỉ tiêu",
+    "indicator-target": "Chỉ tiêu",
+    "indicator-target-create": "Tạo chỉ tiêu",
+    "indicator-target-update": "Cập nhật thông tin chỉ tiêu",
+    "indicator-target-name": "Tên chỉ tiêu",
+    "indicator-target-name_require": "Tên chỉ tiêu là bắt buộc",
+    "indicator-target-description": "Mô tả",
+    "indicator-target-parent": "Nhóm chỉ tiêu cha",
+    "indicator-time": "Mốc thời gian",
+    "indicator-report": "Mẫu báo cáo",
+    "indicator-report-name": "Mẫu báo cáo"
 }

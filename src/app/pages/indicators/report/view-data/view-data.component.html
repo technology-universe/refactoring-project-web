@@ -1,0 +1,86 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-report' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-12 stretch-card">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="title">
+                        <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                        <span>{{'indicator-report' | translate}}</span>   
+                    </div>  
+                        
+
+                    <div class="row mb-3">
+                        <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
+                        <div class="col-lg-8 col-md-7">
+                            <select class="custom-select" style="width: 25%;">
+                                <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+
+
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="table-responsive">
+            <table class="table table-hover fixed-width">
+                <thead>
+                    <tr>
+                        <th>{{'indicator-target-name' | translate}}</th>
+
+                        <th>Số lượng</th>
+                        <th>Đơn vị tính</th>
+                        <th>Giá trị</th>
+                        <th>Đơn vị tính</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let report of reports | slice: (page-1) * pageSize : page * pageSize">
+                        <td>{{report.name}}</td>
+                        
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mt-2" *ngIf="reports.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="reports.length"
+                [boundaryLinks]="true" aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                [ellipses]="false"></ngb-pagination>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

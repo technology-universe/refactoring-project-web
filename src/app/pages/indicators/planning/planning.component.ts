@@ -1,15 +1,73 @@
-import { Component, OnInit } from '@angular/core';
-
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { PlanModel } from '../shared/models/plan.model';
+import { PlanService } from '../shared/services/plan.service';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-planning',
   templateUrl: './planning.component.html',
   styleUrls: ['./planning.component.scss']
 })
 export class PlanningComponent implements OnInit {
+  plans: PlanModel[] = [];
 
-  constructor() { }
+  page: number = 1;
+  pageSize: number = 10;
+
+  searchKey: string = "";
+  sortBy: string = '';
+  sortOrder: string = '';
+
+  //delete modal
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  title: string;
+  subTitle: string;
+  modalType: string;
+  
+  constructor(private router: Router, private planService: PlanService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData() {
+    this.plans = this.planService.getList();
+  }
+
+  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+
+  }
+
+  search($event) {
+    this.page = 1
+    this.searchKey = $event['search_string']
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+  }
+
+  create() {
+    this.routerService.navigate(['indicators/planning/create'], { queryParams: {} });
+  }
+
+  edit(id: string) {
+    this.routerService.navigate(['indicators/planning/update', id], { queryParams: {} });
+  }
+
+  addData(id: string) {
+    this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
+  }
+
+  delete(id: string){
+    this.title = "category-business-admstr-unit-type-confirmdelete_title";
+    this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
+    this.modalType = "delete";
+    this.deleteModal.open(id);
+  }
+
+  submit($event){
+
   }
 
 }
