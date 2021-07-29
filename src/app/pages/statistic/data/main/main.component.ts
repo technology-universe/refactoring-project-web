@@ -1,15 +1,18 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { districtName, districtNames, layer, layerName, statistic, wardName, wardNames } from '../../shared/sharemodles/models';
+import { dataCreateApi, districtName, districtNames, layer, layerName, statistic, wardName, wardNames } from '../../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../../shared/services/report.service';
 import { Location } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
-import { DateTimeModel } from '@shared/models/global.model';
+import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
 import { ReportSaveModalComponent } from '../report-save-modal/report-save-modal.component';
+import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
+import { ToastrService } from 'ngx-toastr';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 
 const moment = _moment;
@@ -27,23 +30,34 @@ export class MainComponent implements OnInit {
   districtName: districtNames[] = districtName;
   wardName: wardNames[] = wardName;
   wardNames: wardNames[] = [];
-  layer: layer[] = layerName;
-
+  layer: layer[];
+  data: dataCreateApi;
+  years: any[] = [];
   /////////////
   @ViewChild(ReportSaveModalComponent) saveReportModal;
 
-  monthsOfYear: DateTimeModel[] = [];
+  monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
-  selectionDataId: string = "";
-  selectionCriterionId: string = "";
-  statisticByTimeId: string = "";
-  selectionFromDate: string = "";
-  selectionToDate: string = "";
-  selectionMonth: string = "";
-  selectionQuarter: string = "";
-  selectionYear: string = "";
-  selectionDistrict: string = "";
-  selectionWard: string = "";
+  listCriterion: [];
+  selectionDataId: string = null;
+  selectionCriterionId: string = null;
+  statisticByTimeId: string = null;
+  selectionFromDate: string = null;
+  selectionToDate: string = null;
+  selectionMonth: number = null;
+  selectionQuarter: string = null;
+  selectionYear: number = null;
+  selectionDistrict: string = null;
+  selectionWard: string = null;
+  serkey: string = "";
+  timeSatistic: any;
+  areaSatistic: any;
+  critrrionSatistic: any;
+  @ViewChild(SelectboxWSearchComponent) _selectbox;
+  @Output() onClose = new EventEmitter<object>();
+
+  isHiddenEditorWidget: boolean = true;
+  selectboxTitle: string = "search-widget-selectbox_title";
 
   constructor(
     private statistictService: ReportService,
@@ -51,7 +65,10 @@ export class MainComponent implements OnInit {
     public routerService: Router,
     private location: Location,
     public translate: TranslateService,
-    public baseService: BasicService   
+    public baseService: BasicService,
+    public LayerListService: LayerListService,
+    public toast: ToastrService,
+
   ) {
 
   }
@@ -60,10 +77,37 @@ export class MainComponent implements OnInit {
 
   ngOnInit(): void {
     //generate month, quarter
-    this.monthsOfYear = this.baseService.generateMonthsOfYear();
     this.quartersOfYear = this.baseService.generateQuartersOfYear();
+    this.years = this.getyear();
+    this.loadListLayer();
   }
-
+  loadListLayer() {
+    try {
+      this.LayerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        // bug
+        if (result.code == 0) {
+          this.layer = result.data;
+          console.log(this.layer)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getyear() {
+    let startYear = 1980;
+    var currentYear = new Date().getFullYear();
+    var years = []
+    for (var i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    return years;
+  }
   openSaveStatisticModal() {
     this.saveReportModal.open();
   }
@@ -74,111 +118,188 @@ export class MainComponent implements OnInit {
 
   saveStatistic(e) {
     console.log(e)
+
   }
 
-  
+
   statistic() {
-    let data = {
-      stat_time_type: this.statisticByTimeId,
-      criterion: this.selectionCriterionId,
-      year: this.selectionYear,
-      month: this.selectionMonth,
-      quarter: this.selectionQuarter,
-      from_date: this.selectionFromDate,
-      to_date: this.selectionToDate,
-      district: this.selectionDistrict,
-      ward: this.selectionWard
+    this.check();
+    this.checkTime();
+    this.checkArea();
+    this.checkCriterion();
+    this.data = {
+      classCode: this.selectionDataId,
+      classSubCode: null,
+      time: this.timeSatistic,
+      area: this.areaSatistic,
+      criteria: this.critrrionSatistic
     }
-    console.log(data)
+    this.callApi(this.data);
   }
-
+  callApi(data) {
+    try {
+      this.statistictService.createReportCtrol(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.statistictService.shreData(result);
+          // this.listCriterion = result.data;
+          // console.log(this.listCriterion)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  check() {
+    if (this.statisticByTimeId == 'year' && this.selectionYear == null) {
+      this.selectionYear = 0;
+    }
+    if (this.statisticByTimeId == 'quarter' && this.selectionQuarter == null) {
+      this.selectionQuarter = 'all'
+    }
+    if (this.statisticByTimeId == 'month' && this.selectionMonth == null) {
+      this.selectionMonth = 0;
+    }
+  }
+  checkTime() {
+    if (this.selectionYear == null && this.selectionQuarter == null && this.selectionMonth == null && this.selectionFromDate == null && this.selectionToDate == null) {
+      this.timeSatistic = null;
+    }
+    else this.timeSatistic = {
+      year: this.selectionYear,
+      quarter: this.selectionQuarter,
+      month: this.selectionMonth,
+      timeStart: this.selectionFromDate,
+      timeEnd: this.selectionToDate
+    }
+  }
+  checkArea() {
+    if (this.selectionWard == null && this.selectionDistrict == null) {
+      this.areaSatistic = null;
+    }
+    else this.areaSatistic = {
+      districtCode: this.selectionDistrict,
+      wardCode: this.selectionWard
+    }
+  }
+  checkCriterion() {
+    if (this.selectionCriterionId == null) {
+      this.critrrionSatistic = null;
+    }
+    else this.critrrionSatistic = {
+      fieldCode: this.selectionCriterionId,
+      fieldValue: null
+    }
+  }
   ////////
-  onChangeRangeByTime($event){
+  onChangeRangeByTime($event) {
     this.statisticByTimeId = $event.target.value;
-    this.selectionYear = "";
-    this.selectionMonth = "";
-    this.selectionQuarter = "";
-    this.selectionFromDate = "";
-    this.selectionToDate = "";
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
   }
 
-  onChangeLayer($event) {
-    this.selectionDataId = $event.target.value;
-    this.selectionCriterionId = "";
+  onSelectLayer($event) {
+    this.selectionDataId = $event.data.code;
+    console.log(this.selectionDataId)
+    this.getListCriterion(this.selectionDataId);
   }
-  
-  onChangeCriterion($event){
+  getListCriterion(e) {
+
+    try {
+      this.statistictService.getListCriterion(e).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listCriterion = result.data;
+          console.log(this.listCriterion)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+
+  }
+  onChangeCriterion($event) {
     this.selectionCriterionId = $event.target.value;
+    console.log(this.selectionCriterionId)
   }
 
-  onChangeMonth($event){
+  onChangeMonth($event) {
     this.selectionMonth = $event.target.value;
   }
 
-  onChangeYear($event){
+  onChangeYear($event) {
     this.selectionYear = $event.target.value;
+    console.log(this.selectionYear)
   }
 
-  onChangeQuarter($event){
+  onChangeQuarter($event) {
     this.selectionQuarter = $event.target.value;
   }
 
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
-
-    this.wardNames = [];    
-    let iddist = this.letIdDistrict( this.selectionDistrict);
+    console.log(this.selectionDistrict)
+    this.wardNames = [];
     for (let i = 0; i < this.wardName.length; i++) {
       let id2OfWard = this.wardName[i].id2;
-      if (iddist === id2OfWard) {
+      if (this.selectionDistrict === id2OfWard) {
         this.wardNames.push(this.wardName[i]);
       }
     }
   }
 
-  onChangeDistrict1(districtName) {
-    // let districtName = event.target.value;
-    let iddist = this.letIdDistrict(districtName);
-    for (let i = 0; i < this.wardName.length; i++) {
-      let id2OfWard = this.wardName[i].id2;
-      if (iddist === id2OfWard) {
-        this.wardNames.push(this.wardName[i]);
-      }
-    }
-  }
-
-  letIdDistrict(name) {
-    for (let i = 0; i < this.districtName.length; i++) {
-      if (name === this.districtName[i].name) {
-        return this.districtName[i].id2;
-      }
-    }
-  }
 
   onChangeWard(event) {
     this.selectionWard = event.target.value;
+    console.log(this.selectionWard)
+
   }
 
-  isDisabledStatisticBtn(){
-    if (this.selectionDataId == "" || this.selectionCriterionId == "" || this.statisticByTimeId == "") {
+  isDisabledStatisticBtn() {
+    if (this.selectionDataId == "") {
       return true
-    } else {
+    }
+    else if (this.selectionCriterionId) {
+      return false
+    }
+    else if (this.selectionDistrict) {
+      return false
+    }
+    else {
       switch (this.statisticByTimeId) {
         case "d2d":
           if (this.selectionFromDate && this.selectionToDate) return false;
-          else return true;      
+          else return true;
         case "month":
+          // if(this.selectionYear == null) return true
           if (this.selectionMonth && this.selectionYear) return false;
-          else return true; 
+          else return true;
         case "quarter":
           if (this.selectionQuarter && this.selectionYear) return false;
-          else return true; 
+          // if(this.selectionYear == null) return true
+          else return true;
         case "year":
           if (this.selectionYear) return false;
-          else return true; 
+          else return true;
         default:
           return true;
       }
     }
+
+    return false;
   }
+  open(){
+    this._selectbox.refresh();
+    this.isHiddenEditorWidget = false;
+  }
+
 }

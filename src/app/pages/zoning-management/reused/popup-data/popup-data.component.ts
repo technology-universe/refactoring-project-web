@@ -13,6 +13,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from './poup-data.config';
 import { Basic } from '@app/core/lib/basic';
+import { callbackify } from 'util';
 
 @Component({
   selector: 'zoning-popup-data',
@@ -160,6 +161,13 @@ export class PopupDataComponent implements OnInit {
   }
 
   deleteFeature($event){
+    this.onDeleteFeature.emit({ $event });
+
+    this.deleteModal.close();
+    this.close();
+  }
+
+  deleteFeature_old($event){
     try {
       this.mapService.deleteFeatureFromLayer(this._layerCode, this._layerSubCode, $event.id).subscribe(rs => {
         let result = rs as ApiReturnModel;

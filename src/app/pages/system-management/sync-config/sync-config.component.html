@@ -18,22 +18,22 @@
             <div class="row">
                 <div class="col-12">
                     <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                        <ngb-tab id="job">
-                            <ng-template ngbTabTitle>
-                                {{"sync-config-job" | translate}}
-                                <i class="mdi mdi-cogs text-info ml-2"></i>
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <app-sync-job></app-sync-job>
-                            </ng-template>
-                        </ngb-tab>
                         <ngb-tab id="task">
                             <ng-template ngbTabTitle>
                                 {{"sync-config-task" | translate}}
-                                <i class="mdi mdi-database text-danger ml-2"></i>
+                                <i class="mdi mdi-view-list text-danger ml-2"></i>
                             </ng-template>
                             <ng-template ngbTabContent>
                                 <app-sync-task></app-sync-task>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="job">
+                            <ng-template ngbTabTitle>
+                                {{"sync-config-job" | translate}}
+                                <i class="mdi mdi-briefcase text-info ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-sync-job></app-sync-job>
                             </ng-template>
                         </ngb-tab>
                     </ngb-tabset>

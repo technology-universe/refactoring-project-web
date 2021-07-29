@@ -1,4 +1,3 @@
-
 .card.popup-data {
     position: absolute;
     left: 0;
@@ -56,4 +55,13 @@
     background-color: white; 
     width: 20rem!important;
     background-color: white; 
+}
+
+// Custom thêm
+.title-group-data, .popup-content-title{
+    font-weight: bolder !important;
+    text-align: initial !important;
+}
+#popup-editor_body{
+    padding: 0px !important;
 }

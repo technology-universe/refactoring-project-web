@@ -9,9 +9,9 @@
                 <li class="breadcrumb-item"><a href="javascript:;"
                         class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
                 <li class="breadcrumb-item"><a
-                        routerLink="/system-management/sync-config">{{'sidebar-menu-system_management_sync-config' |
+                        class="cursor-disabled">{{'sidebar-menu-system_management_sync-config' |
                         translate}}</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sync-config-task' |
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config/task">{{'sync-config-task' |
                         translate}}</a></li>
                 <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_update' | translate}}</li>
@@ -65,6 +65,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="form-control custom-select" formControlName="syncJob">
+                                    <option value="" disabled selected>{{'sync-config-task-select-jobname' | translate}}</option>
                                     <option *ngFor="let job of listSyncJob" [value]="job.id">
                                         {{job.name}}
                                     </option>
@@ -79,6 +80,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="form-control custom-select" formControlName="syncStatus">
+                                    <option value="" disabled selected>{{'sync-config-task-select-repeat-type' | translate}}</option>
                                     <option *ngFor="let status of listStatus" [value]="status.id">
                                         {{status.name}}
                                     </option>

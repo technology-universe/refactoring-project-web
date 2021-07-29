@@ -47,7 +47,21 @@ export class LayerListService {
     });
     if (!layerSubCode) layerSubCode = ""
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode).replace("{layer_subCode}", layerSubCode);
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
+                                                                        .replace("{layer_subCode}", layerSubCode);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    if (!layerSubCode) layerSubCode = ""
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", layerCode)
+                                                                        .replace("{layer_subCode}", layerSubCode)
+                                                                        .replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 

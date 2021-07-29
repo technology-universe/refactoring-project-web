@@ -21,6 +21,8 @@ import { EditorWidgetComponent } from './widgets/editor-widget/editor-widget.com
 import { SelectboxComponent } from './reused/selectbox/selectbox.component';
 import { PopupEditorComponent } from './reused/popup-editor/popup-editor.component';
 import { FillCoordinatesInputComponent } from './reused/popup-editor/fill-coordinates-input/fill-coordinates-input.component';
+import { SelecboxSingleChoiceComponent } from './reused/popup-editor/selecbox-single-choice/selecbox-single-choice.component';
+import { SelecboxMultiChoiceComponent } from './reused/popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
 import { PopupDataComponent } from './reused/popup-data/popup-data.component';
 import { PopupExtendComponent } from './reused/popup-data/popup-extend/popup-extend.component';
 
@@ -43,7 +45,9 @@ import { PopupExtendComponent } from './reused/popup-data/popup-extend/popup-ext
     PopupEditorComponent,
     FillCoordinatesInputComponent,
     PopupDataComponent,
-    PopupExtendComponent
+    PopupExtendComponent,
+    SelecboxSingleChoiceComponent,
+    SelecboxMultiChoiceComponent
   ],
   imports: [
     CommonModule,

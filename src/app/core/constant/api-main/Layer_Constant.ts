@@ -12,6 +12,7 @@ export const LayerConstant = {
 
     LAYER_GET_ALL_FIELDS: 'objField', 
     LAYER_GET_FIELDS: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}', 
+    LAYER_GET_FIELDS_WITH_SEARCH: 'objField?objClassCode={layer_code}&objClassSubCode={layer_subCode}&searchKey={searchKey}', 
     LAYER_GET_FIELDS_DETAILS: 'objField/{field_id}', 
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
 
@@ -21,5 +22,7 @@ export const LayerConstant = {
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
 
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
+    LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",
+    LAYER_SEARCH_SPATIAL_EXPORT_DATA: "indTradeData/exportExcelByIds",
     LAYER_ONCLICK_GET_DATA_ZONING: "indTradePlan/search"
 }

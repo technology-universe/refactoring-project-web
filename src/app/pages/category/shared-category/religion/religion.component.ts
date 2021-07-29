@@ -1,12 +1,15 @@
-import { Component, OnInit, Input, } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Router, ActivatedRoute } from '@angular/router'
-import { EthnicModel } from '../../shared/models/ethnic.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ReligionService } from '../../shared/services/religion.service'
 import { ReligionModel } from '../../shared/models/religion.model';
 import { BasicService } from '@core/services/basic/basic.service';
+import { formatDate } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
+import { LgspReligion } from '../../shared/models/lgsp.model';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 
 @Component({
     selector: 'app-religion',
@@ -23,9 +26,23 @@ export class ReligionComponent implements OnInit {
     searchKey: string = ""
     sortBy: string = 'code'
     sortOrder: string = 'asc'
+    // 
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    // modal
+    title: string;
+    subTitle: string;
+    modalType: string;
+
+    lgspList: LgspReligion[] = []
+
+    @ViewChild(ConfirmModalComponent) notifyModal;
 
     constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute, 
+        public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -36,6 +53,7 @@ export class ReligionComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getListFromLgspDVC()
     }
 
     getReligion(sortBy: string, sortOrder: string, searchKey: string) {
@@ -55,10 +73,6 @@ export class ReligionComponent implements OnInit {
         this.searchKey = $event.search_string
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
-
-    // ngOnChanges() {
-    //     this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-    // }
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
         try {
@@ -91,5 +105,133 @@ export class ReligionComponent implements OnInit {
     changePage($event) {
         this.page = $event as number;
         this.changeUrl()
+    }
+
+    getListFromLgspDVC(){
+        this.lgspService.loginLgspDVC().subscribe(res => {
+            if (res['error_code'] === "0"){
+                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTonGiao').subscribe(data => {
+                    var result = data["result"]
+                    this.lgspList = result as LgspReligion[] 
+                })    
+            }
+        })
+    }
+    //
+    async submit() {
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList) {
+            let data = {
+                'code': lgsp.TONGIAO.toString(),
+                'name': lgsp.TENTONGIAO.toString(),
+                'lgspId': lgsp.TENTONGIAO.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            } as ReligionModel
+            if (this.listReligion.length == 0) {
+                await this.service.create(data).then(rs => {
+                    if (rs['code'] == 0) {
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let religion of this.listReligion) {
+                    if (religion.lgspId == lgsp.TONGIAO) {
+                        exist = 1;
+                        if (!(religion.code == lgsp.TONGIAO && religion.name == lgsp.TENTONGIAO)) {
+                            await this.service.update(data, religion.id).then(rs => {
+                                if (rs['code'] == 0) {
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+
+                if (exist == 0) {
+                    await this.service.create(data).then(rs => {
+                        if (rs['code'] == 0) {
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
+                this.toast.success(this.translate.instant("category-religion-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-religion-create-failed"));
+            }
+        }
+
+        if (this.updateCheck > 0) {
+            if (updateMes == 0) {
+                this.toast.success(this.translate.instant("category-religion-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-religion-update-failed"))
+            }
+        }
+
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.close();
+    }
+
+    notify() {
+        let exist = 0
+        for (let lgsp of this.lgspList) {
+            if (this.listReligion.length == 0) {
+                this.createCount++
+            }
+            else {
+                for (let gender of this.listReligion) {
+                    if (gender.lgspId == lgsp.TONGIAO) {
+                        exist = 1;
+                        if (!(gender.code == lgsp.TONGIAO && gender.name == lgsp.TENTONGIAO)) {
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+
+                if (exist == 0) {
+                    this.createCount++
+                }
+            }
+        }
+    }
+    
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
+
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
     }
 }

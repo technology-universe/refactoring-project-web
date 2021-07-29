@@ -15,6 +15,7 @@ import { PopupEditorComponent } from './popup-editor/popup-editor.component';
 import { SelectboxWSearchComponent } from './selectbox-w-search/selectbox-w-search.component';
 import { SelecboxSingleChoiceComponent } from './popup-editor/selecbox-single-choice/selecbox-single-choice.component';
 import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
+import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +31,8 @@ import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choi
     PopupEditorComponent, 
     SelectboxWSearchComponent, 
     SelecboxSingleChoiceComponent, 
-    SelecboxMultiChoiceComponent
+    SelecboxMultiChoiceComponent, 
+    RoleInfoModalComponent
   ],
   imports: [
     CommonModule,
@@ -46,7 +48,8 @@ import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choi
     ConfirmInputModalComponent,
     ChangeAvatarModalComponent,
     PopupDataComponent,
-    PopupEditorComponent
+    PopupEditorComponent,
+    RoleInfoModalComponent
   ]
 })
 export class ReusedModule { }

@@ -1,14 +1,6 @@
 <div class="detail-page">
     <div class="row">
         <div class="col-12">
-            <div class="group-right-items row">
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
-            </div>
-        </div>
-    </div>
-    
-    <div class="row">
-        <div class="col-12">
             <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
                 <ngb-tab id="province">
                     <ng-template ngbTabTitle>

@@ -46,6 +46,8 @@ export class MapService {
   _searchSpatialGraphic?: Graphic[] = [];
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
+  _dragGraphic?: Graphic;
+  _dragEvent: any;
   resultOfClickData: any;
 
   wkt: string =
@@ -71,7 +73,7 @@ export class MapService {
     public initDefaultMap(mapElementRef?: ElementRef, options?: any): void {
       // IMPORTANT: the directory path may be different between your product app and your dev app
       // config.assetsPath = MapDefaultConfig.assetsPath.dev;
-      // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.ggMapOnlyRoadUrl, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
+      // let basemap = this.initBasemapByUrl(MapDefaultConfig.basemapConfig.mapbox, MapDefaultConfig.basemapConfig.iconUrl, MapDefaultConfig.basemapConfig.name)
 
       this.map = new Map({
         basemap: MapDefaultConfig.defaultMapSettings.basemapId,
@@ -167,6 +169,14 @@ export class MapService {
 
     public async zoomToLayerExtent(layer: FeatureLayer): Promise<void> {
       this.mapView?.goTo(await layer.queryExtent());
+    }
+
+    public reloadView(){
+      // this.mapView.extent = this.mapView.extent;
+      this.mapView.goTo({
+        center: this.mapView.center,
+        zoom: this.mapView.zoom
+      })
     }
 
     public spatialReferenceVn2000BDG(){
@@ -421,6 +431,26 @@ export class MapService {
       }.bind(this))
     }
 
+    public promiseZoomToPoint(shape: ShapeModel, zoom: number, callback) {
+      var point = new Point({
+        latitude: shape.coordinates[1],
+        longitude: shape.coordinates[0],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      });
+
+      var options = MapDefaultConfig.animationOptions;
+
+      projection.load().then(function() {
+        let coord = projection.project(point, SpatialReference.WGS84)
+        this.mapView.goTo({
+          center: [coord['x'], coord['y']],
+          zoom: zoom
+        }, options).then(function(e) {
+          callback(e)
+        })
+      }.bind(this))
+    }
+
     public zoomToPolygon(shape: ShapeModel, zoom: number) {
       var polygon = new Polygon({
         rings: shape.coordinates,
@@ -476,11 +506,11 @@ export class MapService {
       action.on("draw-complete", function (evt) {
         let spatialRef = this.spatialReferenceVn2000BDG();
         
-        let latlngArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
+        let lnglatArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
 
         let geometry = this.createPointGraphic(evt.coordinates);
         
-        this.transformProjectionPoint(latlngArr, SpatialReference.WGS84, spatialRef, (coord) => {
+        this.transformProjectionPoint(lnglatArr, SpatialReference.WGS84, spatialRef, (coord) => {
           callback(coord, geometry)
         })
       }.bind(this));
@@ -669,6 +699,88 @@ export class MapService {
       return  this._drawGraphic.geometry;
     }
 
+    public dragPoint(shape, callback) {
+      this.removeDragGraphic();
+      let coordinates = shape.coordinates;
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
+
+      const symb = MapDefaultConfig.draggablePointGraphic;
+
+      this._dragGraphic = new Graphic({
+        geometry: point,
+        attributes : {
+          name: "draggablePoint"
+        },
+        symbol: symb
+      });
+
+      this.mapView.graphics.add(this._dragGraphic);
+
+      let draggingGraphic;
+      let tempGraphic;
+      
+      this._dragEvent = this.mapView.on("drag", function(evt) {       
+        if (evt.action === 'start'){
+          this.mapView.hitTest(evt).then(resp => {
+            if (resp.results[0].graphic) { 
+              if (resp.results[0].graphic.geometry && resp.results[0].graphic.attributes) {
+                if (resp.results[0].graphic.geometry.type === 'point' && resp.results[0].graphic.attributes.name === "draggablePoint"){
+                  evt.stopPropagation();
+                  draggingGraphic = resp.results[0].graphic;
+                }
+              }
+            }   
+          });
+        } else if (evt.action === 'update'){
+          if (draggingGraphic){
+            evt.stopPropagation();
+            if (tempGraphic) {
+              this.mapView.graphics.remove(tempGraphic);
+            } else {
+              this.mapView.graphics.remove(draggingGraphic);
+            }
+            tempGraphic = draggingGraphic.clone();
+            tempGraphic.geometry = this.mapView.toMap(evt);
+            this.mapView.graphics.add(tempGraphic);
+          }
+          
+        } else if (evt.action === 'end'){
+          if (draggingGraphic){
+            evt.stopPropagation();
+            if (tempGraphic) this.mapView.graphics.remove(tempGraphic);
+            this._dragGraphic = draggingGraphic.clone();
+            this._dragGraphic.geometry = tempGraphic.geometry.clone();
+            
+            this.mapView.graphics.add(this._dragGraphic);
+            
+            draggingGraphic = null;
+            tempGraphic = null; 
+            let spatialRef = this.spatialReferenceVn2000BDG();
+            let lnglatArr = [this._dragGraphic.geometry.longitude, this._dragGraphic.geometry.latitude];
+            this.transformProjectionPoint(lnglatArr, SpatialReference.WGS84, spatialRef, (coord) => {
+              callback(coord);
+            })
+          }
+        }    
+      }.bind(this));
+
+    }
+
+    public removeDragGraphic(){
+      this.mapView.graphics.remove(this._dragGraphic);
+      if (this._dragEvent) {
+        this._dragEvent.remove();
+        this._dragEvent = null;
+      }
+    }
+    //#endregion
+
+    //#region Spatial Query and Transform Project
     public transformProjectionPoint(coord, fromProj, toProj, callback){
       var point = new Point({
         longitude: coord[0],
@@ -890,6 +1002,34 @@ export class MapService {
       else url = url.replace("/{layer_subCode}", "");
 
       return this.http.get(url, {headers: headers, responseType: 'blob'});
+    }
+
+    public getSearchSpatialData(ids: string[], layerData: LayerEditorModel) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+
+      let data = {
+        ids: ids,
+        objClass: layerData
+      }
+      const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+      return this.http.post(url, data, {headers: headers});
+    }
+
+    public exportSearchSpatialDataToExcel(ids: string[], layerData: LayerEditorModel) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+
+      let data = {
+        ids: ids,
+        objClass: layerData
+      }
+      const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
+      return this.http.post(url, data, {headers: headers, responseType: 'blob'});
     }
   //#endregion
 }

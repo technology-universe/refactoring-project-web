@@ -27,7 +27,7 @@ export class SyncConfigComponent implements OnInit {
   }
 
   ngAfterViewInit(): void {
-    if (!this.active) this.active = "job";
+    if (!this.active) this.active = "task";
     this.tabset.select(this.active); 
   }
 

@@ -11,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '../shared/config/popup.config';
 import { PopupEditorInputModel } from "../shared/models/popup.model";
+import { MapService } from '@core/map/services/map.service';
 
 @Component({
   selector: 'popup-editor',
@@ -62,9 +63,11 @@ export class PopupEditorComponent implements OnInit {
   content: string = "";
   isHiddenPopup: boolean = true;
   defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
+  editedLongitude: string = "";
+  editedLatitude: string = "";
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService) { 
+    private toast:ToastrService, private mapService: MapService) { 
   }
  
   ngOnInit(): void {
@@ -78,11 +81,31 @@ export class PopupEditorComponent implements OnInit {
 
   saveUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
-    let returnData = {
-      data: editResult,
-      id: this._data.id
+    if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
+      let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+      //edit coordinates
+      editResult['shape'] = {
+        type: this._data.shape.type,
+        coordinates: coord
+      }
+      //auto gen district & ward
+      let geom = this.mapService.getGeometryFromCoordinates(coord);
+      this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+        editResult = {...editResult, ...e};
+
+        let returnData = {
+          data: editResult,
+          id: this._data.id
+        }
+        this.onSave.emit(returnData);
+      })
+    } else { // edit Polygon or not change coordinates Point
+      let returnData = {
+        data: editResult,
+        id: this._data.id
+      }
+      this.onSave.emit(returnData);
     }
-    this.onSave.emit(returnData);
   }
  
   checkType(value){
@@ -105,10 +128,23 @@ export class PopupEditorComponent implements OnInit {
     this._layerData = layerEditor;
     this._title = this._layerData.name;
     this._data = data;
+    //edit coordinates
+    if (this._data) {
+      this.editedLatitude = this._data.shape.coordinates[1];
+      this.editedLongitude = this._data.shape.coordinates[0];
+      if (this._data.shape.type == "Point"){
+        this.mapService.dragPoint(this._data.shape,(e) => {
+          this.editedLongitude = e[0];
+          this.editedLatitude = e[1];
+        });
+      }
+    }
+    
     this.getLayerFields(this._layerData.code, this._layerData.subCode)
   }
  
   close(){
+    this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this._data = null;
     this._title = "";
@@ -158,14 +194,14 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
-  checkNotShowingField(field: string){
+  checkShowingField(field: string){
     if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
   filterNotInputFields() {
     for (let field of this.layerFields){
-      if (this.checkNotShowingField(field.code)) {
+      if (this.checkShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
@@ -218,7 +254,7 @@ export class PopupEditorComponent implements OnInit {
           value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : ""
-        } as PopupEditorInputModel;
+        } as PopupEditorInputModel; 
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
