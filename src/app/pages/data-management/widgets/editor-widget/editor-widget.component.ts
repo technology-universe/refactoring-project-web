@@ -229,10 +229,10 @@ export class EditorWidgetComponent implements OnInit {
     let fileName = this.selectedLayer.code + "_";
     if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
     fileName += tmp;
-
+    let url = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx"
     let link = document.createElement("a");
         link.download = fileName;
-        link.href = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx";
+        link.href = url;
         link.click();
   }
   //#endregion
