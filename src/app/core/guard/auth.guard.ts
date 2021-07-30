@@ -22,7 +22,7 @@ export class AuthGuard implements CanActivate, CanLoad {
 
     if (this.authService.isLoginUser()) return true;
     else {
-      this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm!");
+      this.toast.warning("Đã hết phiên đăng nhập. Vui lòng đăng nhập lại để sử dụng phần mềm!!");
       this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
@@ -32,7 +32,7 @@ export class AuthGuard implements CanActivate, CanLoad {
     this.currentUrl = this.routerService.url;
     if (this.authService.isLoginUser()) return true;
     else {
-      this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm!");
+      this.toast.warning("Đã hết phiên đăng nhập. Vui lòng đăng nhập lại để sử dụng phần mềm!!");
       this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
