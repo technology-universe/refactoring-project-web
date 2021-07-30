@@ -1,39 +1,32 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/constant/api-main/Constant';
-import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
-
+import { Constant } from '@core/constant/api-main/Constant';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
     providedIn: 'root'
 })
 export class LgspService {
-    lgspApiUrl = environment.LGSP_API_URL;
-    lgspToken: any
-    
-    constructor(private http: HttpClient, public translate: TranslateService) { 
+
+    systemApiUrl = environment.MAIN_API_URL;
+    //auth
+    token: string;
+    userId: string;
+
+    constructor(private http: HttpClient) {
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID);
     }
 
-    loginLgsp(){
-        const url = 'https://api.binhduong.gov.vn:8687/token?grant_type=client_credentials'
+    getLGSP_DVCQG(service: string) {
         const headers = new HttpHeaders({
-            'Authorization': 'Basic ' + btoa("hiNYM0LxClqfzROdjhB8eB5RZ18a:umigtkYxjok19t6DYdASazVB4fUa")
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
         });
-        return this.http.post(url, null, {headers: headers})
-    }
 
-    getListFromLgsp(obj: string, token: string){
-        const url = this.lgspApiUrl.concat(obj)
-        const headers = new HttpHeaders({
-            'Authorization': 'Bearer ' + token
-        });
-        const body = {
-            'key': 'MOTCUA',
-            'secretkey': 'AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5',
-            'DonViID': '5'
-        }
-        return this.http.post(url, body, {headers: headers})
+        const url = this.systemApiUrl.concat(Constant.CONNECT_LGSP_DVCQG).replace('{service}', service)
+        return this.http.get(url, { headers: headers });
     }
 }

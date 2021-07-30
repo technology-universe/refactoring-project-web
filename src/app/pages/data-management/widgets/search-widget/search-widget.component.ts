@@ -346,6 +346,24 @@ export class SearchWidgetComponent implements OnInit {
       this.showingResults = [];
     }
   } 
+
+  exportSearchSpatialResults(){
+    let searchLayer = {
+      code: this.selectedLayer.code,
+      subCode: this.selectedLayer.subCode,
+      name: this.selectedLayer.name
+    } as LayerEditorModel;
+      
+    if (this.allResultIds.length) {
+      try {
+        this.mapService.exportSearchSpatialDataToExcel(this.allResultIds, searchLayer).subscribe(rs => {
+          Basic.exportExcel(rs, searchLayer.code);
+        });
+      } catch (error) {
+        this.toast.error(error.statusText);
+      } 
+    }
+  }
   //#endregion
   resultDataProcessing(item){
     let obj = {};

@@ -29,7 +29,6 @@ export class IatCategoryComponent implements OnInit {
   
     loadData(){
       this.data = this.categoryService.getMenuItem("iat", this.categoryId);
-      console.log(this.data)
     }
 
 }

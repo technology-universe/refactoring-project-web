@@ -29,7 +29,6 @@ export class SharedCategoryComponent implements OnInit {
 
   loadData(){
     this.data = this.categoryService.getMenuItem("shared", this.categoryId);
-    console.log(this.data)
   }
 
 }

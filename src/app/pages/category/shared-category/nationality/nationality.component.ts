@@ -4,69 +4,194 @@ import { NationalityService } from '../../shared/services/nationality-category.s
 import { NationalityModel } from '../../shared/models/nationality.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { LgspNationality } from '../../shared/models/lgsp.model';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { formatDate } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-nationality',
-  templateUrl: './nationality.component.html',
-  styleUrls: ['./nationality.component.scss']
+    selector: 'app-nationality',
+    templateUrl: './nationality.component.html',
+    styleUrls: ['./nationality.component.scss']
 })
 export class NationalityComponent implements OnInit {
-  allNationalitys: NationalityModel[] = [];
+    allNationalitys: NationalityModel[] = [];
 
-  page: number = 1;
-  pageSize: number = 10;
+    page: number = 1;
+    pageSize: number = 10;
 
-  searchKey: string = "";
-  sortBy: string = 'name';
-  sortOrder: string = 'asc';
-  
-  constructor(private router: Router, private nationalityService: NationalityService, public toast: ToastrService) { }
+    searchKey: string = "";
+    sortBy: string = 'name';
+    sortOrder: string = 'asc';
 
-  ngOnInit(): void {
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    title: string;
+    subTitle: string;
+    modalType: string;
 
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.nationalityService.searchNationalitys(sortBy, sortOrder, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allNationalitys = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+    lgspList: LgspNationality[] = []
+
+    @ViewChild(ConfirmModalComponent) notifyModal;
+
+    constructor(private router: Router, private nationalityService: NationalityService, 
+        public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
+
+    ngOnInit(): void {
+        this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getListFromLgspDVC()
     }
-  }
 
-  search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+    searchData(sortOrder: string, sortBy: string, searchKey: string) {
+        try {
+            this.nationalityService.searchNationalitys(sortBy, sortOrder, searchKey).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.allNationalitys = result.data;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 
-  detail(id: string){
+    search($event) {
+        this.page = 1
+        this.searchKey = $event['search_string']
+        this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    }
 
-  }
+    getListFromLgspDVC() {
+        this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspNationality[]
+        })
+    }
+    //
+    async submit() {
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList) {
+            let data = {
+                'code2': lgsp.MAQUOCGIA.toString(),
+                'name': lgsp.TEN.toString(),
+                'lgspId': lgsp.MAQUOCGIA.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            } as NationalityModel
+            if (this.allNationalitys.length == 0) {
+                await this.nationalityService.create(data).then(rs => {
+                    if (rs['code'] == 0) {
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let nation of this.allNationalitys) {
+                    if (nation.lgspId == lgsp.MAQUOCGIA) {
+                        exist = 1;
+                        if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
+                            await this.nationalityService.update(data, nation.id).then(rs => {
+                                if (rs['code'] == 0) {
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
 
-  create() {
+                if (exist == 0) {
+                    await this.nationalityService.create(data).then(rs => {
+                        if (rs['code'] == 0) {
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
+                this.toast.success(this.translate.instant("category-nationality-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-nationality-create-failed"));
+            }
+        }
 
-  }
+        if (this.updateCheck > 0) {
+            if (updateMes == 0) {
+                this.toast.success(this.translate.instant("category-nationality-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-nationality-update-failed"))
+            }
+        }
 
-  edit(id: string) {
+        this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.close();
+    }
 
-  }
+    notify() {
+        let exist = 0
+        for (let lgsp of this.lgspList) {
+            if (this.allNationalitys.length == 0) {
+                this.createCount++
+            }
+            else {
+                for (let nation of this.allNationalitys) {
+                    if (nation.lgspId == lgsp.MAQUOCGIA) {
+                        exist = 1;
+                        if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
 
-  delete(id: string){
+                if (exist == 0) {
+                    this.createCount++
+                }
+            }
+        }
+    }
 
-  }
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
 
-  submit($event){
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
+    }
 
-  }
-  
 }
