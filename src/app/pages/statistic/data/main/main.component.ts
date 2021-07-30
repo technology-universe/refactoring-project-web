@@ -143,6 +143,8 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.statistictService.shreData(result);
+          this.toast.success(result.message);
+
           // this.listCriterion = result.data;
           console.log(result)
         } else {
@@ -177,7 +179,6 @@ export class MainComponent implements OnInit {
       }
       if (this.selectionMonth != null) {
         this.selectionMonth = parseFloat(this.selectionMonth);
-
       }
       this.timeSatistic = {
         year: this.selectionYear,
@@ -234,6 +235,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterion = result.data;
+
           console.log(this.listCriterion)
         } else {
           this.toast.error(result.message);
@@ -254,6 +256,8 @@ export class MainComponent implements OnInit {
 
   onChangeMonth($event) {
     this.selectionMonth = $event.target.value;
+    if (this.selectionMonth == '') { this.selectionMonth = null }
+
     console.log(this.selectionMonth);
 
   }
