@@ -230,9 +230,7 @@ export class MainComponent implements AfterViewInit {
     query.where = "1=1";
     query.outSpatialReference = this._view.spatialReference;
     sublayer.queryFeatures(query).then(function(response){   
-      this._view.goTo(response.features, {
-        zoom: 13
-      }).then(() => {
+      this._view.goTo(response.features).then(() => {
         let zoom = this._view.zoom;
         if (zoom < 13) this._view.zoom = 13
       });       
