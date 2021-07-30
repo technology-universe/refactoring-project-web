@@ -710,8 +710,7 @@
     "search-widget-spatial_circle": "Tìm kiếm thuộc đường tròn",
     "search-widget-spatial_lasso": "Tìm kiếm thuộc vùng vẽ tay",
     "search-widget-loading": "Đang tìm kiếm dữ liệu...",
-    "search-widget-results_infor_1": "Tìm thấy",
-    "search-widget-results_infor_2": "kết quả.",
+    "search-widget-results_infor": "Tìm thấy <b>{{result}}</b> kết quả.",
     "search-widget-coordinates_not_sharing": "Không thể phóng tới dữ liệu do dữ liệu không tồn tại hoặc không được chia sẻ tọa độ!",
 
     "editor-widget-create_title": "Thêm mới dữ liệu lớp",
