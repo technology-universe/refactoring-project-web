@@ -158,8 +158,8 @@ export class MainComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "category-economic-sector-confirmdelete_title";
-        this.subTitle = "category-economic-sector-confirmdelete_subtitle";
+        this.title = "category-department-confirmdelete_title";
+        this.subTitle = "category-department-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
