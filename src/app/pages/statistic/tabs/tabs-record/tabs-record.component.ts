@@ -70,10 +70,10 @@ export class TabsRecordComponent implements OnInit {
                 }
               }
             }
-            this.changePage();
           }
 
         }
+        this.changePage();
 
       }
 

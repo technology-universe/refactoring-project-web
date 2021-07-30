@@ -271,9 +271,9 @@ export class MainComponent implements OnInit {
     console.log(this.selectionQuarter);
     switch (this.selectionQuarter) {
       case '1stQuarter': return this.selectionQuarter = 'I';
-      case '2stQuarter': return this.selectionQuarter = 'II';
-      case '3stQuarter': return this.selectionQuarter = 'III';
-      case '4stQuarter': return this.selectionQuarter = 'IV';
+      case '2ndQuarter': return this.selectionQuarter = 'II';
+      case '3rdQuarter': return this.selectionQuarter = 'III';
+      case '4thQuater': return this.selectionQuarter = 'IV';
 
     }
 
