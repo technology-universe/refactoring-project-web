@@ -12,11 +12,12 @@
 <div class="col-lg-12 grid-margin stretch-card">
     <div class="card">
         <div class="card-body" >
-            <h4 class="card-title text-center">{{titleChart}}</h4>
-            <!-- <canvas id="barChart"></canvas> -->
-            <canvas class="exportChart" id="exportChart" #exportChart baseChart [datasets]="barChartData" [labels]="barChartLabels" [options]="barChartOptions"
-            [plugins]="barChartPlugins" [legend]="barChartLegend" [chartType]="barChartType" [colors]="barChartColors">
-        </canvas>
+            <!-- <h4 class="card-title text-center">{{titleChart}}</h4> -->
+            <canvas id="myChart" #exportChart ></canvas>
+            <!-- <canvas class="exportChart" id="exportChart" #exportChart baseChart [datasets]="barChartData" [labels]="barChartLabels" [options]="barChartOptions"
+            [plugins]="barChartPlugins" [legend]="barChartLegend" [chartType]="barChartType" [colors]="barChartColors"> -->
+        <!-- </canvas> -->
         </div>
     </div>
 </div>
+<!-- width="400" height="400" -->

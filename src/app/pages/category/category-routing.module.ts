@@ -25,6 +25,8 @@ const routes: Routes = [
         { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
         { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
+        { path: 'shared/7', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/department/department.module').then(m => m.DepartmentModule)},
+        { path: 'shared/8', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/position/position.module').then(m => m.PositionModule)},
         { path: 'shared/10', canActivate: [AuthGuard], component: FileStatusComponent },
         { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },

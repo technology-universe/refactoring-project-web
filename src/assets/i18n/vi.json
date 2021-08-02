@@ -139,6 +139,7 @@
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Kế hoạch",
+    "sidebar-menu-indicators_target": "Chỉ tiêu",
     "sidebar-menu-indicators_report": "Báo cáo",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Báo cáo thống kê Dữ liệu",
@@ -488,11 +489,11 @@
     "statistic-data-managementRoles":"Hình thức quản lý",
     "statistic-data-nameofInvestor":"Tên chủ đầu tư",
     "statistic-data-eqptStatus":"Thực trạng cơ sở vật chất",
-    "statistic-data-statusMarket ":"Tình trạng hoạt động",
+    "statistic-data-statusMarket":"Tình trạng hoạt động",
     "statistic-data-revenue":"Doanh thu",
     "statistic-data-rules":"Tình trạng phê duyệt nội quy",
     "statistic-data-Rules":"Tình trạng phê duyệt nội quy",
-
+    "statistic-data-Level" : "Cấp cửa hàng xăng dầu",
     "statistic-data-investmentPolicyDoc":"Văn bản chủ trương đầu tư",
     "statistic-data-price":"Giá hàng hóa",
     "statistic-data-note":"Ghi chú",
@@ -533,7 +534,35 @@
     "statistic-data-proj4112":"Thuộc danh sách cửa hàng xăng dầu theo đề án 4112",
     "statistic-data-Proj4112":"Thuộc danh sách cửa hàng xăng dầu theo đề án 4112",
     "statistic-range-all":"Tất cả",
+    "statistic-data-year":"Năm",
+    "statistic-data-month":"Tháng",
 
+    "statistic-data-SafeDistance": "Điều kiện về khoảng cách an toàn",
+    "statistic-data-CertStatus": "Tình trạng cấp giấy chứng nhận đủ điều kiện",
+    "statistic-data-EligibleFPFF": "Điều kiện PCCC, nghiệm thu PCCC",
+    "statistic-data-TrafficConnect": "Đầu nối giao thông",
+    "statistic-data-AppraisalFPFF": "Thẩm duyệt PCCC",
+    "statistic-data-AsBuilt": "Hoàn công công trình đưa vào sử dụng",
+    "statistic-data-HasIncidentRespEqpt": "Trang thiết bị ứng phó sự cố cháy nổ",
+    "statistic-data-EqptStatus": "Tình trạng thiết bị",
+    "statistic-data-ManagementRoles": "Đơn vị quản lý",
+    "statistic-data-Management": "Hình thức quản lý",
+    "statistic-data-Type": "Loại siêu thị",
+    "statistic-data-StatusMarket":"Tình trạng hoạt động",
+    "statistic-data-HasStoreRecoverSellEqpt": "Trang thiết bị chứa thu hồi và bán xăng dầu",
+    "statistic-data-HasLightningProtectEqpt": "Trang thiết bị chống sét và nối đất",
+    "statistic-data-ChemSafTrnSitu": "Tình hình huấn luyện an toàn hóa chất",
+
+    "statistic-data-PlanStatus": "Tình trạng xây dựng kế hoạch biện pháp",
+    "statistic-data-Incident": "Tình hình sự cố",
+    "statistic-data-Depot": "Kho chứa",
+    "statistic-data-HasEqpt": "Trang thiết bị ứng phó sự cố",
+    "statistic-data-Situation": "Tình hình diễn tập định kỳ ứng phó sự cố",
+    "statistic-data-LicenseStatus": "Tình trạng cấp giấy phép hạn chế",
+
+
+
+    
 
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
@@ -651,6 +680,11 @@
     "data-management-totalAreaLand": "Tổng diện tích đất",
     "data-management-": "",
 
+
+
+
+
+    
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",
@@ -678,8 +712,7 @@
     "search-widget-spatial_circle": "Tìm kiếm thuộc đường tròn",
     "search-widget-spatial_lasso": "Tìm kiếm thuộc vùng vẽ tay",
     "search-widget-loading": "Đang tìm kiếm dữ liệu...",
-    "search-widget-results_infor_1": "Tìm thấy",
-    "search-widget-results_infor_2": "kết quả.",
+    "search-widget-results_infor": "Tìm thấy <b>{{result}}</b> kết quả.",
     "search-widget-coordinates_not_sharing": "Không thể phóng tới dữ liệu do dữ liệu không tồn tại hoặc không được chia sẻ tọa độ!",
 
     "editor-widget-create_title": "Thêm mới dữ liệu lớp",
@@ -1083,6 +1116,33 @@
     "category-file-status-update-success": "Cập nhật tình trạng hồ sơ thành công",
     "category-file-status-update-failed": "Cập nhật tình trạng hồ sơ thất bại",
 
+    "category-department_category_title": "Phòng quan",
+    "category-department-title": "Phòng ban",
+    "category-department-name": "Tên phòng ban",
+    "category-department-code": "Mã phòng ban",
+    "category-department-code_label": "Mã",
+    "category-department-name_label": "Tên",
+    "category-department-parent": "Phòng ban trực thuộc",
+    "category-department-create": "Tạo mới phòng ban",
+    "category-department-update": "Cập nhật phòng ban",
+    "category-department-confirmdelete_title": "Chắc chắn xóa phòng ban này?",
+    "category-department-confirmdelete_subtitle": "Sau khi xóa thành công, phòng ban này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-department-name_require": "Vui lòng nhập tên phòng ban",
+    "category-department-code_require": "Vui lòng nhập mã phòng ban",
+
+    "category-position_category_title": "Chức vụ",
+    "category-position-title": "Chức vụ",
+    "category-position-name": "Tên chức vụ",
+    "category-position-code": "Mã chức vụ",
+    "category-position-code_label": "Mã",
+    "category-position-name_label": "Tên",
+    "category-position-create": "Tạo mới chức vụ",
+    "category-position-update": "Cập nhật chức vụ",
+    "category-position-confirmdelete_title": "Chắc chắn xóa chức vụ này?",
+    "category-position-confirmdelete_subtitle": "Sau khi xóa thành công, chức vụ này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "category-position-name_require": "Vui lòng nhập tên chức vụ",
+    "category-position-code_require": "Vui lòng nhập mã chức vụ",
+
     "sync-config-job": "Công việc",
     "sync-config-job-name": "Tên",
     "sync-config-job-name-detail": "Tên công việc",
@@ -1135,5 +1195,22 @@
 
     "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
     "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa",
-    "no-data-need-sync": "Không có dữ liệu cần đồng bộ"
+    "no-data-need-sync": "Không có dữ liệu cần đồng bộ",
+    
+    "indicator-plan": "Kế hoạch",
+    "indicator-plan-create": "Tạo kế hoạch",
+    "indicator-plan-update": "Cập nhật thông tin kế hoạch",
+    "indicator-plan-name": "Tên kế hoạch",
+    "indicator-plan-name_require": "Tên kế hoạch là bắt buộc",
+    "indicator-plan-target": "Danh sách chỉ tiêu",
+    "indicator-target": "Chỉ tiêu",
+    "indicator-target-create": "Tạo chỉ tiêu",
+    "indicator-target-update": "Cập nhật thông tin chỉ tiêu",
+    "indicator-target-name": "Tên chỉ tiêu",
+    "indicator-target-name_require": "Tên chỉ tiêu là bắt buộc",
+    "indicator-target-description": "Mô tả",
+    "indicator-target-parent": "Nhóm chỉ tiêu cha",
+    "indicator-time": "Mốc thời gian",
+    "indicator-report": "Mẫu báo cáo",
+    "indicator-report-name": "Mẫu báo cáo"
 }

@@ -323,4 +323,22 @@ export const Constant = {
     ITP_MALL_CREATE: "ITPMall",
     ITP_MALL_UPDATE: "ITPMall/{id}",
     ITP_MALL_DELETE: "ITPMall/{id}",
+
+    //DEPARTMENT CATEGORY
+    DEPARTMENT_LIST: 'Department',
+    DEPARTMENT_DETAIL: 'Department/{id}',
+    DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
+    DEPARTMENT_SEARCH: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_CREATE: 'Department',
+    DEPARTMENT_UPDATE: 'Department/{id}',
+    DEPARTMENT_DELETE: "Department/{id}",
+
+    //POSITION CATEGORY
+    POSITION_LIST: 'Position',
+    POSITION_DETAIL: 'Position/{id}',
+    POSITION_GET_BY_PARENTID: "Position/of/{id}",
+    POSITION_SEARCH: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    POSITION_CREATE: 'Position',
+    POSITION_UPDATE: 'Position/{id}',
+    POSITION_DELETE: "Position/{id}",
 }
