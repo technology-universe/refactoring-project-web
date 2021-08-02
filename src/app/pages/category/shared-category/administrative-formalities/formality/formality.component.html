@@ -8,7 +8,7 @@
                             <searchbox [id]='"searchAdmstrProced"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </div>
                     </form>
-                    <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                    <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
                 </div>
             </div>
         </div>
@@ -18,11 +18,11 @@
         <table class="table table-hover">
             <thead>
                 <tr>
-                    <th class="text-center" style="width: 10%;">{{'category-admstrproced-code' | translate}}</th>
+                    <th class="text-center">{{'category-admstrproced-code' | translate}}</th>
                     <th class="text-center">{{'category-admstrproced-name' | translate}}</th>
-                    <th class="text-center" style="width: 15%;">{{'category-admstrproced-sector-name-1' | translate}}
+                    <th class="text-center">{{'category-admstrproced-sector-name-1' | translate}}
                     </th>
-                    <th class="text-center" style="width: 10%;">{{'category-admstrproced-level-name-1' | translate}}
+                    <th class="text-center" style="width: 10%;">{{'category-admstrproced-resolved' | translate}}
                     </th>
                 </tr>
             </thead>
@@ -31,7 +31,7 @@
                     <td class="text-center" style="height: 45px;">{{formality.code}}</td>
                     <td>{{formality.name}}</td>
                     <td class="text-center">{{formality.sectorName}}</td>
-                    <td class="text-center">{{formality.procedLevel}}</td>
+                    <td class="text-center">{{formality.resolvedDate}}</td>
                 </tr>
             </tbody>
         </table>
@@ -44,3 +44,4 @@
         </ngb-pagination>
     </div>
 </div>
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

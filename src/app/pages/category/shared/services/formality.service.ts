@@ -40,4 +40,24 @@ export class FormalityService {
         });
         return this.http.get(url, {headers: headers})
     }
+
+    create(data: any) {
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        let url = this.systemApiUrl.concat(Constant.ADMSTRPROCED_CREATE);
+        return this.http.post(url, data, { headers: headers }).toPromise()
+    }
+
+    update(data: any, id: string) {
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        let url = this.systemApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
+        return this.http.put(url, data, { headers: headers }).toPromise()
+    }
 }

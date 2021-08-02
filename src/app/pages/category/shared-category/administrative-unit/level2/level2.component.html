@@ -15,9 +15,9 @@
             </div>
         </div>
         <div class="row">
-            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-province-name' | translate}}:</label>
-            <div class="col-4">
-                <select (change)="loadData($event.target.value)" class="custom-select" style="width: 90% !important">
+            <label for="se-option" style="font-weight: bold; padding-right: 20px; line-height: 34px;">{{'category-province-name' | translate}}:</label>
+            <div>
+                <select (change)="loadData($event.target.value)" class="custom-select">
                     <option value="" disabled selected class="text-center">{{'category-level-1-select' | translate}}</option>
                     <option *ngFor="let province of listProvince" [value]="province.code">
                         {{province.name}}
