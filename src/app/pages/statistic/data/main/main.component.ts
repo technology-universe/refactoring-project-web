@@ -44,9 +44,9 @@ export class MainComponent implements OnInit {
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
   selectionToDate: string = null;
-  selectionMonth: number = null;
+  selectionMonth = null;
   selectionQuarter: string = null;
-  selectionYear: number = null;
+  selectionYear = null;
   selectionDistrict: string = null;
   selectionWard: string = null;
   serkey: string = "";
@@ -134,6 +134,7 @@ export class MainComponent implements OnInit {
       area: this.areaSatistic,
       criteria: this.critrrionSatistic
     }
+    console.log(this.data)
     this.callApi(this.data);
   }
   callApi(data) {
@@ -142,8 +143,10 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.statistictService.shreData(result);
+          this.toast.success(result.message);
+
           // this.listCriterion = result.data;
-          // console.log(this.listCriterion)
+          console.log(result)
         } else {
           this.toast.error(result.message);
         }
@@ -166,18 +169,30 @@ export class MainComponent implements OnInit {
     }
   }
   checkTime() {
+
     if (this.selectionYear == null && this.selectionQuarter == null && this.selectionMonth == null && this.selectionFromDate == null && this.selectionToDate == null) {
       this.timeSatistic = null;
     }
-    else this.timeSatistic = {
-      year: this.selectionYear,
-      quarter: this.selectionQuarter,
-      month: this.selectionMonth,
-      timeStart: this.selectionFromDate,
-      timeEnd: this.selectionToDate
+    else {
+      if (this.selectionYear != null) {
+        this.selectionYear = parseFloat(this.selectionYear);
+      }
+      if (this.selectionMonth != null) {
+        this.selectionMonth = parseFloat(this.selectionMonth);
+      }
+      this.timeSatistic = {
+        year: this.selectionYear,
+        quarter: this.selectionQuarter,
+        month: this.selectionMonth,
+        timeStart: this.selectionFromDate,
+        timeEnd: this.selectionToDate
+      }
     }
   }
   checkArea() {
+    if (this.selectionWard == null && this.selectionDistrict != null) {
+      this.selectionWard = 'all';
+    }
     if (this.selectionWard == null && this.selectionDistrict == null) {
       this.areaSatistic = null;
     }
@@ -190,9 +205,11 @@ export class MainComponent implements OnInit {
     if (this.selectionCriterionId == null) {
       this.critrrionSatistic = null;
     }
-    else this.critrrionSatistic = {
-      fieldCode: this.selectionCriterionId,
-      fieldValue: null
+    else {
+      this.critrrionSatistic = {
+        fieldCode: this.selectionCriterionId,
+        fieldValue: null
+      }
     }
   }
   ////////
@@ -201,6 +218,9 @@ export class MainComponent implements OnInit {
     this.selectionQuarter = null;
     this.selectionFromDate = null;
     this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
+
   }
 
   onSelectLayer($event) {
@@ -215,6 +235,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterion = result.data;
+
           console.log(this.listCriterion)
         } else {
           this.toast.error(result.message);
@@ -229,24 +250,45 @@ export class MainComponent implements OnInit {
   }
   onChangeCriterion($event) {
     this.selectionCriterionId = $event.target.value;
+    if (this.selectionCriterionId == '') { this.selectionCriterionId = null }
     console.log(this.selectionCriterionId)
   }
 
   onChangeMonth($event) {
     this.selectionMonth = $event.target.value;
+    if (this.selectionMonth == '') { this.selectionMonth = null }
+
+    console.log(this.selectionMonth);
+
   }
 
   onChangeYear($event) {
     this.selectionYear = $event.target.value;
-    console.log(this.selectionYear)
+    if (this.selectionYear == '') { this.selectionYear = null }
+    console.log(this.selectionYear);
+
+
   }
 
   onChangeQuarter($event) {
     this.selectionQuarter = $event.target.value;
+    console.log(this.selectionQuarter);
+    switch (this.selectionQuarter) {
+      case '1stQuarter': return this.selectionQuarter = 'I';
+      case '2ndQuarter': return this.selectionQuarter = 'II';
+      case '3rdQuarter': return this.selectionQuarter = 'III';
+      case '4thQuater': return this.selectionQuarter = 'IV';
+
+    }
+
   }
 
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
+    this.selectionWard = null;
+    if (this.selectionDistrict == '') {
+      this.selectionDistrict = null;
+    }
     console.log(this.selectionDistrict)
     this.wardNames = [];
     for (let i = 0; i < this.wardName.length; i++) {
@@ -260,6 +302,9 @@ export class MainComponent implements OnInit {
 
   onChangeWard(event) {
     this.selectionWard = event.target.value;
+    if (this.selectionWard == '') {
+      this.selectionWard = null;
+    }
     console.log(this.selectionWard)
 
   }
@@ -268,10 +313,10 @@ export class MainComponent implements OnInit {
     if (this.selectionDataId == "") {
       return true
     }
-    else if (this.selectionCriterionId) {
+    else if (this.selectionDataId != '' && this.selectionCriterionId) {
       return false
     }
-    else if (this.selectionDistrict) {
+    else if (this.selectionDataId != '' && this.selectionDistrict) {
       return false
     }
     else {
@@ -281,10 +326,10 @@ export class MainComponent implements OnInit {
           else return true;
         case "month":
           // if(this.selectionYear == null) return true
-          if (this.selectionMonth && this.selectionYear) return false;
+          if (this.selectionYear) return false;
           else return true;
         case "quarter":
-          if (this.selectionQuarter && this.selectionYear) return false;
+          if (this.selectionYear) return false;
           // if(this.selectionYear == null) return true
           else return true;
         case "year":
@@ -297,7 +342,7 @@ export class MainComponent implements OnInit {
 
     return false;
   }
-  open(){
+  open() {
     this._selectbox.refresh();
     this.isHiddenEditorWidget = false;
   }

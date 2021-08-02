@@ -108,13 +108,9 @@ export class ReligionComponent implements OnInit {
     }
 
     getListFromLgspDVC(){
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            if (res['error_code'] === "0"){
-                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucTonGiao').subscribe(data => {
-                    var result = data["result"]
-                    this.lgspList = result as LgspReligion[] 
-                })    
-            }
+        this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspReligion[]
         })
     }
     //

@@ -45,8 +45,7 @@ export class LayerListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.loadData();
-    this.loadData1();
+    this.loadData();
   }
 
   loadData() {
@@ -64,26 +63,6 @@ export class LayerListComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-  }
-
-  loadData1() {
-    let listLayers = [{
-      code: "ITPIndustrialPark",
-      createdAt: null,
-      funcModuleCode: "FMITDP",
-      hasPerm: 1,
-      hasShape: 1,
-      iconUrl: "/assets/icon-layer/png/cum-cong-nghiep.png",
-      id: "b8c50923-c595-450d-ada3-08d92f05ec5a",
-      layerUrl: "https://113.161.160.168:6444/arcgis/rest/services/ZoningManagement/AllDataLayers_v1/FeatureServer/0",
-      //layerUrl: this.apiUrl + Constant.ZONING_INDUSTRIAL_PARK_MAP,
-      name: "Khu công nghiệp",
-      nameEn: "Industrial Park",
-      shapeType: "Polygon",
-      subCode: null
-    }];
-    this.listLayers = listLayers as LayerListModel[];
-
   }
 
   open() {
