@@ -16,6 +16,8 @@ import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/mode
 import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@core/services/auth/auth.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { UserPermisisonModel} from '@shared/models/user-permission.model';
 
 @Component({
   selector: 'app-main',
@@ -36,6 +38,7 @@ export class MainComponent implements AfterViewInit {
   //permission
   _isAdmin: boolean = false;
   _currentRole: string = "";
+  _userPermission: UserPermisisonModel[] = [];
   //main
   _map: any;
   _view: any;
@@ -75,15 +78,19 @@ export class MainComponent implements AfterViewInit {
   searchSpatialResultData: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
-    private toast:ToastrService, private translate: TranslateService, private authService: AuthService) {
+    private toast:ToastrService, private translate: TranslateService, private authService: AuthService, private userPermService: UserPermissionService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
-  }
-
-  ngAfterViewInit(): void {
     //check permission
     this._isAdmin = this.authService.isAdmin();
     this._currentRole = this.authService.getCurrentRole();
+    if (!this._isAdmin) {
+      this.userPermService.getCurrentPermission(e => {
+        this._userPermission =  e as UserPermisisonModel[];
+      })
+    }
+  }
 
+  ngAfterViewInit(): void {
     this.initMap();
     this.addAllLayersToMap();
     this._view.on("click", function(event){ 
@@ -304,6 +311,7 @@ export class MainComponent implements AfterViewInit {
       }
     } else if (type == "all"){
       let data = $event.data;
+      console.log(data)
       this.invisibleAllLayers();
       if (isVisible){
         for (let item of data){

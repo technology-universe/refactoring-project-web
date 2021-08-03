@@ -7,6 +7,8 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'layer-list',
@@ -21,6 +23,8 @@ export class LayerListComponent implements OnInit {
   @Output() onChecked = new EventEmitter<object>();
   @Output() onZoomToLayer = new EventEmitter<string>();
   @Output() onClose = new EventEmitter<object>();
+  //permission
+  _permissionType: PermissionType = PermissionType.view;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -33,7 +37,7 @@ export class LayerListComponent implements OnInit {
   isCollapseZoningLayer: boolean = false;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService) { 
+    private toast:ToastrService, private userPermService: UserPermissionService) { 
       //subcribes when search select layer and turn layer visible
       this.pubSubService.onSelectLayerSubjectEvent.subscribe(data=>{
         let objData = data as LayerListModel;
@@ -51,6 +55,9 @@ export class LayerListComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          for (let layer of this.listLayers) {
+            if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          }
         } else {
           this.toast.error(result.message);
         }
@@ -69,6 +76,10 @@ export class LayerListComponent implements OnInit {
   close(){
     this.isHiddenLayerList = true;
     this.onClose.emit();
+  }
+
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   initCheckbox(item){

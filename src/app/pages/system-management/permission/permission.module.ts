@@ -8,10 +8,13 @@ import { MainComponent } from './main/main.component';
 import { CreateGroupPermissionComponent } from './create-group-permission/create-group-permission.component';
 import { CreatePermissionObjComponent } from './create-permission-obj/create-permission-obj.component';
 import { CreateUserPermissionComponent } from './create-user-permission/create-user-permission.component';
+import { GroupPermissionComponent } from './group-permission/group-permission.component';
+import { PermissionComponent } from './permission/permission.component';
+import { UserPermissionComponent } from './user-permission/user-permission.component';
 
 
 @NgModule({
-  declarations: [MainComponent, CreateGroupPermissionComponent, CreatePermissionObjComponent, CreateUserPermissionComponent],
+  declarations: [MainComponent, CreateGroupPermissionComponent, CreatePermissionObjComponent, CreateUserPermissionComponent, GroupPermissionComponent, PermissionComponent, UserPermissionComponent],
   imports: [
     CommonModule,
     PermissionRoutingModule,
