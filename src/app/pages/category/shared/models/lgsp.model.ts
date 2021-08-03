@@ -2,7 +2,14 @@ export class LgspAdmstrProcedSectorModel {
     LinhVucID: string;
     MaLinhVuc : string;
     TenLinhVuc : string;
-  }
+}
+
+export class LgspAdmstrProcedModel {
+  ThuTucID: string;
+  TenThuTuc : string;
+  LinhVucID : string;
+  SoNgayGiaiQuyet: string
+}
 
 export class LgspEthnic {
   MADANTOC: string

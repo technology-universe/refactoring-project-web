@@ -11,6 +11,8 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 export class LgspService {
 
     systemApiUrl = environment.MAIN_API_URL;
+    lgspApiMC_login = 'https://api.binhduong.gov.vn:8687/token?grant_type=client_credentials'
+    lgspApiMC_get = 'https://api.binhduong.gov.vn:8687/DVC-MC/1.0/'
     //auth
     token: string;
     userId: string;
@@ -29,4 +31,23 @@ export class LgspService {
         const url = this.systemApiUrl.concat(Constant.CONNECT_LGSP_DVCQG).replace('{service}', service)
         return this.http.get(url, { headers: headers });
     }
+
+    loginDVC_MC(){
+        const url = this.lgspApiMC_login
+        const headers = new HttpHeaders({
+            'Authorization': 'Basic ' + btoa("dRJgiysNHCMueYfDZwNZ4uXSS3Ya:WZCmAzh7Rj4ffOyvUhhMyzW9LkIa")
+        })
+
+        return this.http.post(url, null, {headers: headers})
+    }
+
+    getListFromDVC_MC(obj: string, lgspToken: string, body: any){
+        const url = this.lgspApiMC_get.concat(obj)
+        const headers = new HttpHeaders({
+            'Authorization': 'Bearer ' + lgspToken
+        });
+        
+        return this.http.post(url, body, {headers: headers})
+    }
+
 }
