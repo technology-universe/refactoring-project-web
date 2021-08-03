@@ -41,7 +41,7 @@ export class AuthService {
     return false;
   }
 
-  getCurrentPermission(): string{
+  getCurrentRole(): string{
     if (this.userDetail == null) {
       this.userDetail = this.getCurrentUser();
     }

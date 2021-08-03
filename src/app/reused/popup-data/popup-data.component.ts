@@ -81,7 +81,7 @@ export class PopupDataComponent implements OnInit {
   ngOnInit(): void {
     //check permission
     this._isAdmin = this.authService.isAdmin();
-    this._currentRole = this.authService.getCurrentPermission();
+    this._currentRole = this.authService.getCurrentRole();
 
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
   }

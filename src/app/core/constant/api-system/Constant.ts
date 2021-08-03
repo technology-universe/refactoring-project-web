@@ -3,6 +3,7 @@ export const Constant = {
     AUTH_RESET_PASS: 'resetPassword',
     AUTH_LOGOUT: 'logout/{user_id}',
     AUTH_TOKEN_VALIDATE: '/validateToken',
+    AUTH_USER_PERMISSION: '/permission/user',
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',

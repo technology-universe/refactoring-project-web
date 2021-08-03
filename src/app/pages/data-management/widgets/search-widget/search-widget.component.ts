@@ -70,7 +70,7 @@ export class SearchWidgetComponent implements OnInit {
   ngOnInit(): void {
      //check permission
     this._isAdmin = this.authService.isAdmin();
-    this._currentRole = this.authService.getCurrentPermission();
+    this._currentRole = this.authService.getCurrentRole();
   }
   //#region Main Func
   loadData(){
