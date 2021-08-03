@@ -5,6 +5,7 @@ import { AuthGuard } from '@core/guard/auth.guard';
 const routes: Routes = [
   { path: '', redirectTo: 'planning', pathMatch: 'full' },
   { path: 'planning', canLoad:[AuthGuard], loadChildren: () => import('./planning/planning.module').then(m => m.PlanningModule) },
+  { path: 'target', canLoad:[AuthGuard], loadChildren: () => import('./target/target.module').then(m => m.TargetModule) },
   { path: 'report', canLoad:[AuthGuard], loadChildren: () => import('./report/report.module').then(m => m.ReportModule) },
 ];
 
