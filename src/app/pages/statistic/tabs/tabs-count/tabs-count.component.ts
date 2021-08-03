@@ -5,7 +5,7 @@ import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
 import { KeyObject } from 'crypto';
 import { keys } from 'highcharts';
-import {jsPDF} from 'jspdf';
+import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
@@ -19,18 +19,27 @@ import { dataexample, dataexample1, dataExample2, dataExample3, dataTable, dataT
 })
 export class TabsCountComponent implements OnInit {
   dataTable = [];
+  filterData = [];
+  dataTableFilter = [];
   dataTableParent = [];
+  dataTableChild = [];
   allDataTable = [];
   colCriterionName = [];
+  dataTime = [];
   rowCriterion: any[];
   colCriterion: number;
-  // dataExample = dataExample3;
+  modelCode: number;
+  rowClicked;
+  itemClicked;
+  title: string;
   objectData = "";
+  objectDataChild = "";
   page: number = 1;
   pageSize: number = 10;
-  //search
+
   searchKey: string = "";
-  //sort
+  titleStatictis = [];
+
   sort: string = "desc";
   sortBy: string = "createdAt";
 
@@ -48,61 +57,82 @@ export class TabsCountComponent implements OnInit {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
         this.allDataTable = [];
-        if (res.data.modelCode == 1 ) {
+        this.dataTableParent = [];
+        this.dataTableChild = [];
+        if (res.data.modelCode == 1) {
+          this.modelCode = 1;
           this.allDataTable = res.data.statistical;
-          this.dataTables(this.allDataTable);
+          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].type);
         }
-        if (res.data.modelCode == 2 ) {
-          this.allDataTable = res.data.statistical[0].child;
-          this.dataTables(this.allDataTable);
-        }
+        if (res.data.modelCode == 2) {
+          this.modelCode = 2;
+          this.generateData2(res.data.statistical);
+          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].type);
 
+        }
+        if (res.data.modelCode == 3) {
+          this.modelCode = 3;
+          this.titleStatictis = res.data.statistical;
+
+          this.generateData3(res.data.statistical);
+          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].child[0].type);
+        }
+        if (res.data.modelCode == 4) {
+          this.modelCode = 4;
+          this.titleStatictis = res.data.statistical;
+
+          this.generateData4(res.data.statistical);
+          this.title = res.data.statistical[0].child[0].value;
+          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].child[0].child[0].type);
+        }
       }
-
-
-      // this.allDataTable = this.dataExample.data.statistical;
-      // console.log(this.allDataTable);
-      // this.dataTables(this.allDataTable);
-
-
-      // if (res != '') {
-      //   this.dataTable = this.dataExample.dataChart;
-      //   if (this.dataTable.length == 1) {
-      //   }
-      //   else {
-      //     this.dataTableParent = this.dataExample.dataChart[0].dataLocal;
-      //     this.colCriterion = this.dataExample.dataChart[0].dataLocal[0].criterion.length;
-      //     this.rowCriterion = this.dataExample.dataChart[0].dataLocal[0].criterion
-      //     for (let i = 0; i < this.colCriterion; i++){
-      //       this.keyCol.push(this.dataTableParent[0].criterion[i].nameCriterion);
-      //     }
-      //     console.log(this.keyCol)
-
-      //     this.colCriterionName = this.dataExample.dataChart[0].dataLocal[0].criterion
-      //     this.objectData = Object.keys(this.colCriterionName[0]);
-      //     this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
-      //   }
-
-      // }
-
     });
-    
+  }
+  generateData4(data) {
+    // this.titleStatictis = data;
+    console.log(data[0])
+    this.selectItem(data[0], 0);
+  }
+  generateData3(data) {
+    this.selectItem(data[0], 0);
+    // this.generateData2(data[0].child)
+  }
+  selectItem(data, idx) {
+    // debugger
+    this.itemClicked = -1;
+    if (this.modelCode == 3) {
+      console.log(data)
+      if (this.itemClicked === idx) {this.itemClicked = -1;}
+      else {this.itemClicked = idx;}
+      this.generateData2(data.child)
+
+    }
+    if (this.modelCode == 4) {
+      console.log(data)
+      if (this.itemClicked === idx) {this.itemClicked = -1;}
+      else {this.itemClicked = idx;}
+      this.generateData2(data.child[0].child)
+
+    }
 
   }
-  dataTables(data) {
-    // this.objectData = data[0].type
-    // console.log(this.objectData)
-    this.objectData = Basic.lowercaseFirstLetter(data[0].type);
+  generateData2(data) {
+    console.log(data.length)
+    if (data.length > 0) {
+      for (let i = 0; i < data.length; i++) {
+        this.dataTableParent = data;
+      }
+    }
+    this.RowSelected(data[0], 0)
   }
+
   // changePage() {
   //   this.dataTable = this.allDataTable.map((user, i) => ({ id: i + 1, ...user }))
   //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   // }
 
 
-  search($event) {
 
-  }
   // getListRecord(searchKey) {
   //   try {
   //     this.reported.getListDataStatistic(searchKey).subscribe(rs => {
@@ -165,10 +195,40 @@ export class TabsCountComponent implements OnInit {
   savePDF() {
     this.reported.generatePdf("exportTableCount");
   }
-  saveExcel(){
+  saveExcel() {
     this.reported.generateExcel(this.dataTable)
   }
-  RowSelected(e) {
+  RowSelected(e, idx) {
     console.log(e)
+    this.rowClicked = -1;
+    if (this.rowClicked === idx) this.rowClicked = -1;
+    else this.rowClicked = idx;
+    this.dataTableChild = e.child;
+    this.objectDataChild = Basic.lowercaseFirstLetter(e.child[0].type);
+
   }
+  // search(event) {
+  //   let a = event.search_string;
+  //   let sear = a.trim().toLowerCase();
+  //   console.log(a);
+  //   if (a == '') {
+  //     this.dataTableFilter = this.allDataTable;
+
+  //   }
+  //   else {
+  //     this.filterData = this.allDataTable.filter(x => {
+  //       let row = x;
+  //       for (let key of this.objectData) {
+  //         let cell = row[key];
+  //         if (cell != null) {
+  //           let cell = row[key].toString().toLowerCase()
+  //           if (cell.includes(sear)) {
+  //             return row
+  //           }
+  //         }
+  //       }
+  //     });
+  //     this.dataTableFilter = this.filterData;
+  //   }
+  // }
 }

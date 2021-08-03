@@ -1,72 +1,21 @@
 <div class="card">
 
-    <div class="row mt-1" style="overflow-x:auto;">
-        <!-- <div class="col-3 pr-2"> -->
-        <!-- <table class="table-bordered table-hover" #exportTableCount id="exportTableCount" >
-                <thead>
-                    <tr>
-                        <th scope="col" height="30" class="text-center">{{'statistic-data-time' | translate}}</th>
-                        <th scope="col" height="30" class="text-center">{{'statistic-data-countRecord' | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody *ngIf="dataTable.length > 0" >
-                    <tr *ngFor="let row of dataTable let i=index;" (click)="RowSelected(row);">
-                        <td  height="30" class="text-center">{{row.time}}</td>
-                        <td  height="30" class="text-center">{{row.countRecordTotalTime}}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="col-9">
-            <div class="table-responsive">
-                <table class="table-bordered table-hover" #exportTableCount id="exportTableCount">
-                    <thead>
-                        *ngIf="objectData.length > 0"
-                        <tr >
-                            <th scope="col" height="30" class="text-center" rowspan="2">{{'statistic-data-local' | translate}}</th>
-                            <th scope="col" height="30" class="text-center" [attr.colspan]= "colCriterion">{{'statistic-data-countRecord' | translate}}</th>
-                        </tr>
-                        <tr >
-                            <th *ngFor="let item of keyCol" scope="col" height="30" class="text-center">{{item}}</th>
-                        </tr>
-                    </thead>
-                    <tbody *ngIf="dataTableParent.length > 0">
-                        
-                        <tr *ngFor="let row of dataTableParent; let i = index" >
-                            <td height="30" class="text-center">{{row.name}}</td>
-                            <td height="30" *ngFor="let col of keyCol; let u = index" class="text-center">{{row[i].criterion.count}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="mt-2" *ngIf="dataTable.length == 0">
-                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                </div>
-                <div *ngIf="dataTable.length">
-                    <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                        [collectionSize]="dataTable.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                        [ellipses]="false" aria-label="Default pagination"
-                        class="pt-3 pagination-rounded d-flex justify-content-end">
-                    </ngb-pagination>
-                </div>
-            </div>
-        </div> -->
-
-        <!-- full   -->
+    <div class="row mt-1" style="overflow-x:auto;" *ngIf="modelCode == 1">
         <div class="col-12">
             <div class="table-responsive">
                 <table class="table table-hover" #exportTableCount id="exportTableCount">
                     <thead class="table-light">
                         <tr *ngIf="objectData.length > 0">
-                            <th class="text-center" scope="col">{{'statistic-data-'+ objectData | translate}}
+                            <th class="text-center p-2" scope="col">{{'statistic-data-'+ objectData | translate}}
                             </th>
-                            <th class="text-center" scope="col">{{'statistic-data-sum' | translate}}
+                            <th class="text-center p-2" scope="col">{{'statistic-data-sum' | translate}}
                             </th>
                         </tr>
                     </thead>
                     <tbody *ngIf="allDataTable.length > 0">
                         <tr *ngFor="let row of allDataTable">
-                            <td class="text-center" height="30">{{row.value}}</td>
-                            <td class="text-center" height="30">{{row.sum}}</td>
+                            <td class="text-center p-2" height="30">{{row.value}}</td>
+                            <td class="text-center p-2" height="30">{{row.sum}}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -74,28 +23,116 @@
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
                 <div *ngIf="dataTable.length">
-                    <ngb-pagination [(page)]="page"  [pageSize]="pageSize"
-                        [collectionSize]="dataTable.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                        [ellipses]="false" aria-label="Default pagination"
-                        class="pt-3 pagination-rounded d-flex justify-content-end">
+                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="dataTable.length"
+                        [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                     </ngb-pagination>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="btn-group location d-flex justify-content-end" role="group">
-    <div class="col-lg-6 col-md-4 col-sm-2 p-0">
-        <div class="">
-            <form class="app-search mr-2">
-                <div>
-                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
-                    </searchbox>
-                </div>
-            </form>
+
+    <div class="row mt-1" style="overflow-x:auto;" *ngIf="modelCode == 3 || modelCode == 4">
+        <h4 *ngIf="modelCode == 4" class="text-center font-weight-bold col-12 m-0 p-0">{{'statistic-btn-title' | translate}} {{title}}</h4>
+        <div class="col-12 d-inline-flex justify-content-center">
+            <nav class="nav" *ngFor="let item of titleStatictis let id = index;">
+                <a class="nav-link border" (click)="selectItem(item,id)" [style.background-color]="itemClicked == id ? '#0086fa' : 'white'" [style.color]="itemClicked == id ? 'white' : 'black'">{{item.value}}</a>
+            </nav>
         </div>
 
+
+        <div class="col=5">
+            <table class="table-bordered table-hover table-responsive" #exportTableCount id="exportTableCount">
+                <thead>
+                    <tr>
+                        <th scope="col" height="30" class="text-center p-2">{{'statistic-data-'+ objectData |
+                            translate}}</th>
+                        <th scope="col" height="30" class="text-center p-2">{{'statistic-data-sum' | translate}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="dataTableParent.length > 0">
+                    <tr *ngFor="let row of dataTableParent let u=index;" (click)="RowSelected(row,u);"
+                        [style.background-color]="rowClicked == u ? '#7ec1ec' : 'white'">
+                        <td height="30" class="text-center p-2">{{row.value}}</td>
+                        <td height="30" class="text-center p-2">{{row.sum}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-6 ml-4 p-0">
+            <div class="table-responsive" *ngIf="dataTableChild.length > 0">
+                <table class="table-bordered table-hover" #exportTableCount id="exportTableCount">
+                    <thead>
+                        <tr>
+                            <th scope="col" height="30" class="text-center p-2">{{'statistic-data-'+ objectDataChild |
+                                translate}}</th>
+                            <th scope="col" height="30" class="text-center p-2">{{'statistic-data-sum' | translate}}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="dataTableChild.length > 0">
+                        <tr *ngFor="let rowChild of dataTableChild">
+                            <td height="30" class="text-center p-2">{{rowChild.value}}</td>
+                            <td height="30" class="text-center p-2">{{rowChild.sum}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mt-2" *ngIf="dataTableParent.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
     </div>
+
+    <div class="row mt-1" style="overflow-x:auto;" *ngIf="modelCode == 2">
+        <div class="col=5">
+            <table class="table-bordered table-hover table-responsive" #exportTableCount id="exportTableCount">
+                <thead>
+                    <tr>
+                        <th scope="col" height="30" class="text-center p-2">{{'statistic-data-'+ objectData |
+                            translate}}</th>
+                        <th scope="col" height="30" class="text-center p-2">{{'statistic-data-sum' | translate}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="dataTableParent.length > 0">
+                    <tr *ngFor="let row of dataTableParent let i=index;" (click)="RowSelected(row,i);"
+                        [style.background-color]="rowClicked == i ? '#7ec1ec' : 'white'">
+                        <td height="30" class="text-center p-2">{{row.value}}</td>
+                        <td height="30" class="text-center p-2">{{row.sum}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-6 ml-4 p-0">
+            <div class="table-responsive" *ngIf="dataTableChild.length > 0">
+                <table class="table-bordered table-hover" #exportTableCount id="exportTableCount">
+                    <thead>
+                        <tr>
+                            <th scope="col" height="30" class="text-center p-2">{{'statistic-data-'+ objectDataChild |
+                                translate}}</th>
+                            <th scope="col" height="30" class="text-center p-2">{{'statistic-data-sum' | translate}}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="dataTableChild.length > 0">
+                        <tr *ngFor="let rowChild of dataTableChild">
+                            <td height="30" class="text-center p-2">{{rowChild.value}}</td>
+                            <td height="30" class="text-center p-2">{{rowChild.sum}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mt-2" *ngIf="dataTableParent.length == 0">
+            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+    </div>
+
+
+</div>
+<div class="btn-group location d-flex justify-content-end" role="group">
     <div ngbDropdown>
         <button class="btn btn-primary" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
             {{"statistic-export" | translate}}
