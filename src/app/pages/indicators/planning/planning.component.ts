@@ -34,7 +34,20 @@ export class PlanningComponent implements OnInit {
   }
 
   loadData() {
-    this.plans = this.planService.getList();
+    try {
+      this.planService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.plans = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {

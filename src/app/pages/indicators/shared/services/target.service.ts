@@ -120,11 +120,23 @@ export class TargetService {
     }
 
     getDetail(id: string) {
-        return this.targets.filter(x => x.id == id)[0];
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_DETAIL).replace('{id}', id);
+          return this.http.get(url, {headers: headers});
     }
 
     getByParentId(parentId: string){
-        return this.targets.filter(x => x.parentId == parentId);
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_PARENTID).replace('{id}', parentId);
+        return this.http.get(url, {headers: headers});
     }
 
     getByReportId(reportId: string){
@@ -132,18 +144,44 @@ export class TargetService {
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        
+        const url = this.apiUrl.concat(Constant.DEPARTMENT_SEARCH).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
     }
 
     create(data: any) {
-
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+      
+          const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_CREATE);
+          return this.http.post(url, data, {headers: headers});  
     }
 
     update(data: TargetModel) {
-
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_UPDATE).replace('{id}', data.id);
+          return this.http.put(url, data, {headers: headers});
     }
 
     delete(id: string) {
-
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token 
+        });
+  
+        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_DELETE).replace('{id}', id)
+        return this.http.delete(url, {headers: headers})
     }
 }

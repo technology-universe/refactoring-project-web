@@ -350,4 +350,20 @@ export const Constant = {
     POSITION_CREATE: 'Position',
     POSITION_UPDATE: 'Position/{id}',
     POSITION_DELETE: "Position/{id}",
+
+    //INDICATOR
+    INDICATOR_PLAN_LIST: 'IndicatorPlan',
+    INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
+    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLAN_CREATE: 'IndicatorPlan',
+    INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
+    INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
+
+    INDICATOR_TARGET_LIST: 'IndicatorTarget',
+    INDICATOR_TARGET_DETAIL: 'IndicatorTarget/{id}',
+    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_TARGET_PARENTID: "IndicatorTarget/of/{id}",
+    INDICATOR_TARGET_CREATE: 'IndicatorTarget',
+    INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
+    INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
 }

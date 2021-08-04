@@ -6,4 +6,5 @@ export class TargetModel {
     parentId: string
     parent: TargetModel
     childCount: number
+    show: string
 }

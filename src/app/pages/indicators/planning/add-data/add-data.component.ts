@@ -93,14 +93,26 @@ export class AddDataComponent implements OnInit {
   }
   
   loadData() {
-    this.planDetail = this.service.getDetail(this.planId);
+    try {
+        this.service.getDetail(this.planId).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.planDetail = result.data;
 
-    this.actionFormGroup.setValue({
-        "id": this.planDetail.id,
-        "name": this.planDetail.name,
-    });
+                this.actionFormGroup.setValue({
+                    "id": this.planDetail.id,
+                    "name": this.planDetail.name
+                });
 
-    this.loadNodes();
+            } else {
+                this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.statusText);
+        })
+    } catch (error) {
+        this.toast.error(error.statusText);
+    }
   }
 
   loadNodes(){
