@@ -833,6 +833,7 @@
     "category-admstrproced-level-code": "Mã",
     "category-admstrproced-level-name": "Tên",
     "category-admstrproced-level-name-1": "Cấp độ",
+    "category-admstrproced-resolved": "Số ngày giải quyết",
 
     "create-success": "Tạo mới thành công",
     "update-success": "Cập nhật thành công",
@@ -1166,6 +1167,7 @@
 
     "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
     "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa",
+    "no-data-need-sync": "Không có dữ liệu cần đồng bộ",
     
     "indicator-plan": "Kế hoạch",
     "indicator-plan-create": "Tạo kế hoạch",

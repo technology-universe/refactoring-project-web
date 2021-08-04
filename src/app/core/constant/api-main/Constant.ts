@@ -61,6 +61,8 @@ export const Constant = {
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
+    ADMSTRPROCED_CREATE: "AdmstrProced",
+    ADMSTRPROCED_UPDATE: "AdmstrProced/{id}",
 
     // ADMSTRPROCED SECTOR
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
