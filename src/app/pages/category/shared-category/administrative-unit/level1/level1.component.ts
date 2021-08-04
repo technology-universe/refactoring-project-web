@@ -111,13 +111,17 @@ export class Level1Component implements OnInit {
         this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspProvince[]
-            console.log(this.lgspList[0].MATINHTHANH)
         })
 
     }
 
     //
     async submit() {
+        if (this.createCheck == 0 && this.updateCheck == 0){
+            this.notifyModal.close();
+            return this.toast.info(this.translate.instant("no-data-need-sync"));
+        }
+
         let createMes = 0
         let updateMes = 0
         for (let lgsp of this.lgspList){

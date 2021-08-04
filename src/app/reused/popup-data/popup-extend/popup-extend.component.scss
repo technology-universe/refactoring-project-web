@@ -32,6 +32,7 @@
         .popup-subtitle {
             font-size: .7rem;
             color: #888;
+            font-weight: 600;
             margin-bottom: .5rem;
         }
     }
@@ -52,3 +53,6 @@
         }
     }
 }
+.text-overflow{
+    width: 280px!important;
+  }

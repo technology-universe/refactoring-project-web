@@ -9,4 +9,6 @@ export class FormalityModel {
     syncDate: string
     sectorName: string
     procedLevel: string
+    resolvedDate: string
+    admstrSectorLgspId: string
 }

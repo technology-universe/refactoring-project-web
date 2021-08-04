@@ -8,14 +8,15 @@ import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
-import { CacheAll } from '@app/core/lib/cache';
-import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '../shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { LayerListModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'popup-data',
@@ -41,6 +42,10 @@ export class PopupDataComponent implements OnInit {
   //permission
   _isAdmin: boolean = false;
   _currentRole: string = "";
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+  listLayers: LayerListModel[] = [];
+  currentLayer: LayerListModel;
   //popup
   _data: any = {};
   _title: string = "";
@@ -75,15 +80,47 @@ export class PopupDataComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
+    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService, 
+    private userPermService: UserPermissionService) { 
   }
 
   ngOnInit(): void {
     //check permission
     this._isAdmin = this.authService.isAdmin();
-    this._currentRole = this.authService.getCurrentPermission();
+    this._currentRole = this.authService.getCurrentRole();
+    this.loadData();
 
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
+  }
+
+  loadData(){
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+          // for (let layer of this.listLayers) {
+          //   if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          // }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getCurrentLayerForPopup(code: string, subCode: string){
+    for (let item of this.listLayers){
+      if (item.code === code && item.subCode === subCode) return item;
+    }
+  }
+
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   //#region sort original when show data
@@ -93,7 +130,10 @@ export class PopupDataComponent implements OnInit {
   }
   
   //#endregion
-
+  // hướng phân quyền
+  // get list objclass
+  // lọc ra theo Code và SubCode -> lấy objClass hiện tại
+  // thực hiện phân quyền 
   open(title: string, data: object, code: string, subCode: string){
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
@@ -106,6 +146,8 @@ export class PopupDataComponent implements OnInit {
     this._isShowDetailInfor = true;
 
     this.getLayerFields(this._layerCode, this._layerSubCode);
+
+    this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
   }
 
   close(){

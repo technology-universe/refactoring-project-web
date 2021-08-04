@@ -107,26 +107,35 @@ export class SectorComponent implements OnInit {
     }
 
     getListFromLgspDVC(){
-        // this.lgspService.loginLgspDVC().subscribe(res => {
-        //     this.lgspService.getListFromLgspDVC('WSDanhSachLinhVuc', res["access_token"]).subscribe(data => {
-        //         var result = data["resultObject"]
-        //         this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[] 
-        //     })
-        // })
+        this.lgspService.loginDVC_MC().subscribe(res => {
+            let body = {
+                key: "MOTCUA",
+                secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+                DonViID: "3"
+            }
+            this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', res["access_token"], body).subscribe(data => {
+                var result = data["resultObject"]
+                this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
+            })
+        })
     }
 
     async submit() {
+        if (this.createCheck == 0 && this.updateCheck == 0){
+            this.notifyModal.close();
+            return this.toast.info(this.translate.instant("no-data-need-sync"));
+        }
+
         let createMes = 0
         let updateMes = 0
         for (let lgsp of this.lgspList){
             let data = {
-                'code': lgsp.MaLinhVuc,
-                'name': lgsp.TenLinhVuc,
+                'code': lgsp.MaLinhVuc.toString(),
+                'name': lgsp.TenLinhVuc.toString(),
                 'lgspId': lgsp.LinhVucID.toString(),
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as SectorModel
-            console.log(data)
             if (this.listSector.length == 0){
                 await this.service.create(data).then(rs =>{
                     if (rs['code'] == 0){
