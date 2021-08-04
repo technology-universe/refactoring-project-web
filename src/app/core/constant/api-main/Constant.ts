@@ -134,7 +134,16 @@ export const Constant = {
     INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
-
+    
+    // PRODUCT OF INDUSTRY
+    PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry',
+    PRODUCTOFINDUSTRY_SEARCH: "ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODUCTOFINDUSTRY_CREATE: "ProductOfIndustry",
+    PRODUCTOFINDUSTRY_UPDATE: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_DELETE: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_GET_BY_ID: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
+    
     // EXIMSERVICE
     EXIMSERVICE_LIST: 'ExImService',
     EXIMSERVICE_SEARCH: "ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
