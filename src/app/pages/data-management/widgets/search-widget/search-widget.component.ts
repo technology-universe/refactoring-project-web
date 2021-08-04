@@ -13,6 +13,8 @@ import { MapService } from '@core/map/services/map.service';
 import { SearchWidgetConfig } from './search-widget.config';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
 import { AuthService } from '@core/services/auth/auth.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'search-widget',
@@ -33,6 +35,7 @@ export class SearchWidgetComponent implements OnInit {
    //permission
   _isAdmin: boolean = false;
   _currentRole: string = "";
+  _permissionType: PermissionType = PermissionType.view;
 
    scrollbarBody: PerfectScrollbarConfigInterface =  {};
    scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
@@ -63,7 +66,7 @@ export class SearchWidgetComponent implements OnInit {
    allSpatialQueryResults : any = [];
    allResultIds : string[] = [];
    
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, private userPermService: UserPermissionService,
     private searchService: SearchService, private toast:ToastrService, private mapService: MapService, private authService: AuthService) { 
   }
  
@@ -79,6 +82,9 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          for (let layer of this.listLayers) {
+            if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          }
         } else {
           this.toast.error(result.message);
         }
@@ -88,6 +94,10 @@ export class SearchWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   changeTab($event){

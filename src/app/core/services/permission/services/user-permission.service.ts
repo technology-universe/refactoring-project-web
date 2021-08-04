@@ -72,8 +72,7 @@ export class UserPermissionService {
     return this.http.get(url, {headers: headers});
   }
 
-  checkPermission(data: ObjClassModel, type: PermissionType){
-    // debugger
+  checkPermission(objClass: ObjClassModel, type: PermissionType){
     if (this._isAdmin) return true;
     else if (this._currentRole && this._currentRole != "ADMIN") {
       if (this._currentPermission.length == 0) {
@@ -85,7 +84,7 @@ export class UserPermissionService {
               let permToCheck;
               let isHavePerm;
               for (let perm of this._currentPermission) {
-                if (perm.objClass.id === data.id) permToCheck = perm as UserPermisisonModel;
+                if (perm.objClass.id === objClass.id) permToCheck = perm as UserPermisisonModel;
               }
               if (permToCheck) {
                 isHavePerm = this.checkByType(permToCheck, type);
@@ -106,7 +105,7 @@ export class UserPermissionService {
         let permToCheck;
         let isHavePerm;
         for (let perm of this._currentPermission) {
-          if (perm.objClass.id === data.id) permToCheck = perm as UserPermisisonModel;
+          if (perm.objClass.id === objClass.id) permToCheck = perm as UserPermisisonModel;
         }
         if (permToCheck) {
           isHavePerm = this.checkByType(permToCheck, type)
@@ -124,13 +123,13 @@ export class UserPermissionService {
         if (perm.allowView === 1) return true;
         else return false;
       case "update":
-        if (perm.allowUpdate === 1) return true;
+        if (perm.allowUpdate === 1 && perm.allowView === 1) return true;
         else return false;
       case "create":
-        if (perm.allowCreate === 1) return true;
+        if (perm.allowCreate === 1 && perm.allowView === 1) return true;
         else return false;
       case "delete":
-        if (perm.allowDelete === 1) return true;
+        if (perm.allowDelete === 1 && perm.allowView === 1) return true;
         else return false;
       default:
         return false;

@@ -24,7 +24,7 @@ export class LayerListComponent implements OnInit {
   @Output() onZoomToLayer = new EventEmitter<string>();
   @Output() onClose = new EventEmitter<object>();
   //permission
-  _permissionType: PermissionType = PermissionType.view;
+  _permissionViewType: PermissionType = PermissionType.view;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -56,7 +56,7 @@ export class LayerListComponent implements OnInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
           for (let layer of this.listLayers) {
-            if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+            if (!this.checkPermission(layer, this._permissionViewType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
           }
         } else {
           this.toast.error(result.message);
