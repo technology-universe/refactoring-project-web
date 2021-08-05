@@ -37,9 +37,9 @@ export class CreateComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    trees: TreeNode[] = []
-    page: number = 1;
-    pageSize: number = 10;
+    //trees: TreeNode[] = []
+    //page: number = 1;
+    //pageSize: number = 10;
 
     reports: ReportModel[] = [];
     selectedNode: TreeNode[] = [];
@@ -148,27 +148,9 @@ export class CreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-
-                        // Thêm Plan Target
-                        for (let node of this.selectedNode){
-                            let planTargetModel : PlanTargetModel = new PlanTargetModel();
-                            planTargetModel.planId = result.data.id;
-                            planTargetModel.targetId = node.data.id;
-
-                            this.planTargetService.create(planTargetModel).subscribe(rs => {
-                                let result = rs as ApiReturnModel;
-                                if (result.code == 0) {
-
-                                } else {
-                                    throw new Error(result.message);
-                                }
-                            }, error => {
-                                throw new Error(error.statusText);
-                            })
-                        }
-
+                        this.planId = result.data.id;
+                        this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("create-success"));
-
                         this.routerService.navigate(['/indicators/planning'], {});
                     } else {
                         this.toast.error(result.message);
@@ -185,27 +167,9 @@ export class CreateComponent implements OnInit {
                 this.service.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-
-                        // Thêm Plan Target
-                        for (let node of this.selectedNode){
-                            let planTargetModel : PlanTargetModel = new PlanTargetModel();
-                            planTargetModel.planId = result.data.id;
-                            planTargetModel.targetId = node.data.id;
-
-                            this.planTargetService.create(planTargetModel).subscribe(rs => {
-                                let result = rs as ApiReturnModel;
-                                if (result.code == 0) {
-
-                                } else {
-                                    throw new Error(result.message);
-                                }
-                            }, error => {
-                                throw new Error(error.statusText);
-                            })
-                        }
-
+                        this.submit_DeletePlanTarget();
+                        this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("update-success"));
-
                         this.routerService.navigate(['/indicators/planning'], {});
                     } else {
                         this.toast.error(result.message);
@@ -218,12 +182,53 @@ export class CreateComponent implements OnInit {
             }
         }
     }
+    submit_DeletePlanTarget(){
+        try {
+            this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let planTargets: PlanTargetModel[] = result.data;
+                    planTargets.forEach(x => {
+                        this.planTargetService.delete(x.id).subscribe(rs2 =>{
+                            let result2 = rs2 as ApiReturnModel; 
+                        });
+                    })                    
+                } else {
+                    throw new Error(result.message);
+                }
+            }, error => {
+                throw new Error(error.statusText);
+            })
+        } catch (error) {
+            throw new Error(error.statusText);
+        }
+    }
+    submit_AddPlanTarget(){
+        for (let node of this.selectedNode){
+            let planTargetModel : PlanTargetModel = new PlanTargetModel();
+            planTargetModel.planId = this.planId;
+            planTargetModel.targetId = node.data.id;
 
+            this.planTargetService.create(planTargetModel).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+
+                } else {
+                    throw new Error(result.message);
+                }
+            }, error => {
+                throw new Error(error.statusText);
+            })
+        }
+    }
 
 
     // DropDown Tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
+            key: jsonNode.id,
+            label: jsonNode.name,
+
             leaf: jsonNode.childCount == 0,
             data: {
                 id: jsonNode.id,
@@ -244,73 +249,44 @@ export class CreateComponent implements OnInit {
                     let treeNodes: TreeNode[] = [];
                     let targets: TargetModel[] = result.data;
 
+                    for (let target of targets) {
+                        if(target.parentId == undefined) {
+                            let rootNode = this.json2TreeNode(target);
+                            rootNode.expanded = true;
+                            treeNodes.push(rootNode);
+                        }
+                    }
+
+                    for (let target of targets) {
+                        treeNodes.forEach(node =>{
+                            if(node.data.id == target.parentId){
+                                if(node.children == undefined){
+                                    node.children = [];
+                                }
+                                let chilNode = this.json2TreeNode(target);
+                                chilNode.leaf = true;
+                                node.children.push(chilNode);
+                            }
+                        })
+                    }
+                    
+                    this.treeNodes = treeNodes;
+
                     // Load dữ liệu Plan Target
                     if (!this.isCreatePage && this.planId){
                         let planTarget : PlanModel[] = [];
                         this.planTargetService.getByPlanId(this.planId).subscribe(rs2 => {
-                            let result2 = rs2 as ApiReturnModel;
-                            if (result2.code == 0) {
-                                let planTargets: PlanTargetModel[] = result2.data;
+                            let result_PlanTarget = rs2 as ApiReturnModel;
+                            if (result_PlanTarget.code == 0) {
+                                let planTargets: PlanTargetModel[] = result_PlanTarget.data;
 
-                                for (let target of targets) {
-                                    if(target.parentId == undefined) {
-                                        let rootNode = this.json2TreeNode(target);
-                                        rootNode.expanded = true;
-                                        treeNodes.push(rootNode);
+                                let keysToBeSelected = planTargets.map(x => x.targetId)
 
-                                        planTargets.forEach(planTarget => {
-                                            if(rootNode.data.id == planTarget.targetId){
-                                                this.selectedNode.push(rootNode);
-                                            }
-                                        })
-                                    }
-                                }
+                                this.loadAllNodes_checkNode(this.treeNodes, keysToBeSelected);
 
-                                for (let target of targets) {
-                                    treeNodes.forEach(node =>{
-                                        if(node.data.id == target.parentId){
-                                            if(node.children == undefined){
-                                                node.children = [];
-                                            }
-                                            let chilNode = this.json2TreeNode(target);
-                                            chilNode.leaf = true;
-                                            node.children.push(chilNode);
-
-                                            planTargets.forEach(planTarget => {
-                                                if(chilNode.data.id == planTarget.targetId){
-                                                    this.selectedNode.push(chilNode);
-                                                }
-                                            })
-                                        }
-                                    })
-                                }
-                                
-                                this.treeNodes = treeNodes;
+                                this.treeNodes = [...this.treeNodes];
                             }
                         })
-                    } else {
-                        for (let target of targets) {
-                            if(target.parentId == undefined) {
-                                let rootNode = this.json2TreeNode(target);
-                                rootNode.expanded = true;
-                                treeNodes.push(rootNode);
-                            }
-                        }
-
-                        for (let target of targets) {
-                            treeNodes.forEach(node =>{
-                                if(node.data.id == target.parentId){
-                                    if(node.children == undefined){
-                                        node.children = [];
-                                    }
-                                    let chilNode = this.json2TreeNode(target);
-                                    chilNode.leaf = true;
-                                    node.children.push(chilNode);
-                                }
-                            })
-                        }
-                        
-                        this.treeNodes = treeNodes;
                     }
 
                 } else {
@@ -324,6 +300,41 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;       
+    }
+    loadAllNodes_checkNode(nodes:TreeNode[], str:string[]) {
+        for(let i=0 ; i < nodes.length ; i++) {
+            if(!nodes[i].leaf && nodes[i].children[0].leaf) {
+                for(let j=0 ; j < nodes[i].children.length ; j++) {
+                    if(str.includes(nodes[i].children[j].key)) {
+                        if(!this.selectedNode.includes(nodes[i].children[j])){
+                            this.selectedNode.push(nodes[i].children[j]);
+                        }
+                    }
+                }
+            }
+            if (nodes[i].leaf) {
+                return;
+            }
+            this.loadAllNodes_checkNode(nodes[i].children, str);
+            let count = nodes[i].children.length;
+            let c = 0;
+            for(let j=0 ; j < nodes[i].children.length ; j++) {
+                if(this.selectedNode.includes(nodes[i].children[j])) {
+                    c++;
+                }
+                if(nodes[i].children[j].partialSelected) nodes[i].partialSelected = true;
+            }
+            if(c == 0) {}
+            else if(c == count) { 
+                nodes[i].partialSelected = false;
+                if(!this.selectedNode.includes(nodes[i])){
+                    this.selectedNode.push(nodes[i]); 
+                }
+            }
+            else {
+                nodes[i].partialSelected = true;
+            }
+        }
     }
 
     loadNodes() {
