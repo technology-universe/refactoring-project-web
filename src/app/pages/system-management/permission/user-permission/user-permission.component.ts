@@ -1,20 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
-import {
-  GroupPermissionModel, GroupPermissionActionModel,
-  PermissionObjectModel, PermissionObjectActionModel, 
-  _PermissionModel, PermissionActionModel,
-  UserPermissionModel,
-  ObjClassModel, ObjClassActionModel, 
-  FuncModuleModel
-} from '../../shared/models/permission.model';
+import { GroupPermissionModel, _PermissionModel, UserPermissionModel } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { UsersModel } from '../../shared/models/user.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { CreateGroupPermissionComponent } from '../create-group-permission/create-group-permission.component';
-import { CreatePermissionObjComponent } from '../create-permission-obj/create-permission-obj.component';
 import { CreateUserPermissionComponent } from '../create-user-permission/create-user-permission.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -32,13 +23,15 @@ export class UserPermissionComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+
   sort: string = "desc";
   sortBy: string = "createdAt";
-  //pagination
   page: number = 1;
   pageSize: number = 10;
+
   //search
   searchKey: string = "";
+
   ////group permission
   groupPermissionId: string;
   selectedGroupPermission: GroupPermissionModel;
@@ -47,13 +40,10 @@ export class UserPermissionComponent implements OnInit {
   showingData: UserPermissionModel[] = [];
   usersData: UsersModel[]; 
   @ViewChild(CreateUserPermissionComponent) actionModal;
+
   //check users on group select
   selectedUser: string[] = [];
   isCheckAll: boolean = false;
-  // func modules
-  listFuncModules: FuncModuleModel[] = [];
-  selectedFuncModuleCode: string = "";
-  selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
@@ -69,42 +59,12 @@ export class UserPermissionComponent implements OnInit {
     this.selectedUser = [];
   }
 
-  openDeleteModal(type:string, id: string){
-    this.modalType = "delete";
-    let data;
-    if (type === "user"){
-      this.title = "permission-user_perm_delete_title";
-      this.subTitle = "permission-user_perm_delete_subtitle";
-      data = {
-        type: type,
-        id: [id]
-      }
-    } else if (type === "multi-users"){
-      this.title = "permission-user_perm_delete_title";
-      this.subTitle = "permission-user_perm_delete_subtitle";
-      data = {
-        type: type,
-        id: this.selectedUser
-      }
-    }
-    this.deleteModal.open(data);
-  }
-
-  submitDelete($event){
-    this.deleteModal.close();
-    if ($event.type === "user" || $event.type === "multi-users"){
-      this.onDelete($event.id)
-    }
-  }
-
-   //#region User Permission
   loadData(GP_id: string, searchKey: string){
     try {
       this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data  as UserPermissionModel[];
-          console.log(this.showingData)
         } else {
           this.toast.error(result.message);
         }
@@ -148,7 +108,12 @@ export class UserPermissionComponent implements OnInit {
   onSearch($event){
     this.page = 1;
     this.searchKey = $event.search_string;
+    console.log(this.searchKey)
     this.loadData(this.groupPermissionId, this.searchKey);
+  }
+
+  openCreateModal(){
+    this.actionModal.open(this.groupPermissionId);
   }
 
   submitAction($event){
@@ -180,8 +145,32 @@ export class UserPermissionComponent implements OnInit {
     }
   }
 
-  openCreateModal(){
-    this.actionModal.open(this.groupPermissionId);
+  openDeleteModal(type:string, id: string){
+    this.modalType = "delete";
+    let data;
+    if (type === "user"){
+      this.title = "permission-user_perm_delete_title";
+      this.subTitle = "permission-user_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: [id]
+      }
+    } else if (type === "multi-users"){
+      this.title = "permission-user_perm_delete_title";
+      this.subTitle = "permission-user_perm_delete_subtitle";
+      data = {
+        type: type,
+        id: this.selectedUser
+      }
+    }
+    this.deleteModal.open(data);
+  }
+
+  submitDelete($event){
+    this.deleteModal.close();
+    if ($event.type === "user" || $event.type === "multi-users"){
+      this.onDelete($event.id)
+    }
   }
 
   onDelete($event){
@@ -204,5 +193,4 @@ export class UserPermissionComponent implements OnInit {
       }
     }
   }
-  //#endregion
 }

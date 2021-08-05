@@ -1,11 +1,6 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { PermissionService } from '../../shared/services/permission.service';
-import {
-  GroupPermissionModel, 
-  GroupPermissionActionModel,
-  _PermissionModel, 
-  FuncModuleModel
-} from '../../shared/models/permission.model';
+import { GroupPermissionModel, GroupPermissionActionModel, _PermissionModel } from '../../shared/models/permission.model';
 import { UserService } from '../../shared/services/user.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
@@ -46,11 +41,6 @@ export class GroupPermissionComponent implements OnInit {
   actionTypeModal: string = "";
   selectedData: GroupPermissionModel;
   @ViewChild(CreateGroupPermissionComponent) actionModal;
-  
-  // func modules
-  listFuncModules: FuncModuleModel[] = [];
-  selectedFuncModuleCode: string = "";
-  selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
 
   constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
@@ -122,15 +112,6 @@ export class GroupPermissionComponent implements OnInit {
     this.onSelectGroupPermission.emit(data);
     this.selectedData = data;
     this.selectedGroupPermissionId = data.id;
-    //sync permission object
-    // this.PO_loadData(this.PO_searchKey, this.selectedFuncModuleCode);
-    //sync permission
-    // this.Perm_isShowSaveBtn = false;
-    // // this.Perm_loadData(this.groupPermissionId);
-    // //sync user permission
-    // // this.UP_loadData(this.groupPermissionId, this.UP_searchKey)
-    // this.UP_isCheckAll = false;
-    // this.UP_selectedUser = [];
   }
 
   onSearch($event){
