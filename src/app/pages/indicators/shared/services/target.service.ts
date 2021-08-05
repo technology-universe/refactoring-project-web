@@ -114,9 +114,15 @@ export class TargetService {
         target13.parentId = '10';
         this.targets.push(target13);
     }
-
+    
     getList() {
-        return this.targets;
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_LIST)
+        return this.http.get(url, { headers: headers });
     }
 
     getDetail(id: string) {

@@ -366,4 +366,12 @@ export const Constant = {
     INDICATOR_TARGET_CREATE: 'IndicatorTarget',
     INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
     INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
+    
+    INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_PLANID: "IndicatorPlanTarget/PlanId/{id}",
+    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
+    INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
+
 }

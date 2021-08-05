@@ -17,7 +17,10 @@ import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
+import { PlanTargetModel } from '../../shared/models/plan-target.model';
+import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { Target } from '@angular/compiler';
+import { trim } from 'jquery';
 
 @Component({
     selector: 'app-create',
@@ -44,6 +47,7 @@ export class CreateComponent implements OnInit {
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
+        , public planTargetService: PlanTargetService
         , public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -76,7 +80,7 @@ export class CreateComponent implements OnInit {
                 "report": this.reports[0].id
             });
         }
-        this.loadNodes();
+        this.loadAllNodes();
     }
 
     get id() {
@@ -144,6 +148,25 @@ export class CreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+
+                        // Thêm Plan Target
+                        for (let node of this.selectedNode){
+                            let planTargetModel : PlanTargetModel = new PlanTargetModel();
+                            planTargetModel.planId = result.data.id;
+                            planTargetModel.targetId = node.data.id;
+
+                            this.planTargetService.create(planTargetModel).subscribe(rs => {
+                                let result = rs as ApiReturnModel;
+                                if (result.code == 0) {
+
+                                } else {
+                                    throw new Error(result.message);
+                                }
+                            }, error => {
+                                throw new Error(error.statusText);
+                            })
+                        }
+
                         this.toast.success(this.translate.instant("create-success"));
 
                         this.routerService.navigate(['/indicators/planning'], {});
@@ -162,6 +185,25 @@ export class CreateComponent implements OnInit {
                 this.service.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+
+                        // Thêm Plan Target
+                        for (let node of this.selectedNode){
+                            let planTargetModel : PlanTargetModel = new PlanTargetModel();
+                            planTargetModel.planId = result.data.id;
+                            planTargetModel.targetId = node.data.id;
+
+                            this.planTargetService.create(planTargetModel).subscribe(rs => {
+                                let result = rs as ApiReturnModel;
+                                if (result.code == 0) {
+
+                                } else {
+                                    throw new Error(result.message);
+                                }
+                            }, error => {
+                                throw new Error(error.statusText);
+                            })
+                        }
+
                         this.toast.success(this.translate.instant("update-success"));
 
                         this.routerService.navigate(['/indicators/planning'], {});
@@ -190,6 +232,98 @@ export class CreateComponent implements OnInit {
             }
         }
         return newNode;
+    }
+
+    loadAllNodes(){
+        this.loading = true;
+
+        try {
+            this.targetService.getList().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes: TreeNode[] = [];
+                    let targets: TargetModel[] = result.data;
+
+                    // Load dữ liệu Plan Target
+                    if (!this.isCreatePage && this.planId){
+                        let planTarget : PlanModel[] = [];
+                        this.planTargetService.getByPlanId(this.planId).subscribe(rs2 => {
+                            let result2 = rs2 as ApiReturnModel;
+                            if (result2.code == 0) {
+                                let planTargets: PlanTargetModel[] = result2.data;
+
+                                for (let target of targets) {
+                                    if(target.parentId == undefined) {
+                                        let rootNode = this.json2TreeNode(target);
+                                        rootNode.expanded = true;
+                                        treeNodes.push(rootNode);
+
+                                        planTargets.forEach(planTarget => {
+                                            if(rootNode.data.id == planTarget.targetId){
+                                                this.selectedNode.push(rootNode);
+                                            }
+                                        })
+                                    }
+                                }
+
+                                for (let target of targets) {
+                                    treeNodes.forEach(node =>{
+                                        if(node.data.id == target.parentId){
+                                            if(node.children == undefined){
+                                                node.children = [];
+                                            }
+                                            let chilNode = this.json2TreeNode(target);
+                                            chilNode.leaf = true;
+                                            node.children.push(chilNode);
+
+                                            planTargets.forEach(planTarget => {
+                                                if(chilNode.data.id == planTarget.targetId){
+                                                    this.selectedNode.push(chilNode);
+                                                }
+                                            })
+                                        }
+                                    })
+                                }
+                                
+                                this.treeNodes = treeNodes;
+                            }
+                        })
+                    } else {
+                        for (let target of targets) {
+                            if(target.parentId == undefined) {
+                                let rootNode = this.json2TreeNode(target);
+                                rootNode.expanded = true;
+                                treeNodes.push(rootNode);
+                            }
+                        }
+
+                        for (let target of targets) {
+                            treeNodes.forEach(node =>{
+                                if(node.data.id == target.parentId){
+                                    if(node.children == undefined){
+                                        node.children = [];
+                                    }
+                                    let chilNode = this.json2TreeNode(target);
+                                    chilNode.leaf = true;
+                                    node.children.push(chilNode);
+                                }
+                            })
+                        }
+                        
+                        this.treeNodes = treeNodes;
+                    }
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;       
     }
 
     loadNodes() {
