@@ -1218,7 +1218,10 @@
     "indicator-plan-update": "Cập nhật thông tin kế hoạch",
     "indicator-plan-name": "Tên kế hoạch",
     "indicator-plan-name_require": "Tên kế hoạch là bắt buộc",
+    "indicator-plan-report": "Báo cáo",
     "indicator-plan-target": "Danh sách chỉ tiêu",
+    "indicator-plan-confirmdelete_title": "Chắc chắn xóa kế hoạch?",
+    "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
 
     "indicator-target": "Chỉ tiêu",
     "indicator-target-create": "Tạo chỉ tiêu",

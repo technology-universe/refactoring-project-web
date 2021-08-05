@@ -50,11 +50,11 @@ export class ReportComponent implements OnInit {
   }
 
   create() {
-    this.routerService.navigate(['indicators/report/create'], { queryParams: {} });
+    
   }
 
   edit(id: string) {
-    this.routerService.navigate(['indicators/report/update', id], { queryParams: {} });
+    
   }
 
   viewData(id: string) {
@@ -62,10 +62,7 @@ export class ReportComponent implements OnInit {
   }
 
   delete(id: string){
-    this.title = "category-business-admstr-unit-type-confirmdelete_title";
-    this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
+
   }
 
   submit($event){

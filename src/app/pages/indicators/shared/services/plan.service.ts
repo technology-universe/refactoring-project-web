@@ -58,7 +58,7 @@ export class PlanService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.EXIMGOOD_CREATE);
+          const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 

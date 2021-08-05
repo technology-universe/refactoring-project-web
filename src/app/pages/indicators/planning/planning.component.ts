@@ -26,8 +26,8 @@ export class PlanningComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  
-  constructor(private router: Router, private planService: PlanService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+
+  constructor(private router: Router, private service: PlanService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -35,7 +35,7 @@ export class PlanningComponent implements OnInit {
 
   loadData() {
     try {
-      this.planService.getList().subscribe(rs => {
+      this.service.getList().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.plans = result.data;
@@ -72,15 +72,32 @@ export class PlanningComponent implements OnInit {
     this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
   }
 
-  delete(id: string){
-    this.title = "category-business-admstr-unit-type-confirmdelete_title";
-    this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
+  delete(id: string) {
+    this.title = "indicator-plan-confirmdelete_title";
+    this.subTitle = "indicator-plan-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
 
-  submit($event){
+  submit($event) {
+    try {
+      this.service.delete($event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
 
+          this.loadData();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+
+    this.deleteModal.close();
   }
 
 }

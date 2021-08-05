@@ -188,16 +188,6 @@ export class CreateComponent implements OnInit {
     }
 
 
-    delete(id: string) {
-
-    }
-    edit(id: string) { }
-
-    onPageChange() {
-
-    }
-
-
 
 
     json2TreeNode(jsonNode: any): TreeNode {
@@ -244,7 +234,7 @@ export class CreateComponent implements OnInit {
         const node = event.node;
 
         try {
-            this.service.getByParentId(node.data.code).subscribe(rs => {
+            this.service.getByParentId(node.data.id).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     node.children = [];
