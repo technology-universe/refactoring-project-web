@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { TargetModel } from '../../shared/models/target.model';
-import { TargetService } from '../../shared/services/target.service';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
+
+import { TargetModel } from '../../shared/models/target.model';
+import { TargetService } from '../../shared/services/target.service';
 
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';

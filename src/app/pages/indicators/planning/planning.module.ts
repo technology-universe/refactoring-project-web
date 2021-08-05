@@ -11,9 +11,10 @@ import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { AddDataComponent } from './add-data/add-data.component';
+import { TargetCreateModalComponent } from './target-create-modal/target-create-modal.component';
 
 @NgModule({
-  declarations: [PlanningComponent, CreateComponent, AddDataComponent],
+  declarations: [PlanningComponent, CreateComponent, AddDataComponent, TargetCreateModalComponent],
   imports: [
     CommonModule,
     PlanningRoutingModule,

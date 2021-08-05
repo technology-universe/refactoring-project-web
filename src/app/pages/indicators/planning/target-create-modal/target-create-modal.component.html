@@ -1,0 +1,76 @@
+<ng-template #modal>
+  <div class="modal-header m-auto">
+    <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+  </div>
+  <div class="modal-body text-center">
+    <b class="mb-2" *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</b>
+    <b class="mb-2" *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</b>
+    <!-- <p class="sub-title"></p> -->
+    <div class="mx-auto">
+        <form class="form" [formGroup]='actionFormGroup'>
+
+            <input type="hidden" formControlName="id">
+
+            <div class="row mb-3">
+                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
+                    <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
+                        <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                            {{'indicator-target-name_require' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-description' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="description" formControlName="description">
+                </div>
+            </div>
+
+
+            <div class="row mb-3">
+                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-parent' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <div class="dropdownTree_container">
+                        <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="parentText"
+                            autocomplete="off" (click)="hideTree = !hideTree" readonly>
+                        <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
+                        <div class="dropdownTree_content" [hidden]="hideTree">
+
+                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
+                                (onNodeExpand)="onNodeExpand($event)" (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>
+                                        <th>{{'category-economic-sector-name' | translate}}</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                        <td style="white-space: nowrap;">
+                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            {{rowData.code}}
+                                        </td>
+                                        <td>{{rowData.name}}</td>
+                                    </tr>
+                                </ng-template>
+                            </p-treeTable>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </form>
+
+
+
+
+      <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' | translate}}</button>
+      <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+    </div>
+  </div>
+</ng-template>

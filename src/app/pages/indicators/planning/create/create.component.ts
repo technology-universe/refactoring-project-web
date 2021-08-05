@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import {NgbModal, ModalDismissReasons, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
@@ -19,8 +20,7 @@ import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
 import { PlanTargetService } from '../../shared/services/plan-target.service';
-import { Target } from '@angular/compiler';
-import { trim } from 'jquery';
+import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
 
 @Component({
     selector: 'app-create',
@@ -44,10 +44,14 @@ export class CreateComponent implements OnInit {
     reports: ReportModel[] = [];
     selectedNode: TreeNode[] = [];
 
+    @ViewChild('targetCreateModel1') private modalComponent: TargetCreateModalComponent
+    
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
         , public planTargetService: PlanTargetService
+        , private modalService: NgbModal
+
         , public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -80,7 +84,7 @@ export class CreateComponent implements OnInit {
                 "report": this.reports[0].id
             });
         }
-        this.loadAllNodes();
+        this.loadAllNodes();        
     }
 
     get id() {
@@ -390,6 +394,19 @@ export class CreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    openModal(){
+        this.modalComponent.isCreatePage = true;
+        this.modalComponent.open();
+
+        this.modalComponent.passEntry.subscribe(() => {
+            this.closeModal();
+        })
+    }
+
+    closeModal(){
+        this.loadAllNodes();
     }
 
 
