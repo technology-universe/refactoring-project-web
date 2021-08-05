@@ -1194,7 +1194,7 @@
     "sync-config-job-select-objclass": "--- Chọn lớp đối tượng ---",
 
     "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
-    "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần chỉnh sửa",
+    "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần đồng bộ",
     "no-data-need-sync": "Không có dữ liệu cần đồng bộ",
     
     "indicator-plan": "Kế hoạch",

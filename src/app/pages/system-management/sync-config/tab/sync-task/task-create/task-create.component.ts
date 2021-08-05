@@ -56,13 +56,16 @@ export class TaskCreateComponent implements OnInit {
         })
     }
 
-    ngOnInit(): void {
+    ngOnInit() {
+        this.getListJob()
         this.actionFormGroup = new FormGroup({
             name: new FormControl('', [Validators.required]),
             description: new FormControl('', [Validators.required]),
             syncJob: new FormControl(''),
             syncStatus: new FormControl(''),
         })
+
+
         if (this.taskService.createFromJobId == '') {} 
         else {
             this.actionFormGroup.patchValue({
@@ -70,15 +73,24 @@ export class TaskCreateComponent implements OnInit {
             })
         }
         this.checkUrl()
-        if (!this.isCreatePage && this.taskId) {
-            this.loadData()
-        }
 
-        this.getListJob()
-        this.getListStatus()
+        this.taskService.getListStatus('code', 'asc', '').subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                // get status when code = 0 and code = 1
+                this.listStatus = result.data.filter(status => status.code < 2)
 
+                if (!this.isCreatePage && this.taskId) {
+                    this.loadData()
+                }
+        
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
     }
-
+    
     get name() {
         return this.actionFormGroup.get('name');
     }
@@ -204,7 +216,11 @@ export class TaskCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.taskDetail = result.data;
-
+                    // 
+                    if (this.taskDetail.syncStatus.code != '0'){
+                        let status1 = this.listStatus.find(s => s.code == '1')
+                        this.taskDetail.syncStatusId = status1.id
+                    }
                     // Thời gian thực thi
                     this.data.time = this.taskDetail.execTime
                     // Ngày trong tuần
@@ -286,19 +302,6 @@ export class TaskCreateComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listSyncJob = result.data
-            }
-            else {
-                this.toast.error(result.message);
-            }
-        })
-    }
-
-    getListStatus() {
-        this.taskService.getListStatus('code', 'asc', '').subscribe(data => {
-            let result = data as ApiReturnModel
-            if (result.code === 0) {
-                // get status when code = 0 and code = 1
-                this.listStatus = result.data.filter(status => status.code < 2)
             }
             else {
                 this.toast.error(result.message);
