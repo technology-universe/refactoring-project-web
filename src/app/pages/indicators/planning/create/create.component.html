@@ -56,9 +56,10 @@
                                     (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
                                     <ng-template pTemplate="header">
                                         <tr>
-                                            <th></th>
+                                            <th>{{'indicator-target-name' | translate}}</th>
                                             <th>Tên chi tiêu</th>
-                                            <th>Mô tả</th>
+                                            <th>{{'indicator-target-description' | translate}}</th>
+                                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -71,6 +72,12 @@
                                                 {{rowData.name}}
                                             </td>
                                             <td>{{rowData.description}}</td>
+                                            <td class="text-center">
+                                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                    (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                    (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
                                         </tr>
                                     </ng-template>
                                 </p-treeTable>
@@ -92,5 +99,5 @@
         </div>
     </div>
 </div>
-
+<confirm-modal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <app-target-create-modal #targetCreateModel1></app-target-create-modal>

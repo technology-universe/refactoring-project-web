@@ -62,12 +62,12 @@ export class CreateComponent implements OnInit {
             parentId: new FormControl(''),
             parentText: new FormControl('')
         });
-        this.checkUrl();
+/*         this.checkUrl();
         if (!this.isCreatePage && this.targetId) {
             this.loadData();
         }
 
-        this.loadNodes();
+        this.loadNodes(); */
     }
 
     get id() {

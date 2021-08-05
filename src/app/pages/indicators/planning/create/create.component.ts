@@ -10,7 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
-import {NgbModal, ModalDismissReasons, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, ModalDismissReasons, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
@@ -45,7 +45,13 @@ export class CreateComponent implements OnInit {
     selectedNode: TreeNode[] = [];
 
     @ViewChild('targetCreateModel1') private modalComponent: TargetCreateModalComponent
-    
+
+    //delete modal
+    @ViewChild(ConfirmModalComponent) deleteModal;
+    title: string;
+    subTitle: string;
+    modalType: string;
+
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
@@ -84,7 +90,7 @@ export class CreateComponent implements OnInit {
                 "report": this.reports[0].id
             });
         }
-        this.loadAllNodes();        
+        this.loadAllNodes();
     }
 
     get id() {
@@ -186,17 +192,17 @@ export class CreateComponent implements OnInit {
             }
         }
     }
-    submit_DeletePlanTarget(){
+    submit_DeletePlanTarget() {
         try {
             this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     let planTargets: PlanTargetModel[] = result.data;
                     planTargets.forEach(x => {
-                        this.planTargetService.delete(x.id).subscribe(rs2 =>{
-                            let result2 = rs2 as ApiReturnModel; 
+                        this.planTargetService.delete(x.id).subscribe(rs2 => {
+                            let result2 = rs2 as ApiReturnModel;
                         });
-                    })                    
+                    })
                 } else {
                     throw new Error(result.message);
                 }
@@ -207,9 +213,9 @@ export class CreateComponent implements OnInit {
             throw new Error(error.statusText);
         }
     }
-    submit_AddPlanTarget(){
-        for (let node of this.selectedNode){
-            let planTargetModel : PlanTargetModel = new PlanTargetModel();
+    submit_AddPlanTarget() {
+        for (let node of this.selectedNode) {
+            let planTargetModel: PlanTargetModel = new PlanTargetModel();
             planTargetModel.planId = this.planId;
             planTargetModel.targetId = node.data.id;
 
@@ -243,7 +249,7 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadAllNodes(){
+    loadAllNodes() {
         this.loading = true;
 
         try {
@@ -254,7 +260,7 @@ export class CreateComponent implements OnInit {
                     let targets: TargetModel[] = result.data;
 
                     for (let target of targets) {
-                        if(target.parentId == undefined) {
+                        if (target.parentId == undefined) {
                             let rootNode = this.json2TreeNode(target);
                             rootNode.expanded = true;
                             treeNodes.push(rootNode);
@@ -262,9 +268,9 @@ export class CreateComponent implements OnInit {
                     }
 
                     for (let target of targets) {
-                        treeNodes.forEach(node =>{
-                            if(node.data.id == target.parentId){
-                                if(node.children == undefined){
+                        treeNodes.forEach(node => {
+                            if (node.data.id == target.parentId) {
+                                if (node.children == undefined) {
                                     node.children = [];
                                 }
                                 let chilNode = this.json2TreeNode(target);
@@ -273,12 +279,12 @@ export class CreateComponent implements OnInit {
                             }
                         })
                     }
-                    
+
                     this.treeNodes = treeNodes;
 
                     // Load dữ liệu Plan Target
-                    if (!this.isCreatePage && this.planId){
-                        let planTarget : PlanModel[] = [];
+                    if (!this.isCreatePage && this.planId) {
+                        let planTarget: PlanModel[] = [];
                         this.planTargetService.getByPlanId(this.planId).subscribe(rs2 => {
                             let result_PlanTarget = rs2 as ApiReturnModel;
                             if (result_PlanTarget.code == 0) {
@@ -303,14 +309,14 @@ export class CreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;       
+        this.loading = false;
     }
-    loadAllNodes_checkNode(nodes:TreeNode[], str:string[]) {
-        for(let i=0 ; i < nodes.length ; i++) {
-            if(!nodes[i].leaf && nodes[i].children[0].leaf) {
-                for(let j=0 ; j < nodes[i].children.length ; j++) {
-                    if(str.includes(nodes[i].children[j].key)) {
-                        if(!this.selectedNode.includes(nodes[i].children[j])){
+    loadAllNodes_checkNode(nodes: TreeNode[], str: string[]) {
+        for (let i = 0; i < nodes.length; i++) {
+            if (!nodes[i].leaf && nodes[i].children[0].leaf) {
+                for (let j = 0; j < nodes[i].children.length; j++) {
+                    if (str.includes(nodes[i].children[j].key)) {
+                        if (!this.selectedNode.includes(nodes[i].children[j])) {
                             this.selectedNode.push(nodes[i].children[j]);
                         }
                     }
@@ -322,17 +328,17 @@ export class CreateComponent implements OnInit {
             this.loadAllNodes_checkNode(nodes[i].children, str);
             let count = nodes[i].children.length;
             let c = 0;
-            for(let j=0 ; j < nodes[i].children.length ; j++) {
-                if(this.selectedNode.includes(nodes[i].children[j])) {
+            for (let j = 0; j < nodes[i].children.length; j++) {
+                if (this.selectedNode.includes(nodes[i].children[j])) {
                     c++;
                 }
-                if(nodes[i].children[j].partialSelected) nodes[i].partialSelected = true;
+                if (nodes[i].children[j].partialSelected) nodes[i].partialSelected = true;
             }
-            if(c == 0) {}
-            else if(c == count) { 
+            if (c == 0) { }
+            else if (c == count) {
                 nodes[i].partialSelected = false;
-                if(!this.selectedNode.includes(nodes[i])){
-                    this.selectedNode.push(nodes[i]); 
+                if (!this.selectedNode.includes(nodes[i])) {
+                    this.selectedNode.push(nodes[i]);
                 }
             }
             else {
@@ -396,7 +402,7 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    openModal(){
+    openModal() {
         this.modalComponent.isCreatePage = true;
         this.modalComponent.open();
 
@@ -405,9 +411,51 @@ export class CreateComponent implements OnInit {
         })
     }
 
-    closeModal(){
+    closeModal() {
         this.loadAllNodes();
     }
 
+    targetEdit(id: string) {
+        this.modalComponent.isCreatePage = false;
+        this.modalComponent.targetId = id;
+        
+        this.modalComponent.loadData();
+        this.modalComponent.loadNodes();
+
+        this.modalComponent.open();
+
+        this.modalComponent.passEntry.subscribe(() => {
+            this.closeModal();
+        })
+    }
+
+    targetDelete(id: string) {
+        this.title = "indicator-plan-confirmdelete_title";
+        this.subTitle = "indicator-plan-confirmdelete_subtitle";
+        this.modalType = "delete";
+        this.deleteModal.open(id);
+    }
+
+    submitTargetDelete($event) {
+        try {
+            this.targetService.delete($event).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("delete-success"));
+
+                    //this.loadNodes();
+                    this.loadAllNodes();
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+
+        this.deleteModal.close();
+    }
 
 }

@@ -55,11 +55,8 @@ export class TargetCreateModalComponent implements OnInit {
       parentId: new FormControl(''),
       parentText: new FormControl('')
     });
-    if (!this.isCreatePage && this.targetId) {
-      this.loadData();
-    }
-
-    this.loadNodes();
+    
+    this.hideTree = true;
   }
 
   open() {
