@@ -9,7 +9,9 @@ import { ProdEqptTobaccoModel } from '../models/pro-eqpt-tobacco.model';
     providedIn: 'root'
 })
 export class ProdEqptTobaccoService {
-    apiUrl = environment.MAIN_API_URL;
+    // apiUrl = environment.MAIN_API_URL;
+    apiUrl = 'http://localhost:9978/doit-api-main/v1/'
+
     token: string
 
     constructor(private http: HttpClient) {

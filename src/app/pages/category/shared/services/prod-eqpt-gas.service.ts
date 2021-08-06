@@ -9,7 +9,9 @@ import { ProdEqptGasModel } from '../models/pro-eqpt-gas.model';
     providedIn: 'root'
 })
 export class ProdEqptGasService {
-    apiUrl = environment.MAIN_API_URL;
+    // apiUrl = environment.MAIN_API_URL;
+    apiUrl = 'http://localhost:9978/doit-api-main/v1/'
+
     token: string
 
     constructor(private http: HttpClient) {

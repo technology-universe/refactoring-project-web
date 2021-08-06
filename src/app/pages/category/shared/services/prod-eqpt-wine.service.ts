@@ -9,7 +9,9 @@ import { ProdEqptWineModel } from '../models/pro-eqpt-wine.model';
     providedIn: 'root'
 })
 export class ProdEqptWineService {
-    apiUrl = environment.MAIN_API_URL;
+    // apiUrl = environment.MAIN_API_URL;
+    apiUrl = 'http://localhost:9978/doit-api-main/v1/'
+
     token: string
 
     constructor(private http: HttpClient) {
