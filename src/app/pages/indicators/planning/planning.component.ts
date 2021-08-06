@@ -72,6 +72,10 @@ export class PlanningComponent implements OnInit {
     this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
   }
 
+  addTime(id: string){
+    this.routerService.navigate(['indicators/planning/time', id], { queryParams: {} });
+  }
+
   delete(id: string) {
     this.title = "indicator-plan-confirmdelete_title";
     this.subTitle = "indicator-plan-confirmdelete_subtitle";

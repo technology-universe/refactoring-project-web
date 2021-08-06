@@ -51,7 +51,7 @@ export class ViewDataComponent implements OnInit {
         this.reportId = params.id;
       })
 
-      this.times = this.timeService.getList();
+      //this.times = this.timeService.getList();
 
     }
 

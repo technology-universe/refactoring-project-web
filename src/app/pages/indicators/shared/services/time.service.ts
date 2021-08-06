@@ -54,7 +54,13 @@ export class TimeService {
     }
 
     getList() {
-        return this.times;
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_TIME_LIST)
+        return this.http.get(url, { headers: headers });
     }
 
     getDetail(id: string) {

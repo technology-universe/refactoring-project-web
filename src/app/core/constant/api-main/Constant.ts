@@ -366,6 +366,9 @@ export const Constant = {
     INDICATOR_TARGET_CREATE: 'IndicatorTarget',
     INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
     INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
+
+    INDICATOR_TIME_LIST: 'IndicatorTime',
+    INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
     
     INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
     INDICATOR_PLANTARGET_PLANID: "IndicatorPlanTarget/PlanId/{id}",
@@ -374,4 +377,10 @@ export const Constant = {
     INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
     INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
 
+    INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
+    INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
+    INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
 }
