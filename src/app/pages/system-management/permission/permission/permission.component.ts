@@ -308,6 +308,7 @@ export class PermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_action_success'));
+          this.loadPermissionByGroup(this.groupPermissionId);
         } else {
           this.toast.error(result.message);
         }
@@ -325,6 +326,7 @@ export class PermissionComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_action_success'));
+          this.loadPermissionByGroup(this.groupPermissionId);
         } else {
           this.toast.error(result.message);
         }
