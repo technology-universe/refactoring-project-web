@@ -52,10 +52,11 @@ export class TargetCreateModalComponent implements OnInit {
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
+      show: new FormControl('1', [Validators.required]),
       parentId: new FormControl(''),
       parentText: new FormControl('')
     });
-    
+
     this.hideTree = true;
   }
 

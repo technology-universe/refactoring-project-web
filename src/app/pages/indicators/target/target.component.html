@@ -40,6 +40,7 @@
                     <tr>
                         <th>{{'indicator-target-name' | translate}}</th>
                         <th>{{'indicator-target-description' | translate}}</th>
+                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
@@ -50,6 +51,8 @@
                             {{rowData.name}}
                         </td>
                         <td>{{rowData.description}}</td>
+                        <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
+                        <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>

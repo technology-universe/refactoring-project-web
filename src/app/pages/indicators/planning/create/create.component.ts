@@ -21,6 +21,7 @@ import { TargetService } from '../../shared/services/target.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
 import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
+import { trim } from 'jquery';
 
 @Component({
     selector: 'app-create',
@@ -251,7 +252,6 @@ export class CreateComponent implements OnInit {
 
     loadAllNodes() {
         this.loading = true;
-
         try {
             this.targetService.getList().subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -267,20 +267,21 @@ export class CreateComponent implements OnInit {
                         }
                     }
 
-                    for (let target of targets) {
-                        treeNodes.forEach(node => {
-                            if (node.data.id == target.parentId) {
-                                if (node.children == undefined) {
-                                    node.children = [];
-                                }
-                                let chilNode = this.json2TreeNode(target);
-                                chilNode.leaf = true;
-                                node.children.push(chilNode);
-                            }
-                        })
+                    while (targets.length > 0){
+                        let cpTargets = [...targets];
+                        for (let target of cpTargets) {
+                            treeNodes.forEach(node =>{
+                                this.loadAllNodes_addChildren(node, target);
+                                targets.splice(targets.indexOf(target), 1);
+                            })
+                        }
                     }
 
-                    this.treeNodes = treeNodes;
+                    treeNodes.forEach(node =>{
+                        this.loadAllNodes_checkChildren(node);
+                    })
+
+                    this.treeNodes = [...treeNodes];
 
                     // Load dữ liệu Plan Target
                     if (!this.isCreatePage && this.planId) {
@@ -346,6 +347,33 @@ export class CreateComponent implements OnInit {
             }
         }
     }
+    loadAllNodes_addChildren(node: TreeNode, target: TargetModel){
+        if(node.data.id == target.parentId){
+            if(node.children == undefined){
+                node.children = [];
+            }
+            let treeNode: TreeNode = this.json2TreeNode(target);
+            treeNode.expanded = true;
+            node.children.push(treeNode);
+        } else if(node.children != undefined){
+            node.children.forEach(chilNode => {
+                this.loadAllNodes_addChildren(chilNode, target);
+            })
+        }
+    }
+    loadAllNodes_checkChildren(node: TreeNode){
+        if(node.children == undefined || node.children.length == 0){
+            node.leaf = true;
+            node.expanded = false;
+        } else{
+            node.leaf = false;
+            node.expanded = true;
+            node.children.forEach(chilNode => {
+                this.loadAllNodes_checkChildren(chilNode);
+            })
+        }
+    }
+
 
     loadNodes() {
         this.loading = true;

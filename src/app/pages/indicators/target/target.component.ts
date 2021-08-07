@@ -96,6 +96,7 @@ export class TargetComponent implements OnInit {
         id: jsonNode.id,
         name: jsonNode.name,
         description: jsonNode.description,
+        show: jsonNode.show,
       }
     }
     return newNode;

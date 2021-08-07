@@ -59,15 +59,16 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
             description: new FormControl(''),
+            show: new FormControl('1', [Validators.required]),
             parentId: new FormControl(''),
             parentText: new FormControl('')
         });
-/*         this.checkUrl();
+        this.checkUrl();
         if (!this.isCreatePage && this.targetId) {
             this.loadData();
         }
 
-        this.loadNodes(); */
+        this.loadNodes();
     }
 
     get id() {
