@@ -27,7 +27,7 @@
                         <div class="row mb-3">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" formControlName="name" disabled>
+                                <input type="text" class="form-control form-control-lg" formControlName="name">
                                 <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
                                     <div *ngIf="actionFormGroupComtrol.name.errors.required">
                                         {{'indicator-plan-name_require' | translate}}

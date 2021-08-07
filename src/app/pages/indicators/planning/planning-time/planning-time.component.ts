@@ -90,7 +90,9 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   edit(id: string) {
-    this.routerService.navigate(['indicators/planning/update', id], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: {
+      timeId: id
+    } });
   }
 
   addData(id: string) {
@@ -102,8 +104,8 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   delete(id: string) {
-    this.title = "indicator-plan-confirmdelete_title";
-    this.subTitle = "indicator-plan-confirmdelete_subtitle";
+    this.title = "indicator-valuetarget-confirmdelete_title";
+    this.subTitle = "indicator-valuetarget-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }

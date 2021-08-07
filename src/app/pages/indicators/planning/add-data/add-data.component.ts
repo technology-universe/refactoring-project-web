@@ -29,7 +29,9 @@ import { ValueTargetService } from '../../shared/services/value-target.service';
 export class AddDataComponent implements OnInit {
 
     planId: string;
-    activeUrl: string = "";
+    timeId: string;
+
+    //activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
@@ -44,7 +46,7 @@ export class AddDataComponent implements OnInit {
 
     valueTargetListTargets: ValueTargetListTargetModel[]
 
-    constructor(public service: PlanService, public toast: ToastrService
+    constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -53,28 +55,31 @@ export class AddDataComponent implements OnInit {
         this.activatedRoute.params.subscribe(params => {
             this.planId = params.id;
         })
-        this.routerService.events.subscribe((val) => {
-            if (val instanceof NavigationEnd) {
-                this.activeUrl = val.url;
-                if (this.activeUrl.includes("/create")) this.isCreatePage = true;
-                else this.isCreatePage = false;
-            }
-        })
+        this.activatedRoute.queryParams.subscribe(params => {
+            this.timeId = params['timeId'];
+        });
 
-        this.loadTime();
+        if(this.timeId) { this.isCreatePage = false; } else { this.isCreatePage = true; }
     }
 
-    ngOnInit(): void {
-        this.actionFormGroup = new FormGroup({
-            id: new FormControl(''),
-            name: new FormControl('', [Validators.required]),
-            timeId: new FormControl('', [Validators.required])
-        });
-        this.checkUrl();
-        if (!this.isCreatePage && this.planId) {
-            this.loadData();
+    ngOnInit(): void {      
+        this.loadTime();
+        this.loadData();
+        this.loadNodes();
 
-            this.loadAllNodes();
+        if (this.isCreatePage) {
+            this.actionFormGroup = new FormGroup({
+                id: new FormControl(''),
+                name: new FormControl({value: '', disabled: true}, [Validators.required]),
+                timeId: new FormControl('', [Validators.required])
+            });
+        }
+        else{
+            this.actionFormGroup = new FormGroup({
+                id: new FormControl(''),
+                name: new FormControl({value: '', disabled: true}, [Validators.required]),
+                timeId: new FormControl({value: '', disabled: true}, [Validators.required])
+            });
         }
     }
 
@@ -93,23 +98,17 @@ export class AddDataComponent implements OnInit {
         return this.actionFormGroup.get('name');
     }
 
-    get timeId() {
+/*     get timeId() {
         return this.actionFormGroup.get('timeId');
-    }
+    } */
 
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
 
-    checkUrl() {
-        this.activeUrl = this.routerService.url;
-        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
-        else this.isCreatePage = false;
-    }
-
     loadData() {
         try {
-            this.service.getDetail(this.planId).subscribe(rs => {
+            this.planService.getDetail(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.planDetail = result.data;
@@ -117,7 +116,7 @@ export class AddDataComponent implements OnInit {
                     this.actionFormGroup.setValue({
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
-                        "timeId": this.times[0].id
+                        "timeId": this.isCreatePage ? this.times[0].id : this.timeId
                     });
 
                 } else {
@@ -167,33 +166,6 @@ export class AddDataComponent implements OnInit {
 
     loadNodes() {
         this.loading = true;
-
-        try {
-            this.valueTargetService.getTargetList(this.planId, '0').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let valueTargetSelModels: ValueTargetListTargetModel[] = result.data;
-
-                    for (let valueTargetSelModel of valueTargetSelModels) {
-                        treeNodes.push(this.json2TreeNode(valueTargetSelModel));
-                    }
-
-                    this.treeNodes = treeNodes;
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-    loadAllNodes() {
-        this.loading = true;
         try {
             this.valueTargetService.getTargetList(this.planId, '0').subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -216,7 +188,7 @@ export class AddDataComponent implements OnInit {
                         let cpTargets = [...valueTargetSelModels];
                         for (let target of cpTargets) {
                             treeNodes.forEach(node =>{
-                                this.loadAllNodes_addChildren(node, target);
+                                this.loadNodes_addChildren(node, target);
                                 valueTargetSelModels.splice(valueTargetSelModels.indexOf(target), 1);
                             })
                         }
@@ -237,7 +209,7 @@ export class AddDataComponent implements OnInit {
         }
         this.loading = false;
     }
-    loadAllNodes_addChildren(node: TreeNode, target: ValueTargetListTargetModel){
+    loadNodes_addChildren(node: TreeNode, target: ValueTargetListTargetModel){
         if(node.data.id == target.parentId){
             if(node.children == undefined){
                 node.children = [];
@@ -247,7 +219,7 @@ export class AddDataComponent implements OnInit {
             node.children.push(treeNode);
         } else if(node.children != undefined){
             node.children.forEach(chilNode => {
-                this.loadAllNodes_addChildren(chilNode, target);
+                this.loadNodes_addChildren(chilNode, target);
             })
         }
     }
@@ -282,7 +254,8 @@ export class AddDataComponent implements OnInit {
                         this.valueTargetService.create(reqObjectData).subscribe(rs => {
                             let result = rs as ApiReturnModel;
                             if (result.code == 0) {
-                                console.log("valueTargetService: " + result);    
+                                this.toast.success(this.translate.instant("update-success"));
+                                this.routerService.navigate(['/indicators/planning/time', this.planId], {});
                             } else {
                                 this.toast.error(result.message);
                             }
@@ -298,7 +271,7 @@ export class AddDataComponent implements OnInit {
         } else {
             // Cập nhật
             try {
-                this.service.update(data).subscribe(rs => {
+                this.planService.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         //this.submit_DeletePlanTarget();

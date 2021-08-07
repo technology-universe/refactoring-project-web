@@ -1238,5 +1238,7 @@
     "indicator-report-name": "Mẫu báo cáo",
 
     "indicator-valuetarget-amount": "Số lượng",
-    "indicator-valuetarget-value": "Giá trị"
+    "indicator-valuetarget-value": "Giá trị",
+    "indicator-valuetarget-confirmdelete_title": "Chắc chắn xóa dữ liệu chỉ tiêu?",
+    "indicator-valuetarget-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được."
 }
