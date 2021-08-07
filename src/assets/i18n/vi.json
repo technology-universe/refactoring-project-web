@@ -1235,5 +1235,8 @@
  
     "indicator-time": "Mốc thời gian",
     "indicator-report": "Mẫu báo cáo",
-    "indicator-report-name": "Mẫu báo cáo"
+    "indicator-report-name": "Mẫu báo cáo",
+
+    "indicator-valuetarget-amount": "Số lượng",
+    "indicator-valuetarget-value": "Giá trị"
 }

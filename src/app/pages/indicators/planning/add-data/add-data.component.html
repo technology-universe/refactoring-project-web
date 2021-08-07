@@ -27,7 +27,7 @@
                         <div class="row mb-3">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name" disabled>
+                                <input type="text" class="form-control form-control-lg" formControlName="name" disabled>
                                 <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
                                     <div *ngIf="actionFormGroupComtrol.name.errors.required">
                                         {{'indicator-plan-name_require' | translate}}
@@ -39,7 +39,7 @@
                         <div class="row mb-3">
                             <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <select class="custom-select" style="width: 25%;">
+                                <select class="custom-select" style="width: 25%;" formControlName="timeId">
                                     <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
                                 </select>
                             </div>
@@ -51,11 +51,9 @@
                                 <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
                                     <ng-template pTemplate="header">
                                         <tr>
-                                            <th>Tên chi tiêu</th>
-                                            <th>Mô tả</th>
-                                            <th>Số liệu</th>
-                                            <th>Đơn vị tính</th>
-                                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                            <th>{{'indicator-target-name' | translate}}</th>
+                                            <th>{{'indicator-valuetarget-amount' | translate}}</th>
+                                            <th>{{'indicator-valuetarget-value' | translate}}</th>
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -64,15 +62,8 @@
                                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                 {{rowData.name}}
                                             </td>
-                                            <td>{{rowData.description}}</td>
-                                            <td class="text-center"><input type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị/số lượng)"></td>
-                                            <td class="text-center"><input type="text" class="form-control form-control-lg" placeholder="(Chọn đơn vị tính)"></td>
-                                            <td class="text-center">
-                                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                    (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                                    (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                            </td>
+                                            <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)"></td>
+                                            <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)"></td>
                                         </tr>
                                     </ng-template>
                                 </p-treeTable>

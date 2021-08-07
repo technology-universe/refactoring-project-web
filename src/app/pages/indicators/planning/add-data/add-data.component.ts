@@ -12,10 +12,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+
+import { TreeUlti } from '../../shared/utils/tree-ulti';
 import { TimeModel } from '../../shared/models/time.model';
 import { TimeService } from '../../shared/services/time.service';
 import { ValueTargetModel } from '../../shared/models/value-target.model';
-import { ValueTargetSelModel } from '../../shared/models/value-target-sel.model';
+import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
 import { ValueTargetService } from '../../shared/services/value-target.service';
 
 
@@ -40,6 +42,8 @@ export class AddDataComponent implements OnInit {
 
     times: TimeModel[] = [];
 
+    valueTargetListTargets: ValueTargetListTargetModel[]
+
     constructor(public service: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private routerService: Router
@@ -63,30 +67,34 @@ export class AddDataComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            name: new FormControl('', [Validators.required])
+            name: new FormControl('', [Validators.required]),
+            timeId: new FormControl('', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.planId) {
             this.loadData();
 
-            this.loadNodes();
+            this.loadAllNodes();
         }
+    }
+
+    createFormGroup(){
+        this.valueTargetListTargets.forEach(node => {
+            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(''));
+            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(''));
+        });
     }
 
     get id() {
         return this.actionFormGroup.get('id');
     }
 
-    get code() {
-        return this.actionFormGroup.get('code');
-    }
-
     get name() {
         return this.actionFormGroup.get('name');
     }
 
-    get show() {
-        return this.actionFormGroup.get('show');
+    get timeId() {
+        return this.actionFormGroup.get('timeId');
     }
 
     get actionFormGroupComtrol() {
@@ -108,7 +116,8 @@ export class AddDataComponent implements OnInit {
 
                     this.actionFormGroup.setValue({
                         "id": this.planDetail.id,
-                        "name": this.planDetail.name
+                        "name": this.planDetail.name,
+                        "timeId": this.times[0].id
                     });
 
                 } else {
@@ -164,7 +173,7 @@ export class AddDataComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     let treeNodes: TreeNode[] = [];
-                    let valueTargetSelModels: ValueTargetSelModel[] = result.data;
+                    let valueTargetSelModels: ValueTargetListTargetModel[] = result.data;
 
                     for (let valueTargetSelModel of valueTargetSelModels) {
                         treeNodes.push(this.json2TreeNode(valueTargetSelModel));
@@ -183,69 +192,129 @@ export class AddDataComponent implements OnInit {
         }
         this.loading = false;
     }
+    loadAllNodes() {
+        this.loading = true;
+        try {
+            this.valueTargetService.getTargetList(this.planId, '0').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes: TreeNode[] = [];
+                    let valueTargetSelModels: ValueTargetListTargetModel[] = result.data;
+                    
+                    this.valueTargetListTargets = [...valueTargetSelModels];
+                    this.createFormGroup();
 
-    loadNodes_test() {
-        let newNode1: TreeNode = {
-            leaf: false,
-            data: {
-                id: 1,
-                name: 'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ',
-                description: '',
-            }
+                    for (let target of valueTargetSelModels) {
+                        if (target.parentId == undefined) {
+                            let rootNode = this.json2TreeNode(target);
+                            rootNode.expanded = true;
+                            treeNodes.push(rootNode);
+                        }
+                    }
+
+                    while (valueTargetSelModels.length > 0){
+                        let cpTargets = [...valueTargetSelModels];
+                        for (let target of cpTargets) {
+                            treeNodes.forEach(node =>{
+                                this.loadAllNodes_addChildren(node, target);
+                                valueTargetSelModels.splice(valueTargetSelModels.indexOf(target), 1);
+                            })
+                        }
+                    }
+
+                    TreeUlti.checkChildrens(treeNodes);
+
+                    this.treeNodes = [...treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
-        newNode1.children = []
-
-        let newNode2: TreeNode = {
-            leaf: true,
-            data: {
-                id: 2,
-                name: 'Bán lẻ hàng hóa',
-                description: '',
-            }
-        }
-        newNode1.children.push(newNode2);
-
-        let newNode3: TreeNode = {
-            leaf: true,
-            data: {
-                id: 3,
-                name: 'Lưu trú, ăn uống',
-                description: '',
-            }
-        }
-        newNode1.children.push(newNode3);
-
-        let newNode4: TreeNode = {
-            leaf: true,
-            data: {
-                id: 4,
-                name: 'Du lịch',
-                description: '',
-            }
-        }
-        newNode1.children.push(newNode4);
-
-        let newNode5: TreeNode = {
-            leaf: true,
-            data: {
-                id: 5,
-                name: 'Dịch vụ khác',
-                description: '',
-            }
-        }
-        newNode1.children.push(newNode5);
-
-        newNode1.expanded = true;
-        this.treeNodes.push(newNode1);
-
+        this.loading = false;
     }
+    loadAllNodes_addChildren(node: TreeNode, target: ValueTargetListTargetModel){
+        if(node.data.id == target.parentId){
+            if(node.children == undefined){
+                node.children = [];
+            }
+            let treeNode: TreeNode = this.json2TreeNode(target);
+            treeNode.expanded = true;
+            node.children.push(treeNode);
+        } else if(node.children != undefined){
+            node.children.forEach(chilNode => {
+                this.loadAllNodes_addChildren(chilNode, target);
+            })
+        }
+    }
+
 
     back() {
         this.routerService.navigate(['indicators/planning/'], { queryParams: {} });
     }
 
     submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as PlanModel;
+        
+        if (this.planId) {
+            // Tạo mới
+            try {
 
+                this.valueTargetListTargets.forEach(valueTarget => {
+                    let amount = form["valueTarget-amount-" + valueTarget.id];
+                    let value = form["valueTarget-value-" + valueTarget.id];
+
+                    if(amount && value){
+                        const reqObjectData = {
+                            "planId": this.planDetail.id,
+                            "targetId": valueTarget.id,
+                            "timeId": this.actionFormGroup.value["timeId"],
+    
+                            "amount": amount,
+                            "value": value
+                        }
+                        
+                        this.valueTargetService.create(reqObjectData).subscribe(rs => {
+                            let result = rs as ApiReturnModel;
+                            if (result.code == 0) {
+                                console.log("valueTargetService: " + result);    
+                            } else {
+                                this.toast.error(result.message);
+                            }
+                        }, error => {
+                            this.toast.error(error.statusText);
+                        })
+                    }
+
+                });
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.service.update(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        //this.submit_DeletePlanTarget();
+                        //this.submit_AddPlanTarget();
+                        //this.toast.success(this.translate.instant("update-success"));
+                        //this.routerService.navigate(['/indicators/planning'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
     }
 
 

@@ -12,6 +12,7 @@ import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { NgbModal, ModalDismissReasons, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 
+import { TreeUlti } from '../../shared/utils/tree-ulti';
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ReportModel } from '../../shared/models/report.model';
@@ -21,7 +22,7 @@ import { TargetService } from '../../shared/services/target.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
 import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
-import { trim } from 'jquery';
+
 
 @Component({
     selector: 'app-create',
@@ -277,23 +278,19 @@ export class CreateComponent implements OnInit {
                         }
                     }
 
-                    treeNodes.forEach(node =>{
-                        this.loadAllNodes_checkChildren(node);
-                    })
+                    TreeUlti.checkChildrens(treeNodes);
 
                     this.treeNodes = [...treeNodes];
 
                     // Load dữ liệu Plan Target
                     if (!this.isCreatePage && this.planId) {
-                        let planTarget: PlanModel[] = [];
                         this.planTargetService.getByPlanId(this.planId).subscribe(rs2 => {
                             let result_PlanTarget = rs2 as ApiReturnModel;
                             if (result_PlanTarget.code == 0) {
                                 let planTargets: PlanTargetModel[] = result_PlanTarget.data;
 
                                 let keysToBeSelected = planTargets.map(x => x.targetId)
-
-                                this.loadAllNodes_checkNode(this.treeNodes, keysToBeSelected);
+                                this.selectedNode = TreeUlti.checkNode(this.treeNodes, keysToBeSelected);
 
                                 this.treeNodes = [...this.treeNodes];
                             }
@@ -312,41 +309,6 @@ export class CreateComponent implements OnInit {
         }
         this.loading = false;
     }
-    loadAllNodes_checkNode(nodes: TreeNode[], str: string[]) {
-        for (let i = 0; i < nodes.length; i++) {
-            if (!nodes[i].leaf && nodes[i].children[0].leaf) {
-                for (let j = 0; j < nodes[i].children.length; j++) {
-                    if (str.includes(nodes[i].children[j].key)) {
-                        if (!this.selectedNode.includes(nodes[i].children[j])) {
-                            this.selectedNode.push(nodes[i].children[j]);
-                        }
-                    }
-                }
-            }
-            if (nodes[i].leaf) {
-                return;
-            }
-            this.loadAllNodes_checkNode(nodes[i].children, str);
-            let count = nodes[i].children.length;
-            let c = 0;
-            for (let j = 0; j < nodes[i].children.length; j++) {
-                if (this.selectedNode.includes(nodes[i].children[j])) {
-                    c++;
-                }
-                if (nodes[i].children[j].partialSelected) nodes[i].partialSelected = true;
-            }
-            if (c == 0) { }
-            else if (c == count) {
-                nodes[i].partialSelected = false;
-                if (!this.selectedNode.includes(nodes[i])) {
-                    this.selectedNode.push(nodes[i]);
-                }
-            }
-            else {
-                nodes[i].partialSelected = true;
-            }
-        }
-    }
     loadAllNodes_addChildren(node: TreeNode, target: TargetModel){
         if(node.data.id == target.parentId){
             if(node.children == undefined){
@@ -361,18 +323,7 @@ export class CreateComponent implements OnInit {
             })
         }
     }
-    loadAllNodes_checkChildren(node: TreeNode){
-        if(node.children == undefined || node.children.length == 0){
-            node.leaf = true;
-            node.expanded = false;
-        } else{
-            node.leaf = false;
-            node.expanded = true;
-            node.children.forEach(chilNode => {
-                this.loadAllNodes_checkChildren(chilNode);
-            })
-        }
-    }
+
 
 
     loadNodes() {

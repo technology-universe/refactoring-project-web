@@ -1,4 +1,4 @@
-export class ValueTargetSelModel {
+export class ValueTargetListTargetModel {
     id: string
     name: string
     description: string
