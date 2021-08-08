@@ -110,6 +110,13 @@ export class PlanningTimeComponent implements OnInit {
     this.deleteModal.open(id);
   }
 
+  viewReport(id: string){
+    this.routerService.navigate(['indicators/planning/view-report'], { queryParams: {
+      PlanId: this.planId,
+      TimeId: id
+    } });
+  }
+
   submit($event) {
     /*     try {
           this.service.delete($event).subscribe(rs => {

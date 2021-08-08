@@ -1222,6 +1222,8 @@
     "indicator-plan-target": "Danh sách chỉ tiêu",
     "indicator-plan-confirmdelete_title": "Chắc chắn xóa kế hoạch?",
     "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
+    "indicator-plan_buttonViewReport": "Xem báo cáo",
 
     "indicator-target": "Chỉ tiêu",
     "indicator-target-create": "Tạo chỉ tiêu",

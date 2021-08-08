@@ -46,7 +46,7 @@
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
                         <td class="text-center">
-                            <button class="btn btn-action" title="Nhập chỉ tiêu"
+                            <button class="btn btn-action" title="indicator-plan_buttonTime"
                                 (click)="addTime(plan.id)"><span class="mdi mdi-gauge text-primary"></span></button>
 
 
