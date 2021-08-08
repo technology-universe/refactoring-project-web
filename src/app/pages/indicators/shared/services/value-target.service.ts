@@ -68,7 +68,7 @@ export class ValueTargetService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', planId);
+          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
           return this.http.get(url, {headers: headers});
     }
 

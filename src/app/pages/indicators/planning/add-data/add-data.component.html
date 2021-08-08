@@ -62,8 +62,8 @@
                                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                 {{rowData.name}}
                                             </td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)"></td>
+                                            <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)" [value]="rowData.amount"></td>
+                                            <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
                                         </tr>
                                     </ng-template>
                                 </p-treeTable>

@@ -85,8 +85,8 @@ export class AddDataComponent implements OnInit {
 
     createFormGroup(){
         this.valueTargetListTargets.forEach(node => {
-            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(''));
-            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(''));
+            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
+            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
         });
     }
 
@@ -159,6 +159,9 @@ export class AddDataComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
+
+                amount: jsonNode.amount,
+                value: jsonNode.value
             }
         }
         return newNode;
@@ -167,7 +170,7 @@ export class AddDataComponent implements OnInit {
     loadNodes() {
         this.loading = true;
         try {
-            this.valueTargetService.getTargetList(this.planId, '0').subscribe(rs => {
+            this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' :  this.timeId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     let treeNodes: TreeNode[] = [];
@@ -232,62 +235,43 @@ export class AddDataComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
+
+        if(this.timeId){
+            // Xóa ValueTarget cữ
+            this.valueTargetListTargets.forEach(vt => {
+                this.valueTargetService.delete(vt.valueTargetId).subscribe();
+            })
+        }
         
-        if (this.planId) {
-            // Tạo mới
-            try {
+        this.valueTargetListTargets.forEach(valueTarget => {
+            let amount = form["valueTarget-amount-" + valueTarget.id];
+            let value = form["valueTarget-value-" + valueTarget.id];
 
-                this.valueTargetListTargets.forEach(valueTarget => {
-                    let amount = form["valueTarget-amount-" + valueTarget.id];
-                    let value = form["valueTarget-value-" + valueTarget.id];
+            if(amount && value){
+                const reqObjectData = {
+                    "planId": this.planDetail.id,
+                    "targetId": valueTarget.id,
+                    "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
 
-                    if(amount && value){
-                        const reqObjectData = {
-                            "planId": this.planDetail.id,
-                            "targetId": valueTarget.id,
-                            "timeId": this.actionFormGroup.value["timeId"],
-    
-                            "amount": amount,
-                            "value": value
-                        }
-                        
-                        this.valueTargetService.create(reqObjectData).subscribe(rs => {
-                            let result = rs as ApiReturnModel;
-                            if (result.code == 0) {
-                                this.toast.success(this.translate.instant("update-success"));
-                                this.routerService.navigate(['/indicators/planning/time', this.planId], {});
-                            } else {
-                                this.toast.error(result.message);
-                            }
-                        }, error => {
-                            this.toast.error(error.statusText);
-                        })
-                    }
-
-                });
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        } else {
-            // Cập nhật
-            try {
-                this.planService.update(data).subscribe(rs => {
+                    "amount": amount,
+                    "value": value
+                }
+                
+                this.valueTargetService.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        //this.submit_DeletePlanTarget();
-                        //this.submit_AddPlanTarget();
-                        //this.toast.success(this.translate.instant("update-success"));
-                        //this.routerService.navigate(['/indicators/planning'], {});
+                        this.toast.success(this.translate.instant("update-success"));
+                        this.routerService.navigate(['/indicators/planning/time', this.planId], {});
                     } else {
                         this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
                 })
-            } catch (error) {
-                this.toast.error(error.statusText);
             }
-        }
+
+        });
+
     }
 
 

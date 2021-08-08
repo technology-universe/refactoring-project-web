@@ -8,7 +8,7 @@ export class ValueTargetListTargetModel {
     childCount: number
     show: string
     
-    valueTargetSelId: string
+    valueTargetId: string
     amount: string
     value: string
 }
