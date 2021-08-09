@@ -1229,5 +1229,15 @@
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
     "indicator-time": "Mốc thời gian",
     "indicator-report": "Mẫu báo cáo",
-    "indicator-report-name": "Mẫu báo cáo"
+    "indicator-report-name": "Mẫu báo cáo",
+
+    "zoning-management-stage-code": "Mã giai đoạn",
+    "zoning-management-stage-stage": "Giai đoạn",
+    "zoning-management-stage-from-date": "Ngày bắt đầu",
+    "zoning-management-stage-to-date": "Ngày kết thúc",
+    "zoning-management-stage-code-required": "Vui lòng nhập mã giai đoạn",
+    "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
+    "zoning-management-stage-from-date-required": "Vui lòng nhập ngày bắt đầu",
+    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc"
+
 }

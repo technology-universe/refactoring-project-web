@@ -26,6 +26,8 @@ import { SelecboxMultiChoiceComponent } from './reused/popup-editor/selecbox-mul
 import { PopupDataComponent } from './reused/popup-data/popup-data.component';
 import { PopupExtendComponent } from './reused/popup-data/popup-extend/popup-extend.component';
 import { ChangeTypeComponent } from './widgets/change-type/change-type.component';
+import { StageComponent } from './stage/stage.component';
+import { CreateComponent } from './stage/create/create.component';
 
 @NgModule({
   declarations: [
