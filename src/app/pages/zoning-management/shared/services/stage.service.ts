@@ -8,8 +8,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class StageService {
-    // apiUrl = environment.MAIN_API_URL;
-    apiUrl = 'http://localhost:9978/doit-api-main/v1/'
+    apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {

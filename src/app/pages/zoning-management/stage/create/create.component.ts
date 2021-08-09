@@ -92,13 +92,13 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.stageDetail = result.data;
-          console.log(this.stageDetail)
+          
           this.actionFormGroup.setValue({
             "id": this.stageDetail.id,
             "code": this.stageDetail.code,
             "stage": this.stageDetail.stage,
-            "fromDate": this.stageDetail.fromDate,
-            "toDate": this.stageDetail.toDate
+            "fromDate": formatDate(this.stageDetail.fromDate, 'yyyy-MM-dd', 'en-US'),
+            "toDate": formatDate(this.stageDetail.toDate, 'yyyy-MM-dd', 'en-US')
           });
         } else {
           this.toast.error(result.message);
