@@ -350,4 +350,12 @@ export const Constant = {
     POSITION_CREATE: 'Position',
     POSITION_UPDATE: 'Position/{id}',
     POSITION_DELETE: "Position/{id}",
+
+    // ITP_STAGE
+    STAGE_LIST: 'Stage',
+    STAGE_CREATE: 'Stage',
+    STAGE_UPDATE: 'Stage/{id}',
+    STAGE_DELETE: "Stage/{id}",
+    STAGE_DETAIL: "Stage/{id}"
+
 }
