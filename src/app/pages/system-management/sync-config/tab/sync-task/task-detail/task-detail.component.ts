@@ -41,8 +41,8 @@ export class TaskDetailComponent implements OnInit {
             this.taskService.getById(this.taskId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    result.data.execDate = formatDate(result.data.execDate, 'yyyy-MM-dd', 'en-US')
-                    result.data.createdAt = formatDate(result.data.createdAt, 'yyyy-MM-dd HH:mm:ss', 'en-US')
+                    result.data.execDate = formatDate(result.data.execDate, 'yyyy-MM-dd HH:mm:ss a', 'en-US').slice(0,10)
+                    result.data.createdAt = formatDate(result.data.createdAt, 'yyyy-MM-dd HH:mm:ss a', 'en-US').slice(0,19)
                     if (result.data.statusUpdAt != ""){
                         result.data.statusUpdAt = formatDate(result.data.statusUpdAt, 'yyyy-MM-dd HH:mm:ss', 'en-US')
                     }

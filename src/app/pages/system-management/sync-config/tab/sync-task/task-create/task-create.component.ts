@@ -231,7 +231,7 @@ export class TaskCreateComponent implements OnInit {
                     if (this.taskDetail.repeatType == "MONTHLY") {
                         // Ngày trong tháng
                         this.checkPeriod("MONTHLY")
-                        this.data.monthly_day = formatDate(this.taskDetail.execDate, 'yyyy-MM-dd', 'en-US')
+                        this.data.monthly_day = formatDate(this.taskDetail.execDate, 'yyyy-MM-dd HH:mm:ss a', 'en-US').slice(0,10)
 
                         // set giá trị mặc định
                         this.data.weekly_day = '1'
