@@ -10,3 +10,11 @@
 .MainTable_SubHeader td{
     text-align: center;
 }
+
+.MainTable_Row td{
+    text-align: center;
+}
+
+.MainTable_Row td:nth-child(2){
+    text-align: left;
+}

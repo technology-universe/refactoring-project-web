@@ -131,6 +131,10 @@ export class TargetComponent implements OnInit {
     this.loading = false;
   }
 
+  onPageChange(){
+    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+  }
+  
   onNodeExpand(event) {
     this.loading = true;
     const node = event.node;
@@ -158,10 +162,6 @@ export class TargetComponent implements OnInit {
       this.toast.error(error.statusText);
     }
     this.loading = false;
-  }
-
-  onPageChange() {
-
   }
 
 }

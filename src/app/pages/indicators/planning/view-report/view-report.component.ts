@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+
+import { ValueTargetModel } from '../../shared/models/value-target.model';
+import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
+import { ValueTargetService } from '../../shared/services/value-target.service';
 
 @Component({
   selector: 'app-view-report',
@@ -7,9 +14,41 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ViewReportComponent implements OnInit {
 
-  constructor() { }
+  planId: string;
+  timeId: string;
+
+  valueTargetListTargets : ValueTargetListTargetModel[];
+
+  constructor(private valueTargetService: ValueTargetService
+    , public toast: ToastrService
+    , private routerService: Router
+    , public activatedRoute: ActivatedRoute
+    ) {
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.planId = params['PlanId'];
+      this.timeId = params['TimeId'];
+    });
+  }
 
   ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData() {
+    try {
+      this.valueTargetService.getTargetList(this.planId, this.timeId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.valueTargetListTargets = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
 }

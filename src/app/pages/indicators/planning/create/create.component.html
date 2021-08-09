@@ -39,7 +39,7 @@
                         <div class="row mb-3">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <select class="custom-select" style="width: 25%;" formControlName="report">
+                                <select class="custom-select" formControlName="report">
                                     <option *ngFor="let report of reports" [value]="report.id">{{report.name}}</option>
                                 </select>
                             </div>

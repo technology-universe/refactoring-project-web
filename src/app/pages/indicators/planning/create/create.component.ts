@@ -383,6 +383,7 @@ export class CreateComponent implements OnInit {
 
     openModal() {
         this.modalComponent.isCreatePage = true;
+        this.modalComponent.loadNodes();
         this.modalComponent.open();
 
         this.modalComponent.passEntry.subscribe(() => {

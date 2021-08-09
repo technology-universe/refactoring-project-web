@@ -76,59 +76,12 @@
                             <td>7=2/4</td>
                             <td>8=3/5</td>
                         </tr>
-                        <tr>
+                        <tr class="MainTable_Row" *ngFor="let vl of valueTargetListTargets">
                             <td></td>
-                            <td><b>Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ</b></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>Bán lẻ hàng hóa</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>Lưu trú, ăn uống</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>Du lịch</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>Dịch vụ khác</td>
-                            <td></td>
-                            <td></td>
+                            <td *ngIf="vl.parentId">{{vl.name}}</td>
+                            <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+                            <td>{{vl.amount}}</td>
+                            <td>{{vl.value}}</td>
                             <td></td>
                             <td></td>
                             <td></td>
