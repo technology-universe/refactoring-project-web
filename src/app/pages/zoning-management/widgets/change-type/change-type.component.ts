@@ -6,6 +6,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 
 @Component({
@@ -29,6 +30,9 @@ export class ChangeTypeComponent implements OnInit {
   searchKey: string = "";
   sortBy: string = '';
   sortOrder: string = 'asc';
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  isHiddenLayerList: boolean = true;
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -101,12 +105,13 @@ export class ChangeTypeComponent implements OnInit {
   }
 
   //#region event emitter
-  open () {
-    console.log('open');
+  open() {
+    this.isHiddenLayerList = false;
   }
 
   close() {
-    console.log('close');
+    this.isHiddenLayerList = true;
+    this.onClose.emit();
   }
 
 }
