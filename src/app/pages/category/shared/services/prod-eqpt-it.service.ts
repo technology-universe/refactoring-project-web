@@ -10,6 +10,7 @@ import { ProdEqptITModel } from '../models/pro-eqpt-it.model';
 })
 export class ProdEqptITService {
     apiUrl = environment.MAIN_API_URL;
+
     token: string
 
     constructor(private http: HttpClient) {
