@@ -10,6 +10,7 @@ import { ProdEqptElectricModel } from '../models/pro-eqpt-electric.model';
 })
 export class ProdEqptElectricService {
     apiUrl = environment.MAIN_API_URL;
+
     token: string
 
     constructor(private http: HttpClient) {

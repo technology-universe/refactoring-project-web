@@ -18,6 +18,17 @@
                         <input type="hidden" formControlName="id">
 
                         <div class="row mb-3">
+                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-prod-eqpt-chemical-code_label' | translate}}:</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code" placeholder="{{'category-prod-eqpt-chemical-code' | translate}}">
+                                <div *ngIf="actionFormGroupComtrol.code.invalid && (actionFormGroupComtrol.code.dirty || actionFormGroupComtrol.code.touched)" class="error-status">
+                                    <div *ngIf="actionFormGroupComtrol.code.errors.required">
+                                        {{'category-prod-eqpt-chemical_code_require' | translate}}
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="row mb-3">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-prod-eqpt-chemical-name_label' | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'category-prod-eqpt-chemical-name' | translate}}">

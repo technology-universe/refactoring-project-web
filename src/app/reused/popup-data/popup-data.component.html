@@ -106,8 +106,8 @@
     </div>
     <div class="card-footer text-right" [hidden]="_isMinimizePopup">
         <div class="btn-action-group">
-            <button class="btn-action-popup text-primary" (click)="updateFeature()" title="{{'global_update' | translate}}"><i class="mdi mdi-pencil"></i></button>
-            <button class="btn-action-popup text-danger" (click)="openDeleteModal()" title="{{'global_delete' | translate}}"><i class="mdi mdi-delete"></i></button>
+            <button class="btn-action-popup text-primary" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="updateFeature()" title="{{'global_update' | translate}}"><i class="mdi mdi-pencil"></i></button>
+            <button class="btn-action-popup text-danger" *ngIf="checkPermission(currentLayer, _permissionDeleteType)" (click)="openDeleteModal()" title="{{'global_delete' | translate}}"><i class="mdi mdi-delete"></i></button>
             <!-- <button class="btn-action-popup text-success" (click)="downloadExcel()" title="{{'global_download' | translate}}"><i class="mdi mdi-download"></i></button> -->
             <button  class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
         </div>
