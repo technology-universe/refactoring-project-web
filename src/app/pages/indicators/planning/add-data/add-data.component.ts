@@ -38,10 +38,10 @@ export class AddDataComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    trees: TreeNode[] = []
-    page: number = 1;
-    pageSize: number = 10;
-
+    //trees: TreeNode[] = []
+    //page: number = 1;
+    //pageSize: number = 10;
+    
     times: TimeModel[] = [];
 
     valueTargetListTargets: ValueTargetListTargetModel[]
@@ -195,6 +195,8 @@ export class AddDataComponent implements OnInit {
                                 valueTargetSelModels.splice(valueTargetSelModels.indexOf(target), 1);
                             })
                         }
+                        if(valueTargetSelModels.length == cpTargets.length)
+                            break;
                     }
 
                     TreeUlti.checkChildrens(treeNodes);

@@ -4,12 +4,68 @@ import { TreeNode } from 'primeng/api';
 
 export abstract class TreeUlti {
 
+    private static nodes: TreeNode[] = [];
     private static selectedNode: TreeNode[] = [];
 
     constructor() { }
 
     public addAllMapWidgets() {
 
+    }
+
+    public static checkNode2(nodes: TreeNode[], selectKeys: string[]){
+        //this.nodes = [];
+        this.selectedNode = [];
+        this.checkNode2_recursive(nodes, selectKeys);
+        this.checkNode3_recursive(nodes);
+        //this.nodes = nodes;
+        //this.checkNode4_recursive(this.nodes);
+        return this.selectedNode;
+    }
+    public static checkNode2_recursive(nodes: TreeNode[], selectKeys: string[]){
+        nodes.forEach(node =>{
+            if(selectKeys.find(x => x == node.key)){
+                this.selectedNode.push(node);
+            }
+
+            if(node.children){
+                this.checkNode2_recursive(node.children, selectKeys);
+            }
+        })
+    }
+    public static checkNode3_recursive(nodes: TreeNode[]){
+        this.selectedNode.forEach(node => {
+            if(node.children && node.children.length > 0){
+                let count = 0;
+                node.children.forEach(children => {
+                    if(this.selectedNode.find(x => x.key == children.key)){
+                        ++count;
+                    }
+                })
+
+                if(count == node.children.length)
+                    node.partialSelected = false;
+                else
+                    node.partialSelected = true;
+            }
+        })
+    }
+    public static checkNode4(nodes: TreeNode[]){
+        this.nodes = nodes;
+        this.checkNode4_recursive(this.nodes);
+        return this.nodes;
+    }
+    public static checkNode4_recursive(nodes: TreeNode[]){
+        nodes.forEach(node =>{
+            this.selectedNode.forEach(x =>{
+                if(x.key == node.key)
+                    node.partialSelected = x.partialSelected
+            });
+
+            if(node.children){
+                this.checkNode4_recursive(node.children);
+            }
+        })
     }
     
     public static checkNode(nodes: TreeNode[], str: string[]) {
@@ -31,7 +87,7 @@ export abstract class TreeUlti {
             if (nodes[i].leaf) {
                 return;
             }
-            this.checkNode(nodes[i].children, str);
+            this.checkNode_recursive(nodes[i].children, str);
             let count = nodes[i].children.length;
             let c = 0;
             for (let j = 0; j < nodes[i].children.length; j++) {
