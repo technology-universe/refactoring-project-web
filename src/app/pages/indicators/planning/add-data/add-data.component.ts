@@ -217,7 +217,7 @@ export class AddDataComponent implements OnInit {
 
 
     back() {
-        this.routerService.navigate(['indicators/planning/'], { queryParams: {} });
+        this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
     }
 
     submit() {

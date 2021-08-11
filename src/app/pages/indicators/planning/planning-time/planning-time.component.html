@@ -15,25 +15,18 @@
         <div class="col-12 stretch-card">
             <div class="card">
                 <div class="card-body">
-                        
+                    <div class="detail-page">
+                    <div class="title">
+                        <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                        <span>{{'indicator-valuetarget' | translate}}</span>
+
+                        <div class="group-right-items row">
+                            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                        </div>
+                    </div>  
 
 
 
-<div class="row">
-    <div class="col-12">
-        <div class="group-right-items row">
-<!--             <form class="app-search mr-2">
-                <div class="position-relative">
-                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                </div>
-            </form> -->
-            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
-        </div>
-    </div>
-</div>
-
-<div class="row mt-4">
-    <div class="col-12">
         <div class="table-responsive">
             <table class="table table-hover fixed-width">
                 <thead>
@@ -67,14 +60,12 @@
                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                 [ellipses]="false"></ngb-pagination>
         </div>
-    </div>
-</div>
-<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+        <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 
 
 
 
-
+                    </div>
                 </div>
             </div>
         </div>

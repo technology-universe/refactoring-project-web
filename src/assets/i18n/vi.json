@@ -1238,7 +1238,10 @@
     "indicator-time": "Mốc thời gian",
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
+    "indicator-report-print": "In báo cáo",
+    "indicator-report-export": "Xuất file Excel",
 
+    "indicator-valuetarget": "Số liệu chỉ tiêu",
     "indicator-valuetarget-amount": "Số lượng",
     "indicator-valuetarget-value": "Giá trị",
     "indicator-valuetarget-confirmdelete_title": "Chắc chắn xóa dữ liệu chỉ tiêu?",

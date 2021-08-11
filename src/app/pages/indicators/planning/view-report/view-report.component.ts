@@ -51,4 +51,12 @@ export class ViewReportComponent implements OnInit {
     }
   }
 
+  back() {
+    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
+  }
+
+  exportExcel(){
+    
+  }
+
 }

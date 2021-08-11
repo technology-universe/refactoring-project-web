@@ -117,6 +117,10 @@ export class PlanningTimeComponent implements OnInit {
     } });
   }
 
+  back() {
+    this.routerService.navigate(['indicators/planning'], { queryParams: {} });
+  }
+
   submit($event) {
     /*     try {
           this.service.delete($event).subscribe(rs => {
