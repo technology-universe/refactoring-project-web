@@ -18,8 +18,8 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
 import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
 import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
-import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
-
+// import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
+import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
 
 @Component({
   selector: 'app-main',
@@ -35,6 +35,8 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
   @ViewChild(PopupEditorComponent) _popupCreate;
+  @ViewChild(ChangeTypeComponent) _changeType;
+
   @Input() data: any;
 
   _map: any;
@@ -49,6 +51,7 @@ export class MainComponent implements AfterViewInit {
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
+  isShowChangeType: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -195,6 +198,11 @@ export class MainComponent implements AfterViewInit {
       case "editor-widget":
         this._layerlist.close();
         this._searchWidget.close();
+        break;
+      case "changetype":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
         break;
       default:
         break;
@@ -425,8 +433,7 @@ export class MainComponent implements AfterViewInit {
 
   addFeature_old(data: object) {
     this.mapService.resetDraw();
-    let obj = {};
-    obj['shape'] = {
+    let obj = {};obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
       coordinates: this.addingFeatureData
     }
@@ -664,5 +671,23 @@ export class MainComponent implements AfterViewInit {
       return v.toString(16);
     });
   }
+
+
+  //#region change type
+  openZoningForm() {
+    if (!this.isShowChangeType) {
+      this._changeType.open();
+      this.isShowChangeType = !this.isShowChangeType;
+      this.closeOtherWidgets("changetype");
+    }
+    else this._changeType.close();
+  }
+
+  closeZonningForm() {
+    this.isShowLayerList = false;
+  }
+
+  //#endregion
+
 
 }

@@ -1,6 +1,7 @@
 export class ProdEqptPetrolModel {
     id: string;
     name: string
+    code: string
     show: number
     lgspId: string
     syncStatus: string

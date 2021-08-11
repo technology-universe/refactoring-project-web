@@ -383,4 +383,12 @@ export const Constant = {
     INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
+
+    // ITP_STAGE
+    STAGE_LIST: 'Stage',
+    STAGE_CREATE: 'Stage',
+    STAGE_UPDATE: 'Stage/{id}',
+    STAGE_DELETE: "Stage/{id}",
+    STAGE_DETAIL: "Stage/{id}"
+    
 }

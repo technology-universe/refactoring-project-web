@@ -3,11 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main/main.component';
 import { ArcgisComponent } from './arcgis/arcgis.component'
 import { SelectboxComponent } from './reused/selectbox/selectbox.component';
+import { StageComponent } from './stage/stage.component';
+import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
   { path: '', component: MainComponent },
   { path: 'map', component: ArcgisComponent},
-  { path: 'select', component: SelectboxComponent}
+  { path: 'select', component: SelectboxComponent},
+  { path: 'stage', canLoad:[AuthGuard], loadChildren: () => import('./stage/stage.module').then(m => m.StageModule) },
 ];
 
 @NgModule({
