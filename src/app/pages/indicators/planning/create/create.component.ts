@@ -1,18 +1,14 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-
-import { Tree, TreeModule } from 'primeng/tree';
-import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
-import { NgbModal, ModalDismissReasons, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 
-import { TreeUlti } from '../../shared/utils/tree-ulti';
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ReportModel } from '../../shared/models/report.model';
@@ -32,19 +28,18 @@ import { TargetCreateModalComponent } from '../target-create-modal/target-create
 export class CreateComponent implements OnInit {
 
     planId: string;
-    activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
+    treeService: TreeService;
     //trees: TreeNode[] = []
     //page: number = 1;
     //pageSize: number = 10;
 
     reports: ReportModel[] = [];
-    selectedNode: TreeNode[] = [];
 
     @ViewChild('targetCreateModel1') private modalComponent: TargetCreateModalComponent
 
@@ -54,12 +49,11 @@ export class CreateComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
+
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
         , public planTargetService: PlanTargetService
-        , private modalService: NgbModal
-
         , public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -69,11 +63,13 @@ export class CreateComponent implements OnInit {
         })
         this.routerService.events.subscribe((val) => {
             if (val instanceof NavigationEnd) {
-                this.activeUrl = val.url;
-                if (this.activeUrl.includes("/create")) this.isCreatePage = true;
+                if (val.url.includes("/create")) this.isCreatePage = true;
                 else this.isCreatePage = false;
             }
         })
+
+        this.treeService = new TreeService();
+        this.treeService.expandAll = true;
     }
 
     ngOnInit(): void {
@@ -84,7 +80,6 @@ export class CreateComponent implements OnInit {
             name: new FormControl('', [Validators.required]),
             report: new FormControl('', [Validators.required])
         });
-        this.checkUrl();
         if (!this.isCreatePage && this.planId) {
             this.loadData();
         } else {
@@ -92,7 +87,7 @@ export class CreateComponent implements OnInit {
                 "report": this.reports[0].id
             });
         }
-        this.loadAllNodes();
+        this.loadNodes();
     }
 
     get id() {
@@ -109,12 +104,6 @@ export class CreateComponent implements OnInit {
 
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
-    }
-
-    checkUrl() {
-        this.activeUrl = this.routerService.url;
-        if (this.activeUrl.includes("/create")) this.isCreatePage = true;
-        else this.isCreatePage = false;
     }
 
     loadData() {
@@ -216,7 +205,7 @@ export class CreateComponent implements OnInit {
         }
     }
     submit_AddPlanTarget() {
-        for (let node of this.selectedNode) {
+        for (let node of this.treeService.selectedNode) {
             let planTargetModel: PlanTargetModel = new PlanTargetModel();
             planTargetModel.planId = this.planId;
             planTargetModel.targetId = node.data.id;
@@ -246,41 +235,27 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
+                parentId: jsonNode.parentId,
             }
         }
         return newNode;
     }
 
-    loadAllNodes() {
+    loadNodes() {
         this.loading = true;
         try {
             this.targetService.getList().subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
                     let targets: TargetModel[] = result.data;
 
-                    for (let target of targets) {
-                        if (target.parentId == undefined) {
-                            let rootNode = this.json2TreeNode(target);
-                            rootNode.expanded = true;
-                            treeNodes.push(rootNode);
-                        }
-                    }
+                    targets.forEach(x => {
+                        let treeNode = this.json2TreeNode(x);
+                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    });
 
-                    while (targets.length > 0){
-                        let cpTargets = [...targets];
-                        for (let target of cpTargets) {
-                            treeNodes.forEach(node =>{
-                                this.loadAllNodes_addChildren(node, target);
-                                targets.splice(targets.indexOf(target), 1);
-                            })
-                        }
-                    }
-
-                    TreeUlti.checkChildrens(treeNodes);
-
-                    this.treeNodes = [...treeNodes];
+                    this.treeService.buildTree();
 
                     // Load dữ liệu Plan Target
                     if (!this.isCreatePage && this.planId) {
@@ -288,59 +263,18 @@ export class CreateComponent implements OnInit {
                             let result_PlanTarget = rs2 as ApiReturnModel;
                             if (result_PlanTarget.code == 0) {
                                 let planTargets: PlanTargetModel[] = result_PlanTarget.data;
-
                                 let keysToBeSelected = planTargets.map(x => x.targetId)
-                                this.selectedNode = TreeUlti.checkNode(this.treeNodes, keysToBeSelected);
 
-                                this.treeNodes = [...this.treeNodes];
+                                this.treeService.buildSelectedNode(keysToBeSelected);
+
+                                this.treeNodes = this.treeService.treeNodes;
+                                //this.treeService.treeNodes = [...this.treeService.treeNodes];
                             }
                         })
+                    } else {
+                        this.treeNodes = this.treeService.treeNodes;
                     }
 
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-    loadAllNodes_addChildren(node: TreeNode, target: TargetModel){
-        if(node.data.id == target.parentId){
-            if(node.children == undefined){
-                node.children = [];
-            }
-            let treeNode: TreeNode = this.json2TreeNode(target);
-            treeNode.expanded = true;
-            node.children.push(treeNode);
-        } else if(node.children != undefined){
-            node.children.forEach(chilNode => {
-                this.loadAllNodes_addChildren(chilNode, target);
-            })
-        }
-    }
-
-
-
-    loadNodes() {
-        this.loading = true;
-
-        try {
-            this.targetService.getByParentId('0').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let targets: TargetModel[] = result.data;
-
-                    for (let target of targets) {
-                        treeNodes.push(this.json2TreeNode(target));
-                    }
-
-                    this.treeNodes = treeNodes;
                 } else {
                     this.toast.error(result.message);
                 }
@@ -368,7 +302,7 @@ export class CreateComponent implements OnInit {
                         node.children.push(this.json2TreeNode(target));
                     }
 
-                    this.treeNodes = [...this.treeNodes];
+                    //this.treeNodes = [...this.treeNodes];
                 } else {
                     this.toast.error(result.message);
                 }
@@ -379,6 +313,13 @@ export class CreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    onNodeSelect(event){
+        this.treeService.changePartial(event.node.data.id);
+    }
+    onNodeUnselect(event){
+        this.treeService.changePartial(event.node.data.id);
     }
 
     openModal() {
@@ -392,7 +333,7 @@ export class CreateComponent implements OnInit {
     }
 
     closeModal() {
-        this.loadAllNodes();
+        this.loadNodes();
     }
 
     targetEdit(id: string) {
@@ -422,9 +363,7 @@ export class CreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
-
-                    //this.loadNodes();
-                    this.loadAllNodes();
+                    this.loadNodes();
                 } else {
                     this.toast.error(result.message);
                 }

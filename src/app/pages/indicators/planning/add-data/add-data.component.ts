@@ -6,14 +6,11 @@ import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-
-import { Tree, TreeModule } from 'primeng/tree';
-import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 
-import { TreeUlti } from '../../shared/utils/tree-ulti';
 import { TimeModel } from '../../shared/models/time.model';
 import { TimeService } from '../../shared/services/time.service';
 import { ValueTargetModel } from '../../shared/models/value-target.model';
@@ -31,13 +28,13 @@ export class AddDataComponent implements OnInit {
     planId: string;
     timeId: string;
 
-    //activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
+    treeService: TreeService;
     //trees: TreeNode[] = []
     //page: number = 1;
     //pageSize: number = 10;
@@ -45,6 +42,7 @@ export class AddDataComponent implements OnInit {
     times: TimeModel[] = [];
 
     valueTargetListTargets: ValueTargetListTargetModel[]
+
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -60,6 +58,9 @@ export class AddDataComponent implements OnInit {
         });
 
         if(this.timeId) { this.isCreatePage = false; } else { this.isCreatePage = true; }
+
+        this.treeService = new TreeService();
+        this.treeService.expandAll = true;
     }
 
     ngOnInit(): void {      
@@ -179,29 +180,14 @@ export class AddDataComponent implements OnInit {
                     this.valueTargetListTargets = [...valueTargetSelModels];
                     this.createFormGroup();
 
-                    for (let target of valueTargetSelModels) {
-                        if (target.parentId == undefined) {
-                            let rootNode = this.json2TreeNode(target);
-                            rootNode.expanded = true;
-                            treeNodes.push(rootNode);
-                        }
-                    }
+                    valueTargetSelModels.forEach(x => {
+                        let treeNode = this.json2TreeNode(x);
+                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    });
 
-                    while (valueTargetSelModels.length > 0){
-                        let cpTargets = [...valueTargetSelModels];
-                        for (let target of cpTargets) {
-                            treeNodes.forEach(node =>{
-                                this.loadNodes_addChildren(node, target);
-                                valueTargetSelModels.splice(valueTargetSelModels.indexOf(target), 1);
-                            })
-                        }
-                        if(valueTargetSelModels.length == cpTargets.length)
-                            break;
-                    }
-
-                    TreeUlti.checkChildrens(treeNodes);
-
-                    this.treeNodes = [...treeNodes];
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes;
                 } else {
                     this.toast.error(result.message);
                 }

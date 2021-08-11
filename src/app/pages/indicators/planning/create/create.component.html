@@ -52,8 +52,11 @@
                                 <button class="btn btn-primary p-2" (click)="openModal()"><span class="mdi mdi-plus"></span> Thêm chỉ tiêu</button>
                                 
                                 <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                    selectionMode="checkbox" [(selection)]="selectedNode"
-                                    (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+                                    selectionMode="checkbox" [(selection)]="treeService.selectedNode"
+                                    (onNodeExpand)="onNodeExpand($event)"
+                                    (onNodeSelect)="onNodeSelect($event)"
+                                    (onNodeUnselect)="onNodeUnselect($event)"
+                                    styleClass="p-treetable-sm">
                                     <ng-template pTemplate="header">
                                         <tr>
                                             <th></th>
