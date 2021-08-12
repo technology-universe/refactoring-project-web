@@ -20,6 +20,7 @@ import { ValueTargetService } from '../../shared/services/value-target.service';
 export class PlanningTimeComponent implements OnInit {
 
   planId: string;
+  planDetail: PlanModel;
   activeUrl: string = "";
 
   times: TimeModel[] = [];
@@ -39,6 +40,8 @@ export class PlanningTimeComponent implements OnInit {
 
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
+    , private planService: PlanService
+
     , private router: Router
     , public toast: ToastrService
     , private routerService: Router
@@ -70,6 +73,18 @@ export class PlanningTimeComponent implements OnInit {
       }, error => {
         this.toast.error(error.statusText);
       })
+
+      this.planService.getDetail(this.planId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.planDetail = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+
     } catch (error) {
       this.toast.error(error.statusText);
     }
@@ -90,9 +105,11 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   edit(id: string) {
-    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: {
-      timeId: id
-    } });
+    this.routerService.navigate(['indicators/planning/add-data', this.planId], {
+      queryParams: {
+        timeId: id
+      }
+    });
   }
 
   addData(id: string) {
@@ -110,11 +127,26 @@ export class PlanningTimeComponent implements OnInit {
     this.deleteModal.open(id);
   }
 
-  viewReport(id: string){
-    this.routerService.navigate(['indicators/planning/view-report'], { queryParams: {
-      PlanId: this.planId,
-      TimeId: id
-    } });
+  viewReport(id: string) {
+    let url = '';
+    if (this.planDetail.report == '1')
+      url = 'indicators/planning/view-report/report1';
+    else if (this.planDetail.report == '2')
+      url = 'indicators/planning/view-report/report2';
+    else if (this.planDetail.report == '3')
+      url = 'indicators/planning/view-report/report3';
+
+    this.routerService.navigate([url], {
+      queryParams: {
+        PlanId: this.planId,
+        Report: this.planDetail.report,
+        TimeId: id
+      }
+    });
+  }
+
+  report(){
+    this.routerService.navigate(['indicators/planning/view-report', this.planId], { queryParams: {} });
   }
 
   back() {

@@ -5,10 +5,15 @@ export class ValueTargetListTargetModel {
     reportId: string
     parentId: string
     //parent: ValueTargetSelModel
-    childCount: number
+    //childCount: number
     show: string
     
     valueTargetId: string
+    timeId: string
+    timeName: string
+    startDate: string
+    endDate: string
+
     amount: string
     value: string
 }

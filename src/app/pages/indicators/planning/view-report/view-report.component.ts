@@ -1,11 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
-import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
 
-import { ValueTargetModel } from '../../shared/models/value-target.model';
-import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
+import { PlanModel } from '../../shared/models/plan.model';
+import { PlanService } from '../../shared/services/plan.service';
+import { TimeModel } from '../../shared/models/time.model';
+import { TimeService } from '../../shared/services/time.service';
 import { ValueTargetService } from '../../shared/services/value-target.service';
+import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
+
 
 @Component({
   selector: 'app-view-report',
@@ -15,19 +20,23 @@ import { ValueTargetService } from '../../shared/services/value-target.service';
 export class ViewReportComponent implements OnInit {
 
   planId: string;
-  timeId: string;
+  planDetail: PlanModel;
 
-  valueTargetListTargets : ValueTargetListTargetModel[];
+  times: TimeModel[] = [];
 
-  constructor(private valueTargetService: ValueTargetService
+  data: any[] = [];
+
+  constructor(private service: TimeService
+    , private valueTargetService: ValueTargetService
+    , private planService: PlanService
+
     , public toast: ToastrService
+    , public translate: TranslateService
     , private routerService: Router
-    , public activatedRoute: ActivatedRoute
-    ) {
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.planId = params['PlanId'];
-      this.timeId = params['TimeId'];
-    });
+    , public activatedRoute: ActivatedRoute) {
+    this.activatedRoute.params.subscribe(params => {
+      this.planId = params.id;
+    })
   }
 
   ngOnInit(): void {
@@ -35,11 +44,33 @@ export class ViewReportComponent implements OnInit {
   }
 
   loadData() {
+    this.loadData_plan();
+    this.loadData_times();
+  }
+  loadData_plan() {
     try {
-      this.valueTargetService.getTargetList(this.planId, this.timeId).subscribe(rs => {
+      this.planService.getDetail(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.valueTargetListTargets = result.data;
+          this.planDetail = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  loadData_times() {
+    try {
+      this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.times = result.data;
+          this.loadData_report();
         } else {
           this.toast.error(result.message);
         }
@@ -50,13 +81,37 @@ export class ViewReportComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  loadData_report() {
+    this.times.forEach(time => {
+
+      try {
+        this.valueTargetService.getTargetList(this.planId, time.id).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let valueTargetListTargets: ValueTargetListTargetModel[];
+            valueTargetListTargets = result.data;
+
+            this.data.push(valueTargetListTargets);
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+
+    })
+  }
+
+  exportExcel(){
+
+  }
 
   back() {
     this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
   }
 
-  exportExcel(){
-    
-  }
 
 }

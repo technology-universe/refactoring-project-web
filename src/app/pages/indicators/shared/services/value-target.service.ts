@@ -17,7 +17,7 @@ export class ValueTargetService {
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
     }
-    
+
     getList() {
 
     }
@@ -26,59 +26,79 @@ export class ValueTargetService {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
-          });
-          
-          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_DETAIL).replace('{id}', id);
-          return this.http.get(url, {headers: headers});
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_DETAIL).replace('{id}', id);
+        return this.http.get(url, { headers: headers });
     }
-    
+
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
-          });
-      
-          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_CREATE);
-          return this.http.post(url, data, {headers: headers});  
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_CREATE);
+        return this.http.post(url, data, { headers: headers });
     }
 
     update(data: ValueTargetModel) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
-          });
-          
-          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_UPDATE).replace('{id}', data.id);
-          return this.http.put(url, data, {headers: headers});
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_UPDATE).replace('{id}', data.id);
+        return this.http.put(url, data, { headers: headers });
     }
 
     delete(id: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token 
+            'Authorization': 'Bearer ' + this.token
         });
-  
+
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_DELETE).replace('{id}', id)
-        return this.http.delete(url, {headers: headers})
+        return this.http.delete(url, { headers: headers })
     }
 
-    getTargetList(planId: string, timeId: string){
+    getTargetList(planId: string, timeId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
-          });
-          
-          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
-          return this.http.get(url, {headers: headers});
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
+        return this.http.get(url, { headers: headers });
     }
 
-    getTimeList(planId: string){
+    exportTargetListToExcel(planId: string, timeId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
-          });
-          
-          const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTIMELIST).replace('{planId}', planId);
-          return this.http.get(url, {headers: headers});
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_EXPORTTARGETLIST).replace('{planId}', planId).replace('{timeId}', timeId);
+        return this.http.get(url, { headers: headers, responseType: 'blob' });
+    }
+
+    exportReport(planId: string, timeId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_EXPORTREPORT).replace('{planId}', planId).replace('{timeId}', timeId);
+        return this.http.get(url, { headers: headers, responseType: 'blob' });
+    }
+
+    getTimeList(planId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_GETTIMELIST).replace('{planId}', planId);
+        return this.http.get(url, { headers: headers });
     }
 }

@@ -31,12 +31,12 @@
 
                     <table style="width: 100%;">
                         <tr>
-                            <td style="width: 50%">Biểu số 07/SCT-BCT</td>
+                            <td style="width: 50%">Biểu số 01/SCT-BCT</td>
                             <td style="text-align:center; padding-left:13pt">Đơn vị báo cáo: Sở Công Thương Tỉnh Bình Dương</td>
                         </tr>
                         <tr>
                             <td>Ban hành kèm theo Thông tư số 41/2016/TT-BCT</td>
-                            <td style="text-align:center;">Đơn vị nhận báo cáo: Vụ Thị trường trong nước.</td>
+                            <td style="text-align:center;">Đơn vị nhận báo cáo: Cục Công nghiệp địa phương</td>
                         </tr>
                         <tr>
                             <td>ngày 30 tháng 12 năm 2016 của Bộ trưởng Bộ Công Thương</td>
@@ -48,56 +48,49 @@
                         </tr>
                     </table>
                     <br />
-                    <h2 style="text-align:center">TỔNG MỨC BÁN LẺ HÀNG HÓA VÀ DOANH THU DỊCH VỤ </h2>
+                    <h2 style="text-align:center">BÁO CÁO CHỈ SỐ SẢN XUẤT CÔNG NGHIỆP</h2>
                     <h3 style="text-align:center">Tháng 7 năm 2020</h3>
                     
-                    <br /><br />
-                    
+                    <br />
+                    <h3 style="text-align:right">Đơn vị:  %</h3>
+                    <br />
+
                     <table class="MainTable" style="width:100%">
                         <tr class="MainTable_Header">
                             <td rowspan="2">TT</td>
                             <td rowspan="2">Chỉ tiêu</td>
-                            <td colspan="3">Năm báo cáo</td> 
-                            <td colspan="2">Năm trước</td> 
-                            <td colspan="3">Tỷ lệ (%)</td> 
+                            <td [attr.colspan]="data.length">Các tháng năm 2020 so với tháng bình quân năm gốc 2010</td> 
+                            <td rowspan="2">Tháng 8 so với tháng 7 của năm báo cáo</td> 
+                            <td rowspan="2">Tháng 8 so với tháng cùng kỳ năm trước</td> 
+                            <td rowspan="2">Lũy kế đến tháng 8 so với lũy kế cùng kỳ năm trước</td> 
                         </tr>
                         <tr class="MainTable_Header">
-                            <td>Thực hiện tháng trước</td>
-                            <td>Ước tính tháng báo cáo</td>
-                            <td>Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
-
-                            <td>Thực hiện tháng báo cáo</td>
-                            <td>Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
-
-                            <td>Ước tính tháng báo cáo so với thực hiện tháng trước</td>
-                            <td>Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</td>
-                            <td>Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</td>
+                            <td *ngFor="let time of times">
+                                {{ time.name }}
+                            </td>
                         </tr>
                         <tr class="MainTable_SubHeader">
                             <td>A</td>
                             <td>B</td>
-                            <td>1</td>
-                            <td>2</td>
-                            <td>3</td>
-                            <td>4</td>
-                            <td>5</td>
-                            <td>6=2/1</td>
-                            <td>7=2/4</td>
-                            <td>8=3/5</td>
+                            <td *ngFor="let time of times; let i = index;">
+                                {{ i + 1 }}
+                            </td>
                         </tr>
-                        <tr class="MainTable_Row" *ngFor="let vl of valueTargetListTargets">
-                            <td></td>
-                            <td *ngIf="vl.parentId">{{vl.name}}</td>
-                            <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
-                            <td>{{vl.amount}}</td>
-                            <td>{{vl.value}}</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                        <ng-container *ngFor="let vl of data[0]; let i = index">
+                            <tr>
+                                <td></td>
+                                <td *ngIf="vl.parentId">{{vl.name}}</td>
+                                <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+                                <ng-container *ngFor="let vlArr of data; let j = index">
+                                    <td>
+                                        {{ (data[j])[i].value }}
+                                    </td>
+                                </ng-container>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </ng-container>
                     </table>
 
                     <br /><br />
@@ -114,8 +107,8 @@
                             <td style="text-align:center; font-size:13pt"><b>Thủ trưởng đơn vị</b></td>
                         </tr>
                         <tr>
-                            <td style="text-align:center; font-size:13pt">(ký, ghi rõ họ tên)</td>
-                            <td style="text-align:center; font-size:13pt">(ký, ghi rõ họ tên)</td>
+                            <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>
+                            <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>
                             <td style="text-align:center; font-size:13pt">(Ký, họ và tên, đóng dấu)</td>
                         </tr>
                         <tr>

@@ -40,6 +40,7 @@ export class CreateComponent implements OnInit {
     //pageSize: number = 10;
 
     reports: ReportModel[] = [];
+    years: string[] = [];
 
     @ViewChild('targetCreateModel1') private modalComponent: TargetCreateModalComponent
 
@@ -74,18 +75,20 @@ export class CreateComponent implements OnInit {
 
     ngOnInit(): void {
         this.reports = this.reportService.getList();
+        let formYear = 2020;
+        let toYear = (new Date()).getFullYear() + 1;
+        for(let i = formYear ; i <= toYear ; ++i){
+            this.years.push(i.toString());
+        }
 
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
-            report: new FormControl('', [Validators.required])
+            report: new FormControl(this.reports[0].id, [Validators.required]),
+            year: new FormControl((new Date()).getFullYear(), [Validators.required])
         });
         if (!this.isCreatePage && this.planId) {
             this.loadData();
-        } else {
-            this.actionFormGroup.patchValue({
-                "report": this.reports[0].id
-            });
         }
         this.loadNodes();
     }
@@ -102,6 +105,10 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('report');
     }
 
+    get year() {
+        return this.actionFormGroup.get('year');
+    }
+
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -116,7 +123,8 @@ export class CreateComponent implements OnInit {
                     this.actionFormGroup.setValue({
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
-                        "report": this.planDetail.report
+                        "report": this.planDetail.report,
+                        "year": this.planDetail.year
                     });
 
                 } else {
@@ -143,7 +151,8 @@ export class CreateComponent implements OnInit {
             try {
                 const reqObjectData = {
                     "name": data.name,
-                    "report": data.report
+                    "report": data.report,
+                    "year": data.year
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {
