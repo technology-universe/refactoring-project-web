@@ -356,6 +356,13 @@ export const Constant = {
     STAGE_CREATE: 'Stage',
     STAGE_UPDATE: 'Stage/{id}',
     STAGE_DELETE: "Stage/{id}",
-    STAGE_DETAIL: "Stage/{id}"
+    STAGE_DETAIL: "Stage/{id}",
+
+    // ITP_INDUSTRIALCLUSTERS
+    INDUSTRIALCLUSTERS_LIST: 'IndustrialClusters',
+    INDUSTRIALCLUSTERS_CREATE: 'IndustrialClusters',
+    INDUSTRIALCLUSTERS_UPDATE: 'IndustrialClusters/{id}',
+    INDUSTRIALCLUSTERS_DELETE: "IndustrialClusters/{id}",
+    INDUSTRIALCLUSTERS_DETAIL: "IndustrialClusters/{id}"
 
 }

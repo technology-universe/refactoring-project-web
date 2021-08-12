@@ -28,6 +28,7 @@ import { PopupExtendComponent } from './reused/popup-data/popup-extend/popup-ext
 import { ChangeTypeComponent } from './widgets/change-type/change-type.component';
 import { StageComponent } from './stage/stage.component';
 import { CreateComponent } from './stage/create/create.component';
+import { IndustrialClustersComponent } from './industrial-clusters/industrial-clusters.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +52,8 @@ import { CreateComponent } from './stage/create/create.component';
     PopupExtendComponent,
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
-    ChangeTypeComponent
+    ChangeTypeComponent,
+    IndustrialClustersComponent
   ],
   imports: [
     CommonModule,

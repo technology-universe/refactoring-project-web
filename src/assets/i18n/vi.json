@@ -736,7 +736,7 @@
     "editor-widget-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là xlsx.",
     "editor-widget-import_file_success": "Thêm mới dữ liệu từ tệp Excel thành công.",
 
-    "map-layer_changetype": "Chuyển sang quản lý dạng danh sách",
+    "map-layer_changetype": "Quản lý quy hoạch dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",
     "map-search_widget": "Công cụ tìm kiếm",
     "map-editor_widget": "Công cụ biên tập bản đồ",
@@ -1262,6 +1262,44 @@
     "zoning-management-stage-code-required": "Vui lòng nhập mã giai đoạn",
     "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
     "zoning-management-stage-from-date-required": "Vui lòng nhập ngày bắt đầu",
-    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc"
+    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc",
+
+    "zoning-management-ind-cluster-attached-file": "Đính kèm",
+    "zoning-management-ind-cluster-stage": "Giai đoạn",
+    "zoning-management-ind-cluster-number-of-new-industrial-clusters": "Số cụm CN mới",
+    "zoning-management-ind-cluster-accumulation-of-industrial-clusters": "Số CNN lũy kế",
+    "zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area": "Diện tích đất CNN lũy kế",
+    "zoning-management-ind-cluster-fill-rate": "Tỷ lệ lấp đầy",
+    "zoning-management-ind-cluster-priority-industry": "Ngành nghề ưu tiên",
+    "zoning-management-ind-cluster-maximum-area": "Diện tích tối đa",
+    "zoning-management-ind-cluster-maximum-area-after-expansion": "Số cụm CN mở rộng",
+    "zoning-management-ind-cluster-number-of-idustrial-clusters-expanded": "Số cụm CN chỉnh trang",
+    "zoning-management-ind-cluster-number-of-upgraded-industrial-clusters": "Chi phí giải phóng mặt bằng",
+    "zoning-management-ind-cluster-site-compensation-cost": "Chi phí đầu tư hạ tầng",
+    "zoning-management-ind-cluster-infrastructure-investment-costs": "Chi phí đầu tư hạ tầng ngoài CNN",
+    "zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster": "Chi phí đầu tư hạ tầng ngoài CNN",
+    "zoning-management-ind-cluster-upgraded-industrial-clusters-cost": "Chi phí chỉnh trang vùng sản xuất CN",
+
+	"zoning-management-ind-cluster-attached-file": "Vui lòng chọn tệp đính kèm",
+    "zoning-management-ind-cluster-stage-required": "Vui lòng chọn giai đoạn",
+    "zoning-management-ind-cluster-number-of-new-industrial-clusters-required": "Vui lòng nhập số cụm CN mới",
+    "zoning-management-ind-cluster-accumulation-of-industrial-clusters-required": "Vui lòng nhập số CNN lũy kế",
+    "zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area-required": "Vui lòng nhập diện tích đất CNN lũy kế",
+    "zoning-management-ind-cluster-fill-rate-required": "Vui lòng nhập tỷ lệ lấp đầy",
+    "zoning-management-ind-cluster-priority-industry-required": "Vui lòng chọn ngành nghề ưu tiên",
+    "zoning-management-ind-cluster-maximum-area-required": "Vui lòng nhập diện tích tối đa",
+    "zoning-management-ind-cluster-maximum-area-after-expansion-required": "Vui lòng nhập số cụm CN mở rộng",
+    "zoning-management-ind-cluster-number-of-idustrial-clusters-expanded-required": "Vui lòng nhập số cụm CN chỉnh trang",
+    "zoning-management-ind-cluster-number-of-upgraded-industrial-clusters-required": "Vui lòng nhập chi phí giải phóng mặt bằng",
+    "zoning-management-ind-cluster-site-compensation-cost-required": "Vui lòng nhập chi phí đầu tư hạ tầng",
+    "zoning-management-ind-cluster-infrastructure-investment-costs-required": "Vui lòng nhập chi phí đầu tư hạ tầng ngoài CNN",
+    "zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster-required": "Vui lòng nhập chi phí đầu tư hạ tầng ngoài CNN",
+    "zoning-management-ind-cluster-upgraded-industrial-clusters-cost-required": "Vui lòng nhập chi phí chỉnh trang vùng sản xuất CN",
+
+	"zoning-management-selectbox_stage": "--- Chọn giai đoạn ---"
+
+
+
+
 
 }

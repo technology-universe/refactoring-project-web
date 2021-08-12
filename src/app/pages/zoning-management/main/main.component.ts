@@ -12,14 +12,19 @@ import { SelectedLayers } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
+import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Polygon, Point } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
 import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
 import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
-// import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
+import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
+import { SearchWidgetConfig } from '../widgets/search-widget/search-widget.config';
+import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
+import { StageModel } from '../shared/models/stage.model';
+import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 
 @Component({
   selector: 'app-main',
@@ -36,6 +41,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(EditorWidgetComponent) _editorWidget;
   @ViewChild(PopupEditorComponent) _popupCreate;
   @ViewChild(ChangeTypeComponent) _changeType;
+  @ViewChild(IndustrialClustersComponent) _industrialCluster;
 
   @Input() data: any;
 
@@ -52,6 +58,7 @@ export class MainComponent implements AfterViewInit {
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
   isShowChangeType: boolean = false;
+  isShowIndustrialCluster: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -74,14 +81,44 @@ export class MainComponent implements AfterViewInit {
   //clickData: object = {};
   //clickLayerName: string = "";
 
+  //#region contanst stage
+  searchKey: string = "";
+  searchKeyForDownload: string = "";
+  selectboxTitle: string = "zoning-management-selectbox_stage";
+
+  selectedSearchSpatialType: string = "";
+  searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
+  allSpatialQueryResults: any = [];
+  allResultIds: string[] = [];
+  page: number = 1;
+  isSearchAttributes: boolean = true;
+
+  //listLayers: LayerListModel[] = [];
+  selectedStage: StageModel;
+  selectedLayerFields: LayerFieldsModel[];
+  showingResults: any = [];
+  allResults: any = [];
+
+  listStage: StageModel[] = [];
+
+
+
+  //#endregion
+
+  //#region constant industrialCluster
+  listIndustrialCluster: IndustrialClustersModel[] = [];
+  //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
-    private industrialClusterService: ITPIndustrialClusterService, private industrialParkService: ITPIndustrialParkService) {
+    private industrialClusterService: ITPIndustrialClusterService, private industrialParkService: ITPIndustrialParkService,
+    private stageService: StageService, private industrialClustersService: IndustrialClustersService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
   ngOnInit(): void {
+    this.loadDataStage();
+    // this.loadDataIndustrialClusters();
   }
 
   ngAfterViewInit(): void {
@@ -114,6 +151,8 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     })
+
+    this.loadDataStage();
 
   }
 
@@ -204,6 +243,12 @@ export class MainComponent implements AfterViewInit {
         this._searchWidget.close();
         this._editorWidget.close();
         break;
+      case "industrial-cluster":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        break;
+
       default:
         break;
     }
@@ -241,13 +286,13 @@ export class MainComponent implements AfterViewInit {
     this.isShowLayerList = false;
   }
 
-  toggleLayer($event) {
+  toggleLayer($event, expression?) {
     let type = $event.type;
     let isVisible = $event.checked;
     if (type == "single") {
       let data = $event.data[0];
       if (isVisible) {
-        this.setVisibleLayer(data);
+        this.setVisibleLayer(data, expression);
       } else {
         this.removeVisibleLayer(data)
       }
@@ -262,8 +307,8 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  setVisibleLayer(data: LayerListModel) {
-    let layer = this.mapService.initFeatureLayer(data.layerUrl);
+  setVisibleLayer(data: LayerListModel, expression?) {
+    let layer = this.mapService.initFeatureLayer(data.layerUrl, expression);
     if (!this.checkLayerVisible(data)) {
       this._map.add(layer);
       this.selectedFeatureLayer.push({
@@ -433,7 +478,7 @@ export class MainComponent implements AfterViewInit {
 
   addFeature_old(data: object) {
     this.mapService.resetDraw();
-    let obj = {};obj['shape'] = {
+    let obj = {}; obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
       coordinates: this.addingFeatureData
     }
@@ -672,7 +717,6 @@ export class MainComponent implements AfterViewInit {
     });
   }
 
-
   //#region change type
   openZoningForm() {
     if (!this.isShowChangeType) {
@@ -684,9 +728,134 @@ export class MainComponent implements AfterViewInit {
   }
 
   closeZonningForm() {
-    this.isShowLayerList = false;
+    this.isShowChangeType = false;
+  }
+  //#endregion
+
+  //#region industrial cluster
+  openIndustrialCluster() {
+    if (!this.isShowIndustrialCluster) {
+      this._industrialCluster.open();
+      this.isShowIndustrialCluster = !this.isShowIndustrialCluster;
+      this.closeOtherWidgets("industrial-cluster");
+    }
+    else this._industrialCluster.close();
   }
 
+  closeIndustrialCluster() {
+    this.isShowIndustrialCluster = false;
+  }
+  //#endregion
+
+  //#region stage 1111
+  loadDataStage() {
+    try {
+      this.stageService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listStage = result.data
+          // console.log({ listStage: this.listStage });
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  onSelectStage(typeOfSearch, $event) {
+    if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
+    else this.isSearchAttributes = false;
+
+    // this.clearAttributesSearch()
+    //this.clearSpatialSearch();
+    this.page = 1;
+    this.selectedStage = $event.data as StageModel;
+    //this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
+    //this.pubSubService.onSelectLayerPub(this.selectedLayer);
+    //console.log({ selectedStage: this.selectedStage });
+    console.log({ selectedFeatureLayer: this.selectedFeatureLayer })
+    //console.log({getSelectedLayers: this._layerlist.getSelectedLayers()});
+
+    this.getPlanningLayerByStage(this.selectedStage);
+
+    // if (this.selectedFeatureLayer.length > 0) {
+    //   for (let item of this.selectedFeatureLayer) {
+    //     const objSelectFeature = {
+    //       type: "single",
+    //       data: [item],
+    //       checked: true// isVisible
+    //     }
+    //     this.toggleLayer(objSelectFeature);
+    //   }
+    // }
+
+
+  }
+
+  getPlanningLayerByStage(stage: StageModel) {
+    if (this.selectedFeatureLayer.length > 0) {
+      for (let layer of this._layerlist.getSelectedLayers()) {
+        switch (layer.code) {
+          case "ITPIndustrialCluster":
+            this.loadDataIndustrialClusters(stage, layer);
+            break;
+
+          default:
+            break;
+        }
+      }
+    }
+  }
+
+  clearAttributesSearch() {
+    this.searchKey = "";
+    this.searchKeyForDownload = "";
+    this.showingResults = [];
+    this.allResults = [];
+  }
+
+  clearSpatialSearch() {
+    this.selectedSearchSpatialType = "";
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+  }
+  //#endregion
+
+  //#region IndustrialClusters
+  loadDataIndustrialClusters(stage?: StageModel, layer?, ) {
+    try {
+      this.industrialClusterService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (stage) {
+            this.listIndustrialCluster = result.data.filter(item => item.stageCode === stage.code)
+          }
+          else this.listIndustrialCluster = result.data;
+
+          const objSelectFeature = {
+            type: "single",
+            data: [layer],
+            checked: true
+          }
+          this.removeVisibleLayer(objSelectFeature.data[0]);
+          this.toggleLayer(objSelectFeature, 'IndustrialClustersCode = ' + this.listIndustrialCluster[0].code);
+
+          console.log({ listIndustrialCluster: this.listIndustrialCluster });
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   //#endregion
 
 
