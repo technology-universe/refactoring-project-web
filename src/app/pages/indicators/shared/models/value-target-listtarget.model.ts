@@ -11,9 +11,12 @@ export class ValueTargetListTargetModel {
     valueTargetId: string
     timeId: string
     timeName: string
-    startDate: string
-    endDate: string
+    //startDate: string
+    //endDate: string
 
     amount: string
     value: string
+    compare1: string
+    compare2: string
+    compare3: string
 }

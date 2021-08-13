@@ -52,8 +52,20 @@
                                     <ng-template pTemplate="header">
                                         <tr>
                                             <th>{{'indicator-target-name' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-amount' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-value' | translate}}</th>
+                                            <ng-container *ngIf="planDetail && planDetail.report == '1'">
+                                                <th>{{'indicator-valuetarget-value' | translate}}</th>
+                                                <th>{{'indicator-valuetarget-compare1' | translate}}</th>
+                                                <th>{{'indicator-valuetarget-compare2' | translate}}</th>
+                                                <th>{{'indicator-valuetarget-compare3' | translate}}</th>
+                                            </ng-container>
+                                            <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                                <th>{{'indicator-valuetarget-amount' | translate}}</th>
+                                                <th>{{'indicator-valuetarget-value' | translate}}</th>
+                                            </ng-container>
+                                            <ng-container *ngIf="planDetail && planDetail.report == '3'">
+                                                <th>{{'indicator-valuetarget-amount' | translate}}</th>
+                                                <th>{{'indicator-valuetarget-value' | translate}}</th>
+                                            </ng-container>
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -62,8 +74,20 @@
                                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                 {{rowData.name}}
                                             </td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)" [value]="rowData.amount"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
+                                            <ng-container *ngIf="planDetail && planDetail.report == '1'">
+                                                <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
+                                                <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare1' | translate}}" [value]="rowData.compare1"></td>
+                                                <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare2' | translate}}" [value]="rowData.compare2"></td>
+                                                <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare3' | translate}}" [value]="rowData.compare3"></td>
+                                            </ng-container>
+                                            <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                                <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)" [value]="rowData.amount"></td>
+                                                <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
+                                            </ng-container>
+                                            <ng-container *ngIf="planDetail && planDetail.report == '3'">
+                                                <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)" [value]="rowData.amount"></td>
+                                                <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
+                                            </ng-container>
                                         </tr>
                                     </ng-template>
                                 </p-treeTable>

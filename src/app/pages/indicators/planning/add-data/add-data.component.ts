@@ -88,6 +88,9 @@ export class AddDataComponent implements OnInit {
         this.valueTargetListTargets.forEach(node => {
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
             this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
+            this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
+            this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
+            this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(node.compare3));
         });
     }
 
@@ -162,7 +165,10 @@ export class AddDataComponent implements OnInit {
                 description: jsonNode.description,
 
                 amount: jsonNode.amount,
-                value: jsonNode.value
+                value: jsonNode.value,
+                compare1: jsonNode.compare1,
+                compare2: jsonNode.compare2,
+                compare3: jsonNode.compare3
             }
         }
         return newNode;
@@ -200,21 +206,6 @@ export class AddDataComponent implements OnInit {
         }
         this.loading = false;
     }
-    loadNodes_addChildren(node: TreeNode, target: ValueTargetListTargetModel){
-        if(node.data.id == target.parentId){
-            if(node.children == undefined){
-                node.children = [];
-            }
-            let treeNode: TreeNode = this.json2TreeNode(target);
-            treeNode.expanded = true;
-            node.children.push(treeNode);
-        } else if(node.children != undefined){
-            node.children.forEach(chilNode => {
-                this.loadNodes_addChildren(chilNode, target);
-            })
-        }
-    }
-
 
     back() {
         this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
@@ -234,15 +225,21 @@ export class AddDataComponent implements OnInit {
         this.valueTargetListTargets.forEach(valueTarget => {
             let amount = form["valueTarget-amount-" + valueTarget.id];
             let value = form["valueTarget-value-" + valueTarget.id];
+            let compare1 = form["valueTarget-compare1-" + valueTarget.id];
+            let compare2 = form["valueTarget-compare2-" + valueTarget.id];
+            let compare3 = form["valueTarget-compare3-" + valueTarget.id];
 
-            if(amount && value){
+            if(amount || value || compare1 || compare2 || compare3){
                 const reqObjectData = {
                     "planId": this.planDetail.id,
                     "targetId": valueTarget.id,
                     "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
 
                     "amount": amount,
-                    "value": value
+                    "value": value,
+                    "compare1": compare1,
+                    "compare2": compare2,
+                    "compare3": compare3,
                 }
                 
                 this.valueTargetService.create(reqObjectData).subscribe(rs => {
@@ -262,20 +259,13 @@ export class AddDataComponent implements OnInit {
 
     }
 
-
-    delete(id: string) {
-
-    }
+    delete(id: string) { }
+    
     edit(id: string) { }
 
+    onNodeExpand(event) { }
 
-    onNodeExpand(event) {
-
-    }
-
-    onPageChange() {
-
-    }
+    onPageChange() { }
 
 
 }

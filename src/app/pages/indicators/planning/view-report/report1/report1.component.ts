@@ -60,18 +60,13 @@ export class Report1Component implements OnInit {
 
   exportExcel(){  
     try {
-      /* this.valueTargetService.exportTargetListToExcel(this.planId, this.timeId).subscribe(rs => {
-        Basic.exportExcel(rs, "ValueTargetListTarget");
-      }) */
-
       this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
         Basic.exportExcel(rs, "ValueTargetListTarget");
       })
 
     } catch (error) {
       this.toast.error(error.statusText);
-    } 
-
+    }
   }
 
 }

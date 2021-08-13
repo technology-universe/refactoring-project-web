@@ -1274,6 +1274,9 @@
     "indicator-valuetarget-value": "Giá trị",
     "indicator-valuetarget-confirmdelete_title": "Chắc chắn xóa dữ liệu chỉ tiêu?",
     "indicator-valuetarget-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "indicator-valuetarget-compare1": "So với tháng trước của năm báo cáo",
+    "indicator-valuetarget-compare2": "So với tháng cùng kỳ năm trước",
+    "indicator-valuetarget-compare3": "Lỹ kế so với lỹ kế cùng kỳ năm trước",
 
     "zoning-management-stage-code": "Mã giai đoạn",
     "zoning-management-stage-stage": "Giai đoạn",

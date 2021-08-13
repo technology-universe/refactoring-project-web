@@ -59,10 +59,13 @@
                         <tr class="MainTable_Header">
                             <td rowspan="2">TT</td>
                             <td rowspan="2">Chỉ tiêu</td>
-                            <td [attr.colspan]="data.length">Các tháng năm 2020 so với tháng bình quân năm gốc 2010</td> 
-                            <td rowspan="2">Tháng 8 so với tháng 7 của năm báo cáo</td> 
+                            <td [attr.colspan]="data.length">Các tháng năm 2020 so với tháng bình quân năm gốc 2010</td>                          
+                            <!-- <td rowspan="2">Tháng 8 so với tháng 7 của năm báo cáo</td> 
                             <td rowspan="2">Tháng 8 so với tháng cùng kỳ năm trước</td> 
-                            <td rowspan="2">Lũy kế đến tháng 8 so với lũy kế cùng kỳ năm trước</td> 
+                            <td rowspan="2">Lũy kế đến tháng 8 so với lũy kế cùng kỳ năm trước</td>  -->
+                            <td rowspan="2">{{"indicator-valuetarget-compare1" | translate}}</td>
+                            <td rowspan="2">{{"indicator-valuetarget-compare2" | translate}}</td>
+                            <td rowspan="2">{{"indicator-valuetarget-compare3" | translate}}</td>   
                         </tr>
                         <tr class="MainTable_Header">
                             <td *ngFor="let time of times">
@@ -77,18 +80,16 @@
                             </td>
                         </tr>
                         <ng-container *ngFor="let vl of data[0]; let i = index">
-                            <tr>
+                            <tr class="MainTable_Row">
                                 <td></td>
                                 <td *ngIf="vl.parentId">{{vl.name}}</td>
                                 <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
                                 <ng-container *ngFor="let vlArr of data; let j = index">
-                                    <td>
-                                        {{ (data[j])[i].value }}
-                                    </td>
+                                    <td>{{ (data[j])[i].value }}</td>
                                 </ng-container>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{ (data[data.length - 1])[i].compare1 }}</td>
+                                <td>{{ (data[data.length - 1])[i].compare2 }}</td>
+                                <td>{{ (data[data.length - 1])[i].compare3 }}</td>
                             </tr>
                         </ng-container>
                     </table>

@@ -15,6 +15,7 @@ import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
+import { TimeService } from '../../shared/services/time.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
 import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
@@ -55,6 +56,8 @@ export class CreateComponent implements OnInit {
         , public reportService: ReportService
         , public targetService: TargetService
         , public planTargetService: PlanTargetService
+        , public timeService: TimeService
+
         , public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -75,12 +78,8 @@ export class CreateComponent implements OnInit {
 
     ngOnInit(): void {
         this.reports = this.reportService.getList();
-        let formYear = 2020;
-        let toYear = (new Date()).getFullYear() + 1;
-        for(let i = formYear ; i <= toYear ; ++i){
-            this.years.push(i.toString());
-        }
-
+        this.years = this.timeService.getYear();
+        
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
@@ -152,7 +151,7 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "name": data.name,
                     "report": data.report,
-                    "year": data.year
+                    "year": data.year.toString()
                 }
 
                 this.service.create(reqObjectData).subscribe(rs => {

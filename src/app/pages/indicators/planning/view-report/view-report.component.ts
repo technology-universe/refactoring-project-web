@@ -3,6 +3,7 @@ import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
+import { Basic } from '@core/lib/basic';
 
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
@@ -106,7 +107,14 @@ export class ViewReportComponent implements OnInit {
   }
 
   exportExcel(){
+    try {
+      this.valueTargetService.exportReportFull(this.planId).subscribe(rs => {
+        Basic.exportExcel(rs, "ValueTargetListTarget");
+      })
 
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   back() {

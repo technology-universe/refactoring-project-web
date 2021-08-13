@@ -355,6 +355,7 @@ export const Constant = {
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLAN_SEARCH_BYYEAR: "IndicatorPlan/GetListByYear?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}",
     INDICATOR_PLAN_CREATE: 'IndicatorPlan',
     INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
@@ -385,6 +386,7 @@ export const Constant = {
     INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
     INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}",
 
     // ITP_STAGE
     STAGE_LIST: 'Stage',
