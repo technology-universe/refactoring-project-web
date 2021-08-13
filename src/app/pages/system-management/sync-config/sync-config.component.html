@@ -36,6 +36,15 @@
                                 <app-sync-job></app-sync-job>
                             </ng-template>
                         </ngb-tab>
+                        <ngb-tab id="log">
+                            <ng-template ngbTabTitle>
+                                {{"sidebar-menu-system_management_log" | translate}}
+                                <i class="mdi mdi-history text-info ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <app-sync-log></app-sync-log>
+                            </ng-template>
+                        </ngb-tab>
                     </ngb-tabset>
                 </div>
 

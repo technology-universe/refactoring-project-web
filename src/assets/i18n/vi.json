@@ -1262,6 +1262,10 @@
     "zoning-management-stage-code-required": "Vui lòng nhập mã giai đoạn",
     "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
     "zoning-management-stage-from-date-required": "Vui lòng nhập ngày bắt đầu",
-    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc"
+    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc",
 
+    "sync-config-log-objClass": "Lớp đối tượng",
+    "sync-config-log-action": "Thao tác",
+    "sync-config-log-result": "Kết quả",
+    "sync-config-log-created-at": "Thời gian tạo"
 }

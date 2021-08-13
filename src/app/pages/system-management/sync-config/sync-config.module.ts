@@ -10,9 +10,10 @@ import { TaskDetailComponent } from './tab/sync-task/task-detail/task-detail.com
 import { TaskCreateComponent } from './tab/sync-task/task-create/task-create.component';
 import { JobCreateComponent } from './tab/sync-job/job-create/job-create.component';
 import { JobDetailComponent } from './tab/sync-job/job-detail/job-detail.component';
+import { SyncLogComponent } from './tab/sync-log/sync-log/sync-log.component';
 
 @NgModule({
-  declarations: [SyncConfigComponent, SyncJobComponent, SyncTaskComponent, TaskDetailComponent, TaskCreateComponent, JobCreateComponent, JobDetailComponent],
+  declarations: [SyncConfigComponent, SyncJobComponent, SyncTaskComponent, TaskDetailComponent, TaskCreateComponent, JobCreateComponent, JobDetailComponent, SyncLogComponent],
   imports: [
     CommonModule,
     SyncConfigRoutingModule,
