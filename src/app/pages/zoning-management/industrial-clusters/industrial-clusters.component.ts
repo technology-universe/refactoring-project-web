@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProdEqptPetrolService } from '@app/pages/category/shared/services/prod-eqpt-petrol.service';
 import { ProdEqptPetrolModel } from '@app/pages/category/shared/models/pro-eqpt-petrol.model';
@@ -10,6 +10,9 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
+import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
+import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+import { BooleanLiteral } from 'typescript';
 
 @Component({
   selector: 'industrial-clusters',
@@ -23,9 +26,11 @@ export class IndustrialClustersComponent implements OnInit {
       **popup giao diện quản lý dạng danh sách cho phân hệ quy hoạch*****
       ********************************/
 
+  @Input() checkLoad: BooleanLiteral;
   @Output() onClose = new EventEmitter<object>();
 
   allProdEqptPetrol: ProdEqptPetrolModel[] = [];
+  listIndustrialClusters: IndustrialClustersModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -35,7 +40,7 @@ export class IndustrialClustersComponent implements OnInit {
   sortOrder: string = 'asc';
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
-  isHiddenChangeType: boolean = true;
+  isHidden: boolean = true;
 
   //#region target attribute
   actionFormGroup: FormGroup;
@@ -48,11 +53,15 @@ export class IndustrialClustersComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  //select
+  //industrialDetail: 
+
   constructor(private router: Router, private prodEqptPetrolService: ProdEqptPetrolService, public toast: ToastrService,
-    private routerService: Router, public translate: TranslateService, public service: StageService) { }
+    private routerService: Router, public translate: TranslateService, public stageService: StageService,
+    private industrialClustersService: IndustrialClustersService) { }
 
   ngOnInit(): void {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    //this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       //code: new FormControl('', [Validators.required]),
@@ -84,17 +93,32 @@ export class IndustrialClustersComponent implements OnInit {
   }
 
   searchData(sortBy: string, sortOrder: string, searchKey: string) {
+    // try {
+    //   this.prodEqptPetrolService.search(sortBy, sortOrder, searchKey).subscribe(rs => {
+    //     let result = rs as ApiReturnModel;
+    //     if (result.code == 0) {
+    //       this.allProdEqptPetrol = result.data;
+    //     } else {
+    //       this.toast.error(result.message);
+    //     }
+    //   }, error => {
+    //     this.toast.error(error.statusText);
+    //   })
+    // } catch (error) {
+    //   this.toast.error(error.statusText);
+    // }
     try {
-      this.prodEqptPetrolService.search(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.industrialClustersService.getList().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.allProdEqptPetrol = result.data;
+          this.listIndustrialClusters = result.data;
+          console.log({ listIndustrialClusters: this.listIndustrialClusters });
         } else {
           this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
-      })
+      });
     } catch (error) {
       this.toast.error(error.statusText);
     }
@@ -121,6 +145,10 @@ export class IndustrialClustersComponent implements OnInit {
     this.deleteModal.open(id);
   }
 
+  select(id: string) {
+
+  }
+
   submit($event) {
     try {
       this.prodEqptPetrolService.delete($event).subscribe(rs => {
@@ -143,12 +171,13 @@ export class IndustrialClustersComponent implements OnInit {
 
   //#region event emitter
   open() {
-    this.isHiddenChangeType = false;
+    this.isHidden = false;
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     console.log('open')
   }
 
   close() {
-    this.isHiddenChangeType = true;
+    this.isHidden = true;
     this.onClose.emit();
   }
   //#endregion
@@ -192,7 +221,7 @@ export class IndustrialClustersComponent implements OnInit {
           "toDate": data.toDate,
         }
         console.log(reqObjectData)
-        this.service.create(reqObjectData).subscribe(rs => {
+        this.stageService.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           console.log(result)
           if (result.code == 0) {
@@ -211,7 +240,7 @@ export class IndustrialClustersComponent implements OnInit {
     } else {
       // Cập nhật
       try {
-        this.service.update(data).subscribe(rs => {
+        this.stageService.update(data).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));

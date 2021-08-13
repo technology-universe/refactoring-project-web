@@ -21,7 +21,7 @@ export class IndustrialClustersService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.INDUSTRIALCLUSTERS_LIST)
+        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST)
         return this.http.get(url, { headers: headers });
     }
 
@@ -31,7 +31,7 @@ export class IndustrialClustersService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl + Constant.INDUSTRIALCLUSTERS_CREATE;
+          const url = this.apiUrl + Constant.ITP_INDUSTRIAL_CLUSTER_CREATE;
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -41,7 +41,7 @@ export class IndustrialClustersService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.INDUSTRIALCLUSTERS_UPDATE).replace('{id}', data.id);
+          const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -51,7 +51,7 @@ export class IndustrialClustersService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.INDUSTRIALCLUSTERS_DELETE).replace('{id}', id)
+        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -61,7 +61,7 @@ export class IndustrialClustersService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.INDUSTRIALCLUSTERS_DETAIL).replace('{id}', id);
+        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 

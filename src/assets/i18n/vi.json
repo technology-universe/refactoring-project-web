@@ -1263,7 +1263,7 @@
     "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
     "zoning-management-stage-from-date-required": "Vui lòng nhập ngày bắt đầu",
     "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc",
-
+	
     "zoning-management-ind-cluster-attached-file": "Đính kèm",
     "zoning-management-ind-cluster-stage": "Giai đoạn",
     "zoning-management-ind-cluster-number-of-new-industrial-clusters": "Số cụm CN mới",
@@ -1296,10 +1296,9 @@
     "zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster-required": "Vui lòng nhập chi phí đầu tư hạ tầng ngoài CNN",
     "zoning-management-ind-cluster-upgraded-industrial-clusters-cost-required": "Vui lòng nhập chi phí chỉnh trang vùng sản xuất CN",
 
-	"zoning-management-selectbox_stage": "--- Chọn giai đoạn ---"
+	"zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
 
-
-
+	"zoning-management-industrial-cluster": "Quy hoạch cụm công nghiệp"
 
 
 }

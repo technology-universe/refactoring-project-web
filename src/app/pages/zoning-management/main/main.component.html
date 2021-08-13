@@ -7,7 +7,7 @@
         <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <change-type (onClose)="closeZonningForm()" ></change-type>
-        <industrial-clusters (onClose)="closeIndustrialCluster()"></industrial-clusters>
+        <industrial-clusters [checkLoad]="checkLoadIndustrialCluster" (onClose)="closeIndustrialCluster()"></industrial-clusters>
 
         <div class="group-btn">
             <div class="btn-group me-2" role="group" aria-label="First group">
@@ -16,7 +16,7 @@
             <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
                 <i class="mdi mdi-layers mdi-18px"></i>
             </button>
-            <button class="btn btn-action" (click)="openIndustrialCluster()" title="{{'map-layer_changetype' | translate}}">
+            <button class="btn btn-action" (click)="openZoningForm()" title="{{'map-layer_changetype' | translate}}">
                 <i class="mdi mdi-format-list-bulleted mdi-18px"></i>
             </button>
             <button class="btn btn-action" (click)="openSearchWidget()" title="{{'map-search_widget' | translate}}">

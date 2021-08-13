@@ -16,7 +16,7 @@ import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } 
 import { Polygon, Point } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
-import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
+//import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
 import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
 import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
@@ -107,11 +107,11 @@ export class MainComponent implements AfterViewInit {
 
   //#region constant industrialCluster
   listIndustrialCluster: IndustrialClustersModel[] = [];
+  checkLoadIndustrialCluster: boolean = false;
   //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
-    private industrialClusterService: ITPIndustrialClusterService, private industrialParkService: ITPIndustrialParkService,
     private stageService: StageService, private industrialClustersService: IndustrialClustersService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
@@ -583,7 +583,7 @@ export class MainComponent implements AfterViewInit {
         }
       }
 
-      this.industrialClusterService.create(reqObjectData).subscribe(rs => {
+      this.industrialClustersService.create(reqObjectData).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("create-success"));
@@ -719,12 +719,27 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
-    if (!this.isShowChangeType) {
-      this._changeType.open();
-      this.isShowChangeType = !this.isShowChangeType;
-      this.closeOtherWidgets("changetype");
+    // if (!this.isShowChangeType) {
+    //   this._changeType.open();
+    //   this.isShowChangeType = !this.isShowChangeType;
+    //   this.closeOtherWidgets("changetype");
+    // }
+    // else this._changeType.close();
+
+    if (this.selectedFeatureLayer.length > 0) {
+      switch (this.selectedFeatureLayer[0].code) {
+        case "ITPIndustrialCluster":
+          this.openIndustrialCluster();
+          this.checkLoadIndustrialCluster = true;
+          break;
+
+        default:
+          break;
+      }
     }
-    else this._changeType.close();
+
+
+    ///1111
   }
 
   closeZonningForm() {
@@ -747,7 +762,7 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
-  //#region stage 1111
+  //#region stage
   loadDataStage() {
     try {
       this.stageService.getList().subscribe(rs => {
@@ -829,7 +844,7 @@ export class MainComponent implements AfterViewInit {
   //#region IndustrialClusters
   loadDataIndustrialClusters(stage?: StageModel, layer?, ) {
     try {
-      this.industrialClusterService.getList().subscribe(rs => {
+      this.industrialClustersService.getList().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (stage) {
