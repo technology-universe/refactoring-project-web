@@ -10,6 +10,7 @@ import { ProdEqptGasModel } from '../models/pro-eqpt-gas.model';
 })
 export class ProdEqptGasService {
     apiUrl = environment.MAIN_API_URL;
+
     token: string
 
     constructor(private http: HttpClient) {

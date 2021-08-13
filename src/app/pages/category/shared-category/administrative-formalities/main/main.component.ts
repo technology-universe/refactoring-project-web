@@ -35,7 +35,7 @@ export class MainComponent implements OnInit {
 
     changeTab($event) {
         this.active = $event.nextId;
-        this.location.replaceState("category/shared/11");
+        this.location.replaceState("category/shared/11/" + this.active);
     }
 
     

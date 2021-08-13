@@ -41,6 +41,7 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
             show: new FormControl('1', [Validators.required])
         });
@@ -54,6 +55,9 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('id');
     }
 
+    get code(){
+        return this.actionFormGroup.get('code');
+    }
     get name() {
         return this.actionFormGroup.get('name');
     }
@@ -81,6 +85,7 @@ export class CreateComponent implements OnInit {
 
                     this.actionFormGroup.setValue({
                         "id": this.prodEqptGasDetail.id,
+                        "code": this.prodEqptGasDetail.code,
                         "name": this.prodEqptGasDetail.name,
                         "show": this.prodEqptGasDetail.show
                     });
@@ -108,6 +113,7 @@ export class CreateComponent implements OnInit {
             // Tạo mới
             try {
                 const reqObjectData = {
+                    "code": data.code,
                     "name": data.name,
                     "show": data.show
                 }
