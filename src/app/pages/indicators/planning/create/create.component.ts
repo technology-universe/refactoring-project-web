@@ -257,12 +257,13 @@ export class CreateComponent implements OnInit {
                 if (result.code == 0) {
                     let targets: TargetModel[] = result.data;
 
+                    this.treeService = new TreeService();
+                    this.treeService.expandAll = true;
                     targets.forEach(x => {
                         let treeNode = this.json2TreeNode(x);
                         let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
                         this.treeService.nodeArray.push(treeNodeItem);
                     });
-
                     this.treeService.buildTree();
 
                     // Load dữ liệu Plan Target
@@ -333,6 +334,7 @@ export class CreateComponent implements OnInit {
     openModal() {
         this.modalComponent.isCreatePage = true;
         this.modalComponent.loadNodes();
+        this.modalComponent.loadUnit();
         this.modalComponent.open();
 
         this.modalComponent.passEntry.subscribe(() => {
@@ -350,6 +352,7 @@ export class CreateComponent implements OnInit {
         
         this.modalComponent.loadData();
         this.modalComponent.loadNodes();
+        this.modalComponent.loadUnit();
 
         this.modalComponent.open();
 
@@ -359,8 +362,8 @@ export class CreateComponent implements OnInit {
     }
 
     targetDelete(id: string) {
-        this.title = "indicator-plan-confirmdelete_title";
-        this.subTitle = "indicator-plan-confirmdelete_subtitle";
+        this.title = "indicator-target-confirmdelete_title";
+        this.subTitle = "indicator-target-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }

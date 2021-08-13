@@ -7,14 +7,16 @@ import { TreeNodeItem } from './tree-node-item';
 })
 export class TreeService {
 
-  nodeArray: TreeNodeItem[] = [];
-  treeNodes: TreeNode[] = [];
-  selectedNode: TreeNode[] = [];
+  nodeArray: TreeNodeItem[];
+  treeNodes: TreeNode[];
+  selectedNode: TreeNode[];
 
   expandAll: boolean = false;
 
   constructor() {
-    //this.buildTree();
+    this.treeNodes = [];
+    this.nodeArray = [];
+    this.selectedNode = [];
   }
 
   buildTree() {

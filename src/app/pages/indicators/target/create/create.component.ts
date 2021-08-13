@@ -6,12 +6,14 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 
-import { TargetModel } from '../../shared/models/target.model';
-import { TargetService } from '../../shared/services/target.service';
-
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+
+import { TargetModel } from '../../shared/models/target.model';
+import { TargetService } from '../../shared/services/target.service';
+import { UnitModel } from '../../../category/shared/models/unit.model';
+import { UnitService } from '../../../category/shared/services/unit.service';
 
 @Component({
     selector: 'app-create',
@@ -36,7 +38,12 @@ export class CreateComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    constructor(public service: TargetService, public toast: ToastrService
+    units: UnitModel[] = [];
+
+    constructor(public service: TargetService
+        , private unitService: UnitService
+
+        , public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -59,6 +66,7 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
             description: new FormControl(''),
+            unitId: new FormControl('', [Validators.required]),
             show: new FormControl('1', [Validators.required]),
             parentId: new FormControl(''),
             parentText: new FormControl('')
@@ -67,7 +75,7 @@ export class CreateComponent implements OnInit {
         if (!this.isCreatePage && this.targetId) {
             this.loadData();
         }
-
+        this.loadUnit();
         this.loadNodes();
     }
 
@@ -83,17 +91,21 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('description');
     }
 
+    get unitId() {
+        return this.actionFormGroup.get('unitId');
+    }
+
     get show() {
         return this.actionFormGroup.get('show');
     }
 
     get parentId() {
         return this.actionFormGroup.get('parentId');
-      }
-    
-      get parentText() {
+    }
+
+    get parentText() {
         return this.actionFormGroup.get('parentText');
-      }
+    }
 
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
@@ -105,6 +117,23 @@ export class CreateComponent implements OnInit {
         else this.isCreatePage = false;
     }
 
+    loadUnit() {
+        try {
+            this.unitService.getList().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.units = result.data;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
     loadData() {
         try {
             this.service.getDetail(this.targetId).subscribe(rs => {
@@ -114,8 +143,9 @@ export class CreateComponent implements OnInit {
 
                     this.actionFormGroup.setValue({
                         "id": this.targetDetail.id,
-                        "description": this.targetDetail.description,
                         "name": this.targetDetail.name,
+                        "description": this.targetDetail.description,
+                        "unitId": this.targetDetail.unitId,
                         "parentId": this.targetDetail.parentId,
                         "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
                         "show": this.targetDetail.show
@@ -145,9 +175,10 @@ export class CreateComponent implements OnInit {
         if (data.id.toString() === '') {
             // Tạo mới
             try {
-                const reqObjectData = {
-                    "description": data.description,
+                const reqObjectData = { 
                     "name": data.name,
+                    "description": data.description,
+                    "unitId": data.unitId,
                     "parentId": data.parentId,
                     "show": data.show
                 }

@@ -12,7 +12,8 @@ import { TreeNode } from 'primeng/api';
 
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
-
+import { UnitModel } from '../../../category/shared/models/unit.model';
+import { UnitService } from '../../../category/shared/services/unit.service';
 
 
 @Component({
@@ -41,9 +42,14 @@ export class TargetCreateModalComponent implements OnInit {
   page: number = 1;
   pageSize: number = 10;
 
+  units: UnitModel[] = [];
+
   @Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-  constructor(private modalService: NgbModal, public toast: ToastrService
+  constructor(private modalService: NgbModal
+    , private unitService: UnitService
+    
+    , public toast: ToastrService
     , public service: TargetService
     , public translate: TranslateService) { }
 
@@ -51,6 +57,7 @@ export class TargetCreateModalComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
+      unitId: new FormControl('', [Validators.required]),
       description: new FormControl(''),
       show: new FormControl('1', [Validators.required]),
       parentId: new FormControl(''),
@@ -89,6 +96,10 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.get('description');
   }
 
+  get unitId() {
+    return this.actionFormGroup.get('unitId');
+  }
+
   get show() {
     return this.actionFormGroup.get('show');
   }
@@ -105,6 +116,23 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.controls;
   }
 
+  loadUnit() {
+    try {
+        this.unitService.getList().subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.units = result.data;
+            } else {
+                this.toast.error(result.message);
+            }
+        }, error => {
+            this.toast.error(error.statusText);
+        })
+    } catch (error) {
+        this.toast.error(error.statusText);
+    }
+}
+
   loadData() {
     try {
       this.service.getDetail(this.targetId).subscribe(rs => {
@@ -114,8 +142,9 @@ export class TargetCreateModalComponent implements OnInit {
 
           this.actionFormGroup.setValue({
             "id": this.targetDetail.id,
-            "description": this.targetDetail.description,
             "name": this.targetDetail.name,
+            "description": this.targetDetail.description,
+            "unitId": this.targetDetail.unitId,
             "parentId": this.targetDetail.parentId,
             "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
             "show": this.targetDetail.show
@@ -144,8 +173,9 @@ export class TargetCreateModalComponent implements OnInit {
       // Tạo mới
       try {
         const reqObjectData = {
-          "description": data.description,
           "name": data.name,
+          "description": data.description,
+          "unitId": data.unitId,
           "parentId": data.parentId,
           "show": data.show
         }

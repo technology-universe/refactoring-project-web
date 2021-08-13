@@ -43,6 +43,15 @@
                         </div>
 
                         <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-unit-name' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="custom-select" formControlName="unitId">
+                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
                             <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
                             <div class="col-lg-8 col-md-7 showhide-control">
                                 <label><input type="radio" value="1" formControlName="show"> {{'show' | translate}}</label>
