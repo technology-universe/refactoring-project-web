@@ -10,6 +10,7 @@ import { ProdEqptWineModel } from '../models/pro-eqpt-wine.model';
 })
 export class ProdEqptWineService {
     apiUrl = environment.MAIN_API_URL;
+
     token: string
 
     constructor(private http: HttpClient) {

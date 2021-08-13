@@ -65,8 +65,8 @@ export class CategoryComponent implements OnInit {
       case "/category/shared/4": this.categoryTitle = "category-gender_category_title"; break;
       case "/category/shared/5": this.categoryTitle = "category-nationality_category_title"; break;
       case "/category/shared/6": this.categoryTitle = "category-state-agency_category_title"; break;
-      case "/category/shared/7": this.categoryTitle = ""; break;
-      case "/category/shared/8": this.categoryTitle = ""; break;
+      case "/category/shared/7": this.categoryTitle = "category-department_category_title"; break;
+      case "/category/shared/8": this.categoryTitle = "category-position_category_title"; break;
       case "/category/shared/9": this.categoryTitle = ""; break;
       case "/category/shared/10": this.categoryTitle = "category-file-status_category_title"; break;
       case "/category/shared/11": this.categoryTitle = "category-admstrproced_category_title"; break;
@@ -93,6 +93,7 @@ export class CategoryComponent implements OnInit {
       case "/category/industry-and-trade/17": this.categoryTitle = "category-prod-eqpt-it-title"; break;
       case "/category/industry-and-trade/18": this.categoryTitle = "category-fresh-food-title"; break;
       case "/category/industry-and-trade/19": this.categoryTitle = "category-product-quality-title"; break;
+      case "/category/industry-and-trade/20": this.categoryTitle = "category-product-of-industry_category_title"; break;
     }
   }
 }

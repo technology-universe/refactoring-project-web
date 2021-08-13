@@ -1,0 +1,96 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
+                </div>  
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+
+                        <input type="hidden" formControlName="id">
+
+                        <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name" disabled>
+                                <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
+                                    <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                                        {{'indicator-plan-name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="custom-select" style="width: 25%;">
+                                    <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th>Tên chi tiêu</th>
+                                            <th>Mô tả</th>
+                                            <th>Số liệu</th>
+                                            <th>Đơn vị tính</th>
+                                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                        <tr>
+                                            <td style="white-space: nowrap;">
+                                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                {{rowData.name}}
+                                            </td>
+                                            <td>{{rowData.description}}</td>
+                                            <td class="text-center"><input type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị/số lượng)"></td>
+                                            <td class="text-center"><input type="text" class="form-control form-control-lg" placeholder="(Chọn đơn vị tính)"></td>
+                                            <td class="text-center">
+                                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                    (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                    (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                </p-treeTable>
+
+                            </div>
+                        </div>
+
+
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

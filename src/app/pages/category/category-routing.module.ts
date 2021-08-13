@@ -25,6 +25,8 @@ const routes: Routes = [
         { path: 'shared/4', canActivate: [AuthGuard], component: GenderComponent },
         { path: 'shared/5', canActivate: [AuthGuard], component: NationalityComponent },
         { path: 'shared/6', canActivate: [AuthGuard], component: StateAgencyComponent },
+        { path: 'shared/7', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/department/department.module').then(m => m.DepartmentModule)},
+        { path: 'shared/8', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/position/position.module').then(m => m.PositionModule)},
         { path: 'shared/10', canActivate: [AuthGuard], component: FileStatusComponent },
         { path: 'shared/11', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/administrative-formalities/administrative-formalities.module').then(m => m.AdministrativeFormalitiesModule)},
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
@@ -52,6 +54,7 @@ const routes: Routes = [
         { path: 'industry-and-trade/17', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/prod-eqpt-it/prod-eqpt-it.module').then(m => m.ProdEqptITModule) },
         { path: 'industry-and-trade/18', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/fresh-food/fresh-food.module').then(m => m.FreshFoodModule) },
         { path: 'industry-and-trade/19', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-quality/product-quality.module').then(m => m.ProductQualityModule) },
+        { path: 'industry-and-trade/20', canLoad: [AuthGuard], loadChildren: () => import('./iat-category/product-of-industry/product-of-industry.module').then(m => m.ProductOfIndustryModule) },
 
         { path: 'industry-and-trade/:id', canActivate: [AuthGuard], component: IatCategoryComponent },
       ]

@@ -230,7 +230,7 @@ export class PopupEditorComponent implements OnInit {
             value = null
           } else {
             let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue.length){
+            if (currentValue){
               value = [];
               for (let item of currentValue){
                 value.push(item.code)

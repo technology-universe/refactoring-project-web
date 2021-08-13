@@ -10,6 +10,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '@core/map/services/map.service';
 import { EditorWidgetConfig } from '../../shared/configs/editor-widget.config';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'editor-widget',
@@ -26,6 +28,9 @@ export class EditorWidgetComponent implements OnInit {
    @Output() onAction = new EventEmitter<object>();
 
    @ViewChild(SelectboxWSearchComponent) _selectbox;
+
+   //permission
+  _permissionCreateType: PermissionType = PermissionType.create;
 
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
    isHiddenEditorWidget: boolean = true;
@@ -48,7 +53,7 @@ export class EditorWidgetComponent implements OnInit {
    isDisabledSubmitImport: boolean = true;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService, private mapService:MapService) { 
+    private toast:ToastrService, private mapService:MapService, private userPermService: UserPermissionService) { 
    }
  
   ngOnInit(): void {
@@ -61,6 +66,9 @@ export class EditorWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          for (let layer of this.listLayers) {
+            if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          }
         } else {
           this.toast.error(result.message);
         }
@@ -70,6 +78,10 @@ export class EditorWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   onSelectLayerForEditor($event){
@@ -229,10 +241,10 @@ export class EditorWidgetComponent implements OnInit {
     let fileName = this.selectedLayer.code + "_";
     if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
     fileName += tmp;
-
+    let url = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx"
     let link = document.createElement("a");
         link.download = fileName;
-        link.href = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx";
+        link.href = url;
         link.click();
   }
   //#endregion

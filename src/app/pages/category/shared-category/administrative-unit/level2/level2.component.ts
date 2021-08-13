@@ -138,18 +138,20 @@ export class Level2Component implements OnInit {
     }
 
     getListFromLgspDVC(){
-        this.lgspService.loginLgspDVC().subscribe(res => {
-            if (res['error_code'] === "0"){
-                this.lgspService.getListFromLgspDVC(res['session'], 'LayDanhMucQuanHuyen').subscribe(data => {
-                    var result = data["result"]
-                    this.lgspList = result as LgspDistrict[] 
-                })    
-            }
+        this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').subscribe(res => {
+            var result = JSON.parse(res.toString())
+            this.lgspList = result as LgspDistrict[]
         })
+
     }
 
     //
     async submit() {
+        if (this.createCheck == 0 && this.updateCheck == 0){
+            this.notifyModal.close();
+            return this.toast.info(this.translate.instant("no-data-need-sync"));
+        }
+
         let createMes = 0
         let updateMes = 0
         for (let lgsp of this.lgspList){

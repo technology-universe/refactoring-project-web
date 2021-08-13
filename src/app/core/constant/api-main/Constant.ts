@@ -61,6 +61,8 @@ export const Constant = {
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
+    ADMSTRPROCED_CREATE: "AdmstrProced",
+    ADMSTRPROCED_UPDATE: "AdmstrProced/{id}",
 
     // ADMSTRPROCED SECTOR
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -132,7 +134,16 @@ export const Constant = {
     INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
-
+    
+    // PRODUCT OF INDUSTRY
+    PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry',
+    PRODUCTOFINDUSTRY_SEARCH: "ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODUCTOFINDUSTRY_CREATE: "ProductOfIndustry",
+    PRODUCTOFINDUSTRY_UPDATE: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_DELETE: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_GET_BY_ID: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
+    
     // EXIMSERVICE
     EXIMSERVICE_LIST: 'ExImService',
     EXIMSERVICE_SEARCH: "ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -274,6 +285,14 @@ export const Constant = {
     SYNC_TASK_CREATE: "SyncTask",
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    
+    // SYNC LOGS
+    SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
+    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_LOG_DELETE: "SyncLog/{id}",
+    SYNC_LOG_CREATE: "SyncLog",
+    SYNC_LOG_UPDATE: "SyncLog/{id}",
 
     // OBJCLASS
     OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA",
@@ -288,6 +307,8 @@ export const Constant = {
     ZONING_INDUSTRIAL_PARK_LIST: "ITPIndustrialPark",
     ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
 
+    // CONNECT LGSP
+    CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}",
     // ITP Industrial Cluster
     ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster',
     ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -319,4 +340,30 @@ export const Constant = {
     ITP_MALL_CREATE: "ITPMall",
     ITP_MALL_UPDATE: "ITPMall/{id}",
     ITP_MALL_DELETE: "ITPMall/{id}",
+
+    //DEPARTMENT CATEGORY
+    DEPARTMENT_LIST: 'Department',
+    DEPARTMENT_DETAIL: 'Department/{id}',
+    DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
+    DEPARTMENT_SEARCH: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_CREATE: 'Department',
+    DEPARTMENT_UPDATE: 'Department/{id}',
+    DEPARTMENT_DELETE: "Department/{id}",
+
+    //POSITION CATEGORY
+    POSITION_LIST: 'Position',
+    POSITION_DETAIL: 'Position/{id}',
+    POSITION_GET_BY_PARENTID: "Position/of/{id}",
+    POSITION_SEARCH: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    POSITION_CREATE: 'Position',
+    POSITION_UPDATE: 'Position/{id}',
+    POSITION_DELETE: "Position/{id}",
+
+    // ITP_STAGE
+    STAGE_LIST: 'Stage',
+    STAGE_CREATE: 'Stage',
+    STAGE_UPDATE: 'Stage/{id}',
+    STAGE_DELETE: "Stage/{id}",
+    STAGE_DETAIL: "Stage/{id}"
+
 }

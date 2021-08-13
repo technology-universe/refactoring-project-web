@@ -5,9 +5,13 @@ import { ReusedModule } from '@reused/reused.module';
 import { ReportRoutingModule } from './report-routing.module';
 import { ReportComponent } from './report.component';
 
+import { TreeModule } from 'primeng/tree';
+import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'primeng/api';
+import { ViewDataComponent } from './view-data/view-data.component';
 
 @NgModule({
-  declarations: [ReportComponent],
+  declarations: [ReportComponent, ViewDataComponent],
   imports: [
     CommonModule,
     ReportRoutingModule,

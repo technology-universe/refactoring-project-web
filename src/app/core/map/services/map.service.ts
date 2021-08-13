@@ -106,6 +106,11 @@ export class MapService {
           components: ['attribution'],
         }
       });
+
+      this.mapView.constraints = {
+        minZoom: 10,
+        maxZoom: 20
+      };
     }
 
     public initBasemapByUrl(url:string, imgUrl:string, basemapName: string): Basemap {
