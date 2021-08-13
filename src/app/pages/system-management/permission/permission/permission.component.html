@@ -27,9 +27,8 @@
                         </tr>
                       </thead>
                     <tbody *ngIf="showingData.length > 0">
-                        <!-- <tr style="height: 45px!important;">
-                            <td>{{'global_all' | translate}}
-                            </td>   
+                        <tr style="height: 45px!important;">
+                            <td>{{'global_all' | translate}}</td>   
                             <td class="middle-right"></td>                                  
                             <td class="text-center">
                                 <input [disabled]="!groupPermissionId" type="checkbox" class="form-check-input my-auto" 
@@ -55,7 +54,7 @@
                                 [checked]="Perm_checkboxAll('delete')"
                                 (change)="Perm_onCheckAll('delete', perm_delete_all.checked)" name="permissionCheckbox">
                             </td>
-                        </tr> -->
+                        </tr>
                         <tr style="height: 45px!important;" *ngFor="let perm of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td >
                                 {{perm.name}} 
@@ -63,7 +62,7 @@
                                 <span class="pathname">{{perm.type}}</span>
                             </td>   
                             <td class="middle-right">
-                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="PO_openUpdateModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateObjClassModal(perm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             </td>                                  
                             <td class="text-center">
                                 <input [disabled]="Perm_disabled(perm.id, 'view')" type="checkbox" class="form-check-input my-auto" 
