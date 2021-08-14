@@ -285,6 +285,14 @@ export const Constant = {
     SYNC_TASK_CREATE: "SyncTask",
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    
+    // SYNC LOGS
+    SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
+    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_LOG_DELETE: "SyncLog/{id}",
+    SYNC_LOG_CREATE: "SyncLog",
+    SYNC_LOG_UPDATE: "SyncLog/{id}",
 
     // OBJCLASS
     OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA",

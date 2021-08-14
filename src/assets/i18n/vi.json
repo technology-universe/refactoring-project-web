@@ -1280,7 +1280,6 @@
     "zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster": "Chi phí đầu tư hạ tầng ngoài CNN",
     "zoning-management-ind-cluster-upgraded-industrial-clusters-cost": "Chi phí chỉnh trang vùng sản xuất CN",
 
-	"zoning-management-ind-cluster-attached-file": "Vui lòng chọn tệp đính kèm",
     "zoning-management-ind-cluster-stage-required": "Vui lòng chọn giai đoạn",
     "zoning-management-ind-cluster-number-of-new-industrial-clusters-required": "Vui lòng nhập số cụm CN mới",
     "zoning-management-ind-cluster-accumulation-of-industrial-clusters-required": "Vui lòng nhập số CNN lũy kế",
@@ -1298,7 +1297,10 @@
 
 	"zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
 
-	"zoning-management-industrial-cluster": "Quy hoạch cụm công nghiệp"
+	"zoning-management-industrial-cluster": "Quy hoạch cụm công nghiệp",
 
-
+    "sync-config-log-objClass": "Lớp đối tượng",
+    "sync-config-log-action": "Thao tác",
+    "sync-config-log-result": "Kết quả",
+    "sync-config-log-created-at": "Thời gian tạo"
 }
