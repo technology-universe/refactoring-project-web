@@ -1,0 +1,317 @@
+<div class="card stretch-card industrial-clusters" [hidden]="isHidden">
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold">
+                <span *ngIf="isCreatePage">{{'zoning-management-ind-cluster-create' | translate}}</span>
+                <span *ngIf="!isCreatePage">{{'zoning-management-ind-cluster-update' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <br>
+            <div class="pr-5 pl-5">
+                <form class="form" [formGroup]='actionFormGroup'>
+
+                    <input type="hidden" formControlName="id">
+
+                    <div class="row mb-3">
+                        <label for="code"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-code'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="code"
+                                formControlName="code"
+                                placeholder="{{'zoning-management-ind-cluster-code' | translate}}">
+                            <div *ngIf="actionFormGroupComtrol.code.invalid && (actionFormGroupComtrol.code.dirty || actionFormGroupComtrol.code.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.code.errors.required">
+                                    {{'zoning-management-ind-cluster-code-required' | translate}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="stageCode"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-stage'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="stageCode"
+                                formControlName="stageCode"
+                                placeholder="{{'zoning-management-ind-cluster-stage' | translate}}">
+                            <div *ngIf="actionFormGroupComtrol.stageCode.invalid && (actionFormGroupComtrol.stageCode.dirty || actionFormGroupComtrol.stageCode.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.stageCode.errors.required">
+                                    {{'zoning-management-ind-cluster-stage-required' | translate}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="attachedFile"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-attached-file'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="attachedFile"
+                                formControlName="attachedFile"
+                                placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.attachedFile.invalid && (actionFormGroupComtrol.attachedFile.dirty || actionFormGroupComtrol.attachedFile.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.attachedFile.errors.required">
+                                    {{'zoning-management-ind-cluster-attached-file-required' | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="numOfNewIndClt"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-number-of-new-industrial-clusters'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="numOfNewIndClt"
+                                formControlName="numOfNewIndClt"
+                                placeholder="{{'zoning-management-ind-cluster-number-of-new-industrial-clusters' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.numOfNewIndClt.invalid && (actionFormGroupComtrol.numOfNewIndClt.dirty || actionFormGroupComtrol.numOfNewIndClt.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.numOfNewIndClt.errors.required">
+                                    {{'zoning-management-ind-cluster-number-of-new-industrial-clusters-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="accOfIndClt"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-accumulation-of-industrial-clusters'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="accOfIndClt"
+                                formControlName="accOfIndClt"
+                                placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrial-clusters' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.accOfIndClt.invalid && (actionFormGroupComtrol.accOfIndClt.dirty || actionFormGroupComtrol.accOfIndClt.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.accOfIndClt.errors.required">
+                                    {{'zoning-management-ind-cluster-accumulation-of-industrial-clusters-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="accOfIndCltLandArea"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="accOfIndCltLandArea"
+                                formControlName="accOfIndCltLandArea"
+                                placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.accOfIndCltLandArea.invalid && (actionFormGroupComtrol.accOfIndCltLandArea.dirty || actionFormGroupComtrol.accOfIndCltLandArea.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.accOfIndCltLandArea.errors.required">
+                                    {{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area-required'
+                                    | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="fillRate"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-fill-rate'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="fillRate"
+                                formControlName="fillRate"
+                                placeholder="{{'zoning-management-ind-cluster-fill-rate' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.fillRate.invalid && (actionFormGroupComtrol.fillRate.dirty || actionFormGroupComtrol.fillRate.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.fillRate.errors.required">
+                                    {{'zoning-management-ind-cluster-fill-rate-required' | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="priIndustry"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-priority-industry'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="priIndustry"
+                                formControlName="priIndustry"
+                                placeholder="{{'zoning-management-ind-cluster-priority-industry' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.priIndustry.invalid && (actionFormGroupComtrol.priIndustry.dirty || actionFormGroupComtrol.priIndustry.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.priIndustry.errors.required">
+                                    {{'zoning-management-ind-cluster-priority-industry-required' | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="maxArea"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-maximum-area'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="maxArea"
+                                formControlName="maxArea"
+                                placeholder="{{'zoning-management-ind-cluster-maximum-area' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.maxArea.invalid && (actionFormGroupComtrol.maxArea.dirty || actionFormGroupComtrol.maxArea.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.maxArea.errors.required">
+                                    {{'zoning-management-ind-cluster-maximum-area-required' | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="maxAreaAftExp"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-maximum-area-after-expansion'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="maxAreaAftExp"
+                                formControlName="maxAreaAftExp"
+                                placeholder="{{'zoning-management-ind-cluster-maximum-area-after-expansion' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.maxAreaAftExp.invalid && (actionFormGroupComtrol.maxAreaAftExp.dirty || actionFormGroupComtrol.maxAreaAftExp.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.maxAreaAftExp.errors.required">
+                                    {{'zoning-management-ind-cluster-maximum-area-after-expansion-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="numOfNewIndCltExp"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="numOfNewIndCltExp"
+                                formControlName="numOfNewIndCltExp"
+                                placeholder="{{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.numOfNewIndCltExp.invalid && (actionFormGroupComtrol.numOfNewIndCltExp.dirty || actionFormGroupComtrol.numOfNewIndCltExp.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.numOfNewIndCltExp.errors.required">
+                                    {{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="numOfUpgIndClt"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="numOfUpgIndClt"
+                                formControlName="numOfUpgIndClt"
+                                placeholder="{{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.numOfUpgIndClt.invalid && (actionFormGroupComtrol.numOfUpgIndClt.dirty || actionFormGroupComtrol.numOfUpgIndClt.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.numOfUpgIndClt.errors.required">
+                                    {{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="siteCpstCost"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-site-compensation-cost'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="siteCpstCost"
+                                formControlName="siteCpstCost"
+                                placeholder="{{'zoning-management-ind-cluster-site-compensation-cost' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.siteCpstCost.invalid && (actionFormGroupComtrol.siteCpstCost.dirty || actionFormGroupComtrol.siteCpstCost.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.siteCpstCost.errors.required">
+                                    {{'zoning-management-ind-cluster-site-compensation-cost-required' | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="infIvmCost"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-infrastructure-investment-costs'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="infIvmCost"
+                                formControlName="infIvmCost"
+                                placeholder="{{'zoning-management-ind-cluster-infrastructure-investment-costs' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.infIvmCost.invalid && (actionFormGroupComtrol.infIvmCost.dirty || actionFormGroupComtrol.infIvmCost.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.infIvmCost.errors.required">
+                                    {{'zoning-management-ind-cluster-infrastructure-investment-costs-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="infIvmCostOutSide"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="infIvmCostOutSide"
+                                formControlName="infIvmCostOutSide"
+                                placeholder="{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.infIvmCostOutSide.invalid && (actionFormGroupComtrol.infIvmCostOutSide.dirty || actionFormGroupComtrol.infIvmCostOutSide.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.infIvmCostOutSide.errors.required">
+                                    {{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster-required'
+                                    | translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="isActive"
+                            class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-cluster-isActive'
+                            | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="isActive"
+                                formControlName="isActive"
+                                placeholder="{{'zoning-management-ind-cluster-isActive' | translate}}">
+                            <!-- <div *ngIf="actionFormGroupComtrol.isActive.invalid && (actionFormGroupComtrol.isActive.dirty || actionFormGroupComtrol.isActive.touched)"
+                                class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.isActive.errors.required">
+                                    {{'zoning-management-ind-cluster-isActive-required' |
+                                    translate}}
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                </form>
+                <div class="row mb-3">
+                    <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                    <div class="col-lg-8 col-md-7">
+                        <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid"
+                            (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' |
+                            translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                            {{'global_cancel' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

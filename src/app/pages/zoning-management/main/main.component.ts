@@ -844,7 +844,7 @@ export class MainComponent implements AfterViewInit {
   //#region IndustrialClusters
   loadDataIndustrialClusters(stage?: StageModel, layer?, ) {
     try {
-      this.industrialClustersService.getList().subscribe(rs => {
+      this.industrialClustersService.getList("", "", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (stage) {

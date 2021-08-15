@@ -29,6 +29,8 @@ import { ChangeTypeComponent } from './widgets/change-type/change-type.component
 import { StageComponent } from './stage/stage.component';
 import { CreateComponent } from './stage/create/create.component';
 import { IndustrialClustersComponent } from './industrial-clusters/industrial-clusters.component';
+import { IndustrialClustersCreateComponent } from './industrial-clusters/industrial-clusters-create/industrial-clusters-create.component';
+import { IndustrialClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail.component';
 
 @NgModule({
   declarations: [
@@ -53,7 +55,9 @@ import { IndustrialClustersComponent } from './industrial-clusters/industrial-cl
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
     ChangeTypeComponent,
-    IndustrialClustersComponent
+    IndustrialClustersComponent,
+    IndustrialClustersCreateComponent,
+    IndustrialClusterDetailComponent
   ],
   imports: [
     CommonModule,

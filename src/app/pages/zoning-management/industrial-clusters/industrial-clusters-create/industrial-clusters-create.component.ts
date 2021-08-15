@@ -1,0 +1,280 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Validator } from '@core/lib/validator';
+import { TranslateService } from '@ngx-translate/core';
+import { ProdEqptChemicalModel } from '@app/pages/category/shared/models/pro-eqpt-chemical.model';
+import { ProdEqptChemicalService } from '@app/pages/category/shared/services/prod-eqpt-chemical.service';
+import { BooleanLiteral } from 'typescript';
+import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
+import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
+import { formatDate } from '@angular/common';
+
+
+@Component({
+    selector: 'app-industrial-clusters-create',
+    templateUrl: './industrial-clusters-create.component.html',
+    styleUrls: ['./industrial-clusters-create.component.scss']
+})
+export class IndustrialClustersCreateComponent implements OnInit {
+
+    activeUrl: string = "";
+    isCreatePage: boolean;
+    actionFormGroup: FormGroup;
+    indClusterDetail: IndustrialClustersModel;
+
+    isHidden: boolean = true;
+
+    @Input() checkLoad: boolean;
+    @Output() onClose = new EventEmitter<object>();
+    constructor(public service: IndustrialClustersService, public toast: ToastrService
+        , private routerService: Router
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService) {
+
+    }
+
+    ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
+            stageCode: new FormControl('', [Validators.required]),
+            attachedFile: new FormControl(''),
+            numOfNewIndClt: new FormControl(''),
+            accOfIndClt: new FormControl(''),
+            accOfIndCltLandArea: new FormControl(''),
+            fillRate: new FormControl(''),
+            priIndustry: new FormControl(''),
+            maxArea: new FormControl(''),
+            maxAreaAftExp: new FormControl(''),
+            numOfNewIndCltExp: new FormControl(''),
+            numOfUpgIndClt: new FormControl(''),
+            siteCpstCost: new FormControl(''),
+            infIvmCost: new FormControl(''),
+            infIvmCostOutSide: new FormControl(''),
+            upgIndCltCost: new FormControl(''),
+            isActive: new FormControl(''),
+            createdAt: new FormControl(''),
+            updatedAt: new FormControl('')
+        });
+
+        if (this.service.planningId == "") {
+            this.isCreatePage = true
+        }
+        else {
+            this.isCreatePage = false;
+            this.loadData()
+        }
+    }
+
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
+
+    get code() {
+        return this.actionFormGroup.get('code');
+    }
+
+    get stageCode() {
+        return this.actionFormGroup.get('stageCode')
+    }
+
+    get attachedFile() {
+        return this.actionFormGroup.get('attachedFile');
+    }
+
+    get numOfNewIndClt() {
+        return this.actionFormGroup.get('numOfNewIndClt');
+    }
+
+    get accOfIndClt() {
+        return this.actionFormGroup.get('accOfIndClt')
+    }
+
+    get accOfIndCltLandArea() {
+        return this.actionFormGroup.get('accOfIndCltLandArea')
+    }
+
+    get fillRate() {
+        return this.actionFormGroup.get('fillRate')
+    }
+
+    get priIndustry() {
+        return this.actionFormGroup.get('priIndustry')
+    }
+
+    get maxArea() {
+        return this.actionFormGroup.get('maxArea')
+    }
+
+    get maxAreaAftExp() {
+        return this.actionFormGroup.get('maxAreaAftExp')
+    }
+
+    get numOfNewIndCltExp() {
+        return this.actionFormGroup.get('numOfNewIndCltExp')
+    }
+
+    get numOfUpgIndClt() {
+        return this.actionFormGroup.get('numOfUpgIndClt')
+    }
+
+    get siteCpstCost() {
+        return this.actionFormGroup.get('siteCpstCost')
+    }
+
+    get infIvmCost() {
+        return this.actionFormGroup.get('infIvmCost')
+    }
+
+    get infIvmCostOutSide() {
+        return this.actionFormGroup.get('infIvmCostOutSide')
+    }
+
+    get upgIndCltCost() {
+        return this.actionFormGroup.get('upgIndCltCost')
+    }
+
+    get isActive() {
+        return this.actionFormGroup.get('isActive')
+    }
+
+    get createdAt() {
+        return this.actionFormGroup.get('createdAt')
+    }
+
+    get updatedAt() {
+        return this.actionFormGroup.get('updatedAt')
+    }
+
+    get actionFormGroupComtrol() {
+        return this.actionFormGroup.controls;
+    }
+
+    loadData() {
+        try {
+            this.service.getDetail(this.service.planningId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.indClusterDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        'id': this.indClusterDetail.id,
+                        'code': this.indClusterDetail.code,
+                        'stageCode': this.indClusterDetail.stageCode,
+                        'attachedFile': this.indClusterDetail.attachedFile,
+                        'numOfNewIndClt': this.indClusterDetail.numOfNewIndClt,
+                        'accOfIndClt': this.indClusterDetail.accOfIndClt,
+                        'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
+                        'fillRate': this.indClusterDetail.fillRate,
+                        'priIndustry': this.indClusterDetail.priIndustry,
+                        'maxArea': this.indClusterDetail.maxArea,
+                        'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
+                        'numOfNewIndCltExp': this.indClusterDetail.numOfNewIndCltExp,
+                        'numOfUpgIndClt': this.indClusterDetail.numOfUpgIndClt,
+                        'siteCpstCost': this.indClusterDetail.siteCpstCost,
+                        'infIvmCost': this.indClusterDetail.infIvmCost,
+                        'infIvmCostOutSide': this.indClusterDetail.infIvmCostOutSide,
+                        'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
+                        'isActive': this.indClusterDetail.isActive,
+                        'createdAt': this.indClusterDetail.createdAt,
+                        'updatedAt': this.indClusterDetail.updatedAt
+                    });
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    back() {
+        this.close()
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as IndustrialClustersModel;
+
+        const reqObjectData = {
+            'id': data.id ? data.id : null,
+            'code': data.code,
+            'stageCode': data.stageCode,
+            'attachedFile': data.attachedFile ? data.attachedFile : null,
+            'numOfNewIndClt': data.numOfNewIndClt ? data.numOfNewIndClt : null,
+            'accOfIndClt': data.accOfIndClt ? data.accOfIndClt : null,
+            'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea : null,
+            'fillRate': data.fillRate ? data.fillRate : null,
+            'priIndustry': data.priIndustry ? data.priIndustry : null,
+            'maxArea': data.maxArea ? data.maxArea : null,
+            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
+            'numOfNewIndCltExp': data.numOfNewIndCltExp ? data.numOfNewIndCltExp : null,
+            'numOfUpgIndClt': data.numOfUpgIndClt ? data.numOfUpgIndClt : null,
+            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
+            'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
+            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
+            'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
+            "isActive": data.isActive ? data.isActive : false,
+            'createdAt': data.createdAt ? data.createdAt : null,
+            'updatedAt': data.updatedAt ? data.updatedAt : null,
+        }
+        if (data.id.toString() === '') {
+            // Tạo mới
+            data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+            try {
+                this.service.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+            try {
+                this.service.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+    }
+
+    //#region event emitter
+    open() {
+        this.isHidden = false;
+
+        this.ngOnInit()
+        this.service.planningId = ""
+    }
+
+    close() {
+        this.isHidden = true;
+        this.onClose.emit();
+    }
+}

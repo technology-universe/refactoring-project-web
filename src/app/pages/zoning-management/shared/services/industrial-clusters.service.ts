@@ -8,6 +8,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class IndustrialClustersService {
+    planningId = "";
     apiUrl = environment.MAIN_API_URL;
     token: string
 
@@ -15,13 +16,15 @@ export class IndustrialClustersService {
         this.token = CacheAll.getCookie("token")
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST)
+        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST).replace("{searchKey}", searchKey)
+                                                        .replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
     }
 
