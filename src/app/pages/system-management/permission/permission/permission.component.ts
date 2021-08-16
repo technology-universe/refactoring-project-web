@@ -112,7 +112,7 @@ export class PermissionComponent implements OnInit {
     this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
   }
 
-  PO_openUpdateModal(id: string){
+  openUpdateObjClassModal(id: string){
     this.actionModal.open(id);
   }
 
@@ -251,49 +251,50 @@ export class PermissionComponent implements OnInit {
   Perm_checkboxAll(type: string){
     let check;
     let arr = [];
-    for (let objClass of this.showingData) {
-      for (let perm of this.Perm_listPermissionByGroup){ 
-        if (objClass.id == perm.objClass.id) arr.push(perm);
+    if (this.Perm_listPermissionByGroup.length < this.showingData.length) return false;
+    else {
+      for (let objClass of this.showingData) {
+        for (let perm of this.Perm_listPermissionByGroup){ 
+          if (objClass.id == perm.objClass.id) arr.push(perm);
+        }
       }
+      if (type == "view") {
+        check = arr.every(function (e) {
+          return e.allowView === 1;
+        });
+      }
+      if (type == "create") {
+        check = arr.every(function (e) {
+          return e.allowCreate === 1;
+        });
+       }
+       if (type == "update") {
+        check = arr.every(function (e) {
+          return e.​​​allowUpdate === 1;
+        });
+       }
+       if (type == "delete") {
+        check = arr.every(function (e) {
+          return e.allowDelete === 1;
+        });
+       }
+      
+      return check;
     }
-    if (type == "view") {
-      check = arr.every(function (e) {
-        return e.allowView === 1;
-      });
-    }
-    if (type == "create") {
-      check = arr.every(function (e) {
-        return e.allowCreate === 1;
-      });
-     }
-     if (type == "update") {
-      check = arr.every(function (e) {
-        return e.​​​allowUpdate === 1;
-      });
-     }
-     if (type == "delete") {
-      check = arr.every(function (e) {
-        return e.allowDelete === 1;
-      });
-     }
-    
-    return check;
   }
 
   Perm_onCheckAll(type: string, isCheck: boolean) {
-    // this.Perm_isShowSaveBtn = true;
     for (let obj of this.showingData){
       let data = {
         objClass: obj,
         ​​​permissionGroup: this.selectedGroupPermission
-      }
-      if (type == "view") data​​['allowView'] = isCheck ? 1 : 0;
-      if (type == "create") data​​['allowCreate'] = isCheck ? 1 : 0;
-      if (type == "update") data​​['​​​allowUpdate'] = isCheck ? 1 : 0;
-      if (type == "delete") data​​['allowDelete'] = isCheck ? 1 : 0;
-      // this.Perm_submitSaveChanges(data);
+      } as PermissionActionModel;
+      if (type == "view") data​​.allowView = isCheck ? 1 : 0;
+      if (type == "create") data​​.allowCreate = isCheck ? 1 : 0;
+      if (type == "update") data​​.​​​allowUpdate = isCheck ? 1 : 0;
+      if (type == "delete") data​​.allowDelete = isCheck ? 1 : 0;
+      this.Perm_submitSaveChanges(data);
     }
-    
   }
 
   Perm_submitSaveChanges(data: PermissionActionModel){
@@ -323,6 +324,8 @@ export class PermissionComponent implements OnInit {
   Perm_update(id: string, data: PermissionActionModel){
     try {
       this.permService.Perm_update(id, data).subscribe(rs => {
+        console.log(data)
+        console.log(rs)
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_action_success'));
