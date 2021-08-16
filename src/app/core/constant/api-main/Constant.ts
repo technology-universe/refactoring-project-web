@@ -289,7 +289,7 @@ export const Constant = {
     // SYNC LOGS
     SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
-    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     SYNC_LOG_DELETE: "SyncLog/{id}",
     SYNC_LOG_CREATE: "SyncLog",
     SYNC_LOG_UPDATE: "SyncLog/{id}",
