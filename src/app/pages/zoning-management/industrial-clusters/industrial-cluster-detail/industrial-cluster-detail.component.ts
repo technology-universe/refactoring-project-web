@@ -43,7 +43,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.loadData(this.indCluster)
+        //this.loadData(this.indCluster)
     }
 
     loadData(id) {
@@ -114,8 +114,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
         this.isHidden = false;
         this.indCluster = this.service.planningId
         this.service.planningId = ""
-        this.ngOnInit()
-        
+        this.loadData(this.indCluster);
     }
 
     close() {
