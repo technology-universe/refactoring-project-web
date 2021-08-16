@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewDataComponent } from './view-data.component';
+import { PlanningTimeComponent } from './planning-time.component';
 
-describe('ViewDataComponent', () => {
-  let component: ViewDataComponent;
-  let fixture: ComponentFixture<ViewDataComponent>;
+describe('PlanningTimeComponent', () => {
+  let component: PlanningTimeComponent;
+  let fixture: ComponentFixture<PlanningTimeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ViewDataComponent ]
+      declarations: [ PlanningTimeComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ViewDataComponent);
+    fixture = TestBed.createComponent(PlanningTimeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
