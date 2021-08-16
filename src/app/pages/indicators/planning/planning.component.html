@@ -15,22 +15,30 @@
         <div class="col-12 stretch-card">
             <div class="card">
                 <div class="card-body">
-                        
-
 
 
 <div class="row">
-    <div class="col-12">
-        <div class="group-right-items row">
-            <form class="app-search mr-2">
-                <div class="position-relative">
-                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                </div>
-            </form>
-            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+    <div class="col" style="display: flex">
+        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
+        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData()">
+            <option value="0">(Tất cả)</option>
+            <option *ngFor="let itemYear of years">{{itemYear}}</option>
+        </select>
+    </div>
+    <div class="col">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+            </div>
         </div>
     </div>
-</div>
+
+</div> 
 
 <div class="row mt-4">
     <div class="col-12">
@@ -39,15 +47,18 @@
                 <thead>
                     <tr>
                         <th>{{'indicator-plan-name' | translate}}</th>
+                        <th>{{'indicator-plan-year_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
+                        <td>{{plan.year}}</td>
                         <td class="text-center">
-                            <button class="btn btn-action" title="Nhập chỉ tiêu"
-                                (click)="addData(plan.id)"><span class="mdi mdi-gauge text-primary"></span></button>
+                            <button class="btn btn-action" title="indicator-plan_buttonTime"
+                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
+
 
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>

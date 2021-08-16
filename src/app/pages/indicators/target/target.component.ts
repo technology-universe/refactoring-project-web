@@ -29,17 +29,17 @@ export class TargetComponent implements OnInit {
   loading: boolean;
   treeNodes: TreeNode[] = [];
   trees: TreeNode[] = []
-  
+
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
   subTitle: string;
   modalType: string;
-  
+
   constructor(private router: Router, private service: TargetService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.loadData();
+    this.loadNodes();
   }
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
@@ -60,58 +60,108 @@ export class TargetComponent implements OnInit {
     this.routerService.navigate(['indicators/target/update', id], { queryParams: {} });
   }
 
-  delete(id: string){
-    this.title = "category-business-admstr-unit-type-confirmdelete_title";
-    this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
+  delete(id: string) {
+    this.title = "indicator-target-confirmdelete_title";
+    this.subTitle = "indicator-target-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
 
-  submit($event){
+  submit($event) {
+    try {
+      this.service.delete($event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
 
+          this.loadNodes();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+
+    this.deleteModal.close();
   }
 
 
-  json2TreeNode(jsonNode: any) : TreeNode {
-    let newNode : TreeNode = {
-        leaf: jsonNode.childCount == 0,
-        data: {
-            id: jsonNode.id,
-            name: jsonNode.name,
-            description: jsonNode.description,
-        }
+  json2TreeNode(jsonNode: any): TreeNode {
+    let newNode: TreeNode = {
+      leaf: jsonNode.childCount == 0,
+      data: {
+        id: jsonNode.id,
+        name: jsonNode.name,
+        description: jsonNode.description,
+        show: jsonNode.show,
+      }
     }
     return newNode;
   }
 
-  loadData() {
-    //this.targets = this.service.getList();
-    this.targets = this.service.getByParentId(null);
+  loadNodes() {
+    this.loading = true;
 
-    for (let target of this.targets) {
-      this.treeNodes.push(this.json2TreeNode(target));
+    try {
+      this.service.getByParentId("0").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let treeNodes: TreeNode[] = [];
+          let targets: TargetComponent[] = result.data;
+
+          for (let target of targets) {
+            treeNodes.push(this.json2TreeNode(target));
+          }
+
+          this.trees = treeNodes
+          this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
-
+    this.loading = false;
   }
 
+  onPageChange(){
+    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+  }
+  
   onNodeExpand(event) {
     this.loading = true;
     const node = event.node;
 
-    node.children = [];
-    let targets : TargetModel[] = this.service.getByParentId(node.data.id);
-    
-    for (let target of targets) {
-        node.children.push(this.json2TreeNode(target));
+    try {
+      this.service.getByParentId(node.data.id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          node.children = [];
+          let departments: TargetModel[] = result.data;
+
+          for (let department of departments) {
+            node.children.push(this.json2TreeNode(department));
+          }
+
+          this.treeNodes = [...this.treeNodes];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
-
-    this.treeNodes = [...this.treeNodes];
-
     this.loading = false;
-  }
-  
-  onPageChange(){
-
   }
 
 }

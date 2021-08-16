@@ -1,179 +1,391 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { PlanModel } from '../../shared/models/plan.model';
-import { PlanService } from '../../shared/services/plan.service';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-
-import { Tree, TreeModule } from 'primeng/tree';
-import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
+
+import { PlanModel } from '../../shared/models/plan.model';
+import { PlanService } from '../../shared/services/plan.service';
+import { ReportModel } from '../../shared/models/report.model';
+import { ReportService } from '../../shared/services/report.service';
+import { TargetModel } from '../../shared/models/target.model';
+import { TargetService } from '../../shared/services/target.service';
+import { TimeService } from '../../shared/services/time.service';
+import { PlanTargetModel } from '../../shared/models/plan-target.model';
+import { PlanTargetService } from '../../shared/services/plan-target.service';
+import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
+
 
 @Component({
-  selector: 'app-create',
-  templateUrl: './create.component.html',
-  styleUrls: ['./create.component.scss']
+    selector: 'app-create',
+    templateUrl: './create.component.html',
+    styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
 
-  planId: string;
-  activeUrl: string = "";
-  isCreatePage: boolean;
-  actionFormGroup: FormGroup;
-  planDetail: PlanModel;
+    planId: string;
+    isCreatePage: boolean;
+    actionFormGroup: FormGroup;
+    planDetail: PlanModel;
 
-  loading: boolean;
-  treeNodes: TreeNode[] = [];
-  trees: TreeNode[] = []
-  page: number = 1;
-  pageSize: number = 10;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    treeService: TreeService;
+    //trees: TreeNode[] = []
+    //page: number = 1;
+    //pageSize: number = 10;
 
-  constructor(public service: PlanService, public toast: ToastrService
-      , private routerService: Router
-      , public activatedRoute: ActivatedRoute
-      , public translate: TranslateService) {
-      this.activatedRoute.params.subscribe(params => {
-          this.planId = params.id;
-      })
-      this.routerService.events.subscribe((val) => {
-          if (val instanceof NavigationEnd) {
-              this.activeUrl = val.url;
-              if (this.activeUrl.includes("/create")) this.isCreatePage = true;
-              else this.isCreatePage = false;
-          }
-      })
-  }
+    reports: ReportModel[] = [];
+    years: string[] = [];
 
-  ngOnInit(): void {
-      this.actionFormGroup = new FormGroup({
-          id: new FormControl(''),
-          name: new FormControl('', [Validators.required])
-      });
-      this.checkUrl();
-      if (!this.isCreatePage && this.planId) {
-          this.loadData();
-      }
-  }
+    @ViewChild('targetCreateModel1') private modalComponent: TargetCreateModalComponent
 
-  get id() {
-      return this.actionFormGroup.get('id');
-  }
+    //delete modal
+    @ViewChild(ConfirmModalComponent) deleteModal;
+    title: string;
+    subTitle: string;
+    modalType: string;
 
-  get code() {
-      return this.actionFormGroup.get('code');
-  }
 
-  get name() {
-      return this.actionFormGroup.get('name');
-  }
+    constructor(public service: PlanService
+        , public reportService: ReportService
+        , public targetService: TargetService
+        , public planTargetService: PlanTargetService
+        , public timeService: TimeService
 
-  get show() {
-      return this.actionFormGroup.get('show');
-  }
+        , public toast: ToastrService
+        , private routerService: Router
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService) {
+        this.activatedRoute.params.subscribe(params => {
+            this.planId = params.id;
+        })
+        this.routerService.events.subscribe((val) => {
+            if (val instanceof NavigationEnd) {
+                if (val.url.includes("/create")) this.isCreatePage = true;
+                else this.isCreatePage = false;
+            }
+        })
 
-  get actionFormGroupComtrol() {
-      return this.actionFormGroup.controls;
-  }
+        this.treeService = new TreeService();
+        this.treeService.expandAll = true;
+    }
 
-  checkUrl() {
-      this.activeUrl = this.routerService.url;
-      if (this.activeUrl.includes("/create")) this.isCreatePage = true;
-      else this.isCreatePage = false;
-  }
-  
-  loadData() {
-    this.planDetail = this.service.getDetail(this.planId);
+    ngOnInit(): void {
+        this.reports = this.reportService.getList();
+        this.years = this.timeService.getYear();
+        
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            name: new FormControl('', [Validators.required]),
+            report: new FormControl(this.reports[0].id, [Validators.required]),
+            year: new FormControl((new Date()).getFullYear(), [Validators.required])
+        });
+        if (!this.isCreatePage && this.planId) {
+            this.loadData();
+        }
+        this.loadNodes();
+    }
 
-    this.actionFormGroup.setValue({
-        "id": this.planDetail.id,
-        "name": this.planDetail.name,
-    });
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
 
-    this.loadNodes();
-  }
+    get name() {
+        return this.actionFormGroup.get('name');
+    }
 
-  loadNodes(){
-    let newNode1 : TreeNode = {
-        leaf: false,
-        data: {
-            id: 1,
-            name: 'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ',
-            description: '',
+    get report() {
+        return this.actionFormGroup.get('report');
+    }
+
+    get year() {
+        return this.actionFormGroup.get('year');
+    }
+
+    get actionFormGroupComtrol() {
+        return this.actionFormGroup.controls;
+    }
+
+    loadData() {
+        try {
+            this.service.getDetail(this.planId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.planDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        "id": this.planDetail.id,
+                        "name": this.planDetail.name,
+                        "report": this.planDetail.report,
+                        "year": this.planDetail.year
+                    });
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
-    newNode1.children = []
 
-    let newNode2 : TreeNode = {
-        leaf: true,
-        data: {
-            id: 2,
-            name: 'Bán lẻ hàng hóa',
-            description: '',
+    back() {
+        this.routerService.navigate(['indicators/planning'], { queryParams: {} });
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as PlanModel;
+
+        if (data.id.toString() === '') {
+            // Tạo mới
+            try {
+                const reqObjectData = {
+                    "name": data.name,
+                    "report": data.report,
+                    "year": data.year.toString()
+                }
+
+                this.service.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.planId = result.data.id;
+                        this.submit_AddPlanTarget();
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.routerService.navigate(['/indicators/planning'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.service.update(data).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.submit_DeletePlanTarget();
+                        this.submit_AddPlanTarget();
+                        this.toast.success(this.translate.instant("update-success"));
+                        this.routerService.navigate(['/indicators/planning'], {});
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
         }
     }
-    newNode1.children.push(newNode2);
-    
-    let newNode3 : TreeNode = {
-        leaf: true,
-        data: {
-            id: 3,
-            name: 'Lưu trú, ăn uống',
-            description: '',
+    submit_DeletePlanTarget() {
+        try {
+            this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let planTargets: PlanTargetModel[] = result.data;
+                    planTargets.forEach(x => {
+                        this.planTargetService.delete(x.id).subscribe(rs2 => {
+                            let result2 = rs2 as ApiReturnModel;
+                        });
+                    })
+                } else {
+                    throw new Error(result.message);
+                }
+            }, error => {
+                throw new Error(error.statusText);
+            })
+        } catch (error) {
+            throw new Error(error.statusText);
         }
     }
-    newNode1.children.push(newNode3);
+    submit_AddPlanTarget() {
+        for (let node of this.treeService.selectedNode) {
+            let planTargetModel: PlanTargetModel = new PlanTargetModel();
+            planTargetModel.planId = this.planId;
+            planTargetModel.targetId = node.data.id;
 
-    let newNode4 : TreeNode = {
-        leaf: true,
-        data: {
-            id: 4,
-            name: 'Du lịch',
-            description: '',
+            this.planTargetService.create(planTargetModel).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+
+                } else {
+                    throw new Error(result.message);
+                }
+            }, error => {
+                throw new Error(error.statusText);
+            })
         }
     }
-    newNode1.children.push(newNode4);
 
-    let newNode5 : TreeNode = {
-        leaf: true,
-        data: {
-            id: 5,
-            name: 'Dịch vụ khác',
-            description: '',
+
+    // DropDown Tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            key: jsonNode.id,
+            label: jsonNode.name,
+
+            leaf: jsonNode.childCount == 0,
+            data: {
+                id: jsonNode.id,
+                name: jsonNode.name,
+                description: jsonNode.description,
+                parentId: jsonNode.parentId,
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes() {
+        this.loading = true;
+        try {
+            this.targetService.getList().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let targets: TargetModel[] = result.data;
+
+                    this.treeService = new TreeService();
+                    this.treeService.expandAll = true;
+                    targets.forEach(x => {
+                        let treeNode = this.json2TreeNode(x);
+                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    });
+                    this.treeService.buildTree();
+
+                    // Load dữ liệu Plan Target
+                    if (!this.isCreatePage && this.planId) {
+                        this.planTargetService.getByPlanId(this.planId).subscribe(rs2 => {
+                            let result_PlanTarget = rs2 as ApiReturnModel;
+                            if (result_PlanTarget.code == 0) {
+                                let planTargets: PlanTargetModel[] = result_PlanTarget.data;
+                                let keysToBeSelected = planTargets.map(x => x.targetId)
+
+                                this.treeService.buildSelectedNode(keysToBeSelected);
+
+                                this.treeNodes = this.treeService.treeNodes;
+                                //this.treeService.treeNodes = [...this.treeService.treeNodes];
+                            }
+                        })
+                    } else {
+                        this.treeNodes = this.treeService.treeNodes;
+                    }
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    onNodeExpand(event) {
+        const node = event.node;
+
+        try {
+            this.targetService.getByParentId(node.data.id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let targets: TargetModel[] = result.data;
+
+                    for (let target of targets) {
+                        node.children.push(this.json2TreeNode(target));
+                    }
+
+                    //this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
-    newNode1.children.push(newNode5);
 
-    newNode1.expanded = true;
-    this.treeNodes.push(newNode1);
+    onNodeSelect(event){
+        this.treeService.changePartial(event.node.data.id);
+    }
+    onNodeUnselect(event){
+        this.treeService.changePartial(event.node.data.id);
+    }
 
-  }
+    openModal() {
+        this.modalComponent.isCreatePage = true;
+        this.modalComponent.loadNodes();
+        this.modalComponent.loadUnit();
+        this.modalComponent.open();
 
-  back() {
-      this.routerService.navigate(['indicators/planning/'], { queryParams: {} });
-  }
+        this.modalComponent.passEntry.subscribe(() => {
+            this.closeModal();
+        })
+    }
 
-  submit() {
+    closeModal() {
+        this.loadNodes();
+    }
 
-  }
+    targetEdit(id: string) {
+        this.modalComponent.isCreatePage = false;
+        this.modalComponent.targetId = id;
+        
+        this.modalComponent.loadData();
+        this.modalComponent.loadNodes();
+        this.modalComponent.loadUnit();
 
+        this.modalComponent.open();
 
-  delete(id: string){
+        this.modalComponent.passEntry.subscribe(() => {
+            this.closeModal();
+        })
+    }
 
-  }
-  edit(id: string){ }
+    targetDelete(id: string) {
+        this.title = "indicator-target-confirmdelete_title";
+        this.subTitle = "indicator-target-confirmdelete_subtitle";
+        this.modalType = "delete";
+        this.deleteModal.open(id);
+    }
 
+    submitTargetDelete($event) {
+        try {
+            this.targetService.delete($event).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("delete-success"));
+                    this.loadNodes();
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
 
-  onNodeExpand(event) {
-
-  }
-  
-  onPageChange(){
-
-  }
-
+        this.deleteModal.close();
+    }
 
 }
