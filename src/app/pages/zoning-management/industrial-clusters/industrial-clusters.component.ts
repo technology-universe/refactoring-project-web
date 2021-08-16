@@ -30,6 +30,7 @@ export class IndustrialClustersComponent implements OnInit {
     @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetail;
 
+    @Input() stageCodeValue: string;
     @Input() checkLoad: BooleanLiteral;
     @Output() onClose = new EventEmitter<object>();
 
@@ -68,7 +69,7 @@ export class IndustrialClustersComponent implements OnInit {
         private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
             this.activatedRoute.queryParams.subscribe(data => {
                 this.page = data.page ? parseInt(data.page) : 1;
-                this.searchKey = data.searchKey ? data.searchKey : "";
+                this.searchKey = data.searchKey ? data.searchKey : this.stageCodeValue;
                 this.sortOrder = data.sort ? data.sort : "asc";
                 this.sortBy = data.sortBy ? data.sortBy : "code";
             })
@@ -132,7 +133,7 @@ export class IndustrialClustersComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-                    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+                    this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
                 } else {
                     this.toast.error(result.message);
                 }
@@ -146,7 +147,8 @@ export class IndustrialClustersComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+        this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+        console.log(this.stageCodeValue)
     }
 
     close() {
@@ -169,7 +171,7 @@ export class IndustrialClustersComponent implements OnInit {
     // close createComponent => reload data
     closeCreateComponent() {
         this.isShowCreate = false;
-        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+        this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
 
     openDetailComponent() {
@@ -183,6 +185,6 @@ export class IndustrialClustersComponent implements OnInit {
     // close createComponent => reload data
     closeDetailComponent() {
         this.isShowDetail = false;
-        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+        this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
 }

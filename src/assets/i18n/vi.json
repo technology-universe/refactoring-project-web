@@ -1315,7 +1315,20 @@
     "zoning-management-ind-cluster-create": "Tạo mới thông tin quy hoạch cụm công nghiệp",
     "zoning-management-ind-cluster-update": "Cập nhật thông tin quy hoạch cụm công nghiệp",
 
-	"zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
+    "zoning-management-ind-cluster-numOfNewIndClt-invalid": "Số cụm công nghiệp không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-ind-cluster-accOfIndClt-invalid": "Số cụm công nghiệp lũy kế không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-ind-cluster-accOfIndCltLandArea-invalid": "Diện tích đất cụm công nghiệp lũy kế không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-fillRate-invalid": "Tỉ lệ lắp đầy (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-maxArea-invalid": "Diện tích tối đa không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-maxAreaAftExp-invalid": "Diện tích tối đa sau mở  rộng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-numOfNewIndCltExp-invalid": "Số cụm công nghiệp mở rộng không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-ind-cluster-numOfUpgIndClt-invalid": "Số cụm công nghiệp chỉnh trang không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-ind-cluster-siteCpstCost-invalid": "Chi phí giải phóng mặt bằng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-infIvmCost-invalid": "Chi phí đầu tư hạ tầng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+
+    "zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
 
 	"zoning-management-industrial-cluster": "Quy hoạch cụm công nghiệp",
 

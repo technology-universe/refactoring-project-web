@@ -85,6 +85,7 @@ export class MainComponent implements AfterViewInit {
   searchKey: string = "";
   searchKeyForDownload: string = "";
   selectboxTitle: string = "zoning-management-selectbox_stage";
+  stageCodeValue: string = "";
 
   selectedSearchSpatialType: string = "";
   searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
@@ -807,8 +808,8 @@ export class MainComponent implements AfterViewInit {
     //     this.toggleLayer(objSelectFeature);
     //   }
     // }
-
-
+    this.stageCodeValue = $event.data.code
+    console.log(this.stageCodeValue)
   }
 
   getPlanningLayerByStage(stage: StageModel) {
