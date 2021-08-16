@@ -39,6 +39,7 @@ export class CreateComponent implements OnInit {
     //trees: TreeNode[] = []
     //page: number = 1;
     //pageSize: number = 10;
+    isEdit: boolean;
 
     reports: ReportModel[] = [];
     years: string[] = [];
@@ -71,7 +72,7 @@ export class CreateComponent implements OnInit {
                 else this.isCreatePage = false;
             }
         })
-
+        this.isEdit = false;
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
     }
@@ -89,7 +90,7 @@ export class CreateComponent implements OnInit {
         if (!this.isCreatePage && this.planId) {
             this.loadData();
         }
-        this.loadNodes();
+        this.loadNodes()
     }
 
     get id() {
@@ -249,7 +250,42 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes() {
+    loadNodes(){
+        if(this.isEdit){ this.loadNodes_edit() }
+        else { this.loadNodes_view() }
+    }
+    loadNodes_view(){
+        this.loading = true;
+        try {
+            this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let planTargets: PlanTargetModel[] = result.data;
+
+                    this.treeService = new TreeService();
+                    this.treeService.expandAll = true;
+                    planTargets.forEach(x => {
+                        let treeNode = this.json2TreeNode(x.target);
+                        let treeNodeItem = new TreeNodeItem(x.target.id, x.target.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    });
+                    this.treeService.buildTree();
+
+                    this.treeNodes = this.treeService.treeNodes;
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+    loadNodes_edit() {
         this.loading = true;
         try {
             this.targetService.getList().subscribe(rs => {
@@ -295,33 +331,6 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
-    }
-
-    onNodeExpand(event) {
-        const node = event.node;
-
-        try {
-            this.targetService.getByParentId(node.data.id).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let targets: TargetModel[] = result.data;
-
-                    for (let target of targets) {
-                        node.children.push(this.json2TreeNode(target));
-                    }
-
-                    //this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
     }
 
     onNodeSelect(event){
@@ -388,4 +397,8 @@ export class CreateComponent implements OnInit {
         this.deleteModal.close();
     }
 
+    editMode(){
+        this.isEdit = true;
+        this.loadNodes();
+    }
 }
