@@ -64,8 +64,8 @@
                             <table class="table table-borderless table-hover">
                                 <thead class="table-light">
                                     <tr>
-                                        <th>{{'data_sharing-attributes' | translate}} ({{layerAttributes.length}})</th>
-                                        <th class="text-center" style="width: 90px;">{{'global_share' | translate}}</th>
+                                        <th class="middle-vertical">{{'data_sharing-attributes' | translate}}</th>
+                                        <th class="text-center" style="width: 90px;">{{'global_share' | translate}} ({{numberOfSharingAttrs}}/{{layerAttributes.length}})</th>
                                     </tr>
                                   </thead>
                                 <tbody *ngIf="layerAttributes.length > 0">
