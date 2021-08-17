@@ -163,6 +163,7 @@ export class AddDataComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
+                unitName: jsonNode.unitName,
 
                 amount: jsonNode.amount,
                 value: jsonNode.value,

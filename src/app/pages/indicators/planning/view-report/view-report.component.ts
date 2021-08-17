@@ -71,6 +71,7 @@ export class ViewReportComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.times = result.data;
+
           this.loadData_report();
         } else {
           this.toast.error(result.message);
@@ -82,31 +83,48 @@ export class ViewReportComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  loadData_report() {
-    this.times.forEach(time => {
-
-      try {
-        this.valueTargetService.getTargetList(this.planId, time.id).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let valueTargetListTargets: ValueTargetListTargetModel[];
-            valueTargetListTargets = result.data;
-
-            this.data.push(valueTargetListTargets);
-          } else {
-            this.toast.error(result.message);
+  async loadData_report() {
+    /*     this.times.forEach(time => {
+    
+          try {
+            this.valueTargetService.getTargetList(this.planId, time.id).subscribe(rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                let valueTargetListTargets: ValueTargetListTargetModel[];
+                valueTargetListTargets = result.data;
+    
+                this.data.push(valueTargetListTargets);
+              } else {
+                this.toast.error(result.message);
+              }
+            }, error => {
+              this.toast.error(error.statusText);
+            })
+          } catch (error) {
+            this.toast.error(error.statusText);
           }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+    
+        }) */
 
-    })
+    try {
+      for (let i = 0; i < this.times.length; ++i) {
+        const time = this.times[i];
+        const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, time.id).toPromise();
+        if (result.code == 0) {
+          let valueTargetListTargets: ValueTargetListTargetModel[];
+          valueTargetListTargets = result.data;
+
+          this.data.push(valueTargetListTargets);
+        } else {
+          this.toast.error(result.message);
+        }
+      }
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
-  exportExcel(){
+  exportExcel() {
     try {
       this.valueTargetService.exportReportFull(this.planId).subscribe(rs => {
         Basic.exportExcel(rs, "ValueTargetListTarget");

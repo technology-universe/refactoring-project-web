@@ -54,21 +54,18 @@
                             </div>
                         </div>
 
-                        <div class="row mb-3">
+                        <div class="row mb-3" *ngIf="planId">
                             <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
 
-                                <button class="btn btn-primary p-2" (click)="editMode()" *ngIf="!isEdit"><span class="mdi mdi-pencil"></span> Thêm/Xóa chỉ tiêu</button>
-                                <button class="btn btn-primary p-2" (click)="openModal()" *ngIf="isEdit"><span class="mdi mdi-plus"></span> Thêm chỉ tiêu</button>
-                                
+                                <button class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
+                                <button class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
+
                                 <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                     selectionMode="checkbox" [(selection)]="treeService.selectedNode"
-                                    (onNodeSelect)="onNodeSelect($event)"
-                                    (onNodeUnselect)="onNodeUnselect($event)"
                                     styleClass="p-treetable-sm">
                                     <ng-template pTemplate="header">
                                         <tr>
-                                            <th></th>
                                             <th>{{'indicator-target-name' | translate}}</th>
                                             <th>{{'indicator-target-description' | translate}}</th>
                                             <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
@@ -76,9 +73,6 @@
                                     </ng-template>
                                     <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                         <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                            <td>
-                                                <p-treeTableCheckbox [value]="rowNode" *ngIf="isEdit"></p-treeTableCheckbox>
-                                            </td>
                                             <td style="white-space: nowrap;">
                                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                 {{rowData.name}}
@@ -111,5 +105,7 @@
         </div>
     </div>
 </div>
+
 <confirm-modal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<app-target-create-modal #targetCreateModel1></app-target-create-modal>
+<app-target-create-modal #targetCreateModalComponent1></app-target-create-modal>
+<app-planning-select-modal #PlanningSelectModalComponent1></app-planning-select-modal>

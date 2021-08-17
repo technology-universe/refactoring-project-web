@@ -19,7 +19,7 @@ import { TimeService } from '../../shared/services/time.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
 import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
-
+import { PlanningSelectModalComponent } from '../planning-select-modal/planning-select-modal.component';
 
 @Component({
     selector: 'app-create',
@@ -39,13 +39,14 @@ export class CreateComponent implements OnInit {
     //trees: TreeNode[] = []
     //page: number = 1;
     //pageSize: number = 10;
-    isEdit: boolean;
 
     reports: ReportModel[] = [];
     years: string[] = [];
 
-    @ViewChild('targetCreateModel1') private modalComponent: TargetCreateModalComponent
+    @ViewChild('targetCreateModalComponent1') private targetCreateModalComponent: TargetCreateModalComponent
+    @ViewChild('PlanningSelectModalComponent1') private planningSelectModalComponent: PlanningSelectModalComponent
 
+    
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -72,7 +73,6 @@ export class CreateComponent implements OnInit {
                 else this.isCreatePage = false;
             }
         })
-        this.isEdit = false;
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
     }
@@ -90,7 +90,7 @@ export class CreateComponent implements OnInit {
         if (!this.isCreatePage && this.planId) {
             this.loadData();
         }
-        this.loadNodes()
+        this.loadNodes();
     }
 
     get id() {
@@ -161,7 +161,7 @@ export class CreateComponent implements OnInit {
                         this.planId = result.data.id;
                         this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.routerService.navigate(['/indicators/planning'], {});
+                        this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
                     } else {
                         this.toast.error(result.message);
                     }
@@ -251,22 +251,20 @@ export class CreateComponent implements OnInit {
     }
 
     loadNodes(){
-        if(this.isEdit){ this.loadNodes_edit() }
-        else { this.loadNodes_view() }
-    }
-    loadNodes_view(){
+        if(!this.planId) return;
+
         this.loading = true;
         try {
-            this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
+            this.targetService.getByPlanId(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let planTargets: PlanTargetModel[] = result.data;
+                    let targets: TargetModel[] = result.data;
 
                     this.treeService = new TreeService();
                     this.treeService.expandAll = true;
-                    planTargets.forEach(x => {
-                        let treeNode = this.json2TreeNode(x.target);
-                        let treeNodeItem = new TreeNodeItem(x.target.id, x.target.parentId, treeNode);
+                    targets.forEach(x => {
+                        let treeNode = this.json2TreeNode(x);
+                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
                         this.treeService.nodeArray.push(treeNodeItem);
                     });
                     this.treeService.buildTree();
@@ -285,88 +283,37 @@ export class CreateComponent implements OnInit {
         }
         this.loading = false;
     }
-    loadNodes_edit() {
-        this.loading = true;
-        try {
-            this.targetService.getList().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let targets: TargetModel[] = result.data;
 
-                    this.treeService = new TreeService();
-                    this.treeService.expandAll = true;
-                    targets.forEach(x => {
-                        let treeNode = this.json2TreeNode(x);
-                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    });
-                    this.treeService.buildTree();
+    openTargetModal() {
+        this.targetCreateModalComponent.isCreatePage = true;
+        this.targetCreateModalComponent.planId = this.planId;
 
-                    // Load dữ liệu Plan Target
-                    if (!this.isCreatePage && this.planId) {
-                        this.planTargetService.getByPlanId(this.planId).subscribe(rs2 => {
-                            let result_PlanTarget = rs2 as ApiReturnModel;
-                            if (result_PlanTarget.code == 0) {
-                                let planTargets: PlanTargetModel[] = result_PlanTarget.data;
-                                let keysToBeSelected = planTargets.map(x => x.targetId)
+        this.targetCreateModalComponent.loadNodes();
+        this.targetCreateModalComponent.loadUnit();
+        this.targetCreateModalComponent.open();
 
-                                this.treeService.buildSelectedNode(keysToBeSelected);
-
-                                this.treeNodes = this.treeService.treeNodes;
-                                //this.treeService.treeNodes = [...this.treeService.treeNodes];
-                            }
-                        })
-                    } else {
-                        this.treeNodes = this.treeService.treeNodes;
-                    }
-
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-
-    onNodeSelect(event){
-        this.treeService.changePartial(event.node.data.id);
-    }
-    onNodeUnselect(event){
-        this.treeService.changePartial(event.node.data.id);
-    }
-
-    openModal() {
-        this.modalComponent.isCreatePage = true;
-        this.modalComponent.loadNodes();
-        this.modalComponent.loadUnit();
-        this.modalComponent.open();
-
-        this.modalComponent.passEntry.subscribe(() => {
-            this.closeModal();
+        this.targetCreateModalComponent.passEntry.subscribe(() => {
+            this.closeTargetModal();
         })
     }
 
-    closeModal() {
+    closeTargetModal() {
         this.loadNodes();
     }
 
     targetEdit(id: string) {
-        this.modalComponent.isCreatePage = false;
-        this.modalComponent.targetId = id;
+        this.targetCreateModalComponent.isCreatePage = false;
+        this.targetCreateModalComponent.targetId = id;
+        this.targetCreateModalComponent.planId = this.planId;
         
-        this.modalComponent.loadData();
-        this.modalComponent.loadNodes();
-        this.modalComponent.loadUnit();
+        this.targetCreateModalComponent.loadData();
+        this.targetCreateModalComponent.loadNodes();
+        this.targetCreateModalComponent.loadUnit();
 
-        this.modalComponent.open();
+        this.targetCreateModalComponent.open();
 
-        this.modalComponent.passEntry.subscribe(() => {
-            this.closeModal();
+        this.targetCreateModalComponent.passEntry.subscribe(() => {
+            this.closeTargetModal();
         })
     }
 
@@ -397,8 +344,18 @@ export class CreateComponent implements OnInit {
         this.deleteModal.close();
     }
 
-    editMode(){
-        this.isEdit = true;
+    openPlanModal(){
+        this.planningSelectModalComponent.planId = this.planId;
+        
+        this.planningSelectModalComponent.loadData();
+        this.planningSelectModalComponent.open();
+
+        this.planningSelectModalComponent.passEntry.subscribe(() => {
+            this.closePlanModal();
+        })
+    }
+
+    closePlanModal(){
         this.loadNodes();
     }
 }

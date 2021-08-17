@@ -52,6 +52,7 @@
                                     <ng-template pTemplate="header">
                                         <tr>
                                             <th>{{'indicator-target-name' | translate}}</th>
+                                            <th>{{'category-exim-good-unit' | translate}}</th>
                                             <ng-container *ngIf="planDetail && planDetail.report == '1'">
                                                 <th>{{'indicator-valuetarget-value' | translate}}</th>
                                                 <th>{{'indicator-valuetarget-compare1' | translate}}</th>
@@ -74,6 +75,7 @@
                                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                 {{rowData.name}}
                                             </td>
+                                            <td>{{rowData.unitName}}</td>
                                             <ng-container *ngIf="planDetail && planDetail.report == '1'">
                                                 <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
                                                 <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare1' | translate}}" [value]="rowData.compare1"></td>
