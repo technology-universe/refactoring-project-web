@@ -1,0 +1,187 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-12 stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="detail-page">
+                        <div class="title">
+                            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                            <span>{{'indicator-report' | translate}}</span>
+
+                            <div class="group-right-items row">
+                                <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
+                            </div>
+                        </div>
+
+
+
+
+                    <table style="width: 100%;">
+                        <tr>
+                            <td style="width: 50%">Biểu số 06/SCT-BCT</td>
+                            <td style="text-align:center; padding-left:13pt">Đơn vị báo cáo: Sở Công Thương Tỉnh Bình Dương</td>
+                        </tr>
+                        <tr>
+                            <td>Ban hành kèm theo Thông tư số 41/2016/TT-BCT</td>
+                            <td style="text-align:center;">Đơn vị nhận báo cáo: Cục Xuất nhập khẩu</td>
+                        </tr>
+                        <tr>
+                            <td>ngày 30 tháng 12 năm 2016 của Bộ trưởng Bộ Công Thương</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Ngày nhận báo cáo: Ngày 22 hàng tháng</td>
+                            <td></td>
+                        </tr>
+                    </table>
+                    <br />
+                    <h2 style="text-align:center">BÁO CÁO KIM NGẠCH XUẤT KHẨU, NHẬP KHẨU</h2>
+                    <h3 style="text-align:center">Tháng 7 năm 2020</h3>
+                    
+                    <br /><br />
+                    
+                    <table class="MainTable" style="width:100%">
+                        <tr class="MainTable_Header">
+                            <td rowspan="3">TT</td>
+                            <td rowspan="3">Chỉ tiêu</td>
+                            <td colspan="6">Năm báo cáo</td> 
+                            <td colspan="4">Năm trước</td> 
+                            <td colspan="6">Tỷ lệ (%)</td> 
+                        </tr>
+                        <tr class="MainTable_Header">
+                            <td colspan="2">Thực hiện tháng trước</td>
+                            <td colspan="2">Ước tính tháng báo cáo</td>
+                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
+
+                            <td colspan="2">Thực hiện tháng báo cáo</td>
+                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
+
+                            <td colspan="2">Ước tính tháng báo cáo so với thực hiện tháng trước</td>
+                            <td colspan="2">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</td>
+                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</td>
+                        </tr>
+                        <tr class="MainTable_Header">
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                        </tr>
+                        <tr class="MainTable_SubHeader">
+                            <td>A</td>
+                            <td>B</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>10</td>
+                            <td>11=3/1</td>
+                            <td>12=4/2</td>
+                            <td>13=3/7</td>
+                            <td>14=4/8</td>
+                            <td>15=5/9</td>
+                            <td>16=6/16</td>
+                        </tr>
+                        <tr class="MainTable_Row" *ngFor="let vl of valueTargetListTargets">
+                            <td></td>
+                            <td *ngIf="vl.parentId">{{vl.name}}</td>
+                            <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+                            <td>{{vl.amount}}</td>
+                            <td>{{vl.value}}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </table>
+
+                    <br /><br />
+
+                    <table style="width:100%">
+                        <tr>
+                            <td style="text-align:center; font-size:13pt"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td>
+                            <td style="text-align:center; font-size:13pt"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td>
+                            <td style="text-align:center; font-size:13pt">..., ngày ... tháng ... năm ...</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center; font-size:13pt"><b>Người lập biểu</b></td>
+                            <td style="text-align:center; font-size:13pt"><b>Người kiểm tra biểu</b></td>
+                            <td style="text-align:center; font-size:13pt"><b>Thủ trưởng đơn vị</b></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center; font-size:13pt">(ký, ghi rõ họ tên)</td>
+                            <td style="text-align:center; font-size:13pt">(ký, ghi rõ họ tên)</td>
+                            <td style="text-align:center; font-size:13pt">(Ký, họ và tên, đóng dấu)</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </table>
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
