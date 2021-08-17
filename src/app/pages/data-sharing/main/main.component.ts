@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { MapComponent } from '../map/map.component';
+import { UpdateNameComponent } from '../update-name/update-name.component';
 
 @Component({
   selector: 'app-main',
@@ -15,6 +16,7 @@ import { MapComponent } from '../map/map.component';
 })
 export class MainComponent implements OnInit {
   @ViewChild(MapComponent) _map;
+  @ViewChild(UpdateNameComponent) _updateFieldNameModal;
   //url
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -220,6 +222,14 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  openUpdateFieldName(id: string){
+    this._updateFieldNameModal.open(id);
+  }
+
+  onUpdateFieldNameSuccess(){
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
   }
   //#endregion
 }

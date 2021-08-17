@@ -65,12 +65,14 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th class="middle-vertical">{{'data_sharing-attributes' | translate}}</th>
+                                        <th></th>
                                         <th class="text-center" style="width: 90px;">{{'global_share' | translate}} ({{numberOfSharingAttrs}}/{{layerAttributes.length}})</th>
                                     </tr>
                                   </thead>
                                 <tbody *ngIf="layerAttributes.length > 0">
                                     <tr style="height: 45px!important;">
                                         <td ><b>{{"global_all" | translate}}</b></td>   
+                                        <td></td>
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="la_checkShareAll()" #la_all 
@@ -81,6 +83,9 @@
                                         <td >
                                             {{attr.name}} 
                                         </td>   
+                                        <td class="text-right">
+                                            <button class="btn btn-action mr-3 hover-show" title="{{'data_sharing-update_fields' | translate}}" (click)="openUpdateFieldName(attr.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        </td>
                                         <td class="text-center">
                                             <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
                                             [checked]="la_checkAllowShare(attr.allowShare)" #la_attr 
@@ -112,3 +117,4 @@
         </div>
     </div>
 </div>
+<update-name (onUpdateSuccess)="onUpdateFieldNameSuccess()"></update-name>

@@ -11,6 +11,7 @@
     "global_download": "Tải về",
     "global_back": "Trở về",
     "global_name": "Tên",
+    "global_name_en": "Tên tiếng Anh",
     "global_desc": "Mô tả",
     "global_group": "Nhóm",
     "global_key": "Key",
@@ -292,6 +293,8 @@
     "data_sharing-sharing_field_success": "Chia sẻ thuộc tính thành công",
     "data_sharing-disabled_sharing_all_fields_success": "Bỏ chia sẻ tất cả thuộc tính thành công",
     "data_sharing-sharing_all_fields_success": "Chia sẻ tất cả thuộc tính thành công",
+    "data_sharing-update_fields": "Cập nhật thuộc tính",
+    "data_sharing-update_fields_success": "Cập nhật tên thuộc tính thành công",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
