@@ -48,7 +48,6 @@ export class SyncLogComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.logs = result['data']
-                console.log(this.logs)
             }
             else {
                 this.toast.error(result.message);
