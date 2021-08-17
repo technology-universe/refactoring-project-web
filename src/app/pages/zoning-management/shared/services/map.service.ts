@@ -283,11 +283,14 @@ export class MapService {
     return featureLayer;
   }
 
-  public initFeatureLayer(url) {
+  public initFeatureLayer(url, expression?) {
     var featureLayer = new FeatureLayer({
       url: url,
       outFields: MapDefaultConfig.arcgisServerSettings.fields,
     });
+    if (expression) {
+      featureLayer.definitionExpression = expression;
+    }
     return featureLayer;
   }
 

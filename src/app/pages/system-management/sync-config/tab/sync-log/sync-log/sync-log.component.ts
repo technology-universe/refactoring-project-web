@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { SyncLogService } from '../../../../shared/services/sync-log.service';
-import { SyncLogModel } from '../../../../shared/models/sync-log.model';
+import { SyncLogModel, SyncLogPagingModel } from '../../../../shared/models/sync-log.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { Router, ActivatedRoute } from '@angular/router'
@@ -14,14 +14,15 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 })
 export class SyncLogComponent implements OnInit {
 
-    logs: SyncLogModel[] = []
+    logPaging: SyncLogPagingModel
+    listLog: SyncLogModel[] = []
     //pagination
-    page: number
+    pageIndex: number
     pageSize: number = 10;
     searchKey: string = ""
     sortBy: string = 'createdAt'
     sortOrder: string = 'desc'
-    differ: any
+    allPages: number
     @ViewChild(ConfirmModalComponent) deleteModal;
 
     title: string;
@@ -32,7 +33,7 @@ export class SyncLogComponent implements OnInit {
     constructor(private router: Router, private service: SyncLogService, public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
-            this.page = data.page ? parseInt(data.page) : 1;
+            this.pageIndex = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
             this.sortOrder = data.sort ? data.sort : "desc";
             this.sortBy = data.sortBy ? data.sortBy : "createdAt";
@@ -40,14 +41,16 @@ export class SyncLogComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getList(this.pageIndex, this.pageSize, this.sortBy, this.sortOrder, this.searchKey)
     }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string) {
-        this.service.getList(sortBy, sortOrder, searchKey).subscribe(data => {
+    getList(pageIndex: number, pageSize: number, sortBy: string, sortOrder: string, searchKey: string) {
+        this.service.getListPaging(pageIndex, pageSize, sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
-                this.logs = result['data']
+                this.logPaging = result.data as SyncLogPagingModel
+                this.listLog = this.logPaging.content
+                this.allPages = this.logPaging.totalElements
             }
             else {
                 this.toast.error(result.message);
@@ -55,17 +58,14 @@ export class SyncLogComponent implements OnInit {
         })
     }
 
-    loadData(sortOrder: string, sortBy: string, searchKey: string) {
-        try {
-            this.getList(sortBy, sortOrder, searchKey);
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+    search($event) {
+        this.pageIndex = 1
+        this.searchKey = $event['search_string']
+        this.getList(this.pageIndex, this.pageSize, this.sortBy, this.sortOrder, this.searchKey)
     }
 
-    search($event) {
-        this.page = 1
-        this.searchKey = $event['search_string']
-        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    changePage($event) {
+        this.pageIndex = $event as number;
+        this.getList(this.pageIndex, this.pageSize, this.sortBy, this.sortOrder, this.searchKey)
     }
 }

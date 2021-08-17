@@ -32,7 +32,7 @@
                         <tr
                             *ngFor="let stage of listStage | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{stage.code}}</td>
-                            <td>{{stage.stage}}</td>
+                            <td>{{stage.name}}</td>
                             <td class="text-center">{{stage.fromDate | date: 'yyyy-MM-dd'}}</td>
                             <td class="text-center">{{stage.toDate | date: 'yyyy-MM-dd'}}</td>
                             <td class="text-center">

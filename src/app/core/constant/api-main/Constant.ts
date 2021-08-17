@@ -289,7 +289,7 @@ export const Constant = {
     // SYNC LOGS
     SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
-    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     SYNC_LOG_DELETE: "SyncLog/{id}",
     SYNC_LOG_CREATE: "SyncLog",
     SYNC_LOG_UPDATE: "SyncLog/{id}",
@@ -310,7 +310,7 @@ export const Constant = {
     // CONNECT LGSP
     CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}",
     // ITP Industrial Cluster
-    ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster',
+    ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_INDUSTRIAL_CLUSTER_DETAIL: 'ITPIndustrialCluster/{id}',
     ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
@@ -318,7 +318,7 @@ export const Constant = {
     ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
     
     // ITP Industrial Park
-    ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark',
+    ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_INDUSTRIAL_PARK_DETAIL: 'ITPIndustrialPark/{id}',
     ITP_INDUSTRIAL_PARK_CREATE: "ITPIndustrialPark",

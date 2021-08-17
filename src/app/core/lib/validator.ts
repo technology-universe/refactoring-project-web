@@ -256,6 +256,18 @@ export class Validator{
     }
     else return null;
   }
+
+  public static FloatValidator: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    let pattern = new RegExp(/^[0-9]*[.]?[0-9]+$/);
+    let valid =  pattern.test(char);
+    if (!valid) {
+      return  {
+        'invalidFloat': { value: 'Not an float' }
+      }
+    }
+    else return null;
+  }
 }
 
 export function MustMatch(controlName: string, matchingControlName: string) {
