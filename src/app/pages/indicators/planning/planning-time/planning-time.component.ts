@@ -127,7 +127,7 @@ export class PlanningTimeComponent implements OnInit {
     this.deleteModal.open(id);
   }
 
-  viewReport(id: string) {
+/*   viewReport(id: string) {
     let url = '';
     if (this.planDetail.report == '1')
       url = 'indicators/planning/view-report/report1';
@@ -143,6 +143,14 @@ export class PlanningTimeComponent implements OnInit {
         TimeId: id
       }
     });
+  } */
+
+  viewReport(id: string) {
+    this.routerService.navigate(['indicators/planning/view-report', this.planId], { queryParams: {
+      PlanId: this.planId,
+      Report: this.planDetail.report,
+      TimeId: id
+    }});
   }
 
   report(){

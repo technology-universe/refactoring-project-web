@@ -87,9 +87,12 @@
                                 <ng-container *ngFor="let vlArr of data; let j = index">
                                     <td>{{ (data[j])[i].value }}</td>
                                 </ng-container>
-                                <td>{{ (data[data.length - 1])[i].compare1 }}</td>
+                                <!-- <td>{{ (data[data.length - 1])[i].compare1 }}</td>
                                 <td>{{ (data[data.length - 1])[i].compare2 }}</td>
-                                <td>{{ (data[data.length - 1])[i].compare3 }}</td>
+                                <td>{{ (data[data.length - 1])[i].compare3 }}</td> -->
+                                <td>{{ currentValueModel[i].compare1 }}</td>
+                                <td>{{ currentValueModel[i].compare2 }}</td>
+                                <td>{{ currentValueModel[i].compare3 }}</td>
                             </tr>
                         </ng-container>
                     </table>

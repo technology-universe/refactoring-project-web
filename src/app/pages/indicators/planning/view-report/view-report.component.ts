@@ -23,7 +23,9 @@ export class ViewReportComponent implements OnInit {
   planId: string;
   planDetail: PlanModel;
 
+  timeId: string;
   times: TimeModel[] = [];
+  currentValueModel: ValueTargetListTargetModel[];
 
   data: any[] = [];
 
@@ -38,6 +40,10 @@ export class ViewReportComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.planId = params.id;
     })
+
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.timeId = params['TimeId'];
+    });
   }
 
   ngOnInit(): void {
@@ -115,6 +121,11 @@ export class ViewReportComponent implements OnInit {
           valueTargetListTargets = result.data;
 
           this.data.push(valueTargetListTargets);
+          
+          if(time.id == this.timeId){
+            this.currentValueModel = valueTargetListTargets;
+          }
+
         } else {
           this.toast.error(result.message);
         }
