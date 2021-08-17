@@ -140,6 +140,7 @@ export class MainComponent implements OnInit {
 
   ll_changePage($event) {
     this.ll_page = $event as number;
+    this.changeUrl();
   }
 
   //#endregion
