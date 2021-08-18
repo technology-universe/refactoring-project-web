@@ -10,7 +10,7 @@ import autoTable from 'jspdf-autotable';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
-import { dataexample, dataexample1, dataExample2, dataExample3, dataTable, dataTable1 } from '../../shared/sharemodles/models';
+import { dataexample } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'stats-tabs-count',
@@ -24,19 +24,22 @@ export class TabsCountComponent implements OnInit {
   dataTableParent = [];
   dataTableChild = [];
   allDataTable = [];
-  colCriterionName = [];
-  dataTime = [];
-  rowCriterion: any[];
-  colCriterion: number;
+
+  location = [];
+  cri = [];
+
   modelCode: number;
   rowClicked;
   itemClicked;
   title: string;
-  objectData = "";
+  objectData = [];
+  dataTableGenerateAll = [];
+  times = [];
+  typeLocation: string = '';
   objectDataChild = "";
   page: number = 1;
   pageSize: number = 10;
-
+  statistic = [];
   searchKey: string = "";
   titleStatictis = [];
 
@@ -56,74 +59,351 @@ export class TabsCountComponent implements OnInit {
 
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
-        this.allDataTable = [];
-        this.dataTableParent = [];
-        this.dataTableChild = [];
-        if (res.data.modelCode == 1) {
-          this.modelCode = 1;
-          this.allDataTable = res.data.statistical;
-          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].type);
-        }
-        if (res.data.modelCode == 2) {
-          this.modelCode = 2;
-          this.generateData2(res.data.statistical);
-          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].type);
 
-        }
-        if (res.data.modelCode == 3) {
-          this.modelCode = 3;
-          this.titleStatictis = res.data.statistical;
+        this.titleStatictis = [];
+        this.typeLocation = '';
 
-          this.generateData3(res.data.statistical);
-          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].child[0].type);
-        }
-        if (res.data.modelCode == 4) {
+        this.statistic = res.data.statistic;
+        this.title = res.data.title;
+        this.location = res.data.structure.districts;
+        this.cri = res.data.structure.criteria;
+        this.times = res.data.structure.times;
+
+        if (res.data.structure.criteria != null && res.data.structure.districts != null && res.data.structure.times != null) {
+          console.log(res);
           this.modelCode = 4;
-          this.titleStatictis = res.data.statistical;
-
-          this.generateData4(res.data.statistical);
-          this.title = res.data.statistical[0].child[0].value;
-          this.objectData = Basic.lowercaseFirstLetter(res.data.statistical[0].child[0].child[0].type);
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          this.titleStatictis = res.data.structure.times;
+          this.checkDisOrWard(this.location);
+          this.getObjectKey(this.cri);
+          this.selectItem(this.titleStatictis[0], 0);
+        }
+        if (res.data.structure.criteria == null && res.data.structure.districts != null && res.data.structure.times != null) {
+          console.log(res);
+          this.modelCode = 3;
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          this.titleStatictis = res.data.structure.times;
+          this.checkDisOrWard(this.location);
+          this.getObjectKey(this.cri);
+          this.selectItem(this.titleStatictis[0], 0);
+        }
+        if (res.data.structure.criteria != null && res.data.structure.districts == null && res.data.structure.times != null) {
+          console.log(res);
+          this.modelCode = 2;
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          // this.times = res.data.structure.times;
+          this.getObjectKey(this.cri);
+          this.generateData2();
+        }
+        if (res.data.structure.criteria != null && res.data.structure.districts != null && res.data.structure.times == null) {
+          console.log(res);
+          this.modelCode = 2;
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          // this.times = res.data.structure.times;
+          this.checkDisOrWard(this.location);
+          this.getObjectKey(this.cri);
+          this.generateData21();
+        }
+        if (res.data.structure.criteria == null && res.data.structure.districts == null && res.data.structure.times != null) {
+          console.log(res);
+          this.modelCode = 2;
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          // this.times = res.data.structure.times;
+          // this.checkDisOrWard(this.location);
+          this.getObjectKey(this.cri);
+          this.generateData21();
+        }
+        if (res.data.structure.criteria == null && res.data.structure.districts != null && res.data.structure.times == null) {
+          console.log(res);
+          this.modelCode = 2;
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          // this.times = res.data.structure.times;
+          this.checkDisOrWard(this.location);
+          this.getObjectKey(this.cri);
+          this.generateData21();
+        }
+        if (res.data.structure.criteria != null && res.data.structure.districts == null && res.data.structure.times == null) {
+          console.log(res);
+          this.modelCode = 2;
+          // this.statistic = res.data.statistic;
+          // this.title = res.data.title;
+          // this.location = res.data.structure.districts;
+          // this.cri = res.data.structure.criteria;
+          // this.times = res.data.structure.times;
+          this.getObjectKey(this.cri);
+          this.generateData21();
         }
       }
     });
   }
-  generateData4(data) {
-    // this.titleStatictis = data;
-    console.log(data[0])
-    this.selectItem(data[0], 0);
+  checkDisOrWard(data) {
+
+    if (data.length > 1) {
+      this.typeLocation = 'district';
+    }
+    if (data.length == 1) {
+      this.typeLocation = 'ward';
+    }
   }
-  generateData3(data) {
-    this.selectItem(data[0], 0);
-    // this.generateData2(data[0].child)
+  getObjectKey(data) {
+    this.objectData = [];
+    if (this.typeLocation == 'district') {
+      this.objectData.push('Quận/Huyện');
+      if (data == null) {
+        this.objectData.push("Số lượng");
+      }
+      else {
+        for (let i = 0; i < data.values.length; i++) {
+          this.objectData.push(data.values[i].name);
+        }
+      }
+
+    }
+    if (this.typeLocation == 'ward') {
+      this.objectData.push('Phường/Xã');
+      if (data == null) {
+        this.objectData.push("Số lượng");
+      }
+      else {
+        for (let i = 0; i < data.values.length; i++) {
+          this.objectData.push(data.values[i].name);
+        }
+      }
+    }
+    if (this.typeLocation == '') {
+      if (this.times != null) {
+        this.objectData.push('Thời gian');
+        if (data == null) {
+          this.objectData.push("Số lượng");
+        }
+        else {
+          for (let i = 0; i < data.values.length; i++) {
+            this.objectData.push(data.values[i].name);
+          }
+        }
+      }
+      else {
+        this.objectData.push("Tiêu chí");
+        this.objectData.push("Số lượng");
+      }
+
+    }
   }
-  selectItem(data, idx) {
+  generateData(index) {
+
+    let dataTableGenerate = [];
+    this.dataTableGenerateAll = [];
+    let cri = this.cri.values;
+    if (this.typeLocation == 'district') {
+      for (let i = 0; i < this.location.length; i++) {
+        dataTableGenerate = [];
+        dataTableGenerate.push(this.location[i].name);
+        for (let u = 0; u < cri.length; u++) {
+          let stringCode = index + '_' + this.location[i].code + '_' + cri[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataTableGenerateAll.push(dataTableGenerate);
+      }
+    }
+    if (this.typeLocation == 'ward') {
+      let codeDis = this.location[0].code;
+      let ward = this.location[0].wards;
+      for (let i = 0; i < ward.length; i++) {
+        dataTableGenerate = [];
+        dataTableGenerate.push(ward[i].name);
+        for (let u = 0; u < cri.length; u++) {
+          let stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + cri[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataTableGenerateAll.push(dataTableGenerate);
+      }
+    }
+  }
+  checkValue(stringCode) {
+    for (let i = 0; i < this.statistic.length; i++) {
+      if (this.statistic[i].code == stringCode) {
+        return this.statistic[i].value
+      }
+    }
+  }
+
+  generateData3(index) {
+    let dataTableGenerate = [];
+    this.dataTableGenerateAll = [];
+    if (this.typeLocation == 'district') {
+      for (let i = 0; i < this.location.length; i++) {
+        dataTableGenerate = [];
+        dataTableGenerate.push(this.location[i].name);
+        let stringCode = index + '_' + this.location[i].code;
+        var value = this.checkValue(stringCode);
+        dataTableGenerate.push(value);
+        this.dataTableGenerateAll.push(dataTableGenerate);
+      }
+    }
+    if (this.typeLocation == 'ward') {
+      let codeDis = this.location[0].code;
+      let ward = this.location[0].wards;
+      for (let i = 0; i < ward.length; i++) {
+        dataTableGenerate = [];
+        dataTableGenerate.push(ward[i].name);
+        let stringCode = index + '_' + codeDis + '_' + ward[i].code;
+        var value = this.checkValue(stringCode);
+        dataTableGenerate.push(value);
+        this.dataTableGenerateAll.push(dataTableGenerate);
+      }
+    }
+  }
+  selectItem(time, idx) {
     // debugger
     this.itemClicked = -1;
     if (this.modelCode == 3) {
-      console.log(data)
-      if (this.itemClicked === idx) {this.itemClicked = -1;}
-      else {this.itemClicked = idx;}
-      this.generateData2(data.child)
+      console.log(time)
+      if (this.itemClicked === idx) { this.itemClicked = -1; }
+      else { this.itemClicked = idx; }
+      this.generateData3(time.code)
 
     }
     if (this.modelCode == 4) {
-      console.log(data)
-      if (this.itemClicked === idx) {this.itemClicked = -1;}
-      else {this.itemClicked = idx;}
-      this.generateData2(data.child[0].child)
-
+      // console.log(time)
+      if (this.itemClicked === idx) { this.itemClicked = -1; }
+      else { this.itemClicked = idx; }
+      this.generateData(time.code)
     }
+
 
   }
-  generateData2(data) {
-    console.log(data.length)
-    if (data.length > 0) {
-      for (let i = 0; i < data.length; i++) {
-        this.dataTableParent = data;
+  generateData21() {
+    let dataTableGenerate = [];
+    this.dataTableGenerateAll = [];
+    if (this.typeLocation == 'district') {
+      if (this.cri != null) {
+        let cri = this.cri.values;
+        for (let i = 0; i < this.location.length; i++) {
+          dataTableGenerate = [];
+          dataTableGenerate.push(this.location[i].name);
+          for (let u = 0; u < cri.length; u++) {
+            let stringCode = this.location[i].code + '_' + cri[u].code;
+            var value = this.checkValue(stringCode);
+
+            dataTableGenerate.push(value);
+          }
+          this.dataTableGenerateAll.push(dataTableGenerate);
+        }
+      }
+      else {
+        for (let i = 0; i < this.location.length; i++) {
+          dataTableGenerate = [];
+          dataTableGenerate.push(this.location[i].name);
+          let stringCode = this.location[i].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+          this.dataTableGenerateAll.push(dataTableGenerate);
+        }
+      }
+
+    }
+    if (this.typeLocation == 'ward') {
+      if (this.cri != null) {
+        let cri = this.cri.values;
+        let location = this.location[0].wards;
+        let disCode = this.location[0].code;
+        for (let i = 0; i < location.length; i++) {
+          dataTableGenerate = [];
+          dataTableGenerate.push(location[i].name);
+          for (let u = 0; u < cri.length; u++) {
+            let stringCode = disCode + '_' + location[i].code + '_' + cri[u].code;
+            var value = this.checkValue(stringCode);
+
+            dataTableGenerate.push(value);
+          }
+          this.dataTableGenerateAll.push(dataTableGenerate);
+        }
+      }
+      else {
+        let location = this.location[0].wards;
+        let disCode = this.location[0].code;
+        for (let i = 0; i < location.length; i++) {
+          dataTableGenerate = [];
+          dataTableGenerate.push(location[i].name);
+          let stringCode = disCode + '_' + location[i].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+          this.dataTableGenerateAll.push(dataTableGenerate);
+        }
       }
     }
-    this.RowSelected(data[0], 0)
+    if (this.typeLocation == '') {
+      if (this.cri == null) {
+        for (let i = 0; i < this.times.length; i++) {
+          dataTableGenerate = [];
+          dataTableGenerate.push(this.times[i].name);
+
+          let stringCode = this.times[i].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+
+          this.dataTableGenerateAll.push(dataTableGenerate);
+        }
+      }
+      else {
+        let cri = this.cri.values;
+        for (let i = 0; i < cri.length; i++) {
+          dataTableGenerate = [];
+          dataTableGenerate.push(cri[i].name);
+
+          let stringCode = cri[i].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+
+          this.dataTableGenerateAll.push(dataTableGenerate);
+        }
+      }
+    }
+
+
+  }
+  generateData2() {
+    let dataTableGenerate = [];
+    this.dataTableGenerateAll = [];
+    let cri = this.cri.values;
+
+    for (let i = 0; i < this.times.length; i++) {
+      dataTableGenerate = [];
+      dataTableGenerate.push(this.times[i].name);
+      for (let u = 0; u < cri.length; u++) {
+        let stringCode = this.times[i].code + '_' + cri[u].code;
+        var value = this.checkValue(stringCode);
+
+        dataTableGenerate.push(value);
+      }
+      this.dataTableGenerateAll.push(dataTableGenerate);
+    }
   }
 
   // changePage() {

@@ -12,10 +12,10 @@
 <div class="col-lg-12 grid-margin stretch-card">
     <div class="card">
         <div class="card-body" >
-            <h4 *ngIf="modelCode == 4" class="text-center font-weight-bold col-12 m-0 p-0">{{'statistic-btn-title' | translate}} {{title}}</h4>
-            <div class="col-12 d-inline-flex justify-content-center" *ngIf="modelCode == 4 || modelCode == 3">
+            <h4 class="text-center font-weight-bold col-12 m-0 p-0">{{title}}</h4>
+            <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="modelCode == 4 || modelCode == 3">
                 <nav class="nav" *ngFor="let item of titleStatictis let id = index;">
-                    <a class="nav-link border" (click)="selectItem(item,id)" [style.background-color]="itemClicked == id ? '#0086fa' : 'white'" [style.color]="itemClicked == id ? 'white' : 'black'">{{item.value}}</a>
+                    <a class="nav-link border" (click)="selectItem(item,id)" [style.background-color]="itemClicked == id ? '#0086fa' : 'white'" [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
                 </nav>
             </div>
             <canvas id="myChart" #exportChart ></canvas>

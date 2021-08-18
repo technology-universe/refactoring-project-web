@@ -48,6 +48,8 @@ export class TabsRecordComponent implements OnInit {
   public ngOnInit() {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
+        console.log(res);
+        
         this.allDataTable = [];
         // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
         this.allDataTable = res.data.list;

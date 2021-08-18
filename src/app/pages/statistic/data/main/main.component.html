@@ -24,6 +24,10 @@
                         </div>
                         <div class="ml-2">
                             <h5>{{"statistic-criterion" | translate }}</h5>
+                            <!-- <selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listCriterion" [title]="selectboxTitleCriterion" (onSelect)="onChangeCriterion($event)">
+                                <option class="title" value="">{{'statistic-select-criterion' | translate}} asd</option>
+                                <option *ngFor="let item of listCriterion">{{item.name}}</option>
+                            </selectbox-w-search> -->
                             <select class="form-control custom-select mb-3" [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)">
                                 <option class="title" value="">{{'statistic-select-criterion' | translate}}</option>
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
@@ -119,11 +123,11 @@
                                 <select class="form-control custom-select mb-3" (change)="onChangeDistrict($event)">
                                     <option class="title" value="">{{'statistic-range_by_zone-district' | translate}}</option>
                                     <option value="all">{{'statistic-range-all' | translate}}</option>
-                                    <option *ngFor="let item of districtName " value="{{item.id2}}">{{item.name}}</option>
+                                    <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}</option>
                                 </select>
                                 <select class="custom-select form-control mb-3" [attr.disabled]="selectionDistrict ? null : true" (change)="onChangeWard($event)">
                                     <option class="title" value="">{{'statistic-range_by_zone-ward' | translate}}</option>
-                                    <option *ngFor="let item of wardNames" value="{{item.id3}}">{{item.name}}</option>
+                                    <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -139,8 +143,8 @@
                 <button class="btn btn-success" title="{{'statistic-save' | translate}}" (click)="openSaveStatisticModal()"><i class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
                 <button class="btn btn-info ml-2" title="{{'statistic-list_saving_data-title' | translate}}" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
             </div>
-            <div class="card">
-                <div class="card-body">
+            <div class="card" >
+                <div class="card-body" style="overflow:auto;">
                     <report-detail></report-detail>
                 </div>
             </div>

@@ -423,7 +423,7 @@
 
     "statistic-infor": "Thông tin thống kê",
     "statistic-criterion":"Tiêu chí thống kê",
-    "statistic-data": "Lớp dữ liệu,",
+    "statistic-data": "Lớp dữ liệu",
     "statistic-list": "Danh sách báo cáo",
     "statistic-select-criterion":"--- Tiêu chí ---",
     "statistic-select-layer" : "--- Chọn lớp dữ liệu ---",
@@ -540,6 +540,8 @@
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
     "statistic-data-local": "Tên khu vực",
+
+
     "data-management-id": "ID",
     "data-management-code": "Mã",
     "data-management-shape": "Tọa độ",

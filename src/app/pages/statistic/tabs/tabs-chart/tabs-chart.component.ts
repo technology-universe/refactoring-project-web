@@ -60,12 +60,19 @@ export class TabsChartComponent implements OnInit {
   allDataTable = [];
   barChartLabels: Label[] = [];
   barChartData = [];
+  statistic = [];
+
   labelCri = [];
+  time = [];
+  typeLocation: string = '';
   titleStatictis = [];
   modelCode: number;
   itemClicked;
   title: string;
   myCharts: any;
+  dataChartGenerateAll = [];
+  location = [];
+  cri = [];
   @ViewChild('mychart') mychart: ElementRef;
 
   constructor(
@@ -76,90 +83,362 @@ export class TabsChartComponent implements OnInit {
   ngOnInit(): void {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
+        this.title = res.data.title;
+        this.cri = res.data.structure.criteria;
+        this.location = res.data.structure.districts;
+        this.statistic = res.data.statistic;
+        this.time = res.data.structure.times;
 
-        this.barChartData = [];
+        this.typeLocation = '';
+        // this.title = '';
         this.titleStatictis = [];
-        if (res.data.modelCode == 1) {
-          this.modelCode = 1;
-          this.dataTable = res.data.statistical;
-          this.loadData(this.dataTable);
-        }
-        if (res.data.modelCode == 2) {
-          this.modelCode = 2;
-          this.dataTable = res.data.statistical;
-          this.loadData2(this.dataTable);
-        }
-        if (res.data.modelCode == 3) {
-          this.modelCode = 3;
-          this.dataTable = res.data.statistical;
-          this.loadData3(this.dataTable);
-        }
-        if (res.data.modelCode == 4) {
-          this.modelCode = 4;
-          this.dataTable = res.data.statistical;
-          this.title = res.data.statistical[0].child[0].value;
-          this.loadData4(this.dataTable);
-        }
+        // this.cri = [];
+        // this.location = [];
+        // this.statistic = [];
+        // this.time = [];
+        this.barChartData = [];
+        this.barChartLabels = [];
 
+        if (this.cri != null && this.location != null && this.time != null) {
+          console.log(res);
+          this.modelCode = 4;
+          this.titleStatictis = res.data.structure.times;
+          // this.cri = res.data.structure.criteria;
+          // this.location = res.data.structure.districts;
+          // this.statistic = res.data.statistic;
+          // this.time = res.data.structure.times;
+          this.checkDisOrWard(this.location);
+          this.selectItem(this.time[0], 0)
+
+        }
+        if (this.cri == null && this.location != null && this.time != null) {
+          console.log(res);
+          this.modelCode = 3;
+          this.titleStatictis = res.data.structure.times;
+          // this.cri = res.data.structure.criteria;
+          // this.location = res.data.structure.districts;
+          // this.statistic = res.data.statistic;
+          // this.time = res.data.structure.times;
+          this.checkDisOrWard(this.location);
+          this.selectItem(this.time[0], 0)
+        }
+        if (this.cri != null && this.location == null && this.time != null) {
+          console.log(res);
+          this.modelCode = 2;
+          // this.title = res.data.title;
+          // this.cri = res.data.structure.criteria;
+          // this.location = res.data.structure.districts;
+          // this.statistic = res.data.statistic;
+          // this.time = res.data.structure.times;
+          this.getBarChartLabel();
+          this.loadDataChart2();
+        }
+        if (this.cri != null && this.location != null && this.time == null) {
+          console.log(res);
+          this.modelCode = 2;
+          this.getBarChartLabel();
+          this.loadDataChart2();
+        }
+        if (this.cri == null && this.location == null && this.time != null) {
+          console.log(res);
+          this.modelCode = 1;
+          this.getBarChartLabel();
+          this.loadChartData1();
+        }
+        if (this.cri == null && this.location != null && this.time == null) {
+          console.log(res);
+          this.modelCode = 1;
+          this.getBarChartLabel();
+          this.loadChartData1();
+        }
+        if (this.cri != null && this.location == null && this.time == null) {
+          console.log(res);
+          this.modelCode = 1;
+          this.getBarChartLabel();
+          this.loadChartData1();
+        }
       }
 
     })
 
   }
+
+
+  getBarChartLabel() {
+    if (this.location == null && this.time != null) {
+      for (let i = 0; i < this.time.length; i++) {
+        this.barChartLabels.push(this.time[i].name);
+      }
+    }
+    if (this.time == null && this.location != null) {
+      this.checkDisOrWard(this.location);
+    }
+    if (this.time == null && this.location == null) {
+      let cri = this.cri.values;
+      for (let i = 0; i < cri.length; i++) {
+        this.barChartLabels.push(cri[i].name);
+      }
+    }
+  }
+  checkDisOrWard(data) {
+
+    if (data.length > 1) {
+      this.typeLocation = 'district';
+      for (let i = 0; i < data.length; i++) {
+        this.barChartLabels.push(data[i].name);
+      }
+      console.log(this.barChartLabels);
+
+    }
+    if (data.length == 1) {
+      this.typeLocation = 'ward';
+      let listWard = data[0].wards;
+      for (let i = 0; i < listWard.length; i++) {
+        this.barChartLabels.push(listWard[i].name);
+      }
+      console.log(this.barChartLabels);
+    }
+  }
+  loadDataChart(index) {
+    // debugger
+    var countCri = this.cri.values.length;
+
+    let dataTableGenerate = [];
+    this.dataChartGenerateAll = [];
+
+    if (this.typeLocation == 'district') {
+      for (let u = 0; u < countCri; u++) {
+        dataTableGenerate = [];
+        for (let i = 0; i < this.location.length; i++) {
+          let stringCode = index + '_' + this.location[i].code + '_' + this.cri.values[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataChartGenerateAll.push(dataTableGenerate);
+      }
+    }
+    if (this.typeLocation == 'ward') {
+      let codeDis = this.location[0].code;
+      let ward = this.location[0].wards;
+
+      for (let u = 0; u < countCri; u++) {
+        dataTableGenerate = [];
+        for (let i = 0; i < ward.length; i++) {
+          let stringCode = index + '_' + codeDis + '_' + ward[i].code + '_' + this.cri.values[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataChartGenerateAll.push(dataTableGenerate);
+        console.log(this.dataChartGenerateAll);
+      }
+    }
+    // if (this.typeLocation == '') {
+
+    //   let time = this.time;
+    //   for (let u = 0; u < countCri; u++) {
+    //     dataTableGenerate = [];
+    //     for (let i = 0; i < time.length; i++) {
+    //       let stringCode = time[i] + '_' + this.cri.values[u].code;
+    //       var value = this.checkValue(stringCode);
+
+    //       dataTableGenerate.push(value);
+    //     }
+    //     this.dataChartGenerateAll.push(dataTableGenerate);
+    //     console.log(this.dataChartGenerateAll);
+    //   }
+    // }
+
+    this.setModel1(this.dataChartGenerateAll)
+  }
+  loadDataChart3(index) {
+
+    this.barChartData = [];
+
+    if (this.typeLocation == 'district') {
+      this.barChartData = [];
+      for (let i = 0; i < this.location.length; i++) {
+        let stringCode = index + '_' + this.location[i].code;
+        var value = this.checkValue(stringCode);
+
+        this.barChartData.push(value);
+      }
+      console.log(this.dataChartGenerateAll);
+      this.loadChart();
+
+    }
+    if (this.typeLocation == 'ward') {
+      let codeDis = this.location[0].code;
+      let ward = this.location[0].wards;
+
+      this.barChartData = [];
+      for (let i = 0; i < ward.length; i++) {
+        let stringCode = index + '_' + codeDis + '_' + ward[i].code;
+        var value = this.checkValue(stringCode);
+
+        this.barChartData.push(value);
+      }
+      console.log(this.barChartData);
+      this.loadChart();
+
+    }
+
+
+  }
+  checkValue(stringCode) {
+    for (let i = 0; i < this.statistic.length; i++) {
+      if (this.statistic[i].code == stringCode) {
+        return this.statistic[i].value
+      }
+    }
+  }
+
   selectItem(item, idx) {
     this.itemClicked = -1;
     if (this.modelCode == 3) {
-      this.loadData2(item.child);
-      console.log(item,idx)
-      if (this.itemClicked === idx){ this.itemClicked = -1;}
-      else {this.itemClicked = idx;}
+      this.loadDataChart3(item.code);
+      console.log(item, idx)
+      if (this.itemClicked === idx) { this.itemClicked = -1; }
+      else { this.itemClicked = idx; }
 
     }
 
     if (this.modelCode == 4) {
-      console.log(item)
-      this.loadData2(item.child[0].child)
-      if (this.itemClicked === idx) {this.itemClicked = -1;}
-      else {this.itemClicked = idx;}
+      this.loadDataChart(item.code);
+      console.log(item, idx)
+      if (this.itemClicked === idx) { this.itemClicked = -1; }
+      else { this.itemClicked = idx; }
     }
   }
-  loadData4(data) {
-    this.titleStatictis = data;
-    this.selectItem(data[0], 0);
-    console.log(data[0]);
-  }
-  loadData3(data) {
-    this.titleStatictis = data;
-    this.selectItem(data[0], 0);
-    console.log(data[0]);
-  }
-  loadData2(data) {
-    // debugger
-    var countCri = data[0].child.length;
-    var dataModel = [];
-    for (let u = 0; u < countCri; u++) {
-      var b = [];
+  loadDataChart2() {
+    var countCri = this.cri.values.length;
+    let dataTableGenerate = [];
+    this.dataChartGenerateAll = [];
+    if (this.typeLocation == '') {
 
-      for (let i = 0; i < data.length; i++) {
-        var a = data[i].child;
-        b.push(a[u].sum)
+      let time = this.time;
+      for (let u = 0; u < countCri; u++) {
+        dataTableGenerate = [];
+        for (let i = 0; i < time.length; i++) {
+          let stringCode = time[i].code + '_' + this.cri.values[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataChartGenerateAll.push(dataTableGenerate);
+        console.log(this.dataChartGenerateAll);
       }
-      dataModel.push(b);
     }
-    this.setModel(data, dataModel)
+    if (this.typeLocation == 'district') {
 
-  }
-  setModel(data, dataModel) {
-    this.barChartLabels = [];
-    for (let i = 0; i < data.length; i++) {
-      this.barChartLabels.push(data[i].value)
+      let location = this.location;
+      for (let u = 0; u < countCri; u++) {
+        dataTableGenerate = [];
+        for (let i = 0; i < location.length; i++) {
+          let stringCode = location[i].code + '_' + this.cri.values[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataChartGenerateAll.push(dataTableGenerate);
+        console.log(this.dataChartGenerateAll);
+      }
     }
-    let label = data[0].child;
+    if (this.typeLocation == 'ward') {
+
+      let location = this.location[0].wards;
+      for (let u = 0; u < countCri; u++) {
+        dataTableGenerate = [];
+        for (let i = 0; i < location.length; i++) {
+          let stringCode = this.location[0].code + '_' + location[i].code + '_' + this.cri.values[u].code;
+          var value = this.checkValue(stringCode);
+
+          dataTableGenerate.push(value);
+        }
+        this.dataChartGenerateAll.push(dataTableGenerate);
+        console.log(this.dataChartGenerateAll);
+      }
+    }
+    this.setModel1(this.dataChartGenerateAll)
+  }
+  loadChartData1() {
+    if (this.typeLocation == '') {
+      if (this.time != null) {
+        this.barChartData = [];
+        for (let i = 0; i < this.time.length; i++) {
+          let stringCode = this.time[i].code;
+          var value = this.checkValue(stringCode);
+
+          this.barChartData.push(value);
+        }
+      }
+      if (this.time == null) {
+        let cri = this.cri.values
+        this.barChartData = [];
+        for (let i = 0; i < cri.length; i++) {
+          let stringCode = cri[i].code;
+          var value = this.checkValue(stringCode);
+
+          this.barChartData.push(value);
+        }
+      }
+
+      console.log(this.barChartData);
+      this.loadChart();
+    }
+    if (this.typeLocation == 'district') {
+
+      this.barChartData = [];
+      for (let i = 0; i < this.location.length; i++) {
+        let stringCode = this.location[i].code;
+        var value = this.checkValue(stringCode);
+
+        this.barChartData.push(value);
+      }
+      console.log(this.barChartData);
+      this.loadChart();
+    }
+    if (this.typeLocation == 'ward') {
+      let ward = this.location[0].wards;
+      this.barChartData = [];
+      for (let i = 0; i < ward.length; i++) {
+        let stringCode = this.location[0].code + '_' + ward[i].code;
+        var value = this.checkValue(stringCode);
+
+        this.barChartData.push(value);
+      }
+      console.log(this.barChartData);
+      this.loadChart();
+    }
+  }
+  // loadData3(data) {
+  //   this.titleStatictis = data;
+  //   this.selectItem(data[0], 0);
+  //   console.log(data[0]);
+  // }
+  // loadData2(data) {
+  //   // debugger
+  //   var countCri = data[0].child.length;
+  //   var dataModel = [];
+  //   for (let u = 0; u < countCri; u++) {
+  //     var b = [];
+  //     for (let i = 0; i < data.length; i++) {
+  //       var a = data[i].child;
+  //       b.push(a[u].sum)
+  //     }
+  //     dataModel.push(b);
+  //   }
+  //   this.setModel(data, dataModel)
+
+  // }
+  setModel1(dataModel) {
+    // let label = data[0].child;
     var dataSets = [];
-    for (let i = 0; i < label.length; i++) {
-      this.labelCri.push(label[i].value)
+    for (let i = 0; i < this.cri.values.length; i++) {
+      // this.labelCri.push(label[i].value)
       let data = {
-        label: label[i].value,
+        label: this.cri.values[i].name,
         data: dataModel[i],
         backgroundColor: backGroundColor[i],
         borderColor: borderColor[i],
@@ -169,13 +448,33 @@ export class TabsChartComponent implements OnInit {
     }
     this.loadChart2(dataSets)
   }
-  loadData(data) {
-    for (let i = 0; i < data.length; i++) {
-      this.barChartData.push(data[i].sum);
-      this.barChartLabels.push(data[i].value)
-    }
-    this.loadChart();
-  }
+  // setModel(data, dataModel) {
+  //   this.barChartLabels = [];
+  //   for (let i = 0; i < data.length; i++) {
+  //     this.barChartLabels.push(data[i].value)
+  //   }
+  //   let label = data[0].child;
+  //   var dataSets = [];
+  //   for (let i = 0; i < label.length; i++) {
+  //     this.labelCri.push(label[i].value)
+  //     let data = {
+  //       label: label[i].value,
+  //       data: dataModel[i],
+  //       backgroundColor: backGroundColor[i],
+  //       borderColor: borderColor[i],
+  //       borderWidth: 1
+  //     };
+  //     dataSets.push(data);
+  //   }
+  //   this.loadChart2(dataSets)
+  // }
+  // loadData(data) {
+  //   for (let i = 0; i < data.length; i++) {
+  //     this.barChartData.push(data[i].sum);
+  //     this.barChartLabels.push(data[i].value)
+  //   }
+  //   this.loadChart();
+  // }
   loadChart2(data) {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
@@ -186,8 +485,14 @@ export class TabsChartComponent implements OnInit {
         plugins: {
           title: {
             display: true,
-            text: 'Chart.js Bar Chart - Stacked'
           },
+        },
+        scales: {
+          yAxes: [{
+            ticks: {
+              beginAtZero: true
+            }
+          }]
         },
         responsive: true,
       },
@@ -201,12 +506,20 @@ export class TabsChartComponent implements OnInit {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
     }
+    console.log(this.barChartData);
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {
         legend: {
           display: false
         },
+        scales: {
+          yAxes: [{
+            ticks: {
+              beginAtZero: true
+            }
+          }]
+        }
       },
       data: {
         labels: this.barChartLabels,
