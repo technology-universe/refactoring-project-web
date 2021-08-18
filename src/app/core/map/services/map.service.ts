@@ -45,6 +45,7 @@ export class MapService {
   _drawGraphic?: Graphic;
   _searchSpatialGraphic?: Graphic[] = [];
   _importExcelDataGraphic?: Graphic[] = [];
+  _searchByRadiusGraphic?: Graphic;
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
@@ -110,7 +111,7 @@ export class MapService {
 
       this.mapView.constraints = {
         minZoom: 10,
-        maxZoom: 20
+        maxZoom: 19
       };
     }
 
@@ -596,6 +597,33 @@ export class MapService {
         let geometry = this.createCircleGraphic(e.vertices);
         callback(e.vertices, geometry);
       });
+    }
+
+    public drawCircleByCenterAndRadius(geometry, radius: number, callback){
+        if (this._searchByRadiusGraphic) this.clearSearchByRadiusGraphic();
+
+        const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
+
+        const circleGeometry = new Circle({
+          center: geometry,
+          geodesic: true,
+          numberOfPoints: 100,
+          radius: radius,
+          radiusUnit: "meters"
+        });
+
+        this._searchByRadiusGraphic = new Graphic({
+          geometry: circleGeometry,
+          symbol: simpleMarkerSymbol
+        })
+        
+        this.mapView.graphics.add(this._searchByRadiusGraphic);
+
+        callback(circleGeometry);
+    }
+
+    public clearSearchByRadiusGraphic(){
+      this.mapView.graphics.remove(this._searchByRadiusGraphic);
     }
 
     public createPointGraphic(coordinates): any {
