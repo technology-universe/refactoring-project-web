@@ -106,6 +106,8 @@
     </div>
 </div>
 
-<confirm-modal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-<app-target-create-modal #targetCreateModalComponent1></app-target-create-modal>
-<app-planning-select-modal #PlanningSelectModalComponent1></app-planning-select-modal>
+<confirm-modal #confirmTargetDeleteModal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #confirmPlanSelectModal (onClick)="submitPlanSelect($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
+<app-target-create-modal #targetCreateModal></app-target-create-modal>
+<app-planning-select-modal #PlanningSelectModal></app-planning-select-modal>

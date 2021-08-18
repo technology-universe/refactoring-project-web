@@ -22,8 +22,8 @@ export class PlanningSelectModalComponent implements OnInit {
   @Output() passEntry: EventEmitter<any> = new EventEmitter();
 
   planId: string;
-
   plans: PlanModel[] = [];
+  selectedPlanId: string;
 
   page: number = 1;
   pageSize: number = 10;
@@ -106,54 +106,8 @@ export class PlanningSelectModalComponent implements OnInit {
   }
 
   importData(planId: string) {
-    try {
-      this.targetService.getByPlanId(planId).subscribe(async rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let targets: TargetModel[] = result.data;
-
-          let map: string[] = [];
-          for(let i = 0; i< targets.length; ++i){
-            const target = targets[i];
-            if(!target.parentId){
-
-              const oldId = target.id;
-              target.id = undefined;
-              target.planId = this.planId;
-
-              const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-              map[oldId] = result2.data.id;
-            }
-          }
-
-          for(let i = 0; i< targets.length; ++i){
-            const target = targets[i];
-            if(target.parentId){
-
-              const oldId = target.id;
-              target.id = undefined;
-              target.planId = this.planId;
-              target.parentId = map[target.parentId];
-
-              const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-              map[oldId] = result2.data.id;
-            }
-          }
-
-          this.close();
-
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+    this.selectedPlanId = planId;
+    this.close();
   }
-
-
-
+  
 }

@@ -36,19 +36,15 @@ export class CreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
-    //trees: TreeNode[] = []
-    //page: number = 1;
-    //pageSize: number = 10;
 
     reports: ReportModel[] = [];
     years: string[] = [];
 
-    @ViewChild('targetCreateModalComponent1') private targetCreateModalComponent: TargetCreateModalComponent
-    @ViewChild('PlanningSelectModalComponent1') private planningSelectModalComponent: PlanningSelectModalComponent
-
+    @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
+    @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
     
-    //delete modal
-    @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild('confirmTargetDeleteModal') deleteModal;
+    @ViewChild('confirmPlanSelectModal') confirmPlanSelectModal;
     title: string;
     subTitle: string;
     modalType: string;
@@ -285,14 +281,14 @@ export class CreateComponent implements OnInit {
     }
 
     openTargetModal() {
-        this.targetCreateModalComponent.isCreatePage = true;
-        this.targetCreateModalComponent.planId = this.planId;
+        this.targetCreateModal.isCreatePage = true;
+        this.targetCreateModal.planId = this.planId;
 
-        this.targetCreateModalComponent.loadNodes();
-        this.targetCreateModalComponent.loadUnit();
-        this.targetCreateModalComponent.open();
+        this.targetCreateModal.loadNodes();
+        this.targetCreateModal.loadUnit();
+        this.targetCreateModal.open();
 
-        this.targetCreateModalComponent.passEntry.subscribe(() => {
+        this.targetCreateModal.passEntry.subscribe(() => {
             this.closeTargetModal();
         })
     }
@@ -302,17 +298,17 @@ export class CreateComponent implements OnInit {
     }
 
     targetEdit(id: string) {
-        this.targetCreateModalComponent.isCreatePage = false;
-        this.targetCreateModalComponent.targetId = id;
-        this.targetCreateModalComponent.planId = this.planId;
+        this.targetCreateModal.isCreatePage = false;
+        this.targetCreateModal.targetId = id;
+        this.targetCreateModal.planId = this.planId;
         
-        this.targetCreateModalComponent.loadData();
-        this.targetCreateModalComponent.loadNodes();
-        this.targetCreateModalComponent.loadUnit();
+        this.targetCreateModal.loadData();
+        this.targetCreateModal.loadNodes();
+        this.targetCreateModal.loadUnit();
 
-        this.targetCreateModalComponent.open();
+        this.targetCreateModal.open();
 
-        this.targetCreateModalComponent.passEntry.subscribe(() => {
+        this.targetCreateModal.passEntry.subscribe(() => {
             this.closeTargetModal();
         })
     }
@@ -345,17 +341,73 @@ export class CreateComponent implements OnInit {
     }
 
     openPlanModal(){
-        this.planningSelectModalComponent.planId = this.planId;
+        this.planningSelectModal.planId = this.planId;
         
-        this.planningSelectModalComponent.loadData();
-        this.planningSelectModalComponent.open();
+        this.planningSelectModal.loadData();
+        this.planningSelectModal.open();
 
-        this.planningSelectModalComponent.passEntry.subscribe(() => {
+        this.planningSelectModal.passEntry.subscribe(() => {
             this.closePlanModal();
         })
     }
 
     closePlanModal(){
-        this.loadNodes();
+        if(this.planningSelectModal.selectedPlanId){
+            this.title = "Nhập chỉ tiêu";
+            this.subTitle = "Bạn có chắc chắn muốn nhập chỉ tiêu từ kế hoạch này?";
+            this.modalType = "insert";
+
+            this.confirmPlanSelectModal.open(this.planningSelectModal.selectedPlanId);
+        }
+    }
+
+    submitPlanSelect($event){
+        try {
+            this.targetService.getByPlanId($event).subscribe(async rs => {
+              let result = rs as ApiReturnModel;
+              if (result.code == 0) {
+                let targets: TargetModel[] = result.data;
+      
+                let map: string[] = [];
+                for(let i = 0; i< targets.length; ++i){
+                  const target = targets[i];
+                  if(!target.parentId){
+      
+                    const oldId = target.id;
+                    target.id = undefined;
+                    target.planId = this.planId;
+      
+                    const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
+                    map[oldId] = result2.data.id;
+                  }
+                }
+      
+                for(let i = 0; i< targets.length; ++i){
+                  const target = targets[i];
+                  if(target.parentId){
+      
+                    const oldId = target.id;
+                    target.id = undefined;
+                    target.planId = this.planId;
+                    target.parentId = map[target.parentId];
+      
+                    const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
+                    map[oldId] = result2.data.id;
+                  }
+                }
+      
+                this.confirmPlanSelectModal.close();
+                this.loadNodes();
+      
+              } else {
+                this.toast.error(result.message);
+              }
+            }, error => {
+              this.toast.error(error.statusText);
+            })
+      
+          } catch (error) {
+            this.toast.error(error.statusText);
+          }
     }
 }

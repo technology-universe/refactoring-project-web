@@ -60,11 +60,7 @@ export class AddDataComponent implements OnInit {
         this.treeService.expandAll = true;
     }
 
-    ngOnInit(): void {      
-        this.loadTime();
-        this.loadData();
-        this.loadNodes();
-
+    ngOnInit(): void {
         if (this.isCreatePage) {
             this.actionFormGroup = new FormGroup({
                 id: new FormControl(''),
@@ -79,16 +75,22 @@ export class AddDataComponent implements OnInit {
                 timeId: new FormControl({value: '', disabled: true}, [Validators.required])
             });
         }
+
+        this.loadTime();
+        this.loadData();
+        this.loadNodes();
     }
 
     createFormGroup(){
-        this.valueTargetListTargets.forEach(node => {
+        for(let i = 0; i < this.valueTargetListTargets.length; ++i){
+            const node = this.valueTargetListTargets[i];
+
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
             this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
             this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
             this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
             this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(node.compare3));
-        });
+        }
     }
 
     get id() {
@@ -178,17 +180,15 @@ export class AddDataComponent implements OnInit {
             this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' :  this.timeId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let valueTargetSelModels: ValueTargetListTargetModel[] = result.data;
-                    
-                    this.valueTargetListTargets = [...valueTargetSelModels];
+                    this.valueTargetListTargets = result.data;
                     this.createFormGroup();
 
-                    valueTargetSelModels.forEach(x => {
-                        let treeNode = this.json2TreeNode(x);
-                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+                    for(let i = 0; i < this.valueTargetListTargets.length; ++i){
+                        const valueTargetListTarget = this.valueTargetListTargets[i];
+                        let treeNode = this.json2TreeNode(valueTargetListTarget);
+                        let treeNodeItem = new TreeNodeItem(valueTargetListTarget.id, valueTargetListTarget.parentId, treeNode);
                         this.treeService.nodeArray.push(treeNodeItem);
-                    });
+                    }
 
                     this.treeService.buildTree();
                     this.treeNodes = this.treeService.treeNodes;
