@@ -37,3 +37,8 @@ export class ClickResultModel {
     data: any;
     objClass: LayerEditorModel;
 }
+
+export class UpdateFieldNameModel {
+    name: string;
+    nameEn: string;
+}

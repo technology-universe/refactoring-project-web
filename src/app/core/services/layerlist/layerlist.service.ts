@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { UpdateFieldNameModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 
 @Injectable({
@@ -73,6 +72,26 @@ export class LayerListService {
     let data = {
       allowShare: allowShare ? 1 : 0
     }
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  getLayerFieldDetail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_DETAILS).replace("{field_id}", id);
+    return this.http.get(url, {headers: headers});
+  }
+
+  updateLayerFieldName(id: string, data: UpdateFieldNameModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
     
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data, {headers: headers});

@@ -285,6 +285,14 @@ export const Constant = {
     SYNC_TASK_CREATE: "SyncTask",
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    
+    // SYNC LOGS
+    SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
+    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    SYNC_LOG_DELETE: "SyncLog/{id}",
+    SYNC_LOG_CREATE: "SyncLog",
+    SYNC_LOG_UPDATE: "SyncLog/{id}",
 
     // OBJCLASS
     OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA",
@@ -351,11 +359,48 @@ export const Constant = {
     POSITION_UPDATE: 'Position/{id}',
     POSITION_DELETE: "Position/{id}",
 
+    //INDICATOR
+    INDICATOR_PLAN_LIST: 'IndicatorPlan',
+    INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
+    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLAN_SEARCH_BYYEAR: "IndicatorPlan/GetListByYear?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}",
+    INDICATOR_PLAN_CREATE: 'IndicatorPlan',
+    INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
+    INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
+
+    INDICATOR_TARGET_LIST: 'IndicatorTarget',
+    INDICATOR_TARGET_DETAIL: 'IndicatorTarget/{id}',
+    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_TARGET_PARENTID: "IndicatorTarget/of/{id}",
+    INDICATOR_TARGET_CREATE: 'IndicatorTarget',
+    INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
+    INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
+
+    INDICATOR_TIME_LIST: 'IndicatorTime',
+    INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
+    
+    INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_PLANID: "IndicatorPlanTarget/PlanId/{id}",
+    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
+    INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
+
+    INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
+    INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
+    INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
+    INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}",
+
     // ITP_STAGE
     STAGE_LIST: 'Stage',
     STAGE_CREATE: 'Stage',
     STAGE_UPDATE: 'Stage/{id}',
     STAGE_DELETE: "Stage/{id}",
     STAGE_DETAIL: "Stage/{id}"
-
+    
 }

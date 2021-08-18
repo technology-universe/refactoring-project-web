@@ -40,6 +40,7 @@
                     <tr>
                         <th>{{'indicator-target-name' | translate}}</th>
                         <th>{{'indicator-target-description' | translate}}</th>
+                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
@@ -50,7 +51,8 @@
                             {{rowData.name}}
                         </td>
                         <td>{{rowData.description}}</td>
-                        <td class="text-center"></td>
+                        <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
+                        <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -60,13 +62,11 @@
                     </tr>
                 </ng-template>
             </p-treeTable>
-            <div class="mt-2" *ngIf="targets.length == 0">
-                <i class="not-found-content">{{'global_not-found' | translate}}</i>
-            </div>
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="targets.length"
-                [boundaryLinks]="true" aria-label="Default pagination"
-                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                [ellipses]="false"></ngb-pagination>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
+            [boundaryLinks]="true" aria-label="Default pagination"
+            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+            [ellipses]="false"
+            (pageChange)="onPageChange()"></ngb-pagination>
         </div>
     </div>
 </div>

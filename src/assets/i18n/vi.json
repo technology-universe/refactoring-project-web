@@ -11,6 +11,7 @@
     "global_download": "Tải về",
     "global_back": "Trở về",
     "global_name": "Tên",
+    "global_name_en": "Tên tiếng Anh",
     "global_desc": "Mô tả",
     "global_group": "Nhóm",
     "global_key": "Key",
@@ -292,6 +293,8 @@
     "data_sharing-sharing_field_success": "Chia sẻ thuộc tính thành công",
     "data_sharing-disabled_sharing_all_fields_success": "Bỏ chia sẻ tất cả thuộc tính thành công",
     "data_sharing-sharing_all_fields_success": "Chia sẻ tất cả thuộc tính thành công",
+    "data_sharing-update_fields": "Cập nhật thuộc tính",
+    "data_sharing-update_fields_success": "Cập nhật tên thuộc tính thành công",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
@@ -1215,7 +1218,15 @@
     "indicator-plan-update": "Cập nhật thông tin kế hoạch",
     "indicator-plan-name": "Tên kế hoạch",
     "indicator-plan-name_require": "Tên kế hoạch là bắt buộc",
+    "indicator-plan-report": "Báo cáo",
     "indicator-plan-target": "Danh sách chỉ tiêu",
+    "indicator-plan-year": "Năm của báo cáo",
+    "indicator-plan-year_label": "Năm",
+    "indicator-plan-confirmdelete_title": "Chắc chắn xóa kế hoạch?",
+    "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
+    "indicator-plan_buttonViewReport": "Xem báo cáo",
+
     "indicator-target": "Chỉ tiêu",
     "indicator-target-create": "Tạo chỉ tiêu",
     "indicator-target-update": "Cập nhật thông tin chỉ tiêu",
@@ -1223,9 +1234,24 @@
     "indicator-target-name_require": "Tên chỉ tiêu là bắt buộc",
     "indicator-target-description": "Mô tả",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
+    "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",
+    "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+ 
     "indicator-time": "Mốc thời gian",
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
+    "indicator-report-addData": "Nhập báo cáo",
+    "indicator-report-print": "In báo cáo",
+    "indicator-report-export": "Xuất file Excel",
+
+    "indicator-valuetarget": "Số liệu chỉ tiêu",
+    "indicator-valuetarget-amount": "Số lượng",
+    "indicator-valuetarget-value": "Giá trị",
+    "indicator-valuetarget-confirmdelete_title": "Chắc chắn xóa dữ liệu chỉ tiêu?",
+    "indicator-valuetarget-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
+    "indicator-valuetarget-compare1": "So với tháng trước của năm báo cáo",
+    "indicator-valuetarget-compare2": "So với tháng cùng kỳ năm trước",
+    "indicator-valuetarget-compare3": "Lỹ kế so với lỹ kế cùng kỳ năm trước",
 
     "zoning-management-stage-code": "Mã giai đoạn",
     "zoning-management-stage-stage": "Giai đoạn",
@@ -1234,6 +1260,10 @@
     "zoning-management-stage-code-required": "Vui lòng nhập mã giai đoạn",
     "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
     "zoning-management-stage-from-date-required": "Vui lòng nhập ngày bắt đầu",
-    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc"
+    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc",
 
+    "sync-config-log-objClass": "Lớp đối tượng",
+    "sync-config-log-action": "Thao tác",
+    "sync-config-log-result": "Kết quả",
+    "sync-config-log-created-at": "Thời gian tạo"
 }
