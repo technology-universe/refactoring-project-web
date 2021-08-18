@@ -426,7 +426,7 @@
 
     "statistic-infor": "Thông tin thống kê",
     "statistic-criterion":"Tiêu chí thống kê",
-    "statistic-data": "Lớp dữ liệu,",
+    "statistic-data": "Lớp dữ liệu",
     "statistic-list": "Danh sách báo cáo",
     "statistic-select-criterion":"--- Tiêu chí ---",
     "statistic-select-layer" : "--- Chọn lớp dữ liệu ---",
@@ -539,37 +539,11 @@
     "statistic-range-all":"Tất cả",
     "statistic-data-year":"Năm",
     "statistic-data-month":"Tháng",
-
-    "statistic-data-SafeDistance": "Điều kiện về khoảng cách an toàn",
-    "statistic-data-CertStatus": "Tình trạng cấp giấy chứng nhận đủ điều kiện",
-    "statistic-data-EligibleFPFF": "Điều kiện PCCC, nghiệm thu PCCC",
-    "statistic-data-TrafficConnect": "Đầu nối giao thông",
-    "statistic-data-AppraisalFPFF": "Thẩm duyệt PCCC",
-    "statistic-data-AsBuilt": "Hoàn công công trình đưa vào sử dụng",
-    "statistic-data-HasIncidentRespEqpt": "Trang thiết bị ứng phó sự cố cháy nổ",
-    "statistic-data-EqptStatus": "Tình trạng thiết bị",
-    "statistic-data-ManagementRoles": "Đơn vị quản lý",
-    "statistic-data-Management": "Hình thức quản lý",
-    "statistic-data-Type": "Loại siêu thị",
-    "statistic-data-StatusMarket":"Tình trạng hoạt động",
-    "statistic-data-HasStoreRecoverSellEqpt": "Trang thiết bị chứa thu hồi và bán xăng dầu",
-    "statistic-data-HasLightningProtectEqpt": "Trang thiết bị chống sét và nối đất",
-    "statistic-data-ChemSafTrnSitu": "Tình hình huấn luyện an toàn hóa chất",
-
-    "statistic-data-PlanStatus": "Tình trạng xây dựng kế hoạch biện pháp",
-    "statistic-data-Incident": "Tình hình sự cố",
-    "statistic-data-Depot": "Kho chứa",
-    "statistic-data-HasEqpt": "Trang thiết bị ứng phó sự cố",
-    "statistic-data-Situation": "Tình hình diễn tập định kỳ ứng phó sự cố",
-    "statistic-data-LicenseStatus": "Tình trạng cấp giấy phép hạn chế",
-
-
-
-    
-
+    "statistic-data-quater":"Quý",
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
     "statistic-data-local": "Tên khu vực",
+
 
     "data-management-id": "ID",
     "data-management-code": "Mã",
