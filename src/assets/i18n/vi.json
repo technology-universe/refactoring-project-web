@@ -738,6 +738,10 @@
     "editor-widget-download_sample_file": "Tải về tệp mẫu",
     "editor-widget-import_invalid_file": "Tệp tải lên không hợp lệ. Gợi ý: Định dạng tệp tải lên phải là xlsx.",
     "editor-widget-import_file_success": "Thêm mới dữ liệu từ tệp Excel thành công.",
+    "editor-widget-import_file_review": "Xem trước dữ liệu tải lên.",
+    "editor-widget-error_import_file_null": "Dữ liệu tải lên rỗng.",
+    "editor-widget-error_import_file": "Dữ liệu tải lên tồn tại dữ liệu tọa độ không hợp lệ. Vui lòng kiểm tra lại!",
+    "editor-widget-error_import_file_miss_coord": "Dữ liệu tải lên không tồn tại thông tin tọa độ. Vui lòng kiểm tra lại!",
 
     "map-layer_changetype": "Chuyển sang quản lý dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",

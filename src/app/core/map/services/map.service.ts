@@ -44,6 +44,7 @@ export class MapService {
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
   _searchSpatialGraphic?: Graphic[] = [];
+  _importExcelDataGraphic?: Graphic[] = [];
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
@@ -893,6 +894,61 @@ export class MapService {
     public clearSpatialQueryResults(){
       if (this._searchSpatialGraphic.length > 0){
         for (let item of this._searchSpatialGraphic){
+          this.mapView.graphics.remove(item);
+        }
+      }  
+    }
+
+    public showImportExcelData(type: string, importData: any[]){
+      this.clearImportExcelData();
+      let symbol;
+      if (type == "Point") symbol = MapDefaultConfig.importExcelData.point;
+      if (type == "Polygon") symbol = MapDefaultConfig.importExcelData.polygon;
+      this._importExcelDataGraphic = [];
+      importData.map(e => {
+        if (type == "Point") {
+          let coordStrArr = e.ShapeCoords.split(",");
+          let coordinates = [parseFloat(coordStrArr[0]), parseFloat(coordStrArr[1])]
+          const point = {
+            type: 'point',
+            x: coordinates[0],
+            y: coordinates[1],
+            spatialReference: this.spatialReferenceVn2000BDG()
+          };
+    
+          let graphic = new Graphic({
+            geometry: point,
+            symbol: symbol
+          }); 
+          this._importExcelDataGraphic.push(graphic);
+        } 
+        if (type == "Polygon") {
+          let coordStrArr = e.ShapeCoords.split(";");
+          let rings = [];
+          for (let coordStr of coordStrArr) {
+            let _coord = coordStr.split(",");
+            let coordinates = [parseFloat(_coord[0]), parseFloat(_coord[1])];
+            rings.push(coordinates);
+          }
+          let graphic = new Graphic({
+            geometry: new Polygon({
+              hasZ: false,
+              hasM: false,
+              rings: rings,
+              spatialReference: this.spatialReferenceVn2000BDG()
+            }),
+            symbol: symbol
+          });
+          this._importExcelDataGraphic.push(graphic);
+        }
+      })
+
+      this.mapView.graphics.addMany(this._importExcelDataGraphic);
+    }
+
+    public clearImportExcelData(){
+      if (this._importExcelDataGraphic.length > 0){
+        for (let item of this._importExcelDataGraphic){
           this.mapView.graphics.remove(item);
         }
       }  

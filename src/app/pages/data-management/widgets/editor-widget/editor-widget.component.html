@@ -93,6 +93,7 @@
                     
                     <div class="text-right mb-2"> 
                         <button class="btn btn-success" [disabled]="isDisabledSubmitImport" (click)="submitImportExcel()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
+                        <button class="btn btn-primary" *ngIf="excelFileData" (click)="reviewImportExcel()" title="{{'editor-widget-import_file_review' | translate}}"><i class="mdi mdi-eye"></i></button>
                         <button class="btn btn-info" (click)="downloadSampleFile()" title="{{'editor-widget-download_sample_file' | translate}}"><i class="mdi mdi-file-download"></i></button>
                         <button class="btn btn-light" (click)="cancelAdd()" title="{{'editor-widget-cancel_add' | translate}}"><i class="mdi mdi-close"></i></button>
                     </div>
