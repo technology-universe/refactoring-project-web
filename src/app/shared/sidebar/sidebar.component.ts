@@ -197,7 +197,11 @@ export class SidebarComponent implements OnInit {
             routerLink: "/indicators/planning",
           },
           {
-            name: "Nhập báo cáo", //"sidebar-menu-indicators_report",
+            name: "Nhập báo cáo", //"sidebar-menu-indicators_target",
+            routerLink: "/indicators/value-target",
+          },
+          {
+            name: "Xem báo cáo", //"sidebar-menu-indicators_report",
             routerLink: "/indicators/report",
           }
         ]

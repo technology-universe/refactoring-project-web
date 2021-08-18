@@ -29,6 +29,8 @@ export class ViewReportComponent implements OnInit {
 
   data: any[] = [];
 
+  module: string;
+
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService
@@ -37,12 +39,10 @@ export class ViewReportComponent implements OnInit {
     , public translate: TranslateService
     , private routerService: Router
     , public activatedRoute: ActivatedRoute) {
-    this.activatedRoute.params.subscribe(params => {
-      this.planId = params.id;
-    })
-
     this.activatedRoute.queryParams.subscribe(params => {
+      this.planId = params['PlanId'];
       this.timeId = params['TimeId'];
+      this.module = params['Module'];
     });
   }
 
@@ -90,28 +90,6 @@ export class ViewReportComponent implements OnInit {
     }
   }
   async loadData_report() {
-    /*     this.times.forEach(time => {
-    
-          try {
-            this.valueTargetService.getTargetList(this.planId, time.id).subscribe(rs => {
-              let result = rs as ApiReturnModel;
-              if (result.code == 0) {
-                let valueTargetListTargets: ValueTargetListTargetModel[];
-                valueTargetListTargets = result.data;
-    
-                this.data.push(valueTargetListTargets);
-              } else {
-                this.toast.error(result.message);
-              }
-            }, error => {
-              this.toast.error(error.statusText);
-            })
-          } catch (error) {
-            this.toast.error(error.statusText);
-          }
-    
-        }) */
-
     try {
       for (let i = 0; i < this.times.length; ++i) {
         const time = this.times[i];
@@ -147,7 +125,7 @@ export class ViewReportComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
   }
 
 

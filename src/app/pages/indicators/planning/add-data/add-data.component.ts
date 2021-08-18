@@ -35,9 +35,6 @@ export class AddDataComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
-    //trees: TreeNode[] = []
-    //page: number = 1;
-    //pageSize: number = 10;
     
     times: TimeModel[] = [];
 
