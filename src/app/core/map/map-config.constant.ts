@@ -66,7 +66,7 @@ export const MapDefaultConfig = {
             type: "simple-marker",  
             style: "square",
             color: [0,0,0,0],
-            size: "26px",
+            size: "35px",
             outline: { 
               color: "#39e0fa",
               width: 1.5

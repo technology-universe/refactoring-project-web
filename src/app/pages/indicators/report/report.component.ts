@@ -5,8 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 
-import { ReportModel } from '../shared/models/report.model';
-import { ReportService } from '../shared/services/report.service';
+import { PlanModel } from '../shared/models/plan.model';
+import { PlanService } from '../shared/services/plan.service';
+import { TimeService } from '../shared/services/time.service';
+import { TimeModel } from '../shared/models/time.model';
 
 @Component({
   selector: 'app-report',
@@ -14,7 +16,7 @@ import { ReportService } from '../shared/services/report.service';
   styleUrls: ['./report.component.scss']
 })
 export class ReportComponent implements OnInit {
-  reports: ReportModel[] = [];
+  plans: PlanModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -22,54 +24,77 @@ export class ReportComponent implements OnInit {
   searchKey: string = "";
   sortBy: string = '';
   sortOrder: string = '';
+  year: string;
 
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
+  years: string[] = [];
   
-  constructor(private router: Router, private service: ReportService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+  constructor(private service: PlanService
+    , private timeService: TimeService
+    
+    , private router: Router
+    , public toast: ToastrService
+    , private routerService: Router
+    , public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.year = (new Date()).getFullYear().toString();
+    this.years = this.timeService.getYear();
+
+    this.sortBy = "name";
+    this.sortOrder = "asc";
+
     this.loadData();
   }
 
   loadData() {
-    this.reports = this.service.getList();
+    if(!this.year || this.year == "0"){
+      this.loadAll_all();
+    } else {
+      this.loadData_byYear();
+    }
   }
 
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+  loadAll_all(){
+    try {
+      this.service.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.plans = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 
+  loadData_byYear(){
+    try {
+      this.service.searchByYear(this.sortBy, this.sortOrder, this.searchKey, this.year).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.plans = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    this.loadData();
   }
 
-  create() {
-    this.routerService.navigate(['indicators/report/create'], { queryParams: {} });
+  addTime(id: string){
+    this.routerService.navigate(['indicators/planning/time', id], { queryParams: {} });
   }
-
-  edit(id: string) {
-    this.routerService.navigate(['indicators/report/update', id], { queryParams: {} });
-  }
-
-  viewData(id: string) {
-    this.routerService.navigate(['indicators/report/view-data', id], { queryParams: {} });
-  }
-
-  delete(id: string){
-    this.title = "category-business-admstr-unit-type-confirmdelete_title";
-    this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
-  }
-
-  submit($event){
-
-  }
-
 }

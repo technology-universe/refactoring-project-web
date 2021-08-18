@@ -6,10 +6,11 @@ import { DataSharingRoutingModule } from './data-sharing-routing.module';
 import { MainComponent } from './main/main.component';
 import { MapComponent } from './map/map.component';
 import { PopupComponent } from './popup/popup.component';
+import { UpdateNameComponent } from './update-name/update-name.component';
 
 
 @NgModule({
-  declarations: [MainComponent, MapComponent, PopupComponent],
+  declarations: [MainComponent, MapComponent, PopupComponent, UpdateNameComponent],
   imports: [
     CommonModule,
     DataSharingRoutingModule,

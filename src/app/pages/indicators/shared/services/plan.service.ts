@@ -17,52 +17,81 @@ export class PlanService {
     plans : PlanModel[] = [];
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
-
-        // Tạo dữ liệu mẫu
-        let plan1: PlanModel = new PlanModel();
-        plan1.id = '1';
-        plan1.name = 'Chỉ số công nghiệp 2021';
-
-        let plan2: PlanModel = new PlanModel();
-        plan2.id = '2';
-        plan2.name = 'Kinh ngạch xuất khẩu 2021';
-
-        let plan3: PlanModel = new PlanModel();
-        plan3.id = '3';
-        plan3.name = 'Kinh ngạch nhập khẩu 2021';
-
-        let plan4: PlanModel = new PlanModel();
-        plan4.id = '4';
-        plan4.name = 'Tổng mức bán lẻ hàng hóa và dịch vụ 2021';
-
-        this.plans.push(plan1);
-        this.plans.push(plan2);
-        this.plans.push(plan3);
-        this.plans.push(plan4);
+        this.token = CacheAll.getCookie("token")
     }
 
     getList() {
-        return this.plans;
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_LIST)
+        return this.http.get(url, { headers: headers });
     }
 
     getDetail(id: string) {
-        return this.plans.filter(x => x.id == id)[0];
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_DETAIL).replace('{id}', id);
+        return this.http.get(url, {headers: headers});
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_SEARCH).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
+    }
+
+    searchByYear(sortBy: string, sortOrder: string, searchKey: string, year: string) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_SEARCH_BYYEAR).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+                                                        .replace("{year}", year)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
     }
 
     create(data: any) {
-
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+      
+          const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_CREATE);
+          return this.http.post(url, data, {headers: headers});  
     }
 
     update(data: PlanModel) {
-
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_UPDATE).replace('{id}', data.id);
+          return this.http.put(url, data, {headers: headers});
     }
 
     delete(id: string) {
-
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token 
+        });
+  
+        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_DELETE).replace('{id}', id)
+        return this.http.delete(url, {headers: headers})
     }
 }
