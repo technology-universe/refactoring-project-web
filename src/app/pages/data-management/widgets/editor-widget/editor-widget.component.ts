@@ -130,6 +130,7 @@ export class EditorWidgetComponent implements OnInit {
   close(){
     this.isHiddenEditorWidget = true;
     this.cancelAdd();
+    this.clearReviewImportDataLayer();
     this.onClose.emit();
   }
 
