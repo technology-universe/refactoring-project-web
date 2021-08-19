@@ -6,12 +6,13 @@ export const SearchWidgetConfig = {
   typeOfSearchSpatial: {
     rectangle: "rectangle",
     circle: "circle",
-    lasso: "lasso"
+    lasso: "lasso",
+    radius: "radius"
   },
   drawPolygonType: {
     click: "click",
     lasso: "freehand",
     hybrid: "hybrid"
   },
-  notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Id"]
+  notShowingFields: ["StatusUpdAt", "CreatedAt", "UpdatedAt", "ObjectId", "Id", "Status"]
 }
