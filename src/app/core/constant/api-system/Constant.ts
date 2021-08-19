@@ -17,11 +17,12 @@ export const Constant = {
     //POSITION
     POSITION_GET_LIST: "position",
     //statistic
-
+    STATISTIC_GET_CREATEREPORT: "statistic",
     STATISTIC_GET_LIST_DATA: "statistic/data",
     STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
 
+    
     GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_LIST_WARD_OF_DISTRICT: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
     //SYSTEM MANAGEMENT USER

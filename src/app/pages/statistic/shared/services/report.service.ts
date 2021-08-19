@@ -98,6 +98,15 @@ export class ReportService {
 
         return this.http.get<any>(url, { headers: headers })
     }
+    createReportCtrol(data:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_CREATEREPORT);
+        return this.http.post(url, data, { headers: headers });
+    }
 
 
     // getListStatistic() {

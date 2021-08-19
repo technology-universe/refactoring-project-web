@@ -34,7 +34,7 @@
 
     <div class="row mt-1" style="overflow:auto;" *ngIf="modelCode == 3 || modelCode == 4">
         <h4 class="text-center font-weight-bold col-12 m-0 p-0">{{title}}</h4>
-        <div  class="d-flex flex-wrap justify-content-center col-12" >
+        <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center col-12" >
             <nav  class="nav" *ngFor="let item of titleStatictis let id = index;">
                 <a class="nav-link border" (click)="selectItem(item,id)" [style.background-color]="itemClicked == id ? '#0086fa' : 'white'" [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
             </nav>

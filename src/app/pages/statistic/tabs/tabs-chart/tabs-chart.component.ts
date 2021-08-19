@@ -9,6 +9,7 @@ import { jsPdfTable } from '../../shared/sharemodles/font';
 import * as fs from 'file-saver';
 import * as Chart from 'chart.js';
 import { SectorModel } from '@app/pages/category/shared/models/sector.model';
+import { criteria } from '../../shared/sharemodles/models';
 // import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
@@ -61,7 +62,7 @@ export class TabsChartComponent implements OnInit {
   barChartLabels: Label[] = [];
   barChartData = [];
   statistic = [];
-
+  objectClass: string;
   labelCri = [];
   time = [];
   typeLocation: string = '';
@@ -72,7 +73,7 @@ export class TabsChartComponent implements OnInit {
   myCharts: any;
   dataChartGenerateAll = [];
   location = [];
-  cri = [];
+  cri : criteria;
   @ViewChild('mychart') mychart: ElementRef;
 
   constructor(
@@ -88,7 +89,7 @@ export class TabsChartComponent implements OnInit {
         this.location = res.data.structure.districts;
         this.statistic = res.data.statistic;
         this.time = res.data.structure.times;
-
+        this.objectClass = res.data.structure.objClass.name
         this.typeLocation = '';
         // this.title = '';
         this.titleStatictis = [];
@@ -103,10 +104,6 @@ export class TabsChartComponent implements OnInit {
           console.log(res);
           this.modelCode = 4;
           this.titleStatictis = res.data.structure.times;
-          // this.cri = res.data.structure.criteria;
-          // this.location = res.data.structure.districts;
-          // this.statistic = res.data.statistic;
-          // this.time = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.selectItem(this.time[0], 0)
 
@@ -115,21 +112,12 @@ export class TabsChartComponent implements OnInit {
           console.log(res);
           this.modelCode = 3;
           this.titleStatictis = res.data.structure.times;
-          // this.cri = res.data.structure.criteria;
-          // this.location = res.data.structure.districts;
-          // this.statistic = res.data.statistic;
-          // this.time = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.selectItem(this.time[0], 0)
         }
         if (this.cri != null && this.location == null && this.time != null) {
           console.log(res);
           this.modelCode = 2;
-          // this.title = res.data.title;
-          // this.cri = res.data.structure.criteria;
-          // this.location = res.data.structure.districts;
-          // this.statistic = res.data.statistic;
-          // this.time = res.data.structure.times;
           this.getBarChartLabel();
           this.loadDataChart2();
         }
@@ -157,13 +145,74 @@ export class TabsChartComponent implements OnInit {
           this.getBarChartLabel();
           this.loadChartData1();
         }
+        this.generateTitle();
       }
-
     })
 
   }
-
-
+  generateTitle() {
+    this.title = "Thống kê số lượng";
+    if (this.cri != null) {
+      let cri = this.cri.name;
+      this.title = this.title + ' theo ' + cri.toLowerCase();
+      this.checkTitleClass();
+    }
+    else { this.checkTitleClass(); }
+  }
+  checkTitleClass() {
+    this.title = this.title + ' của ' + this.objectClass;
+    this.checkTitleArea();
+  }
+  checkTitleArea() {
+    console.log(this.typeLocation);
+    if (this.typeLocation == 'district') {
+      this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
+      this.checkTitleTime();
+    }
+    if (this.typeLocation == 'ward') {
+      let Ward = this.location[0].wards;
+      if (this.location.length == 1) {
+        if (Ward.length == 1) {
+          this.title = this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
+          this.checkTitleTime();
+        }
+        else {
+          this.title = this.title + ' thuộc ' + this.location[0].name;
+          this.checkTitleTime();
+        }
+      }
+    }
+    if (this.typeLocation == '') {
+      this.checkTitleTime();
+    }
+  }
+  checkTitleTime() {
+    if (this.time != null) {
+      let time = this.time[0].name;
+      if (this.time.length == 1) {
+        this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+  
+      }
+      else {
+        if (time.includes('Năm')) {
+          this.title = this.title + ' tất cả các năm.';
+        }
+        if (time.includes('Tháng')) {
+          let index = time.indexOf("/");
+          let length = time.length;     
+          let year = time.slice(index+1, length) 
+          this.title = this.title + ' tất cả các tháng năm ' + year;
+        }
+        if (time.includes('Quý')) {
+          let index = time.indexOf("/");
+          let length = time.length;     
+          let year = time.slice(index + 1, length) 
+          this.title = this.title + ' tất cả các quý năm ' + year;
+        }
+      }
+    }
+   
+  }
   getBarChartLabel() {
     if (this.location == null && this.time != null) {
       for (let i = 0; i < this.time.length; i++) {
@@ -234,21 +283,7 @@ export class TabsChartComponent implements OnInit {
         console.log(this.dataChartGenerateAll);
       }
     }
-    // if (this.typeLocation == '') {
 
-    //   let time = this.time;
-    //   for (let u = 0; u < countCri; u++) {
-    //     dataTableGenerate = [];
-    //     for (let i = 0; i < time.length; i++) {
-    //       let stringCode = time[i] + '_' + this.cri.values[u].code;
-    //       var value = this.checkValue(stringCode);
-
-    //       dataTableGenerate.push(value);
-    //     }
-    //     this.dataChartGenerateAll.push(dataTableGenerate);
-    //     console.log(this.dataChartGenerateAll);
-    //   }
-    // }
 
     this.setModel1(this.dataChartGenerateAll)
   }
@@ -412,26 +447,7 @@ export class TabsChartComponent implements OnInit {
       this.loadChart();
     }
   }
-  // loadData3(data) {
-  //   this.titleStatictis = data;
-  //   this.selectItem(data[0], 0);
-  //   console.log(data[0]);
-  // }
-  // loadData2(data) {
-  //   // debugger
-  //   var countCri = data[0].child.length;
-  //   var dataModel = [];
-  //   for (let u = 0; u < countCri; u++) {
-  //     var b = [];
-  //     for (let i = 0; i < data.length; i++) {
-  //       var a = data[i].child;
-  //       b.push(a[u].sum)
-  //     }
-  //     dataModel.push(b);
-  //   }
-  //   this.setModel(data, dataModel)
 
-  // }
   setModel1(dataModel) {
     // let label = data[0].child;
     var dataSets = [];
@@ -448,33 +464,7 @@ export class TabsChartComponent implements OnInit {
     }
     this.loadChart2(dataSets)
   }
-  // setModel(data, dataModel) {
-  //   this.barChartLabels = [];
-  //   for (let i = 0; i < data.length; i++) {
-  //     this.barChartLabels.push(data[i].value)
-  //   }
-  //   let label = data[0].child;
-  //   var dataSets = [];
-  //   for (let i = 0; i < label.length; i++) {
-  //     this.labelCri.push(label[i].value)
-  //     let data = {
-  //       label: label[i].value,
-  //       data: dataModel[i],
-  //       backgroundColor: backGroundColor[i],
-  //       borderColor: borderColor[i],
-  //       borderWidth: 1
-  //     };
-  //     dataSets.push(data);
-  //   }
-  //   this.loadChart2(dataSets)
-  // }
-  // loadData(data) {
-  //   for (let i = 0; i < data.length; i++) {
-  //     this.barChartData.push(data[i].sum);
-  //     this.barChartLabels.push(data[i].value)
-  //   }
-  //   this.loadChart();
-  // }
+
   loadChart2(data) {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
