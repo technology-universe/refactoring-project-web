@@ -58,3 +58,27 @@
     vertical-align: middle; 
     text-align: center;
 }
+
+.radius {
+    margin-top: 0;
+    float: right;
+    .title {
+        font-size: .8rem;
+        padding: .65rem!important;
+        margin-bottom: 0;
+    }
+}
+
+.clearfix:after {
+    clear: both;
+    content: ".";
+    display: block;
+    height: 0;
+    visibility: hidden;
+}
+.clearfix {
+    display: inline-block;
+}
+.clearfix {
+    display: block;
+}
