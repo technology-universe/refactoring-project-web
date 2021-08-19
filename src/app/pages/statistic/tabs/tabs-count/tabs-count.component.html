@@ -1,8 +1,9 @@
 <div class="card">
 
     <div class="row mt-1" style="overflow:auto;" *ngIf="modelCode == 1">
-        <div class="col-12">
-            <div class="table-responsive">
+        <div class="col-12 mrtable">
+            
+    
                 <table class="table table-hover" #exportTableCount id="exportTableCount">
                     <thead class="table-light">
                         <tr *ngIf="objectData.length > 0">
@@ -28,12 +29,12 @@
                         aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                     </ngb-pagination>
                 </div>
-            </div>
+          
         </div>
     </div>
 
     <div class="row mt-1" style="overflow:auto;" *ngIf="modelCode == 3 || modelCode == 4">
-        <h4 class="text-center font-weight-bold col-12 m-0 p-0">{{title}}</h4>
+        <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
         <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center col-12" >
             <nav  class="nav" *ngFor="let item of titleStatictis let id = index;">
                 <a class="nav-link border" (click)="selectItem(item,id)" [style.background-color]="itemClicked == id ? '#0086fa' : 'white'" [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
@@ -41,7 +42,7 @@
         </div>
 
 
-        <div class="col=12 mt-2" >
+        <div class="col=12 mrtable" >
             <table class="table-bordered table-hover table-responsive" #exportTableCount id="exportTableCount" >
                 <thead>
                     <tr > 
@@ -62,8 +63,8 @@
 
 
     <div class="row mt-1" style="overflow:auto;" *ngIf="modelCode == 2">
-        <h4 class="text-center font-weight-bold col-12 m-0 p-0">{{title}}</h4>
-        <div class="col=12 mt-2">
+        <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
+        <div class="col=12 mt-2 mrtable">
             <table class="table-bordered table-hover table-responsive" #exportTableCount id="exportTableCount">
                 <thead>
                     <tr > 
