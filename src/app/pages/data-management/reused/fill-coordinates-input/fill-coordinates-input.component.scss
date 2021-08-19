@@ -35,10 +35,18 @@
         font-size: .9rem;
         color: #333;
     }
+
+    input::placeholder{
+        opacity: 0;
+    }
+
     input:focus{ 
         border:none;	
         outline:none;
         border-bottom:1px solid #305bd1;	
+        &::placeholder{
+            opacity: 1;
+        }
     }
 
     input:focus ~ label,
