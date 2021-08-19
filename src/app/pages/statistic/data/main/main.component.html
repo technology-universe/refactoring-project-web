@@ -136,13 +136,15 @@
             </perfect-scrollbar>
         </div>
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
-            <div style="background-color: white; padding:1rem; width: 100%; margin-bottom: 1rem;">
-                <button class="btn btn-success" title="{{'statistic-save' | translate}}" (click)="openSaveStatisticModal()"><i class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
-                <button class="btn btn-info ml-2" title="{{'statistic-list_saving_data-title' | translate}}" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
+            <div class="header-stats">
+                <button class="btn btn-success header-btn" title="{{'statistic-save' | translate}}" (click)="openSaveStatisticModal()"><i class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
+                <button class="btn btn-info header-btn ml-2" title="{{'statistic-list_saving_data-title' | translate}}" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
             </div>
-            <div class="card" >
-                <div class="card-body" style="overflow:auto;">
-                    <report-detail></report-detail>
+            <div class="card report-detail">
+                <div class="card-body">
+                    <perfect-scrollbar [config]="scrollbarConfig">
+                        <report-detail></report-detail>
+                    </perfect-scrollbar>
                 </div>
             </div>
         </div>
