@@ -401,6 +401,15 @@ export const Constant = {
     STAGE_CREATE: 'Stage',
     STAGE_UPDATE: 'Stage/{id}',
     STAGE_DELETE: "Stage/{id}",
-    STAGE_DETAIL: "Stage/{id}"
+    STAGE_DETAIL: "Stage/{id}",
+
+    // ITP INDUSTRIAL CLUSTER DETAIL
+    ITP_IND_CLT_DET_LIST: 'ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_CLT_DET_SEARCH: "ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_IND_CLT_DET_DETAIL: 'ITPIndustrialClusterDetail/{id}',
+    ITP_IND_CLT_DET_CREATE: "ITPIndustrialClusterDetail",
+    ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
+    ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
+
     
 }

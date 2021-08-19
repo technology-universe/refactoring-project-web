@@ -31,6 +31,7 @@ import { CreateComponent } from './stage/create/create.component';
 import { IndustrialClustersComponent } from './industrial-clusters/industrial-clusters.component';
 import { IndustrialClustersCreateComponent } from './industrial-clusters/industrial-clusters-create/industrial-clusters-create.component';
 import { IndustrialClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail.component';
+import { IndustrialClusterDetailCreateComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail-create/industrial-cluster-detail-create.component';
 
 @NgModule({
   declarations: [
@@ -57,7 +58,8 @@ import { IndustrialClusterDetailComponent } from './industrial-clusters/industri
     ChangeTypeComponent,
     IndustrialClustersComponent,
     IndustrialClustersCreateComponent,
-    IndustrialClusterDetailComponent
+    IndustrialClusterDetailComponent,
+    IndustrialClusterDetailCreateComponent
   ],
   imports: [
     CommonModule,

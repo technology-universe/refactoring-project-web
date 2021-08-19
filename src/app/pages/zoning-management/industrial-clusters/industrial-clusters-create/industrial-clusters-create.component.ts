@@ -1,40 +1,38 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { ProdEqptChemicalModel } from '@app/pages/category/shared/models/pro-eqpt-chemical.model';
-import { ProdEqptChemicalService } from '@app/pages/category/shared/services/prod-eqpt-chemical.service';
-import { BooleanLiteral } from 'typescript';
 import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
 import { formatDate } from '@angular/common';
-
+import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/industrial-cluster-detail.component';
 
 @Component({
-    selector: 'app-industrial-clusters-create',
+    selector: 'industrial-clusters-create',
     templateUrl: './industrial-clusters-create.component.html',
     styleUrls: ['./industrial-clusters-create.component.scss']
 })
 export class IndustrialClustersCreateComponent implements OnInit {
+    /********************************
+    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+    ********************************/
+    @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
+    @Output() onClose = new EventEmitter<object>();
 
+    //#region variable constant
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     indClusterDetail: IndustrialClustersModel;
-
     isHidden: boolean = true;
-
-    @Input() checkLoad: boolean;
-    @Output() onClose = new EventEmitter<object>();
-    constructor(public service: IndustrialClustersService, public toast: ToastrService
-        , private routerService: Router
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService) {
-
+    isShowIndCltDet: boolean = true;
+    industrialClusterCode: string = "";
+    //#endregion
+    
+    constructor(public service: IndustrialClustersService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
     }
 
     ngOnInit(): void {
@@ -70,6 +68,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
         }
     }
 
+    //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
     }
@@ -153,7 +152,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
+    //#endregion
 
+    //#region load data & crud data
     loadData() {
         try {
             this.service.getDetail(this.service.planningId).subscribe(rs => {
@@ -264,11 +265,11 @@ export class IndustrialClustersCreateComponent implements OnInit {
             }
         }
     }
+    //#endregion
 
     //#region event emitter
     open() {
         this.isHidden = false;
-
         this.ngOnInit()
         this.service.planningId = ""
     }
@@ -277,4 +278,22 @@ export class IndustrialClustersCreateComponent implements OnInit {
         this.isHidden = true;
         this.onClose.emit();
     }
+    //#endregion
+
+    //#region industrial cluster detail
+    openIndustrialClusterDetail() {
+        if (!this.isShowIndCltDet) {
+            // test
+            this.industrialClusterCode = "1";
+            this._industrialClusterDetailComponent.open(this.industrialClusterCode);
+            this.isShowIndCltDet = !this.isShowIndCltDet;
+        }
+        else this._industrialClusterDetailComponent.close();
+    }
+
+    closeIndustrialClusterDetail() {
+        this.isShowIndCltDet = false;
+        // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+    }
+    //#endregion
 }

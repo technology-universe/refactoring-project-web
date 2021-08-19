@@ -1,0 +1,304 @@
+<div class="card stretch-card industrial-clusters-detail-create" [hidden]="isHidden">
+    <div class="card-header">
+        <div class="row">
+            <h3>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold">
+                <span>{{'mail-detail' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <br>
+                <form class="form" [formGroup]='actionFormGroup'>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <!-- Mã cụm công nghiệp -->
+                            <input type="hidden" formControlName="id">
+                            <div class="row">
+                                <label for="code"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-code'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="code"
+                                        formControlName="code"
+                                        placeholder="{{'zoning-management-ind-clt-det-code' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.code.errors.required">
+                                            {{'zoning-management-ind-cluster-code-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Tên cụm công nghiệp -->
+                            <div class="row">
+                                <label for="name"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-name'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="name"
+                                        formControlName="name"
+                                        placeholder="{{'zoning-management-ind-clt-det-name' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.name.invalid && (actionFormGroupControl.name.dirty || actionFormGroupControl.name.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.name.errors.required">
+                                            {{'zoning-management-ind-clt-det-name-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Huyện/thị xã/thành phố -->
+                            <div class="row">
+                                <label for="districtCode"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-district'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="districtCode"
+                                        formControlName="districtCode"
+                                        placeholder="{{'zoning-management-ind-clt-det-district' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.districtCode.invalid && (actionFormGroupControl.districtCode.dirty || actionFormGroupControl.districtCode.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.districtCode.errors.required">
+                                            {{'zoning-management-ind-clt-det-district-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Phường/ xã/thị trấn -->
+                            <div class="row">
+                                <label for="wardCode"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-ward'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="wardCode"
+                                        formControlName="wardCode"
+                                        placeholder="{{'zoning-management-ind-clt-det-ward' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.wardCode.invalid && (actionFormGroupControl.wardCode.dirty || actionFormGroupControl.wardCode.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.wardCode.errors.required">
+                                            {{'zoning-management-ind-clt-det-ward-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Địa điểm -->
+                            <div class="row">
+                                <label for="address"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-address'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="address"
+                                        formControlName="address"
+                                        placeholder="{{'zoning-management-ind-clt-det-address' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.address.invalid && (actionFormGroupControl.address.dirty || actionFormGroupControl.address.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.address.errors.required">
+                                            {{'zoning-management-ind-clt-det-address-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Diện tích -->
+                            <div class="row">
+                                <label for="area"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-area'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="area"
+                                        formControlName="area"
+                                        placeholder="{{'zoning-management-ind-clt-det-area' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.area.invalid && (actionFormGroupControl.area.dirty || actionFormGroupControl.area.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.area.errors.required">
+                                            {{'zoning-management-ind-clt-det-area-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Tổng vốn đầu tư -->
+                            <div class="row">
+                                <label for="totalInvestment"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-total-investment'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="totalInvestment"
+                                        formControlName="totalInvestment"
+                                        placeholder="{{'zoning-management-ind-clt-det-total-investment' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.totalInvestment.invalid && (actionFormGroupControl.totalInvestment.dirty || actionFormGroupControl.totalInvestment.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.totalInvestment.errors.required">
+                                            {{'zoning-management-ind-clt-det-total-investment-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Phí đền bù mặt bằng -->
+                            <div class="row">
+                                <label for="siteCpstCost"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-sit-cpst-cost'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="siteCpstCost"
+                                        formControlName="siteCpstCost"
+                                        placeholder="{{'zoning-management-ind-clt-det-sit-cpst-cost' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.totalInvestment.invalid && (actionFormGroupControl.siteCpstCost.dirty || actionFormGroupControl.siteCpstCost.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.siteCpstCost.errors.required">
+                                            {{'zoning-management-ind-clt-det-sit-cpst-cost-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Mô hình quản lý -->
+                            <div class="row">
+                                <label for="managementModel"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-management-model'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="managementModel"
+                                        formControlName="managementModel"
+                                        placeholder="{{'zoning-management-ind-clt-det-management-model' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.managementModel.invalid && (actionFormGroupControl.managementModel.dirty || actionFormGroupControl.infIvmCost.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.managementModel.errors.required">
+                                            {{'zoning-management-ind-clt-det-management-model-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="col-lg-6 col-md-12">
+                            <!-- Hiện trạng sử dụng đất -->
+                            <div class="row">
+                                <label for="curLandUseStt"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-cur-land-use-stt'
+                                    | translate}}:</label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="curLandUseStt"
+                                        formControlName="curLandUseStt"
+                                        placeholder="{{'zoning-management-ind-clt-det-cur-land-use-stt' | translate}}">
+                                    <div *ngIf="curLandUseStt.value && curLandUseStt.invalid" class="error-status">
+                                        {{'zoning-management-ind-clt-det-cur-land-use-stt-invalid' |
+                                        translate}}
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Nguồn vốn đầu tư -->
+                            <div class="row">
+                                <label for="investmentFunds"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-investment-funds'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="investmentFunds"
+                                        formControlName="investmentFunds"
+                                        placeholder="{{'zoning-management-ind-clt-det-investment-funds' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.investmentFunds.invalid && (actionFormGroupControl.investmentFunds.dirty || actionFormGroupControl.investmentFunds.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.investmentFunds.errors.required">
+                                            {{'zoning-management-ind-clt-det-investment-funds-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Ngành nghề kinh doanh -->
+                            <div class="row">
+                                <label for="economicSectors"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-economic'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="economicSectors"
+                                        formControlName="economicSectors"
+                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.economicSectors.invalid && (actionFormGroupControl.economicSectors.dirty || actionFormGroupControl.economicSectors.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.economicSectors.errors.required">
+                                            {{'zoning-management-ind-clt-det-economic-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Ghi chú -->
+                            <div class="row">
+                                <label for="note"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-note'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="note"
+                                        formControlName="note"
+                                        placeholder="{{'zoning-management-ind-clt-det-note' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.note.invalid && (actionFormGroupControl.note.dirty || actionFormGroupControl.note.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.note.errors.required">
+                                            {{'zoning-management-ind-clt-det-note-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Thời điểm tạo -->
+                            <div class="row">
+                                <label for="createdAt"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-created-at'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="createdAt"
+                                        formControlName="createdAt"
+                                        placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.createdAt.invalid && (actionFormGroupControl.createdAt.dirty || actionFormGroupControl.createdAt.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.createdAt.errors.required">
+                                            {{'zoning-management-ind-clt-det-created-at-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Thời điểm cập nhật -->
+                            <div class="row">
+                                <label for="updatedAt"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-updated-at'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="updatedAt"
+                                        formControlName="updatedAt"
+                                        placeholder="{{'zoning-management-ind-clt-det-updated-at' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.updatedAt.invalid && (actionFormGroupControl.updatedAt.dirty || actionFormGroupControl.updatedAt.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.updatedAt.errors.required">
+                                            {{'zoning-management-ind-clt-det-updated-at-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <label for="industrialClustersCode"
+                                    class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-4">{{'zoning-management-ind-clt-det-industrial-clusters-code'
+                                    | translate}}: </label>
+                                <div class="col-lg-8 col-md-7">
+                                    <input type="text" class="form-control form-control-lg" id="industrialClustersCode"
+                                        formControlName="industrialClustersCode"
+                                        placeholder="{{'zoning-management-ind-clt-det-industrial-clusters-code' | translate}}">
+                                    <div *ngIf="actionFormGroupControl.industrialClustersCode.invalid && (actionFormGroupControl.industrialClustersCode.dirty || actionFormGroupControl.industrialClustersCode.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.industrialClustersCode.errors.required">
+                                            {{'zoning-management-ind-clt-det-industrial-clusters-code-required' | translate}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

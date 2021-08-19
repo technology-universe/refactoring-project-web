@@ -1,6 +1,6 @@
 <div class="card stretch-card industrial-clusters" [hidden]="isHidden">
-    <app-industrial-clusters-create [checkLoad]="checkLoadIndustrialClusterCreate" (onClose)="closeCreateComponent()"></app-industrial-clusters-create>
-    <app-industrial-clusters-detail [checkLoad]="checkLoadIndustrialClusterDetail" (onClose)="closeDetailComponent()"></app-industrial-clusters-detail>
+    <industrial-clusters-create (onClose)="closeCreateComponent()"></industrial-clusters-create>
+    <industrial-cluster-detail></industrial-cluster-detail>
 
     <div class="card-header">
         <h4>{{'zoning-management-industrial-cluster' | translate}}</h4>

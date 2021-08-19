@@ -1327,10 +1327,28 @@
     "zoning-management-ind-cluster-infIvmCost-invalid": "Chi phí đầu tư hạ tầng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
-
+	
     "zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
-
 	"zoning-management-industrial-cluster": "Quy hoạch cụm công nghiệp",
+	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
+	
+	"zoning-management-ind-clt-det-code": "Mã cụm công nghiệp",
+	"zoning-management-ind-clt-det-name": "Tên cụm công nghiệp",
+	"zoning-management-ind-clt-det-district": "Huyện/thị xã/thành phố",
+	"zoning-management-ind-clt-det-ward": "Phường/ xã/thị trấn",
+	"zoning-management-ind-clt-det-address": "Địa điểm",
+	"zoning-management-ind-clt-det-area": "Diện tích",
+	"zoning-management-ind-clt-det-total-investment": "Tổng vốn đầu tư",
+	"zoning-management-ind-clt-det-sit-cpst-cost": "Phí đền bù mặt bằng",
+	"zoning-management-ind-clt-det-management-model": "Mô hình quản lý",
+	"zoning-management-ind-clt-det-cur-land-use-stt": "Hiện trạng sử dụng đất",
+	"zoning-management-ind-clt-det-investment-funds": "Nguồn vốn đầu tư",
+	"zoning-management-ind-clt-det-note": "Ghi chú",
+	"zoning-management-ind-clt-det-created-at": "Thời điểm tạo",
+	"zoning-management-ind-clt-det-updated-at": "Thời điểm cập nhật",
+	"zoning-management-ind-clt-det-industrial-clusters-code": "Mã thông tin quy hoạch CCN",
+	"zoning-management-ind-clt-det-type": "Loại phân bổ CCN",
+	"zoning-management-ind-clt-det-economic": "Ngành nghề kinh doanh",
 
     "sync-config-log-objClass": "Lớp đối tượng",
     "sync-config-log-action": "Thao tác",

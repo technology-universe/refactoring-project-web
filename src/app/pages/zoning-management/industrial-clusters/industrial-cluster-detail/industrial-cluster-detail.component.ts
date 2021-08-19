@@ -1,124 +1,171 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router'
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { formatDate } from '@angular/common';
-import { SyncTaskModel } from '@app/pages/system-management/shared/models/sync-task.model';
-import { SyncTaskService } from '@app/pages/system-management/shared/services/sync-task.service';
-import { BooleanLiteral } from 'typescript';
-import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
-import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
+import { ToastrService } from 'ngx-toastr';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { FormGroup } from '@angular/forms';
+import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
+import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
 import { IndustrialClustersCreateComponent } from '../industrial-clusters-create/industrial-clusters-create.component';
+import { IndustrialClusterDetailCreateComponent } from './industrial-cluster-detail-create/industrial-cluster-detail-create.component';
+import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
 
 @Component({
-    selector: 'app-industrial-clusters-detail',
-    templateUrl: './industrial-cluster-detail.component.html',
-    styleUrls: ['./industrial-cluster-detail.component.scss']
+  selector: 'industrial-cluster-detail',
+  templateUrl: './industrial-cluster-detail.component.html',
+  styleUrls: ['./industrial-cluster-detail.component.scss']
 })
 export class IndustrialClusterDetailComponent implements OnInit {
+  /********************************
+  **Component hiển thị giao diện**
+  ********************************/
+  @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
+  @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
+  @ViewChild(ConfirmModalComponent) deleteModal;
 
-    @ViewChild(ConfirmModalComponent) deleteModal;
-    title: string;
-    subTitle: string;
-    modalType: string;
+  @Input() industrialClusterCode: string;
+  @Output() onClose = new EventEmitter<object>();
 
-    isHidden: boolean = true;
-    listDetail: IndustrialClustersModel
+  //#region variable constant
+  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
 
-    @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
-    @Input() checkLoad: BooleanLiteral;
-    @Output() onClose = new EventEmitter<object>();
+  page: number = 1;
+  pageSize: number = 10;
 
-    indCluster: string = ""
-    isShowCreate: boolean = false;
-    checkLoadIndustrialClusterCreate: boolean = false
+  searchKey: string = "";
+  sortBy: string = 'code';
+  sortOrder: string = 'asc';
 
-    changeCluster: boolean = false;
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  isHidden: boolean = true;
+  isShowCreate: boolean = false;
+  isShowDetail: boolean = false;
+  isShowIndCltDetailCreate: boolean = false;
+  actionFormGroup: FormGroup;
 
-    constructor(private routerService: Router, public toast: ToastrService,
-        public translate: TranslateService,
-        public service: IndustrialClustersService) {
-    }
+  title: string;
+  subTitle: string;
+  modalType: string;
+  
+  indCltDetId: string;
+  //#endregion
 
-    ngOnInit(): void {
-        //this.loadData(this.indCluster)
-    }
+  constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
+    public activatedRoute: ActivatedRoute,
+    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      this.sortOrder = data.sort ? data.sort : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "code";
+    })
+  }
 
-    loadData(id) {
-        try {
-            this.service.getDetail(id).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0){
-                    this.listDetail = result.data
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
+  ngOnInit(): void {
+  }
+
+  //#region load data & crud data
+  searchData(sortBy: string, sortOrder: string, searchKey: string) {
+    try {
+      // lấy danh sách phân bổ quy hoạch ở đây
+      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listIndustrialClustersDetail = result.data;
+          console.log({ listIndustrialClustersDetail: this.listIndustrialClustersDetail });
+        } else {
+          this.toast.error(result.message);
         }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
+  }
 
-    delete() {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
-        this.modalType = "delete";
-        this.deleteModal.open(this.indCluster);
-    }
+  search($event) {
+    this.page = 1
+    this.searchKey = $event['search_string']
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+  }
 
-    submit($event) {
-        this.deleteModal.close();
-        try {
-            this.service.delete($event).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-                    this.back()
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
+  // edit(id: string) {
+  //   this.industrialClustersDetailService.planningId = id
+  //   this.openCreate()
+  // }
+
+  delete(id: string) {
+    this.title = "zoning-management-ind-cluster-confirmdelete_title";
+    this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+    this.modalType = "delete";
+    this.deleteModal.open(id);
+  }
+
+  submit($event) {
+    this.deleteModal.close();
+    try {
+      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+          this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode);
+        } else {
+          this.toast.error(result.message);
         }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
+  }
+  //#endregion
 
-    back() {
-        this.close()
-    }
+  //#region event emitter
+  open(data) {
+    this.isHidden = false;
+    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode);
+    console.log(this.industrialClusterCode)
+    console.log({data: data});
+  }
 
-    edit(){
-        this.service.planningId = this.indCluster
-        this.openCreateComponent()
-    }
+  close() {
+    this.isHidden = true;
+    this.onClose.emit();
+  }
+  //#endregion
 
-    // open createComponent
-    openCreateComponent() {
-        if (!this.isShowCreate) {
-            this._industrialClusterCreate.open()
-            this.isShowCreate = !this.isShowCreate;
-        }
-        else this._industrialClusterCreate.close();
+  //#region industrial cluster create
+  openCreate() {
+    if (!this.isShowCreate) {
+      this._industrialClusterCreate.open()
+      this.isShowCreate = !this.isShowCreate;
     }
+    else this._industrialClusterCreate.close();
+  }
 
-    // close createComponent => reload data
-    closeCreateComponent() {
-        this.isShowCreate = false;
-    }
+  closeCreate() {
+    this.isShowCreate = false;
+    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode);
+  }
+  //#endregion
 
-    open() {
-        this.isHidden = false;
-        this.indCluster = this.service.planningId
-        this.service.planningId = ""
-        this.loadData(this.indCluster);
+  //#region industrial cluster detail create
+  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+    if (!this.isShowIndCltDetailCreate) {
+      this.indCltDetId = indCltDelId;
+      this._industrialClusterDetailCreateComponent.open();
+      this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
+    else this._industrialClusterDetailCreateComponent.close();
+  }
 
-    close() {
-        this.isHidden = true;
-        this.onClose.emit();
-    }
+  closeIndustrialClusterDetailCreate() {
+    this.isShowIndCltDetailCreate = false;
+  }
+  //#endregion
+
 }

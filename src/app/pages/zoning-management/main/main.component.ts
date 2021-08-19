@@ -16,8 +16,8 @@ import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } 
 import { Polygon, Point } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
-//import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
-import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
+// import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
+// import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
 import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
 import { SearchWidgetConfig } from '../widgets/search-widget/search-widget.config';
@@ -78,8 +78,6 @@ export class MainComponent implements AfterViewInit {
   clickLayer: SelectedLayers;
   clickAttributes: any;
   clickObjClass: LayerEditorModel;
-  //clickData: object = {};
-  //clickLayerName: string = "";
 
   //#region contanst stage
   searchKey: string = "";
@@ -94,21 +92,15 @@ export class MainComponent implements AfterViewInit {
   page: number = 1;
   isSearchAttributes: boolean = true;
 
-  //listLayers: LayerListModel[] = [];
   selectedStage: StageModel;
   selectedLayerFields: LayerFieldsModel[];
   showingResults: any = [];
   allResults: any = [];
-
   listStage: StageModel[] = [];
-
-
-
   //#endregion
 
   //#region constant industrialCluster
   listIndustrialCluster: IndustrialClustersModel[] = [];
-  checkLoadIndustrialCluster: boolean = false;
   //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
@@ -134,7 +126,6 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-
 
         this.getClickData_MainAPI(e.attributes);
         const shape = new ShapeModel();
@@ -187,8 +178,6 @@ export class MainComponent implements AfterViewInit {
                 this.selectedLayerToEditor = layer;
               }
             }
-            //this.clickData = data.data;
-            //this.clickLayerName = data.objClass.name;
             this._popup.open(data.objClass.name, data.data, data.objClass.code, data.objClass.subCode);
           }
         } else {
@@ -205,7 +194,6 @@ export class MainComponent implements AfterViewInit {
   getClickData_ArcGIS(e) {
     try {
       let feature: any;
-      //const featureLayer = this.selectedFeatureLayer[0].layer;
       const featureLayer = this.clickLayer.layer;
       const query = featureLayer.createQuery();
       query.objectIds = [e.OBJECTID];
@@ -213,8 +201,6 @@ export class MainComponent implements AfterViewInit {
         .then(function (response) {
           feature = response.features[0];
 
-          //this.clickData = b;
-          //this.clickData = { code: "aa" };
           this.clickLayerName = "data.objClass.name";
           this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
 
@@ -451,8 +437,6 @@ export class MainComponent implements AfterViewInit {
 
   onActionEditor($event) {
     if ($event.type == "submit") {
-      //this.addingFeatureData = $event.data;
-      //this.addFeature();
       this.openPopupCreate(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
@@ -720,27 +704,16 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
-    // if (!this.isShowChangeType) {
-    //   this._changeType.open();
-    //   this.isShowChangeType = !this.isShowChangeType;
-    //   this.closeOtherWidgets("changetype");
-    // }
-    // else this._changeType.close();
-
     if (this.selectedFeatureLayer.length > 0) {
       switch (this.selectedFeatureLayer[0].code) {
-        case "ITPIndustrialCluster":
+        case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
-          this.checkLoadIndustrialCluster = true;
           break;
 
         default:
           break;
       }
     }
-
-
-    ///1111
   }
 
   closeZonningForm() {
@@ -785,44 +758,20 @@ export class MainComponent implements AfterViewInit {
   onSelectStage(typeOfSearch, $event) {
     if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
     else this.isSearchAttributes = false;
-
-    // this.clearAttributesSearch()
-    //this.clearSpatialSearch();
-    this.page = 1;
     this.selectedStage = $event.data as StageModel;
-    //this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
-    //this.pubSubService.onSelectLayerPub(this.selectedLayer);
-    //console.log({ selectedStage: this.selectedStage });
-    console.log({ selectedFeatureLayer: this.selectedFeatureLayer })
-    //console.log({getSelectedLayers: this._layerlist.getSelectedLayers()});
-
     this.getPlanningLayerByStage(this.selectedStage);
-
-    // if (this.selectedFeatureLayer.length > 0) {
-    //   for (let item of this.selectedFeatureLayer) {
-    //     const objSelectFeature = {
-    //       type: "single",
-    //       data: [item],
-    //       checked: true// isVisible
-    //     }
-    //     this.toggleLayer(objSelectFeature);
-    //   }
-    // }
     this.stageCodeValue = $event.data.code
-    console.log(this.stageCodeValue)
   }
 
   getPlanningLayerByStage(stage: StageModel) {
-    if (this.selectedFeatureLayer.length > 0) {
-      for (let layer of this._layerlist.getSelectedLayers()) {
-        switch (layer.code) {
-          case "ITPIndustrialCluster":
-            this.loadDataIndustrialClusters(stage, layer);
-            break;
+    for (let layer of this._layerlist.getSelectedLayers()) {
+      switch (layer.code) {
+        case "ITPIndustrialClusterDetail":
+          this.loadDataIndustrialClusters(stage, layer);
+          break;
 
-          default:
-            break;
-        }
+        default:
+          break;
       }
     }
   }
@@ -859,8 +808,12 @@ export class MainComponent implements AfterViewInit {
             checked: true
           }
           this.removeVisibleLayer(objSelectFeature.data[0]);
-          this.toggleLayer(objSelectFeature, 'IndustrialClustersCode = ' + this.listIndustrialCluster[0].code);
-
+          if (this.listIndustrialCluster.length > 0) {
+            this.toggleLayer(objSelectFeature, 'IndustrialClustersCode = ' + this.listIndustrialCluster[0].code);
+          } else {
+            this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
+          }
+          
           console.log({ listIndustrialCluster: this.listIndustrialCluster });
         } else {
           this.toast.error(result.message);
