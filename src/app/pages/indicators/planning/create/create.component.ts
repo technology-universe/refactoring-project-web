@@ -42,7 +42,7 @@ export class CreateComponent implements OnInit {
 
     @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
-    
+
     @ViewChild('confirmTargetDeleteModal') deleteModal;
     @ViewChild('confirmPlanSelectModal') confirmPlanSelectModal;
     title: string;
@@ -76,7 +76,7 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.reports = this.reportService.getList();
         this.years = this.timeService.getYear();
-        
+
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
@@ -87,6 +87,12 @@ export class CreateComponent implements OnInit {
             this.loadData();
         }
         this.loadNodes();
+    }
+
+    ngAfterViewInit() {
+        this.planningSelectModal.passEntry.subscribe(() => {
+            this.closePlanModal();
+        })
     }
 
     get id() {
@@ -240,14 +246,16 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
+                targetValue: jsonNode.targetValue,
+                forecast: jsonNode.forecast,
                 parentId: jsonNode.parentId,
             }
         }
         return newNode;
     }
 
-    loadNodes(){
-        if(!this.planId) return;
+    loadNodes() {
+        if (!this.planId) return;
 
         this.loading = true;
         try {
@@ -282,7 +290,10 @@ export class CreateComponent implements OnInit {
 
     openTargetModal() {
         this.targetCreateModal.isCreatePage = true;
+        this.targetCreateModal.targetId = undefined;
         this.targetCreateModal.planId = this.planId;
+
+        this.targetCreateModal.resetForm();
 
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.loadUnit();
@@ -301,7 +312,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.isCreatePage = false;
         this.targetCreateModal.targetId = id;
         this.targetCreateModal.planId = this.planId;
-        
+
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.loadUnit();
@@ -340,19 +351,15 @@ export class CreateComponent implements OnInit {
         this.deleteModal.close();
     }
 
-    openPlanModal(){
+    openPlanModal() {
         this.planningSelectModal.planId = this.planId;
-        
+
         this.planningSelectModal.loadData();
         this.planningSelectModal.open();
-
-        this.planningSelectModal.passEntry.subscribe(() => {
-            this.closePlanModal();
-        })
     }
 
-    closePlanModal(){
-        if(this.planningSelectModal.selectedPlanId){
+    closePlanModal() {
+        if (this.planningSelectModal.selectedPlanId) {
             this.title = "Nhập chỉ tiêu";
             this.subTitle = "Bạn có chắc chắn muốn nhập chỉ tiêu từ kế hoạch này?";
             this.modalType = "insert";
@@ -361,53 +368,52 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    submitPlanSelect($event){
+    submitPlanSelect($event) {
         try {
             this.targetService.getByPlanId($event).subscribe(async rs => {
-              let result = rs as ApiReturnModel;
-              if (result.code == 0) {
-                let targets: TargetModel[] = result.data;
-      
-                let map: string[] = [];
-                for(let i = 0; i< targets.length; ++i){
-                  const target = targets[i];
-                  if(!target.parentId){
-      
-                    const oldId = target.id;
-                    target.id = undefined;
-                    target.planId = this.planId;
-      
-                    const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-                    map[oldId] = result2.data.id;
-                  }
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let targets: TargetModel[] = result.data;
+
+                    let map: string[] = [];
+                    for (let i = 0; i < targets.length; ++i) {
+                        const target = targets[i];
+                        if (!target.parentId) {
+
+                            const oldId = target.id;
+                            target.id = undefined;
+                            target.planId = this.planId;
+
+                            const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
+                            map[oldId] = result2.data.id;
+                        }
+                    }
+
+                    for (let i = 0; i < targets.length; ++i) {
+                        const target = targets[i];
+                        if (target.parentId) {
+
+                            const oldId = target.id;
+                            target.id = undefined;
+                            target.planId = this.planId;
+                            target.parentId = map[target.parentId];
+
+                            const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
+                            map[oldId] = result2.data.id;
+                        }
+                    }
+
+                } else {
+                    this.toast.error(result.message);
                 }
-      
-                for(let i = 0; i< targets.length; ++i){
-                  const target = targets[i];
-                  if(target.parentId){
-      
-                    const oldId = target.id;
-                    target.id = undefined;
-                    target.planId = this.planId;
-                    target.parentId = map[target.parentId];
-      
-                    const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-                    map[oldId] = result2.data.id;
-                  }
-                }
-      
-                this.confirmPlanSelectModal.close();
-                this.loadNodes();
-      
-              } else {
-                this.toast.error(result.message);
-              }
             }, error => {
-              this.toast.error(error.statusText);
+                this.toast.error(error.statusText);
             })
-      
-          } catch (error) {
+        } catch (error) {
             this.toast.error(error.statusText);
-          }
+        }
+
+        this.confirmPlanSelectModal.close();
+        this.loadNodes();
     }
 }

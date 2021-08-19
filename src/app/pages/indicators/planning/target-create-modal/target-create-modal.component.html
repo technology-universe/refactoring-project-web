@@ -31,6 +31,20 @@
             </div>
 
             <div class="row">
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="targetValue" formControlName="targetValue">
+                </div>
+            </div>
+
+            <div class="row">
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control form-control-lg" id="forecast" formControlName="forecast">
+                </div>
+            </div>
+
+            <div class="row">
                 <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-unit-name' | translate}}</label>
                 <div class="col-lg-8 col-md-7">
                     <select class="custom-select" formControlName="unitId">
@@ -39,14 +53,6 @@
                 </div>
             </div>
             
-            <div class="row">
-                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
-                <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left !important;">
-                    <label><input type="radio" value="1" formControlName="show"> {{'show' | translate}}</label>
-                    <label><input type="radio" value="0" formControlName="show"> {{'hide' | translate}}</label>
-                </div>
-            </div>
-
             <div class="row">
                 <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-parent' | translate}}</label>
                 <div class="col-lg-8 col-md-7">

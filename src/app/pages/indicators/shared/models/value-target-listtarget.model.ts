@@ -2,6 +2,8 @@ export class ValueTargetListTargetModel {
     id: string
     name: string
     description: string
+    targetValue: string
+    forecast: string
     parentId: string
     unitId: string
     planId: string

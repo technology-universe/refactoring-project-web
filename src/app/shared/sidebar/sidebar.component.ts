@@ -193,11 +193,11 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Quản lý kế hoạch", //"sidebar-menu-indicators_planning",
+            name: "Quản lý kế hoạch chỉ tiêu", //"sidebar-menu-indicators_planning",
             routerLink: "/indicators/planning",
           },
           {
-            name: "Nhập báo cáo", //"sidebar-menu-indicators_target",
+            name: "Cập nhật dữ liệu cho các chỉ tiêu", //"sidebar-menu-indicators_target",
             routerLink: "/indicators/value-target",
           },
           {

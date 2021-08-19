@@ -56,18 +56,22 @@ export class TargetCreateModalComponent implements OnInit {
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.resetForm();
+    this.hideTree = true;
+  }
+
+  resetForm(){
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
-      unitId: new FormControl('', [Validators.required]),
       description: new FormControl(''),
-      show: new FormControl('1', [Validators.required]),
+      targetValue: new FormControl(''),
+      forecast: new FormControl(''),
+      unitId: new FormControl('', [Validators.required]),
       parentId: new FormControl(''),
       parentText: new FormControl(''),
       planId: new FormControl(''),
     });
-
-    this.hideTree = true;
   }
 
   open() {
@@ -93,12 +97,16 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.get('description');
   }
 
-  get unitId() {
-    return this.actionFormGroup.get('unitId');
+  get targetValue() {
+    return this.actionFormGroup.get('targetValue');
   }
 
-  get show() {
-    return this.actionFormGroup.get('show');
+  get forecast() {
+    return this.actionFormGroup.get('forecast');
+  }
+
+  get unitId() {
+    return this.actionFormGroup.get('unitId');
   }
 
   get parentId() {
@@ -141,10 +149,11 @@ export class TargetCreateModalComponent implements OnInit {
             "id": this.targetDetail.id,
             "name": this.targetDetail.name,
             "description": this.targetDetail.description,
+            "targetValue": this.targetDetail.targetValue,
+            "forecast": this.targetDetail.forecast,
             "unitId": this.targetDetail.unitId,
             "parentId": this.targetDetail.parentId,
             "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
-            "show": this.targetDetail.show,
             "planId": this.targetDetail.planId
           });
 
@@ -174,10 +183,11 @@ export class TargetCreateModalComponent implements OnInit {
         const reqObjectData = {
           "name": data.name,
           "description": data.description,
+          "targetValue": data.targetValue,
+          "forecast": data.forecast,
           "unitId": data.unitId,
           "parentId": data.parentId,
-          "planid": this.planId,
-          "show": data.show
+          "planid": this.planId
         }
 
         this.service.create(reqObjectData).subscribe(rs => {

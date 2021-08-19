@@ -48,7 +48,7 @@
                         <div class="row mb-3">
                             <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+                                <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                                     <ng-template pTemplate="header">
                                         <tr>
                                             <th>{{'indicator-target-name' | translate}}</th>

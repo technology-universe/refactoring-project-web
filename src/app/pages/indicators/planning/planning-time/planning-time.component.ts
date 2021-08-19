@@ -108,13 +108,14 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   create() {
-    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });
   }
 
   edit(id: string) {
     this.routerService.navigate(['indicators/planning/add-data', this.planId], {
       queryParams: {
-        timeId: id
+        TimeId: id,
+        Module: this.module
       }
     });
   }
@@ -134,24 +135,6 @@ export class PlanningTimeComponent implements OnInit {
     this.deleteModal.open(id);
   }
 
-  /*   viewReport(id: string) {
-      let url = '';
-      if (this.planDetail.report == '1')
-        url = 'indicators/planning/view-report/report1';
-      else if (this.planDetail.report == '2')
-        url = 'indicators/planning/view-report/report2';
-      else if (this.planDetail.report == '3')
-        url = 'indicators/planning/view-report/report3';
-  
-      this.routerService.navigate([url], {
-        queryParams: {
-          PlanId: this.planId,
-          Report: this.planDetail.report,
-          TimeId: id
-        }
-      });
-    } */
-
   viewReport(id: string) {
     this.routerService.navigate(['indicators/planning/view-report'], {
       queryParams: {
@@ -161,10 +144,6 @@ export class PlanningTimeComponent implements OnInit {
         Module: this.module
       }
     });
-  }
-
-  report() {
-    this.routerService.navigate(['indicators/planning/view-report'], { queryParams: { PlanId: this.planId } });
   }
 
   back() {
@@ -178,21 +157,21 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   submit($event) {
-    try {    
+    try {
       this.valueTargetService.getTargetList(this.planId, $event).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let valueTargetSelModels: ValueTargetListTargetModel[] = result.data;
 
-          for(let i = 0; i < valueTargetSelModels.length; ++i){
+          for (let i = 0; i < valueTargetSelModels.length; ++i) {
             const valueTargetModel = valueTargetSelModels[i];
-            if(valueTargetModel.valueTargetId){
+            if (valueTargetModel.valueTargetId) {
               const result = <ApiReturnModel>await this.valueTargetService.delete(valueTargetModel.valueTargetId).toPromise();
             }
           }
-          
+
           this.toast.success(this.translate.instant("delete-success"));
-          
+
           this.loadData();
         } else {
           this.toast.error(result.message);
