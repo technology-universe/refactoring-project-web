@@ -10,7 +10,7 @@ import autoTable from 'jspdf-autotable';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
-import { dataexample } from '../../shared/sharemodles/models';
+import { criteria, dataexample } from '../../shared/sharemodles/models';
 
 @Component({
   selector: 'stats-tabs-count',
@@ -26,8 +26,8 @@ export class TabsCountComponent implements OnInit {
   allDataTable = [];
 
   location = [];
-  cri = [];
-
+  cri: criteria;
+  objectClass: string;
   modelCode: number;
   rowClicked;
   itemClicked;
@@ -62,97 +62,127 @@ export class TabsCountComponent implements OnInit {
 
         this.titleStatictis = [];
         this.typeLocation = '';
-
+        this.title = '';
         this.statistic = res.data.statistic;
-        this.title = res.data.title;
         this.location = res.data.structure.districts;
         this.cri = res.data.structure.criteria;
         this.times = res.data.structure.times;
-
-        if (res.data.structure.criteria != null && res.data.structure.districts != null && res.data.structure.times != null) {
+        this.objectClass = res.data.structure.objClass.name
+        if (this.cri != null && this.location != null && this.times != null) {
           console.log(res);
           this.modelCode = 4;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
-          this.titleStatictis = res.data.structure.times;
+          this.titleStatictis = this.times;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.selectItem(this.titleStatictis[0], 0);
         }
-        if (res.data.structure.criteria == null && res.data.structure.districts != null && res.data.structure.times != null) {
+        if (this.cri == null && this.location != null && this.times != null) {
           console.log(res);
           this.modelCode = 3;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.selectItem(this.titleStatictis[0], 0);
         }
-        if (res.data.structure.criteria != null && res.data.structure.districts == null && res.data.structure.times != null) {
+        if (this.cri != null && this.location == null && this.times != null) {
           console.log(res);
           this.modelCode = 2;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
-          // this.times = res.data.structure.times;
           this.getObjectKey(this.cri);
           this.generateData2();
         }
-        if (res.data.structure.criteria != null && res.data.structure.districts != null && res.data.structure.times == null) {
+        if (this.cri != null && this.location != null && this.times == null) {
           console.log(res);
           this.modelCode = 2;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
-          // this.times = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.generateData21();
         }
-        if (res.data.structure.criteria == null && res.data.structure.districts == null && res.data.structure.times != null) {
+        if (this.cri == null && this.location == null && this.times != null) {
           console.log(res);
           this.modelCode = 2;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
-          // this.times = res.data.structure.times;
-          // this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.generateData21();
         }
-        if (res.data.structure.criteria == null && res.data.structure.districts != null && res.data.structure.times == null) {
+        if (this.cri == null && this.location != null && this.times == null) {
           console.log(res);
           this.modelCode = 2;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
-          // this.times = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.generateData21();
         }
-        if (res.data.structure.criteria != null && res.data.structure.districts == null && res.data.structure.times == null) {
+        if (this.cri != null && this.location == null && this.times == null) {
           console.log(res);
           this.modelCode = 2;
-          // this.statistic = res.data.statistic;
-          // this.title = res.data.title;
-          // this.location = res.data.structure.districts;
-          // this.cri = res.data.structure.criteria;
-          // this.times = res.data.structure.times;
           this.getObjectKey(this.cri);
           this.generateData21();
         }
+        this.generateTitle();
+
       }
     });
+  }
+  generateTitle() {
+    this.title = "Thống kê số lượng";
+    if (this.cri != null) {
+      let cri = this.cri.name;
+      this.title = this.title + ' theo ' + cri.toLowerCase();
+      this.checkTitleClass();
+    }
+    else { this.checkTitleClass(); }
+  }
+  checkTitleClass() {
+    this.title = this.title + ' của ' + this.objectClass;
+    this.checkTitleArea();
+  }
+  checkTitleArea() {
+    console.log(this.typeLocation);
+    if (this.typeLocation == 'district') {
+      this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
+      this.checkTitleTime();
+    }
+    if (this.typeLocation == 'ward') {
+      let Ward = this.location[0].wards;
+      if (this.location.length == 1) {
+        if (Ward.length == 1) {
+          this.title = this.title + ' thuộc ' + Ward[0].name + ' ' + this.location[0].name;
+          this.checkTitleTime();
+        }
+        else {
+          this.title = this.title + ' thuộc ' + this.location[0].name;
+          this.checkTitleTime();
+        }
+      }
+    }
+    if (this.typeLocation == '') {
+      this.checkTitleTime();
+    }
+  }
+  checkTitleTime() {
+    if (this.times != null) {
+      let time = this.times[0].name;
+      if (this.times.length == 1) {
+        this.title = this.title + ' ' + this.times[0].name.toLowerCase();
+  
+      }
+      else {
+        if (time.includes('Năm')) {
+          this.title = this.title + ' tất cả các năm.';
+        }
+        if (time.includes('Tháng')) {
+          let index = time.indexOf("/");
+          let length = time.length;     
+          let year = time.slice(index+1, length) 
+          this.title = this.title + ' tất cả các tháng năm ' + year;
+        }
+        if (time.includes('Quý')) {
+          let index = time.indexOf("/");
+          let length = time.length;     
+          let year = time.slice(index + 1, length) 
+          this.title = this.title + ' tất cả các quý năm ' + year;
+        }
+      }
+    }
+   
   }
   checkDisOrWard(data) {
 
