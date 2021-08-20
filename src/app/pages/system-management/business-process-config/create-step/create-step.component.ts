@@ -33,7 +33,7 @@ export class CreateStepComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TextValidator]),
+      name: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.CodeValidator]),
       sequenceNumber: new FormControl('', [Validators.required, Validator.IntegerValidator]),
       handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
