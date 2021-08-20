@@ -246,8 +246,11 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
+                unitName: jsonNode.unitName,
                 targetValue: jsonNode.targetValue,
+                targetValueUnitName: jsonNode.targetValueUnitName,
                 forecast: jsonNode.forecast,
+                forecastUnitName: jsonNode.forecastUnitName,
                 parentId: jsonNode.parentId,
             }
         }
@@ -294,9 +297,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.planId = this.planId;
 
         this.targetCreateModal.resetForm();
-
         this.targetCreateModal.loadNodes();
-        this.targetCreateModal.loadUnit();
         this.targetCreateModal.open();
 
         this.targetCreateModal.passEntry.subscribe(() => {
@@ -315,8 +316,6 @@ export class CreateComponent implements OnInit {
 
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
-        this.targetCreateModal.loadUnit();
-
         this.targetCreateModal.open();
 
         this.targetCreateModal.passEntry.subscribe(() => {

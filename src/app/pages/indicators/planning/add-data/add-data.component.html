@@ -62,6 +62,7 @@
                                             <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                                 <th>{{'indicator-valuetarget-amount' | translate}}</th>
                                                 <th>{{'indicator-valuetarget-value' | translate}}</th>
+                                                <!-- <td>Đơn vị tính</td> -->
                                             </ng-container>
                                             <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                                 <th>{{'indicator-valuetarget-amount' | translate}}</th>
@@ -85,6 +86,7 @@
                                             <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                                 <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)" [value]="rowData.amount"></td>
                                                 <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập giá trị)" [value]="rowData.value"></td>
+                                                <!-- <td>Đơn vị tính</td> -->
                                             </ng-container>
                                             <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                                 <td class="text-center"><input [formControlName]="'valueTarget-amount-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="(Nhập số lượng)" [value]="rowData.amount"></td>

@@ -72,17 +72,17 @@
                                             (onNodeExpand)="onNodeExpand($event)" (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
                                             <ng-template pTemplate="header">
                                                 <tr>
-                                                    <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>
-                                                    <th>{{'category-economic-sector-name' | translate}}</th>
+                                                    <th style="width: 100px;">{{'indicator-target-name' | translate}}</th>
+                                                    <th>{{'indicator-target-description' | translate}}</th>
                                                 </tr>
                                             </ng-template>
                                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
                                                     <td style="white-space: nowrap;">
                                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                                        {{rowData.code}}
+                                                        {{rowData.name}}
                                                     </td>
-                                                    <td>{{rowData.name}}</td>
+                                                    <td>{{rowData.description}}</td>
                                                 </tr>
                                             </ng-template>
                                         </p-treeTable>

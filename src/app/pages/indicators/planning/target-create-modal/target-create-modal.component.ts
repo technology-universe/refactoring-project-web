@@ -56,6 +56,7 @@ export class TargetCreateModalComponent implements OnInit {
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.loadUnit();
     this.resetForm();
     this.hideTree = true;
   }
@@ -65,9 +66,11 @@ export class TargetCreateModalComponent implements OnInit {
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
-      targetValue: new FormControl(''),
-      forecast: new FormControl(''),
       unitId: new FormControl('', [Validators.required]),
+      targetValue: new FormControl(''),
+      targetValueUnitId: new FormControl(''),
+      forecast: new FormControl(''),
+      forecastUnitId: new FormControl(''),      
       parentId: new FormControl(''),
       parentText: new FormControl(''),
       planId: new FormControl(''),
@@ -149,9 +152,11 @@ export class TargetCreateModalComponent implements OnInit {
             "id": this.targetDetail.id,
             "name": this.targetDetail.name,
             "description": this.targetDetail.description,
-            "targetValue": this.targetDetail.targetValue,
-            "forecast": this.targetDetail.forecast,
             "unitId": this.targetDetail.unitId,
+            "targetValue": this.targetDetail.targetValue,
+            "targetValueUnitId": this.targetDetail.targetValueUnitId,
+            "forecast": this.targetDetail.forecast,
+            "forecastUnitId": this.targetDetail.forecastUnitId,
             "parentId": this.targetDetail.parentId,
             "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
             "planId": this.targetDetail.planId
@@ -183,9 +188,12 @@ export class TargetCreateModalComponent implements OnInit {
         const reqObjectData = {
           "name": data.name,
           "description": data.description,
-          "targetValue": data.targetValue,
-          "forecast": data.forecast,
           "unitId": data.unitId,
+          "show": "1",
+          "targetValue": data.targetValue,
+          "targetValueUnitId": data.targetValueUnitId,
+          "forecast": data.forecast,
+          "forecastUnitId": data.forecastUnitId,
           "parentId": data.parentId,
           "planid": this.planId
         }

@@ -61,38 +61,46 @@
                                 <button class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
                                 <button class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
 
-                                <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                    selectionMode="checkbox" [(selection)]="treeService.selectedNode"
-                                    styleClass="p-treetable-sm">
-                                    <ng-template pTemplate="header">
-                                        <tr>
-                                            <th>{{'indicator-target-name' | translate}}</th>
-                                            <th>{{'indicator-target-description' | translate}}</th>
-                                            <th>{{'indicator-target-targetValue' | translate}}</th>
-                                            <th>{{'indicator-target-forecast' | translate}}</th>
-                                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                                        </tr>
-                                    </ng-template>
-                                    <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                        <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                            <td style="white-space: nowrap;">
-                                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                                {{rowData.name}}
-                                            </td>
-                                            <td>{{rowData.description}}</td>
-                                            <td>{{rowData.targetValue}}</td>
-                                            <td>{{rowData.forecast}}</td>
-                                            <td class="text-center">
-                                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                    (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                                    (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                                            </td>
-                                        </tr>
-                                    </ng-template>
-                                </p-treeTable>
-
                             </div>
+                        </div>
+
+                        <div class="row mb-3" *ngIf="planId">
+                            <p-treeTable style="width: 100%;" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                selectionMode="checkbox" [(selection)]="treeService.selectedNode"
+                                styleClass="p-treetable-sm">
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th>{{'indicator-target-name' | translate}}</th>
+                                        <th>{{'indicator-target-description' | translate}}</th>
+                                        <th>{{'category-exim-good-unit' | translate}}</th>
+                                        <th>{{'indicator-target-targetValue' | translate}}</th>
+                                        <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
+                                        <th>{{'indicator-target-forecast' | translate}}</th>
+                                        <th>{{'indicator-target-forecastUnitId' | translate}}</th>
+                                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                        <td style="white-space: nowrap;">
+                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            {{rowData.name}}
+                                        </td>
+                                        <td>{{rowData.description}}</td>
+                                        <td>{{rowData.unitName}}</td>
+                                        <td>{{rowData.targetValue}}</td>
+                                        <td>{{rowData.targetValueUnitName}}</td>
+                                        <td>{{rowData.forecast}}</td>
+                                        <td>{{rowData.forecastUnitName}}</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-treeTable>
                         </div>
 
 

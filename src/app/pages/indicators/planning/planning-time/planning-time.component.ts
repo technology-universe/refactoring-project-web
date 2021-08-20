@@ -158,27 +158,18 @@ export class PlanningTimeComponent implements OnInit {
 
   submit($event) {
     try {
-      this.valueTargetService.getTargetList(this.planId, $event).subscribe(async rs => {
+      this.valueTargetService.deleteRange(this.planId, $event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let valueTargetSelModels: ValueTargetListTargetModel[] = result.data;
-
-          for (let i = 0; i < valueTargetSelModels.length; ++i) {
-            const valueTargetModel = valueTargetSelModels[i];
-            if (valueTargetModel.valueTargetId) {
-              const result = <ApiReturnModel>await this.valueTargetService.delete(valueTargetModel.valueTargetId).toPromise();
-            }
-          }
-
           this.toast.success(this.translate.instant("delete-success"));
-
           this.loadData();
         } else {
           this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
-      })
+      });
+
     } catch (error) {
       this.toast.error(error.statusText);
     }

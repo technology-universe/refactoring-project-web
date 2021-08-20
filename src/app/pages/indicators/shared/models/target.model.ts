@@ -5,16 +5,20 @@ export class TargetModel {
     id: string
     name: string
     description: string
-    targetValue: string
-    forecast: string
     unitId: string
+    unitName: string
+    show: string
+    targetValue: string
+    targetValueUnitId: string
+    targetValueUnitName: string
+    forecast: string
+    forecastUnitId: string
+    forecastUnitName: string
     parentId: string
     planId: string
     
     unit: UnitModel
     parent: TargetModel
     plan: PlanModel
-
-    childCount: number
-    show: string
+    childCount: number   
 }

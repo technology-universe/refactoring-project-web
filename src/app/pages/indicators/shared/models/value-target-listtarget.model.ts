@@ -2,12 +2,12 @@ export class ValueTargetListTargetModel {
     id: string
     name: string
     description: string
+    unitId: string
+    show: string
     targetValue: string
     forecast: string
     parentId: string
-    unitId: string
     planId: string
-    show: string
     //parent: ValueTargetSelModel
     //childCount: number
     unitName: string

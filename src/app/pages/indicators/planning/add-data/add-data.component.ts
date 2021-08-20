@@ -79,8 +79,8 @@ export class AddDataComponent implements OnInit {
             });
         }
 
-        await this.loadData();
         await this.loadTime();
+        await this.loadData();
         this.loadNodes();
     }
 
@@ -238,7 +238,7 @@ export class AddDataComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
-                        this.routerService.navigate(['/indicators/planning/time', this.planId], {});
+                        this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
                     } else {
                         this.toast.error(result.message);
                     }
