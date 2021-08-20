@@ -296,6 +296,7 @@
     "data_sharing-sharing_all_fields_success": "Chia sẻ tất cả thuộc tính thành công",
     "data_sharing-update_fields": "Cập nhật thuộc tính",
     "data_sharing-update_fields_success": "Cập nhật tên thuộc tính thành công",
+    "data_sharing-seq_numnber": "Thứ tự hiển thị",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
@@ -417,6 +418,8 @@
     "validate-longitude_invalid": "Kinh độ không hợp lệ (Gợi ý: Định dạng số)",
     "validate-latitude_require": "Vui lòng nhập vào Vĩ độ",
     "validate-latitude_invalid": "Vĩ độ không hợp lệ (Gợi ý: Định dạng số)",
+    "validate-seq_numnber_require": "Vui lòng nhập vào Thứ tự hiển thị",
+    "validate-seq_numnber_invalid": "Thứ tự hiển thị không hợp lệ (Gợi ý: Định dạng số)",
     "validate_url_invalid": "Đường dẫn không hợp lệ",
 
     "error_404-title": "404 - Không tìm thấy trang",

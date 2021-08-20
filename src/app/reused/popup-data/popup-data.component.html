@@ -25,10 +25,9 @@
                             <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
                         </button>
                     </p>
-                    <div *ngFor="let item of _basicInforData | keyvalue: originalOrder" [hidden]="!_isShowBasicInfor">
+                    <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber" [hidden]="!_isShowBasicInfor">
                         <div class="row popup-row align-items-center">
                             <div class="col-5 p-1">
-                                <!-- <span class="popup-content-title">{{translateDic(item.key)}}</span>: -->
                                 <span class="popup-content-title">{{item.value.name}}</span>:
                             </div>
                             <div class="col-7 p-1">
@@ -67,7 +66,7 @@
                             <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
                         </button>
                     </p>
-                    <div *ngFor="let item of _detailInforData | keyvalue" [hidden]="!_isShowDetailInfor">
+                    <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber" [hidden]="!_isShowDetailInfor">
                         <div *ngIf="checkNotShowingField(item.key)" class="row popup-row align-items-center">
                             <div class="col-5 p-1">
                                 <span class="popup-content-title">{{item.value.name}}</span>:

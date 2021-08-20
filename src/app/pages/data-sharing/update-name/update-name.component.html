@@ -35,6 +35,20 @@
                     </div>
                 </div>
             </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="number" class="form-control form-control-lg" id="seqNum" formControlName="seqNum" placeholder="{{'data_sharing-seq_numnber' | translate}}">
+                    <div *ngIf="seqNum.invalid && (seqNum.dirty || seqNum.touched)" class="error-status">
+                        <div *ngIf="seqNum.errors.required">
+                            {{'validate-seq_numnber_require' | translate}}
+                        </div>
+                        <div *ngIf="!seqNum.errors.required && seqNum.invalid">
+                            {{'validate-seq_numnber_invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
         </form>
     </div>
     <div class="modal-footer bg-white">
