@@ -30,8 +30,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
     isHidden: boolean = true;
     isShowIndCltDet: boolean = true;
     industrialClusterCode: string = "";
+    chkPriIndustry: string = "0";
     //#endregion
-    
+
     constructor(public service: IndustrialClustersService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
     }
 
@@ -180,7 +181,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         'infIvmCost': this.indClusterDetail.infIvmCost,
                         'infIvmCostOutSide': this.indClusterDetail.infIvmCostOutSide,
                         'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
-                        'isActive': this.indClusterDetail.isActive,
+                        'isActive': this.indClusterDetail.isActive == '1' ? true : false,
                         'createdAt': this.indClusterDetail.createdAt,
                         'updatedAt': this.indClusterDetail.updatedAt
                     });
@@ -222,7 +223,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
             'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
             'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
-            "isActive": data.isActive ? data.isActive : false,
+            "isActive": data.isActive ? "1" : "0",
             'createdAt': data.createdAt ? data.createdAt : null,
             'updatedAt': data.updatedAt ? data.updatedAt : null,
         }
@@ -296,4 +297,22 @@ export class IndustrialClustersCreateComponent implements OnInit {
         // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
     //#endregion
+
+    //#region primary industry
+    openPriIndustry() {
+        console.log('openPriIndustry open');
+    }
+    //#endregion
+
+    changeActive() {
+        if (this.actionFormGroup.get('isActive').value === 1) {
+            this.actionFormGroup.patchValue({
+                isActive: 1,
+            });
+        } else {
+            this.actionFormGroup.patchValue({
+                isActive: 0,
+            });
+        }
+    }
 }
