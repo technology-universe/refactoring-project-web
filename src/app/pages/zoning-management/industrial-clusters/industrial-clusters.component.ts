@@ -47,6 +47,7 @@ export class IndustrialClustersComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+    indCltCode: string;
     //#endregion
 
     constructor(public toast: ToastrService,
@@ -92,6 +93,7 @@ export class IndustrialClustersComponent implements OnInit {
     }
 
     edit(id: string) {
+        this.indCltCode = id;
         this.industrialClustersService.planningId = id
         this.openCreateComponent()
     }
@@ -132,7 +134,7 @@ export class IndustrialClustersComponent implements OnInit {
     open() {
         this.isHidden = false;
         this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
-        console.log(this.stageCodeValue)
+        console.log('open industrial cluster, stagecode: ' + this.stageCodeValue)
     }
 
     close() {

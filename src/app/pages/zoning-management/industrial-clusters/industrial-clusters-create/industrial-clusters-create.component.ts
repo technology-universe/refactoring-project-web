@@ -20,6 +20,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
+    @Input() indCltCode: string;
     @Output() onClose = new EventEmitter<object>();
 
     //#region variable constant
@@ -28,9 +29,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     actionFormGroup: FormGroup;
     indClusterDetail: IndustrialClustersModel;
     isHidden: boolean = true;
-    isShowIndCltDet: boolean = true;
+    isShowIndCltDet: boolean = false;
     industrialClusterCode: string = "";
-    chkPriIndustry: string = "0";
     //#endregion
 
     constructor(public service: IndustrialClustersService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
@@ -286,7 +286,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
         if (!this.isShowIndCltDet) {
             // test
             this.industrialClusterCode = "1";
-            this._industrialClusterDetailComponent.open(this.industrialClusterCode);
+            this._industrialClusterDetailComponent.open();
             this.isShowIndCltDet = !this.isShowIndCltDet;
         }
         else this._industrialClusterDetailComponent.close();
