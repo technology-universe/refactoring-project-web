@@ -32,6 +32,8 @@ import { IndustrialClustersComponent } from './industrial-clusters/industrial-cl
 import { IndustrialClustersCreateComponent } from './industrial-clusters/industrial-clusters-create/industrial-clusters-create.component';
 import { IndustrialClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail.component';
 import { IndustrialClusterDetailCreateComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail-create/industrial-cluster-detail-create.component';
+import { TreeModule } from 'primeng/tree';
+import { TreeTableModule } from 'primeng/treetable';
 
 @NgModule({
   declarations: [
@@ -66,7 +68,9 @@ import { IndustrialClusterDetailCreateComponent } from './industrial-clusters/in
     ZoningManagementRoutingModule,
     ClipboardModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    TreeModule,
+    TreeTableModule
   ]
 })
 export class ZoningManagementModule { }

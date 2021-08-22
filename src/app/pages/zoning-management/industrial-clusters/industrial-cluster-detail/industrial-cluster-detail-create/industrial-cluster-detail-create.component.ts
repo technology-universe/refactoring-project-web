@@ -7,212 +7,511 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { IndustrialClustersDetailService } from '../../../shared/services/industrial-clusters-detail.service';
 import { IndustrialClustersModel } from '../../../shared/models/industrial-clusters.model';
+import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
+import { IndustrialClusterDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
+import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
+import { TreeNode } from 'primeng/api';
+import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+import { formatDate } from '@angular/common';
 
 @Component({
-  selector: 'industrial-cluster-detail-create',
-  templateUrl: './industrial-cluster-detail-create.component.html',
-  styleUrls: ['./industrial-cluster-detail-create.component.scss']
+    selector: 'industrial-cluster-detail-create',
+    templateUrl: './industrial-cluster-detail-create.component.html',
+    styleUrls: ['./industrial-cluster-detail-create.component.scss']
 })
 export class IndustrialClusterDetailCreateComponent implements OnInit {
-  /********************************
-  **Component chỉnh sửa phân bổ quy hoạch cụm công nghiêp**
-  ********************************/
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  @Input() indCltDetId: string;
-  @Output() onClose = new EventEmitter<object>();
+    /********************************
+    **Component chỉnh sửa phân bổ quy hoạch cụm công nghiêp**
+    ********************************/
+    @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
 
-  //#region variable constant
-  title: string;
-  subTitle: string;
-  modalType: string;
+    @Input() indCltDetId: string;
+    @Output() onClose = new EventEmitter<object>();
 
-  isHidden: boolean = true;
-  listDetail: IndustrialClustersModel
+    //#region variable constant
+    title: string;
+    subTitle: string;
+    modalType: string;
 
-  indCluster: string = ""
-  isShowCreate: boolean = false;
-  isShowAllotmentDetail: boolean = false;
+    isHidden: boolean = true;
+    listDetail: IndustrialClusterDetailModel
 
-  changeCluster: boolean = false;
-  actionFormGroup: FormGroup;
-  //#endregion
+    indCluster: string = ""
+    isShowCreate: boolean = false;
+    isShowAllotmentDetail: boolean = false;
 
-  constructor(public toast: ToastrService,
-    public translate: TranslateService,
-    public industrialClustersDetailService: IndustrialClustersDetailService) {
-  }
-
-  ngOnInit(): void {
-    this.actionFormGroup = new FormGroup({
-      id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
-      name: new FormControl('', [Validators.required]),
-      districtCode: new FormControl(''),
-      wardCode: new FormControl('',),
-      address: new FormControl(''),
-      area: new FormControl('', [Validator.FloatValidator]),
-      totalInvestment: new FormControl('', [Validator.FloatValidator]),
-      siteCpstCost: new FormControl('', [Validator.FloatValidator]),
-      infIvmCost: new FormControl('', [Validator.FloatValidator]),
-      managementModel: new FormControl(''),
-      curLandUseStt: new FormControl(''),
-      investmentFunds: new FormControl('', [Validator.FloatValidator]),
-      economicSectors: new FormControl(''),
-      note: new FormControl(''),
-      createdAt: new FormControl(''),
-      updatedAt: new FormControl(''),
-      industrialClustersCode: new FormControl('')
-    });
-
-  }
-
-  //#region load data & crud data
-  loadData(id) {
-    try {
-      // viết service lấy danh sách phân bổ rồi bỏ vào đây
-      this.industrialClustersDetailService.getDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDetail = result.data
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+    changeCluster: boolean = false;
+    actionFormGroup: FormGroup;
+    listDistrictCodes: DistrictModel[] = []
+    listWardCodes: WardModel[] = []
+    listClusters: IndustrialClustersModel[] = []
+    listTypes: ObjTypeModel[] = []
+    economicCode: any
+    isCreatePage: boolean = true
+        // PrimeNG TreeTable trong combobox
+        hideTree: boolean;
+        loading: boolean;
+        treeNodes: TreeNode[] = [];
+        selectedNode: TreeNode;
+    
+    //#endregion
+    constructor(public toast: ToastrService,
+        public translate: TranslateService,
+        public industrialClustersDetailService: IndustrialClustersDetailService,
+        public serviceEco: EconomicSectorService) {
     }
-  }
 
-  delete() {
-    this.title = "zoning-management-ind-cluster-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(this.indCluster);
-  }
+    ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
+            name: new FormControl('', [Validators.required]),
+            districtCode: new FormControl(''),
+            wardCode: new FormControl(''),
+            address: new FormControl(''),
+            area: new FormControl('', [Validator.FloatValidator]),
+            totalInvestment: new FormControl('', [Validator.FloatValidator]),
+            siteCpstCost: new FormControl('', [Validator.FloatValidator]),
+            infIvmCost: new FormControl('', [Validator.FloatValidator]),
+            managementModel: new FormControl(''),
+            curLandUseStt: new FormControl('', [Validator.FloatValidator]),
+            investmentFunds: new FormControl('', [Validator.FloatValidator]),
+            economicSectors: new FormControl(''),
+            note: new FormControl(''),
+            createdAt: new FormControl(''),
+            updatedAt: new FormControl(''),
+            industrialClustersCode: new FormControl(''), 
+            industrialClustersDetailType: new FormControl('')
+        });
 
-  submit($event) {
-    this.deleteModal.close();
-    try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.back()
+    }
+
+    //#region load data & crud data
+    loadData(id) {
+        try {
+            this.industrialClustersDetailService.getDetail(id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : null,
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : null,
+                        address: this.listDetail.address,
+                        area: this.listDetail.area,
+                        totalInvestment: this.listDetail.totalInvestment,
+                        siteCpstCost: this.listDetail.siteCpstCost,
+                        infIvmCost: this.listDetail.infIvmCost,
+                        managementModel: this.listDetail.managementModel,
+                        curLandUseStt: this.listDetail.curLandUseStt,
+                        investmentFunds: this.listDetail.investmentFunds,
+                        economicSectors: this.listDetail['economicSectors'].length != 0 ? this.listDetail['economicSectors'][0]['name'] : null,
+                        note: this.listDetail.note,
+                        createdAt: this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt,
+                        industrialClustersCode: this.listDetail.industrialClustersCode, 
+                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
+                    });
+
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as IndustrialClusterDetailModel;
+        let ecoValue = [{
+            'code': this.economicCode
+        }]
+
+        let districValue = {
+            'code': data.districtCode
+        }
+
+        let wardValue = {
+            'code': data.wardCode
+        }
+
+        let typeValue = {
+            'code': data.industrialClustersDetailType
+        }
+
+        const reqObjectData = {
+            id: data.id ? data.id : null,
+            code: data.code ? data.code : null,
+            name: data.name ? data.name : null,
+            district: data.districtCode ? districValue : null,
+            ward: data.wardCode ? wardValue : null,
+            address: data.address ? data.address : null,
+            area: data.area ? data.area : null,
+            totalInvestment: data.totalInvestment ? data.totalInvestment : null,
+            siteCpstCost: data.siteCpstCost ? data.siteCpstCost : null,
+            infIvmCost: data.infIvmCost ? data.infIvmCost : null,
+            managementModel: data.managementModel ? data.managementModel : null,
+            curLandUseStt: data.curLandUseStt ? data.curLandUseStt : null,
+            investmentFunds: data.investmentFunds ? data.investmentFunds : null,
+            economicSectors: this.economicCode ? ecoValue : null,
+            note: data.note ? data.note : null,
+            createdAt: data.createdAt ? data.createdAt : null,
+            updatedAt: data.updatedAt ? data.updatedAt : null,
+            industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null, 
+            type: data.industrialClustersDetailType ? typeValue : null
+        }
+        console.log(reqObjectData)
+        if (data.id.toString() === '' || data.id == null) {
+            // Tạo mới
+            data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+            try {
+                this.industrialClustersDetailService.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
         } else {
-          this.toast.error(result.message);
+            // Cập nhật
+            data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+            try {
+                this.industrialClustersDetailService.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
-  }
 
-  back() {
-    this.close()
-  }
+    back() {
+        this.close()
+    }
 
-  edit() {
-    this.industrialClustersDetailService.planningId = this.indCluster;
-    // chuyển đến form chỉnh sửa thông tin chi tiết phân bổ quy hoạch
-    // this.openCreateComponent();
-  }
-  //#endregion
+    //#endregion
 
-  //#region validate form group
-  get id() {
-    return this.actionFormGroup.get('id');
-  }
+    //#region validate form group
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
 
-  get code() {
-    return this.actionFormGroup.get('code');
-  }
+    get code() {
+        return this.actionFormGroup.get('code');
+    }
 
-  get name() {
-    return this.actionFormGroup.get('name')
-  }
+    get name() {
+        return this.actionFormGroup.get('name')
+    }
 
-  get districtCode() {
-    return this.actionFormGroup.get('districtCode')
-  }
+    get districtCode() {
+        return this.actionFormGroup.get('districtCode')
+    }
 
-  get wardCode() {
-    return this.actionFormGroup.get('wardCode')
-  }
+    get wardCode() {
+        return this.actionFormGroup.get('wardCode')
+    }
 
-  get address() {
-    return this.actionFormGroup.get('address')
-  }
+    get address() {
+        return this.actionFormGroup.get('address')
+    }
 
-  get area() {
-    return this.actionFormGroup.get('area')
-  }
+    get area() {
+        return this.actionFormGroup.get('area')
+    }
 
-  get totalInvestment() {
-    return this.actionFormGroup.get('totalInvestment')
-  }
+    get totalInvestment() {
+        return this.actionFormGroup.get('totalInvestment')
+    }
 
-  get siteCpstCost() {
-    return this.actionFormGroup.get('siteCpstCost')
-  }
+    get siteCpstCost() {
+        return this.actionFormGroup.get('siteCpstCost')
+    }
 
-  get infIvmCost() {
-    return this.actionFormGroup.get('infIvmCost')
-  }
+    get infIvmCost() {
+        return this.actionFormGroup.get('infIvmCost')
+    }
 
-  get managementModel() {
-    return this.actionFormGroup.get('managementModel')
-  }
+    get managementModel() {
+        return this.actionFormGroup.get('managementModel')
+    }
 
-  get curLandUseStt() {
-    return this.actionFormGroup.get('curLandUseStt')
-  }
+    get curLandUseStt() {
+        return this.actionFormGroup.get('curLandUseStt')
+    }
 
-  get numOfUpgIndClt() {
-    return this.actionFormGroup.get('numOfUpgIndClt')
-  }
+    get numOfUpgIndClt() {
+        return this.actionFormGroup.get('numOfUpgIndClt')
+    }
 
-  get investmentFunds() {
-    return this.actionFormGroup.get('investmentFunds')
-  }
+    get investmentFunds() {
+        return this.actionFormGroup.get('investmentFunds')
+    }
 
-  get economicSectors() {
-    return this.actionFormGroup.get('economicSectors')
-  }
+    get economicSectors() {
+        return this.actionFormGroup.get('economicSectors')
+    }
 
-  get createdAt() {
-    return this.actionFormGroup.get('createdAt')
-  }
+    get createdAt() {
+        return this.actionFormGroup.get('createdAt')
+    }
 
-  get updatedAt() {
-    return this.actionFormGroup.get('updatedAt')
-  }
+    get updatedAt() {
+        return this.actionFormGroup.get('updatedAt')
+    }
 
-  get industrialClustersCode() {
-    return this.actionFormGroup.get('industrialClustersCode')
-  }
+    get industrialClustersCode() {
+        return this.actionFormGroup.get('industrialClustersCode')
+    }
 
-  get actionFormGroupControl() {
-    return this.actionFormGroup.controls;
-  }
-  //#endregion
+    get industrialClustersDetailType() {
+        return this.actionFormGroup.get('industrialClustersDetailType')
+    }
 
-  //#region event emitter
-  open() {
-    this.isHidden = false;
-    this.indCluster = this.industrialClustersDetailService.planningId
-    this.industrialClustersDetailService.planningId = ""
-    this.loadData(this.indCluster);
-    console.log('IndustrialClusterDeitalCreate opened');
-    console.log({ indCltDetId: this.indCltDetId });
-  }
+    get actionFormGroupControl() {
+        return this.actionFormGroup.controls;
+    }
+    //#endregion
 
-  close() {
-    this.isHidden = true;
-    this.onClose.emit();
-  }
-  //#endregion
+    //#region event emitter
+    open() {
+        this.isHidden = false;
+        // this.indCluster = this.industrialClustersDetailService.planningId
+        // this.industrialClustersDetailService.planningId = ""
+        // console.log(this.indCluster)
+        // Quận/huyện
+        this.getDistrict()
+        // Thông tin quy hoạch
+        this.getIndCluster()
+        // Loại phân bổ
+        this.getIndClusterDetailType()
+        // Ngành nghề
+        this.loadNodes()
+        //
+        console.log(this.indCltDetId)
+        if (this.indCltDetId == "" || this.indCltDetId === undefined){
+            this.isCreatePage = true
+        }
+        else {
+            this.loadData(this.indCltDetId);
+            this.isCreatePage = false
+        }
+    }
 
+    close() {
+        this.isHidden = true;
+        this.actionFormGroup.reset()
+        this.actionFormGroup.setValue({
+            id: '',
+                        code: '',
+                        name: '',
+                        districtCode: '',
+                        wardCode: '',
+                        address: '',
+                        area: '',
+                        totalInvestment: '',
+                        siteCpstCost: '',
+                        infIvmCost: '',
+                        managementModel: '',
+                        curLandUseStt: '',
+                        investmentFunds: '',
+                        economicSectors: '',
+                        note:'',
+                        createdAt: '',
+                        updatedAt: '',
+                        industrialClustersCode: '', 
+                        industrialClustersDetailType: ''
+        })
+        this.onClose.emit();
+    }
+    //#endregion
 
+    // LẤY QUẬN/HUYỆN
+    getDistrict() {
+        try {
+            this.industrialClustersDetailService.getDistrict().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDistrictCodes = result.data
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    // LẤY PHƯỜNG/XÃ
+    getWard(districtCode: any) {
+        if (districtCode){
+            try {
+                this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.listWardCodes = result.data
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+        else {
+            
+        }
+    }
+    // lẤY MÃ THÔNG TIN CCN
+    getIndCluster() {
+        try {
+            this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listClusters = result.data
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    // LẤY LOAI PHÂN BỔ
+    getIndClusterDetailType() {
+        try {
+            this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listTypes = result.data
+                    this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    // NGÀNH NGHỀ KINH DOANH
+    // DropDown Tree
+    json2TreeNode(jsonNode: any) : TreeNode {
+        let newNode : TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes(){
+        this.loading = true;
+        this.hideTree = true;
+        try {
+            this.serviceEco.getByParentCode("0").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes : TreeNode[] = [];
+                    let ecoms : EconomicSectorModel[] = result.data;
+                    
+                    for (let ecom of ecoms) {
+                        treeNodes.push(this.json2TreeNode(ecom));
+                    }
+                    
+                    this.treeNodes = treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+            
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    onNodeExpand(event) {
+        const node = event.node;
+        
+        try {
+            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let ecoms : EconomicSectorModel[] = result.data;
+                    
+                    for (let ecom of ecoms) {
+                        node.children.push(this.json2TreeNode(ecom));
+                    }
+
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    onNodeSelect(event){
+        this.actionFormGroup.patchValue({
+            "economicSectors": event.node.data.name
+        });
+        this.economicCode = event.node.data.code
+        this.hideTree = true;
+    }
+
+    onNodeUnselect(event){
+        this.deleteNodeSelect();
+    }
+
+    deleteNodeSelect(){
+        this.actionFormGroup.patchValue({
+            "economicSectors": null
+        });
+        this.hideTree = true;
+        this.selectedNode = null;
+    }
 }

@@ -410,6 +410,8 @@ export const Constant = {
     ITP_IND_CLT_DET_CREATE: "ITPIndustrialClusterDetail",
     ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
     ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
-
+    
+    //
+    OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     
 }

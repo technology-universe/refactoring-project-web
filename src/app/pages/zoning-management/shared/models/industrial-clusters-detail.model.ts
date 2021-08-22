@@ -19,5 +19,14 @@ export class IndustrialClusterDetailModel {
     createdAt: string
     updatedAt: string
     industrialClustersCode: string
-    type:StageModel
+    type: ObjTypeModel
+    industrialClustersDetailType: string
+}
+
+export class ObjTypeModel {
+    id: string;
+    createdAt: string;
+    code: string
+    name: string
+    objClass: string
 }

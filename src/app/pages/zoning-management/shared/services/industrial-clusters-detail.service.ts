@@ -68,4 +68,55 @@ export class IndustrialClustersDetailService {
         return this.http.get(url, { headers: headers });
     }
 
+    getDistrict(){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.DISTRICT_OF).replace('{code}', '74')
+                                                            .replace('{sortBy}', 'name')
+                                                            .replace('{sortOrder}', 'asc')
+                                                            .replace('{searchKey}', '')
+        return this.http.get(url, { headers: headers });
+    }
+
+    getWard(districtCode: any){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
+                                                            .replace('{sortBy}', 'name')
+                                                            .replace('{sortOrder}', 'asc')
+                                                            .replace('{searchKey}', '')
+        return this.http.get(url, { headers: headers });
+    }
+
+    getIndCluster(){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST)
+                                                            .replace('{sortBy}', 'code')
+                                                            .replace('{sortOrder}', 'asc')
+                                                            .replace('{searchKey}', '')
+        return this.http.get(url, { headers: headers });
+    }
+
+    getIndClusterDetailType(){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
+                                                            .replace('{sortBy}', 'name')
+                                                            .replace('{sortOrder}', 'asc')
+                                                            .replace('{searchKey}', '')
+        return this.http.get(url, { headers: headers });
+    }
 }
