@@ -5,9 +5,8 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-
-import { Tree, TreeModule } from 'primeng/tree';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 import { TreeNode } from 'primeng/api';
 
 import { TargetModel } from '../../shared/models/target.model';
@@ -25,8 +24,11 @@ export class TargetCreateModalComponent implements OnInit {
 
   @ViewChild('modal') private modalContent: TemplateRef<TargetCreateModalComponent>
   private modalRef: NgbModalRef
+  @Output() passEntry: EventEmitter<any> = new EventEmitter();
 
   targetId: string;
+  planId: string;
+
   activeUrl: string = "";
   isCreatePage: boolean;
   actionFormGroup: FormGroup;
@@ -34,7 +36,8 @@ export class TargetCreateModalComponent implements OnInit {
 
   loading: boolean;
   treeNodes: TreeNode[] = [];
-  trees: TreeNode[] = [];
+  treeService: TreeService;
+  //trees: TreeNode[] = [];
   hideTree: boolean;
   selectedNode: TreeNode;
   targets: TargetModel[] = [];
@@ -44,27 +47,34 @@ export class TargetCreateModalComponent implements OnInit {
 
   units: UnitModel[] = [];
 
-  @Output() passEntry: EventEmitter<any> = new EventEmitter();
-
+  
   constructor(private modalService: NgbModal
     , private unitService: UnitService
-    
+
     , public toast: ToastrService
     , public service: TargetService
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.loadUnit();
+    this.resetForm();
+    this.hideTree = true;
+  }
+
+  resetForm(){
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
-      unitId: new FormControl('', [Validators.required]),
       description: new FormControl(''),
-      show: new FormControl('1', [Validators.required]),
+      unitId: new FormControl('', [Validators.required]),
+      targetValue: new FormControl(''),
+      targetValueUnitId: new FormControl(''),
+      forecast: new FormControl(''),
+      forecastUnitId: new FormControl(''),      
       parentId: new FormControl(''),
-      parentText: new FormControl('')
+      parentText: new FormControl(''),
+      planId: new FormControl(''),
     });
-
-    this.hideTree = true;
   }
 
   open() {
@@ -76,12 +86,6 @@ export class TargetCreateModalComponent implements OnInit {
     this.modalRef.close();
     this.passEntry.emit();
   }
-
-  dismiss() {
-    this.modalRef.dismiss();
-  }
-
-
 
 
   get id() {
@@ -96,12 +100,16 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.get('description');
   }
 
-  get unitId() {
-    return this.actionFormGroup.get('unitId');
+  get targetValue() {
+    return this.actionFormGroup.get('targetValue');
   }
 
-  get show() {
-    return this.actionFormGroup.get('show');
+  get forecast() {
+    return this.actionFormGroup.get('forecast');
+  }
+
+  get unitId() {
+    return this.actionFormGroup.get('unitId');
   }
 
   get parentId() {
@@ -118,20 +126,20 @@ export class TargetCreateModalComponent implements OnInit {
 
   loadUnit() {
     try {
-        this.unitService.getList().subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-                this.units = result.data;
-            } else {
-                this.toast.error(result.message);
-            }
-        }, error => {
-            this.toast.error(error.statusText);
-        })
-    } catch (error) {
+      this.unitService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.units = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
         this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
-}
+  }
 
   loadData() {
     try {
@@ -145,9 +153,13 @@ export class TargetCreateModalComponent implements OnInit {
             "name": this.targetDetail.name,
             "description": this.targetDetail.description,
             "unitId": this.targetDetail.unitId,
+            "targetValue": this.targetDetail.targetValue,
+            "targetValueUnitId": this.targetDetail.targetValueUnitId,
+            "forecast": this.targetDetail.forecast,
+            "forecastUnitId": this.targetDetail.forecastUnitId,
             "parentId": this.targetDetail.parentId,
             "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
-            "show": this.targetDetail.show
+            "planId": this.targetDetail.planId
           });
 
         } else {
@@ -168,6 +180,7 @@ export class TargetCreateModalComponent implements OnInit {
     let data = form as TargetModel;
 
     data.parentId = data.parentId == '' ? null : data.parentId;
+    data.planId = this.planId;
 
     if (data.id.toString() === '') {
       // Tạo mới
@@ -176,8 +189,13 @@ export class TargetCreateModalComponent implements OnInit {
           "name": data.name,
           "description": data.description,
           "unitId": data.unitId,
+          "show": "1",
+          "targetValue": data.targetValue,
+          "targetValueUnitId": data.targetValueUnitId,
+          "forecast": data.forecast,
+          "forecastUnitId": data.forecastUnitId,
           "parentId": data.parentId,
-          "show": data.show
+          "planid": this.planId
         }
 
         this.service.create(reqObjectData).subscribe(rs => {
@@ -235,17 +253,21 @@ export class TargetCreateModalComponent implements OnInit {
     this.loading = true;
 
     try {
-      this.service.getByParentId('0').subscribe(rs => {
+      this.service.getByPlanId(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let treeNodes: TreeNode[] = [];
           let targets: TargetModel[] = result.data;
 
-          for (let target of targets) {
-            treeNodes.push(this.json2TreeNode(target));
-          }
+          this.treeService = new TreeService();
+          this.treeService.expandAll = false;
+          targets.forEach(x => {
+              let treeNode = this.json2TreeNode(x);
+              let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+              this.treeService.nodeArray.push(treeNodeItem);
+          });
+          this.treeService.buildTree();
 
-          this.treeNodes = treeNodes;
+          this.treeNodes = this.treeService.treeNodes;
         } else {
           this.toast.error(result.message);
         }
@@ -257,33 +279,6 @@ export class TargetCreateModalComponent implements OnInit {
       this.toast.error(error.statusText);
     }
     this.loading = false;
-  }
-
-  onNodeExpand(event) {
-    const node = event.node;
-
-    try {
-      this.service.getByParentId(node.data.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          node.children = [];
-          let targets: TargetModel[] = result.data;
-
-          for (let target of targets) {
-            node.children.push(this.json2TreeNode(target));
-          }
-
-          this.treeNodes = [...this.treeNodes];
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
 
   onNodeSelect(event) {
@@ -306,7 +301,5 @@ export class TargetCreateModalComponent implements OnInit {
     this.hideTree = true;
     this.selectedNode = null;
   }
-
-
 
 }

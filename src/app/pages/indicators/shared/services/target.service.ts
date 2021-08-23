@@ -49,10 +49,16 @@ export class TargetService {
         const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_PARENTID).replace('{id}', parentId);
         return this.http.get(url, {headers: headers});
     }
-
-/*     getByReportId(reportId: string){
-        return this.targets.filter(x => x.reportId == reportId);
-    } */
+    
+    getByPlanId(planId: string){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_PLANID).replace('{id}', planId);
+        return this.http.get(url, {headers: headers});
+    }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.apiUrl.concat(Constant.DEPARTMENT_SEARCH).replace("{sortBy}", sortBy)
@@ -75,7 +81,7 @@ export class TargetService {
           const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
-
+    
     update(data: TargetModel) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

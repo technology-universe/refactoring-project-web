@@ -9,10 +9,9 @@ import { TreeNode } from 'primeng/api';
 
 import { ReportComponent } from './report.component';
 import { ReportRoutingModule } from './report-routing.module';
-import { PlanningTimeComponent } from './planning-time/planning-time.component';
 
 @NgModule({
-  declarations: [ReportComponent, PlanningTimeComponent],
+  declarations: [ReportComponent],
   imports: [
     CommonModule,
     ReportRoutingModule,

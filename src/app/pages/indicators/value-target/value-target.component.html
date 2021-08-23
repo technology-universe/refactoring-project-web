@@ -1,0 +1,86 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_valuetarget' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-12 stretch-card">
+            <div class="card">
+                <div class="card-body">
+
+
+<div class="row">
+    <div class="col" style="display: flex">
+        <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
+        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData()">
+            <option value="0">(Tất cả)</option>
+            <option *ngFor="let itemYear of years">{{itemYear}}</option>
+        </select>
+    </div>
+    <div class="col">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div> 
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="table-responsive">
+            <table class="table table-hover fixed-width">
+                <thead>
+                    <tr>
+                        <th>{{'indicator-plan-name' | translate}}</th>
+                        <th>{{'indicator-plan-year_label' | translate}}</th>
+                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
+                        <td>{{plan.name}}</td>
+                        <td>{{plan.year}}</td>
+                        <td class="text-center">
+                            <button class="btn btn-action" title="indicator-plan_buttonTime"
+                                (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
+                        </td>
+                        <td class="text-center"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mt-2" *ngIf="plans.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
+            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length"
+                [boundaryLinks]="true" aria-label="Default pagination"
+                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                [ellipses]="false"></ngb-pagination>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

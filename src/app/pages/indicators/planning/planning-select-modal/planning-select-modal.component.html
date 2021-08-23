@@ -1,0 +1,56 @@
+<ng-template #modal>
+  <div class="modal-header m-auto">
+    <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+  </div>
+  <div class="modal-body">
+    <p class="text-center"><b class="mb-2">Nhập chỉ tiêu</b></p>
+    <p class="sub-title text-center">Nhập danh sách chỉ tiêu từ kế hoạch cũ</p>
+    <div class="mx-auto">
+
+      <div class="row">
+        <div class="col-12" style="display: flex">
+            <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
+            <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData()">
+                <option value="0">(Tất cả)</option>
+                <option *ngFor="let itemYear of years">{{itemYear}}</option>
+            </select>
+        </div>    
+    </div> 
+
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>{{'indicator-plan-name' | translate}}</th>
+              <th>{{'indicator-plan-year_label' | translate}}</th>
+              <th style="width: 10%" class="text-center">T.T</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
+              <td>{{plan.name}}</td>
+              <td>{{plan.year}}</td>
+              <td class="text-center">
+                <button class="btn btn-action" title="Nhập chỉ tiêu từ kế hoạch này" (click)="importData(plan.id)">
+                  <span class="mdi mdi-application-import text-primary"></span>
+                </button>
+              </td>
+              <td class="text-center"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mt-2" *ngIf="plans.length == 0">
+          <i class="not-found-content">{{'global_not-found' | translate}}</i>
+        </div>
+        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="plans.length" [boundaryLinks]="true"
+          aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+          [rotate]="true" [ellipses]="false"></ngb-pagination>
+      </div>
+
+      <p class="text-center">
+        <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+      </p>
+      
+    </div>
+  </div>
+</ng-template>
