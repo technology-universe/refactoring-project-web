@@ -13,6 +13,7 @@ import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-
 import { TreeNode } from 'primeng/api';
 import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { formatDate } from '@angular/common';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({
     selector: 'industrial-cluster-detail-create',
@@ -23,6 +24,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     /********************************
     **Component chỉnh sửa phân bổ quy hoạch cụm công nghiêp**
     ********************************/
+    scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
 
