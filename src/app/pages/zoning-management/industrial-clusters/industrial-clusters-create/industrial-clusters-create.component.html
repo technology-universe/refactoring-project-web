@@ -1,5 +1,5 @@
 <div class="card stretch-card industrial-clusters" [hidden]="isHidden">
-    <industrial-cluster-detail [industrialClusterCode]="industrialClusterCode"
+    <industrial-cluster-detail [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
         (onClose)="closeIndustrialClusterDetail()"></industrial-cluster-detail>
     <div class="card-header">
         <div class="row">
@@ -16,7 +16,7 @@
     <div class="card-body">
         <div class="detail-page">
             <br>
-            <form class="form" [formGroup]='actionFormGroup'>
+            <form *ngIf="actionFormGroupControl" class="form" [formGroup]='actionFormGroup'>
                 <div class="row">
                     <div class="col-lg-6 col-md-12">
                         <!-- Mã thông tin CCN -->
@@ -28,9 +28,9 @@
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
                                     placeholder="{{'zoning-management-ind-cluster-code' | translate}}">
-                                <div *ngIf="actionFormGroupComtrol.code.invalid && (actionFormGroupComtrol.code.dirty || actionFormGroupComtrol.code.touched)"
+                                <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
                                     class="error-status">
-                                    <div *ngIf="actionFormGroupComtrol.code.errors.required">
+                                    <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-ind-cluster-code-required' | translate}}
                                     </div>
                                 </div>
@@ -66,9 +66,9 @@
                                 <input type="text" class="form-control form-control-lg" id="stageCode"
                                     formControlName="stageCode"
                                     placeholder="{{'zoning-management-ind-cluster-stage' | translate}}">
-                                <div *ngIf="actionFormGroupComtrol.stageCode.invalid && (actionFormGroupComtrol.stageCode.dirty || actionFormGroupComtrol.stageCode.touched)"
+                                <div *ngIf="actionFormGroupControl.stageCode.invalid && (actionFormGroupControl.stageCode.dirty || actionFormGroupControl.stageCode.touched)"
                                     class="error-status">
-                                    <div *ngIf="actionFormGroupComtrol.stageCode.errors.required">
+                                    <div *ngIf="actionFormGroupControl.stageCode.errors.required">
                                         {{'zoning-management-ind-cluster-stage-required' | translate}}
                                     </div>
                                 </div>
@@ -142,7 +142,7 @@
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail()"><i
+                                            (click)="openIndustrialClusterDetail('CCN_MOI')"><i
                                                 class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
@@ -187,7 +187,7 @@
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail()"><i
+                                            (click)="openIndustrialClusterDetail('CCN_CHINHTRANG')"><i
                                                 class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
@@ -232,7 +232,7 @@
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail()"><i
+                                            (click)="openIndustrialClusterDetail('CCN_MORONG')"><i
                                                 class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>

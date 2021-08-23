@@ -31,42 +31,14 @@ export class IndustrialClustersCreateComponent implements OnInit {
     isHidden: boolean = true;
     isShowIndCltDet: boolean = false;
     industrialClusterCode: string = "";
+    typeIndClt: string = "";
     //#endregion
 
     constructor(public service: IndustrialClustersService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
     }
 
     ngOnInit(): void {
-        this.actionFormGroup = new FormGroup({
-            id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
-            stageCode: new FormControl('', [Validators.required]),
-            attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
-            fillRate: new FormControl('', [Validator.FloatValidator]),
-            priIndustry: new FormControl(''),
-            maxArea: new FormControl('', [Validator.FloatValidator]),
-            maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgIndClt: new FormControl('', [Validator.IntegerValidator]),
-            siteCpstCost: new FormControl('', [Validator.FloatValidator]),
-            infIvmCost: new FormControl('', [Validator.FloatValidator]),
-            infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
-            upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('', [Validators.required]),
-            createdAt: new FormControl(''),
-            updatedAt: new FormControl('')
-        });
-
-        if (this.service.planningId == "") {
-            this.isCreatePage = true
-        }
-        else {
-            this.isCreatePage = false;
-            this.loadData()
-        }
+        this.initFormGroup();
     }
 
     //#region validate form group
@@ -150,7 +122,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
         return this.actionFormGroup.get('updatedAt')
     }
 
-    get actionFormGroupComtrol() {
+    get actionFormGroupControl() {
         return this.actionFormGroup.controls;
     }
     //#endregion
@@ -158,7 +130,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region load data & crud data
     loadData() {
         try {
-            this.service.getDetail(this.service.planningId).subscribe(rs => {
+            this.service.getDetail(this.indCltCode).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.indClusterDetail = result.data;
@@ -195,6 +167,31 @@ export class IndustrialClustersCreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    initFormGroup() {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
+            stageCode: new FormControl('', [Validators.required]),
+            attachedFile: new FormControl('', [Validator.FloatValidator]),
+            numOfNewIndClt: new FormControl('', [Validator.IntegerValidator]),
+            accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
+            accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
+            fillRate: new FormControl('', [Validator.FloatValidator]),
+            priIndustry: new FormControl(''),
+            maxArea: new FormControl('', [Validator.FloatValidator]),
+            maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
+            numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
+            numOfUpgIndClt: new FormControl('', [Validator.IntegerValidator]),
+            siteCpstCost: new FormControl('', [Validator.FloatValidator]),
+            infIvmCost: new FormControl('', [Validator.FloatValidator]),
+            infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
+            upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
+            isActive: new FormControl('', [Validators.required]),
+            createdAt: new FormControl(''),
+            updatedAt: new FormControl('')
+        });
     }
 
     back() {
@@ -271,8 +268,15 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.ngOnInit()
-        this.service.planningId = ""
+        this.initFormGroup();
+        if (this.indCltCode !== "") {
+            this.isCreatePage = false;
+            this.loadData();
+        } else {
+            this.isCreatePage = true;
+        }
+
+        // this.service.planningId = ""
     }
 
     close() {
@@ -282,10 +286,11 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#endregion
 
     //#region industrial cluster detail
-    openIndustrialClusterDetail() {
+    openIndustrialClusterDetail(type: string) {
         if (!this.isShowIndCltDet) {
-            // test
-            this.industrialClusterCode = "1";
+            this.industrialClusterCode = this.indClusterDetail.code;
+            this._industrialClusterDetailComponent.indCltCode = this.indCltCode;
+            this._industrialClusterDetailComponent.typeIndClt = type;
             this._industrialClusterDetailComponent.open();
             this.isShowIndCltDet = !this.isShowIndCltDet;
         }

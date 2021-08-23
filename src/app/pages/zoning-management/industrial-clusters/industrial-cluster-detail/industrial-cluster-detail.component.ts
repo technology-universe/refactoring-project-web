@@ -26,6 +26,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
 
   @Input() industrialClusterCode: string;
+  @Input() typeIndClt: string;
   @Output() onClose = new EventEmitter<object>();
 
   //#region variable constant
@@ -67,14 +68,16 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
 
   //#region load data & crud data
-  searchData(sortBy: string, sortOrder: string, searchKey: string) {
+  searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
       this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listIndustrialClustersDetail = result.data;
+          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code = type);
           console.log({ listIndustrialClustersDetail: this.listIndustrialClustersDetail });
+          
         } else {
           this.toast.error(result.message);
         }
@@ -127,7 +130,8 @@ export class IndustrialClusterDetailComponent implements OnInit {
   //#region event emitter
   open(data) {
     this.isHidden = false;
-    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode);
+    console.log('deatil industrialClusterCode: ' +  this.industrialClusterCode);
+    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode, this.typeIndClt);
     console.log(this.industrialClusterCode)
     console.log({data: data});
   }
@@ -149,7 +153,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   closeCreate() {
     this.isShowCreate = false;
-    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode);
+    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode, this.typeIndClt);
   }
   //#endregion
 

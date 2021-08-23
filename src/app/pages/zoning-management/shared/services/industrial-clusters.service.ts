@@ -8,7 +8,6 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class IndustrialClustersService {
-    planningId = "";
     apiUrl = environment.MAIN_API_URL;
     token: string
 

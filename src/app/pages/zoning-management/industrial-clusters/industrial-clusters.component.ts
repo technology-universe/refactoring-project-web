@@ -94,12 +94,10 @@ export class IndustrialClustersComponent implements OnInit {
 
     edit(id: string) {
         this.indCltCode = id;
-        this.industrialClustersService.planningId = id
         this.openCreateComponent()
     }
 
     detail(id: string) {
-        this.industrialClustersService.planningId = id
         this.openDetailComponent()
     }
 
@@ -134,7 +132,6 @@ export class IndustrialClustersComponent implements OnInit {
     open() {
         this.isHidden = false;
         this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
-        console.log('open industrial cluster, stagecode: ' + this.stageCodeValue)
     }
 
     close() {
@@ -146,7 +143,8 @@ export class IndustrialClustersComponent implements OnInit {
     //#region create industrial cluster
     openCreateComponent() {
         if (!this.isShowCreate) {
-            this._industrialClusterCreate.open()
+            this._industrialClusterCreate.indCltCode = this.indCltCode;
+            this._industrialClusterCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
         else this._industrialClusterCreate.close();
