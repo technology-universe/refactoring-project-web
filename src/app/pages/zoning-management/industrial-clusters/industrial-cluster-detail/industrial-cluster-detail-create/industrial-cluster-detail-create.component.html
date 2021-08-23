@@ -143,7 +143,8 @@
                                         <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="totalInvestment.value && totalInvestment.invalid" class="col-lg-9 col-md-9 error-status">
+                                <div *ngIf="totalInvestment.value && totalInvestment.invalid"
+                                    class="col-lg-9 col-md-9 error-status">
                                     {{'zoning-management-ind-clt-totalInvestment-invalid' |
                                     translate}}
                                 </div>
@@ -166,7 +167,8 @@
                                         <span>(Tỷ đồng)</span>
                                     </div>
 
-                                    <div *ngIf="siteCpstCost.value && siteCpstCost.invalid" class="col-lg-9 col-md-9 error-status">
+                                    <div *ngIf="siteCpstCost.value && siteCpstCost.invalid"
+                                        class="col-lg-9 col-md-9 error-status">
                                         {{'zoning-management-ind-clt-siteCpstCost-invalid' |
                                         translate}}
                                     </div>
@@ -190,12 +192,13 @@
                                         <span>(Tỷ đồng)</span>
                                     </div>
 
-                                    <div *ngIf="infIvmCost.value && infIvmCost.invalid" class="col-lg-9 col-md-9 error-status">
+                                    <div *ngIf="infIvmCost.value && infIvmCost.invalid"
+                                        class="col-lg-9 col-md-9 error-status">
                                         {{'zoning-management-ind-clt-infIvmCost-invalid' |
                                         translate}}
                                     </div>
                                 </div>
-                            </div>                     
+                            </div>
                         </div>
                     </div>
 
@@ -236,11 +239,11 @@
                                 <input type="text" class="form-control form-control-lg" id="investmentFunds"
                                     formControlName="investmentFunds"
                                     placeholder="{{'zoning-management-ind-clt-det-investment-funds' | translate}}">
-                                    <div *ngIf="investmentFunds.value && investmentFunds.invalid" class="error-status">
-                                        {{'zoning-management-ind-clt-investmentFunds-invalid' |
-                                        translate}}
-                                    </div>
+                                <div *ngIf="investmentFunds.value && investmentFunds.invalid" class="error-status">
+                                    {{'zoning-management-ind-clt-investmentFunds-invalid' |
+                                    translate}}
                                 </div>
+                            </div>
                         </div>
                         <!-- Ngành nghề kinh doanh -->
                         <div class="row">
@@ -248,36 +251,42 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-economic'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <!-- <input type="text" class="form-control form-control-lg" id="economicSectors"
-                                    formControlName="economicSectors"
-                                    placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}"> -->
-                                    <div class="dropdownTree_container">
-                                        <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="economicSectors"
-                                            autocomplete="off" (click)="hideTree = !hideTree" readonly>
-                                        <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
-                                        <div class="dropdownTree_content" [hidden]="hideTree">
-    
-                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
-                                                (onNodeExpand)="onNodeExpand($event)" (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
+                                <div class="dropdownTree_container">
+                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
+                                        formControlName="economicSectors" autocomplete="off"
+                                        (click)="hideTree = !hideTree" readonly>
+                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
+                                            class="mdi mdi-close text-primary"></span></div>
+                                    <div class="dropdownTree_content" [hidden]="hideTree"
+                                        style="height: 300px !important">
+                                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
+                                                [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
+                                                [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                                selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
+                                                (onNodeSelect)="onNodeSelect($event)"
+                                                (onNodeUnselect)="onNodeUnselect($event)">
                                                 <ng-template pTemplate="header">
                                                     <tr>
-                                                        <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>
+                                                        <th style="width: 100px;">{{'category-economic-sector-code' |
+                                                            translate}}</th>
                                                         <th>{{'category-economic-sector-name' | translate}}</th>
                                                     </tr>
                                                 </ng-template>
                                                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                                     <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
                                                         <td style="white-space: nowrap;">
-                                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                            <p-treeTableToggler [rowNode]="rowNode">
+                                                            </p-treeTableToggler>
                                                             {{rowData.code}}
                                                         </td>
                                                         <td>{{rowData.name}}</td>
                                                     </tr>
                                                 </ng-template>
                                             </p-treeTable>
-    
-                                        </div>
+                                        </perfect-scrollbar>
                                     </div>
+                                </div>
                             </div>
                         </div>
                         <!-- Ghi chú -->
@@ -365,7 +374,8 @@
                                 <button class="btn btn-primary p-2" (click)="submit()"><span
                                         class="mdi mdi-content-save"></span> {{'global_submit' |
                                     translate}}</button>
-                                <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                                <button class="btn btn-danger p-2 ml-2" (click)="back()"><span
+                                        class="mdi mdi-cancel"></span>
                                     {{'global_cancel' | translate}}</button>
                             </div>
                         </div>
