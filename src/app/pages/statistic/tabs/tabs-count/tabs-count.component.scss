@@ -1,6 +1,21 @@
-.location{
+.location {
     position: absolute;
     top: 1rem;
     right: 1rem;
-
+}
+.highlighted {
+    background: none;
+}
+.list {
+    display: inline;
+}
+.border {
+    border: 1px solid black;
+}
+.mrtable {
+    margin: auto !important;
+    // width: 90% !important;
+}
+th{
+    width: 300px;
 }

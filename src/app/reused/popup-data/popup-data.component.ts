@@ -128,6 +128,14 @@ export class PopupDataComponent implements OnInit {
   originalOrder(){
     return 0;
   }
+
+  orderBySeqNumber = (old, nw) => {
+    if( old.value.seqNumber > nw.value.seqNumber){
+      return 1
+    } else {
+      return -1
+    }
+  }
   
   //#endregion
   // hướng phân quyền
@@ -188,7 +196,8 @@ export class PopupDataComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase()) {
           this._basicInforData[key] = {
             value: value,
-            name: field.name
+            name: field.name,
+            seqNumber: field.seqNum
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
@@ -204,7 +213,8 @@ export class PopupDataComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase()) {
           this._detailInforData[key] = {
             value: value,
-            name: field.name
+            name: field.name,
+            seqNumber: field.seqNum
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];

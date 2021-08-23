@@ -51,6 +51,7 @@
                                     <td *ngIf="!email.port" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                     <td *ngIf="checkMailProtocol(email.host) === 'SMTP'" class="text-center"><label class="badge badge-pill badge-bg-success">{{checkMailProtocol(email.host)}}</label></td>
                                     <td *ngIf="checkMailProtocol(email.host) === 'POP'" class="text-center"><label class="badge badge-pill badge-bg-warning">{{checkMailProtocol(email.host)}}</label></td>
+                                    <td *ngIf="checkMailProtocol(email.host) === 'POP3'" class="text-center"><label class="badge badge-pill badge-bg-info">{{checkMailProtocol(email.host)}}</label></td>
                                     <td *ngIf="checkMailProtocol(email.host) === 'IMAP'" class="text-center"><label class="badge badge-pill badge-bg-primary">{{checkMailProtocol(email.host)}}</label></td>
                                     <td *ngIf="checkMailProtocol(email.host) === 'non'" class="not-found-content text-center"><i>{{'global_no-infor' | translate}}</i></td>
                                     <td *ngIf="email.status === 1" class="text-center"><label class="badge badge-pill badge-bg-success">{{'global_status-active' | translate}}</label></td>

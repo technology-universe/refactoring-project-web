@@ -72,6 +72,7 @@ export class CreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     if (this.isCreatePage){
+      console.log("create")
       let data = {
         address: form.address,
         password: form.password,

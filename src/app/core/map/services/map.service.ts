@@ -44,6 +44,8 @@ export class MapService {
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
   _searchSpatialGraphic?: Graphic[] = [];
+  _importExcelDataGraphic?: Graphic[] = [];
+  _searchByRadiusGraphic?: Graphic;
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
@@ -109,7 +111,7 @@ export class MapService {
 
       this.mapView.constraints = {
         minZoom: 10,
-        maxZoom: 20
+        maxZoom: 19
       };
     }
 
@@ -597,6 +599,33 @@ export class MapService {
       });
     }
 
+    public drawCircleByCenterAndRadius(geometry, radius: number, callback){
+        if (this._searchByRadiusGraphic) this.clearSearchByRadiusGraphic();
+
+        const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
+
+        const circleGeometry = new Circle({
+          center: geometry,
+          geodesic: true,
+          numberOfPoints: 100,
+          radius: radius,
+          radiusUnit: "meters"
+        });
+
+        this._searchByRadiusGraphic = new Graphic({
+          geometry: circleGeometry,
+          symbol: simpleMarkerSymbol
+        })
+        
+        this.mapView.graphics.add(this._searchByRadiusGraphic);
+
+        callback(circleGeometry);
+    }
+
+    public clearSearchByRadiusGraphic(){
+      this.mapView.graphics.remove(this._searchByRadiusGraphic);
+    }
+
     public createPointGraphic(coordinates): any {
       this.mapView.graphics.remove(this._drawGraphic);
       const point = {
@@ -893,6 +922,61 @@ export class MapService {
     public clearSpatialQueryResults(){
       if (this._searchSpatialGraphic.length > 0){
         for (let item of this._searchSpatialGraphic){
+          this.mapView.graphics.remove(item);
+        }
+      }  
+    }
+
+    public showImportExcelData(type: string, importData: any[]){
+      this.clearImportExcelData();
+      let symbol;
+      if (type == "Point") symbol = MapDefaultConfig.importExcelData.point;
+      if (type == "Polygon") symbol = MapDefaultConfig.importExcelData.polygon;
+      this._importExcelDataGraphic = [];
+      importData.map(e => {
+        if (type == "Point") {
+          let coordStrArr = e.ShapeCoords.split(",");
+          let coordinates = [parseFloat(coordStrArr[0]), parseFloat(coordStrArr[1])]
+          const point = {
+            type: 'point',
+            x: coordinates[0],
+            y: coordinates[1],
+            spatialReference: this.spatialReferenceVn2000BDG()
+          };
+    
+          let graphic = new Graphic({
+            geometry: point,
+            symbol: symbol
+          }); 
+          this._importExcelDataGraphic.push(graphic);
+        } 
+        if (type == "Polygon") {
+          let coordStrArr = e.ShapeCoords.split(";");
+          let rings = [];
+          for (let coordStr of coordStrArr) {
+            let _coord = coordStr.split(",");
+            let coordinates = [parseFloat(_coord[0]), parseFloat(_coord[1])];
+            rings.push(coordinates);
+          }
+          let graphic = new Graphic({
+            geometry: new Polygon({
+              hasZ: false,
+              hasM: false,
+              rings: rings,
+              spatialReference: this.spatialReferenceVn2000BDG()
+            }),
+            symbol: symbol
+          });
+          this._importExcelDataGraphic.push(graphic);
+        }
+      })
+
+      this.mapView.graphics.addMany(this._importExcelDataGraphic);
+    }
+
+    public clearImportExcelData(){
+      if (this._importExcelDataGraphic.length > 0){
+        for (let item of this._importExcelDataGraphic){
           this.mapView.graphics.remove(item);
         }
       }  

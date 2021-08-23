@@ -33,7 +33,7 @@ export class StatisticComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadListStatistic();
+    // this.loadListStatistic();
   }
   addStatistic() {
     this.router.navigateByUrl('/statistic/create');
@@ -47,25 +47,23 @@ export class StatisticComponent implements OnInit {
     this.active = $event.nextId;
     this.location.replaceState('statistic/example/' + this.active);
   }
-  loadListStatistic() {
-    try {
-      this.statisticService.getListStatistic().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        // bug
-        result.code = 0;
-        if (result.code == 0) {
-          // this.dataTable = result.data;
-          // this.allDataTable = this.dataExample.dataChart;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  // loadListStatistic() {
+  //   try {
+  //     this.statisticService.getListDistrict().subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         // this.dataTable = result.data;
+  //         // this.allDataTable = this.dataExample.dataChart;
+  //       } else {
+  //         this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
   selectStatistic(e){
     this.router.navigateByUrl('/statistic/create');
     this.statisticService.shreStatistic(e.value);
