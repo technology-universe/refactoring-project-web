@@ -49,12 +49,12 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     listTypes: ObjTypeModel[] = []
     economicCode: any
     isCreatePage: boolean = true
-        // PrimeNG TreeTable trong combobox
-        hideTree: boolean;
-        loading: boolean;
-        treeNodes: TreeNode[] = [];
-        selectedNode: TreeNode;
-    
+    // PrimeNG TreeTable trong combobox
+    hideTree: boolean;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    selectedNode: TreeNode;
+
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
@@ -81,7 +81,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             note: new FormControl(''),
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
-            industrialClustersCode: new FormControl(''), 
+            industrialClustersCode: new FormControl(''),
             industrialClustersDetailType: new FormControl('')
         });
 
@@ -112,7 +112,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         note: this.listDetail.note,
                         createdAt: this.listDetail.createdAt,
                         updatedAt: this.listDetail.updatedAt,
-                        industrialClustersCode: this.listDetail.industrialClustersCode, 
+                        industrialClustersCode: this.listDetail.industrialClustersCode,
                         industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
                     });
 
@@ -130,9 +130,11 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialClusterDetailModel;
-        let ecoValue = [{
-            'code': this.economicCode
-        }]
+        let ecoValue = [
+            {
+            'code': this.economicCode, 
+        }
+    ]
 
         let districValue = {
             'code': data.districtCode
@@ -164,10 +166,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             note: data.note ? data.note : null,
             createdAt: data.createdAt ? data.createdAt : null,
             updatedAt: data.updatedAt ? data.updatedAt : null,
-            industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null, 
+            industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
             type: data.industrialClustersDetailType ? typeValue : null
         }
-        console.log(reqObjectData)
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
             data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
@@ -299,9 +300,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        // this.indCluster = this.industrialClustersDetailService.planningId
-        // this.industrialClustersDetailService.planningId = ""
-        // console.log(this.indCluster)
         // Quận/huyện
         this.getDistrict()
         // Thông tin quy hoạch
@@ -311,8 +309,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         // Ngành nghề
         this.loadNodes()
         //
-        console.log(this.indCltDetId)
-        if (this.indCltDetId == "" || this.indCltDetId === undefined){
+        if (this.indCltDetId == "" || this.indCltDetId === undefined) {
             this.isCreatePage = true
         }
         else {
@@ -326,24 +323,24 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
-                        code: '',
-                        name: '',
-                        districtCode: '',
-                        wardCode: '',
-                        address: '',
-                        area: '',
-                        totalInvestment: '',
-                        siteCpstCost: '',
-                        infIvmCost: '',
-                        managementModel: '',
-                        curLandUseStt: '',
-                        investmentFunds: '',
-                        economicSectors: '',
-                        note:'',
-                        createdAt: '',
-                        updatedAt: '',
-                        industrialClustersCode: '', 
-                        industrialClustersDetailType: ''
+            code: '',
+            name: '',
+            districtCode: '',
+            wardCode: '',
+            address: '',
+            area: '',
+            totalInvestment: '',
+            siteCpstCost: '',
+            infIvmCost: '',
+            managementModel: '',
+            curLandUseStt: '',
+            investmentFunds: '',
+            economicSectors: '',
+            note: '',
+            createdAt: '',
+            updatedAt: '',
+            industrialClustersCode: '',
+            industrialClustersDetailType: ''
         })
         this.onClose.emit();
     }
@@ -369,7 +366,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     // LẤY PHƯỜNG/XÃ
     getWard(districtCode: any) {
-        if (districtCode){
+        if (districtCode) {
             try {
                 this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
                     let result = rs as ApiReturnModel;
@@ -386,7 +383,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             }
         }
         else {
-            
+
         }
     }
     // lẤY MÃ THÔNG TIN CCN
@@ -428,8 +425,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     // NGÀNH NGHỀ KINH DOANH
     // DropDown Tree
-    json2TreeNode(jsonNode: any) : TreeNode {
-        let newNode : TreeNode = {
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
             leaf: false,
             data: {
                 id: jsonNode.id,
@@ -440,20 +437,20 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes(){
+    loadNodes() {
         this.loading = true;
         this.hideTree = true;
         try {
             this.serviceEco.getByParentCode("0").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes : TreeNode[] = [];
-                    let ecoms : EconomicSectorModel[] = result.data;
-                    
+                    let treeNodes: TreeNode[] = [];
+                    let ecoms: EconomicSectorModel[] = result.data;
+
                     for (let ecom of ecoms) {
                         treeNodes.push(this.json2TreeNode(ecom));
                     }
-                    
+
                     this.treeNodes = treeNodes;
                 } else {
                     this.toast.error(result.message);
@@ -461,7 +458,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             }, error => {
                 this.toast.error(error.statusText);
             })
-            
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
@@ -470,14 +467,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     onNodeExpand(event) {
         const node = event.node;
-        
+
         try {
             this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     node.children = [];
-                    let ecoms : EconomicSectorModel[] = result.data;
-                    
+                    let ecoms: EconomicSectorModel[] = result.data;
+
                     for (let ecom of ecoms) {
                         node.children.push(this.json2TreeNode(ecom));
                     }
@@ -495,7 +492,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
     }
 
-    onNodeSelect(event){
+    onNodeSelect(event) {
         this.actionFormGroup.patchValue({
             "economicSectors": event.node.data.name
         });
@@ -503,11 +500,11 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.hideTree = true;
     }
 
-    onNodeUnselect(event){
+    onNodeUnselect(event) {
         this.deleteNodeSelect();
     }
 
-    deleteNodeSelect(){
+    deleteNodeSelect() {
         this.actionFormGroup.patchValue({
             "economicSectors": null
         });

@@ -49,8 +49,9 @@ export class IndustrialClusterDetailComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  
+
   indCltDetId: string;
+  isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
@@ -58,7 +59,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
     private industrialClustersDetailService: IndustrialClustersDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -75,9 +76,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code = type);
-          console.log({ listIndustrialClustersDetail: this.listIndustrialClustersDetail });
-          
+          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
         } else {
           this.toast.error(result.message);
         }
@@ -128,17 +127,23 @@ export class IndustrialClusterDetailComponent implements OnInit {
   //#endregion
 
   //#region event emitter
-  open(data) {
-    this.isHidden = false;
-    console.log('deatil industrialClusterCode: ' +  this.industrialClusterCode);
-    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode, this.typeIndClt);
-    console.log(this.industrialClusterCode)
-    console.log({data: data});
+  open() {
+    this.isHidden = false;  
+    if (this.industrialClusterCode !== "") {
+      this.isCreatePage = false;
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+  } else {
+      this.isCreatePage = true;
+  }
   }
 
   close() {
     this.isHidden = true;
     this.onClose.emit();
+  }
+
+  back() {
+    this.close()
   }
   //#endregion
 
@@ -161,6 +166,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
     if (!this.isShowIndCltDetailCreate) {
       this.indCltDetId = indCltDelId;
+      this._industrialClusterDetailCreateComponent.indCltDetId = this.indCltDetId;
       this._industrialClusterDetailCreateComponent.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }

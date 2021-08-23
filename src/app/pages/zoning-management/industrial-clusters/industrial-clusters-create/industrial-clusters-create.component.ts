@@ -275,8 +275,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
         } else {
             this.isCreatePage = true;
         }
-
-        // this.service.planningId = ""
     }
 
     close() {
@@ -289,7 +287,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     openIndustrialClusterDetail(type: string) {
         if (!this.isShowIndCltDet) {
             this.industrialClusterCode = this.indClusterDetail.code;
-            this._industrialClusterDetailComponent.indCltCode = this.indCltCode;
+            this._industrialClusterDetailComponent.industrialClusterCode = this.industrialClusterCode;
             this._industrialClusterDetailComponent.typeIndClt = type;
             this._industrialClusterDetailComponent.open();
             this.isShowIndCltDet = !this.isShowIndCltDet;
