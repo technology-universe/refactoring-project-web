@@ -366,10 +366,10 @@
                                         {{type.name}}
                                     </option>
                                 </select>
-                                <div *ngIf="actionFormGroupControl.industrialClustersCode.invalid && (actionFormGroupControl.industrialClustersCode.dirty || actionFormGroupControl.industrialClustersCode.touched)"
+                                <div *ngIf="actionFormGroupControl.industrialClustersDetailType.invalid && (actionFormGroupControl.industrialClustersDetailType.dirty || actionFormGroupControl.industrialClustersDetailType.touched)"
                                     class="error-status">
-                                    <div *ngIf="actionFormGroupControl.industrialClustersCode.errors.required">
-                                        {{'zoning-management-ind-clt-det-industrial-clusters-code-required' |
+                                    <div *ngIf="actionFormGroupControl.industrialClustersDetailType.errors.required">
+                                        {{'zoning-management-ind-clt-det-industrial-clusters-type-required' |
                                         translate}}
                                     </div>
                                 </div>

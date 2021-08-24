@@ -1237,7 +1237,10 @@
     "zoning-management-ind-clt-investmentFunds-invalid": "Nguồn vốn đầu tư không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-clt-infIvmCost-invalid": "Phí đầu tư hạ tầng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-clt-det-create": "Tạo mới phân bổ Cụm công nghiệp",
-    "zoning-management-ind-clt-det-update": "Cập nhật phân bổ Cụm công nghiệp",
+    "zoning-management-ind-clt-det-industrial-clusters-code-required": "Vui lòng nhập mã thông tin quy hoạch Cụm công nghiệp",
+    "zoning-management-ind-clt-det-industrial-clusters-type-required": "Vui lòng loại phân bổ Cụm công nghiệp",
+    "zoning-management-ind-clt-det-name-required": "Vui lòng nhập tên Cụm công nghiệp",
+    "zoning-management-ind-clt-det-code-required": "Vui lòng nhập mã Cụm công nghiệp",
 
     "sync-config-log-objClass": "Lớp đối tượng",
     "sync-config-log-action": "Thao tác",

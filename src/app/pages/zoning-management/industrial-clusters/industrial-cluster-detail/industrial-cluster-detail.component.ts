@@ -185,6 +185,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
 
   closeIndustrialClusterDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion

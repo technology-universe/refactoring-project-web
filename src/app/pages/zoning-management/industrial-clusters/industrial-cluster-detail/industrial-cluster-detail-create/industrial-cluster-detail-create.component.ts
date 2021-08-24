@@ -84,8 +84,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             note: new FormControl(''),
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
-            industrialClustersCode: new FormControl(''),
-            industrialClustersDetailType: new FormControl('')
+            industrialClustersCode: new FormControl('', [Validators.required]),
+            industrialClustersDetailType: new FormControl('', [Validators.required])
         });
 
     }
@@ -110,13 +110,18 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                             }
                         }
                     }
+                    if (this.listDetail['district'] != null){
+                        this.getWard(this.listDetail['district']['code'])
+                    }
+                    else {
 
+                    }
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
                         code: this.listDetail.code,
                         name: this.listDetail.name,
-                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : null,
-                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : null,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
                         address: this.listDetail.address,
                         area: this.listDetail.area,
                         totalInvestment: this.listDetail.totalInvestment,
@@ -129,8 +134,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         note: this.listDetail.note,
                         createdAt: this.listDetail.createdAt,
                         updatedAt: this.listDetail.updatedAt,
-                        industrialClustersCode: this.listDetail.industrialClustersCode,
-                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
+                        industrialClustersCode: this.listDetail.industrialClustersCode ? this.listDetail.industrialClustersCode : '',
+                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : ''
                     });
                     eco = ''
                 } else {
@@ -362,6 +367,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         })
         this.listEconomicCodes = [];
         this.listEconomicNames = [];
+        this.listWardCodes = [];
+        this.listDistrictCodes = []
         this.onClose.emit();
     }
 
