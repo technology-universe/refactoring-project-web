@@ -256,6 +256,31 @@ export class Validator{
     }
     else return null;
   }
+
+  public static ObjClassCodeValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    if (!type) return null
+    let pattern = new RegExp(/^[0-9a-zA-Z_\s;.\/\-'\()]+$/);
+    let valid =  pattern.test(type);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid ObjClass Code' }
+      }
+    }
+    else return null;
+  }
+
+  public static FloatValidator: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    let pattern = new RegExp(/^[0-9]*[.]?[0-9]+$/);
+    let valid =  pattern.test(char);
+    if (!valid) {
+      return  {
+        'invalidFloat': { value: 'Not an float' }
+      }
+    }
+    else return null;
+  }
 }
 
 export function MustMatch(controlName: string, matchingControlName: string) {

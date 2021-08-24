@@ -40,6 +40,5 @@ export class MainComponent implements OnInit {
 
     
     submit(event) {
-        console.log(event)
     }
 }

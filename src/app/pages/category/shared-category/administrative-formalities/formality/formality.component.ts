@@ -177,7 +177,6 @@ export class FormalityComponent implements OnInit {
                 
                 if (exist == 0){
                     await this.service.create(data).then(rs => {
-                        console.log(data)
                         if (rs['code'] == 0){
                             createMes = 0
                         }

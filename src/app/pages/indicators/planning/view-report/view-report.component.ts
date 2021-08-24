@@ -23,21 +23,31 @@ export class ViewReportComponent implements OnInit {
   planId: string;
   planDetail: PlanModel;
 
+  timeId: string;
+  timeDetail: TimeModel;
   times: TimeModel[] = [];
-
+  currentValueModel: ValueTargetListTargetModel[];
+  month: number;
+  year: number;
+  
   data: any[] = [];
+
+  module: string;
 
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService
+    , private timeService: TimeService
 
     , public toast: ToastrService
     , public translate: TranslateService
     , private routerService: Router
     , public activatedRoute: ActivatedRoute) {
-    this.activatedRoute.params.subscribe(params => {
-      this.planId = params.id;
-    })
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.planId = params['PlanId'];
+      this.timeId = params['TimeId'];
+      this.module = params['Module'];
+    });
   }
 
   ngOnInit(): void {
@@ -65,12 +75,28 @@ export class ViewReportComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  loadData_times() {
+  async loadData_times() {
     try {
+      const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
+      if (resultTime.code == 0) {
+        this.timeDetail = resultTime.data;
+        let t = new Date(this.timeDetail.startDate);
+        this.month = t.getMonth() + 1;
+        this.year = t.getFullYear();
+      } else { this.toast.error(resultTime.message); }
+
       this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.times = result.data;
+
+          // Chỉ lấy số liệu chỉ tiêu đến thời điểm được chọn
+          for (let i = 0; i < result.data.length; ++i) {
+            if (result.data[i].order > this.timeDetail.order) {
+              continue;
+            }
+            this.times.push(result.data[i]);
+          }
+          
           this.loadData_report();
         } else {
           this.toast.error(result.message);
@@ -82,33 +108,33 @@ export class ViewReportComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  loadData_report() {
-    this.times.forEach(time => {
+  async loadData_report() {
+    try {
+      for (let i = 0; i < this.times.length; ++i) {
+        const time = this.times[i];
+        const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, time.id).toPromise();
+        if (result.code == 0) {
+          let valueTargetListTargets: ValueTargetListTargetModel[];
+          valueTargetListTargets = result.data;
 
-      try {
-        this.valueTargetService.getTargetList(this.planId, time.id).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let valueTargetListTargets: ValueTargetListTargetModel[];
-            valueTargetListTargets = result.data;
+          this.data.push(valueTargetListTargets);
 
-            this.data.push(valueTargetListTargets);
-          } else {
-            this.toast.error(result.message);
+          if (time.id == this.timeId) {
+            this.currentValueModel = valueTargetListTargets;
           }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
 
-    })
+        } else {
+          this.toast.error(result.message);
+        }
+      }
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
-  exportExcel(){
+  exportExcel() {
     try {
-      this.valueTargetService.exportReportFull(this.planId).subscribe(rs => {
+      this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
         Basic.exportExcel(rs, "ValueTargetListTarget");
       })
 
@@ -118,7 +144,7 @@ export class ViewReportComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
   }
 
 

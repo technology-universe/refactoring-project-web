@@ -499,7 +499,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   addFeature(data: object){
-    this.mapService.resetDraw();
     let obj = this.dataProcessingForActionObj(data);
     //create shape
     obj['shape'] = {
@@ -521,21 +520,16 @@ export class MainComponent implements AfterViewInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
-          // reload layer
-          this.mapImageLayers.refresh();
-          // remove draw obj
-          this._popupEditor.close();
-          this.mapService.clearDraw();
           // publish add success to Editor Widget
           this.publishAddingSuccess(); 
         } else {
           this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(this.translate.instant("global_system_error"));
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(this.translate.instant("global_system_error"));
     }
   }
 
@@ -564,10 +558,10 @@ export class MainComponent implements AfterViewInit {
           this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(this.translate.instant("global_system_error"));
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(this.translate.instant("global_system_error"));
     }
   }
 
@@ -619,6 +613,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   publishAddingSuccess(){
+    // reload layer
+    this.mapImageLayers.refresh();
+    // remove draw obj
+    this._popupEditor.close();
+    this.mapService.resetDraw();
+    //publish to editor widget
     this._editorWidget.onAddingSuccess();
   }
   //#endregion
