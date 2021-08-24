@@ -6,4 +6,5 @@ export class PopupEditorInputModel {
     value:  any;
     componentUi: string;
     apiUrl: string;
+    seqNumber: number;
 }

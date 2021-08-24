@@ -28,13 +28,13 @@ export class ReportService {
     statisticOb = this.statistic.asObservable();
 
 
-    
+
     token: string;
 
     constructor(private http: HttpClient,
         private datePipe: DatePipe,
         public translate: TranslateService
-        ) {
+    ) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
 
@@ -54,15 +54,15 @@ export class ReportService {
 
 
     //////////////////////////////////////
-    getListDataStatistic(searchKey: string) {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
+    // getListDataStatistic(searchKey: string) {
+    //     const headers = new HttpHeaders({
+    //         'Content-Type': 'application/json',
+    //         'Authorization': 'Bearer ' + this.token
+    //     });
 
-        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
-        return this.http.get(url, { headers: headers });
-    }
+    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
+    //     return this.http.get(url, { headers: headers });
+    // }
     getListCriterion(searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -72,6 +72,31 @@ export class ReportService {
         const url = this.reportAPI.concat(Constant.STATISTIC_GET_CRITERION).replace("{code}", searchKey);
         console.log(url)
         return this.http.get(url, { headers: headers });
+    }
+    getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+
+        return this.http.get<any>(url, { headers: headers })
+    }
+    getListWardOfDistrictCode(districtCode:string='districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_LIST_WARD_OF_DISTRICT}`
+            .replace('{districtCode}', districtCode)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+
+        return this.http.get<any>(url, { headers: headers })
     }
     createReportCtrol(data:any) {
         const headers = new HttpHeaders({
@@ -83,15 +108,16 @@ export class ReportService {
         return this.http.post(url, data, { headers: headers });
     }
 
-    getListStatistic() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
 
-        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST);
-        return this.http.get(url, { headers: headers });
-    }
+    // getListStatistic() {
+    //     const headers = new HttpHeaders({
+    //         'Content-Type': 'application/json',
+    //         'Authorization': 'Bearer ' + this.token
+    //     });
+
+    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST);
+    //     return this.http.get(url, { headers: headers });
+    // }
 
     getListPagingStaticList(page: number, sort: string, sortBy: string, searchKey: string) {
         const headers = new HttpHeaders({

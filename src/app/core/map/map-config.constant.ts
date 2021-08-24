@@ -66,7 +66,7 @@ export const MapDefaultConfig = {
             type: "simple-marker",  
             style: "square",
             color: [0,0,0,0],
-            size: "26px",
+            size: "35px",
             outline: { 
               color: "#39e0fa",
               width: 1.5
@@ -126,6 +126,27 @@ export const MapDefaultConfig = {
             style: "solid",
             outline: {
               color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        } 
+    },
+    importExcelData: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: [ 245, 66, 66, 0.5 ],
+            size: '12px',
+            outline: {
+              color: [ 245, 66, 66, 1 ],
+              width: 1
+            }
+        },
+        polygon: {
+            type: "simple-fill",
+            color: [ 245, 66, 66, 0.5 ],
+            style: "solid",
+            outline: {
+              color: [ 245, 66, 66, 1 ],
               width: 1
             }
         } 

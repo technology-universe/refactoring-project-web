@@ -65,6 +65,8 @@ export class SearchWidgetComponent implements OnInit {
    searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
    allSpatialQueryResults : any = [];
    allResultIds : string[] = [];
+   radius: number = 5000;
+   centerGeom: any;
    
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, private userPermService: UserPermissionService,
     private searchService: SearchService, private toast:ToastrService, private mapService: MapService, private authService: AuthService) { 
@@ -171,7 +173,7 @@ export class SearchWidgetComponent implements OnInit {
     if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
     else this.isSearchAttributes = false;
 
-    this.clearAttributesSearch()   
+    this.clearAttributesSearch();
     this.clearSpatialSearch();
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
@@ -260,9 +262,7 @@ export class SearchWidgetComponent implements OnInit {
   //#region Search Spatial
   onSelectSpatialType(type: string) {
     this.selectedSearchSpatialType =  type;
-    this.allSpatialQueryResults = [];
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
+    this.changeSpatialSearchType();
     switch (this.selectedSearchSpatialType) {
       case this.searchSpatialType.rectangle:
         this.mapService.drawRectangle((e, geometry)=> {
@@ -296,19 +296,58 @@ export class SearchWidgetComponent implements OnInit {
           this.onSpatialSearch.emit(returnData)
         })
         break;
+
+      case this.searchSpatialType.radius:
+        this.mapService.drawPoint( (coord, pointGeom) => {
+          this.centerGeom = pointGeom;
+          this.mapService.drawCircleByCenterAndRadius(pointGeom, this.radius, (circleGeom)=> {
+            let returnData = {
+              type: this.searchSpatialType.radius,
+              geometry: circleGeom,
+              layerData: this.selectedLayer
+            }
+            this.onSpatialSearch.emit(returnData)
+          })
+        })
+      break;
+    }
+  }
+
+  onChangeRadius($event){
+    if (this.centerGeom && this.radius > 0) {
+      this.mapService.drawCircleByCenterAndRadius(this.centerGeom, this.radius, (circleGeom)=> {
+        let returnData = {
+          type: this.searchSpatialType.radius,
+          geometry: circleGeom,
+          layerData: this.selectedLayer
+        }
+        this.onSpatialSearch.emit(returnData)
+      })
     }
   }
 
   clearSpatialSearch(){
+    this.centerGeom = null;
     this.selectedSearchSpatialType = "";
     this.allSpatialQueryResults = [];
     this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
+    this.mapService.resetDraw();
+    this.mapService.clearSearchByRadiusGraphic();
   }
 
   refreshSpatialSearch(){
+    this.centerGeom = null;
     this.onSelectSpatialType(this.selectedSearchSpatialType)
     this.allSpatialQueryResults = [];
+    this.mapService.clearSpatialQueryResults();
+    this.mapService.clearDraw();
+    this.mapService.clearSearchByRadiusGraphic();
+  }
+
+  changeSpatialSearchType(){
+    this.centerGeom = null;
+    this.allSpatialQueryResults = [];
+    this.mapService.clearSearchByRadiusGraphic();
     this.mapService.clearSpatialQueryResults();
     this.mapService.clearDraw();
   }

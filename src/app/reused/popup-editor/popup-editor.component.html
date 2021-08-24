@@ -30,7 +30,7 @@
                     </button>
                 </p>
                 <div [hidden]="!_isShowBasicInfor">
-                    <div *ngFor="let item of _basicInforData | keyvalue: originalOrder">
+                    <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber">
                         <div class="row popup-row align-items-center">
                             <div class="col-5 p-1">
                                 <span class="popup-content-title">{{item.value.name}}</span>:
@@ -38,6 +38,8 @@
                             <div class="col-7 p-1">
                                 <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
+                                <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime" class="form-control mb-2">
                                 <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"> 
                                     <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
                                 </div>
@@ -79,7 +81,7 @@
                     </button>
                 </p>
                 <div [hidden]="!_isShowDetailInfor"> 
-                    <div *ngFor="let item of _detailInforData | keyvalue">
+                    <div *ngFor="let item of _detailInforData | keyvalue: orderBySeqNumber">
                         <div class="row popup-row align-items-center">
                             <div class="col-5 p-1">
                                 <span class="popup-content-title">{{item.value.name}}</span>:
@@ -87,6 +89,8 @@
                             <div class="col-7 p-1">
                                 <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
+                                <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
+                                <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime" class="form-control mb-2">
                                 <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"> 
                                     <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
                                 </div>

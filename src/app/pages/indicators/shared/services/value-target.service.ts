@@ -62,6 +62,16 @@ export class ValueTargetService {
         return this.http.delete(url, { headers: headers })
     }
 
+    deleteRange(planId: string, timeId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_DELETERANGE).replace('{planId}', planId).replace('{timeId}', timeId)
+        return this.http.delete(url, { headers: headers })
+    }
+
     getTargetList(planId: string, timeId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

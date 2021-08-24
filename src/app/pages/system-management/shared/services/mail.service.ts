@@ -133,6 +133,7 @@ export class MailService {
   checkMailProtocol(host: string){
     if (host.includes('smtp.')) return 'SMTP';
     else if (host.includes('pop.')) return 'POP';
+    else if (host.includes('pop3.')) return 'POP3';
     else if (host.includes('imap.')) return 'IMAP';
     else return 'non';
   }
@@ -140,12 +141,13 @@ export class MailService {
   renameProtocol(host: string){
     if (host.includes('smtp.')) return 'smtp';
     else if (host.includes('pop.')) return 'pop';
+    else if (host.includes('pop3.')) return 'pop3';
     else if (host.includes('imap.')) return 'imap';
     else return '';
   }
 
   renameHost(host: string){
-    let newHost = host.replace('smtp.','').replace('pop.','').replace('imap.','');
+    let newHost = host.replace('smtp.','').replace('pop.','').replace('pop3.','').replace('imap.','');
     return newHost;
   }
 }

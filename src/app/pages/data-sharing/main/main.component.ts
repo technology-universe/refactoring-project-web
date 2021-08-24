@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { MapComponent } from '../map/map.component';
+import { UpdateNameComponent } from '../update-name/update-name.component';
 
 @Component({
   selector: 'app-main',
@@ -15,6 +16,7 @@ import { MapComponent } from '../map/map.component';
 })
 export class MainComponent implements OnInit {
   @ViewChild(MapComponent) _map;
+  @ViewChild(UpdateNameComponent) _updateFieldNameModal;
   //url
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -31,6 +33,7 @@ export class MainComponent implements OnInit {
   selectedLayer: LayerListModel;
   selectedLayerId: string = "";
   layerAttributes: LayerFieldsModel[] = [];
+  numberOfSharingAttrs: number = 0;
 
   constructor(public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
@@ -137,6 +140,7 @@ export class MainComponent implements OnInit {
 
   ll_changePage($event) {
     this.ll_page = $event as number;
+    this.changeUrl();
   }
 
   //#endregion
@@ -148,6 +152,11 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerAttributes = result.data as LayerFieldsModel[];
+          let sharingArr = [];
+          this.layerAttributes.map(e => {
+            if (e.allowShare == 1) sharingArr.push(e);
+          })
+          this.numberOfSharingAttrs = sharingArr.length;
         } else {
           this.toast.error(result.message);
         }
@@ -214,6 +223,14 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  openUpdateFieldName(id: string){
+    this._updateFieldNameModal.open(id);
+  }
+
+  onUpdateFieldNameSuccess(){
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
   }
   //#endregion
 }

@@ -9,7 +9,7 @@ import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { TimeModel } from '../../shared/models/time.model';
 import { TimeService } from '../../shared/services/time.service';
-
+import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
 import { ValueTargetService } from '../../shared/services/value-target.service';
 
 @Component({
@@ -38,6 +38,9 @@ export class PlanningTimeComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  module: string;
+  allowEdit: boolean;
+
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService
@@ -49,12 +52,16 @@ export class PlanningTimeComponent implements OnInit {
     , public translate: TranslateService) {
     this.activatedRoute.params.subscribe(params => {
       this.planId = params.id;
-    })
+    });
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.module = params['Module'];
+    });
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = val.url;
       }
     })
+    if (this.module == "report") { this.allowEdit = false } else { this.allowEdit = true }
   }
 
   ngOnInit(): void {
@@ -101,13 +108,14 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   create() {
-    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });
   }
 
   edit(id: string) {
     this.routerService.navigate(['indicators/planning/add-data', this.planId], {
       queryParams: {
-        timeId: id
+        TimeId: id,
+        Module: this.module
       }
     });
   }
@@ -128,50 +136,45 @@ export class PlanningTimeComponent implements OnInit {
   }
 
   viewReport(id: string) {
-    let url = '';
-    if (this.planDetail.report == '1')
-      url = 'indicators/planning/view-report/report1';
-    else if (this.planDetail.report == '2')
-      url = 'indicators/planning/view-report/report2';
-    else if (this.planDetail.report == '3')
-      url = 'indicators/planning/view-report/report3';
-
-    this.routerService.navigate([url], {
+    this.routerService.navigate(['indicators/planning/view-report'], {
       queryParams: {
         PlanId: this.planId,
+        TimeId: id,
         Report: this.planDetail.report,
-        TimeId: id
+        Module: this.module
       }
     });
   }
 
-  report(){
-    this.routerService.navigate(['indicators/planning/view-report', this.planId], { queryParams: {} });
-  }
-
   back() {
-    this.routerService.navigate(['indicators/planning'], { queryParams: {} });
+    if (this.module == "planning") {
+      this.routerService.navigate(['indicators/planning'], { queryParams: {} });
+    } else if (this.module == "value") {
+      this.routerService.navigate(['indicators/value-target'], { queryParams: {} });
+    } else {
+      this.routerService.navigate(['indicators/report'], { queryParams: {} });
+    }
   }
 
   submit($event) {
-    /*     try {
-          this.service.delete($event).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              this.toast.success(this.translate.instant("delete-success"));
-    
-              this.loadData();
-            } else {
-              this.toast.error(result.message);
-            }
-          }, error => {
-            this.toast.error(error.statusText);
-          })
-        } catch (error) {
-          this.toast.error(error.statusText);
+    try {
+      this.valueTargetService.deleteRange(this.planId, $event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
+          this.loadData();
+        } else {
+          this.toast.error(result.message);
         }
-    
-        this.deleteModal.close(); */
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+
+    this.deleteModal.close();
   }
 
 }
