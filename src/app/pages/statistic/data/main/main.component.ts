@@ -181,7 +181,8 @@ export class MainComponent implements OnInit {
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId
     }
-    console.log(this.data)
+    console.log(this.data);
+    this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
   }
   callApi(data) {

@@ -18,6 +18,7 @@ export const Constant = {
     POSITION_GET_LIST: "position",
     //statistic
     STATISTIC_GET_CREATEREPORT: "statistic",
+    STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
     STATISTIC_GET_LIST_DATA: "statistic/data",
     STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
