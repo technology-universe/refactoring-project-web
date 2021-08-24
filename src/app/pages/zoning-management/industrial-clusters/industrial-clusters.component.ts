@@ -27,6 +27,7 @@ export class IndustrialClustersComponent implements OnInit {
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
+    @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
     listIndustrialClusters: IndustrialClustersModel[] = [];
@@ -48,6 +49,7 @@ export class IndustrialClustersComponent implements OnInit {
     subTitle: string;
     modalType: string;
     indCltCode: string;
+    modeView: string;
     //#endregion
 
     constructor(public toast: ToastrService,
@@ -88,19 +90,6 @@ export class IndustrialClustersComponent implements OnInit {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     }
 
-    create() {
-        this.openCreateComponent()
-    }
-
-    edit(id: string) {
-        this.indCltCode = id;
-        this.openCreateComponent()
-    }
-
-    detail(id: string) {
-        this.openDetailComponent()
-    }
-
     delete(id: string) {
         this.title = "zoning-management-ind-cluster-confirmdelete_title";
         this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
@@ -138,12 +127,38 @@ export class IndustrialClustersComponent implements OnInit {
         this.isHidden = true;
         this.onClose.emit();
     }
+
+    back() {
+        this.close();
+    }
+
+    choseLocation() {
+        this.choseLocationMain.emit();
+        this.isHidden = true;
+    }
+
+    unHide() {
+        this.isHidden = false;
+        this._industrialClusterCreate.unHide();
+    }
     //#endregion
 
     //#region create industrial cluster
-    openCreateComponent() {
+    openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
-            this._industrialClusterCreate.indCltCode = this.indCltCode;
+            if (modeView === "create") {
+                this.indCltCode = "";
+                this._industrialClusterCreate.modeView = "create";
+                this._industrialClusterCreate.indCltCode = this.indCltCode;
+            } else if (modeView === "edit") {
+                this.indCltCode = id;
+                this._industrialClusterCreate.modeView = "edit";
+                this._industrialClusterCreate.indCltCode = this.indCltCode;
+            } else if (modeView === "view") {
+                this.indCltCode = "";
+                this._industrialClusterCreate.modeView = "view";
+                this._industrialClusterCreate.isHidden = this.indCltCode;
+            }
             this._industrialClusterCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
@@ -152,21 +167,6 @@ export class IndustrialClustersComponent implements OnInit {
 
     closeCreateComponent() {
         this.isShowCreate = false;
-        this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
-    }
-    //#endregion
-
-    //#region industrial cluster detail
-    openDetailComponent() {
-        if (!this.isShowDetail) {
-            this._industrialClusterDetail.open()
-            this.isShowDetail = !this.isShowDetail;
-        }
-        else this._industrialClusterCreate.close();
-    }
-
-    closeDetailComponent() {
-        this.isShowDetail = false;
         this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
     //#endregion

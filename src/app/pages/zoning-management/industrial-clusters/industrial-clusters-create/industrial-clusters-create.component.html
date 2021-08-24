@@ -1,6 +1,6 @@
 <div class="card stretch-card industrial-clusters" [hidden]="isHidden">
     <industrial-cluster-detail [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
-        (onClose)="closeIndustrialClusterDetail()"></industrial-cluster-detail>
+        (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()"></industrial-cluster-detail>
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">

@@ -1,11 +1,14 @@
 <div class="card stretch-card industrial-clusters" [hidden]="isHidden">
-    <industrial-clusters-create [indCltCode]="indCltCode" (onClose)="closeCreateComponent()"></industrial-clusters-create>
-    <industrial-cluster-detail></industrial-cluster-detail>
+    <industrial-clusters-create [indCltCode]="indCltCode" [modeView]="modeView" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></industrial-clusters-create>
 
     <div class="card-header">
-        <h4>{{'zoning-management-industrial-cluster' | translate}}</h4>
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i
-                class="mdi mdi-close mdi-18px"></i></button>
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">{{'zoning-management-industrial-cluster' | translate}}</h4>
+        </div>
     </div>
 
     <div class="card-body">
@@ -20,7 +23,7 @@
                                     </searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i>
+                            <button class="btn btn-primary btnHeader" (click)="openCreateComponent('create')"><i class="mdi mdi-plus"></i>
                                 {{"global_create" |
                                 translate}}</button>
                         </div>
@@ -49,16 +52,14 @@
                                         <td class="text-center">{{item.numOfNewIndClt}}</td>
                                         <td class="text-center">{{item.fillRate}}</td>
                                         <td class="text-center">{{item.maxArea}}</td>
-                                        <!-- <td class="text-center">{{item.fromDate | date: 'yyyy-MM-dd'}}</td>
-                                        <td class="text-center">{{item.toDate | date: 'yyyy-MM-dd'}}</td> -->
                                         <td class="text-center">
                                             <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
-                                                    (click)="detail(item.id)">
+                                                    (click)="openCreateComponent('view', item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                (click)="edit(item.id)"><span
+                                                (click)="openCreateComponent('edit', item.id)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                                 (click)="delete(item.id)"><span

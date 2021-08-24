@@ -21,7 +21,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
     @Input() indCltCode: string;
+    @Input() modeView: string;
     @Output() onClose = new EventEmitter<object>();
+    @Output() choseLocationIndCltCre = new EventEmitter<object>();
 
     //#region variable constant
     activeUrl: string = "";
@@ -280,6 +282,16 @@ export class IndustrialClustersCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         this.onClose.emit();
+    }
+
+    choseLocation() {
+        this.choseLocationIndCltCre.emit();
+        this.isHidden = true;
+    }
+
+    unHide() {
+        this.isHidden = false;
+        this._industrialClusterDetailComponent.unHide();
     }
     //#endregion
 

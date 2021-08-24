@@ -30,6 +30,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     @Input() indCltDetId: string;
     @Output() onClose = new EventEmitter<object>();
+    @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
     title: string;
@@ -363,6 +364,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listEconomicNames = [];
         this.onClose.emit();
     }
+
+    unHide() {
+        this.isHidden = false;
+    }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
@@ -544,5 +549,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listEconomicCodes = [];
         this.listEconomicNames = [];
         this.listDetail = null
+    }
+
+    openChoseLocation() {
+        this.choseLocationIndCltDetCre.emit({});
+        this.isHidden = true;
     }
 }

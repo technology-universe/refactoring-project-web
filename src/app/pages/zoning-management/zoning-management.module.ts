@@ -34,6 +34,7 @@ import { IndustrialClusterDetailComponent } from './industrial-clusters/industri
 import { IndustrialClusterDetailCreateComponent } from './industrial-clusters/industrial-cluster-detail/industrial-cluster-detail-create/industrial-cluster-detail-create.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
+import { PopupDataWardComponent } from './reused/popup-data-ward/popup-data-ward.component';
 
 @NgModule({
   declarations: [
@@ -61,7 +62,8 @@ import { TreeTableModule } from 'primeng/treetable';
     IndustrialClustersComponent,
     IndustrialClustersCreateComponent,
     IndustrialClusterDetailComponent,
-    IndustrialClusterDetailCreateComponent
+    IndustrialClusterDetailCreateComponent,
+    PopupDataWardComponent
   ],
   imports: [
     CommonModule,

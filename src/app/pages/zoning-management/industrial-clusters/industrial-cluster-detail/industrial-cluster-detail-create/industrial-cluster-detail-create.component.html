@@ -56,18 +56,26 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-district'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="districtCode" class="form-control custom-select edit-form"
-                                    name="districtCode" (change)="getWard($event.target.value)">
-                                    <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
-                                    </option>
-                                    <option *ngFor="let district of listDistrictCodes" [value]="district.code">
-                                        {{district.name}}
-                                    </option>
-                                </select>
-                                <div *ngIf="actionFormGroupControl.districtCode.invalid && (actionFormGroupControl.districtCode.dirty || actionFormGroupControl.districtCode.touched)"
-                                    class="error-status">
-                                    <div *ngIf="actionFormGroupControl.districtCode.errors.required">
-                                        {{'zoning-management-ind-clt-det-district-required' | translate}}
+                                <div class="input-group">
+                                    <select formControlName="districtCode" class="form-control custom-select edit-form"
+                                        name="districtCode" (change)="getWard($event.target.value)">
+                                        <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
+                                        </option>
+                                        <option *ngFor="let district of listDistrictCodes" [value]="district.code">
+                                            {{district.name}}
+                                        </option>
+                                    </select>
+                                    <div *ngIf="actionFormGroupControl.districtCode.invalid && (actionFormGroupControl.districtCode.dirty || actionFormGroupControl.districtCode.touched)"
+                                        class="error-status">
+                                        <div *ngIf="actionFormGroupControl.districtCode.errors.required">
+                                            {{'zoning-management-ind-clt-det-district-required' | translate}}
+                                        </div>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openChoseLocation()"><i
+                                                class="mdi mdi-map-marker"></i></button>
                                     </div>
                                 </div>
                             </div>

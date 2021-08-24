@@ -1366,5 +1366,7 @@
     "sync-config-log-objClass": "Lớp đối tượng",
     "sync-config-log-action": "Thao tác",
     "sync-config-log-result": "Kết quả",
-    "sync-config-log-created-at": "Thời gian tạo"
+    "sync-config-log-created-at": "Thời gian tạo",
+	
+	"popup-data-ward-title": "Thông tin tọa độ không gian"
 }

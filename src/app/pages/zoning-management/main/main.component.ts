@@ -16,8 +16,6 @@ import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } 
 import { Polygon, Point } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
-// import { ITPIndustrialClusterService } from '../shared/services/itp-industrial-cluster.service';
-// import { ITPIndustrialParkService } from '../shared/services/itp-industrial-park.service';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
 import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
 import { SearchWidgetConfig } from '../widgets/search-widget/search-widget.config';
@@ -25,6 +23,7 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { StageModel } from '../shared/models/stage.model';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
+import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
 
 @Component({
   selector: 'app-main',
@@ -42,7 +41,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) _popupCreate;
   @ViewChild(ChangeTypeComponent) _changeType;
   @ViewChild(IndustrialClustersComponent) _industrialCluster;
-
+  @ViewChild(PopupDataWardComponent) _popupDataWard;
   @Input() data: any;
 
   _map: any;
@@ -103,6 +102,10 @@ export class MainComponent implements AfterViewInit {
   listIndustrialCluster: IndustrialClustersModel[] = [];
   //#endregion
 
+  //#region chose ward
+  isHiddenPopup: boolean = false;
+  //#endregion
+
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
     private stageService: StageService, private industrialClustersService: IndustrialClustersService) {
@@ -112,6 +115,8 @@ export class MainComponent implements AfterViewInit {
   ngOnInit(): void {
     this.loadDataStage();
     // this.loadDataIndustrialClusters();
+    // test
+    //this.choseLocation();
   }
 
   ngAfterViewInit(): void {
@@ -734,6 +739,17 @@ export class MainComponent implements AfterViewInit {
   closeIndustrialCluster() {
     this.isShowIndustrialCluster = false;
   }
+
+  choseLocation() {
+    console.log('ok');
+    this._popupDataWard.open();
+    this.mapService.initWardBasemapImage();
+  }
+
+  
+  closePopupWard() {
+    this._industrialCluster.unHide();
+  }
   //#endregion
 
   //#region stage
@@ -826,6 +842,8 @@ export class MainComponent implements AfterViewInit {
     }
   }
   //#endregion
+
+
 
 
 }

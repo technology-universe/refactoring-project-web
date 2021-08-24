@@ -28,6 +28,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   @Input() industrialClusterCode: string;
   @Input() typeIndClt: string;
   @Output() onClose = new EventEmitter<object>();
+  @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
   listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
@@ -128,13 +129,13 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   //#region event emitter
   open() {
-    this.isHidden = false;  
+    this.isHidden = false;
     if (this.industrialClusterCode !== "") {
       this.isCreatePage = false;
       this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
-  } else {
+    } else {
       this.isCreatePage = true;
-  }
+    }
   }
 
   close() {
@@ -144,6 +145,16 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   back() {
     this.close()
+  }
+
+  choseLocation() {
+    this.choseLocationIndCltDet.emit();
+    this.isHidden = true;
+  }
+
+  unHide() {
+    this.isHidden = false;
+    this._industrialClusterDetailCreateComponent.unHide();
   }
   //#endregion
 
