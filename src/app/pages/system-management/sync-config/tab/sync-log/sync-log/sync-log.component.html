@@ -22,8 +22,8 @@
                         <th class="text-center">{{'sync-config-log-created-at' | translate}}</th>
                     </tr>
                 </thead>
-                <tbody *ngIf="logs.length > 0">
-                    <tr class="pt-2" *ngFor="let item of logs | slice: (page-1) * pageSize : page * pageSize">
+                <tbody>
+                    <tr class="pt-2" *ngFor="let item of listLog">
                         <td style="height: 45px;">{{item.objClass}}</td>
                         
                         <td class="text-center" *ngIf="item.action == 'GET'"><label class="badge badge-pill badge-bg-success">{{item.action}}</label></td>
@@ -38,14 +38,19 @@
                     </tr>
                 </tbody>
             </table>
-            <div class="mt-2" *ngIf="logs.length == 0">
+            <div class="mt-2" *ngIf="allPages == 0">
                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
             </div>
         </div>
     </div>
     <div class="card-footer">
-        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="logs.length" [boundaryLinks]="true"
-            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end" [maxSize]="5"
-            [rotate]="true" [ellipses]="false"></ngb-pagination>
+        <ngb-pagination [(page)]="pageIndex" [pageSize]="pageSize" 
+            [collectionSize]="allPages" 
+            [boundaryLinks]="true"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end" 
+            [maxSize]="5"
+            [rotate]="true" 
+            [ellipses]="false"
+            (pageChange)="changePage($event)"></ngb-pagination>
     </div>
 </div>

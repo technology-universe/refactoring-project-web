@@ -7,7 +7,9 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
+import { StageModel } from '../../shared/models/stage.model';
 
 @Component({
   selector: 'change-type',
@@ -32,7 +34,12 @@ export class ChangeTypeComponent implements OnInit {
   sortOrder: string = 'asc';
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
-  isHiddenLayerList: boolean = true;
+  isHiddenChangeType: boolean = true;
+
+  //#region target attribute
+  actionFormGroup: FormGroup;
+  
+  //#endregion
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -40,10 +47,18 @@ export class ChangeTypeComponent implements OnInit {
   subTitle: string;
   modalType: string;
   
-  constructor(private router: Router, private prodEqptPetrolService: ProdEqptPetrolService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+  constructor(private router: Router, private prodEqptPetrolService: ProdEqptPetrolService, public toast: ToastrService,
+     private routerService: Router, public translate: TranslateService, public service: StageService) { }
 
   ngOnInit(): void {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey)
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    this.actionFormGroup = new FormGroup({
+      id: new FormControl(''),
+      code: new FormControl('', [Validators.required]),
+      stage: new FormControl('', [Validators.required]),
+      fromDate: new FormControl(''),
+      toDate: new FormControl('')
+    });
   }
 
   searchData(sortBy: string, sortOrder: string, searchKey: string) {
@@ -106,12 +121,96 @@ export class ChangeTypeComponent implements OnInit {
 
   //#region event emitter
   open() {
-    this.isHiddenLayerList = false;
+    this.isHiddenChangeType = false;
+    console.log('open')
   }
 
   close() {
-    this.isHiddenLayerList = true;
+    this.isHiddenChangeType = true;
     this.onClose.emit();
   }
+  //#endregion
+
+  //#region target
+  get id() {
+    return this.actionFormGroup.get('id');
+  }
+
+  get code() {
+    return this.actionFormGroup.get('code');
+  }
+
+  get stage() {
+    return this.actionFormGroup.get('stage');
+  }
+
+  get fromDate() {
+    return this.actionFormGroup.get('fromDate');
+  }
+
+  get toDate() {
+    return this.actionFormGroup.get('toDate');
+  }
+
+  get actionFormGroupComtrol() {
+    return this.actionFormGroup.controls;
+  }
+
+  submitTarget() {
+    const form = this.actionFormGroup.value;
+    let data = form as StageModel;
+
+    if (data.id.toString() === '') {
+      // Tạo mới
+      try {
+        const reqObjectData = {
+          "code": data.code,
+          "stage": data.name,
+          "fromDate": data.fromDate,
+          "toDate": data.toDate,
+        }
+        console.log(reqObjectData)
+        this.service.create(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          console.log(result)
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("create-success"));
+
+            this.routerService.navigate(['/zoning-management/stage'], {});
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    } else {
+      // Cập nhật
+      try {
+        this.service.update(data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("update-success"));
+
+            this.routerService.navigate(['/zoning-management/stage'], {});
+          } else {
+            this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
+  }
+
+  back() {
+    this.routerService.navigate(['/zoning-management/stage'], { queryParams: {} });
+  }
+
+  //#endregion
 
 }

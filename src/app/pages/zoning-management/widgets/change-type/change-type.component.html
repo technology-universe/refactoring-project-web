@@ -1,12 +1,53 @@
-<div class="card stretch-card layer-list" [hidden]="isHiddenLayerList">
+<div class="card stretch-card change-type" [hidden]="isHiddenChangeType">
     <div class="card-header">
-        <h4>{{'map-layer_list' | translate}}</h4>
+        <h4>{{'map-layer_changetype' | translate}}</h4>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i
                 class="mdi mdi-close mdi-18px"></i></button>
     </div>
     <div class="card-body">
-        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        
+        <div class="detail-page">
+            <div class="pr-5 pl-5">
+                <form class="form" [formGroup]='actionFormGroup'>
 
+                    <input type="hidden" formControlName="id">
+
+                    <div class="row mb-3">
+                        <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'zoning-management-ind-cluster-stage' | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="code" formControlName="code" placeholder="{{'zoning-management-ind-cluster-stage' | translate}}">
+                            <div *ngIf="actionFormGroupComtrol.code.invalid && (actionFormGroupComtrol.code.dirty || actionFormGroupComtrol.code.touched)" class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.code.errors.required">
+                                    {{'zoning-management-ind-cluster-stage' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="stage" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'zoning-management-ind-cluster-number-of-new-industrial-clusters' | translate}}:</label>
+                        <div class="col-lg-8 col-md-7">
+                            <input type="text" class="form-control form-control-lg" id="stage" formControlName="stage" placeholder="{{'zoning-management-ind-cluster-number-of-new-industrial-clusters' | translate}}">
+                            <div *ngIf="actionFormGroupComtrol.stage.invalid && (actionFormGroupComtrol.stage.dirty || actionFormGroupComtrol.stage.touched)" class="error-status">
+                                <div *ngIf="actionFormGroupComtrol.stage.errors.required">
+                                    {{'zoning-management-ind-cluster-number-of-new-industrial-clusters' | translate}}
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+
+                </form>
+                <div class="row mb-3">
+                    <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                    <div class="col-lg-8 col-md-7">
+                        <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submitTarget()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="detail-page">
                 <div class="row">
                     <div class="col-12">
@@ -17,27 +58,10 @@
                                     </searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
-                                {{"log_system-sync" | translate}}</button>
                             <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i>
                                 {{"global_create" |
                                 translate}}</button>
                         </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <label for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update'
-                            |
-                            translate}}:</label>
-                        <select id="se-option" class="custom-select" style="width: 25%;">
-                            <option>{{'category-every-day' | translate}}</option>
-                            <option>{{'category-every-week' | translate}}</option>
-                            <option>{{'category-every-month' | translate}}</option>
-                        </select>
-                        <button class="btn btn-success group-right-items btnHeader" style="height: 100%;"><i
-                                class="mdi mdi-check"></i>
-                            {{"global_submit" | translate}}</button>
                     </div>
                 </div>
                 <div class="row mt-4">
