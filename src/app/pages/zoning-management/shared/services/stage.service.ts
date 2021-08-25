@@ -15,13 +15,15 @@ export class StageService {
         this.token = CacheAll.getCookie("token")
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.STAGE_LIST)
+        const url = this.apiUrl.concat(Constant.STAGE_LIST).replace("{searchKey}", searchKey)
+                                                        .replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
     }
 

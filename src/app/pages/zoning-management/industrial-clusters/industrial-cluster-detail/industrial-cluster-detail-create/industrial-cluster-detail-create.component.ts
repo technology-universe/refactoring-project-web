@@ -30,6 +30,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     @Input() indCltDetId: string;
     @Output() onClose = new EventEmitter<object>();
+    @Input() industrialClusterCode: string;
+    @Input() typeIndClt: string;
+  
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -84,8 +87,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             note: new FormControl(''),
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
-            industrialClustersCode: new FormControl('', [Validators.required]),
-            industrialClustersDetailType: new FormControl('', [Validators.required])
+            industrialClustersCode: new FormControl(''),
+            industrialClustersDetailType: new FormControl('')
         });
 
     }
@@ -110,11 +113,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                             }
                         }
                     }
+
                     if (this.listDetail['district'] != null){
                         this.getWard(this.listDetail['district']['code'])
-                    }
-                    else {
-
                     }
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
@@ -134,8 +135,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         note: this.listDetail.note,
                         createdAt: this.listDetail.createdAt,
                         updatedAt: this.listDetail.updatedAt,
-                        industrialClustersCode: this.listDetail.industrialClustersCode ? this.listDetail.industrialClustersCode : '',
-                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : ''
+                        industrialClustersCode: this.listDetail.industrialClustersCode,
+                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
                     });
                     eco = ''
                 } else {
@@ -322,6 +323,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        console.log(this.typeIndClt)
+        console.log(this.industrialClusterCode)
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -333,6 +336,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.loadNodes()
         //
         if (this.indCltDetId == "" || this.indCltDetId === undefined) {
+            this.actionFormGroup.patchValue({
+                industrialClustersCode: this.industrialClusterCode,
+                industrialClustersDetailType: this.typeIndClt
+            })
             this.isCreatePage = true
         }
         else {
@@ -369,6 +376,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listEconomicNames = [];
         this.listWardCodes = [];
         this.listDistrictCodes = []
+        this.listDetail = null
         this.onClose.emit();
     }
 

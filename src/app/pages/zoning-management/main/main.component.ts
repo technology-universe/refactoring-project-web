@@ -755,7 +755,7 @@ export class MainComponent implements AfterViewInit {
   //#region stage
   loadDataStage() {
     try {
-      this.stageService.getList().subscribe(rs => {
+      this.stageService.getList('', '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStage = result.data

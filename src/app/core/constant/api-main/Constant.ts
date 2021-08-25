@@ -399,7 +399,7 @@ export const Constant = {
     INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}",
 
     // ITP_STAGE
-    STAGE_LIST: 'Stage',
+    STAGE_LIST: 'Stage?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     STAGE_CREATE: 'Stage',
     STAGE_UPDATE: 'Stage/{id}',
     STAGE_DELETE: "Stage/{id}",
