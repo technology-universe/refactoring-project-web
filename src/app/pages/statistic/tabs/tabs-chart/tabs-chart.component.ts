@@ -77,6 +77,9 @@ export class TabsChartComponent implements OnInit {
   cri : criteria;
   @ViewChild('mychart') mychart: ElementRef;
 
+  //chart export pdf
+  chartWorkbook: Workbook;
+
   constructor(
     private reported: ReportService,
     private datePipe: DatePipe
@@ -107,7 +110,6 @@ export class TabsChartComponent implements OnInit {
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.selectItem(this.time[0], 0)
-
         }
         if (this.cri == null && this.location != null && this.time != null) {
           console.log(res);
@@ -538,14 +540,17 @@ export class TabsChartComponent implements OnInit {
     doc.output('dataurlnewwindow');
     // doc.save('chart.pdf')
   }
-  saveExcel() {
+
+  initExcelForChart() {
+    this.chartWorkbook = null;
     //Excel Title, Header, Data
     var header = this.title;
 
 
     //Create workbook and worksheet
-    let workbook = new Workbook();
-    let worksheet = workbook.addWorksheet('sheet 1');
+    // let workbook = new Workbook();
+    this.chartWorkbook = new Workbook();
+    let worksheet = this.chartWorkbook.addWorksheet('sheet 1');
 
     //Add Row and formatting
     // let titleRow = worksheet.addRow([title]);
@@ -580,44 +585,43 @@ export class TabsChartComponent implements OnInit {
     worksheet.getCell('F6').font ={  family: 4, size: 12, bold: true };
     worksheet.getCell('F6').alignment = { horizontal:'center'} ;
 
-    
-
-    worksheet.mergeCells('B8:I20');
+    // worksheet.mergeCells('B8:I20');
+    let currentCellRows = 8
+    let currentCellCols = 20
     //Add Header Row
+    
+    for (let i = 0; i < this.titleStatictis.length; i++){
+      let currentCell = `B${currentCellRows}:I${currentCellCols}`;
+      worksheet.mergeCells(currentCell);
 
+      this.selectItem(this.titleStatictis[i], i);
+      setTimeout(() => {
+        var canvas = this.exportChart.nativeElement;
+        var dataURL = canvas.toDataURL();      
+        let logo = this.chartWorkbook.addImage({
+          base64: dataURL,
+          extension: 'png',
+        });
+        worksheet.addImage(logo, currentCell);
+      }, 300);
 
-
-
-
-    var canvas = this.exportChart.nativeElement;
-    var dataURL = canvas.toDataURL();
-    let logo = workbook.addImage({
-      base64: dataURL,
-      extension: 'png',
-    });
-    worksheet.addImage(logo, 'B8:I20');
-
-
-
-    // worksheet.addRow([]);
-    //Footer Row
-    // let footerRow = worksheet.addRow(['This is system generated excel sheet.']);
-    // footerRow.getCell(1).fill = {
-    //   type: 'pattern',
-    //   pattern: 'solid',
-    //   fgColor: { argb: 'FFCCFFE5' }
-    // };
-    // footerRow.getCell(1).border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
-    // //Merge Cells
-    // worksheet.mergeCells(`A${footerRow.number}:F${footerRow.number}`);
-
-    //Generate Excel File with given name
-    workbook.xlsx.writeBuffer().then((data) => {
-      let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      fs.saveAs(blob, 'sheet.xlsx');
-    })
+      currentCellRows += 14; 
+      currentCellCols += 14; 
+    }
   }
 
+  saveExcel() {
+    this.initExcelForChart();
+    //Generate Excel File with given name
+    let timeout = 300 * this.titleStatictis.length;
+    setTimeout(() => {
+      this.chartWorkbook.xlsx.writeBuffer().then((data) => {
+        let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        fs.saveAs(blob, this.title + '.xlsx');
+      })
+    }, timeout);
+    
+  }
 }
 
 
