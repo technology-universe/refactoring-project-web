@@ -230,9 +230,16 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-cur-land-use-stt'
                                 | translate}}:</label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="curLandUseStt"
-                                    formControlName="curLandUseStt"
-                                    placeholder="{{'zoning-management-ind-clt-det-cur-land-use-stt' | translate}}">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="curLandUseStt"
+                                            formControlName="curLandUseStt"
+                                            placeholder="{{'zoning-management-ind-clt-det-cur-land-use-stt' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(km<sup>2</sup>)</span>
+                                    </div>
+                                </div>
                                 <div *ngIf="curLandUseStt.value && curLandUseStt.invalid" class="error-status">
                                     {{'zoning-management-ind-clt-det-cur-land-use-stt-invalid' |
                                     translate}}
@@ -245,13 +252,21 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-investment-funds'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="investmentFunds"
-                                    formControlName="investmentFunds"
-                                    placeholder="{{'zoning-management-ind-clt-det-investment-funds' | translate}}">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="investmentFunds"
+                                            formControlName="investmentFunds"
+                                            placeholder="{{'zoning-management-ind-clt-det-investment-funds' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(Tỷ đồng)</span>
+                                    </div>
+                                </div>
                                 <div *ngIf="investmentFunds.value && investmentFunds.invalid" class="error-status">
                                     {{'zoning-management-ind-clt-investmentFunds-invalid' |
                                     translate}}
                                 </div>
+
                             </div>
                         </div>
                         <!-- Ngành nghề kinh doanh -->
@@ -263,9 +278,8 @@
                                 <div class="dropdownTree_container">
                                     <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;" 
-                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}"
-                                        readonly>
+                                        (click)="hideTree = !hideTree" style="background-color: white;"
+                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>
                                     <div class="dropdownTree_content" [hidden]="hideTree"
@@ -318,8 +332,7 @@
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="createdAt"
                                     formControlName="createdAt"
-                                    placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}"
-                                    readonly>
+                                    placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}" readonly>
                             </div>
                         </div>
                         <!-- Thời điểm cập nhật -->
@@ -330,8 +343,7 @@
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="updatedAt"
                                     formControlName="updatedAt"
-                                    placeholder="{{'zoning-management-ind-clt-det-updated-at' | translate}}"
-                                    readonly>
+                                    placeholder="{{'zoning-management-ind-clt-det-updated-at' | translate}}" readonly>
                             </div>
                         </div>
                         <!-- Mã CCN -->
