@@ -173,7 +173,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
 
         let shape: any;
-        if (this.industrialClustersDetailService.location || this.industrialClustersDetailService.location !== null) {
+        if (this.industrialClustersDetailService.location && this.industrialClustersDetailService.location !== null) {
             shape = {
                 coordinates: [this.industrialClustersDetailService.location[0], this.industrialClustersDetailService.location[1]],
                 type: "Point"
