@@ -8,7 +8,7 @@
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <change-type (onClose)="closeZonningForm()" ></change-type>
         <industrial-clusters [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-clusters>
-        <app-popup-data-ward (onClose)="closePopupWard()"></app-popup-data-ward>
+        <app-popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></app-popup-data-ward>
         
         <div class="group-btn">
             <div class="btn-group me-2" role="group" aria-label="First group">

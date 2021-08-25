@@ -172,6 +172,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             'code': data.industrialClustersDetailType
         }
 
+        let shape: any;
+        if (this.industrialClustersDetailService.location || this.industrialClustersDetailService.location !== null) {
+            shape = {
+                coordinates: [this.industrialClustersDetailService.location[0], this.industrialClustersDetailService.location[1]],
+                type: "Point"
+              }
+        } else shape = null;
+
         const reqObjectData = {
             id: data.id ? data.id : null,
             code: data.code ? data.code : null,
@@ -191,7 +199,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             createdAt: data.createdAt ? data.createdAt : null,
             updatedAt: data.updatedAt ? data.updatedAt : null,
             industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
-            type: data.industrialClustersDetailType ? typeValue : null
+            type: data.industrialClustersDetailType ? typeValue : null,
+            shape: shape
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -377,6 +386,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null
+        this.industrialClustersDetailService.location = null;
         this.onClose.emit();
     }
 

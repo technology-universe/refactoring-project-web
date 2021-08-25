@@ -19,71 +19,78 @@
     </div>
     <div class="card-body pr-0" [hidden]="_isMinimizePopup">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-            <div *ngIf="_data" class="popup-content">
-                <div>
-                    <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_basic' | translate}}
-                        <button class="btn btn-action" (click)="toggleBasicInfor()">
-                            <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
-                        </button>
-                    </p>
-                    <div *ngFor="let item of _basicInforData | keyvalue: originalOrder" [hidden]="!_isShowBasicInfor">
-                        <div class="row popup-row align-items-center">
-                            <div class="col-5 p-1">
-                                <!-- <span class="popup-content-title">{{translateDic(item.key)}}</span>: -->
-                                <span class="popup-content-title">{{item.value.name}}</span>:
-                            </div>
-                            <div class="col-7 p-1">
-                                <span *ngIf="!item.value.value; else valueNotNull"
-                                    class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
-                                <ng-template #valueNotNull>
-                                    <span
-                                        *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray"
-                                        class="popup-content-value">{{item.value.value.name}}</span>
-                                    <ng-template #showArray>
-                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length > 0; else showValueOnly"
-                                            class="popup-content-value">
-                                            <div *ngIf="item.value.value[0]" class="row w-100">
-                                                <div class="col-10">
-                                                    <span>{{'global_true' | translate}}</span>
-                                                </div>
-                                            </div>
-                                            <div *ngIf="!item.value.value[0]" class="row w-100">
-                                                <div class="col-10">
-                                                    <span>{{'global_false' | translate}}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <ng-template #showValueOnly>
-                                            <span class="popup-content-value">{{item.value.value}}</span>
-                                        </ng-template>
-                                    </ng-template>
-                                </ng-template>
-                            </div>
+            <!-- Huyện/thị xã/thành phố -->
+            <div class="row popup-row align-items-center">
+                <div class="col-5 p-1">
+                    <span class="popup-content-title">{{'zoning-management-ind-clt-det-district'
+                        | translate}}</span>:
+                </div>
+                <div class="col-7 p-1">
+                    <select class="form-control custom-select edit-form" [(ngModel)]="districtCode" name="districtCode"
+                        (change)="getWard($event.target.value)" (ngModelChange)="onChangeDistrict($event)">
+                        <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
+                        </option>
+                        <option *ngFor="let district of listDistrictCodes" [value]="district.code">
+                            {{district.name}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <!-- Phường/ xã/thị trấn -->
+            <div class="row popup-row align-items-center">
+                <div class="col-5 p-1">
+                    <span class="popup-content-title">{{'zoning-management-ind-clt-det-ward'
+                        | translate}}</span>:
+                </div>
+                <div class="col-lg-7 col-md-7">
+                    <select class="form-control custom-select edit-form" [(ngModel)]="wardCode"
+                        (ngModelChange)="onChangeWard($event)">
+                        <option value="">{{'zoning-management-ind-clt-select-ward' | translate}}
+                        </option>
+                        <option *ngFor="let ward of listWardCodes" [value]="ward.code">
+                            {{ward.name}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div *ngIf="isAddingFeature" class="card note-box">
+                <div class="card-body content">
+                    <div class="text-center">
+                        <div class="mt-4 mb-4">
+                            <i class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
+                            <!-- mdi-map-plus -->
                         </div>
                     </div>
+                    <div class="mt-4 mb-4">
+                        {{"editor-widget-add_feature_1" | translate}} 
+                        {{"editor-widget-add_feature_2" | translate}}
+                        <b>[{{addingData}}]</b>
+                    </div>
                 </div>
-                <div>
-                    <p class="title-group-data bg-title-detail p-2">{{'popup-data-title_detail' | translate}}
-                        <button class="btn btn-action" (click)="toggleDetailInfor()">
-                            <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
-                            <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
-                        </button>
-                    </p>
+                <div class="card-footer border-top text-center">
+                    <div class="d-flex">
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
+                        </div>
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>
+                        </div>
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right" [hidden]="_isMinimizePopup">
-        <!-- <div class="btn-action-group">
-            <button class="btn-action-popup text-primary" *ngIf="checkPermission(currentLayer, _permissionUpdateType)"
-                (click)="updateFeature()" title="{{'global_update' | translate}}"><i
-                    class="mdi mdi-pencil"></i></button>
-            <button class="btn-action-popup text-danger" *ngIf="checkPermission(currentLayer, _permissionDeleteType)"
-                (click)="openDeleteModal()" title="{{'global_delete' | translate}}"><i
-                    class="mdi mdi-delete"></i></button>
+        <div class="btn-action-group">
+            <button class="btn-action-popup text-primary" (click)="getlocation()"
+                title="{{'global_update' | translate}}"><i class="mdi mdi-pencil">Chọn tọa độ</i></button>
+            <button class="btn-action-popup text-primary" (click)="updateLocation()"
+                title="{{'global_update' | translate}}"><i class="mdi mdi-pencil"></i>Xác nhận</button>
             <button class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i
                     class="mdi mdi-cancel"></i></button>
-        </div> -->
+        </div>
     </div>
 </div>

@@ -45,7 +45,7 @@ export class MapService {
   _searchSpatialGraphic?: Graphic[] = [];
   _dragGraphic?: Graphic;
   _dragEvent: any;
-  
+
   wkt: string =
     `PROJCS["BINHDUONG_VN2000",
             GEOGCS["GCS_VN_2000",
@@ -209,7 +209,7 @@ export class MapService {
       view.hitTest(screenPoint)
         .then(function (response) {
           if (response.results.length) {
-            if(!this._drawTool){
+            if (!this._drawTool) {
               //highlight feature
               var firstLayer = response.results[0];
               var geometry = firstLayer.graphic.geometry;
@@ -228,7 +228,7 @@ export class MapService {
 
   public highlightFeature(geometry, attributes) {
     let symbol;
-    
+
     if (!geometry) {
       return;
     }
@@ -259,23 +259,23 @@ export class MapService {
     return basemapImage;
   }
 
-  public initDistrictBasemapImage(){
+  public initDistrictBasemapImage() {
     let basemapImage = new MapImageLayer({
       url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/district/MapServer"
     });
-    this.map.add(basemapImage); 
+    this.map.add(basemapImage);
     return basemapImage;
   }
 
-  public initWardBasemapImage(){
+  public initWardBasemapImage() {
     let basemapImage = new MapImageLayer({
       url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/MapServer"
     });
-    this.map.add(basemapImage); 
+    this.map.add(basemapImage);
     return basemapImage;
   }
 
-  public initWardFeatureLayer(){
+  public initWardFeatureLayer() {
     var featureLayer = new FeatureLayer({
       url: MapDefaultConfig.arcgisServerSettings.administrativeUrl + "/ward/FeatureServer/0",
       outFields: MapDefaultConfig.arcgisServerSettings.fields,
@@ -328,12 +328,12 @@ export class MapService {
 
     var options = MapDefaultConfig.animationOptions;
 
-    projection.load().then(function() {
+    projection.load().then(function () {
       let coord = projection.project(point, SpatialReference.WGS84)
       this.mapView.goTo({
         center: [coord['x'], coord['y']],
         zoom: zoom
-      }, options).then(function(e) {
+      }, options).then(function (e) {
         callback(e)
       })
     }.bind(this))
@@ -361,7 +361,7 @@ export class MapService {
     if (this._drawTool) this._drawTool.reset();
   }
 
-  public clearDraw(){
+  public clearDraw() {
     this.mapView.graphics.remove(this._drawGraphic);
   }
 
@@ -369,7 +369,7 @@ export class MapService {
     this.mapView.graphics.remove(this._drawGraphic);
   }
 
-  public getGeometryFromCoordinates(coord: number[]){
+  public getGeometryFromCoordinates(coord: number[]) {
     const point = {
       type: 'point',
       x: coord[0],
@@ -406,14 +406,14 @@ export class MapService {
     }.bind(this));
   }
 
-  public drawPolygon(type, callback){
+  public drawPolygon(type, callback) {
     if (!this._drawTool) {
       this._drawTool = new Draw({
         view: this.mapView
       });
     }
 
-    let action = this._drawTool.create("polygon", {mode: type});
+    let action = this._drawTool.create("polygon", { mode: type });
 
     action.on("vertex-add", (e) => {
       this.createPolygonGraphic(e.vertices)
@@ -436,14 +436,14 @@ export class MapService {
     }.bind(this));
   }
 
-  public drawRectangle(callback){
+  public drawRectangle(callback) {
     if (!this._drawTool) {
       this._drawTool = new Draw({
         view: this.mapView
       });
     }
 
-    let action = this._drawTool.create("rectangle", {mode: "click"});
+    let action = this._drawTool.create("rectangle", { mode: "click" });
 
     action.on("vertex-remove", (e) => {
       this.createRectangleGraphic(e.vertices)
@@ -459,14 +459,14 @@ export class MapService {
     });
   }
 
-  public drawCircle(callback){
+  public drawCircle(callback) {
     if (!this._drawTool) {
       this._drawTool = new Draw({
         view: this.mapView
       });
     }
 
-    let action = this._drawTool.create("circle", {mode: "click"});
+    let action = this._drawTool.create("circle", { mode: "click" });
 
     action.on("vertex-remove", (e) => {
       this.createCircleGraphic(e.vertices)
@@ -539,12 +539,12 @@ export class MapService {
     const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
 
     var vertices = event;
-    
-    if(vertices.length<2){
+
+    if (vertices.length < 2) {
       return
     }
 
-    var rings=[vertices[0],[vertices[0][0],vertices[1][1]],vertices[1],[vertices[1][0],vertices[0][1]]];
+    var rings = [vertices[0], [vertices[0][0], vertices[1][1]], vertices[1], [vertices[1][0], vertices[0][1]]];
 
     this._drawGraphic = new Graphic({
       geometry: new Polygon({
@@ -557,29 +557,29 @@ export class MapService {
     });
 
     this.mapView.graphics.add(this._drawGraphic);
-    return  this._drawGraphic.geometry;
+    return this._drawGraphic.geometry;
   }
 
   public createCircleGraphic(event) {
     this.mapView.graphics.remove(this._drawGraphic);
     var vertices = event;
-    if(vertices.length<2){
+    if (vertices.length < 2) {
       return
     }
 
     var center = new Point({
       hasZ: false,
       hasM: false,
-      x:vertices[0][0],
-      y:vertices[0][1],
+      x: vertices[0][0],
+      y: vertices[0][1],
       spatialReference: this.mapView.spatialReference
     });
 
     var dis = center.distance(new Point({
       hasZ: false,
       hasM: false,
-      x:vertices[1][0],
-      y:vertices[1][1],
+      x: vertices[1][0],
+      y: vertices[1][1],
       spatialReference: this.mapView.spatialReference
     }));
 
@@ -587,18 +587,18 @@ export class MapService {
 
     this._drawGraphic = new Graphic({
       geometry: new Circle({
-      hasZ: false,
-      hasM: false,
-      center: center,
-      radius: dis,
-      spatialReference: this.mapView.spatialReference
-    }),
+        hasZ: false,
+        hasM: false,
+        center: center,
+        radius: dis,
+        spatialReference: this.mapView.spatialReference
+      }),
       symbol: simpleMarkerSymbol
     });
 
     this.mapView.graphics.add(this._drawGraphic);
 
-    return  this._drawGraphic.geometry;
+    return this._drawGraphic.geometry;
   }
 
   public dragPoint(shape, callback) {
@@ -615,7 +615,7 @@ export class MapService {
 
     this._dragGraphic = new Graphic({
       geometry: point,
-      attributes : {
+      attributes: {
         name: "draggablePoint"
       },
       symbol: symb
@@ -625,21 +625,21 @@ export class MapService {
 
     let draggingGraphic;
     let tempGraphic;
-    
-    this._dragEvent = this.mapView.on("drag", function(evt) {       
-      if (evt.action === 'start'){
+
+    this._dragEvent = this.mapView.on("drag", function (evt) {
+      if (evt.action === 'start') {
         this.mapView.hitTest(evt).then(resp => {
-          if (resp.results[0].graphic) { 
+          if (resp.results[0].graphic) {
             if (resp.results[0].graphic.geometry && resp.results[0].graphic.attributes) {
-              if (resp.results[0].graphic.geometry.type === 'point' && resp.results[0].graphic.attributes.name === "draggablePoint"){
+              if (resp.results[0].graphic.geometry.type === 'point' && resp.results[0].graphic.attributes.name === "draggablePoint") {
                 evt.stopPropagation();
                 draggingGraphic = resp.results[0].graphic;
               }
             }
-          }   
+          }
         });
-      } else if (evt.action === 'update'){
-        if (draggingGraphic){
+      } else if (evt.action === 'update') {
+        if (draggingGraphic) {
           evt.stopPropagation();
           if (tempGraphic) {
             this.mapView.graphics.remove(tempGraphic);
@@ -650,30 +650,30 @@ export class MapService {
           tempGraphic.geometry = this.mapView.toMap(evt);
           this.mapView.graphics.add(tempGraphic);
         }
-        
-      } else if (evt.action === 'end'){
-        if (draggingGraphic){
+
+      } else if (evt.action === 'end') {
+        if (draggingGraphic) {
           evt.stopPropagation();
           if (tempGraphic) this.mapView.graphics.remove(tempGraphic);
           this._dragGraphic = draggingGraphic.clone();
           this._dragGraphic.geometry = tempGraphic.geometry.clone();
-          
+
           this.mapView.graphics.add(this._dragGraphic);
-          
+
           draggingGraphic = null;
-          tempGraphic = null; 
+          tempGraphic = null;
           let spatialRef = this.spatialReferenceVn2000BDG();
           let lnglatArr = [this._dragGraphic.geometry.longitude, this._dragGraphic.geometry.latitude];
           this.transformProjectionPoint(lnglatArr, SpatialReference.WGS84, spatialRef, (coord) => {
             callback(coord);
           })
         }
-      }    
+      }
     }.bind(this));
 
   }
 
-  public removeDragGraphic(){
+  public removeDragGraphic() {
     this.mapView.graphics.remove(this._dragGraphic);
     if (this._dragEvent) {
       this._dragEvent.remove();
@@ -769,14 +769,14 @@ export class MapService {
     query.geometry = geometry;  // the point location of the pointer
     query.spatialRelationship = "intersects";  // this is the default
     query.returnGeometry = true;
-    query.outFields = [ "*" ];
-  
-    fl.queryFeatures(query).then(function(response){
-      if (response.features.length > 0){
+    query.outFields = ["*"];
+
+    fl.queryFeatures(query).then(function (response) {
+      if (response.features.length > 0) {
         let returnData = response.features[0].attributes;
         let district;
 
-        for (let dis of District){
+        for (let dis of District) {
           if (dis.code === returnData.DistrictCode) district = dis;
         }
         let cbResult = {
@@ -809,9 +809,9 @@ export class MapService {
     query.geometry = geometry;  // the point location of the pointer
     query.spatialRelationship = "intersects";  // this is the default
     query.returnGeometry = true;
-    query.outFields = [ "*" ];
-  
-    featureLayer.queryFeatures(query).then(function(response){
+    query.outFields = ["*"];
+
+    featureLayer.queryFeatures(query).then(function (response) {
       let returnData = []
       for (let item of response.features) {
         returnData.push(item.attributes)
@@ -821,7 +821,7 @@ export class MapService {
     }.bind(this));
   }
 
-  public showSpatialQueryResults(type, results){
+  public showSpatialQueryResults(type, results) {
     this.clearSpatialQueryResults();
     let symbol;
     if (type == "Point") symbol = MapDefaultConfig.spatialQueryResult.point;
@@ -836,12 +836,12 @@ export class MapService {
     this.mapView.graphics.addMany(this._searchSpatialGraphic);
   }
 
-  public clearSpatialQueryResults(){
-    if (this._searchSpatialGraphic.length > 0){
-      for (let item of this._searchSpatialGraphic){
+  public clearSpatialQueryResults() {
+    if (this._searchSpatialGraphic.length > 0) {
+      for (let item of this._searchSpatialGraphic) {
         this.mapView.graphics.remove(item);
       }
-    }  
+    }
   }
   //#endregion
 
@@ -904,14 +904,43 @@ export class MapService {
     return this.http.delete(url, { headers: headers });
   }
 
+  public updateFeatureToLayer(layerCode: string, layerSubCode: string, featureId: string, updateData) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_UPDATE_DATA).replace("{layer_code}", layerCode).replace("{data_id}", featureId);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.put(url, updateData, { headers: headers });
+  }
+
+  public getFeatureOfLayerById(featureId: string, layerCode: string, layerSubCode: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+      .replace("{layer_code}", layerCode)
+      .replace("{data_id}", featureId);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, { headers: headers });
+  }
+
   public importFeatureByExcelToLayer(layerCode: string, layerSubCode: string, file: any) {
     const headers = new HttpHeaders({
       'Authorization': 'Bearer ' + this.token,
       'Accept': 'application/json'
     });
-      
+
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_IMPORT_DATA)
-                              .replace("{layer_code}", layerCode.toLowerCase());
+      .replace("{layer_code}", layerCode.toLowerCase());
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
     else url = url.replace("/{layer_subCode}", "");
@@ -919,24 +948,24 @@ export class MapService {
     const formData = new FormData();
     formData.append('File', file);
 
-    return this.http.post(url, formData, {headers: headers});
+    return this.http.post(url, formData, { headers: headers });
   }
 
   public downloadFeatureFromLayer(layerCode: string, layerSubCode: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token,
-      
+
     });
-      
+
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_EXPORT_DATA)
-                              .replace("{layer_code}", layerCode.toLowerCase())
-                              .replace("{searchKey}", searchKey);
+      .replace("{layer_code}", layerCode.toLowerCase())
+      .replace("{searchKey}", searchKey);
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode.toLowerCase());
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers, responseType: 'blob'});
+    return this.http.get(url, { headers: headers, responseType: 'blob' });
   }
 
   public getSearchSpatialData(ids: string[], layerData: LayerEditorModel) {
@@ -950,7 +979,7 @@ export class MapService {
       objClass: layerData
     }
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
-    return this.http.post(url, data, {headers: headers});
+    return this.http.post(url, data, { headers: headers });
   }
 
   public exportSearchSpatialDataToExcel(ids: string[], layerData: LayerEditorModel) {
@@ -964,7 +993,8 @@ export class MapService {
       objClass: layerData
     }
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
-    return this.http.post(url, data, {headers: headers, responseType: 'blob'});
+    return this.http.post(url, data, { headers: headers, responseType: 'blob' });
   }
   //#endregion
+
 }
