@@ -491,6 +491,9 @@ export class TabsChartComponent implements OnInit {
           }]
         },
         responsive: true,
+        animation: {
+          duration: 100
+      }
       },
       data: {
         labels: this.barChartLabels,
@@ -515,7 +518,10 @@ export class TabsChartComponent implements OnInit {
               beginAtZero: true
             }
           }]
-        }
+        },
+        animation: {
+          duration: 100
+      }
       },
       data: {
         labels: this.barChartLabels,
@@ -667,12 +673,12 @@ export class TabsChartComponent implements OnInit {
                 extension: 'png',
               });
               worksheet.addImage(logo, currentCell);
-            }, 700);
+            }, 200);
 
 
             currentCellRows += 13;
             currentCellCols += 13;
-          }, 750 * i);
+          }, 250 * i);
 
         })(i);
 
@@ -695,7 +701,7 @@ export class TabsChartComponent implements OnInit {
   saveExcel() {
     this.initExcelForChart();
     //Generate Excel File with given name
-    let timeout = 750 * this.titleStatictis.length;
+    let timeout = 250 * this.titleStatictis.length;
     setTimeout(() => {
       this.chartWorkbook.xlsx.writeBuffer().then((data) => {
         let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
