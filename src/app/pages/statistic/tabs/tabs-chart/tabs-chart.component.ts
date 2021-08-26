@@ -568,18 +568,18 @@ export class TabsChartComponent implements OnInit {
               // var dataURL = this.myCharts.toBase64Image();
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
-              var img = app.doc.addImage(dataURL, 'png', 20,y, 170, 80);
+              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
             }, 700);
             setTimeout(() => {
-              if (y >= 220) {
+              if (i % 2 != 0 && i != 0 && i<app.titleStatictis.length-1) {
                 app.doc.addPage();
                 y = 40;
               }
-              else y += 90;
+              else y += 100;
             }, 710);
 
             // y += 90;
-          }, 1000 * i);
+          }, 1420 * i);
         })(i);
 
       }
@@ -591,9 +591,9 @@ export class TabsChartComponent implements OnInit {
 
     }
 
-    let timeout = 1000 * this.titleStatictis.length;
+    let timeout = 1420 * this.titleStatictis.length;
     setTimeout(() => {
-      this.doc.output('dataurlnewwindow');
+      this.doc.save(`${this.title}.pdf`);
     }, timeout);
   }
 
