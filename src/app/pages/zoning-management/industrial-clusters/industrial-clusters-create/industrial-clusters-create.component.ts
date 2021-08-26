@@ -9,6 +9,8 @@ import { IndustrialClustersService } from '../../shared/services/industrial-clus
 import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
 import { formatDate } from '@angular/common';
 import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/industrial-cluster-detail.component';
+import { StageModel } from '../../shared/models/stage.model';
+import { StageService } from '../../shared/services/stage.service';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -21,6 +23,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
     @Input() indCltCode: string;
+    @Input() passStageCode: string;
     @Input() modeView: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationIndCltCre = new EventEmitter<object>();
@@ -34,9 +37,14 @@ export class IndustrialClustersCreateComponent implements OnInit {
     isShowIndCltDet: boolean = false;
     industrialClusterCode: string = "";
     typeIndClt: string = "";
+
+    liststageCodes: StageModel[] = []
+    isDisabledButton: boolean = false
     //#endregion
 
-    constructor(public service: IndustrialClustersService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+    constructor(public service: IndustrialClustersService, public toast: ToastrService, 
+                public activatedRoute: ActivatedRoute, public translate: TranslateService,
+                private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -271,16 +279,26 @@ export class IndustrialClustersCreateComponent implements OnInit {
     open() {
         this.isHidden = false;
         this.initFormGroup();
+        this.getStage()
         if (this.indCltCode !== "") {
             this.isCreatePage = false;
             this.loadData();
         } else {
             this.isCreatePage = true;
+            this.isDisabledButton = true;
+            this.actionFormGroup.patchValue({
+                stageCode: this.passStageCode
+            })
         }
     }
 
     close() {
         this.isHidden = true;
+        // reset value
+        this.indClusterDetail = null
+        this.liststageCodes = []
+        this.isDisabledButton = false;
+        //
         this.onClose.emit();
     }
 
@@ -328,6 +346,24 @@ export class IndustrialClustersCreateComponent implements OnInit {
             this.actionFormGroup.patchValue({
                 isActive: 0,
             });
+        }
+    }
+
+    getStage() {
+        try {
+            this.stageService.getList('name', 'asc', '').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0){
+                    this.liststageCodes = result.data
+                }
+                else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
 }

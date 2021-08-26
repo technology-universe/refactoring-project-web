@@ -30,6 +30,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     @Input() indCltDetId: string;
     @Output() onClose = new EventEmitter<object>();
+    @Input() industrialClusterCode: string;
+    @Input() typeIndClt: string;
+  
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -111,12 +114,15 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         }
                     }
 
+                    if (this.listDetail['district'] != null){
+                        this.getWard(this.listDetail['district']['code'])
+                    }
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
                         code: this.listDetail.code,
                         name: this.listDetail.name,
-                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : null,
-                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : null,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
                         address: this.listDetail.address,
                         area: this.listDetail.area,
                         totalInvestment: this.listDetail.totalInvestment,
@@ -166,6 +172,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             'code': data.industrialClustersDetailType
         }
 
+        let shape: any;
+        if (this.industrialClustersDetailService.location && this.industrialClustersDetailService.location !== null) {
+            shape = {
+                coordinates: [this.industrialClustersDetailService.location[0], this.industrialClustersDetailService.location[1]],
+                type: "Point"
+              }
+        } else shape = null;
+
         const reqObjectData = {
             id: data.id ? data.id : null,
             code: data.code ? data.code : null,
@@ -185,7 +199,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             createdAt: data.createdAt ? data.createdAt : null,
             updatedAt: data.updatedAt ? data.updatedAt : null,
             industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
-            type: data.industrialClustersDetailType ? typeValue : null
+            type: data.industrialClustersDetailType ? typeValue : null,
+            shape: shape
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -317,6 +332,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        console.log(this.typeIndClt)
+        console.log(this.industrialClusterCode)
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -328,6 +345,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.loadNodes()
         //
         if (this.indCltDetId == "" || this.indCltDetId === undefined) {
+            this.actionFormGroup.patchValue({
+                industrialClustersCode: this.industrialClusterCode,
+                industrialClustersDetailType: this.typeIndClt
+            })
             this.isCreatePage = true
         }
         else {
@@ -362,6 +383,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         })
         this.listEconomicCodes = [];
         this.listEconomicNames = [];
+        this.listWardCodes = [];
+        this.listDistrictCodes = []
+        this.listDetail = null
+        this.industrialClustersDetailService.location = null;
         this.onClose.emit();
     }
 

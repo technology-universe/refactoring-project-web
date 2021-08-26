@@ -11,6 +11,7 @@ import { IndustrialClustersModel } from '../shared/models/industrial-clusters.mo
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersCreateComponent } from './industrial-clusters-create/industrial-clusters-create.component';
 import { IndustrialClusterDetailComponent } from './industrial-cluster-detail/industrial-cluster-detail.component';
+import { StageModel } from '../shared/models/stage.model';
 
 @Component({
     selector: 'industrial-clusters',
@@ -50,6 +51,10 @@ export class IndustrialClustersComponent implements OnInit {
     modalType: string;
     indCltCode: string;
     modeView: string;
+
+    liststageCodes: StageModel[] = []
+    stage: string = ''
+    passStageCode: string = ''
     //#endregion
 
     constructor(public toast: ToastrService,
@@ -57,7 +62,7 @@ export class IndustrialClustersComponent implements OnInit {
         private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
-            this.searchKey = data.searchKey ? data.searchKey : this.stageCodeValue;
+            this.searchKey = data.searchKey ? data.searchKey : '';
             this.sortOrder = data.sort ? data.sort : "asc";
             this.sortBy = data.sortBy ? data.sortBy : "code";
         })
@@ -73,6 +78,9 @@ export class IndustrialClustersComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listIndustrialClusters = result.data;
+                    if (this.stage != ''){
+                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -104,7 +112,7 @@ export class IndustrialClustersComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-                    this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+                    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
                 }
@@ -120,7 +128,11 @@ export class IndustrialClustersComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+        this.getStage()
+        //
+        this.stage = this.stageCodeValue
+        //
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     }
 
     close() {
@@ -159,6 +171,8 @@ export class IndustrialClustersComponent implements OnInit {
                 this._industrialClusterCreate.modeView = "view";
                 this._industrialClusterCreate.isHidden = this.indCltCode;
             }
+            this.passStageCode = this.stage
+            this._industrialClusterCreate.passStageCode = this.passStageCode
             this._industrialClusterCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
@@ -167,7 +181,29 @@ export class IndustrialClustersComponent implements OnInit {
 
     closeCreateComponent() {
         this.isShowCreate = false;
-        this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
+
+    getStage() {
+        try {
+            this.stageService.getList('name', 'asc', '').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.liststageCodes = result.data
+                }
+                else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    stageChange() {
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
     //#endregion
 }
