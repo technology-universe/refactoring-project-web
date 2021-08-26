@@ -92,7 +92,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
   }
 
   // edit(id: string) {
@@ -101,8 +101,8 @@ export class IndustrialClusterDetailComponent implements OnInit {
   // }
 
   delete(id: string) {
-    this.title = "zoning-management-ind-cluster-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
+    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -114,7 +114,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode);
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
         } else {
           this.toast.error(result.message);
         }
@@ -158,24 +158,12 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
   //#endregion
 
-  //#region industrial cluster create
-  openCreate() {
-    if (!this.isShowCreate) {
-      this._industrialClusterCreate.open()
-      this.isShowCreate = !this.isShowCreate;
-    }
-    else this._industrialClusterCreate.close();
-  }
-
-  closeCreate() {
-    this.isShowCreate = false;
-    this.searchData(this.sortBy, this.sortOrder, this.industrialClusterCode, this.typeIndClt);
-  }
-  //#endregion
-
   //#region industrial cluster detail create
   openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
     if (!this.isShowIndCltDetailCreate) {
+      this._industrialClusterDetailCreateComponent.industrialClusterCode = this.industrialClusterCode;
+      this._industrialClusterDetailCreateComponent.typeIndClt = this.typeIndClt;
+
       this.indCltDetId = indCltDelId;
       this._industrialClusterDetailCreateComponent.indCltDetId = this.indCltDetId;
       this._industrialClusterDetailCreateComponent.open();
@@ -185,6 +173,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
 
   closeIndustrialClusterDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion

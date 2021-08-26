@@ -24,6 +24,8 @@ import { StageModel } from '../shared/models/stage.model';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
+import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-main',
@@ -66,6 +68,7 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
   addingFeatureDistWard: any;
+  addingFeatureDistWardLoacation: any;
   inputShapeEditor: ShapeModel;
 
   selectedLayerToSearchSpatial: LayerListModel;
@@ -108,7 +111,7 @@ export class MainComponent implements AfterViewInit {
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
-    private stageService: StageService, private industrialClustersService: IndustrialClustersService) {
+    private stageService: StageService, private industrialClustersService: IndustrialClustersService, private industrialClustersDetailService: IndustrialClustersDetailService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
@@ -746,16 +749,30 @@ export class MainComponent implements AfterViewInit {
     this.mapService.initWardBasemapImage();
   }
 
-  
   closePopupWard() {
     this._industrialCluster.unHide();
+  }
+  onSelectLocation() {
+    this.mapService.drawPoint((e) => {
+      this.addingFeatureDistWardLoacation = e;
+      this._popupDataWard.onAddingFeature(this.addingFeatureDistWardLoacation);
+    })
+  }
+
+  onActionDataWard($event) {
+    if ($event.type == "submit") {
+      this.industrialClustersDetailService.location = this.addingFeatureDistWardLoacation;
+      this._industrialCluster.unHide();
+      this._popupDataWard.close();
+      this.mapService.resetDraw();
+    }
   }
   //#endregion
 
   //#region stage
   loadDataStage() {
     try {
-      this.stageService.getList().subscribe(rs => {
+      this.stageService.getList('', '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStage = result.data
@@ -808,7 +825,7 @@ export class MainComponent implements AfterViewInit {
   //#endregion
 
   //#region IndustrialClusters
-  loadDataIndustrialClusters(stage?: StageModel, layer?, ) {
+  loadDataIndustrialClusters(stage?: StageModel, layer?,) {
     try {
       this.industrialClustersService.getList("", "", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -829,7 +846,7 @@ export class MainComponent implements AfterViewInit {
           } else {
             this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
           }
-          
+
           console.log({ listIndustrialCluster: this.listIndustrialCluster });
         } else {
           this.toast.error(result.message);
