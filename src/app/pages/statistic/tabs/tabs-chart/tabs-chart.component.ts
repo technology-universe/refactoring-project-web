@@ -78,6 +78,7 @@ export class TabsChartComponent implements OnInit {
   location = [];
   cri: criteria;
   doc: any;
+  indexSelectTab: number;
   @ViewChild('mychart') mychart: ElementRef;
 
   //chart export pdf
@@ -106,20 +107,20 @@ export class TabsChartComponent implements OnInit {
         // this.time = [];
         this.barChartData = [];
         this.barChartLabels = [];
-
+        this.indexSelectTab = 0;
         if (this.cri != null && this.location != null && this.time != null) {
           console.log(res);
           this.modelCode = 4;
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
-          this.selectItem(this.time[0], 0)
+          this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
         }
         if (this.cri == null && this.location != null && this.time != null) {
           console.log(res);
           this.modelCode = 3;
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
-          this.selectItem(this.time[0], 0)
+          this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
         }
         if (this.cri != null && this.location == null && this.time != null) {
           console.log(res);
@@ -337,6 +338,24 @@ export class TabsChartComponent implements OnInit {
 
   selectItem(item, idx) {
     this.itemClicked = -1;
+    this.indexSelectTab = idx;
+    if (this.modelCode == 3) {
+      this.loadDataChart3(item.code);
+      console.log(item, idx)
+      if (this.itemClicked === idx) { this.itemClicked = -1; }
+      else { this.itemClicked = idx; }
+
+    }
+
+    if (this.modelCode == 4) {
+      this.loadDataChart(item.code);
+      console.log(item, idx)
+      if (this.itemClicked === idx) { this.itemClicked = -1; }
+      else { this.itemClicked = idx; }
+    }
+  }
+  loopGetImg(item, idx) {
+    this.itemClicked = -1;
     if (this.modelCode == 3) {
       this.loadDataChart3(item.code);
       console.log(item, idx)
@@ -368,7 +387,6 @@ export class TabsChartComponent implements OnInit {
           dataTableGenerate.push(value);
         }
         this.dataChartGenerateAll.push(dataTableGenerate);
-        console.log(this.dataChartGenerateAll);
       }
     }
     if (this.typeLocation == 'district') {
@@ -383,7 +401,6 @@ export class TabsChartComponent implements OnInit {
           dataTableGenerate.push(value);
         }
         this.dataChartGenerateAll.push(dataTableGenerate);
-        console.log(this.dataChartGenerateAll);
       }
     }
     if (this.typeLocation == 'ward') {
@@ -398,7 +415,6 @@ export class TabsChartComponent implements OnInit {
           dataTableGenerate.push(value);
         }
         this.dataChartGenerateAll.push(dataTableGenerate);
-        console.log(this.dataChartGenerateAll);
       }
     }
     this.setModel1(this.dataChartGenerateAll)
@@ -437,7 +453,6 @@ export class TabsChartComponent implements OnInit {
 
         this.barChartData.push(value);
       }
-      console.log(this.barChartData);
       this.loadChart();
     }
     if (this.typeLocation == 'ward') {
@@ -449,7 +464,6 @@ export class TabsChartComponent implements OnInit {
 
         this.barChartData.push(value);
       }
-      console.log(this.barChartData);
       this.loadChart();
     }
   }
@@ -493,7 +507,7 @@ export class TabsChartComponent implements OnInit {
         responsive: true,
         animation: {
           duration: 100
-      }
+        }
       },
       data: {
         labels: this.barChartLabels,
@@ -521,7 +535,7 @@ export class TabsChartComponent implements OnInit {
         },
         animation: {
           duration: 100
-      }
+        }
       },
       data: {
         labels: this.barChartLabels,
@@ -561,7 +575,7 @@ export class TabsChartComponent implements OnInit {
         var app = this;
         (function (i) {
           setTimeout(function () {
-            app.selectItem(app.titleStatictis[i], i);
+            app.loopGetImg(app.titleStatictis[i], i);
             let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i].name, 120, { align: 'center' });
             app.doc.setFont('Open-Sans-Regular', 'normal');
             let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
@@ -574,21 +588,27 @@ export class TabsChartComponent implements OnInit {
               // var dataURL = this.myCharts.toBase64Image();
               var canvas = app.exportChart.nativeElement;
               var dataURL = canvas.toDataURL();
-              var img = app.doc.addImage(dataURL, 'png', 20,y, 170, 80);
-            }, 700);
+              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
+            }, 150);
             setTimeout(() => {
-              if (y >= 220) {
+              if (i % 2 != 0 && i != 0 && i < app.titleStatictis.length - 1) {
                 app.doc.addPage();
                 y = 40;
               }
-              else y += 90;
-            }, 710);
+              else y += 100;
+            }, 160);
 
             // y += 90;
-          }, 1000 * i);
+          }, 300 * i);
         })(i);
 
       }
+      // setTimeout(() => {
+
+      // }, 310 * this.titleStatictis.length)
+
+
+
     }
     else {
       var canvas = this.exportChart.nativeElement;
@@ -597,10 +617,15 @@ export class TabsChartComponent implements OnInit {
 
     }
 
-    let timeout = 1000 * this.titleStatictis.length;
+    let timeout = 300 * this.titleStatictis.length;
     setTimeout(() => {
-      this.doc.output('dataurlnewwindow');
+      if (this.titleStatictis.length > 1) {
+        this.selectItem(this.titleStatictis[this.indexSelectTab], this.indexSelectTab);
+        
+      }
+      this.doc.save(`${this.title}.pdf`);
     }, timeout);
+
   }
 
   initExcelForChart() {
@@ -657,7 +682,7 @@ export class TabsChartComponent implements OnInit {
         var app = this;
         (function (i) {
           setTimeout(function () {
-            app.selectItem(app.titleStatictis[i], i);
+            app.loopGetImg(app.titleStatictis[i], i);
             worksheet.addRow([]);
 
             worksheet.getCell(`E${currentCellRows - 2}`).value = app.titleStatictis[i].name;
@@ -683,6 +708,7 @@ export class TabsChartComponent implements OnInit {
         })(i);
 
       }
+
     }
     else {
       let currentCell = `B${currentCellRows - 2}:I${currentCellCols - 2}`;
@@ -703,6 +729,9 @@ export class TabsChartComponent implements OnInit {
     //Generate Excel File with given name
     let timeout = 250 * this.titleStatictis.length;
     setTimeout(() => {
+      if (this.titleStatictis.length > 1) {
+        this.selectItem(this.titleStatictis[this.indexSelectTab], this.indexSelectTab);
+      }
       this.chartWorkbook.xlsx.writeBuffer().then((data) => {
         let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
         fs.saveAs(blob, this.title + '.xlsx');
