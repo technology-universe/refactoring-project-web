@@ -24,7 +24,7 @@ export class TabsCountComponent implements OnInit {
   dataTableParent = [];
   dataTableChild = [];
   allDataTable = [];
-
+  dataStatistic: any;
   location = [];
   cri: criteria;
   objectClass: string;
@@ -56,7 +56,11 @@ export class TabsCountComponent implements OnInit {
 
 
   public ngOnInit() {
-
+    this.reported.statisticOb.subscribe((res: any) => {
+      if (res != '') {
+        this.dataStatistic = res;
+      }
+    })
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
 
@@ -162,7 +166,7 @@ export class TabsCountComponent implements OnInit {
       let time = this.times[0].name;
       if (this.times.length == 1) {
         this.title = this.title + ' ' + this.times[0].name.toLowerCase();
-  
+
       }
       else {
         if (time.includes('Năm')) {
@@ -170,19 +174,19 @@ export class TabsCountComponent implements OnInit {
         }
         if (time.includes('Tháng')) {
           let index = time.indexOf("/");
-          let length = time.length;     
-          let year = time.slice(index+1, length) 
+          let length = time.length;
+          let year = time.slice(index + 1, length)
           this.title = this.title + ' tất cả các tháng năm ' + year;
         }
         if (time.includes('Quý')) {
           let index = time.indexOf("/");
-          let length = time.length;     
-          let year = time.slice(index + 1, length) 
+          let length = time.length;
+          let year = time.slice(index + 1, length)
           this.title = this.title + ' tất cả các quý năm ' + year;
         }
       }
     }
-   
+
   }
   checkDisOrWard(data) {
 
@@ -506,7 +510,16 @@ export class TabsCountComponent implements OnInit {
     this.reported.generatePdf("exportTableCount");
   }
   saveExcel() {
-    this.reported.generateExcel(this.dataTable)
+    try {
+      this.reported.callExcel(this.dataStatistic).subscribe(res => {
+        var file = new File([res], 'excel.xlsx', { type: res.type });
+        const url = window.URL.createObjectURL(file);
+        window.open(url);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+
   }
   RowSelected(e, idx) {
     console.log(e)
