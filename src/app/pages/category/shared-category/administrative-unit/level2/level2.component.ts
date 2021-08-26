@@ -172,7 +172,6 @@ export class Level2Component implements OnInit {
                     }
                     else {
                         createMes = 1
-                        console.log(rs['message'])
                     }
                 })
             }

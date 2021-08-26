@@ -10,6 +10,7 @@ import * as fs from 'file-saver';
 import * as Chart from 'chart.js';
 import { SectorModel } from '@app/pages/category/shared/models/sector.model';
 import { criteria } from '../../shared/sharemodles/models';
+import { Options } from 'selenium-webdriver';
 // import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
@@ -76,6 +77,9 @@ export class TabsChartComponent implements OnInit {
   cri : criteria;
   @ViewChild('mychart') mychart: ElementRef;
 
+  //chart export pdf
+  chartWorkbook: Workbook;
+
   constructor(
     private reported: ReportService,
     private datePipe: DatePipe
@@ -84,14 +88,14 @@ export class TabsChartComponent implements OnInit {
   ngOnInit(): void {
     this.reported.dataTableOb.subscribe((res: any) => {
       if (res != '') {
-        this.title = res.data.title;
+        
         this.cri = res.data.structure.criteria;
         this.location = res.data.structure.districts;
         this.statistic = res.data.statistic;
         this.time = res.data.structure.times;
         this.objectClass = res.data.structure.objClass.name
         this.typeLocation = '';
-        // this.title = '';
+        this.title = '';
         this.titleStatictis = [];
         // this.cri = [];
         // this.location = [];
@@ -106,7 +110,6 @@ export class TabsChartComponent implements OnInit {
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.selectItem(this.time[0], 0)
-
         }
         if (this.cri == null && this.location != null && this.time != null) {
           console.log(res);
@@ -525,96 +528,100 @@ export class TabsChartComponent implements OnInit {
   SavePDF() {
     jsPdfTable.openSanFont();
     const doc = new jsPDF();
-
+    var splitTitle = doc.splitTextToSize(this.title, 120,{align:'center'});
     doc.setFont('Open-Sans-Regular', 'normal');
     doc.setFontSize(20);
-    var text = doc.text(`Hello Thái Dúi
-    xuns
-    đấ 
-    
-    kakaka
-    áđâs {{titleChart}}`, 10, 10);
+    var text = doc.text(splitTitle, 100, 20,{align:'center'} );
 
     var canvas = this.exportChart.nativeElement;
     var dataURL = canvas.toDataURL();
 
-    var img = doc.addImage(dataURL, 'png', 20, 60, 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
+    var img = doc.addImage(dataURL, 'png', 20, 40, 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
     doc.output('dataurlnewwindow');
     // doc.save('chart.pdf')
   }
-  saveExcel() {
+
+  initExcelForChart() {
+    this.chartWorkbook = null;
     //Excel Title, Header, Data
-    var title = 'title sheet';
-    var header = [];
+    var header = this.title;
 
 
     //Create workbook and worksheet
-    let workbook = new Workbook();
-    let worksheet = workbook.addWorksheet('sheet 1');
+    // let workbook = new Workbook();
+    this.chartWorkbook = new Workbook();
+    let worksheet = this.chartWorkbook.addWorksheet('sheet 1');
 
     //Add Row and formatting
-    let titleRow = worksheet.addRow([title]);
-    titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
-    worksheet.addRow([]);
-    worksheet.addRow([]);
-    worksheet.addRow([]);
-    let subTitleRow = worksheet.addRow(['Date : ' + this.datePipe.transform(new Date(), 'medium')])
+    // let titleRow = worksheet.addRow([title]);
+    // titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
 
-    worksheet.mergeCells('A1:D2');
-    worksheet.mergeCells('A7:E20');
-    //Blank Row 
+    worksheet.mergeCells('A1:C1');
+    worksheet.mergeCells('A2:C2');
+    worksheet.mergeCells('D1:J1');
+    worksheet.mergeCells('D2:J2');
+
+    worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
+    worksheet.getCell('A1').font ={  family: 4, size: 12, bold: true };
+    worksheet.getCell('A1').alignment = { horizontal: 'center' };
+    
+    worksheet.getCell('A2').value = 'SỞ CÔNG THƯƠNG';
+    worksheet.getCell('A2').font ={  family: 4, size: 12, bold: true };
+    worksheet.getCell('A2').alignment = { horizontal: 'center' };
+    
+    worksheet.getCell('D1').value = 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM';
+    worksheet.getCell('D1').font ={  family: 4, size: 12, bold: true };
+    worksheet.getCell('D1').alignment = { horizontal: 'center' };
+    
+    worksheet.getCell('D2').value = 'ĐỘC LẬP - TỰ ĐO - HẠNH PHÚC';
+    worksheet.getCell('D2').font ={  family: 4, size: 12, bold: true };
+    worksheet.getCell('D2').alignment = { horizontal:'center'} ;
+
     worksheet.addRow([]);
+    worksheet.getCell('H4').value = 'Bình Dương, ngày : ' + this.datePipe.transform(new Date(), 'short');
+    worksheet.addRow([]);
+
+    worksheet.getCell('F6').value = header;
+    worksheet.getCell('F6').font ={  family: 4, size: 12, bold: true };
+    worksheet.getCell('F6').alignment = { horizontal:'center'} ;
+
+    // worksheet.mergeCells('B8:I20');
+    let currentCellRows = 8
+    let currentCellCols = 20
     //Add Header Row
-    let headerRow = worksheet.addRow(header);
-    worksheet.columns.forEach(function (column, i) {
-      var maxLength = 0;
-      column["eachCell"]({ includeEmpty: true }, function (cell) {
-        var columnLength = cell.value ? cell.value.toString().length : 15;
-        if (columnLength > maxLength) {
-          maxLength = columnLength;
-        }
-      });
-      column.width = maxLength < 10 ? 15 : maxLength;
-    });
-    // Cell Style : Fill and Border
-    headerRow.eachCell((cell, number) => {
-      cell.fill = {
-        type: 'pattern',
-        pattern: 'solid',
-        fgColor: { argb: 'FFFFFF00' },
-        bgColor: { argb: 'FF0000FF' }
-      }
-      cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
-    })
+    
+    for (let i = 0; i < this.titleStatictis.length; i++){
+      let currentCell = `B${currentCellRows}:I${currentCellCols}`;
+      worksheet.mergeCells(currentCell);
 
-    var canvas = this.exportChart.nativeElement;
-    var dataURL = canvas.toDataURL();
-    let logo = workbook.addImage({
-      base64: dataURL,
-      extension: 'png',
-    });
-    worksheet.addImage(logo, 'A7:E20');
+      this.selectItem(this.titleStatictis[i], i);
+      setTimeout(() => {
+        var canvas = this.exportChart.nativeElement;
+        var dataURL = canvas.toDataURL();      
+        let logo = this.chartWorkbook.addImage({
+          base64: dataURL,
+          extension: 'png',
+        });
+        worksheet.addImage(logo, currentCell);
+      }, 300);
 
-
-
-    worksheet.addRow([]);
-    //Footer Row
-    let footerRow = worksheet.addRow(['This is system generated excel sheet.']);
-    footerRow.getCell(1).fill = {
-      type: 'pattern',
-      pattern: 'solid',
-      fgColor: { argb: 'FFCCFFE5' }
-    };
-    footerRow.getCell(1).border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
-    //Merge Cells
-    worksheet.mergeCells(`A${footerRow.number}:F${footerRow.number}`);
-    //Generate Excel File with given name
-    workbook.xlsx.writeBuffer().then((data) => {
-      let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      fs.saveAs(blob, 'sheet.xlsx');
-    })
+      currentCellRows += 14; 
+      currentCellCols += 14; 
+    }
   }
 
+  saveExcel() {
+    this.initExcelForChart();
+    //Generate Excel File with given name
+    let timeout = 300 * this.titleStatictis.length;
+    setTimeout(() => {
+      this.chartWorkbook.xlsx.writeBuffer().then((data) => {
+        let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        fs.saveAs(blob, this.title + '.xlsx');
+      })
+    }, timeout);
+    
+  }
 }
 
 
