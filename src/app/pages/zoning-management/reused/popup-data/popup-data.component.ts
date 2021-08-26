@@ -103,6 +103,9 @@ export class PopupDataComponent implements OnInit {
   sortDic(){
     this._sortDic = [] as LayerFieldsModel[];
     for (let item of this._dic){
+      //test
+      if (item.code === "InfIvmCost") console.log('ok')
+
       if (this._layerSubCode) {
         if (item.objClassCode === this._layerCode && item.objClassSubCode === this._layerSubCode) {
           this._sortDic.push(item);

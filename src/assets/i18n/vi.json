@@ -1257,5 +1257,6 @@
     "sync-config-log-result": "Kết quả",
     "sync-config-log-created-at": "Thời gian tạo",
 	
-	"popup-data-ward-title": "Thông tin tọa độ không gian"
+	"popup-data-ward-title": "Thông tin tọa độ không gian",
+	"popup-data-ward-chose-ward": "Chọn tọa độ"
 }
