@@ -147,6 +147,7 @@ export class MainComponent implements OnInit {
     for (var i = startYear; i <= currentYear; i++) {
       years.push(i);
     }
+    years.sort(function(a, b){return b - a});
     return years;
   }
   openSaveStatisticModal() {
