@@ -242,5 +242,16 @@ export class Basic {
             link.remove();
         }, 100);
     }
+
+    public static formatDate(date: string){
+        const [year, month, day] = date.split('-');
+        return `${day}-${month}-${year}`;
+    }
+
+    public static formatDateTime(dateTime: string){
+        const [date, time] = dateTime.split(' ');
+        const [year, month, day] = date.split('-');
+        return `${time} ${day}-${month}-${year}`;
+    }
 }
 

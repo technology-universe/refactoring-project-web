@@ -43,3 +43,10 @@ export class UpdateFieldNameModel {
     name: string;
     nameEn: string;
 }
+
+export class PopupDataModel {
+    value: any;
+    name: string;
+    seqNumber: number;
+    dataType: string;
+}
