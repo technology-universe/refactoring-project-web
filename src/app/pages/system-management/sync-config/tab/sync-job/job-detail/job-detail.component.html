@@ -7,8 +7,8 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sidebar-menu-system_management_sync-config' | translate}}</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sync-config-job' | translate}}</a></li>
+                <li class="breadcrumb-item"><a class="cursor-disabled">{{'sidebar-menu-system_management_sync-config' | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config/job">{{'sync-config-job' | translate}}</a></li>
                 <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
             </ol>
         </nav>
@@ -48,7 +48,13 @@
                             <span *ngIf="!jobDetail.syncURL" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                         </div>
                     </div>
-                    
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'sync-config-job-api-main' | translate}}:</p>
+                        <div class="col-lg-9 col-md-8">
+                            <span *ngIf="jobDetail.apiMain">{{jobDetail.apiMain}}</span>
+                            <span *ngIf="!jobDetail.apiMain" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                        </div>
+                    </div>
                     <div class="row mt-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold"></p>
                         <div class="col-lg-9 col-md-8" ngbDropdown display="static">

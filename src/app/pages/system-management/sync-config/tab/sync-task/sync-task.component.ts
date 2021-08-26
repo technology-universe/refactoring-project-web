@@ -21,8 +21,8 @@ export class SyncTaskComponent implements OnInit {
     page: number
     pageSize: number = 10;
     searchKey: string = ""
-    sortBy: string = 'name'
-    sortOrder: string = 'asc'
+    sortBy: string = 'statusUpdAt'
+    sortOrder: string = 'desc'
     differ: any
     @ViewChild(ConfirmModalComponent) deleteModal;
 
@@ -35,8 +35,8 @@ export class SyncTaskComponent implements OnInit {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
-            this.sortOrder = data.sort ? data.sort : "asc";
-            this.sortBy = data.sortBy ? data.sortBy : "name";
+            this.sortOrder = data.sort ? data.sort : "desc";
+            this.sortBy = data.sortBy ? data.sortBy : "statusUpdAt";
         })
     }
 

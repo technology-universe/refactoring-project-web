@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -24,12 +24,20 @@ export class VerifyAccountComponent implements OnInit {
   digitSix: string;
   otp: string;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) {
+  redirectUrl: string = "";
+
+  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService, public activatedRoute: ActivatedRoute) {
+    
     if (this.authService.loginData) this.loginData = this.authService.loginData;
     else this.routerService.navigate(['auth']);
+
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.redirectUrl = params.redirectUrl;
+    });
   }
 
   ngOnInit(): void {
+    if (!this.redirectUrl) this.redirectUrl = "data-management";
   }
 
   moveToNext(current, id) {  
@@ -86,7 +94,7 @@ export class VerifyAccountComponent implements OnInit {
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
-          this.routerService.navigate(['user']).then(() => {
+          this.routerService.navigate([this.redirectUrl]).then(() => {
             window.location.reload();
           });
         } 
@@ -102,7 +110,25 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   resendOTP(){
-    console.log("add resend");
+    try {
+      this.authService.login(this.loginData).subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code === 0) {
+          this.toast.success(this.translate.instant('auth_otp-resend-success'));
+        } 
+        else {
+          this.toast.error(this.translate.instant('auth_otp-resend-fail'));
+          this.routerService.navigate(['auth']);
+        }
+      }, (error) => {
+        this.toast.error(this.translate.instant('auth_otp-resend-fail'));
+        this.routerService.navigate(['auth']);
+        console.error(error)
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant('auth_otp-resend-fail'));
+      this.routerService.navigate(['auth']);
+    }
   }
 
   onPaste($event: ClipboardEvent) {

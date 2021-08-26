@@ -1,0 +1,111 @@
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
+import { LayerListService } from '../../shared/services/layerlist.service';
+import { LayerListModel } from '@shared/models/layerlist.model';
+import { Basic } from '@core/lib/basic';
+import { ToastrService } from 'ngx-toastr';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { environment } from '@env/environment';
+import { Constant } from '@core/constant/api-main/Constant';
+
+@Component({
+  selector: 'editor-widget',
+  templateUrl: './editor-widget.component.html',
+  styleUrls: ['./editor-widget.component.scss']
+})
+export class EditorWidgetComponent implements OnInit {
+/******************************
+   **Component hiển thị đồng bộ**
+   **giao diện của layerlist*****
+   ******************************/ 
+   @Output() onSelectLayer = new EventEmitter<object>();
+   @Output() onClose = new EventEmitter<object>();
+   @Output() onAction = new EventEmitter<object>();
+
+   scrollbarConfig: PerfectScrollbarConfigInterface = {};
+   isHiddenEditorWidget: boolean = true;
+
+   selectboxTitle: string = "search-widget-selectbox_title";
+   listLayers: LayerListModel[] = [];
+
+   selectedLayer: LayerListModel;
+   selectedLayerFields: any;
+
+   isAddingFeature: boolean = false;
+   addingData: any;
+
+   apiUrl = environment.MAIN_API_URL;
+
+   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
+    private toast:ToastrService) { 
+   }
+ 
+   ngOnInit(): void {
+     this.loadData();
+   }
+ 
+   loadData(){
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+ 
+   open(){
+     this.isHiddenEditorWidget = false;
+   }
+ 
+   close(){
+     this.isHiddenEditorWidget = true;
+     this.onClose.emit();
+   }
+
+   onSelectLayerForEditor($event){
+    console.log($event)
+    this.selectedLayer = $event.data as LayerListModel;
+    this.onSelectLayer.emit(this.selectedLayer);
+    this.pubSubService.onSelectLayerPub(this.selectedLayer);
+  }
+
+  onAddingFeature(data){
+    this.isAddingFeature = true;
+    this.addingData = data;
+  }
+
+  submitAdd(){
+    this.onAction.emit({
+      type: "submit"
+    })
+  }
+
+  refreshAdd(){
+    this.isAddingFeature = false;
+    this.addingData = null;
+
+    this.onAction.emit({
+      type: "refresh"
+    })
+  }
+
+  cancelAdd(){
+    this.isAddingFeature = false;
+    this.addingData = null;
+    this.loadData();
+    this.selectedLayer = null;
+    this.onAction.emit({
+      type: "cancel"
+    })
+  }
+}

@@ -1,6 +1,9 @@
 .location{
     position: absolute;
-    top: 10px;
-    right: 0px;
+    top: 1rem;
+    right: 1rem;
 
+}
+.dropdown .dropdown-menu{
+    margin-top: 0 !important;
 }

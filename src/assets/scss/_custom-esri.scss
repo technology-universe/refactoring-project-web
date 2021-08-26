@@ -1,4 +1,6 @@
 /* IT2 Custom Esri Styles */
+.esri-view .esri-view-surface--inset-outline:focus::after {  outline: none !important;}
+
 .esri-attribution__sources {
   display: none;
 }
@@ -41,4 +43,11 @@
   white-space: nowrap;
   padding: 0 7px;
   font-weight: 400!important;
+}
+
+.esri-basemap-toggle__container, .esri-basemap-toggle__image {
+  width: 50px!important;
+  height: 50px!important;
+  border-radius: 10px!important;
+  border: 1.5px #eee solid;
 }

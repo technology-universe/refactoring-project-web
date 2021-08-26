@@ -8,12 +8,16 @@ import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.co
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
 import { PopupEditorComponent } from '@reused/popup-editor/popup-editor.component';
 import { Basic } from '@core/lib/basic';
-import { SelectedLayers } from '../shared/models/map.model';
+import { SelectedLayersModal, ListFeatureLayersModal } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
+import { EditorWidgetConfig } from '../shared/configs/editor-widget.config';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
+import { AuthService } from '@core/services/auth/auth.service';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { UserPermisisonModel} from '@shared/models/user-permission.model';
 
 @Component({
   selector: 'app-main',
@@ -28,47 +32,81 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(LayerListComponent) _layerlist;
   @ViewChild(SearchWidgetComponent) _searchWidget;
   @ViewChild(EditorWidgetComponent) _editorWidget;
-  @ViewChild(PopupEditorComponent) _popupCreate;
+  @ViewChild(PopupEditorComponent) _popupEditor;
   @Input() data: any;
 
+  //permission
+  _isAdmin: boolean = false;
+  _currentRole: string = "";
+  _userPermission: UserPermisisonModel[] = [];
+  //main
   _map: any;
   _view: any;
   _layerId: string;
   _data: any = [];
   _layerUrl: string = "";
   _crs_BDG: any;
-  _basemapImage: any;
+  _districtBasemapImage: any;
+  _wardBasemapImage: any;
+  _nextBasemap: string = "streets";
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
 
-  selectedFeatureLayer: SelectedLayers[] = [];
-  selectedLayersObjClass: LayerEditorModel[] = [];
+  listLayers: LayerListModel[] = [];
+  listFeatureLayers: ListFeatureLayersModal[] = [];
+  /**to query spatial get click data*/
+  listVisibleLayers: SelectedLayersModal[] = [];
+  mapImageLayers: any;
+  /**to call API get click data*/
+  listVisibleObjClasses: LayerEditorModel[] = []; 
+  /**to gen SubLayers and show/hide MapImageLayer*/
+  listMapServerId: number[] = []; 
+  
   clickData: object = {};
   clickLayerName: string = "";
 
   selectedLayerToEditor: LayerListModel;
-  selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
+  addingFeatureDistWard: any;
+
+  selectedLayerToUpdate: LayerEditorModel;
+
+  selectedLayerToSearchSpatial: LayerListModel;
+  selectedFeatureLayerToSearchSpatial: FeatureLayer;
+  searchSpatialResultData: any;
 
   constructor(readonly mapService: MapService, public layerListService:LayerListService, public pubSubService: PubSubService, 
-    private toast:ToastrService, private translate: TranslateService) {
+    private toast:ToastrService, private translate: TranslateService, private authService: AuthService, private userPermService: UserPermissionService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
-  }
-
-  ngOnInit(): void {
+    //check permission
+    this._isAdmin = this.authService.isAdmin();
+    this._currentRole = this.authService.getCurrentRole();
+    if (!this._isAdmin) {
+      this.userPermService.getCurrentPermission(e => {
+        this._userPermission =  e as UserPermisisonModel[];
+      })
+    }
   }
 
   ngAfterViewInit(): void {
     this.initMap();
-    this.mapService.onClick((e) => {
-      if (e) {
-        this.getClickData(e);
+    this.addAllLayersToMap();
+    this._view.on("click", function(event){ 
+      let currentZoom = this._view.zoom as Number;
+      if (currentZoom >= 12){
+        this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
+          if (e) {
+            this.highlightFeatureAndShowPopup(e);
+          } else {
+            this._popup.close();
+          }
+        })
       } else {
         this._popup.close();
       }
-    })
+    }.bind(this))
   }
 
   ngOnDestroy(): void {
@@ -79,24 +117,55 @@ export class MainComponent implements AfterViewInit {
   //#region Main Func
   initMap() {
     this.mapService.initDefaultMap(this.mapElementRef, {
-      showZoom: false
+      showZoom: false, 
+      showBasemapToggle: false
     });
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    this._basemapImage = this.mapService.initBasemapImage();
+    this._wardBasemapImage = this.mapService.initWardBasemapImage();
+    this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+  }
+
+  addAllLayersToMap(){
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+          for (let item of this.listLayers){
+            if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+              let layer = this.mapService.initFeatureLayer(item.layerUrl);    
+              layer.visible = false;
+              this.listFeatureLayers.push({
+                data: item,
+                layer: layer
+              });
+              this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
+            }
+          }
+          this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   getClickData(e){
     try {
-      this.mapService.getDataOnMapClick(e.Id, this.selectedLayersObjClass).subscribe(rs => {
+      this.mapService.getDataOnMapClick(e.Id, this.listVisibleObjClasses).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
           if (data.data) {
             this.clickData = data.data;
             this.clickLayerName = data.objClass.name;
-            this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
+            this.openPopupData(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
           }
         } else {
           this.toast.error(result.message);
@@ -130,13 +199,90 @@ export class MainComponent implements AfterViewInit {
 
   refreshFeatureLayer(code: string, subCode: string) {
     let featureLayer;
-    for (let fl of this.selectedFeatureLayer) {
+    for (let fl of this.listVisibleLayers) {
       if (!subCode && fl.code === code) featureLayer = fl.layer;
       if (subCode && fl.code === code && fl.subCode === subCode) featureLayer = fl.layer;
     }
     if (featureLayer) featureLayer.refresh();
   }
 
+  removeObj(array: LayerEditorModel[], obj: LayerListModel) {
+    if (obj.subCode) {
+      return array.filter(item => (item.code != obj.code && item.subCode != obj.subCode));
+    } else {
+      return array.filter(item => item.code != obj.code);
+    }
+  }
+
+  returnFeatureLayer(layerId: string){
+    for (let item of this.listVisibleLayers){
+      if (item.id === layerId) return item.layer; 
+    }
+  }
+
+  returnMapServerId(layerUrl: string): number{
+    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
+    return parseInt(idStr)
+  }
+
+  setVisibleImageLayer(id:number, visible: boolean){
+    const sublayer = this.mapImageLayers.findSublayerById(id);
+    sublayer.visible = visible;
+  }
+
+  zoomToSublayerBound(layerUrl: string){
+    let id = this.returnMapServerId(layerUrl);
+    const sublayer = this.mapImageLayers.findSublayerById(id);
+    let query = sublayer.createQuery();          
+    query.where = "1=1";
+    query.outSpatialReference = this._view.spatialReference;
+    sublayer.queryFeatures(query).then(function(response){   
+      this._view.goTo(response.features).then(() => {
+        let zoom = this._view.zoom;
+        if (zoom < 13) this._view.zoom = 13
+      });       
+    }.bind(this));
+  }
+  //#endregion
+
+  //#region Click Infor
+  highlightFeatureAndShowPopup(evt: any){
+    let featureId = evt.featureId;
+    let layerInfor = evt.layer as LayerListModel;
+    let geom = evt.geometry;
+    this.mapService.highlightFeature(geom);
+    this.getFeatureDataOfLayer(featureId, layerInfor)
+  }
+
+  getFeatureDataOfLayer(featureId: string, layer: LayerListModel){
+    try {
+      this.mapService.getFeatureOfLayerById(featureId, layer.code, layer.subCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ClickResultModel;
+          if (data) {
+            this.clickData = data;
+            this.clickLayerName = layer.name;
+            this.openPopupData(this.clickLayerName, layer.code, layer.subCode, this.clickData)
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  //#endregion
+
+  //#region Toggle Basemap
+  toogleBasemap(type){
+    this._nextBasemap = type;
+    if (this._nextBasemap === 'streets') this._map.basemap = 'topo-vector';
+    else this._map.basemap = 'satellite';
+  }
   //#endregion
   
   //#region Layerlist
@@ -159,77 +305,58 @@ export class MainComponent implements AfterViewInit {
     if (type == "single") {
       let data = $event.data[0];
       if (isVisible){
-        this.setVisibleLayer(data);
+        this.visibleLayer(data);
       } else {
-        this.removeVisibleLayer(data)
+        this.invisibleLayer(data)
       }
     } else if (type == "all"){
       let data = $event.data;
-      this.removeAllVisibleLayer();
+      console.log(data)
+      this.invisibleAllLayers();
       if (isVisible){
         for (let item of data){
-          this.setVisibleLayer(item);
+          if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+            this.visibleLayer(item);
+          }
         }
       }
     }
   }
 
-  setVisibleLayer(data: LayerListModel){
-    let layer = this.mapService.initFeatureLayer(data.layerUrl);    
-    if (!this.checkLayerVisible(data)){
-      this._map.add(layer);
-      this.selectedFeatureLayer.push({
-        layer: layer,
-        id: data.id,
-        code: data.code,
-        subCode: data.subCode
-      })
-      this.selectedLayersObjClass.push({
-        code: data.code,
-        subCode:data.subCode,
-        name: data.name
-      });
-    }
-  }
-
-  removeVisibleLayer(data: LayerListModel){
+  visibleLayer(data: LayerListModel){
     let layer;
-    for (let item of this.selectedFeatureLayer) {
-      if (item.id === data.id) layer = item.layer;
+    for (let item of this.listFeatureLayers){
+      if (item.data.id === data.id) layer = item.layer;
     }
-    if (layer) this._map.remove(layer);
-    this.selectedFeatureLayer = Basic.removeObj(this.selectedFeatureLayer, data);
-    this.selectedLayersObjClass = this.removeObj(this.selectedLayersObjClass, data)
+
+    this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), true);
+
+    this.listVisibleLayers.push({
+      layer: layer,
+      id: data.id,
+      code: data.code,
+      subCode: data.subCode,
+      name: data.name,
+      mapImageId: this.returnMapServerId(data.layerUrl)
+    })
+
+    this.listVisibleObjClasses.push({
+      code: data.code,
+      subCode:data.subCode,
+      name: data.name
+    });
   }
 
-  removeAllVisibleLayer(){
-    for (let item of this.selectedFeatureLayer) {
-      this._map.remove(item.layer);
-    }
-    this.selectedFeatureLayer = [];
-    this.selectedLayersObjClass = [];
+  invisibleLayer(data: LayerListModel){
+    this.listVisibleLayers = Basic.removeObj(this.listVisibleLayers, data);
+    this.listVisibleObjClasses = this.removeObj(this.listVisibleObjClasses, data);
+    this.setVisibleImageLayer(this.returnMapServerId(data.layerUrl), false);
   }
 
-  checkLayerVisible(data){
-    let isVisible = false;
-    for (let item of this.selectedFeatureLayer) {
-      if (item.id === data.id) isVisible = true;
-    }
-    return isVisible;
-  }
-
-  removeObj(array: LayerEditorModel[], obj: LayerListModel) {
-    if (obj.subCode) {
-      return array.filter(item => (item.code != obj.code && item.subCode != obj.subCode));
-    } else {
-      return array.filter(item => item.code != obj.code);
-    }
-  }
-
-  returnFeatureLayer(layerId: string){
-    for (let item of this.selectedFeatureLayer){
-      if (item.id === layerId) return item.layer; 
-    }
+  invisibleAllLayers(){
+    this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
+    this.listVisibleLayers = [];
+    this.listVisibleObjClasses = [];
   }
   //#endregion
 
@@ -247,13 +374,28 @@ export class MainComponent implements AfterViewInit {
     this.isShowSearchWidget = false;
   }
 
+  querySpatial($event){
+    let geometry = $event.geometry;
+    this.selectedLayerToSearchSpatial = $event.layerData;
+    this.selectedFeatureLayerToSearchSpatial = this.returnFeatureLayer(this.selectedLayerToSearchSpatial.id);
+    this.mapService.spatialQueryFeaturelayer(this.selectedFeatureLayerToSearchSpatial, geometry,  this.selectedLayerToSearchSpatial.shapeType, (rs) => {
+      //return data after call api get search spatial data
+      this._searchWidget.onSpatialQueryResults(rs);
+    })
+  }
+
   zoomToFeature($event){
-    let shape = $event.shape as ShapeModel;
-    if (shape.type === "Point"){
-      this.mapService.zoomToPoint(shape, 17);
-    } else if (shape.type === "Polygon") {
-      this.mapService.zoomToPolygon(shape, 15);
+    if ($event.shape) {
+      let shape = $event.shape.value as ShapeModel;
+      if (shape.type === "Point"){
+        this.mapService.zoomToPoint(shape, 17);
+      } else if (shape.type === "Polygon") {
+        this.mapService.zoomToPolygon(shape, 15);
+      }
+    } else {
+      this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
+    
   }
   //#endregion
 
@@ -268,37 +410,58 @@ export class MainComponent implements AfterViewInit {
   }
 
   onSelectLayerEditor($event){
-    this.selectedLayerToEditor = $event;
-    this.toggleLayer({
-      type: "single",
-      checked: true,
-      data: [this.selectedLayerToEditor]
-    })
-    this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
-    let shapeType = this.selectedLayerToEditor.shapeType;
-    if (shapeType == "Point"){
-      this.mapService.drawPoint((e)=> {
-        this.addingFeatureData = e;
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
-      })
-    } 
-    if (shapeType == "Polygon"){
-      this.mapService.drawPolygon((e)=> {
-        this.addingFeatureData = [e];
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
-      })
+    this.selectedLayerToEditor = $event.data;
+    let mode = $event.mode;
+    if (mode == EditorWidgetConfig.mode.handmade) {
+      let shapeType = this.selectedLayerToEditor.shapeType;
+      if (shapeType == "Point"){
+        this.mapService.drawPoint((coord, geometry)=> {
+          this.addingFeatureData = coord;
+          this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+            this.addingFeatureDistWard = e;
+            let result = {
+              distWard: this.addingFeatureDistWard,
+              coord: this.addingFeatureData
+            }
+            this._editorWidget.onAddingFeature(result);
+          })
+        })
+      } 
+      if (shapeType == "Polygon"){
+        this.mapService.drawPolygon("click", (coord, geometry)=> {
+          this.addingFeatureData = [coord];
+          this.addingFeatureDistWard = {
+            district: {
+              name: "",
+              code: "",
+              type: ""
+            },
+            ward: {
+              name: "",
+              code: ""
+            }
+          }
+          let result = {
+            distWard: this.addingFeatureDistWard,
+            coord: this.addingFeatureData
+          }
+          this._editorWidget.onAddingFeature(result);
+        })
+      }
     }
   }
 
   onActionEditor($event){
     if ($event.type == "submit") {
       this.addingFeatureData = $event.data;
-      //this.addFeature();
-      this.openPopupCreate(this.selectedLayerToEditor);
+      this.openPopupCreateFeature(this.selectedLayerToEditor);
     }
     if ($event.type == "refresh") {
       this.mapService.resetDraw();
-      this.onSelectLayerEditor(this.selectedLayerToEditor);
+      this.onSelectLayerEditor({
+        mode: EditorWidgetConfig.mode.handmade,
+        data: this.selectedLayerToEditor
+      });
     }
     if ($event.type == "cancel") {
       this.mapService.resetDraw();
@@ -309,76 +472,170 @@ export class MainComponent implements AfterViewInit {
     this.isShowEditorWidget = false;
   }
 
+  //#endregion
+
+  //#region Popup Editor
+  openPopupCreateFeature(layer: LayerListModel){
+    let layerEditor = {
+      name: layer.name,
+      code: layer.code,
+      subCode: layer.subCode
+    } as LayerEditorModel;
+    this._popupEditor.open(layerEditor);
+  }
+  
+  openPopupUpdateFeature($event){
+    this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
+    let data = $event.data;
+    this._popupEditor.open(this.selectedLayerToUpdate, data);
+  }
+
+  onSubmitPopupCreate($event){
+    this.addFeature($event);
+  }
+
+  onSavePopupUpdate($event){
+    this.updateFeature(this.selectedLayerToUpdate.code, this.selectedLayerToUpdate.subCode, $event.id, $event.data)
+  }
+
   addFeature(data: object){
-    this.mapService.resetDraw();
-    let obj = {};
+    let obj = this.dataProcessingForActionObj(data);
+    //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
       coordinates: this.addingFeatureData
     }
-    for (const [key, value] of Object.entries(data)) {
-      obj[key] = value.value;
+    //create dist/ward
+    if (this.selectedLayerToEditor.shapeType === "Point"){
+      obj['district'] = {
+        code: this.addingFeatureDistWard.district.code,
+      }
+      obj['ward'] = {
+        code: this.addingFeatureDistWard.ward.code,
+      }
     }
+
     try {
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
-          // reload featurelayer
-          this.selectedFeatureLayerToEditor.refresh();
-          // remove draw obj
-          this._popupCreate.close();
-          this.mapService.removeDrawObj();
           // publish add success to Editor Widget
           this.publishAddingSuccess(); 
         } else {
           this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(this.translate.instant("global_system_error"));
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(this.translate.instant("global_system_error"));
     }
   }
 
+  updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
+    let obj = this.dataProcessingForActionObj(data) as any;
+    try {
+      this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
+        
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.mapService.removeDragGraphic();
+          this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
+          //refresh popup and load layer
+          if (obj.shape){
+            this.mapImageLayers.refresh();
+            setTimeout(() => { 
+              this.mapService.promiseZoomToPoint(obj.shape, this._view.zoom, (e) => {
+                this.getClickData({Id: featureId});
+              });   
+            }, 1000)
+          } else {
+            this.mapImageLayers.refresh();
+            this.getClickData({Id: featureId})
+          }
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(this.translate.instant("global_system_error"));
+      })
+    } catch (error) {
+      this.toast.error(this.translate.instant("global_system_error"));
+    }
+  }
+
+  dataProcessingForActionObj(data){
+    let obj = {}
+    for (const [key, value] of Object.entries(data)) {
+      let _value = value as any
+      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = {
+            code: _value.value
+          }
+        } else {
+          obj[key] = null
+        }
+      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
+        if (_value.value) {
+          let stringArr = _value.value as string[];
+          let arr = [];
+          for (let i of stringArr) {
+            arr.push({
+              code: i
+            })
+          }
+          obj[key] = arr;
+        } else {
+          obj[key] = null
+        }
+      } else {
+        obj[key] = _value.value;
+      }
+      //edit coordinates/district/ward
+      if (key === "district"|| key === "shape") {
+        obj["district"] = {
+          code: _value.code
+        };
+      }
+      if ( key === "ward") {
+        obj["ward"] = {
+          code: _value.code
+        };
+      }
+      if ( key === "shape") {
+        obj["shape"] = _value;
+      }
+    }
+
+    return obj;
+  }
+
   publishAddingSuccess(){
+    // reload layer
+    this.mapImageLayers.refresh();
+    // remove draw obj
+    this._popupEditor.close();
+    this.mapService.resetDraw();
+    //publish to editor widget
     this._editorWidget.onAddingSuccess();
   }
   //#endregion
 
-  //#region Popup Create
-  openPopupCreate(layer: LayerListModel){
-    let layerEditor = {
-      name: layer.name,
-      code: layer.code,
-      subCode: layer.subCode
-    } as LayerEditorModel;
-    this._popupCreate.open(layerEditor);
-  }
-
-  closePopupCreate($event){
-
-  }
-
-  onSubmitPopupCreate($event){
-    this.addFeature($event);
-  }
-  //#endregion
-
   //#region Popup Data
+  openPopupData(layerName: string, layerCode:string, layerSubCode: string, data: any){
+    this._popup.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditor.close();
+  }
+
   closePopupData(){
     this.mapService.removeHighlightFeature();
   }
 
   deleteFeature($event){
-    this.refreshFeatureLayer($event.code, $event.subCode)
-  }
-
-  openPopupUpdateFeature($event){
-    let layer = $event.layer as LayerEditorModel;
-    let data = $event.data
-    this._popupCreate.open(layer, data);
+    // reload layer
+    this.mapImageLayers.refresh();
   }
   //#endregion
 }

@@ -3,7 +3,7 @@ import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ClickResultModel } from '@shared/models/layerlist.model';
-import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
+import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
@@ -16,7 +16,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 export class MapComponent implements AfterViewInit {
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
-  @ViewChild(PopupDataComponent) _popup;
+  @ViewChild(PopupComponent) _popup;
   @Input() data: any;
 
   _map: any;
@@ -48,7 +48,7 @@ export class MapComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    //this._basemapImage = this.mapService.initBasemapImage();
+    //this._basemapImage = this.mapService.initDistrictBasemapImage();
 
     this.mapService.onClick((e) => {
       if (e) {
@@ -92,7 +92,18 @@ export class MapComponent implements AfterViewInit {
     if (this._layerData.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
       this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
       this._map.add(this.selectedFeatureLayer);
-      // this.mapService.zoomToLayerExtent(this.selectedFeatureLayer)
+      //zoom to layer
+      let query = this.selectedFeatureLayer.createQuery();          
+      query.where = "1=1";
+      query.outSpatialReference = this._view.spatialReference;
+      this.selectedFeatureLayer.queryFeatures(query).then(function(response){   
+        this._view.goTo(response.features, {
+          zoom: 13
+        }).then(() => {
+          let zoom = this._view.zoom;
+          if (zoom < 13) this._view.zoom = 13
+        });       
+      }.bind(this));
     }
     
   }

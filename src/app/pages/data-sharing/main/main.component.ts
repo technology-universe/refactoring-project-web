@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { MapComponent } from '../map/map.component';
+import { UpdateNameComponent } from '../update-name/update-name.component';
 
 @Component({
   selector: 'app-main',
@@ -15,6 +16,7 @@ import { MapComponent } from '../map/map.component';
 })
 export class MainComponent implements OnInit {
   @ViewChild(MapComponent) _map;
+  @ViewChild(UpdateNameComponent) _updateFieldNameModal;
   //url
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -31,6 +33,7 @@ export class MainComponent implements OnInit {
   selectedLayer: LayerListModel;
   selectedLayerId: string = "";
   layerAttributes: LayerFieldsModel[] = [];
+  numberOfSharingAttrs: number = 0;
 
   constructor(public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
@@ -107,7 +110,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.selectedLayer = result.data as LayerListModel;
           this.publishData(this.selectedLayer);
-          this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+          this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
         } else {
           this.toast.error(result.message);
         }
@@ -125,7 +128,7 @@ export class MainComponent implements OnInit {
     this.selectedLayerId = layer.id;
     this.la_page = 1;
     this.changeUrl();
-    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
   }
 
   ll_search($event){
@@ -137,17 +140,23 @@ export class MainComponent implements OnInit {
 
   ll_changePage($event) {
     this.ll_page = $event as number;
+    this.changeUrl();
   }
 
   //#endregion
 
   //#region  layer attributes - la
-  la_getList(layerCode: string, layerSubCode: string) {
+  la_getList(layerCode: string, layerSubCode: string, searchKey: string) {
     try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+      this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerAttributes = result.data as LayerFieldsModel[];
+          let sharingArr = [];
+          this.layerAttributes.map(e => {
+            if (e.allowShare == 1) sharingArr.push(e);
+          })
+          this.numberOfSharingAttrs = sharingArr.length;
         } else {
           this.toast.error(result.message);
         }
@@ -162,6 +171,7 @@ export class MainComponent implements OnInit {
   la_search($event){
     this.la_searchKey = $event.search_string;
     this.la_page = 1;
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
   }
 
   la_onCheck(fields: LayerFieldsModel, isCheck: boolean){
@@ -198,11 +208,11 @@ export class MainComponent implements OnInit {
           if (!isAll) {
             if (isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_field_success"));
             if (!isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_field_success"));
-            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
           } else {
             if (isLast && isCheck) this.toast.success(this.translate.instant("data_sharing-sharing_all_fields_success"));
             if (isLast && !isCheck) this.toast.success(this.translate.instant("data_sharing-disabled_sharing_all_fields_success"));
-            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode);
+            this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
           }
         } else {
           this.toast.error(result.message);
@@ -213,6 +223,14 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  openUpdateFieldName(id: string){
+    this._updateFieldNameModal.open(id);
+  }
+
+  onUpdateFieldNameSuccess(){
+    this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
   }
   //#endregion
 }

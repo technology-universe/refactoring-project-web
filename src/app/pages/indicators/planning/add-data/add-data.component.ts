@@ -1,0 +1,255 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { PlanModel } from '../../shared/models/plan.model';
+import { PlanService } from '../../shared/services/plan.service';
+import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
+
+import { TimeModel } from '../../shared/models/time.model';
+import { TimeService } from '../../shared/services/time.service';
+import { ValueTargetModel } from '../../shared/models/value-target.model';
+import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
+import { ValueTargetService } from '../../shared/services/value-target.service';
+
+
+@Component({
+    selector: 'app-create',
+    templateUrl: './add-data.component.html',
+    styleUrls: ['./add-data.component.scss']
+})
+export class AddDataComponent implements OnInit {
+
+    planId: string;
+    timeId: string;
+
+    isCreatePage: boolean;
+    actionFormGroup: FormGroup;
+    planDetail: PlanModel;
+
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    treeService: TreeService;
+
+    times: TimeModel[] = [];
+
+    module: string;
+
+    valueTargetListTargets: ValueTargetListTargetModel[]
+
+
+    constructor(public planService: PlanService, public toast: ToastrService
+        , private valueTargetService: ValueTargetService
+        , private routerService: Router
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , public timeService: TimeService) {
+        this.activatedRoute.params.subscribe(params => {
+            this.planId = params.id;
+        })
+        this.activatedRoute.queryParams.subscribe(params => {
+            this.timeId = params['TimeId'];
+            this.module = params['Module'];
+        });
+
+        if (this.timeId) { this.isCreatePage = false; } else { this.isCreatePage = true; }
+
+        this.treeService = new TreeService();
+        this.treeService.expandAll = true;
+    }
+
+    async ngOnInit(): Promise<void> {
+        if (this.isCreatePage) {
+            this.actionFormGroup = new FormGroup({
+                id: new FormControl(''),
+                name: new FormControl({ value: '', disabled: true }, [Validators.required]),
+                timeId: new FormControl('', [Validators.required])
+            });
+        }
+        else {
+            this.actionFormGroup = new FormGroup({
+                id: new FormControl(''),
+                name: new FormControl({ value: '', disabled: true }, [Validators.required]),
+                timeId: new FormControl({ value: '', disabled: true }, [Validators.required])
+            });
+        }
+
+        await this.loadTime();
+        await this.loadData();
+        this.loadNodes();
+    }
+
+    createFormGroup() {
+        for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+            const node = this.valueTargetListTargets[i];
+
+            this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
+            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
+            this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
+            this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
+            this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(node.compare3));
+        }
+    }
+
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
+
+    get name() {
+        return this.actionFormGroup.get('name');
+    }
+
+    /*     get timeId() {
+            return this.actionFormGroup.get('timeId');
+        } */
+
+    get actionFormGroupComtrol() {
+        return this.actionFormGroup.controls;
+    }
+
+    async loadData() {
+        try {
+            const result = <ApiReturnModel>await this.planService.getDetail(this.planId).toPromise();
+            if (result.code == 0) {
+                this.planDetail = result.data;
+                this.actionFormGroup.setValue({
+                    "id": this.planDetail.id,
+                    "name": this.planDetail.name,
+                    "timeId": this.isCreatePage ? this.times[0].id : this.timeId
+                });
+                this.planDetail = result.data;
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    async loadTime() {
+        try {
+            const result = <ApiReturnModel>await this.timeService.getList().toPromise();
+            if (result.code == 0) {
+                this.times = result.data;
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+
+    // DropDown Tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            key: jsonNode.id,
+            label: jsonNode.name,
+
+            leaf: jsonNode.childCount == 0,
+            data: {
+                id: jsonNode.id,
+                name: jsonNode.name,
+                description: jsonNode.description,
+                unitName: jsonNode.unitName,
+
+                amount: jsonNode.amount,
+                value: jsonNode.value,
+                compare1: jsonNode.compare1,
+                compare2: jsonNode.compare2,
+                compare3: jsonNode.compare3
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes() {
+        this.loading = true;
+        try {
+            this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.valueTargetListTargets = result.data;
+                    this.createFormGroup();
+
+                    for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+                        const valueTargetListTarget = this.valueTargetListTargets[i];
+                        let treeNode = this.json2TreeNode(valueTargetListTarget);
+                        let treeNodeItem = new TreeNodeItem(valueTargetListTarget.id, valueTargetListTarget.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
+
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    back() {
+        this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+    }
+
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as PlanModel;
+
+        if (this.timeId) {
+            // Xóa ValueTarget cữ
+            this.valueTargetListTargets.forEach(vt => {
+                this.valueTargetService.delete(vt.valueTargetId).subscribe();
+            })
+        }
+
+        this.valueTargetListTargets.forEach(valueTarget => {
+            let amount = form["valueTarget-amount-" + valueTarget.id];
+            let value = form["valueTarget-value-" + valueTarget.id];
+            let compare1 = form["valueTarget-compare1-" + valueTarget.id];
+            let compare2 = form["valueTarget-compare2-" + valueTarget.id];
+            let compare3 = form["valueTarget-compare3-" + valueTarget.id];
+
+            if (amount || value || compare1 || compare2 || compare3) {
+                const reqObjectData = {
+                    "planId": this.planDetail.id,
+                    "targetId": valueTarget.id,
+                    "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
+
+                    "amount": amount,
+                    "value": value,
+                    "compare1": compare1,
+                    "compare2": compare2,
+                    "compare3": compare3,
+                }
+
+                this.valueTargetService.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+                        this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            }
+
+        });
+
+    }
+
+
+}

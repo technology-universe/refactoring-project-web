@@ -28,13 +28,13 @@ export class UpdateInforComponent implements OnInit {
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
       this.actionFormGroup = new FormGroup({
-        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
-        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TrimValidator, Validator.TextValidator]),
+        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TrimValidator, Validator.TextValidator]),
         email: new FormControl('', [Validators.required, Validator.EmailValidator]),
         phone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
         secondPhone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
         avatarUrl: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.AvatarUrlValidator]),
-        address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TextValidator]),
+        address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TrimValidator, Validator.TextValidator]),
         birthday: new FormControl('', [Validators.required]),
         gender: new FormControl('', [Validators.required]),
       });

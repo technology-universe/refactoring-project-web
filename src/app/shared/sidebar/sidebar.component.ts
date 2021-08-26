@@ -165,16 +165,16 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: []
       }, {
-        name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
-        routerLink: "/data-management",
-        icon: "mdi-layers-outline",
+        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+        routerLink: "/major-handling",
+        icon: "mdi-checkbox-multiple-marked-outline",
         isExpand: false,
         isAdmin: false,
         child: []
       }, {
-        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
-        icon: "mdi-checkbox-multiple-marked-outline",
+        name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
+        routerLink: "/data-management",
+        icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
         child: []
@@ -193,11 +193,15 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Kế hoạch", //"sidebar-menu-indicators_planning",
+            name: "Quản lý kế hoạch chỉ tiêu", //"sidebar-menu-indicators_planning",
             routerLink: "/indicators/planning",
           },
           {
-            name: "Báo cáo", //"sidebar-menu-indicators_report",
+            name: "Cập nhật dữ liệu cho các chỉ tiêu", //"sidebar-menu-indicators_target",
+            routerLink: "/indicators/value-target",
+          },
+          {
+            name: "Xem báo cáo", //"sidebar-menu-indicators_report",
             routerLink: "/indicators/report",
           }
         ]
@@ -244,7 +248,7 @@ export class SidebarComponent implements OnInit {
         routerLink: "/data-sharing",
         icon: "mdi-share-variant",
         isExpand: false,
-        isAdmin: false,
+        isAdmin: true,
         child: []
       }
     ];

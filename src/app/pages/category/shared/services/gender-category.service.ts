@@ -1,61 +1,65 @@
-import {Injectable } from '@angular/core';
-import {GenderModel} from '../models/gender.model';
-import {environment} from '@env/environment';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {CacheAll } from '@core/lib/cache';
-import {Constant} from '@core/constant/api-main/Constant';
+import { Injectable } from '@angular/core';
+import { GenderModel } from '../models/gender.model';
+import { environment } from '@env/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { CacheAll } from '@core/lib/cache';
+import { Constant } from '@core/constant/api-main/Constant';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class GenderService {
-  systemApiUrl = environment.MAIN_API_URL_LOCAL;
-  
-  token: string;
-  userId: string;
-  
-  constructor( private http: HttpClient) {
-    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
-    this.userId = CacheAll.getCookie(CacheConst.USER_ID);
-  }
+    systemApiUrl = environment.MAIN_API_URL;
 
-  getAllGenders() {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.systemApiUrl.concat(Constant.GENDER_LIST);
-    return this.http.get(url, {headers: headers});
-  }
+    token: string;
+    userId: string;
 
-  searchGenders(sortBy: string, sortOrder: string, searchKey: string) {
-    const url = this.systemApiUrl.concat(Constant.GENDER_SEARCH).replace("{sortBy}", sortBy)
-                                                    .replace("{sortOrder}", sortOrder)
-                                                    .replace("{searchKey}", searchKey)
-    const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-    });
+    constructor(private http: HttpClient) {
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID);
+    }
 
-    return this.http.get(url, {headers: headers})
-  }
+    getAllGenders() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
 
-  getGenderDetail(id: string) {
+        const url = this.systemApiUrl.concat(Constant.GENDER_LIST);
+        return this.http.get(url, { headers: headers });
+    }
 
-  }
+    searchGenders(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.systemApiUrl.concat(Constant.GENDER_SEARCH).replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
 
-  updateGender(data: GenderModel){
+        return this.http.get(url, { headers: headers })
+    }
 
-  }
+    create(data: any) {
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
 
-  createGender(data: any){
+        let url = this.systemApiUrl.concat(Constant.GENDER_CREATE);
+        return this.http.post(url, data, { headers: headers }).toPromise()
+    }
 
-  }
+    update(data: any, id: string) {
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
 
-  delete(id: string){
-
-  }
+        let url = this.systemApiUrl.concat(Constant.GENDER_UPDATE).replace('{id}', id);
+        return this.http.put(url, data, { headers: headers }).toPromise()
+    }
 
 }

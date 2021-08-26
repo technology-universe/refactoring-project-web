@@ -10,34 +10,44 @@ export const Constant = {
     SM_USER_LIST_PAGING: 'user/listPaging',
     SM_USER_CHANGE_PASS: 'user/changePassword/{user_id}',
 
-
     SORT_BY: '?sortBy={sortby}',
     SEARCH_KEY: '?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     // ADMINISTRATIVE UNIT CATEGORY
     PROVINCE: 'Province?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PROVINCE_CREATE: 'Province',
+    PROVINCE_UPDATE: 'Province/{id}',
     DISTRICT_OF: 'District/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    DISTRICT_GET: 'District',
+    DISTRICT_CREATE: 'District',
+    DISTRICT_UPDATE: 'District/{id}',
     WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-
+    WARD_GET: 'Ward',
+    WARD_CREATE: 'Ward',
+    WARD_UPDATE: 'Ward/{id}',
     // ETHNIC CATEGORY
     ETH_GET_LIST: "Ethnic?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ETH_GET_BY_ID: "Ethnic/{id}",
     ETH_LIST_PAGING: "Ethnic/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-
+    ETH_CREATE: 'Ethnic',
+    ETH_UPDATE: 'Ethnic/{id}',
     // RELIGION CATEGORY
     RC_GET_LIST: "Religion?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     RC_GET_BY_ID: "Religion/{id}",
     RC_LIST_PAGING: "Religion/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
-
+    RC_CREATE: 'Religion',
+    RC_UPDATE: 'Religion/{id}',
     //NATINALITY CATEGORY
     NATINALITY_LIST: 'Nationality',
     NATINALITY_SEARCH: "Nationality?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     NATINALITY_DETAIL: 'nationality/{id}',
+    NATINALITY_CREATE: 'Nationality',
+    NATINALITY_UPDATE: 'Nationality/{id}',
 
     //GENDER CATEGORY
     GENDER_LIST: 'Gender',
     GENDER_SEARCH: "Gender?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    GENDER_DETAIL: 'Gender/{id}',
-
+    GENDER_CREATE: 'Gender',
+    GENDER_UPDATE: 'Gender/{id}',
     // ECONOMIC CATEGORY
     EC_GET_LIST: "EconomicSector",
     EC_LIST_PAGING: "EconomicSector/listPaging",
@@ -51,12 +61,16 @@ export const Constant = {
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AF_GET_BY_ID: "AdmstrProced/{id}",
+    ADMSTRPROCED_CREATE: "AdmstrProced",
+    ADMSTRPROCED_UPDATE: "AdmstrProced/{id}",
 
     // ADMSTRPROCED SECTOR
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_SEARCH: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     AS_GET_BY_ID: "AdmstrProcedSector/{id}",
-
+    AS_CREATE: 'AdmstrProcedSector',
+    AS_UPDATE: 'AdmstrProcedSector/{id}',
+    
     //LEGALDOCTYPE CATEGORY
     LEGALDOCTYPE_LIST: 'LegalDocType',
     LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -120,7 +134,16 @@ export const Constant = {
     INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
-
+    
+    // PRODUCT OF INDUSTRY
+    PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry',
+    PRODUCTOFINDUSTRY_SEARCH: "ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PRODUCTOFINDUSTRY_CREATE: "ProductOfIndustry",
+    PRODUCTOFINDUSTRY_UPDATE: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_DELETE: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_GET_BY_ID: "ProductOfIndustry/{id}",
+    PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
+    
     // EXIMSERVICE
     EXIMSERVICE_LIST: 'ExImService',
     EXIMSERVICE_SEARCH: "ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -244,6 +267,8 @@ export const Constant = {
     FILE_STATUS_GET_LIST: "FileStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     FILE_STATUS_GET_BY_ID: "FileStatus/{id}",
     FILE_STATUS_LIST_PAGING: "FileStatus/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}",
+    FILE_STATUS_CREATE: "FileStatus",
+    FILE_STATUS_UPDATE: "FileStatus/{id}",
 
     // SYNC JOBS
     SYNC_JOB_GET_LIST: "SyncJob?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -260,5 +285,135 @@ export const Constant = {
     SYNC_TASK_CREATE: "SyncTask",
     SYNC_TASK_UPDATE: "SyncTask/{id}",
     SYNC_STATUS_GET_LIST: "SyncStatus?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    
+    // SYNC LOGS
+    SYNC_LOG_GET_LIST: "SyncLog?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_LOG_GET_BY_ID: "SyncLog/{id}",
+    SYNC_LOG_LIST_PAGING: "SyncLog/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    SYNC_LOG_DELETE: "SyncLog/{id}",
+    SYNC_LOG_CREATE: "SyncLog",
+    SYNC_LOG_UPDATE: "SyncLog/{id}",
 
+    // OBJCLASS
+    OBJ_CLASS_GET_LIST: "ObjClass?sortBy=code&sortOrder=asc&funcModuleCodes=FMCCA,FMITCA",
+
+    // ZONING MANAGEMENT
+    ZONING_MAP: "IndTradePlan/MapServer",
+    // ITPINDUSTRIAL CLUSTER
+    ZONING_INDUSTRIAL_CLUSTER_LIST: "ITPIndustrialCluster",
+    ZONING_INDUSTRIAL_CLUSTER_MAP: "ITPIndustrialCluster/MapServer",
+
+    // ITPINDUSTRIAL PARK
+    ZONING_INDUSTRIAL_PARK_LIST: "ITPIndustrialPark",
+    ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
+
+    // CONNECT LGSP
+    CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}",
+    // ITP Industrial Cluster
+    ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_CLUSTER_DETAIL: 'ITPIndustrialCluster/{id}',
+    ITP_INDUSTRIAL_CLUSTER_CREATE: "ITPIndustrialCluster",
+    ITP_INDUSTRIAL_CLUSTER_UPDATE: "ITPIndustrialCluster/{id}",
+    ITP_INDUSTRIAL_CLUSTER_DELETE: "ITPIndustrialCluster/{id}",
+    
+    // ITP Industrial Park
+    ITP_INDUSTRIAL_PARK_LIST: 'ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_INDUSTRIAL_PARK_SEARCH: "ITPIndustrialPark?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_INDUSTRIAL_PARK_DETAIL: 'ITPIndustrialPark/{id}',
+    ITP_INDUSTRIAL_PARK_CREATE: "ITPIndustrialPark",
+    ITP_INDUSTRIAL_PARK_UPDATE: "ITPIndustrialPark/{id}",
+    ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
+
+    // ITP Market
+    ITP_MARKET_LIST: 'ITPMarket',
+    ITP_MARKET_SEARCH: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_DETAIL: 'ITPMarket/{id}',
+    ITP_MARKET_CREATE: "ITPMarket",
+    ITP_MARKET_UPDATE: "ITPMarket/{id}",
+    ITP_MARKET_DELETE: "ITPMarket/{id}",
+
+    // ITP Mall
+    ITP_MALL_LIST: 'ITPMall',
+    ITP_MALL_SEARCH: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MALL_DETAIL: 'ITPMall/{id}',
+    ITP_MALL_CREATE: "ITPMall",
+    ITP_MALL_UPDATE: "ITPMall/{id}",
+    ITP_MALL_DELETE: "ITPMall/{id}",
+
+    //DEPARTMENT CATEGORY
+    DEPARTMENT_LIST: 'Department',
+    DEPARTMENT_DETAIL: 'Department/{id}',
+    DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
+    DEPARTMENT_SEARCH: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_CREATE: 'Department',
+    DEPARTMENT_UPDATE: 'Department/{id}',
+    DEPARTMENT_DELETE: "Department/{id}",
+
+    //POSITION CATEGORY
+    POSITION_LIST: 'Position',
+    POSITION_DETAIL: 'Position/{id}',
+    POSITION_GET_BY_PARENTID: "Position/of/{id}",
+    POSITION_SEARCH: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    POSITION_CREATE: 'Position',
+    POSITION_UPDATE: 'Position/{id}',
+    POSITION_DELETE: "Position/{id}",
+
+    //INDICATOR
+    INDICATOR_PLAN_LIST: 'IndicatorPlan',
+    INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
+    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLAN_SEARCH_BYYEAR: "IndicatorPlan/GetListByYear?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}",
+    INDICATOR_PLAN_CREATE: 'IndicatorPlan',
+    INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
+    INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
+
+    INDICATOR_TARGET_LIST: 'IndicatorTarget',
+    INDICATOR_TARGET_DETAIL: 'IndicatorTarget/{id}',
+    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_TARGET_PARENTID: "IndicatorTarget/of/{id}",
+    INDICATOR_TARGET_PLANID: "IndicatorTarget/PlanId/{id}",
+    INDICATOR_TARGET_CREATE: 'IndicatorTarget',
+    INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
+    INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
+
+    INDICATOR_TIME_LIST: 'IndicatorTime',
+    INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
+    
+    INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_PLANID: "IndicatorPlanTarget/PlanId/{id}",
+    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
+    INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
+
+    INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
+    INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
+    INDICATOR_VALUETARGET_DELETE: "IndicatorValueTarget/{id}",
+    INDICATOR_VALUETARGET_DELETERANGE: "IndicatorValueTarget/DeleteRange?planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_GETTIMELIST: "IndicatorValueTarget/TimeList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}",
+    INDICATOR_VALUETARGET_GETTARGETLIST: "IndicatorValueTarget/TargetList?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTTARGETLIST: "IndicatorValueTarget/TargetListExportExcel?sortBy={sortBy}&sortOrder={sortOrder}&planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORT: "IndicatorValueTarget/ExportReport?planId={planId}&timeId={timeId}",
+    INDICATOR_VALUETARGET_EXPORTREPORTFULL: "IndicatorValueTarget/ExportReportFull?planId={planId}",
+
+    // ITP_STAGE
+    STAGE_LIST: 'Stage?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    STAGE_CREATE: 'Stage',
+    STAGE_UPDATE: 'Stage/{id}',
+    STAGE_DELETE: "Stage/{id}",
+    STAGE_DETAIL: "Stage/{id}",
+
+    // ITP INDUSTRIAL CLUSTER DETAIL
+    ITP_IND_CLT_DET_LIST: 'ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_CLT_DET_SEARCH: "ITPIndustrialClusterDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_IND_CLT_DET_DETAIL: 'ITPIndustrialClusterDetail/{id}',
+    ITP_IND_CLT_DET_CREATE: "ITPIndustrialClusterDetail",
+    ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
+    ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
+    
+    //
+    OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    
 }

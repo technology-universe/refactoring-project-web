@@ -2,7 +2,8 @@ export const Constant = {
     AUTH_LOGIN: 'login',
     AUTH_RESET_PASS: 'resetPassword',
     AUTH_LOGOUT: 'logout/{user_id}',
-    AUTH_TOKEN_VALIDATE: '/validateToken',
+    AUTH_TOKEN_VALIDATE: 'validateToken',
+    AUTH_USER_PERMISSION: 'permission/byUserId',
     //PROFILE USER
     USER_DETAIL: 'user/{user_id}',
     USER_UPDATE: 'user/{user_id}',
@@ -16,9 +17,15 @@ export const Constant = {
     //POSITION
     POSITION_GET_LIST: "position",
     //statistic
-    STATISTIC_GET_LIST: "statistic",
+    STATISTIC_GET_CREATEREPORT: "statistic",
+    STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
     STATISTIC_GET_LIST_DATA: "statistic/data",
     STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
+
+    
+    GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    GET_LIST_WARD_OF_DISTRICT: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',
@@ -52,11 +59,13 @@ export const Constant = {
     SM_PO_DELETE: 'permObject/{id}',
     SM_PO_UPDATE: 'permObject/{id}',
     SM_PO_DETAIL: 'permObject/{id}',
-    //OBJECT CLASS
-    OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}',
+    //OBJECT CLASS FOR PERMISSION
+    OBJECT_CLASS_GET_LIST: 'objClass?searchKey={searchKey}&sortBy=funcModuleCode&funcModuleCodes={funcModuleCode}&hasPerms=1',
     OBJECT_CLASS_DETAIL: 'objClass/{id}',
     OBJECT_CLASS_UPDATE: 'objClass/{id}',
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',
+    //FUNC MODULE
+    FUNC_MODULE_GET_LIST: 'funcModule',
     //PERMISSION
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
     SM_PERM_GET_LIST: 'permission',

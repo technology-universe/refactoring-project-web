@@ -6,6 +6,10 @@ import { SectorService } from '../../../shared/services/sector.service'
 import { SectorModel } from '../../../shared/models/sector.model'
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
+import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { LgspAdmstrProcedSectorModel } from '../../../shared/models/lgsp.model'
+import { formatDate } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-sector',
@@ -18,13 +22,27 @@ export class SectorComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
+    //
+    createCount: number = 0;
+    updateCount: number = 0;
+    createCheck: number
+    updateCheck: number
+    //
+    @ViewChild(ConfirmModalComponent) notifyModal;
+
+    title: string;
+    subTitle: string;
+    modalType: string;
+
+    lgspList: LgspAdmstrProcedSectorModel[] = []
     listSector: SectorModel[] = []
-    @Input() searchKey: string
+    searchKey: string = "";
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
     constructor(private router: Router, private service: SectorService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+        private basicService: BasicService, public activatedRoute: ActivatedRoute,
+        private lgspService: LgspService, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -35,6 +53,7 @@ export class SectorComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -81,4 +100,144 @@ export class SectorComponent implements OnInit {
         this.basicService.replaceUrlParams(currentUrl, data);
     }
 
+    search($event) {
+        this.page = 1
+        this.searchKey = $event['search_string'];
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    getListFromLgspDVC(){
+        this.lgspService.loginDVC_MC().subscribe(res => {
+            let body = {
+                key: "MOTCUA",
+                secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+                DonViID: "3"
+            }
+            this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', res["access_token"], body).subscribe(data => {
+                var result = data["resultObject"]
+                this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
+            })
+        })
+    }
+
+    async submit() {
+        if (this.createCheck == 0 && this.updateCheck == 0){
+            this.notifyModal.close();
+            return this.toast.info(this.translate.instant("no-data-need-sync"));
+        }
+
+        let createMes = 0
+        let updateMes = 0
+        for (let lgsp of this.lgspList){
+            let data = {
+                'code': lgsp.MaLinhVuc.toString(),
+                'name': lgsp.TenLinhVuc.toString(),
+                'lgspId': lgsp.LinhVucID.toString(),
+                'syncStatus': '1',
+                'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
+            } as SectorModel
+            if (this.listSector.length == 0){
+                await this.service.create(data).then(rs =>{
+                    if (rs['code'] == 0){
+                        createMes = 0
+                    }
+                    else {
+                        createMes = 1
+                    }
+                })
+            }
+            else {
+                let exist = 0
+                for (let sector of this.listSector){
+                    if (sector.lgspId == lgsp.LinhVucID){
+                        exist = 1;
+                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
+                            await this.service.update(data, sector.id).then(rs =>  {
+                                if (rs['code'] == 0){
+                                    updateMes = 0
+                                }
+                                else {
+                                    updateMes = 1
+                                }
+                            })
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    await this.service.create(data).then(rs => {
+                        if (rs['code'] == 0){
+                            createMes = 0
+                        }
+                        else {
+                            createMes = 1
+                        }
+                    })
+                }
+            }
+        }
+        if (this.createCheck > 0){
+            if (createMes == 0){
+                this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
+            }    
+        }
+        
+        if (this.updateCheck > 0) {
+            if (updateMes == 0 && this.updateCount > 0) {
+                this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
+            }
+            else {
+                this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
+            }    
+        }
+
+        this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.close();
+    }
+
+    notify(){
+        let exist = 0
+        for (let lgsp of this.lgspList){
+            if (this.listSector.length == 0){
+                this.createCount++
+            }
+            else {
+                for (let sector of this.listSector){
+                    if (sector.lgspId == lgsp.LinhVucID){
+                        exist = 1;
+                        if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
+                            this.updateCount++
+                        }
+                        break
+                    }
+                    else {
+                        exist = 0
+                    }
+                }
+                
+                if (exist == 0){
+                    this.createCount++
+                }
+            }
+        }
+    }
+    syncConfig() {
+        this.notify()
+        this.title = "warning-conflict-data";
+        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.modalType = "normal";
+        this.notifyModal.open();
+
+        this.createCheck = this.createCount
+        this.updateCheck = this.updateCount
+        this.createCount = 0
+        this.updateCount = 0
+    }
 }

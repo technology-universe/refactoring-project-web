@@ -39,6 +39,9 @@
       ],
       "exceljs": [
         "node_modules/exceljs/dist/exceljs.min"
+      ],
+      "crypto": [
+        "node_modules/crypto-js"
       ]
     }
   },

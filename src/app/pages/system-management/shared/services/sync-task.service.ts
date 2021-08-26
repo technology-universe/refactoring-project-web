@@ -15,7 +15,7 @@ import { SyncTaskModel } from '../models/sync-task.model';
     providedIn: 'root'
 })
 export class SyncTaskService {
-    apiUrl = environment.MAIN_API_URL_LOCAL
+    apiUrl = environment.MAIN_API_URL
     token: string
 
     createFromJobId: string
@@ -40,7 +40,8 @@ export class SyncTaskService {
             name: "",
             objClass: "",
             syncURL: '',
-            description:'' 
+            description:'',
+            apiMain: '' 
         },
         syncStatus: {
             id: '',

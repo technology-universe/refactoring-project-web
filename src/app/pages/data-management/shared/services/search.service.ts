@@ -9,7 +9,7 @@ import { CacheAll } from '@core/lib/cache';
 })
 export class SearchService {
   token: string;
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   constructor(private http: HttpClient) {
     this.token = CacheAll.getCookie("token");
@@ -21,8 +21,13 @@ export class SearchService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA).replace("{layer_code}", layerCode).replace("{searchKey}", searchKey);
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{searchKey}", searchKey);
+                              
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+    
     return this.http.get(url, {headers: headers});
   }
   
@@ -39,6 +44,7 @@ export class SearchService {
                                         .replace("{sortBy}", sortBy)
                                         .replace("{searchKey}", searchKey);    
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
 
     return this.http.get(url, {headers: headers});
   }

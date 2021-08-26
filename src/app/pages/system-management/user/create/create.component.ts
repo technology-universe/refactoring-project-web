@@ -9,6 +9,7 @@ import { UserService } from '../../shared/services/user.service';
 import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/models/user.model';
 import { RoleModel } from "@shared/models/auth.model";
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 
 @Component({
   selector: 'app-create',
@@ -29,8 +30,10 @@ export class CreateComponent implements OnInit {
   listRoles: RoleModel[] = [];
   listPositions: RoleModel[] = [];
   listDepartments: RoleModel[] = [];
-   //confirm reset modal
+   //change avt modal
    @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
+   //role infor modal
+   @ViewChild(RoleInfoModalComponent) roleInforModal;
 
   constructor(public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
@@ -50,13 +53,13 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
-      firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
-      lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      firstName: new FormControl('', [Validators.required, Validator.TrimValidator, Validators.maxLength(50), Validator.TextValidator]),
+      lastName: new FormControl('', [Validators.required, Validator.TrimValidator, Validators.maxLength(50), Validator.TextValidator]),
       email: new FormControl('', [Validators.required, Validator.EmailValidator]),
       phone: new FormControl('', [Validator.PhoneValidator]),
       secondPhone: new FormControl('', [Validator.PhoneValidator]),
       avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.AvatarUrlValidator]),
-      address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
+      address: new FormControl('', [Validators.maxLength(500), Validator.TrimValidator, Validator.TextValidator]),
       birthday: new FormControl('', []),
       gender: new FormControl('', []),
       role: new FormControl('', [Validators.required]),
@@ -310,6 +313,10 @@ export class CreateComponent implements OnInit {
 
   openChangeAvtModal(){
     this.changeAvtModal.open();
+  }
+
+  openRoleInforModal(){
+    this.roleInforModal.open();
   }
 
   submitChangeAvt($event){

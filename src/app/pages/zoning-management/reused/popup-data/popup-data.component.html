@@ -1,0 +1,103 @@
+<div class="card stretch-card popup-data" 
+    [ngClass]="{'minimize': _isMinimizePopup, 'maximize': !_isMinimizePopup, 'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
+    [hidden]="isHiddenPopup"
+>
+    <div class="card-header">
+        <p class="mb-0 pb-0"><b>{{'popup-data-title' | translate}}</b></p> 
+        <span class="popup-subtitle">{{_title}}</span>
+        <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}" (click)="tooglePopupSize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
+        <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="tooglePopupSize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
+    </div>
+    <div class="card-body pr-0" [hidden]="_isMinimizePopup">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div *ngIf="_data" class="popup-content">
+                <p class="title-group-data">{{'popup-data-title_basic' | translate}} 
+                    <button class="btn btn-action" (click)="toggleBasicInfor()">
+                        <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
+                        <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
+                    </button>
+                </p>
+                <div *ngFor="let item of _basicInforData | keyvalue: originalOrder" [hidden]="!_isShowBasicInfor">
+                    <div class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="popup-content-title">{{translateDic(item.key)}}</span>:
+                        </div>
+                        <div class="col-7 p-1">
+                            <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                            <ng-template #valueNotNull>
+                                <span *ngIf="checkType(item.value) == 'object' && item.value.name; else showArray" class="popup-content-value">{{item.value.name}}</span>
+                                <ng-template #showArray>
+                                    <div *ngIf="checkType(item.value) == 'object' && item.value.length > 0; else showValueOnly" class="popup-content-value">
+                                        <div *ngIf="item.value[0]" class="row w-100">
+                                            <div class="col-10">
+                                                <span>{{'global_true' | translate}}</span>
+                                            </div>
+                                            <div class="col-2 pr-3 text-right">
+                                                <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(translateDic(item.key), item.value)"><i class="mdi mdi-dots-vertical"></i></button>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="!item.value[0]" class="row w-100">
+                                            <div class="col-10">
+                                                <span>{{'global_false' | translate}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ng-template #showValueOnly>
+                                        <span class="popup-content-value">{{item.value}}</span>
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </div> 
+                </div>
+                <p class="title-group-data">{{'popup-data-title_detail' | translate}} 
+                    <button class="btn btn-action" (click)="toggleDetailInfor()">
+                        <i *ngIf="_isShowDetailInfor" class="mdi mdi-chevron-down"></i>
+                        <i *ngIf="!_isShowDetailInfor" class="mdi mdi-chevron-left"></i>
+                    </button>
+                </p>
+                <div *ngFor="let item of _detailInforData | keyvalue" [hidden]="!_isShowDetailInfor">
+                    <div *ngIf="checkNotShowingField(item.key)" class="row popup-row align-items-center">
+                        <div class="col-5 p-1">
+                            <span class="popup-content-title">{{translateDic(item.key)}}</span>:
+                        </div>
+                        <div class="col-7 p-1">
+                            <span *ngIf="!item.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                            <ng-template #valueNotNull>
+                                <span *ngIf="checkType(item.value) == 'object' && item.value.name; else showArray" class="popup-content-value">{{item.value.name}}</span>
+                                <ng-template #showArray>
+                                    <div *ngIf="checkType(item.value) == 'object' && item.value.length > 0; else showValueOnly" class="popup-content-value">
+                                        <div *ngIf="item.value[0]" class="row w-100">
+                                            <div class="col-10">
+                                                <span>{{'global_true' | translate}}</span>
+                                            </div>
+                                            <div class="col-2 pr-3 text-right">
+                                                <button class="btn btn-success p-1" title="{{'global_view-detail' | translate}}" (click)="openInfoModal(translateDic(item.key), item.value)"><i class="mdi mdi-dots-vertical"></i></button>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="!item.value[0]" class="row w-100">
+                                            <div class="col-10">
+                                                <span>{{'global_false' | translate}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ng-template #showValueOnly>
+                                        <span class="popup-content-value">{{item.value}}</span>
+                                    </ng-template>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+        <button type="button" class="btn btn-primary" (click)="updateFeature()"><i class="mdi mdi-pencil"></i> {{'global_update_min' | translate}}</button>
+        <button type="button" class="btn btn-danger" (click)="openDeleteModal()"><i class="mdi mdi-delete"></i> {{'global_delete' | translate}}</button>
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
+    </div>
+</div>
+<zoning-popup-extend [position]="position"></zoning-popup-extend>
+<confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

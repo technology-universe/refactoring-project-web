@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
-import { LayerListModel } from '@shared/models/layerlist.model';
+import { UpdateFieldNameModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 
 @Injectable({
@@ -13,7 +12,7 @@ import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 export class LayerListService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
-  mainApiUrl = environment.MAIN_API_URL_LOCAL;
+  mainApiUrl = environment.MAIN_API_URL;
   token: string;
 
   constructor(private http: HttpClient) { 
@@ -26,7 +25,7 @@ export class LayerListService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey);
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA");
     return this.http.get(url, {headers: headers});
   }
 
@@ -47,7 +46,21 @@ export class LayerListService {
     });
     if (!layerSubCode) layerSubCode = ""
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode).replace("{layer_subCode}", layerSubCode);
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
+                                                                        .replace("{layer_subCode}", layerSubCode);
+    return this.http.get(url, {headers: headers});
+  }
+
+  getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    if (!layerSubCode) layerSubCode = ""
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_WITH_SEARCH).replace("{layer_code}", layerCode)
+                                                                        .replace("{layer_subCode}", layerSubCode)
+                                                                        .replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 
@@ -59,6 +72,26 @@ export class LayerListService {
     let data = {
       allowShare: allowShare ? 1 : 0
     }
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  getLayerFieldDetail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS_DETAILS).replace("{field_id}", id);
+    return this.http.get(url, {headers: headers});
+  }
+
+  updateLayerFieldName(id: string, data: UpdateFieldNameModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
     
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
     return this.http.put(url, data, {headers: headers});

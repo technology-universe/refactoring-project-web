@@ -14,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class JobCreateComponent implements OnInit {
 
+    listObjClass = []
     isCreatePage: boolean = true;
     actionFormGroup: FormGroup;
     activeUrl: string;
@@ -36,11 +37,13 @@ export class JobCreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        this.getObjClass()
         this.actionFormGroup = new FormGroup({
             name: new FormControl('', [Validators.required]),
             description: new FormControl('', [Validators.required]),
             objClass: new FormControl('', [Validators.required]),
-            syncURL: new FormControl('', [Validators.required])
+            syncURL: new FormControl('', [Validators.required, Validator.UrlValidator]),
+            apiMain: new FormControl('', [Validators.required, Validator.UrlValidator])
         })
         this.checkUrl()
         if (!this.isCreatePage && this.jobId) this.loadData();
@@ -59,6 +62,10 @@ export class JobCreateComponent implements OnInit {
         return this.actionFormGroup.get('syncURL');
     }
 
+    get apiMain(){
+        return this.actionFormGroup.get('apiMain')
+    }
+
     back() {
         this.routerService.navigate(['system-management/sync-config/job'], { queryParams: {} });
     }
@@ -70,7 +77,8 @@ export class JobCreateComponent implements OnInit {
                 name: form.name,
                 description: form.description,
                 objClass: form.objClass,
-                syncURL: form.syncURL
+                syncURL: form.syncURL,
+                apiMain: form.apiMain
             } as SyncJobModel;
             try {
                 this.jobService.create(data).subscribe(rs => {
@@ -93,7 +101,8 @@ export class JobCreateComponent implements OnInit {
                 name: form.name,
                 description: form.description,
                 objClass: form.objClass,
-                syncURL: form.syncURL
+                syncURL: form.syncURL,
+                apiMain: form.apiMain
             } as SyncJobModel;
             try {
                 this.jobService.update(data).subscribe(rs => {
@@ -128,15 +137,13 @@ export class JobCreateComponent implements OnInit {
                         result.data.description = ''
                     }
                     this.jobDetail = result.data
-                    
-                    console.log(this.jobDetail.description)
                     this.actionFormGroup.setValue({
                         name: this.jobDetail.name,
                         description: this.jobDetail.description,
                         objClass: this.jobDetail.objClass,
                         syncURL: this.jobDetail.syncURL,
+                        apiMain: this.jobDetail.apiMain
                     })
-                    console.log(this.actionFormGroup)
                 } else {
                     this.toast.error(result.message);
                 }
@@ -146,5 +153,17 @@ export class JobCreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    getObjClass(){
+        this.jobService.getObjClass().subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                this.listObjClass = result.data
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
     }
 }

@@ -31,6 +31,7 @@ export class Validator{
   public static TextValidator: ValidatorFn = (control: AbstractControl) => {
       
     let text = control.value;
+    if (!text) return null;
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ\s;,.\/\-_'\()]+$/);
     let valid =  pattern.test(text);
     if (!valid) {
@@ -219,10 +220,23 @@ export class Validator{
     else return null;
   }
 
+  public static UrlValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    if (!type) return null
+    let pattern = new RegExp(/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/g);
+    let valid =  pattern.test(type);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid URL' }
+      }
+    }
+    else return null;
+  }
+
   public static AvatarUrlValidator: ValidatorFn = (control: AbstractControl) => {
     let type = control.value;
-    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif)$/);
-    //(https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|www\\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9]+\\.[^\\s]{2,}|www\\.[a-zA-Z0-9]+\\.[^\\s]{2,});
+    if (!type) return null
+    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif|svg)$/);
     let valid =  pattern.test(type);
     if (!valid) {
       return  {
@@ -238,6 +252,31 @@ export class Validator{
     if (!valid) {
       return  {
         'invalid': { value: 'Invalid Coordinates' }
+      }
+    }
+    else return null;
+  }
+
+  public static ObjClassCodeValidator: ValidatorFn = (control: AbstractControl) => {
+    let type = control.value;
+    if (!type) return null
+    let pattern = new RegExp(/^[0-9a-zA-Z_\s;.\/\-'\()]+$/);
+    let valid =  pattern.test(type);
+    if (!valid) {
+      return  {
+        'invalid': { value: 'Invalid ObjClass Code' }
+      }
+    }
+    else return null;
+  }
+
+  public static FloatValidator: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    let pattern = new RegExp(/^[0-9]*[.]?[0-9]+$/);
+    let valid =  pattern.test(char);
+    if (!valid) {
+      return  {
+        'invalidFloat': { value: 'Not an float' }
       }
     }
     else return null;

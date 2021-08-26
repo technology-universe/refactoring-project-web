@@ -1,0 +1,125 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
+            {{'sidebar-menu-indicators' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_planning' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+                    <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
+                </div>  
+                <div class="pr-5 pl-5">
+                    <form class="form" [formGroup]='actionFormGroup'>
+
+                        <input type="hidden" formControlName="id">
+
+                        <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
+                                <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
+                                    <div *ngIf="actionFormGroupComtrol.name.errors.required">
+                                        {{'indicator-plan-name_require' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="custom-select" formControlName="report">
+                                    <option *ngFor="let report of reports" [value]="report.id">{{report.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="custom-select" formControlName="year">
+                                    <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3" *ngIf="planId">
+                            <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+
+                                <button class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
+                                <button class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
+
+                            </div>
+                        </div>
+
+                        <div class="row mb-3" *ngIf="planId">
+                            <p-treeTable style="width: 100%;" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                selectionMode="checkbox" [(selection)]="treeService.selectedNode"
+                                styleClass="p-treetable-sm">
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th>{{'indicator-target-name' | translate}}</th>
+                                        <th>{{'indicator-target-description' | translate}}</th>
+                                        <th>{{'category-exim-good-unit' | translate}}</th>
+                                        <th>{{'indicator-target-targetValue' | translate}}</th>
+                                        <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
+                                        <th>{{'indicator-target-forecast' | translate}}</th>
+                                        <th>{{'indicator-target-forecastUnitId' | translate}}</th>
+                                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                        <td style="white-space: nowrap;">
+                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            {{rowData.name}}
+                                        </td>
+                                        <td>{{rowData.description}}</td>
+                                        <td>{{rowData.unitName}}</td>
+                                        <td>{{rowData.targetValue}}</td>
+                                        <td>{{rowData.targetValueUnitName}}</td>
+                                        <td>{{rowData.forecast}}</td>
+                                        <td>{{rowData.forecastUnitName}}</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-treeTable>
+                        </div>
+
+
+                    </form>
+                    <div class="row mb-3">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<confirm-modal #confirmTargetDeleteModal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #confirmPlanSelectModal (onClick)="submitPlanSelect($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
+<app-target-create-modal #targetCreateModal></app-target-create-modal>
+<app-planning-select-modal #PlanningSelectModal></app-planning-select-modal>

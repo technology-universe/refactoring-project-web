@@ -1,62 +1,53 @@
 <div class="card">
     <div class="card-body">
         <div class="row">
-            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 20px;">{{'category-auto-update' | translate}}:</label>
-            <div class="col-4">
-                <select id="se-option" class="custom-select" style="width: 90% !important">
-                    <option>{{'category-every-day' | translate}}</option>
-                    <option>{{'category-every-week' | translate}}</option>
-                    <option>{{'category-every-month' | translate}}</option>
-                </select>
-            </div>
-            <div class="col-6">
-                <button class="btn btn-success btnHeader" style="height: 38px !important;"><i class="mdi mdi-check"></i> {{"global_submit" | translate}}</button>
+            <div class="col-12">
+                <div class="group-right-items row">
+                    <form class="app-search mr-2">
+                        <div class="position-relative">
+                            <searchbox [id]='"searchLevel3"' [value]="searchKey" (onSearch)="search($event)">
+                            </searchbox>
+                        </div>
+                    </form>
+                    <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" |
+                        translate}}</button>
+                </div>
             </div>
         </div>
         <div class="row">
-            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 13px;">{{'category-province-name' | translate}}:</label>
-            <div class="col-4">
-                <select id="se-option" (change)="getDistrict($event.target.value)" class="custom-select" style="width: 90% !important">
-                    <option value="" disabled selected></option>
+            <label for="se-option" style="font-weight: bold; padding-right: 13px; line-height: 34px; ">{{'category-province-name' | translate}}:</label>
+            <div>
+                <select id="se-option" (change)="getDistrict($event.target.value)" class="custom-select">
+                    <option value="" disabled selected>{{'category-level-1-select' | translate}}</option>
                     <option *ngFor="let province of listProvince" [value]="province.code"> {{province.name}} </option>
                 </select>
             </div>
         </div>
         <div class="row">
-            <label class="col-2" for="se-option" style="font-weight: bold; padding-right: 28px;">{{'category-district-name' | translate}}:</label>
-            <div class="col-4">
-                <select id="se-option" [(ngModel)]='opSelect' (change)="loadData($event.target.value)" class="custom-select" style="width: 90% !important">
-                    <option value="" disabled selected></option>
+            <label for="se-option" style="font-weight: bold; padding-right: 28px; line-height: 34px; ">{{'category-district-name' | translate}}:</label>
+            <div>
+                <select id="se-option" [(ngModel)]='opSelect' (change)="loadData($event.target.value)" class="custom-select">
+                    <option value="" disabled selected>{{'category-level-2-select' | translate}}</option>
                     <option *ngFor="let district of listDistrict" [value]="district.code">{{district.name}}</option>
+                    <option value="width" hidden>{{'category-level-1-select' | translate}}</option>
                 </select>
-            </div>
-        </div>
-        <div class="row">
-            <label class="col-2" for="search" style="font-weight: bold; padding-right: 20px;">{{'global_search' | translate}}:</label>
-            <div class="col-4">
-                <input type="text" class="form-control" style="width: 90% !important" [value]="searchKey" (keyup)="search($event)">
             </div>
         </div>
     </div>
     <br>
 
     <div class="table-responsive">
-        <table class="table table-hover fixed-width">
+        <table class="table table-hover">
             <thead>
                 <tr>
                     <th scope="col" class="text-center">{{'category-ward-code' | translate}}</th>
                     <th scope="col" class="text-center">{{'category-ward-name' | translate}}</th>
-                    <th scope="col" class="text-center">{{'category-level' | translate}}
-                    </th>
-                    <th scope="col" class="text-center">{{'sync-date' | translate}}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let ward of listWard | slice: (page-1) * pageSize : page * pageSize">
                     <td class="text-center" style="height: 45px;">{{ward.code}}</td>
                     <td class="text-center">{{ward.name}}</td>
-                    <td class="text-center">{{ward.level}}</td>
-                    <td class="text-center"></td>
                 </tr>
             </tbody>
         </table>
@@ -68,3 +59,4 @@
             [rotate]="true" [ellipses]="false"></ngb-pagination>
     </div>
 </div>
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

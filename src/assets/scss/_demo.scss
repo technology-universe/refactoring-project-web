@@ -14,6 +14,11 @@
   font-size: .8rem;
 }
 
+.success-found-content{
+  color: rgb(0, 161, 13);
+  font-size: .8rem;
+}
+
 //table style
 table.table {
   &.fixed-width {
@@ -137,6 +142,11 @@ table.table {
   }
 }
 /*----Button----*/
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: all !important;
+}
+
 .btn-close{
   position: absolute;
   right: .5rem;
@@ -149,7 +159,96 @@ table.table {
   border-radius: .25rem;
   opacity: .5;
   background-color: transparent;
+  color: #f46a6a;
   &:hover {
       opacity: 1;
   }
+}
+
+.btn-toggle-size{
+  position: absolute;
+  right: 3.5rem;
+  top: .5rem;
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  color: #000;
+  border: 0;
+  border-radius: .25rem;
+  opacity: .5;
+  background-color: transparent;
+  color: #b66dff;
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.btn-minimize{
+  position: absolute;
+  right: 2rem;
+  top: .5rem;
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  color: #000;
+  border: 0;
+  border-radius: .25rem;
+  opacity: .5;
+  background-color: transparent;
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.btn-action-group {
+  .btn-action-popup{
+      background-color: transparent;
+      padding: .35rem .55rem;
+      border: 0;
+      color: #444;
+      border-radius: .25rem;
+      &:hover{
+          background-color: rgba(231, 231, 231, 0.7);
+      }
+      
+      &.active {
+        color: white!important;
+        background-color: #51b0f8;
+      }
+  }
+} 
+
+.btn {
+  &.btn-image {
+    border-radius: 50%;
+    height: 44px;
+    width: 44px;
+    padding: 0;
+    .img-btn-light{
+      border-radius: 50%;
+      border: 1px #ddd solid;
+    }
+    .img-btn-dark{
+      border-radius: 50%;
+      border: 1px rgb(37, 34, 34) solid;
+    }
+  }
+}
+
+// Navigation Tabs
+.nav-tabs .nav-link {
+  background: #f6f8fa;
+  color: #000000;
+  border-radius: 5px 5px 0 0;
+  border: 1px solid #ebedf2;
+  padding: .75rem 1rem .75rem .5rem!important;
+}
+
+//dropdown = select option
+.custom-select.edit-form {
+  padding-left: 2rem!important;
+}
+
+.middle-vertical {
+  vertical-align: middle!important;
 }

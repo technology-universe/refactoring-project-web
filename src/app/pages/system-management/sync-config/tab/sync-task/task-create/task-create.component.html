@@ -9,9 +9,9 @@
                 <li class="breadcrumb-item"><a href="javascript:;"
                         class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
                 <li class="breadcrumb-item"><a
-                        routerLink="/system-management/sync-config">{{'sidebar-menu-system_management_sync-config' |
+                        class="cursor-disabled">{{'sidebar-menu-system_management_sync-config' |
                         translate}}</a></li>
-                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config">{{'sync-config-task' |
+                <li class="breadcrumb-item"><a routerLink="/system-management/sync-config/task">{{'sync-config-task' |
                         translate}}</a></li>
                 <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_update' | translate}}</li>
@@ -59,13 +59,13 @@
                             </div>
                         </div>
 
-                        <!-- Lớp đối tượng -->
                         <div class="row mb-3">
-                            <label for="jobClass"
+                            <label for="syncJob"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-jobName'
                                 | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="form-control custom-select" formControlName="syncJob">
+                                    <option value="" disabled selected>{{'sync-config-task-select-jobname' | translate}}</option>
                                     <option *ngFor="let job of listSyncJob" [value]="job.id">
                                         {{job.name}}
                                     </option>
@@ -75,11 +75,12 @@
 
                         <!-- Trạng thái -->
                         <div class="row mb-3">
-                            <label for="statusName"
+                            <label for="syncStatus"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-status'
                                 | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="form-control custom-select" formControlName="syncStatus">
+                                    <option value="" disabled selected>{{'sync-config-task-select-repeat-type' | translate}}</option>
                                     <option *ngFor="let status of listStatus" [value]="status.id">
                                         {{status.name}}
                                     </option>
@@ -127,17 +128,17 @@
                                                     class="form-control custom-select"
                                                     (change)="onChangeWeeklyDate($event.target.value)"
                                                     [value]='selectedWeeklyDate()'>
-                                                    <option value="1">{{'backup_data-monday' | translate}}</option>
-                                                    <option value="2">{{'backup_data-tuesday' | translate}}
+                                                    <option value="2">{{'backup_data-monday' | translate}}</option>
+                                                    <option value="3">{{'backup_data-tuesday' | translate}}
                                                     </option>
-                                                    <option value="3">{{'backup_data-wednesday' | translate}}
+                                                    <option value="4">{{'backup_data-wednesday' | translate}}
                                                     </option>
-                                                    <option value="4">{{'backup_data-thursday' | translate}}
+                                                    <option value="5">{{'backup_data-thursday' | translate}}
                                                     </option>
-                                                    <option value="5">{{'backup_data-friday' | translate}}</option>
-                                                    <option value="6">{{'backup_data-saturday' | translate}}
+                                                    <option value="6">{{'backup_data-friday' | translate}}</option>
+                                                    <option value="7">{{'backup_data-saturday' | translate}}
                                                     </option>
-                                                    <option value="7">{{'backup_data-sunday' | translate}}</option>
+                                                    <option value="1">{{'backup_data-sunday' | translate}}</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -150,7 +151,6 @@
                                             <label for="daily_period"><span>{{'backup_data-daily' |
                                                     translate}}</span></label>
                                         </div>
-
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-3 col-md-4 col-12 align-self-center">

@@ -12,6 +12,7 @@ import autoTable from 'jspdf-autotable';
 import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { dataCreateApi } from '../sharemodles/models';
 
 @Injectable()
 export class ReportService {
@@ -26,12 +27,14 @@ export class ReportService {
     private statistic = new BehaviorSubject<any>('');
     statisticOb = this.statistic.asObservable();
 
+
+
     token: string;
 
     constructor(private http: HttpClient,
         private datePipe: DatePipe,
         public translate: TranslateService
-        ) {
+    ) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     }
 
@@ -45,30 +48,88 @@ export class ReportService {
     }
 
     systemApiUrl = environment.SYSTEM_API_URL;
-
+    mainApiUrl = environment.MAIN_API_URL;
+    reportAPI = environment.REPORT_API_URL;
 
 
 
     //////////////////////////////////////
-    getListDataStatistic(searchKey: string) {
+    // getListDataStatistic(searchKey: string) {
+    //     const headers = new HttpHeaders({
+    //         'Content-Type': 'application/json',
+    //         'Authorization': 'Bearer ' + this.token
+    //     });
+
+    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
+    //     return this.http.get(url, { headers: headers });
+    // }
+    getListCriterion(searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_CRITERION).replace("{code}", searchKey);
+        console.log(url)
         return this.http.get(url, { headers: headers });
     }
-
-    getListStatistic() {
+    getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
+        const url = `${this.mainApiUrl}${Constant.GET_LIST_DISTRICT}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
 
-        const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST);
-        return this.http.get(url, { headers: headers });
+        return this.http.get<any>(url, { headers: headers })
     }
+    getListWardOfDistrictCode(districtCode:string='districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_LIST_WARD_OF_DISTRICT}`
+            .replace('{districtCode}', districtCode)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+
+        return this.http.get<any>(url, { headers: headers })
+    }
+    callExcel(data:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_CREATEEXCEL);
+        console.log(this.http.post(url, data, { headers: headers }))
+        return this.http.post(url, data, { headers: headers ,responseType:'blob' });
+    }
+    createReportCtrol(data:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_CREATEREPORT);
+        console.log(this.http.post(url, data, { headers: headers }))
+
+        return this.http.post(url, data, { headers: headers });
+    }
+
+
+    // getListStatistic() {
+    //     const headers = new HttpHeaders({
+    //         'Content-Type': 'application/json',
+    //         'Authorization': 'Bearer ' + this.token
+    //     });
+
+    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST);
+    //     return this.http.get(url, { headers: headers });
+    // }
 
     getListPagingStaticList(page: number, sort: string, sortBy: string, searchKey: string) {
         const headers = new HttpHeaders({

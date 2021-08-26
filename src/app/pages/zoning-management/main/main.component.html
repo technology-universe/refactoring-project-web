@@ -1,0 +1,39 @@
+<div class="esri-view">
+    <div class="map-view" #map>
+        <zoning-popup-data [position]="'top-right'" (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></zoning-popup-data>
+        <zoning-popup-editor (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupCreate($event)" [inputShape]="inputShapeEditor"></zoning-popup-editor>
+        <add-on-widget></add-on-widget>
+        <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()"></layer-list>
+        <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
+        <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
+        <change-type (onClose)="closeZonningForm()" ></change-type>
+        <industrial-clusters [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-clusters>
+        <app-popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></app-popup-data-ward>
+        
+        <div class="group-btn">
+            <div class="btn-group me-2" role="group" aria-label="First group">
+                <selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listStage" [title]="selectboxTitle" (onSelect)="onSelectStage('search-attributes', $event)"></selectbox-w-search>
+            </div>
+            <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
+                <i class="mdi mdi-layers mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openZoningForm()" title="{{'map-layer_changetype' | translate}}">
+                <i class="mdi mdi-format-list-bulleted mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openSearchWidget()" title="{{'map-search_widget' | translate}}">
+                <i class="mdi mdi-magnify mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" (click)="openEditorWidget()" title="{{'map-editor_widget' | translate}}">
+                <i class="mdi mdi-pencil mdi-18px"></i>
+            </button>
+            <button class="btn btn-action" title="{{'map-toogle_to_street' | translate}}" *ngIf="_nextBasemap === 'imagery'" (click)="toogleBasemap('streets')">
+                <img src="assets/icon-layer/basemap/map_streets.png" style="border-radius: 50%;" alt="" width="18" height="18">
+            </button>
+            <button class="btn btn-action" title="{{'map-toogle_to_imagery' | translate}}" *ngIf="_nextBasemap === 'streets'" (click)="toogleBasemap('imagery')">
+                <img src="assets/icon-layer/basemap/map_sat.png" style="border-radius: 50%;" alt="" width="18" height="18">
+            </button>
+        </div>
+    </div>
+    
+</div>
+

@@ -1,8 +1,12 @@
 import { BasemapId } from './enums/basemapId';
 import { WidgetPosition } from './enums/widgetPosition';
+import { SpatialRelationship } from './enums/spatialRelationship';
+import { Units } from './enums/units';
 
 const arcgisVersion = '4.18';
-const arcgisServerFolder = 'AllLayes';
+const arcgisServerDataManagementFolder = 'DataManagement';
+const arcgisServerZoningManagementFolder = 'ZoningManagement';
+const arcgisServerAdministrativeFolder = 'Administrative';
 
 export const MapDefaultConfig = { 
     arcgisJsApiSettings: {
@@ -10,30 +14,48 @@ export const MapDefaultConfig = {
         cssUrl: `https://js.arcgis.com/${arcgisVersion}/esri/css/main.css`,
     },
     arcgisServerSettings: {
-        url: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerFolder}`,
-        fields: ["*"]
+        administrativeUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
+        dataLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
+        zoningLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerZoningManagementFolder}`,
+        fields: ["*"], 
+        imageLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
     },
     assetsPath: {
         dev: "/assets",
         prod: "assets/"
     },
+    basemapConfig: {
+        cartoUrl: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}.png",
+        ggMapUrl: "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+        ggMapOnlyRoadUrl: "https://mt0.google.com/vt/lyrs=r&hl=en&x={x}&y={y}&z={z}",
+        mapbox: "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw",
+        name: "Street Map",
+        iconUrl: "assets/icon-layer/basemap/map_streets.png"
+    },
     defaultMapSettings: {
         centerLat: 11.168971,
         centerLon: 106.669006,
         zoomLevel: 10,
-        basemapId: BasemapId.topo,
+        basemapId: BasemapId.topoVector,
         widgets: {
             basemapToggle: {
-                position: WidgetPosition.topLeft,
-                nextBasemap: BasemapId.hybrid,
+                position: WidgetPosition.topRight,
+                nextBasemap: BasemapId.satellite,
             },
             zoom: {
-                position: WidgetPosition.topRight,
+                position: WidgetPosition.topLeft,
             },
             scaleBar: {
                 position: WidgetPosition.bottomRight,
             },
         }
+    },
+    queryOptions: {
+        relationship: SpatialRelationship.intersects,
+        distance: 200,
+        units: Units.meters,
+        outFields: ["*"],
+        returnGeometry: true
     },
     animationOptions: {
         animate: true,
@@ -44,7 +66,7 @@ export const MapDefaultConfig = {
             type: "simple-marker",  
             style: "square",
             color: [0,0,0,0],
-            size: "26px",
+            size: "35px",
             outline: { 
               color: "#39e0fa",
               width: 1.5
@@ -59,5 +81,74 @@ export const MapDefaultConfig = {
                 width: 2
             }
         }
+    },
+    drawGraphic: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: 'red',
+            size: '12px',
+          },
+        polygon: {
+            type: "simple-fill",
+            size: "3px",
+            color: [196, 229, 255, 0.30],
+            outline: {
+              color: [0, 143, 255],
+              width: 1
+            }
+          } 
+    },
+    draggablePointGraphic: {
+        type: 'simple-marker',
+        style: 'circle',
+        color: 'red',
+        size: '20px',
+        outline: {
+            color: [255, 255, 255],
+            width: 2
+        }
+    },
+    spatialQueryResult: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: [ 41, 242, 71, 0.5 ],
+            size: '12px',
+            outline: {
+              color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        },
+        polygon: {
+            type: "simple-fill",
+            color: [ 41, 242, 71, 0.5 ],
+            style: "solid",
+            outline: {
+              color: [ 41, 242, 71, 1 ],
+              width: 1
+            }
+        } 
+    },
+    importExcelData: {
+        point: {
+            type: "simple-marker",
+            style: 'circle',
+            color: [ 245, 66, 66, 0.5 ],
+            size: '12px',
+            outline: {
+              color: [ 245, 66, 66, 1 ],
+              width: 1
+            }
+        },
+        polygon: {
+            type: "simple-fill",
+            color: [ 245, 66, 66, 0.5 ],
+            style: "solid",
+            outline: {
+              color: [ 245, 66, 66, 1 ],
+              width: 1
+            }
+        } 
     }
 }

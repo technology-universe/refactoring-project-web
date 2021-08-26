@@ -1,0 +1,96 @@
+<div class="card stretch-card popup-data-ward" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+    [ngClass]="{'minimize': _isMinimizePopup, 'maximize': !_isMinimizePopup, 'top-right': position === 'top-right', 'top-left': position === 'top-left'}"
+    *ngIf="!isHiddenPopup">
+    <div class="card-header">
+        <div class="row p-0 pl-3">
+            <div class="col-11 pt-1" (click)="headerClick()">
+                <p class="mb-0 pb-0 text-primary text-center"><b>{{'popup-data-ward-title' | translate}}</b></p>
+                <!-- <span title="{{_title}}" class="popup-subtitle text-overflow text-center">{{_title}}</span> -->
+            </div>
+            <div class="col-1">
+                <button *ngIf="!_isMinimizePopup" class="btn-minimize" title="{{'global_minimize' | translate}}"
+                    (click)="tooglePopupSize()"><i class="mdi mdi-window-minimize mdi-18px"></i></button>
+                <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}"
+                    (click)="tooglePopupSize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i
+                        class="mdi mdi-window-close mdi-18px"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body pr-0" [hidden]="_isMinimizePopup">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <!-- Huyện/thị xã/thành phố -->
+            <div class="row popup-row align-items-center">
+                <div class="col-5 p-1">
+                    <span class="popup-content-title">{{'zoning-management-ind-clt-det-district'
+                        | translate}}</span>:
+                </div>
+                <div class="col-7 p-1">
+                    <select class="form-control custom-select edit-form" [(ngModel)]="districtCode" name="districtCode"
+                        (change)="getWard($event.target.value)" (ngModelChange)="onChangeDistrict($event)">
+                        <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
+                        </option>
+                        <option *ngFor="let district of listDistrictCodes" [value]="district.code">
+                            {{district.name}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <!-- Phường/ xã/thị trấn -->
+            <div class="row popup-row align-items-center">
+                <div class="col-5 p-1">
+                    <span class="popup-content-title">{{'zoning-management-ind-clt-det-ward'
+                        | translate}}</span>:
+                </div>
+                <div class="col-lg-7 col-md-7">
+                    <select class="form-control custom-select edit-form" [(ngModel)]="wardCode"
+                        (ngModelChange)="onChangeWard($event)">
+                        <option value="">{{'zoning-management-ind-clt-select-ward' | translate}}
+                        </option>
+                        <option *ngFor="let ward of listWardCodes" [value]="ward.code">
+                            {{ward.name}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div *ngIf="isAddingFeature" class="card note-box">
+                <div class="card-body content">
+                    <div class="text-center">
+                        <div class="mt-4 mb-4">
+                            <i class="mdi mdi-map-marker-plus-outline mdi-36px text-primary"></i>
+                            <!-- mdi-map-plus -->
+                        </div>
+                    </div>
+                    <div class="mt-4 mb-4">
+                        {{"editor-widget-add_feature_1" | translate}} 
+                        {{"editor-widget-add_feature_2" | translate}}
+                        <b>[{{addingData}}]</b>
+                    </div>
+                </div>
+                <div class="card-footer border-top text-center">
+                    <div class="d-flex">
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="submitAdd()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check mdi-18x text-success"></i></button>
+                        </div>
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="refreshAdd()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh mdi-18x text-info"></i></button>
+                        </div>
+                        <div class="flex-fill">
+                            <button class="btn btn-grp" (click)="cancelAdd()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel mdi-18x text-secondary"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right" [hidden]="_isMinimizePopup">
+        <div class="btn-action-group">
+            <button class="btn-action-popup text-primary" (click)="getlocation()"
+                title="{{'global_update' | translate}}"><i class="mdi mdi-pencil">Chọn tọa độ</i></button>
+            <button class="btn-action-popup text-primary" (click)="updateLocation()"
+                title="{{'global_update' | translate}}"><i class="mdi mdi-pencil"></i>Xác nhận</button>
+            <button class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i
+                    class="mdi mdi-cancel"></i></button>
+        </div>
+    </div>
+</div>

@@ -38,3 +38,18 @@ h6,h5,h4{
 label {
     font-size: .8rem;
 }
+
+.header-stats {
+    background-color: white; 
+    padding:1rem; 
+    width: 100%; 
+    margin-bottom: 1rem;
+    .header-btn {
+        height: 2rem;
+    }
+}
+
+.card.report-detail .card-body{
+    height: calc(100vh - 12rem);
+    overflow:auto;
+}

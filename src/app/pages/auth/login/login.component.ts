@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LoginModel, LoginSuccessDataModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -24,9 +24,14 @@ export class LoginComponent implements OnInit {
   token: string;
   deviceId: string;
 
+  redirectUrl: string = "";
   isShowLoading: boolean = false;
 
-  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService) { }
+  constructor(public authService: AuthService, public toast: ToastrService, public routerService: Router, public translate: TranslateService, public activatedRoute: ActivatedRoute) { 
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.redirectUrl = params.redirectUrl;
+    });
+  }
 
   ngOnInit() {
     this.loginForm = new LoginModel;
@@ -81,6 +86,8 @@ export class LoginComponent implements OnInit {
       this.authService.login(this.loginData).subscribe((rs) => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
+        //check return URL
+        if (!this.checkValidRedirectUrl(this.redirectUrl)) this.redirectUrl = "data-management";
         // redirect to user if deviceid  
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
@@ -91,13 +98,14 @@ export class LoginComponent implements OnInit {
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
-          this.routerService.navigate(['user']).then(() => {
+
+          this.routerService.navigate([this.redirectUrl]).then(() => {
             window.location.reload();
           });
         } 
         // redirect to OTP if !deviceid  
         else if (result.code === 0 && !result.data){
-          this.routerService.navigate(['auth/verify-account']);
+          this.routerService.navigate(['auth/verify-account'], {queryParams: {redirectUrl: this.redirectUrl}});
         } 
         else if (result.code === 2 && !result.data){
           this.toast.error(result.message);
@@ -112,5 +120,10 @@ export class LoginComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  checkValidRedirectUrl(url: string) :boolean {
+    if (!url || url === "/" || url.includes("auth")) return false;
+    else return true;
   }
 }

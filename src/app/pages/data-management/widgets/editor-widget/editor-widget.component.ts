@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -7,6 +7,12 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { MapService } from '@core/map/services/map.service';
+import { EditorWidgetConfig } from '../../shared/configs/editor-widget.config';
+import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'editor-widget',
@@ -22,34 +28,49 @@ export class EditorWidgetComponent implements OnInit {
    @Output() onClose = new EventEmitter<object>();
    @Output() onAction = new EventEmitter<object>();
 
+   @ViewChild(SelectboxWSearchComponent) _selectbox;
+
+   //permission
+  _permissionCreateType: PermissionType = PermissionType.create;
+
    scrollbarConfig: PerfectScrollbarConfigInterface = {};
    isHiddenEditorWidget: boolean = true;
 
    selectboxTitle: string = "search-widget-selectbox_title";
    listLayers: LayerListModel[] = [];
 
+   addingMode = EditorWidgetConfig.mode;
    selectedLayer: LayerListModel;
    selectedLayerFields: any;
+   selectedAddingMode: string = "";
 
    isAddingFeature: boolean = false;
    isContinueAdding: boolean = false;
-   isFillInput: boolean = false;
+   isFillInputAddingMode: boolean = false;
    addingData: any;
+   distWard: any;
+
+   fileUpload: any;
+   excelFileData: any;
+   isDisabledSubmitImport: boolean = true;
 
    constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService) { 
+    private toast:ToastrService, private mapService:MapService, private userPermService: UserPermissionService) { 
    }
  
-   ngOnInit(): void {
-     this.loadData();
-   }
+  ngOnInit(): void {
+    this.loadData();
+  }
  
-   loadData(){
+  loadData(){
      try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
+          for (let layer of this.listLayers) {
+            if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          }
         } else {
           this.toast.error(result.message);
         }
@@ -59,36 +80,71 @@ export class EditorWidgetComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
-   }
- 
-   open(){
-     this.isHiddenEditorWidget = false;
-   }
- 
-   close(){
-     this.isHiddenEditorWidget = true;
-     this.cancelAdd();
-     this.onClose.emit();
-   }
+  }
 
-   onSelectLayerForEditor($event){
-    this.isFillInput = false;
-    this.isAddingFeature = false;
-    this.isContinueAdding = false;
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
+  onSelectLayerForEditor($event){
+    this.selectedAddingMode = "";
+    this.fileUpload = null;
+    this.excelFileData = null;
+    this.clearReviewImportDataLayer();
     this.selectedLayer = $event.data as LayerListModel;
-    this.onSelectLayer.emit(this.selectedLayer);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
+  onSelectAddingType(mode: string){
+    this.clearReviewImportDataLayer();
+    this.selectedAddingMode = mode;
+    if (mode == EditorWidgetConfig.mode.handmade){
+      this.addingByHandmade();
+    }
+    if (mode == EditorWidgetConfig.mode.import){
+      this.addingByImportExcel();
+    }
+    this.onSelectLayer.emit({
+      data: this.selectedLayer,
+      mode: this.selectedAddingMode
+    });
+  }
+ 
+  addingByHandmade(){
+    this.isFillInputAddingMode = false;
+    this.isAddingFeature = false;
+    this.isContinueAdding = false;
+  }
+
+  addingByImportExcel(){
+    this.isDisabledSubmitImport = true;
+    this.fileUpload = null;
+    this.mapService.resetDraw();
+  }
+
+  open(){
+    this._selectbox.refresh();
+    this.isHiddenEditorWidget = false;
+  }
+ 
+  close(){
+    this.isHiddenEditorWidget = true;
+    this.cancelAdd();
+    this.clearReviewImportDataLayer();
+    this.onClose.emit();
+  }
+
   onAddingFeature(data){
-    this.isFillInput = false;
+    this.isFillInputAddingMode = false;
     this.isAddingFeature = true;
-    this.addingData = data;
+    this.addingData = data.coord;
+    this.distWard = data.distWard;
   }
 
   submitAdd(){
     this.onAction.emit({
       data: this.addingData,
+      distWard: this.distWard,
       type: "submit"
     })
   }
@@ -104,9 +160,11 @@ export class EditorWidgetComponent implements OnInit {
 
   cancelAdd(){
     this.isAddingFeature = false;
+    this.selectedAddingMode = "";
     this.addingData = null;
-    this.loadData();
     this.selectedLayer = null;
+    // this.loadData();
+    this._selectbox.refresh();
     this.onAction.emit({
       type: "cancel"
     })
@@ -124,6 +182,7 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   cancelContinueAdding(){
+    this.selectedAddingMode = "";
     this.isContinueAdding = false;
     this.cancelAdd();
   }
@@ -132,15 +191,134 @@ export class EditorWidgetComponent implements OnInit {
   //#region filling coordinates to add
   submitFillingCoordinates(coord){
     let data = [parseFloat(coord.longitude), parseFloat(coord.latitude)];
-    this.onAddingFeature(data)
+    let geom = this.mapService.getGeometryFromCoordinates(data);
+    this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+      let result = {
+        distWard: e,
+        coord: data
+      }
+      this.onAddingFeature(result);
+    })
   }
 
   onFillInput(){
-    this.isFillInput = true;
+    this.isFillInputAddingMode = true;
   }
 
   hideFillInput(){
-    this.isFillInput = false;
+    this.isFillInputAddingMode = false;
+  }
+  //#endregion
+
+  //#region IMPORT EXCEL
+  onFileSelected($event){
+    if (this.fileUpload) this.fileUpload = null;
+
+    //get and check file
+    this.fileUpload = $event.target.files[0];
+    if (this.fileUpload.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") this.isDisabledSubmitImport = false;
+    else {
+      this.toast.error(this.translate.instant("editor-widget-import_invalid_file"));
+      this.isDisabledSubmitImport = true;
+    }
+
+    //review file name
+    var fileName = this.fileUpload.name;
+    var nextSibling = $event.target.nextElementSibling;
+    nextSibling.innerText = fileName;
+
+    //read excel  with file reader & xlsx
+    const reader: FileReader = new FileReader();
+    reader.readAsBinaryString(this.fileUpload);
+    reader.onload = (e: any) => {
+      const binarystr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(binarystr, { type: 'binary' });
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      this.excelFileData = data;
+    };
+  }
+
+  reviewImportExcel(){
+    this.clearReviewImportDataLayer();
+    let type = "";
+    if (this.selectedLayer.code == "IndustrialPark" || this.selectedLayer.code == "IndustrialCluster") type = "Polygon";
+    else type = "Point";
+    if (!this.excelFileData) this.toast.error(this.translate.instant("editor-widget-error_import_file_null"));
+    else {
+      let check : boolean = true;
+      let isHaveCoordFields : boolean = true;
+      this.excelFileData.map(e => {
+        if (!e.ShapeCoords) {
+          isHaveCoordFields = false;
+          return
+        } else {
+          if (type === "Point") {
+            let coordStrArr = e.ShapeCoords.split(",");
+            let coordinates = [parseFloat(coordStrArr[0]), parseFloat(coordStrArr[1])];
+            if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
+              check = false;
+              return
+            }
+          } else {
+            let coordStrArr = e.ShapeCoords.split(";");
+            if (coordStrArr.length < 4) {
+              check = false;
+              return
+            }
+            for (let coordStr of coordStrArr) {
+              let _coord = coordStr.split(",");
+              let coordinates = [parseFloat(_coord[0]), parseFloat(_coord[1])];
+              if (isNaN(coordinates[0]) || isNaN(coordinates[1])) {
+                check = false;
+                return
+              }
+            }
+          }
+        }
+        
+      });
+      if (!isHaveCoordFields) {
+        this.toast.error(this.translate.instant("editor-widget-error_import_file_miss_coord"));
+      } else {
+        if (check) this.mapService.showImportExcelData(type, this.excelFileData);
+        else this.toast.error(this.translate.instant("editor-widget-error_import_file"));
+      }
+    }
+  }
+
+  clearReviewImportDataLayer(){
+    this.mapService.clearImportExcelData();
+  }
+
+  submitImportExcel(){
+    try {
+      this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("editor-widget-import_file_success"));
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  downloadSampleFile(){
+    let tmp = new Date().getTime();
+    let fileName = this.selectedLayer.code + "_";
+    if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
+    fileName += tmp;
+    let url = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx"
+    let link = document.createElement("a");
+        link.download = fileName;
+        link.href = url;
+        link.click();
   }
   //#endregion
 }

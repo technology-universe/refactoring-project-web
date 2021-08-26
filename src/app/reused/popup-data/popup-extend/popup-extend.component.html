@@ -1,8 +1,11 @@
-<div class="card popup-extend" [hidden]="isHiddenPopup">
+<div class="card popup-extend" [@popupAnimations]="isHiddenPopup ? 'close' : 'open'"
+    [ngClass]="{'top-right': position === 'top-right', 'top-left': position === 'top-left'}" 
+    *ngIf="!isHiddenPopup"
+>
     <div class="card-header">
-        <p class="mb-0 pb-0"><b>{{'popup-info-modal-title' | translate}}</b></p> 
-        <span class="popup-subtitle">{{title}}</span>
-        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-close mdi-18px"></i></button>
+        <p class="mb-0 pb-0 text-center"><b>{{'popup-info-modal-title' | translate}}</b></p> 
+        <span class="popup-subtitle text-overflow text-center">{{title}}</span>
+        <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
     <div class="card-body p-1">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -23,18 +26,18 @@
                 </table>
                 <div class="mt-2" *ngIf="showingData.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                </div>
-                <div *ngIf="showingData.length">
-                    <ngb-pagination 
-                        [(page)]="page" 
-                        [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
-                        aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
-                    ></ngb-pagination>
-                </div>    
+                </div>   
             </div>
         </perfect-scrollbar>
     </div>
-    <!-- <div class="card-footer text-right">
-        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>
-    </div> -->
+    <div class="card-footer text-right">
+        <!-- <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button> -->
+        <div *ngIf="showingData.length">
+            <ngb-pagination 
+                [(page)]="page" 
+                [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+            ></ngb-pagination>
+        </div> 
+    </div>
 </div>

@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface, Position } from 'ngx-perfect-scrollbar';
-import { districtName, districtNames, layer, layerName, statistic, wardName, wardNames } from '../shared/sharemodles/models';
+import { districtNames, layer, statistic, wardNames } from '../shared/sharemodles/models';
 import * as _moment from 'moment';
 import { ReportService } from '../shared/services/report.service';
 import { Location } from '@angular/common';
@@ -20,10 +20,10 @@ export class CreatStatisticComponent implements OnInit {
   formatdate = 'dd/MM/yyyy';
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
-  districtName: districtNames[] = districtName;
-  wardName: wardNames[] = wardName;
+  districtName: any;
+  wardName: any;
   wardNames: wardNames[] = [];
-  layer: layer[] = layerName;
+  layer: layer[] ;
   model: { start: Date , end: Date  };
   active: string;
   statistics: statistic = {

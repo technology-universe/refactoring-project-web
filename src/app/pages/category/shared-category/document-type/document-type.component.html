@@ -1,38 +1,23 @@
 <div class="detail-page">
     <div class="row">
         <div class="col-12">
-            <div class="group-right-items row">
-                <form class="app-search mr-2">
-                    <div class="position-relative">
-                        <searchbox [id]='"searchDocumentType"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                    </div>
-                </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
-            </div>
-        </div>
-    </div>
-    
-    <div class="row">
-        <div class="col-12">
             <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                <ngb-tab id="province">
+                <ngb-tab id="legal">
                     <ng-template ngbTabTitle>
                         {{"category-document-type_title-tab-legal" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-legal-document-type [searchKey]="searchKey"></app-legal-document-type>
+                        <app-legal-document-type></app-legal-document-type>
                     </ng-template>
                 </ngb-tab>
-                <ngb-tab id="district">
+                <ngb-tab id="administrative">
                     <ng-template ngbTabTitle>
                         {{"category-document-type_title-tab-administrative" | translate}}
                     </ng-template>
                     <ng-template ngbTabContent>
-                        <app-administrative-document-type [searchKey]="searchKey"></app-administrative-document-type>
+                        <app-administrative-document-type></app-administrative-document-type>
                     </ng-template>
                 </ngb-tab>
-
-                
             </ngb-tabset>
         </div>   
     </div>

@@ -17,7 +17,7 @@ export class MainComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    searchKey: string = ''
+    
 
     constructor(private location: Location, public toast: ToastrService, public translate: TranslateService,
         private routerService: Router, public activatedRoute: ActivatedRoute) {
@@ -35,16 +35,10 @@ export class MainComponent implements OnInit {
 
     changeTab($event) {
         this.active = $event.nextId;
-        this.location.replaceState("category/shared/11");
+        this.location.replaceState("category/shared/11/" + this.active);
     }
 
     
     submit(event) {
-        console.log(event)
     }
-
-    search($event: any){
-        this.searchKey = $event.search_string
-    }
-
 }
