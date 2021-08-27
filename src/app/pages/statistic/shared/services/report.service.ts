@@ -27,7 +27,8 @@ export class ReportService {
     private statistic = new BehaviorSubject<any>('');
     statisticOb = this.statistic.asObservable();
 
-
+    // private refesStatistic = new BehaviorSubject<any>('');
+    // refesStatisticObservable = this.refesStatistic.asObservable();
 
     token: string;
 
@@ -46,6 +47,10 @@ export class ReportService {
     shreStatistic(statistic) {
         this.statistic.next(statistic);
     }
+
+    // sharerefesStatistic(data) {
+    //     this.refesStatistic.next(data);
+    // }
 
     systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
@@ -105,7 +110,6 @@ export class ReportService {
         });
 
         const url = this.reportAPI.concat(Constant.STATISTIC_GET_CREATEEXCEL);
-        console.log(this.http.post(url, data, { headers: headers }))
         return this.http.post(url, data, { headers: headers ,responseType:'blob' });
     }
     createReportCtrol(data:any) {

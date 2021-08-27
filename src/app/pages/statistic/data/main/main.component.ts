@@ -25,7 +25,7 @@ const moment = _moment;
 export class MainComponent implements OnInit {
 
   formatdate = 'dd/MM/yyyy';
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   actionFormGroup: FormGroup;
   districtName: any;
   // wardName: any;
@@ -54,12 +54,13 @@ export class MainComponent implements OnInit {
   timeSatistic: any;
   areaSatistic: any;
   critrrionSatistic: any;
+  showOrHiden: boolean;
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
   isHiddenEditorWidget: boolean = true;
   selectboxTitle: string = "search-widget-selectbox_title";
-  selectboxTitleCriterion: string = "statistic-select-criterion";
+  // selectboxTitleCriterion: string = "statistic-select-criterion";
 
   constructor(
     private statistictService: ReportService,
@@ -78,7 +79,7 @@ export class MainComponent implements OnInit {
 
 
   ngOnInit(): void {
-    //generate month, quarter
+    this.showOrHiden = false;
     this.quartersOfYear = this.baseService.generateQuartersOfYear();
     this.years = this.getyear();
     this.loadListLayer();
@@ -110,7 +111,12 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         // bug
         if (result.code == 0) {
+          let data = {
+            code: 'null',
+            name:"--- Chọn lớp dữ liệu ---"
+          }
           this.layer = result.data;
+          this.layer.unshift(data);
           console.log(this.layer)
         } else {
           this.toast.error(result.message);
@@ -147,7 +153,7 @@ export class MainComponent implements OnInit {
     for (var i = startYear; i <= currentYear; i++) {
       years.push(i);
     }
-    years.sort(function(a, b){return b - a});
+    years.sort(function (a, b) { return b - a });
     return years;
   }
   openSaveStatisticModal() {
@@ -195,6 +201,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.statistictService.shreData(result);
           this.toast.success(result.message);
+          this.showOrHiden = true;
 
           // this.statistictService.shreData(dataexample);
         } else {
@@ -244,13 +251,13 @@ export class MainComponent implements OnInit {
     if (this.selectionWard == null && this.selectionDistrict != null) {
       this.selectionWard = 'all';
     }
-    if (this.selectionWard == null && this.selectionDistrict == null) {
-      this.areaSatistic = null;
-    }
-    else this.areaSatistic = {
-      districtCode: this.selectionDistrict,
-      wardCode: this.selectionWard
-    }
+    // if (this.selectionWard == null && this.selectionDistrict == null) {
+    //   this.areaSatistic = null;
+    // }
+    // else this.areaSatistic = {
+    //   districtCode: this.selectionDistrict,
+    //   wardCode: this.selectionWard
+    // }
   }
   checkCriterion() {
     if (this.selectionCriterionId == null) {
@@ -277,6 +284,8 @@ export class MainComponent implements OnInit {
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
     console.log(this.selectionDataId)
+    this.statistictService.shreData('change');
+    this.showOrHiden = false
     this.getListCriterion(this.selectionDataId);
   }
   getListCriterion(e) {
@@ -302,7 +311,7 @@ export class MainComponent implements OnInit {
   onChangeCriterion($event) {
     // console.log($event);
     this.selectionCriterionId = $event.target.value;
-    if (this.selectionCriterionId == '') { this.selectionCriterionId = null }
+    if (this.selectionCriterionId == 'null') { this.selectionCriterionId = null }
     console.log(this.selectionCriterionId)
   }
 
@@ -412,6 +421,16 @@ export class MainComponent implements OnInit {
   open() {
     this._selectbox.refresh();
     this.isHiddenEditorWidget = false;
+  }
+  resetStatistic() {
+    this.showOrHiden = false;
+    this.statisticByTimeId = null;
+    this.selectionDistrict = null;
+    this.selectionWard = null;
+    this.selectionCriterionId = null;
+    this._selectbox.refresh();
+    this.selectionDataId = null;
+    this.statistictService.shreData('change');
   }
 
 }
