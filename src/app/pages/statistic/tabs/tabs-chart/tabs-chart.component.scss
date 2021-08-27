@@ -1,9 +1,32 @@
 .location{
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0rem;
+    right: 0rem;
 
 }
 .dropdown .dropdown-menu{
     margin-top: 0 !important;
+}
+.navTitle{
+    cursor: pointer;
+}
+.fontDrop{
+    font-size: 0.8rem;
+}
+.dropdown .dropdown-menu .dropdown-item{
+    font-size: 0.8rem !important;
+    padding: 0.25rem;
+
+}
+.colorDown{
+    color: white;
+}
+.colorExcel{
+    color: rgb(56, 161, 56);
+}
+.colorPdf{
+    color: rgb(211, 92, 92);
+}
+.dropdown-menu{
+    min-width:8rem !important;
 }
