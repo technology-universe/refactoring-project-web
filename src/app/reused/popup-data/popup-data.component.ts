@@ -7,7 +7,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsService } from '@core/services/fields/fields.service';
-import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '../shared/config/popup.config';
@@ -16,7 +16,6 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { LayerListModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'popup-data',
@@ -197,7 +196,8 @@ export class PopupDataComponent implements OnInit {
           this._basicInforData[key] = {
             value: value,
             name: field.name,
-            seqNumber: field.seqNum
+            seqNumber: field.seqNum,
+            dataType: field.dataType
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
@@ -214,13 +214,29 @@ export class PopupDataComponent implements OnInit {
           this._detailInforData[key] = {
             value: value,
             name: field.name,
-            seqNumber: field.seqNum
+            seqNumber: field.seqNum,
+            dataType: field.dataType
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }
+    console.log(this._basicInforData)
+    console.log(this._detailInforData)
   } 
+
+  checkAndFormatValue(data: PopupDataModel, value: string){
+    if (data.dataType == "Date"){
+      const [year, month, day] = value.split('-');
+      return `${day}-${month}-${year}`;
+    } else if (data.dataType == "DateTime") {
+      const [date, time] = value.split(' ');
+      const [year, month, day] = date.split('-');
+      return `${time} ${day}-${month}-${year}`;
+    } else {
+      return value;
+    }
+  }
 
   checkType(value){
     return typeof value;

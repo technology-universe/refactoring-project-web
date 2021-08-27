@@ -117,7 +117,9 @@ export class MapComponent implements AfterViewInit {
         name: data.name
       }
     ]
-    if (this._map) this.loadMapData();
+    setTimeout(() => {
+      if (this._map) this.loadMapData();
+    }, 500);
   }
 
   closePopupData(){
