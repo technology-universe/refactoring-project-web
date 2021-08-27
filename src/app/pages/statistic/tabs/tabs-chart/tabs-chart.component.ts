@@ -623,7 +623,7 @@ export class TabsChartComponent implements OnInit {
 
     }
 
-    let timeout = 300 * this.titleStatictis.length;
+    let timeout = 310 * this.titleStatictis.length;
     setTimeout(() => {
       if (this.titleStatictis.length > 1) {
         this.selectItem(this.titleStatictis[this.indexSelectTab], this.indexSelectTab);
