@@ -10,8 +10,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class SyncLogService {
-    // apiUrl = environment.MAIN_API_URL
-    apiUrl = 'http://localhost:9978/doit-api-main/v1/'
+    apiUrl = environment.MAIN_API_URL
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -41,15 +40,16 @@ export class SyncLogService {
         return this.http.get(url, { headers: headers })
     }
 
-    getListPaging(page: number, sort: string, sortBy: string, searchKey: string) {
+    getListPaging(pageIndex: number, pageSize: number, sortBy: string, sortOrder: string,  searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.SYNC_LOG_LIST_PAGING)
-            .replace("{page}", "" + page)
-            .replace("{sort}", sort)
+            .replace("{pageIndex}", "" + pageIndex)
+            .replace("{pageSize}", "" + pageSize)
+            .replace("{sortOrder}", sortOrder)
             .replace("{sortBy}", sortBy)
             .replace("{searchKey}", searchKey);
         return this.http.get(url, { headers: headers });

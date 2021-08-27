@@ -42,7 +42,7 @@
                         <td *ngIf="item.syncStatus.name === 'Thực thi thất bại'" class="text-center"><label class="badge badge-pill badge-bg-danger">{{item.syncStatus.name}}</label></td>
                         <td *ngIf="item.syncStatus.name === 'Đã thực thi thành công'" class="text-center"><label class="badge badge-pill badge-bg-success">{{item.syncStatus.name}}</label></td>
 
-                        <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt | date: "yyyy-MM-dd HH:mm:ss"}}</td>
+                        <td *ngIf="item.statusUpdAt" class="text-center">{{item.statusUpdAt}}</td>
                         <td *ngIf="!item.statusUpdAt" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
 
                         <td class="text-center">

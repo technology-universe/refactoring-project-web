@@ -147,6 +147,7 @@ export class MainComponent implements OnInit {
     for (var i = startYear; i <= currentYear; i++) {
       years.push(i);
     }
+    years.sort(function(a, b){return b - a});
     return years;
   }
   openSaveStatisticModal() {
@@ -181,7 +182,8 @@ export class MainComponent implements OnInit {
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId
     }
-    console.log(this.data)
+    console.log(this.data);
+    this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
   }
   callApi(data) {
