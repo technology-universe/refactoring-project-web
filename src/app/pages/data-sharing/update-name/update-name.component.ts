@@ -33,8 +33,9 @@ export class UpdateNameComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TextValidator])
+      name: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
+      seqNum: new FormControl('', [Validators.required])
     })
   }
 
@@ -46,6 +47,9 @@ export class UpdateNameComponent implements OnInit {
   }
   get nameEn() {
     return this.actionFormGroup.get('nameEn');
+  }
+  get seqNum() {
+    return this.actionFormGroup.get('seqNum');
   }
 
 
@@ -94,6 +98,7 @@ export class UpdateNameComponent implements OnInit {
           this.actionFormGroup.setValue({
             name: this.data.name,
             nameEn: this.data.nameEn,
+            seqNum: this.data.seqNum
           })
         } else {
           this.toast.error(result.message);

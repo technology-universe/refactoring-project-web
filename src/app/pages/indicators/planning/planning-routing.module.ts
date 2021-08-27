@@ -16,10 +16,10 @@ const routes: Routes = [
   { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
   { path: 'add-data/:id', canActivate: [AuthGuard], component: AddDataComponent },
   { path: 'time/:id', canActivate: [AuthGuard], component: PlanningTimeComponent },
-  { path: 'view-report/report1', canActivate: [AuthGuard], component: Report1Component },
+  { path: 'view-report', canActivate: [AuthGuard], component: ViewReportComponent },
+/*   { path: 'view-report/report1', canActivate: [AuthGuard], component: Report1Component },
   { path: 'view-report/report2', canActivate: [AuthGuard], component: Report2Component },
-  { path: 'view-report/report3', canActivate: [AuthGuard], component: Report3Component },
-  { path: 'view-report/:id', canActivate: [AuthGuard], component: ViewReportComponent }
+  { path: 'view-report/report3', canActivate: [AuthGuard], component: Report3Component } */
 ];
 
 @NgModule({

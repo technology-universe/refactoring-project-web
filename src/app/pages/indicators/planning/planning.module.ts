@@ -17,9 +17,10 @@ import { ViewReportComponent } from './view-report/view-report.component';
 import { Report1Component } from './view-report/report1/report1.component';
 import { Report2Component } from './view-report/report2/report2.component';
 import { Report3Component } from './view-report/report3/report3.component';
+import { PlanningSelectModalComponent } from './planning-select-modal/planning-select-modal.component';
 
 @NgModule({
-  declarations: [PlanningComponent, CreateComponent, AddDataComponent, TargetCreateModalComponent, PlanningTimeComponent, ViewReportComponent, Report1Component, Report2Component, Report3Component],
+  declarations: [PlanningComponent, CreateComponent, AddDataComponent, TargetCreateModalComponent, PlanningTimeComponent, ViewReportComponent, Report1Component, Report2Component, Report3Component, PlanningSelectModalComponent],
   imports: [
     CommonModule,
     PlanningRoutingModule,

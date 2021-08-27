@@ -55,6 +55,23 @@ export class Basic {
         return array;
     }
 
+    public static sortObj(obj: object, byField, type) {
+        let arr = []
+        for (const [key, value] of Object.entries(obj)) {
+            arr.push({
+                key: key,
+                value: value,
+                sortField: value[byField]
+            })
+        }
+        arr = this.sort(arr, "sortField", type);
+        let newObj = {};
+        arr.map(data => {
+            newObj[data.key] = data.value
+        })
+        return newObj
+    }
+
     public static pushObj(array, obj) {
         if (array.some(data => data.id === obj.id)) {
             return array;
@@ -224,6 +241,17 @@ export class Basic {
             window.URL.revokeObjectURL(exportData);
             link.remove();
         }, 100);
+    }
+
+    public static formatDate(date: string){
+        const [year, month, day] = date.split('-');
+        return `${day}-${month}-${year}`;
+    }
+
+    public static formatDateTime(dateTime: string){
+        const [date, time] = dateTime.split(' ');
+        const [year, month, day] = date.split('-');
+        return `${time} ${day}-${month}-${year}`;
     }
 }
 

@@ -25,6 +25,7 @@ export class LayerFieldsModel {
     objClassSubCode: string;
     apiURL: string;
     componentUI: string;
+    seqNum: number;
 }
 
 export class LayerEditorModel {
@@ -41,4 +42,11 @@ export class ClickResultModel {
 export class UpdateFieldNameModel {
     name: string;
     nameEn: string;
+}
+
+export class PopupDataModel {
+    value: any;
+    name: string;
+    seqNumber: number;
+    dataType: string;
 }

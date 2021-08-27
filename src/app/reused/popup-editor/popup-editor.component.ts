@@ -115,6 +115,14 @@ export class PopupEditorComponent implements OnInit {
   originalOrder(){
     return 0;
   }
+
+  orderBySeqNumber = (old, nw) => {
+    if( old.value.seqNumber > nw.value.seqNumber){
+      return 1
+    } else {
+      return -1
+    }
+  }
   //#endregion
  
   //#region Animation Layout
@@ -205,6 +213,7 @@ export class PopupEditorComponent implements OnInit {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
+          seqNumber: field.seqNum,
           value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : ""
@@ -218,6 +227,7 @@ export class PopupEditorComponent implements OnInit {
           this._returnData[field.code] = {
             type: field.dataType,
             name: field.name,
+            seqNumber: field.seqNum,
             value: value,
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : ""
@@ -242,6 +252,7 @@ export class PopupEditorComponent implements OnInit {
           this._returnData[field.code] = {
             type: "ArrayObjType",
             name: field.name,
+            seqNumber: field.seqNum,
             value: this._isCreatePopup ? null : value,//dạng string[]
             apiUrl: field.apiURL ? field.apiURL : "",
             componentUi: field.componentUI ? field.componentUI : ""
@@ -251,7 +262,17 @@ export class PopupEditorComponent implements OnInit {
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
+          seqNumber: field.seqNum,
           value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : ""
+        } as PopupEditorInputModel; 
+
+        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          seqNumber: field.seqNum,
+          value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : ""
         } as PopupEditorInputModel; 

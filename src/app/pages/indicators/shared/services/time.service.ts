@@ -22,7 +22,7 @@ export class TimeService {
         let toYear = (new Date()).getFullYear() + 1;
 
         let years: string[] = [];
-        for(let i = formYear ; i <= toYear ; ++i){
+        for(let i = toYear ; i >= formYear ; --i){
             years.push(i.toString());
         }
         return years;
@@ -39,7 +39,13 @@ export class TimeService {
     }
 
     getDetail(id: string) {
-        //return this.times.filter(x => x.id == id)[0];
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.INDICATOR_TIME_DETAIL).replace('{id}', id);
+          return this.http.get(url, {headers: headers});
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {

@@ -1,23 +1,26 @@
 export interface dataCreateApi {
-    classCode: string,
-    classSubCode: string,
-    time: {
-        year: number,
-        quarter: string,
-        month: number,
-        timeStart: string,
-        timeEnd: string
-    },
-    area: {
-        districtCode: string,
-        wardCode: string
-    },
-    criteria: {
-        fieldCode: string,
-        fieldValue: string
-    }
+  objClassCode: string,
+  objClassSubCode: string,
+  timeType: string,
+  year: number,
+  quarter: number,
+  month: number,
+  fromDate: string,
+  toDate: string,
+  districtCode: string,
+  wardCode: string,
+  criteriaCode: string
 }
-
+export interface criteria {
+	code: string,
+	name: string,
+	values: [
+		{
+			code: string,
+			name: string
+		}
+	]
+}
 
 
 export interface dataChartTabs {

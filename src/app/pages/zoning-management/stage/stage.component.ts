@@ -39,7 +39,7 @@ export class StageComponent implements OnInit {
   }
 
   searchData() {
-      this.stageService.getList().subscribe(rs => {
+      this.stageService.getList('','','').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStage = result.data
@@ -66,8 +66,8 @@ export class StageComponent implements OnInit {
   }
 
   delete(id: string){
-    this.title = "category-prod-eqpt-chemical-confirmdelete_title";
-    this.subTitle = "category-prod-eqpt-chemical-confirmdelete_subtitle";
+    this.title = "zoning-management-stage-confirmdelete_title";
+    this.subTitle = "zoning-management-stage-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }

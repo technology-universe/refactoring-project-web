@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PlanningTimeComponent } from './planning-time.component';
+import { IndustrialClustersComponent } from './industrial-clusters.component';
 
-describe('PlanningTimeComponent', () => {
-  let component: PlanningTimeComponent;
-  let fixture: ComponentFixture<PlanningTimeComponent>;
+describe('IndustrialClustersComponent', () => {
+  let component: IndustrialClustersComponent;
+  let fixture: ComponentFixture<IndustrialClustersComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PlanningTimeComponent ]
+      declarations: [ IndustrialClustersComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PlanningTimeComponent);
+    fixture = TestBed.createComponent(IndustrialClustersComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

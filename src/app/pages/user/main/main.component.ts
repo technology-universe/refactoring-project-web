@@ -10,6 +10,7 @@ import { CacheAll } from '@core/lib/cache';
 import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { TTL } from '@app/core/constant/AnyConstant';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-main',
@@ -84,5 +85,9 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  formatDate(date: string){
+    return Basic.formatDate(date);
   }
 }

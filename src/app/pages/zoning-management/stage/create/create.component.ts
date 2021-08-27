@@ -96,7 +96,7 @@ export class CreateComponent implements OnInit {
           this.actionFormGroup.setValue({
             "id": this.stageDetail.id,
             "code": this.stageDetail.code,
-            "stage": this.stageDetail.stage,
+            "stage": this.stageDetail.name,
             "fromDate": formatDate(this.stageDetail.fromDate, 'yyyy-MM-dd', 'en-US'),
             "toDate": formatDate(this.stageDetail.toDate, 'yyyy-MM-dd', 'en-US')
           });
@@ -124,7 +124,7 @@ export class CreateComponent implements OnInit {
       try {
         const reqObjectData = {
           "code": data.code,
-          "stage": data.stage,
+          "stage": data.name,
           "fromDate": data.fromDate,
           "toDate": data.toDate,
         }

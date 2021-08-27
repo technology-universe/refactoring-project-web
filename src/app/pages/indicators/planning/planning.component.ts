@@ -113,7 +113,7 @@ export class PlanningComponent implements OnInit {
   }
 
   addTime(id: string){
-    this.routerService.navigate(['indicators/planning/time', id], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/time', id], { queryParams: { Module: "planning" } });
   }
 
   delete(id: string) {

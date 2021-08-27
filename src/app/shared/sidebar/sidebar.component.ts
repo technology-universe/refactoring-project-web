@@ -77,8 +77,9 @@ export class SidebarComponent implements OnInit {
   checkImg(){
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
-    else return true;
+    // if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
+    // else return true;
+    return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
   getUserLastname(){
@@ -193,15 +194,15 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Quản lý kế hoạch", //"sidebar-menu-indicators_planning",
+            name: "Quản lý kế hoạch chỉ tiêu", //"sidebar-menu-indicators_planning",
             routerLink: "/indicators/planning",
           },
           {
-            name: "Chỉ tiêu", //"sidebar-menu-indicators_target",
-            routerLink: "/indicators/target",
+            name: "Cập nhật dữ liệu cho các chỉ tiêu", //"sidebar-menu-indicators_target",
+            routerLink: "/indicators/value-target",
           },
           {
-            name: "Nhập báo cáo", //"sidebar-menu-indicators_report",
+            name: "Xem báo cáo", //"sidebar-menu-indicators_report",
             routerLink: "/indicators/report",
           }
         ]

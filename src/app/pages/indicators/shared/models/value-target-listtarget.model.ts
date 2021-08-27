@@ -2,11 +2,15 @@ export class ValueTargetListTargetModel {
     id: string
     name: string
     description: string
-    reportId: string
+    unitId: string
+    show: string
+    targetValue: string
+    forecast: string
     parentId: string
+    planId: string
     //parent: ValueTargetSelModel
     //childCount: number
-    show: string
+    unitName: string
     
     valueTargetId: string
     timeId: string

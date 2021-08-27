@@ -6,9 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsService } from '@core/services/fields/fields.service';
-import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
-import { CacheAll } from '@app/core/lib/cache';
-import { TTL, CacheConst } from '@core/constant/AnyConstant';
+import { LayerFieldsModel, PopupDataModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -32,6 +30,7 @@ import { AuthService } from '@core/services/auth/auth.service';
     ])
   ]
 })
+
 export class PopupComponent implements OnInit {
  /********************************
    **Component hiển thị giao diện**
@@ -90,6 +89,14 @@ export class PopupComponent implements OnInit {
   originalOrder(){
     return 0;
   }
+
+  orderBySeqNumber = (old, nw) => {
+    if( old.value.seqNumber > nw.value.seqNumber){
+      return 1
+    } else {
+      return -1
+    }
+  }
   
   //#endregion
 
@@ -137,27 +144,6 @@ export class PopupComponent implements OnInit {
     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
     
     //init dic and filter not showing fields
-    // for (let field of layerFields){
-    //   for (const [key, value] of Object.entries(this._basicInforData)) {
-    //     if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
-    //       this._basicInforData[key] = {
-    //         value: value,
-    //         name: field.name
-    //       }
-    //     } 
-    //     else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
-    //   }
-      
-    //   for (const [key, value] of Object.entries(this._detailInforData)) {
-    //     if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
-    //       this._detailInforData[key] = {
-    //         value: value,
-    //         name: field.name
-    //       }
-    //     } 
-    //     else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
-    //   }
-    // }
 
     for (const [key, value] of Object.entries(this._basicInforData)) {
       this._basicInforData[key] = {
@@ -168,7 +154,9 @@ export class PopupComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
           this._basicInforData[key] = {
             value: value,
-            name: field.name
+            name: field.name,
+            seqNumber: field.seqNum,
+            dataType: field.dataType
           }
         } 
         else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._basicInforData[key];
@@ -184,18 +172,32 @@ export class PopupComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase()  && field.allowShare === 1) {
           this._detailInforData[key] = {
             value: value,
-            name: field.name
+            name: field.name,
+            seqNumber: field.seqNum,
+            dataType: field.dataType
           }
         } 
         else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
       }
     }
-
     console.log(this._detailInforData)
   } 
 
   checkType(value){
     return typeof value;
+  }
+
+  checkAndFormatValue(data: PopupDataModel, value: string){
+    if (data.dataType == "Date"){
+      const [year, month, day] = value.split('-');
+      return `${day}-${month}-${year}`;
+    } else if (data.dataType == "DateTime") {
+      const [date, time] = value.split(' ');
+      const [year, month, day] = date.split('-');
+      return `${time} ${day}-${month}-${year}`;
+    } else {
+      return value;
+    }
   }
 
   checkNotShowingField(field: string){

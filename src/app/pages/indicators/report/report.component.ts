@@ -95,6 +95,6 @@ export class ReportComponent implements OnInit {
   }
 
   addTime(id: string){
-    this.routerService.navigate(['indicators/planning/time', id], { queryParams: {} });
+    this.routerService.navigate(['indicators/planning/time', id], { queryParams: {  Module: "report" } });
   }
 }
