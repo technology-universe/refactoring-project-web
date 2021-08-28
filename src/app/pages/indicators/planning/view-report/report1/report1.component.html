@@ -85,9 +85,9 @@
                         </tr>
                         <ng-container *ngFor="let vl of data[0]; let i = index">
                             <tr class="MainTable_Row">
-                                <td></td>
-                                <td *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>          
+                                <td>{{ i + 1 }}</td>
+                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
+                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>          
                                     <ng-container *ngFor="let vlArr of data; let j = index">
                                         <td>{{ (data[j])[i].value }}</td>
                                     </ng-container>

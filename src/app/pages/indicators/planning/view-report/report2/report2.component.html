@@ -119,9 +119,9 @@
                         </tr>
                         <ng-container *ngFor="let vl of currentValueModel; let i = index">
                             <tr class="MainTable_Row">
-                                <td></td>
-                                <td *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+                                <td>{{ i + 1 }}</td>
+                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
+                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
 
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Amount }}</td>
