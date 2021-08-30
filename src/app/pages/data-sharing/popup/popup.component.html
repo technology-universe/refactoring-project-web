@@ -31,9 +31,12 @@
                                 <span class="popup-content-title">{{item.value.name}}</span>:
                             </div>
                             <div class="col-7 p-1">
-                                <span *ngIf="!item.value.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
                                 <ng-template #valueNotNull>
-                                    <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else showArray" class="popup-content-value">{{item.value.value.name}}</span>
+                                    <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
+                                    <ng-template #checkShowTime>
+                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else showArray" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                    </ng-template>
                                     <ng-template #showArray>
                                         <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length >= 0; else showValueOnly" class="popup-content-value">
                                             <div *ngIf="item.value.value[0]" class="row w-100">
@@ -44,7 +47,7 @@
                                             </div>
                                         </div>
                                         <ng-template #showValueOnly>
-                                            <span class="popup-content-value">{{item.value.value}}</span>
+                                            <span class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value)}}</span>
                                         </ng-template>
                                     </ng-template>
                                 </ng-template>
@@ -65,11 +68,14 @@
                                 <span class="popup-content-title">{{item.value.name}}</span>:
                             </div>
                             <div class="col-7 p-1">
-                                <span *ngIf="!item.value.value; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
+                                <span *ngIf="!item.value.value || item.value.value.length === 0; else valueNotNull" class="popup-content-value"><i>{{'global_no-infor' | translate}}</i></span>
                                 <ng-template #valueNotNull>
                                     <span *ngIf="item.key == 'shape'; else checkNext" class="popup-content-value">{{item.value.value.type}}</span>
                                     <ng-template #checkNext>
-                                        <span *ngIf="item.key != 'shape' && checkType(item.value.value) == 'object' && item.value.value.name; else showArray" class="popup-content-value">{{item.value.value.name}}</span>
+                                        <span *ngIf="item.key != 'shape' && checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
+                                        <ng-template #checkShowTime>
+                                            <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else showArray" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                        </ng-template>
                                         <ng-template #showArray>
                                             <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length >= 0; else showValueOnly" class="popup-content-value">
                                                 <div *ngIf="item.value.value[0]" class="row w-100">
@@ -80,7 +86,7 @@
                                                 </div>
                                             </div>
                                             <ng-template #showValueOnly>
-                                                <span class="popup-content-value">{{item.value.value}}</span>
+                                                <span class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value)}}</span>
                                             </ng-template>
                                         </ng-template>
                                     </ng-template>

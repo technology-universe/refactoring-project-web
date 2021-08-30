@@ -18,12 +18,12 @@ import { criteria, dataexample } from '../../shared/sharemodles/models';
   styleUrls: ['./tabs-count.component.scss']
 })
 export class TabsCountComponent implements OnInit {
-  dataTable = [];
-  filterData = [];
-  dataTableFilter = [];
-  dataTableParent = [];
+  // dataTable = [];
+  // filterData = [];
+  // dataTableFilter = [];
+  // dataTableParent = [];
   dataTableChild = [];
-  allDataTable = [];
+  // allDataTable = [];
   dataStatistic: any;
   location = [];
   cri: criteria;
@@ -42,7 +42,7 @@ export class TabsCountComponent implements OnInit {
   statistic = [];
   searchKey: string = "";
   titleStatictis = [];
-
+  show: boolean = false;
   sort: string = "desc";
   sortBy: string = "createdAt";
 
@@ -62,8 +62,14 @@ export class TabsCountComponent implements OnInit {
       }
     })
     this.reported.dataTableOb.subscribe((res: any) => {
-      if (res != '') {
-
+      if (res == 'change') {
+        this.title = '';
+        this.titleStatictis = [];
+        this.objectData = [];
+        this.show = false;
+        this.dataTableGenerateAll = [];
+      }
+      if (res != '' && res != 'change') {
         this.titleStatictis = [];
         this.typeLocation = '';
         this.title = '';
@@ -72,8 +78,10 @@ export class TabsCountComponent implements OnInit {
         this.cri = res.data.structure.criteria;
         this.times = res.data.structure.times;
         this.objectClass = res.data.structure.objClass.name
+        this.show = true;
+
         if (this.cri != null && this.location != null && this.times != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 4;
           this.titleStatictis = this.times;
           this.checkDisOrWard(this.location);
@@ -81,7 +89,7 @@ export class TabsCountComponent implements OnInit {
           this.selectItem(this.titleStatictis[0], 0);
         }
         if (this.cri == null && this.location != null && this.times != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 3;
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
@@ -89,33 +97,33 @@ export class TabsCountComponent implements OnInit {
           this.selectItem(this.titleStatictis[0], 0);
         }
         if (this.cri != null && this.location == null && this.times != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.getObjectKey(this.cri);
           this.generateData2();
         }
         if (this.cri != null && this.location != null && this.times == null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.generateData21();
         }
         if (this.cri == null && this.location == null && this.times != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.getObjectKey(this.cri);
           this.generateData21();
         }
         if (this.cri == null && this.location != null && this.times == null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
           this.generateData21();
         }
         if (this.cri != null && this.location == null && this.times == null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.getObjectKey(this.cri);
           this.generateData21();
@@ -124,6 +132,7 @@ export class TabsCountComponent implements OnInit {
 
       }
     });
+
   }
   generateTitle() {
     this.title = "Thống kê số lượng";
@@ -512,9 +521,26 @@ export class TabsCountComponent implements OnInit {
   saveExcel() {
     try {
       this.reported.callExcel(this.dataStatistic).subscribe(res => {
+        console.log(res)
+
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
-        window.open(url);
+        // window.open(url);
+
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = this.title;
+
+        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+
+
+        setTimeout(() => {
+          // debugger
+          window.URL.revokeObjectURL(url);
+          link.remove();
+
+        }, 100
+        )
       });
     } catch (error) {
       this.toast.error(error.statusText);

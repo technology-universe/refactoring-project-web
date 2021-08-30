@@ -1,12 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
-import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 
-import { ValueTargetModel } from '../../../shared/models/value-target.model';
-import { ValueTargetListTargetModel } from '../../../shared/models/value-target-listtarget.model';
+import { PlanModel } from '../../../shared/models/plan.model';
+import { PlanService } from '../../../shared/services/plan.service';
+import { TimeModel } from '../../../shared/models/time.model';
+import { TimeService } from '../../../shared/services/time.service';
 import { ValueTargetService } from '../../../shared/services/value-target.service';
+import { ValueTargetListTargetModel } from '../../../shared/models/value-target-listtarget.model';
 
 @Component({
   selector: 'app-report3',
@@ -16,18 +20,29 @@ import { ValueTargetService } from '../../../shared/services/value-target.servic
 export class Report3Component implements OnInit {
 
   planId: string;
+  planDetail: PlanModel;
+
   timeId: string;
+  timeDetail: TimeModel;
+  currentValueModel: ValueTargetListTargetModel[];
+  month: number;
+  year: number;
 
-  valueTargetListTargets : ValueTargetListTargetModel[];
+  module: string;
 
-  constructor(private valueTargetService: ValueTargetService
+  constructor(private service: TimeService
+    , private valueTargetService: ValueTargetService
+    , private planService: PlanService
+    , private timeService: TimeService
+
     , public toast: ToastrService
+    , public translate: TranslateService
     , private routerService: Router
-    , public activatedRoute: ActivatedRoute
-    ) {
+    , public activatedRoute: ActivatedRoute) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.planId = params['PlanId'];
       this.timeId = params['TimeId'];
+      this.module = params['Module'];
     });
   }
 
@@ -36,35 +51,80 @@ export class Report3Component implements OnInit {
   }
 
   loadData() {
+    this.loadData_plan();
+    this.loadData_times();
+    this.loadData_target();
+  }
+
+  loadData_plan() {
     try {
-      this.valueTargetService.getTargetList(this.planId, this.timeId).subscribe(rs => {
+      this.planService.getDetail(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.valueTargetListTargets = result.data;
+          this.planDetail = result.data;
         } else {
           this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
       })
+
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  async loadData_times() {
+    try {
+      const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
+      if (resultTime.code == 0) {
+        this.timeDetail = resultTime.data;
+        let t = new Date(this.timeDetail.startDate);
+        this.month = t.getMonth() + 1;
+        this.year = t.getFullYear();
+      } else { this.toast.error(resultTime.message); }
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  async loadData_target() {
+    try {
+      const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId).toPromise();
+      if (result.code == 0) {
+        this.currentValueModel = result.data;
+      } else {
+        this.toast.error(result.message);
+      }
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  exportExcel() {
+    try {
+      this.valueTargetService.exportReport(this.planId, this.timeId).subscribe(rs => {
+        Basic.exportExcel(rs, "ValueTargetListTarget");
+      })
+
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  exportExcelFull() {
+    try {
+      this.valueTargetService.exportReportFull(this.planId, this.timeId).subscribe(rs => {
+        Basic.exportExcel(rs, "ValueTargetListTarget");
+      })
+
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
 
   back() {
-    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: {} });
-  }
-
-  exportExcel(){  
-    try {
-      this.valueTargetService.exportTargetListToExcel(this.planId, this.timeId).subscribe(rs => {
-        Basic.exportExcel(rs, "ValueTargetListTarget");
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    } 
-
+    this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
   }
 
 }
