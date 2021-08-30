@@ -175,9 +175,6 @@ export class PopupDataWardComponent implements OnInit {
         this.toast.error(error.statusText);
       }
     }
-    else {
-
-    }
   }
 
   getlocation() {
@@ -185,34 +182,30 @@ export class PopupDataWardComponent implements OnInit {
   }
 
   onChangeDistrict(evt) {
+    this.onAction.emit({
+      type: "changeDistrict",
+      district: evt
+    })
     console.log(evt);
   }
 
   onChangeWard(evt) {
+    this.onAction.emit({
+      type: "changeWard",
+      ward: evt
+    })
     console.log(evt);
   }
 
   updateLocation() {
-    this.submitAdd();
-  }
-
-  onAddingFeature(data) {
-    this.isAddingFeature = true;
-    this.addingData = data;
-  }
-
-  submitAdd() {
     this.onAction.emit({
       type: "submit"
     })
   }
 
-  refreshAdd() {
-
-  }
-
-  cancelAdd() {
-  
+  onAddingFeature(data) {
+    this.isAddingFeature = true;
+    this.addingData = data;
   }
 }
 
