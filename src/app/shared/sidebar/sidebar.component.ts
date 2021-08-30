@@ -186,11 +186,11 @@ export class SidebarComponent implements OnInit {
         isExpand: false,
         isAdmin: false,
         child: [{
-          name: "Quản lý quy hoạch", //"sidebar-menu-zoning",
-          routerLink: "/zoning-management",
+          name: "Dữ liệu quy hoạch", //"sidebar-menu-zoning",
+          routerLink: "/zoning-management/data",
         },
         {
-          name: "Quản lý giai đoạn quy hoạch", //"sidebar-menu-zoning-stage",
+          name: "Danh mục giai đoạn", //"sidebar-menu-zoning-stage",
           routerLink: "/zoning-management/stage",
         }]
       }, {
