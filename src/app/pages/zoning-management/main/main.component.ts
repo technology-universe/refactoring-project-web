@@ -199,25 +199,25 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  getClickData_ArcGIS(e) {
-    try {
-      let feature: any;
-      const featureLayer = this.clickLayer.layer;
-      const query = featureLayer.createQuery();
-      query.objectIds = [e.OBJECTID];
-      featureLayer.queryFeatures(query)
-        .then(function (response) {
-          feature = response.features[0];
+  // getClickData_ArcGIS(e) {
+  //   try {
+  //     let feature: any;
+  //     const featureLayer = this.clickLayer.layer;
+  //     const query = featureLayer.createQuery();
+  //     query.objectIds = [e.OBJECTID];
+  //     featureLayer.queryFeatures(query)
+  //       .then(function (response) {
+  //         feature = response.features[0];
 
-          this.clickLayerName = "data.objClass.name";
-          this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
+  //         this.clickLayerName = "data.objClass.name";
+  //         this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
 
-        });
+  //       });
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
 
   closeOtherWidgets(openWidget: string) {
     switch (openWidget) {

@@ -1,6 +1,7 @@
-import { Component, AfterViewInit, Input } from '@angular/core';
+import { Component, AfterViewInit, Input, ViewChild } from '@angular/core';
 import { MapDefaultConfig } from '@core/map/map-config.constant';
-import { MapService } from '@core/map/services/map.service';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { MapService } from '../../shared/services/map.service';
 
 @Component({
   selector: 'add-on-widget',
@@ -12,12 +13,15 @@ export class AddOnWidgetComponent implements AfterViewInit {
    **Component hiển thị giao diện****
    **xử lý tính năng của các widget**
    **********************************/ 
-  constructor(private mapService: MapService) { }
+  constructor(private mapService: MapService, private modalService: NgbModal) { }
+
+  @ViewChild('productInfoModal') modal: any;
+  closeResult: string;
+  modalReference: NgbModalRef;
+
   isLocate: boolean = false;
 
-  ngAfterViewInit(): void {
-
-  }
+  ngAfterViewInit(): void { }
 
   locate() {
     this.mapService.locate((e)=>{
@@ -44,4 +48,25 @@ export class AddOnWidgetComponent implements AfterViewInit {
     }
   }
 
+  openIntroInfoModal(){
+    this.modalReference = this.modalService.open(this.modal, {
+          ariaLabelledBy: 'modal-basic-title', 
+          centered: false,
+          size: "md"
+    });
+  }
+
+  closeIntroInfoModal(){
+    this.modalReference.close();
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return  `with: ${reason}`;
+    }
+  }
 }

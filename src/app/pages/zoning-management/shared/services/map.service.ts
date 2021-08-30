@@ -139,7 +139,7 @@ export class MapService {
     })
   }
 
-  public locate(callback) {
+  public locate(callback){
     this._locate = new Locate({
       viewModel: { // autocasts as new LocateViewModel()
         view: this.mapView
