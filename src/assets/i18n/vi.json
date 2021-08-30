@@ -455,6 +455,7 @@
     "statistic-range_by_zone": "Theo khu vực",
     "statistic-range_by_zone-district": "--- Chọn Quận/Huyện/Thành Phố ---",
     "statistic-range_by_zone-ward": "--- Chọn Phường/Xã ---",
+    "statistic-range_by_zone-ward-all": "--- Tất cả Phường/Xã ---",
     "statistic-btn-title": "Thống kê",
     "statistic-reset":"Làm mới",
     "statistic-report": "BÁO CÁO THỐNG KÊ",
