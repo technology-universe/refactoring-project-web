@@ -14,6 +14,7 @@ import { PlanService } from '../../shared/services/plan.service';
 import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
+import { TargetModelListTarget } from '../../shared/models/target-listtarget.model';
 import { TargetService } from '../../shared/services/target.service';
 import { TimeService } from '../../shared/services/time.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
@@ -199,7 +200,7 @@ export class CreateComponent implements OnInit {
             this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let planTargets: PlanTargetModel[] = result.data;
+                    let planTargets: TargetModelListTarget[] = result.data;
                     planTargets.forEach(x => {
                         this.planTargetService.delete(x.id).subscribe(rs2 => {
                             let result2 = rs2 as ApiReturnModel;
@@ -265,7 +266,7 @@ export class CreateComponent implements OnInit {
             this.targetService.getByPlanId(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let targets: TargetModel[] = result.data;
+                    let targets: TargetModelListTarget[] = result.data;
 
                     this.treeService = new TreeService();
                     this.treeService.expandAll = true;

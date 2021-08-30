@@ -7,6 +7,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { ApiReturnModel } from '@shared/models/global.model';
 import { UsersModel } from '../../shared/models/user.model';
 import { Constant } from '@core/constant/AnyConstant';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-detail',
@@ -87,5 +88,9 @@ export class DetailComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  formatDate(date: string){
+    return Basic.formatDate(date);
   }
 }

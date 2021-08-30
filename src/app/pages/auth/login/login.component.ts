@@ -99,7 +99,7 @@ export class LoginComponent implements OnInit {
           //notify and redirect
           this.toast.success(this.translate.instant('auth_login-success'));
 
-          this.routerService.navigate([this.redirectUrl]).then(() => {
+          this.routerService.navigateByUrl(this.redirectUrl).then(() => {
             window.location.reload();
           });
         } 

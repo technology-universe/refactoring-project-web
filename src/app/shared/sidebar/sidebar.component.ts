@@ -77,8 +77,9 @@ export class SidebarComponent implements OnInit {
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
-    else return true;
+    // if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
+    // else return true;
+    return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
   getUserLastname() {

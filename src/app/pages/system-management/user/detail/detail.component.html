@@ -45,7 +45,7 @@
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-birthday' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="userDetail.birthday">{{userDetail.birthday}}</span>
+                                    <span *ngIf="userDetail.birthday">{{formatDate(userDetail.birthday)}}</span>
                                     <span *ngIf="!userDetail.birthday" class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div> 
