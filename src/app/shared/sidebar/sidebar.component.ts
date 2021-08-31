@@ -158,13 +158,158 @@ export class SidebarComponent implements OnInit {
           }
         ]
       }, {
-        name: "Danh mục", //"sidebar-menu-category",
-        routerLink: "/category",
+        name: "Danh mục dùng chung", //"sidebar-menu-shared-category",
+        routerLink: "/category/shared",
         icon: "mdi-format-list-bulleted",
         isExpand: false,
         isAdmin: false,
-        child: []
+        child: [
+          {
+            name: "Đơn vị hành chính",
+            routerLink: "/category/shared/1",
+          },
+          {
+            name: "Dân tộc", 
+            routerLink: "/category/shared/2",
+          },
+          {
+            name: "Tôn giáo", 
+            routerLink: "/category/shared/3",
+          },
+          {
+            name: "Giới tính", 
+            routerLink: "/category/shared/4",
+          },
+          {
+            name: "Quốc gia", 
+            routerLink: "/category/shared/5",
+          },
+          {
+            name: "Tổ chức", 
+            routerLink: "/category/shared/6",
+          },
+          {
+            name: "Phòng ban", 
+            routerLink: "/category/shared/7",
+          },
+          {
+            name: "Chức vụ", 
+            routerLink: "/category/shared/8",
+          },
+          {
+            name: "Doanh nghiệp", 
+            routerLink: "/category/shared/9",
+          },
+          {
+            name: "Tình trạng hồ sơ", 
+            routerLink: "/category/shared/10",
+          },
+          {
+            name: "Thủ tục hành chính", 
+            routerLink: "/category/shared/11",
+          },
+          {
+            name: "Loại văn bản", 
+            routerLink: "/category/shared/12",
+          },
+          {
+            name: "Hồ sơ đính kèm", 
+            routerLink: "/category/shared/13",
+          },
+          {
+            name: "Thời gian xử lí hồ sơ", 
+            routerLink: "/category/shared/14",
+          },
+        ]
       }, {
+        name: "Danh mục ngành công thương", //"sidebar-menu-iat-category",
+        routerLink: "/category/industry-and-trade",
+        icon: "mdi-format-list-bulleted",
+        isExpand: false,
+        isAdmin: false,
+        child: [
+          {
+            name: "Ngành kinh tế",
+            routerLink: "/category/industry-and-trade/1",
+          },
+          {
+            name: "Ngành sản phẩm", 
+            routerLink: "/category/industry-and-trade/2",
+          },
+          {
+            name: "Hàng hóa xuất nhập khẩu", 
+            routerLink: "/category/industry-and-trade/3",
+          },
+          {
+            name: "Đơn vị kinh tế, HCSN", 
+            routerLink: "/category/industry-and-trade/4",
+          },
+          {
+            name: "Lĩnh vực công thương", 
+            routerLink: "/category/industry-and-trade/5",
+          },
+          {
+            name: "Chỉ tiêu công thương", 
+            routerLink: "/category/industry-and-trade/6",
+          },
+          {
+            name: "Dịch vụ xuất nhập khẩu", 
+            routerLink: "/category/industry-and-trade/7",
+          },
+          {
+            name: "Hàng hóa, dịch vụ bình ổn giá", 
+            routerLink: "/category/industry-and-trade/8",
+          },
+          {
+            name: "Đơn vị tính", 
+            routerLink: "/category/industry-and-trade/9",
+          },
+          {
+            name: "Thiết bị SX/KD LPG/LNG/CNG", 
+            routerLink: "/category/industry-and-trade/10",
+          },
+          {
+            name: "Thiết bị SX/KD hóa chất", 
+            routerLink: "/category/industry-and-trade/11",
+          },
+          {
+            name: "Thiết bị SX/KD rượu", 
+            routerLink: "/category/industry-and-trade/12",
+          },
+          {
+            name: "Thiết bị SX/KD phát điện", 
+            routerLink: "/category/industry-and-trade/13",
+          },
+          {
+            name: "Thiết bị SX/KD thực phẩm", 
+            routerLink: "/category/industry-and-trade/14",
+          },
+          {
+            name: "Thiết bị SX/KD xăng dầu", 
+            routerLink: "/category/industry-and-trade/15",
+          },
+          {
+            name: "Thiết bị SX/KD thuốc lá", 
+            routerLink: "/category/industry-and-trade/16",
+          },
+          {
+            name: "Thiết bị SX/KD lĩnh vực CT", 
+            routerLink: "/category/industry-and-trade/17",
+          },
+          {
+            name: "Thực phẩm tươi sống", 
+            routerLink: "/category/industry-and-trade/18",
+          },
+          {
+            name: "Chất lượng sản phẩm", 
+            routerLink: "/category/industry-and-trade/19",
+          },
+          {
+            name: "Sản phẩm công nghiệp", 
+            routerLink: "/category/industry-and-trade/20",
+          },
+        ]
+      },{
         name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
         routerLink: "/major-handling",
         icon: "mdi-checkbox-multiple-marked-outline",

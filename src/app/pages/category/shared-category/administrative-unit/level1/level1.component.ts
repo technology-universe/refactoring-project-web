@@ -5,11 +5,11 @@ import { ToastrService } from 'ngx-toastr';
 import { AdministrativeUnitService } from '../../../shared/services/administrative-unit.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { formatDate } from '@angular/common';
 import { LgspProvince } from '@app/pages/category/shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-level1',
@@ -39,10 +39,10 @@ export class Level1Component implements OnInit {
 
     lgspList: LgspProvince[] = []
 
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, 
+        private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -107,7 +107,7 @@ export class Level1Component implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgspDVC(){
+    getListFromLgspDVC() {
         this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspProvince[]
@@ -117,14 +117,14 @@ export class Level1Component implements OnInit {
 
     //
     async submit() {
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
 
         let createMes = 0
         let updateMes = 0
-        for (let lgsp of this.lgspList){
+        for (let lgsp of this.lgspList) {
             let data = {
                 'code': lgsp.MATINHTHANH.toString(),
                 'name': lgsp.TENTINHTHANH.toString(),
@@ -132,9 +132,9 @@ export class Level1Component implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as ProvinceModel
-            if (this.listProvince.length == 0){
-                await this.service.createProvince(data).then(rs =>{
-                    if (rs['code'] == 0){
+            if (this.listProvince.length == 0) {
+                await this.service.createProvince(data).then(rs => {
+                    if (rs['code'] == 0) {
                         createMes = 0
                     }
                     else {
@@ -144,12 +144,12 @@ export class Level1Component implements OnInit {
             }
             else {
                 let exist = 0
-                for (let province of this.listProvince){
-                    if (province.lgspId == lgsp.MATINHTHANH){
+                for (let province of this.listProvince) {
+                    if (province.lgspId == lgsp.MATINHTHANH) {
                         exist = 1;
-                        if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)){
-                            await this.service.updateProvince(data, province.id).then(rs =>  {
-                                if (rs['code'] == 0){
+                        if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)) {
+                            await this.service.updateProvince(data, province.id).then(rs => {
+                                if (rs['code'] == 0) {
                                     updateMes = 0
                                 }
                                 else {
@@ -163,10 +163,10 @@ export class Level1Component implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     await this.service.createProvince(data).then(rs => {
-                        if (rs['code'] == 0){
+                        if (rs['code'] == 0) {
                             createMes = 0
                         }
                         else {
@@ -176,40 +176,45 @@ export class Level1Component implements OnInit {
                 }
             }
         }
-        if (this.createCheck > 0){
-            if (createMes == 0){
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
                 this.toast.success(this.translate.instant("category-province-create-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-province-create-failed"));
-            }    
+            }
         }
-        
+
         if (this.updateCheck > 0) {
             if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-province-update-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-province-update-failed"))
-            }    
+            }
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
         this.notifyModal.close();
     }
 
-    notify(){
+    notify() {
         let exist = 0
-        for (let lgsp of this.lgspList){
-            if (this.listProvince.length == 0){
+        this.notifyModal.listItem = []
+        for (let lgsp of this.lgspList) {
+            if (this.listProvince.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let province of this.listProvince){
-                    if (province.lgspId == lgsp.MATINHTHANH){
+                for (let province of this.listProvince) {
+                    if (province.lgspId == lgsp.MATINHTHANH) {
                         exist = 1;
-                        if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)){
+                        if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)) {
                             this.updateCount++
+                            // show list in modal
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -217,9 +222,11 @@ export class Level1Component implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     this.createCount++
+                    // show list in modal
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -229,11 +236,12 @@ export class Level1Component implements OnInit {
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 }

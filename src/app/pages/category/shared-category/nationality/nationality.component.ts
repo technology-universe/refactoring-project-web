@@ -6,9 +6,9 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { LgspNationality } from '../../shared/models/lgsp.model';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-nationality',
@@ -37,9 +37,9 @@ export class NationalityComponent implements OnInit {
 
     lgspList: LgspNationality[] = []
 
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private nationalityService: NationalityService, 
+    constructor(private router: Router, private nationalityService: NationalityService,
         public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
 
     ngOnInit(): void {
@@ -78,7 +78,7 @@ export class NationalityComponent implements OnInit {
     }
     //
     async submit() {
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
@@ -161,9 +161,12 @@ export class NationalityComponent implements OnInit {
 
     notify() {
         let exist = 0
+        this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
             if (this.allNationalitys.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
                 for (let nation of this.allNationalitys) {
@@ -171,6 +174,8 @@ export class NationalityComponent implements OnInit {
                         exist = 1;
                         if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
                             this.updateCount++
+                            // show list in modal
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -181,6 +186,8 @@ export class NationalityComponent implements OnInit {
 
                 if (exist == 0) {
                     this.createCount++
+                    // show list in modal
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -191,12 +198,13 @@ export class NationalityComponent implements OnInit {
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 
 }

@@ -14,10 +14,12 @@
             </div>
         </div>
     </div>
-
+    <div class="row group-right-items">
+        <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
+    </div>
     <div class="row mt-4">
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
                         <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>

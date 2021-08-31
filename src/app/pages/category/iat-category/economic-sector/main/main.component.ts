@@ -10,6 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import { TreeService } from '@app/pages/indicators/shared/utils/tree.service';
+import { TreeNodeItem } from '@app/pages/indicators/shared/utils/tree-node-item';
 
 @Component({
     selector: 'app-main',
@@ -33,75 +35,125 @@ export class MainComponent implements OnInit {
     trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
+
+    ecoms: EconomicSectorModel[] = []
   
-    constructor(public economicSectorService: EconomicSectorService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+    constructor(public economicSectorService: EconomicSectorService, public toast: ToastrService, 
+        private routerService: Router, public translate: TranslateService,
+        private treeService: TreeService,) { }
 
     ngOnInit(): void {
-        this.loadNodes();
+        this.treeNodes = []
+        this.loadTreeTable();
     }
 
-    json2TreeNode(jsonNode: any) : TreeNode {
-        let newNode : TreeNode = {
-            leaf: jsonNode.childCount == 0,
+    // json2TreeNode(jsonNode: any) : TreeNode {
+    //     let newNode : TreeNode = {
+    //         leaf: jsonNode.childCount == 0,
+    //         data: {
+    //             id: jsonNode.id,
+    //             code: jsonNode.code,
+    //             name: jsonNode.name,
+    //             parentCode: jsonNode.parentCode,
+    //             show: jsonNode.show
+    //         }
+    //     }
+    //     return newNode;
+    // }
+
+    // loadNodes(){
+    //     this.loading = true;
+
+    //     try {
+    //         this.economicSectorService.getByParentCode("0").subscribe(rs => {
+    //             let result = rs as ApiReturnModel;
+    //             if (result.code == 0) {
+    //                 let treeNodes : TreeNode[] = [];
+    //                 let ecoms : EconomicSectorModel[] = result.data;
+                    
+    //                 for (let ecom of ecoms) {
+    //                     treeNodes.push(this.json2TreeNode(ecom));
+    //                 }
+    //                 this.trees = treeNodes
+    //                 this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
+    //             } else {
+    //                 this.toast.error(result.message);
+    //             }
+    //         }, error => {
+    //             this.toast.error(error.statusText);
+    //         })
+
+    //     } catch (error) {
+    //         this.toast.error(error.statusText);
+    //     }
+    //     this.loading = false;
+    // }
+
+    // onNodeExpand(event) {
+    //     this.loading = true;
+    //     const node = event.node;
+        
+    //     try {
+    //         this.economicSectorService.getByParentCode(node.data.code).subscribe(rs => {
+    //             let result = rs as ApiReturnModel;
+    //             if (result.code == 0) {
+    //                 node.children = [];
+    //                 let ecoms : EconomicSectorModel[] = result.data;
+                    
+    //                 for (let ecom of ecoms) {
+    //                     node.children.push(this.json2TreeNode(ecom));
+    //                 }
+
+    //                 this.treeNodes = [...this.treeNodes];
+    //             } else {
+    //                 this.toast.error(result.message);
+    //             }
+    //         }, error => {
+    //             this.toast.error(error.statusText);
+    //         })
+
+    //     } catch (error) {
+    //         this.toast.error(error.statusText);
+    //     }
+    //     this.loading = false;
+    // }
+    // json => tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
                 show: jsonNode.show
-            }
+            },
+            children: []
         }
         return newNode;
     }
 
-    loadNodes(){
+    // tạo TreeTable (PrimeNG)
+    loadTreeTable() {
         this.loading = true;
-
+        this.ecoms = []
         try {
-            this.economicSectorService.getByParentCode("0").subscribe(rs => {
+            this.economicSectorService.getListShow(this.economicSectorService.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes : TreeNode[] = [];
-                    let ecoms : EconomicSectorModel[] = result.data;
-                    
-                    for (let ecom of ecoms) {
-                        treeNodes.push(this.json2TreeNode(ecom));
-                    }
-                    this.trees = treeNodes
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-
-    onPageChange(){
-        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-    }
-
-    onNodeExpand(event) {
-        this.loading = true;
-        const node = event.node;
-        
-        try {
-            this.economicSectorService.getByParentCode(node.data.code).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let ecoms : EconomicSectorModel[] = result.data;
-                    
-                    for (let ecom of ecoms) {
-                        node.children.push(this.json2TreeNode(ecom));
+                    this.ecoms = result.data;
+                    this.treeService.nodeArray = []
+                    for (let i = 0; i < this.ecoms.length; i++) {
+                        const ecomValue = this.ecoms[i];
+                        let treeNode = this.json2TreeNode(ecomValue);
+                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
                     }
 
-                    this.treeNodes = [...this.treeNodes];
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes;
+                    this.treeService.nodeArray = []
+
                 } else {
                     this.toast.error(result.message);
                 }
@@ -142,10 +194,14 @@ export class MainComponent implements OnInit {
         this.loading = false;
     }
 
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+    }
+    
     search($event) {
         this.searchKey = $event['search_string'];
         if(this.searchKey == "")
-            this.loadNodes();
+            this.loadTreeTable();
         else
             this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -172,7 +228,7 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
 
-                    this.loadNodes();
+                    this.loadTreeTable();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -186,4 +242,8 @@ export class MainComponent implements OnInit {
         this.deleteModal.close();
     }
 
+    // route to hide component
+    hide() {
+        this.routerService.navigate(['category/industry-and-trade/1/hide'], { queryParams: {} });
+    }
 }

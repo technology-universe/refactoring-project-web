@@ -49,7 +49,7 @@ export const Constant = {
     GENDER_CREATE: 'Gender',
     GENDER_UPDATE: 'Gender/{id}',
     // ECONOMIC CATEGORY
-    EC_GET_LIST: "EconomicSector",
+    EC_GET_LIST: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EC_LIST_PAGING: "EconomicSector/listPaging",
     EC_SEARCH: "EconomicSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EC_CREATE: "EconomicSector",
@@ -57,6 +57,8 @@ export const Constant = {
     EC_DELETE: "EconomicSector/{id}",
     EC_GET_BY_ID: "EconomicSector/{id}",
     EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
+    EC_GET_HIDE: 'EconomicSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EC_GET_SHOW: 'EconomicSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -415,5 +417,11 @@ export const Constant = {
     
     //
     OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
+    // Ẩn hiện
+    HIDE_CATEGORY_LIST: 'HideCategory?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    HIDE_CATEGORY_CREATE: 'HideCategory',
+    HIDE_CATEGORY_UPDATE: 'HideCategory/{id}',
+    HIDE_CATEGORY_DELETE: 'HideCategory/{id}'
     
 }
