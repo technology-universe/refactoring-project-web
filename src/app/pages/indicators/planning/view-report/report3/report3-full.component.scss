@@ -1,0 +1,25 @@
+.MainTable td{
+    border: 1px solid black;
+}
+
+.MainTable_Header td{
+    text-align: center;
+    font-weight: bold;
+}
+
+.MainTable_SubHeader td{
+    text-align: center;
+}
+
+.MainTable_Row td{
+    text-align: center;
+}
+
+.MainTable_Row td:nth-child(2){
+    text-align: left;
+}
+
+.MainTable_RowName {
+    padding: 10px;
+    min-width: 150px;
+}

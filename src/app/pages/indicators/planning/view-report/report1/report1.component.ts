@@ -28,7 +28,7 @@ export class Report1Component implements OnInit {
   currentValueModel: ValueTargetListTargetModel[];
   month: number;
   year: number;
-  
+
   data: any[] = [];
 
   module: string;
@@ -95,7 +95,7 @@ export class Report1Component implements OnInit {
             }
             this.times.push(result.data[i]);
           }
-          
+
           this.loadData_report();
         } else {
           this.toast.error(result.message);
@@ -156,6 +156,5 @@ export class Report1Component implements OnInit {
   back() {
     this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
   }
-
 
 }
