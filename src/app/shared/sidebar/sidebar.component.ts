@@ -25,7 +25,8 @@ export class SidebarComponent implements OnInit {
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean;
-  userLastname: string = "U";
+  userLastname: string = "T";
+  userFirstname: string = "H";
   isCollapsedSidebar: boolean = false;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
@@ -52,7 +53,7 @@ export class SidebarComponent implements OnInit {
   ngOnInit() {
     this.activeUrl = location.pathname;
     this.checkImg();
-    this.getUserLastname();
+    this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
@@ -82,13 +83,15 @@ export class SidebarComponent implements OnInit {
     return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
-  getUserLastname() {
+  getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
       this.userLastname = userDetail.lastName;
+      this.userFirstname = userDetail.firstName;
     } else {
-      this.userLastname = "U";
+      this.userLastname = "T";
+      this.userFirstname = "H";
     }
   }
 
