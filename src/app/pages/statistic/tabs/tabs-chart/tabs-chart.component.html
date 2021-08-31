@@ -2,7 +2,6 @@
     <div ngbDropdown>
         <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
             <i class="mdi mdi-export-variant mr-2 colorDown"></i>
-
             {{"statistic-export" | translate}}
         </button>
         <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
@@ -15,19 +14,14 @@
         </div>
     </div>
 </div>
-<div class="col-lg-12 grid-margin stretch-card">
-    <div class="card">
-        <div class="card-body">
-            <h4 class="text-center font-weight-bold col-12 m-0 p-0">{{title}}</h4>
-            <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1">
-                <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-                    <a class="nav-link border" (click)="selectItem(item,id)"
-                        [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
-                        [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
-                </nav>
-            </div>
-            <canvas id="myChart" #exportChart></canvas>
-
-        </div>
+<div class="card">
+    <h4 class="text-center font-weight-bold col-12 m-0 p-0 mb-2 mt-1">{{title}}</h4>
+    <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1">
+        <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
+            <a class="nav-link border" (click)="selectItem(item,id)"
+                [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
+                [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
+        </nav>
     </div>
+    <canvas id="myChart" #exportChart></canvas>
 </div>
