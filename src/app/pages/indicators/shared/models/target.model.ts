@@ -6,6 +6,7 @@ export class TargetModel {
     name: string
     description: string
     unitId: string
+    amountUnitId: string
     show: string
     targetValue: string
     targetValueUnitId: string

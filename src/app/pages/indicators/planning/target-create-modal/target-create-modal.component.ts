@@ -28,6 +28,7 @@ export class TargetCreateModalComponent implements OnInit {
 
   targetId: string;
   planId: string;
+  report: string
 
   activeUrl: string = "";
   isCreatePage: boolean;
@@ -47,7 +48,7 @@ export class TargetCreateModalComponent implements OnInit {
 
   units: UnitModel[] = [];
 
-  
+
   constructor(private modalService: NgbModal
     , private unitService: UnitService
 
@@ -67,6 +68,7 @@ export class TargetCreateModalComponent implements OnInit {
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
       unitId: new FormControl('', [Validators.required]),
+      amountUnitId: new FormControl('', [Validators.required]),
       targetValue: new FormControl(''),
       targetValueUnitId: new FormControl(''),
       forecast: new FormControl(''),
@@ -112,6 +114,10 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.get('unitId');
   }
 
+  get amountUnitId() {
+    return this.actionFormGroup.get('amountUnitId');
+  }
+
   get parentId() {
     return this.actionFormGroup.get('parentId');
   }
@@ -153,6 +159,7 @@ export class TargetCreateModalComponent implements OnInit {
             "name": this.targetDetail.name,
             "description": this.targetDetail.description,
             "unitId": this.targetDetail.unitId,
+            "amountUnitId": this.targetDetail.amountUnitId,
             "targetValue": this.targetDetail.targetValue,
             "targetValueUnitId": this.targetDetail.targetValueUnitId,
             "forecast": this.targetDetail.forecast,
@@ -180,6 +187,7 @@ export class TargetCreateModalComponent implements OnInit {
     let data = form as TargetModel;
 
     data.parentId = data.parentId == '' ? null : data.parentId;
+    data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
     data.planId = this.planId;
 
     if (data.id.toString() === '') {
@@ -189,6 +197,7 @@ export class TargetCreateModalComponent implements OnInit {
           "name": data.name,
           "description": data.description,
           "unitId": data.unitId,
+          "amountUnitId": data.amountUnitId,
           "show": "1",
           "targetValue": data.targetValue,
           "targetValueUnitId": data.targetValueUnitId,
@@ -300,6 +309,13 @@ export class TargetCreateModalComponent implements OnInit {
     });
     this.hideTree = true;
     this.selectedNode = null;
+  }
+
+  onValueUnitChange(unitId: string) {
+    this.actionFormGroup.patchValue({
+      "targetValueUnitId": unitId,
+      "forecastUnitId": unitId
+    });
   }
 
 }

@@ -261,18 +261,21 @@ export class AddDataComponent implements OnInit {
         this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
     }
 
-    submit() {
+    async submit() {
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
 
         if (this.timeId) {
-            // Xóa ValueTarget cữ
-            this.valueTargetListTargets.forEach(vt => {
-                this.valueTargetService.delete(vt.valueTargetId).subscribe();
-            })
+            // Xóa ValueTarget cũ
+            for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+                const vt = this.valueTargetListTargets[i];
+                const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+            }
         }
 
-        this.valueTargetListTargets.forEach(valueTarget => {
+        for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+            const valueTarget = this.valueTargetListTargets[i];
+
             let amountUnitId = form["valueTarget-amountUnitId-" + valueTarget.id];
             let valueUnitId = form["valueTarget-valueUnitId-" + valueTarget.id];
 
@@ -324,22 +327,15 @@ export class AddDataComponent implements OnInit {
                     "data5Amount": data5Amount,
                 }
 
-                this.valueTargetService.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
+                const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+                } else {
+                    this.toast.error(result.message);
+                }
             }
-
-        });
-
+        }
     }
-
 
 }

@@ -7,6 +7,8 @@ export class TargetModelListTarget {
     description: string
     unitId: string
     unitName: string
+    amountUnitId: string
+    amountUnitName: string
     show: string
     targetValue: string
     targetValueUnitId: string

@@ -42,7 +42,7 @@
                     <tr *ngFor="let time of times | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{time.name}}</td>
                         <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewReport' | translate}}"
+                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewData' | translate}}"
                                 (click)="viewReport(time.id)"><span class="mdi mdi-file-document text-primary"></span></button>
                             <button class="btn btn-action" title="{{'indicator-plan_buttonViewReport' | translate}}"
                                 (click)="viewReportFull(time.id)"><span class="mdi mdi-file-excel text-primary"></span></button>
