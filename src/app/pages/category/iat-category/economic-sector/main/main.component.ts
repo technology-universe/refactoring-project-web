@@ -143,6 +143,7 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.ecoms = result.data;
                     this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
                     for (let i = 0; i < this.ecoms.length; i++) {
                         const ecomValue = this.ecoms[i];
                         let treeNode = this.json2TreeNode(ecomValue);

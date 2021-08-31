@@ -76,6 +76,7 @@ export class HideComponent implements OnInit {
                 if (result.code == 0) {
                     this.ecoms = result.data;
                     this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
                     for (let i = 0; i < this.ecoms.length; i++) {
                         const ecomValue = this.ecoms[i];
                         let treeNode = this.json2TreeNode(ecomValue);
@@ -87,7 +88,7 @@ export class HideComponent implements OnInit {
                     this.treeNodes = this.treeService.treeNodes;
 
                     this.loadCheckbox()
-
+                    this.treeService.nodeArray = []
                 } else {
                     this.toast.error(result.message);
                 }
@@ -160,22 +161,20 @@ export class HideComponent implements OnInit {
                 }
                 this.listHide.push(reqObjectData)
             })
-            console.log(this.listHide)
         }
-        else {
-
-        }
-
+        else { }
         // bang ITC_Hide_Show ứng với userId có dữ liệu
         if (this.hideCategory.length > 0) {
             // 1. Xóa
             this.hideCateSvc.delete(this.hideCateSvc.userId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
+                    // tạo mới
                     this.hideCateSvc.create(this.listHide).subscribe(rs => {
                         let result = rs as ApiReturnModel;
                         if (result.code == 0) {
-                            this.toast.success(this.translate.instant("create-success"));
+                            this.toast.success(this.translate.instant("hide-success"));
+                            console.log(new Date());
                         }
                         else {
                             this.toast.error(result.message);
@@ -187,14 +186,12 @@ export class HideComponent implements OnInit {
                     this.toast.error(result.message);
                 }
             })
-            // 2. Tạo mới
-
         }
         else {
             this.hideCateSvc.create(this.listHide).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant("create-success"));
+                    this.toast.success(this.translate.instant("hide-success"));
                 }
                 else {
                     this.toast.error(result.message);
