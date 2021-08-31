@@ -198,9 +198,10 @@ export class AddDataComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
-                unitName: jsonNode.unitName,
 
+                unitName: jsonNode.unitName,
                 amountUnitId: jsonNode.amountUnitId,
+                amountUnitName: jsonNode.amountUnitName,
                 valueUnitId: jsonNode.valueUnitId,
 
                 amount: jsonNode.amount,
@@ -298,42 +299,40 @@ export class AddDataComponent implements OnInit {
             let data5Value = form["valueTarget-data5Value-" + valueTarget.id];
             let data5Amount = form["valueTarget-data5Amount-" + valueTarget.id];
 
-            if (amount || value || compare1 || compare2 || compare3) {
-                const reqObjectData = {
-                    "planId": this.planDetail.id,
-                    "targetId": valueTarget.id,
-                    "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
+            const reqObjectData = {
+                "planId": this.planDetail.id,
+                "targetId": valueTarget.id,
+                "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
 
-                    "amountUnitId": amountUnitId,
-                    "valueUnitId": valueUnitId,
+                "amountUnitId": amountUnitId,
+                "valueUnitId": valueUnitId,
 
-                    "amount": amount,
-                    "value": value,
-                    "compare1": compare1,
-                    "compare1Amount": compare1Amount,
-                    "compare2": compare2,
-                    "compare2Amount": compare2Amount,
-                    "compare3": compare3,
-                    "compare3Amount": compare3Amount,
-                    "data1Value": data1Value,
-                    "data1Amount": data1Amount,
-                    "data2Value": data2Value,
-                    "data2Amount": data2Amount,
-                    "data3Value": data3Value,
-                    "data3Amount": data3Amount,
-                    "data4Value": data4Value,
-                    "data4Amount": data4Amount,
-                    "data5Value": data5Value,
-                    "data5Amount": data5Amount,
-                }
+                "amount": amount,
+                "value": value,
+                "compare1": compare1,
+                "compare1Amount": compare1Amount,
+                "compare2": compare2,
+                "compare2Amount": compare2Amount,
+                "compare3": compare3,
+                "compare3Amount": compare3Amount,
+                "data1Value": data1Value,
+                "data1Amount": data1Amount,
+                "data2Value": data2Value,
+                "data2Amount": data2Amount,
+                "data3Value": data3Value,
+                "data3Amount": data3Amount,
+                "data4Value": data4Value,
+                "data4Amount": data4Amount,
+                "data5Value": data5Value,
+                "data5Amount": data5Amount,
+            }
 
-                const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant("update-success"));
-                    this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
-                } else {
-                    this.toast.error(result.message);
-                }
+            const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant("update-success"));
+                this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+            } else {
+                this.toast.error(result.message);
             }
         }
     }

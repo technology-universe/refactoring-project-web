@@ -1,5 +1,10 @@
+table, h2, h3, h4 {
+    font-family: 'Times New Roman', Times, serif !important;
+}
+
 .MainTable td{
     border: 1px solid black;
+    padding: 5px;
 }
 
 .MainTable_Header td{
@@ -20,6 +25,6 @@
 }
 
 .MainTable_RowName {
-    padding: 10px;
+    padding: 10px !important;
     min-width: 150px;
 }
