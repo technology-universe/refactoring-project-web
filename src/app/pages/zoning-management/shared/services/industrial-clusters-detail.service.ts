@@ -11,7 +11,7 @@ export class IndustrialClustersDetailService {
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";
-    location: any;
+    districtWardCoord: any;
     apiUrl = environment.MAIN_API_URL;
     token: string
 

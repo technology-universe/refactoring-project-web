@@ -49,18 +49,18 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     changeCluster: boolean = false;
     actionFormGroup: FormGroup;
-    listDistrictCodes: DistrictModel[] = []
-    listWardCodes: WardModel[] = []
-    listClusters: IndustrialClustersModel[] = []
-    listTypes: ObjTypeModel[] = []
-    listEconomicCodes = []
-    isCreatePage: boolean = true
+    listDistrictCodes: DistrictModel[] = [];
+    listWardCodes: WardModel[] = [];
+    listClusters: IndustrialClustersModel[] = [];
+    listTypes: ObjTypeModel[] = [];
+    listEconomicCodes = [];
+    isCreatePage: boolean = true;
     // PrimeNG TreeTable trong combobox
     hideTree: boolean;
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
-    listEconomicNames = []
+    listEconomicNames = [];
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
@@ -173,9 +173,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
 
         let shape: any;
-        if (this.industrialClustersDetailService.location && this.industrialClustersDetailService.location !== null) {
+        if (this.industrialClustersDetailService.districtWardCoord && this.industrialClustersDetailService.districtWardCoord !== null) {
             shape = {
-                coordinates: [this.industrialClustersDetailService.location[0], this.industrialClustersDetailService.location[1]],
+                coordinates: [this.industrialClustersDetailService.districtWardCoord[0], this.industrialClustersDetailService.districtWardCoord[1]],
                 type: "Point"
               }
         } else shape = null;
@@ -332,8 +332,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-        console.log(this.typeIndClt)
-        console.log(this.industrialClusterCode)
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -386,12 +384,17 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null
-        this.industrialClustersDetailService.location = null;
+        this.industrialClustersDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
 
     unHide() {
         this.isHidden = false;
+        this.industrialClustersDetailService.districtCode;
+        this.actionFormGroup.patchValue({
+            "districtCode": this.industrialClustersDetailService.districtCode
+        });
+        this.getWard(this.industrialClustersDetailService.districtCode, this.industrialClustersDetailService.wardCode);
     }
     //#endregion
 
@@ -414,13 +417,19 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any) {
+    getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
                 this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
+                        if (wardCode !== "" && wardCode) {
+                            this.actionFormGroup.patchValue({
+                                "wardCode": this.industrialClustersDetailService.wardCode
+                            });
+                        }
+                        console.log({getWardcode: this.wardCode.value});
                     } else {
                         this.toast.error(result.message);
                     }
@@ -430,9 +439,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-        else {
-
         }
     }
     // lẤY MÃ THÔNG TIN CCN
@@ -544,7 +550,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     onNodeSelect(event) {
         if (this.listDetail != null) {
             let listEco = this.listDetail['economicSectors']
-            let eco = ''
+            // let eco = ''
             if (listEco.length > 0) {
                 for (let i = 0; i < listEco.length; i++) {
                     this.listEconomicNames.push(listEco[i]['name'])

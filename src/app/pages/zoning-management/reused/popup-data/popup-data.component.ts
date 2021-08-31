@@ -117,7 +117,7 @@ export class PopupDataComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode) {
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
+        let result = rs as ApiReturnModel; // 11111
         if (result.code == 0) {
           let layerFields = result.data as LayerFieldsModel[];
           this.checkNotSharingFields(layerFields);
@@ -210,9 +210,6 @@ export class PopupDataComponent implements OnInit {
   sortDic() {
     this._sortDic = [] as LayerFieldsModel[];
     for (let item of this._dic) {
-      //test
-      if (item.code === "InfIvmCost") console.log('ok')
-
       if (this._layerSubCode) {
         if (item.objClassCode === this._layerCode && item.objClassSubCode === this._layerSubCode) {
           this._sortDic.push(item);
