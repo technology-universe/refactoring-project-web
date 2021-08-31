@@ -25,7 +25,7 @@ import { IndustrialClustersService } from '@app/pages/zoning-management/shared/s
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
 import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
-import { formatDate } from '@angular/common';
+import { District } from '@core/map/constants/district.const';
 
 @Component({
   selector: 'app-main',
@@ -52,8 +52,10 @@ export class MainComponent implements AfterViewInit {
   _data: any = [];
   _layerUrl: string = "";
   _crs_BDG: any;
-  _basemapImage: any;
+  _districtBasemapImage: any;
+  _wardBasemapImage: any;
   _nextBasemap: string = "streets";
+  _wardFeatureLayer: any;
 
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
@@ -117,9 +119,6 @@ export class MainComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this.loadDataStage();
-    // this.loadDataIndustrialClusters();
-    // test
-    //this.choseLocation();
   }
 
   ngAfterViewInit(): void {
@@ -153,7 +152,6 @@ export class MainComponent implements AfterViewInit {
     })
 
     this.loadDataStage();
-
   }
 
   ngOnDestroy(): void {
@@ -171,7 +169,9 @@ export class MainComponent implements AfterViewInit {
     this.mapService.addAllMapWidgets();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
-    this._basemapImage = this.mapService.initBasemapImage();
+    this._wardBasemapImage = this.mapService.initWardBasemapImage();
+    this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
+    this._wardFeatureLayer = this.mapService.initWardFeatureLayer();
   }
 
   getClickData_MainAPI(e) {
@@ -199,25 +199,25 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  getClickData_ArcGIS(e) {
-    try {
-      let feature: any;
-      const featureLayer = this.clickLayer.layer;
-      const query = featureLayer.createQuery();
-      query.objectIds = [e.OBJECTID];
-      featureLayer.queryFeatures(query)
-        .then(function (response) {
-          feature = response.features[0];
+  // getClickData_ArcGIS(e) {
+  //   try {
+  //     let feature: any;
+  //     const featureLayer = this.clickLayer.layer;
+  //     const query = featureLayer.createQuery();
+  //     query.objectIds = [e.OBJECTID];
+  //     featureLayer.queryFeatures(query)
+  //       .then(function (response) {
+  //         feature = response.features[0];
 
-          this.clickLayerName = "data.objClass.name";
-          this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
+  //         this.clickLayerName = "data.objClass.name";
+  //         this._popup.open(this.clickLayerName, this.clickData, "data.objClass.code", "data.objClass.subCode");
 
-        });
+  //       });
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
 
   closeOtherWidgets(openWidget: string) {
     switch (openWidget) {
@@ -518,12 +518,6 @@ export class MainComponent implements AfterViewInit {
           spatialReference: this.mapService.spatialReferenceVn2000BDG()
         });
       } else if (this.selectedLayerToEditor.shapeType == 'Point') {
-        /* geometry = new Point({
-        longitude: this.addingFeatureData[0],
-        latitude: this.addingFeatureData[1],
-        spatialReference: this.mapService.spatialReferenceVn2000BDG()
-      }); */
-
         geometry = new Point({
           hasZ: false,
           hasM: false,
@@ -547,7 +541,6 @@ export class MainComponent implements AfterViewInit {
         this._editorWidget.close();
 
         this.selectedFeatureLayerToEditor.refresh();
-        //this.mapService.removeDrawObj();
         this._editorWidget.refreshAdd();
 
         this.isShowEditorWidget = false;
@@ -744,9 +737,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   choseLocation() {
-    console.log('ok');
     this._popupDataWard.open();
-    this.mapService.initWardBasemapImage();
   }
 
   closePopupWard() {
@@ -760,12 +751,79 @@ export class MainComponent implements AfterViewInit {
   }
 
   onActionDataWard($event) {
-    if ($event.type == "submit") {
+    if ($event.type === "submit") {
       this.industrialClustersDetailService.location = this.addingFeatureDistWardLoacation;
       this._industrialCluster.unHide();
       this._popupDataWard.close();
       this.mapService.resetDraw();
+    } else if ($event.type === "changeWard") {
+      let query = this._wardFeatureLayer.createQuery();
+      query.returnGeometry = true;
+      query.outFields = ["*"];
+      query.where = "Code = " + $event.ward;
+      this._wardFeatureLayer.queryFeatures(query).then(function (response) {
+        if (response.features.length > 0) {
+          let returnData = response.features[0].attributes;
+          const shape = new ShapeModel();
+          shape.type = response.features[0].geometry.type;
+          if (response.features[0].geometry.type == 'polygon') {
+            shape.coordinates = response.features[0].geometry.rings[0];
+          } else if (response.features[0].geometry.type == 'point') {
+            shape.coordinates = [];
+            shape.coordinates[0] = response.features[0].geometry.longitude;
+            shape.coordinates[1] = response.features[0].geometry.latitude;
+          }
+          this.mapService.zoomToPolygon(shape, 13);
+          this.mapService.highlightFeature(response.features[0].geometry);
+          let district;
+
+          for (let dis of District) {
+            if (dis.code === returnData.DistrictCode) district = dis;
+          }
+          let cbResult = {
+            district: district,
+            ward: {
+              name: returnData.Name,
+              code: returnData.Code
+            }
+          }
+          console.log({ cbResult: cbResult });
+        } else {
+          let cbResult = {
+            district: {
+              name: "",
+              code: "",
+              type: ""
+            },
+            ward: {
+              name: "",
+              code: ""
+            }
+          }
+          console.log({ cbResult: cbResult });
+        }
+      }.bind(this));
+    } else if ($event.type === "changeDistrict") {
+      let query = this._wardFeatureLayer.createQuery();
+      query.returnGeometry = true;
+      query.outFields = ["*"];
+      query.where = "DistrictCode = " + $event.district;
+      this._wardFeatureLayer.queryFeatures(query).then(function (response) {
+        if (response.features.length > 0) {
+          const shape = new ShapeModel();
+          shape.type = response.features[0].geometry.type;
+          if (response.features[0].geometry.type == 'polygon') {
+            shape.coordinates = response.features[0].geometry.rings[0];
+          } else if (response.features[0].geometry.type == 'point') {
+            shape.coordinates = [];
+            shape.coordinates[0] = response.features[0].geometry.longitude;
+            shape.coordinates[1] = response.features[0].geometry.latitude;
+          }
+          this.mapService.zoomToPolygon(shape, 11);
+        }
+      }.bind(this));
     }
+
   }
   //#endregion
 
@@ -775,8 +833,7 @@ export class MainComponent implements AfterViewInit {
       this.stageService.getList('', '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listStage = result.data
-          // console.log({ listStage: this.listStage });
+          this.listStage = result.data;
         } else {
           this.toast.error(result.message);
         }
@@ -834,7 +891,6 @@ export class MainComponent implements AfterViewInit {
             this.listIndustrialCluster = result.data.filter(item => item.stageCode === stage.code)
           }
           else this.listIndustrialCluster = result.data;
-
           const objSelectFeature = {
             type: "single",
             data: [layer],
@@ -846,8 +902,6 @@ export class MainComponent implements AfterViewInit {
           } else {
             this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
           }
-
-          console.log({ listIndustrialCluster: this.listIndustrialCluster });
         } else {
           this.toast.error(result.message);
         }

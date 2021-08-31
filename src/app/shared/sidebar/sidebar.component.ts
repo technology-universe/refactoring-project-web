@@ -25,22 +25,23 @@ export class SidebarComponent implements OnInit {
   scrollbarConfigSidebar: PerfectScrollbarConfigInterface = {};
   avatarUrl: string;
   isAdmin: boolean;
-  userLastname: string = "U";
+  userLastname: string = "T";
+  userFirstname: string = "H";
   isCollapsedSidebar: boolean = false;
 
-  constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService, 
-    private authService: AuthService, public toast: ToastrService) { 
+  constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
+    private authService: AuthService, public toast: ToastrService) {
     this.routerService.events.subscribe((val) => {
-      if(val instanceof NavigationEnd){
+      if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname;
       }
     })
 
-    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data=>{
+    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
       this.checkImg();
     });
 
-    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data=>{
+    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
       this.isCollapsedSidebar = this.checkIsCollapsed();
     });
 
@@ -50,52 +51,55 @@ export class SidebarComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.activeUrl = location.pathname;    
+    this.activeUrl = location.pathname;
     this.checkImg();
-    this.getUserLastname();
+    this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
   }
 
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     const body = document.querySelector('body');
     // add class 'hover-open' to sidebar navitem while hover in sidebar-icon-only menu
     document.querySelectorAll('.sidebar .nav-item').forEach(function (el) {
-      el.addEventListener('mouseover', function() {
-        if(body.classList.contains('sidebar-icon-only')) {
+      el.addEventListener('mouseover', function () {
+        if (body.classList.contains('sidebar-icon-only')) {
           el.classList.add('hover-open');
         }
       });
-      el.addEventListener('mouseout', function() {
-        if(body.classList.contains('sidebar-icon-only')) {
+      el.addEventListener('mouseout', function () {
+        if (body.classList.contains('sidebar-icon-only')) {
           el.classList.remove('hover-open');
         }
       });
     });
   }
 
-  checkImg(){
+  checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
-    else return true;
+    // if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
+    // else return true;
+    return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
-  getUserLastname(){
+  getUsername() {
     let json = CacheAll.getCookie(CacheConst.USER_DETAIL);
     if (json) {
       let userDetail = JSON.parse(Base64.decode(CacheAll.getCookie(CacheConst.USER_DETAIL)));
       this.userLastname = userDetail.lastName;
+      this.userFirstname = userDetail.firstName;
     } else {
-      this.userLastname = "U";
+      this.userLastname = "T";
+      this.userFirstname = "H";
     }
   }
 
-  submitLogout(){
+  submitLogout() {
     //clear old cookie
     this.authService.logout().subscribe(rs => {
       let result = rs as ApiReturnModel;
-      if (result.code != 0){
+      if (result.code != 0) {
         this.toast.error(result.message);
       }
     }, error => {
@@ -105,21 +109,21 @@ export class SidebarComponent implements OnInit {
     CacheAll.deleteCookie("user_id");
     CacheAll.deleteCookie("user_image_url");
     CacheAll.deleteCookie(CacheConst.USER_DETAIL);
-    this.routerService.navigate(['auth'], {queryParams: {}});
+    this.routerService.navigate(['auth'], { queryParams: {} });
   }
 
-  hiddenSidebar(){
+  hiddenSidebar() {
     this.pubSubService.onSidebarClick();
   }
 
-  checkIsCollapsed(){
+  checkIsCollapsed() {
     let bool = CacheAll.getCookie(CacheConst.SIDEBAR_COLLAPSED);
     if (bool === "collapsed") return true;
     else if (bool === "non-collapsed") return false;
     else return false
   }
 
-  initSidebarData(){
+  initSidebarData() {
     this.sidebarData = [
       {
         name: "Quản trị hệ thống",//"sidebar-menu-system_management",
@@ -329,7 +333,14 @@ export class SidebarComponent implements OnInit {
         icon: "mdi-map",
         isExpand: false,
         isAdmin: false,
-        child: []
+        child: [{
+          name: "Dữ liệu quy hoạch", //"sidebar-menu-zoning",
+          routerLink: "/zoning-management/data",
+        },
+        {
+          name: "Danh mục giai đoạn", //"sidebar-menu-zoning-stage",
+          routerLink: "/zoning-management/stage",
+        }]
       }, {
         name: "Quản lý chỉ tiêu", //"sidebar-menu-indicators",
         routerLink: "/indicators",
@@ -400,13 +411,13 @@ export class SidebarComponent implements OnInit {
     this.showMenuData = this.sidebarData;
   }
 
-  searchMenuLocal(str: string){
+  searchMenuLocal(str: string) {
     str = str.toLowerCase();
     let returnData = [] as SidebarParent[];
     for (let data of this.sidebarData) {
       if (data.name.toLowerCase().includes(str)) returnData.push(data);
-      else if (data.child.length >0) {
-        for (let child of data.child){
+      else if (data.child.length > 0) {
+        for (let child of data.child) {
           if (child.name.toLowerCase().includes(str)) {
             data.isExpand = true;
             returnData.push(data);
@@ -418,10 +429,10 @@ export class SidebarComponent implements OnInit {
     return returnData;
   }
 
-  initSearchMenu(divId){
+  initSearchMenu(divId) {
     let searchDom = document.getElementById(divId) as HTMLInputElement;
     searchDom.addEventListener("keydown", this.delay(function (e) {
-      if (searchDom.value){
+      if (searchDom.value) {
         this.showMenuData = this.searchMenuLocal(searchDom.value);
         return;
       } else {
@@ -432,12 +443,12 @@ export class SidebarComponent implements OnInit {
 
   delay(callback, ms) {
     var timer;
-    return function() {
-        var context = this, args = arguments;
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          callback.apply(context, args);
-        }, ms || 0);
+    return function () {
+      var context = this, args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        callback.apply(context, args);
+      }, ms || 0);
     };
   }
 }

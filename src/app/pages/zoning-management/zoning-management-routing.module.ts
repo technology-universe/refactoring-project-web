@@ -7,7 +7,8 @@ import { StageComponent } from './stage/stage.component';
 import { AuthGuard } from '@app/core/guard/auth.guard';
 
 const routes: Routes = [
-  { path: '', component: MainComponent },
+  { path: '', redirectTo: 'data', pathMatch: 'full' },
+  { path: 'data', component: MainComponent },
   { path: 'map', component: ArcgisComponent},
   { path: 'select', component: SelectboxComponent},
   { path: 'stage', canLoad:[AuthGuard], loadChildren: () => import('./stage/stage.module').then(m => m.StageModule) },

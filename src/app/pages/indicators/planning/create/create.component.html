@@ -65,7 +65,7 @@
                         </div>
 
                         <div class="row mb-3" *ngIf="planId">
-                            <p-treeTable style="width: 100%;" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
                                 styleClass="p-treetable-sm">
                                 <ng-template pTemplate="header">

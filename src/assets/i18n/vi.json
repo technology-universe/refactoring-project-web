@@ -455,7 +455,9 @@
     "statistic-range_by_zone": "Theo khu vực",
     "statistic-range_by_zone-district": "--- Chọn Quận/Huyện/Thành Phố ---",
     "statistic-range_by_zone-ward": "--- Chọn Phường/Xã ---",
+    "statistic-range_by_zone-ward-all": "--- Tất cả Phường/Xã ---",
     "statistic-btn-title": "Thống kê",
+    "statistic-reset":"Làm mới",
     "statistic-report": "BÁO CÁO THỐNG KÊ",
     "statistic-save":"Lưu báo cáo",
     "statistic-list_saving_data":"Danh sách báo cáo",
@@ -1134,6 +1136,7 @@
     "indicator-target-forecast": "Dự báo",
     "indicator-target-forecastUnitId": "Đơn vị tính của dự báo",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
+    "indicator-target-parent_label": "Nhóm cha",
     "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",
     "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
  
@@ -1144,16 +1147,24 @@
     "indicator-report-name": "Mẫu báo cáo",
     "indicator-report-addData": "Nhập báo cáo",
     "indicator-report-print": "In báo cáo",
-    "indicator-report-export": "Xuất file Excel",
+    "indicator-report-export": "Xuất file Excel dữ liệu",
+    "indicator-report-exportFull": "Xuất file Excel báo cáo",
 
     "indicator-valuetarget": "Số liệu chỉ tiêu",
     "indicator-valuetarget-amount": "Số lượng",
-    "indicator-valuetarget-value": "Giá trị",
+    "indicator-valuetarget-value": "Trị giá",
+    "indicator-valuetarget-amountUnit": "Đơn vị tính số lượng",
+    "indicator-valuetarget-valueUnit": "Đơn vị tính trị giá",
     "indicator-valuetarget-confirmdelete_title": "Chắc chắn xóa dữ liệu chỉ tiêu?",
     "indicator-valuetarget-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "indicator-valuetarget-compare1": "So với tháng trước của năm báo cáo",
     "indicator-valuetarget-compare2": "So với tháng cùng kỳ năm trước",
     "indicator-valuetarget-compare3": "Lỹ kế so với lỹ kế cùng kỳ năm trước",
+    "indicator-valuetarget-data1": "Thực hiện tháng trước",
+    "indicator-valuetarget-data2": "Ước tính tháng báo cáo",
+    "indicator-valuetarget-data3": "Cộng dồn từ đầu năm đến cuối tháng báo cáo",
+    "indicator-valuetarget-data4": "Thực hiện tháng báo cáo",
+    "indicator-valuetarget-data5": "Cộng dồn từ đầu năm đến cuối tháng báo cáo",
 
     "zoning-management-stage-code": "Mã giai đoạn",
     "zoning-management-stage-stage": "Giai đoạn",
@@ -1258,5 +1269,6 @@
     "sync-config-log-result": "Kết quả",
     "sync-config-log-created-at": "Thời gian tạo",
 	
-	"popup-data-ward-title": "Thông tin tọa độ không gian"
+	"popup-data-ward-title": "Thông tin tọa độ không gian",
+	"popup-data-ward-chose-ward": "Chọn tọa độ"
 }

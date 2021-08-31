@@ -79,6 +79,7 @@ export class TabsChartComponent implements OnInit {
   cri: criteria;
   doc: any;
   indexSelectTab: number;
+  show: boolean = false;
   @ViewChild('mychart') mychart: ElementRef;
 
   //chart export pdf
@@ -91,8 +92,15 @@ export class TabsChartComponent implements OnInit {
 
   ngOnInit(): void {
     this.reported.dataTableOb.subscribe((res: any) => {
-      if (res != '') {
-
+      if (res == 'change') {
+        this.titleStatictis = [];
+        this.show = false;
+        this.title = '';
+        if (this.myCharts != undefined) {
+          this.myCharts.destroy();
+        }
+      }
+      if (res != '' && res != 'change') {
         this.cri = res.data.structure.criteria;
         this.location = res.data.structure.districts;
         this.statistic = res.data.statistic;
@@ -101,53 +109,51 @@ export class TabsChartComponent implements OnInit {
         this.typeLocation = '';
         this.title = '';
         this.titleStatictis = [];
-        // this.cri = [];
-        // this.location = [];
-        // this.statistic = [];
-        // this.time = [];
         this.barChartData = [];
         this.barChartLabels = [];
         this.indexSelectTab = 0;
+        this.show = true;
+
         if (this.cri != null && this.location != null && this.time != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 4;
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
         }
         if (this.cri == null && this.location != null && this.time != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 3;
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
         }
         if (this.cri != null && this.location == null && this.time != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.getBarChartLabel();
           this.loadDataChart2();
         }
         if (this.cri != null && this.location != null && this.time == null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 2;
           this.getBarChartLabel();
           this.loadDataChart2();
         }
         if (this.cri == null && this.location == null && this.time != null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 1;
           this.getBarChartLabel();
           this.loadChartData1();
         }
         if (this.cri == null && this.location != null && this.time == null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 1;
           this.getBarChartLabel();
           this.loadChartData1();
         }
         if (this.cri != null && this.location == null && this.time == null) {
-          console.log(res);
+          // this.show = true;
           this.modelCode = 1;
           this.getBarChartLabel();
           this.loadChartData1();
@@ -617,11 +623,11 @@ export class TabsChartComponent implements OnInit {
 
     }
 
-    let timeout = 300 * this.titleStatictis.length;
+    let timeout = 310 * this.titleStatictis.length;
     setTimeout(() => {
       if (this.titleStatictis.length > 1) {
         this.selectItem(this.titleStatictis[this.indexSelectTab], this.indexSelectTab);
-        
+
       }
       this.doc.save(`${this.title}.pdf`);
     }, timeout);

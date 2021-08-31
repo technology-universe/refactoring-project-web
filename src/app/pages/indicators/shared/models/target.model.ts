@@ -6,14 +6,11 @@ export class TargetModel {
     name: string
     description: string
     unitId: string
-    unitName: string
     show: string
     targetValue: string
     targetValueUnitId: string
-    targetValueUnitName: string
     forecast: string
     forecastUnitId: string
-    forecastUnitName: string
     parentId: string
     planId: string
     

@@ -25,7 +25,7 @@ const moment = _moment;
 export class MainComponent implements OnInit {
 
   formatdate = 'dd/MM/yyyy';
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { };
   actionFormGroup: FormGroup;
   districtName: any;
   // wardName: any;
@@ -49,17 +49,18 @@ export class MainComponent implements OnInit {
   selectionQuarter: number = null;
   selectionYear: number = null;
   selectionDistrict: string = null;
-  selectionWard: string = null;
+  selectionWard: string = "all";
   serkey: string = "";
   timeSatistic: any;
   areaSatistic: any;
   critrrionSatistic: any;
+  showOrHiden: boolean;
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
   isHiddenEditorWidget: boolean = true;
   selectboxTitle: string = "search-widget-selectbox_title";
-  selectboxTitleCriterion: string = "statistic-select-criterion";
+  // selectboxTitleCriterion: string = "statistic-select-criterion";
 
   constructor(
     private statistictService: ReportService,
@@ -78,7 +79,7 @@ export class MainComponent implements OnInit {
 
 
   ngOnInit(): void {
-    //generate month, quarter
+    this.showOrHiden = false;
     this.quartersOfYear = this.baseService.generateQuartersOfYear();
     this.years = this.getyear();
     this.loadListLayer();
@@ -108,10 +109,8 @@ export class MainComponent implements OnInit {
     try {
       this.LayerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
-        // bug
         if (result.code == 0) {
           this.layer = result.data;
-          console.log(this.layer)
         } else {
           this.toast.error(result.message);
         }
@@ -122,14 +121,13 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  
   loadListDistrict() {
     try {
       this.statistictService.getListDistrict("").subscribe(rs => {
         let result = rs as ApiReturnModel;
-        // bug
         if (result.code == 0) {
           this.districtName = result.data;
-          console.log(this.districtName)
         } else {
           this.toast.error(result.message);
         }
@@ -140,6 +138,7 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
   getyear() {
     let startYear = 1980;
     var currentYear = new Date().getFullYear();
@@ -147,9 +146,10 @@ export class MainComponent implements OnInit {
     for (var i = startYear; i <= currentYear; i++) {
       years.push(i);
     }
-    years.sort(function(a, b){return b - a});
+    years.sort(function (a, b) { return b - a });
     return years;
   }
+
   openSaveStatisticModal() {
     this.saveReportModal.open();
   }
@@ -160,10 +160,7 @@ export class MainComponent implements OnInit {
 
   saveStatistic(e) {
     console.log(e)
-
   }
-
-
 
   statistic() {
     this.check();
@@ -186,17 +183,15 @@ export class MainComponent implements OnInit {
     this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
   }
-  callApi(data) {
-    // this.statistictService.shreData(dataexample1);
 
+  callApi(data) {
     try {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.statistictService.shreData(result);
           this.toast.success(result.message);
-
-          // this.statistictService.shreData(dataexample);
+          this.showOrHiden = true;
         } else {
           this.toast.error(result.message);
         }
@@ -207,6 +202,7 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
   check() {
     if (this.statisticByTimeId == 'null') { this.statisticByTimeId = null }
     if (this.statisticByTimeId == 'Year' && this.selectionYear == null) {
@@ -244,13 +240,13 @@ export class MainComponent implements OnInit {
     if (this.selectionWard == null && this.selectionDistrict != null) {
       this.selectionWard = 'all';
     }
-    if (this.selectionWard == null && this.selectionDistrict == null) {
-      this.areaSatistic = null;
-    }
-    else this.areaSatistic = {
-      districtCode: this.selectionDistrict,
-      wardCode: this.selectionWard
-    }
+    // if (this.selectionWard == null && this.selectionDistrict == null) {
+    //   this.areaSatistic = null;
+    // }
+    // else this.areaSatistic = {
+    //   districtCode: this.selectionDistrict,
+    //   wardCode: this.selectionWard
+    // }
   }
   checkCriterion() {
     if (this.selectionCriterionId == null) {
@@ -276,18 +272,17 @@ export class MainComponent implements OnInit {
 
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
-    console.log(this.selectionDataId)
+    this.statistictService.shreData('change');
+    this.showOrHiden = false
     this.getListCriterion(this.selectionDataId);
   }
-  getListCriterion(e) {
 
+  getListCriterion(e) {
     try {
       this.statistictService.getListCriterion(e).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterion = result.data;
-
-          console.log(this.listCriterion)
         } else {
           this.toast.error(result.message);
         }
@@ -300,15 +295,11 @@ export class MainComponent implements OnInit {
 
   }
   onChangeCriterion($event) {
-    // console.log($event);
     this.selectionCriterionId = $event.target.value;
-    if (this.selectionCriterionId == '') { this.selectionCriterionId = null }
-    console.log(this.selectionCriterionId)
+    if (this.selectionCriterionId == 'null') { this.selectionCriterionId = null }
   }
 
   onChangeMonth($event) {
-
-    console.log($event.target.value);
     let selectionMonth = $event.target.value;
     if (selectionMonth == 'null') { this.selectionMonth = 0 }
     else { this.selectionMonth = selectionMonth }
@@ -318,14 +309,10 @@ export class MainComponent implements OnInit {
     let selectYear = $event.target.value;
     if (selectYear == 'null') { this.selectionYear = 0 }
     else { this.selectionYear = $event.target.value; }
-    console.log(this.selectionYear);
-
-
   }
 
   onChangeQuarter($event) {
     let selectQuarter = $event.target.value;
-    console.log(selectQuarter);
     switch (selectQuarter) {
       case '1stQuarter': return this.selectionQuarter = 1;
       case '2ndQuarter': return this.selectionQuarter = 2;
@@ -333,25 +320,21 @@ export class MainComponent implements OnInit {
       case '4thQuater': return this.selectionQuarter = 4;
       case 'null': return this.selectionQuarter = 0;
     }
-
   }
 
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
-    this.selectionWard = null;
+    this.selectionWard = "all";
     this.wardNames = [];
     if (this.selectionDistrict == '') {
       this.selectionDistrict = null;
     }
-    console.log(this.selectionDistrict)
     if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
       try {
         this.statistictService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.wardNames = result.data;
-
-            console.log(this.wardNames)
           } else {
             this.toast.error(result.message);
           }
@@ -362,7 +345,6 @@ export class MainComponent implements OnInit {
         this.toast.error(error.statusText);
       }
     }
-
   }
 
 
@@ -371,8 +353,6 @@ export class MainComponent implements OnInit {
     if (this.selectionWard == '') {
       this.selectionWard = null;
     }
-    console.log(this.selectionWard)
-
   }
 
   isDisabledStatisticBtn() {
@@ -409,9 +389,21 @@ export class MainComponent implements OnInit {
 
     return false;
   }
+
   open() {
     this._selectbox.refresh();
     this.isHiddenEditorWidget = false;
+  }
+
+  resetStatistic() {
+    this.showOrHiden = false;
+    this.statisticByTimeId = null;
+    this.selectionDistrict = null;
+    this.selectionWard = null;
+    this.selectionCriterionId = null;
+    this._selectbox.refresh();
+    this.selectionDataId = null;
+    this.statistictService.shreData('change');
   }
 
 }
