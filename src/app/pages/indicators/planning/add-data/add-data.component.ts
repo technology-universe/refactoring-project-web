@@ -45,9 +45,6 @@ export class AddDataComponent implements OnInit {
 
     units: UnitModel[] = [];
 
-    // Style
-    treeTableWidth = "100%";
-
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -148,10 +145,6 @@ export class AddDataComponent implements OnInit {
                     "timeId": this.isCreatePage ? this.times[0].id : this.timeId
                 });
                 this.planDetail = result.data;
-
-                if (this.planDetail.report == "2") {
-                    this.treeTableWidth = "3600px";
-                }
             } else {
                 this.toast.error(result.message);
             }

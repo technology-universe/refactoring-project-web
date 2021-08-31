@@ -1,14 +1,13 @@
 p-treeTable {
-    //width: 100% !important;
-    //width: 3600px !important;
-    overflow-x: scroll !important;
-
     th, td {
         width: 150px !important;
     }
 
-    .p-treetable-scrollable-wrapper {
-        padding-bottom: 20px !important;
+    .SubHeader th {
+        font-weight: initial !important;
     }
 }
 
+.p-treetable-scrollable-body {
+    padding-bottom: 20px !important;
+}
