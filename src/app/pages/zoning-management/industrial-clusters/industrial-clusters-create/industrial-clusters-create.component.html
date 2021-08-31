@@ -174,11 +174,11 @@
 
                         <!-- Ngành nghề ưu tiên -->
                         <div class="row">
-                            <label for="priIndustry"
+                            <label for="economicSectors"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-priority-industry'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
+                                <!-- <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="priIndustry"
                                         formControlName="priIndustry"
                                         placeholder="{{'zoning-management-ind-cluster-priority-industry' | translate}}">
@@ -186,6 +186,43 @@
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}" (click)="openPriIndustry()"><i
                                                 class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div> -->
+                                <div class="dropdownTree_container">
+                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
+                                        formControlName="economicSectors" autocomplete="off"
+                                        (click)="hideTree = !hideTree" style="background-color: white;"
+                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
+                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
+                                            class="mdi mdi-close text-primary"></span></div>
+                                    <div class="dropdownTree_content" [hidden]="hideTree"
+                                        style="height: 300px !important">
+                                        <perfect-scrollbar class="scrollView">
+                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
+                                                [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
+                                                [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                                selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
+                                                (onNodeSelect)="onNodeSelect($event)"
+                                                (onNodeUnselect)="onNodeUnselect($event)">
+                                                <ng-template pTemplate="header">
+                                                    <tr>
+                                                        <th style="width: 100px;">{{'category-economic-sector-code' |
+                                                            translate}}</th>
+                                                        <th>{{'category-economic-sector-name' | translate}}</th>
+                                                    </tr>
+                                                </ng-template>
+                                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                                    <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                                        <td style="white-space: nowrap;">
+                                                            <p-treeTableToggler [rowNode]="rowNode">
+                                                            </p-treeTableToggler>
+                                                            {{rowData.code}}
+                                                        </td>
+                                                        <td>{{rowData.name}}</td>
+                                                    </tr>
+                                                </ng-template>
+                                            </p-treeTable>
+                                        </perfect-scrollbar>
                                     </div>
                                 </div>
 

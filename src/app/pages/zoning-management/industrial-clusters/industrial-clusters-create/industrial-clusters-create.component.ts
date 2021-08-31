@@ -11,6 +11,9 @@ import { formatDate } from '@angular/common';
 import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/industrial-cluster-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
+import { TreeNode } from 'primeng/api';
+import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
+import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -40,11 +43,19 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     liststageCodes: StageModel[] = []
     isDisabledButton: boolean = false
+
+    // PrimeNG TreeTable trong combobox
+    hideTree: boolean;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    selectedNode: TreeNode;
+    listEconomicNames = []
+    listEconomicCodes = []
     //#endregion
 
     constructor(public service: IndustrialClustersService, public toast: ToastrService, 
                 public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService) {
+                private stageService: StageService, public serviceEco: EconomicSectorService) {
     }
 
     ngOnInit(): void {
@@ -84,8 +95,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
         return this.actionFormGroup.get('fillRate')
     }
 
-    get priIndustry() {
-        return this.actionFormGroup.get('priIndustry')
+    get economicSectors() {
+        return this.actionFormGroup.get('economicSectors')
     }
 
     get maxArea() {
@@ -145,6 +156,19 @@ export class IndustrialClustersCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.indClusterDetail = result.data;
 
+                    let listEco = this.indClusterDetail['economicSectors']
+                    let eco = ''
+                    if (listEco.length > 0) {
+                        for (let i = 0; i < listEco.length; i++) {
+                            if (i == listEco.length - 1) {
+                                eco = eco + listEco[i]['name']
+                            }
+                            else {
+                                eco = eco + listEco[i]['name'] + ','
+                            }
+                        }
+                    }
+
                     this.actionFormGroup.setValue({
                         'id': this.indClusterDetail.id,
                         'code': this.indClusterDetail.code,
@@ -154,7 +178,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         'accOfIndClt': this.indClusterDetail.accOfIndClt,
                         'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
                         'fillRate': this.indClusterDetail.fillRate,
-                        'priIndustry': this.indClusterDetail.priIndustry,
+                        // 'priIndustry': this.indClusterDetail.priIndustry,
                         'maxArea': this.indClusterDetail.maxArea,
                         'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
                         'numOfNewIndCltExp': this.indClusterDetail.numOfNewIndCltExp,
@@ -165,7 +189,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
                         'isActive': this.indClusterDetail.isActive == '1' ? true : false,
                         'createdAt': this.indClusterDetail.createdAt,
-                        'updatedAt': this.indClusterDetail.updatedAt
+                        'updatedAt': this.indClusterDetail.updatedAt,
+                        economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
                     });
 
                 } else {
@@ -189,7 +214,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
             accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
             fillRate: new FormControl('', [Validator.FloatValidator]),
-            priIndustry: new FormControl(''),
+            economicSectors: new FormControl(''),
             maxArea: new FormControl('', [Validator.FloatValidator]),
             maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
             numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
@@ -212,6 +237,13 @@ export class IndustrialClustersCreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialClustersModel;
 
+        let ecoValue = []
+        this.listEconomicCodes.forEach(element => {
+            ecoValue.push({
+                'code': element
+            })
+        });
+
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -233,10 +265,10 @@ export class IndustrialClustersCreateComponent implements OnInit {
             "isActive": data.isActive ? "1" : "0",
             'createdAt': data.createdAt ? data.createdAt : null,
             'updatedAt': data.updatedAt ? data.updatedAt : null,
+            economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
         }
         if (data.id.toString() === '') {
             // Tạo mới
-            data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
             try {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
@@ -254,7 +286,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
             }
         } else {
             // Cập nhật
-            data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
             try {
                 this.service.update(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
@@ -279,6 +310,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     open() {
         this.isHidden = false;
         this.initFormGroup();
+        // ngành nghề
+        this.loadNodes();
         this.getStage()
         if (this.indCltCode !== "") {
             this.isCreatePage = false;
@@ -365,5 +398,109 @@ export class IndustrialClustersCreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
+    }
+
+    // NGÀNH NGHỀ KINH DOANH
+    // DropDown Tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: false,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+            }
+        }
+        return newNode;
+    }
+
+    loadNodes() {
+        this.loading = true;
+        this.hideTree = true;
+        try {
+            this.serviceEco.getByParentCode("0").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let treeNodes: TreeNode[] = [];
+                    let ecoms: EconomicSectorModel[] = result.data;
+
+                    for (let ecom of ecoms) {
+                        treeNodes.push(this.json2TreeNode(ecom));
+                    }
+
+                    this.treeNodes = treeNodes;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    onNodeExpand(event) {
+        const node = event.node;
+
+        try {
+            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    node.children = [];
+                    let ecoms: EconomicSectorModel[] = result.data;
+
+                    for (let ecom of ecoms) {
+                        node.children.push(this.json2TreeNode(ecom));
+                    }
+
+                    this.treeNodes = [...this.treeNodes];
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    onNodeSelect(event) {
+        if (this.indClusterDetail != null) {
+            let listEco = this.indClusterDetail['economicSectors']
+            let eco = ''
+            if (listEco.length > 0) {
+                for (let i = 0; i < listEco.length; i++) {
+                    this.listEconomicNames.push(listEco[i]['name'])
+                    this.listEconomicCodes.push(listEco[i]['code'])
+                }
+            }
+        }
+
+        this.listEconomicNames.push(event.node.data.name)
+        this.actionFormGroup.patchValue({
+            "economicSectors": this.listEconomicNames
+        });
+        this.listEconomicCodes.push(event.node.data.code)
+        this.hideTree = true;
+    }
+
+    onNodeUnselect(event) {
+        this.deleteNodeSelect();
+    }
+
+    deleteNodeSelect() {
+        this.actionFormGroup.patchValue({
+            "economicSectors": null
+        });
+        this.hideTree = true;
+        this.selectedNode = null;
+        this.listEconomicCodes = [];
+        this.listEconomicNames = [];
+        this.indClusterDetail = null
     }
 }
