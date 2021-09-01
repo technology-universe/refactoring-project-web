@@ -16,16 +16,16 @@ import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } 
 import { Polygon } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
-import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
 import { SearchWidgetConfig } from '../widgets/search-widget/search-widget.config';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
+import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
+import { District } from '@core/map/constants/district.const';
+import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
+import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
-import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
-import { District } from '@core/map/constants/district.const';
-
+import { MarketComponent } from '../market/market.component';
 
 @Component({
   selector: 'app-main',
@@ -44,6 +44,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(ChangeTypeComponent) _changeType;
   @ViewChild(IndustrialClustersComponent) _industrialCluster;
   @ViewChild(PopupDataWardComponent) _popupDataWard;
+  @ViewChild(MarketComponent) _market;
   @Input() data: any;
 
   _map: any;
@@ -62,6 +63,7 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
   isShowChangeType: boolean = false;
   isShowIndustrialCluster: boolean = false;
+  isShowMarket: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -239,6 +241,11 @@ export class MainComponent implements AfterViewInit {
         this._editorWidget.close();
         break;
       case "industrial-cluster":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        break;
+      case "market":
         this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
@@ -835,6 +842,9 @@ export class MainComponent implements AfterViewInit {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
           break;
+        case "ITPMarket":
+          this.openMarket();
+          break;
 
         default:
           break;
@@ -1039,7 +1049,110 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
+  //#region industrial cluster
+  openMarket() {
+    if (!this.isShowMarket) {
+      this._market.open();
+      this.isShowMarket = !this.isShowMarket;
+      this.closeOtherWidgets("market");
+    }
+    else this._market.close();
+  }
 
+  closeMarket() {
+    this.isShowMarket = false;
+  }
+
+  // choseLocation() {
+  //   this._popupDataWard.open();
+  // }
+
+  // closePopupWard() {
+  //   this._market.unHide();
+
+  // }
+  // onSelectLocation() {
+  //   this.mapService.drawPoint((e) => {
+  //     this.addingFeatureDistWardCoord = e;
+  //     this._popupDataWard.onAddingFeature(this.addingFeatureDistWardCoord);
+  //   })
+  // }
+
+  // onActionDataWard($event) {
+  //   if ($event.type === "submit") {
+  //     this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+  //     this.mapService.resetDraw();
+  //     this._market.unHide();
+  //     this._popupDataWard.close();
+  //   } else if ($event.type === "changeWard") {
+  //     let query = this._wardFeatureLayer.createQuery();
+  //     query.returnGeometry = true;
+  //     query.outFields = ["*"];
+  //     query.where = "Code = " + $event.ward;
+  //     this._wardFeatureLayer.queryFeatures(query).then(function (response) {
+  //       if (response.features.length > 0) {
+  //         let returnData = response.features[0].attributes;
+  //         const shape = new ShapeModel();
+  //         shape.type = response.features[0].geometry.type;
+  //         if (response.features[0].geometry.type == 'polygon') {
+  //           shape.coordinates = response.features[0].geometry.rings[0];
+  //         } else if (response.features[0].geometry.type == 'point') {
+  //           shape.coordinates = [];
+  //           shape.coordinates[0] = response.features[0].geometry.longitude;
+  //           shape.coordinates[1] = response.features[0].geometry.latitude;
+  //         }
+  //         this.mapService.zoomToPolygon(shape, 13);
+  //         this.mapService.highlightFeature(response.features[0].geometry);
+  //         let district;
+
+  //         for (let dis of District) {
+  //           if (dis.code === returnData.DistrictCode) district = dis;
+  //         }
+  //         let cbResult = {
+  //           district: district,
+  //           ward: {
+  //             name: returnData.Name,
+  //             code: returnData.Code
+  //           }
+  //         }
+
+  //       } else {
+  //         let cbResult = {
+  //           district: {
+  //             name: "",
+  //             code: "",
+  //             type: ""
+  //           },
+  //           ward: {
+  //             name: "",
+  //             code: ""
+  //           }
+  //         }
+  //       }
+  //     }.bind(this));
+  //   } else if ($event.type === "changeDistrict") {
+  //     let query = this._wardFeatureLayer.createQuery();
+  //     query.returnGeometry = true;
+  //     query.outFields = ["*"];
+  //     query.where = "DistrictCode = " + $event.district;
+  //     this._wardFeatureLayer.queryFeatures(query).then(function (response) {
+  //       if (response.features.length > 0) {
+  //         const shape = new ShapeModel();
+  //         shape.type = response.features[0].geometry.type;
+  //         if (response.features[0].geometry.type == 'polygon') {
+  //           shape.coordinates = response.features[0].geometry.rings[0];
+  //         } else if (response.features[0].geometry.type == 'point') {
+  //           shape.coordinates = [];
+  //           shape.coordinates[0] = response.features[0].geometry.longitude;
+  //           shape.coordinates[1] = response.features[0].geometry.latitude;
+  //         }
+  //         this.mapService.zoomToPolygon(shape, 11);
+  //       }
+  //     }.bind(this));
+  //   }
+
+  // }
+  //#endregion
 
 
 }
