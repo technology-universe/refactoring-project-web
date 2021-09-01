@@ -1,32 +1,46 @@
-.location{
-    position: absolute;
-    top: 0rem;
-    right: 0rem;
-
+div.location {
+    position: fixed;
+    top: 5.7rem;
+    right: 1.5rem;
 }
-.dropdown .dropdown-menu{
+@media screen and (max-width: 980px) {
+    div.location {
+        position: fixed;
+        top: 5.1rem;
+        right: 1.5rem;
+    }
+}
+
+.dropdown .dropdown-menu {
     margin-top: 0 !important;
 }
-.navTitle{
+.navTitle {
     cursor: pointer;
-}
-.fontDrop{
+    padding-right: 0.5rem;
     font-size: 0.8rem;
 }
-.dropdown .dropdown-menu .dropdown-item{
+
+.border {
+    border: 1.4px solid #ebedf2 !important;
+    border-radius: 20px !important;
+    margin-bottom: .5rem;
+}
+.fontDrop {
+    font-size: 0.8rem;
+}
+.dropdown .dropdown-menu .dropdown-item {
     font-size: 0.8rem !important;
     padding: 0.25rem;
-
 }
-.colorDown{
+.colorDown {
     color: white;
 }
-.colorExcel{
+.colorExcel {
     color: rgb(56, 161, 56);
 }
-.colorPdf{
+.colorPdf {
     color: rgb(211, 92, 92);
 }
-.dropdown-menu{
-    min-width:8rem !important;
+.dropdown-menu {
+    min-width: 8rem !important;
 }
