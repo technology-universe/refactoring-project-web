@@ -8,7 +8,7 @@
                 <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
-            <h4 class="title font-weight-bold pt-2 pl-2">{{'zoning-management-industrial-cluster' | translate}}</h4>
+            <h4 class="title font-weight-bold pt-2 pl-2">{{'zoning-management-market' | translate}}</h4>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
                         <div class="group-right-items row">
                             <form class="app-search mr-2">
                                 <div class="position-relative">
-                                    <searchbox [id]='"searchPetrol"' [value]="searchKey" (onSearch)="search($event)">
+                                    <searchbox [id]='"searchMarket"' [value]="searchKey" (onSearch)="search($event)">
                                     </searchbox>
                                 </div>
                             </form>
@@ -49,14 +49,14 @@
                             <table class="table table-hover fixed-width">
                                 <thead>
                                     <tr>
-                                        <th>{{'zoning-management-ind-cluster-code' |
+                                        <th>{{'zoning-management-market-code' |
                                             translate}}</th>
                                         <th class="text-center">
-                                            {{'zoning-management-ind-cluster-number-of-new-industrial-clusters' |
+                                            {{'zoning-management-market-num-established' |
                                             translate}}</th>
-                                        <th class="text-center">{{'zoning-management-ind-cluster-fill-rate'
+                                        <th class="text-center">{{'zoning-management-market-num-dissolution'
                                             | translate}}</th>
-                                        <th class="text-center">{{'zoning-management-ind-cluster-maximum-area' |
+                                        <th class="text-center">{{'zoning-management-market-num-upgraded' |
                                             translate}}</th>
                                         <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
                                     </tr>
@@ -69,11 +69,11 @@
                                         <td class="text-center">{{item.fillRate}}</td>
                                         <td class="text-center">{{item.maxArea}}</td>
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action"
+                                            <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
                                                     (click)="openCreateComponent('view', item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
-                                            </button> -->
+                                            </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="openCreateComponent('edit', item.id)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>

@@ -1221,7 +1221,7 @@
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
     "zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
-	"zoning-management-industrial-cluster": "Quy hoạch cụm công nghiệp",
+	"zoning-management-industrial-cluster": "Thông tin quy hoạch cụm công nghiệp",
 	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
 	
 	"zoning-management-ind-clt-det-code": "Mã cụm công nghiệp phân bổ",
@@ -1269,5 +1269,60 @@
     "sync-config-log-created-at": "Thời gian tạo",
 	
 	"popup-data-ward-title": "Thông tin tọa độ không gian",
-	"popup-data-ward-chose-ward": "Chọn tọa độ"
+	"popup-data-ward-chose-ward": "Chọn tọa độ",
+
+    "zoning-management-market": "Thông tin quy hoạch chợ", 
+    "zoning-management-market-code": "Mã dự án quy hoạch",
+    "zoning-management-market-stage-code": "Mã giai đoạn",
+    "zoning-management-market-attached-file": "Đính kèm",
+    "zoning-management-market-num-established": "Số chợ mới",
+    "zoning-management-market-num-dissolution": "Số chợ giải tỏa",
+    "zoning-management-market-num-upgraded": "Số chợ nâng cấp",
+    "zoning-management-market-num-cancel": "Số chợ đưa ra khỏi quy hoạch",
+    "zoning-management-market-total-planning": "Tổng số chợ dự kiến",
+    "zoning-management-market-required-area": "Diện tích đất yêu cầu",
+    "zoning-management-market-cost-planning": "Vốn khái toán",
+    "zoning-management-market-active": "Quy hoạch được áp dụng",
+    "zoning-management-market-created-at": "Thời điểm tạo",
+    "zoning-management-market-updated-at": "Thời điểm cập nhật",
+    "zoning-management-market-code-required": "Vui lòng nhập mã dự án quy hoạch",
+    "zoning-management-market-stage-required": "Vui lòng nhập mã giai đoạn",
+    "zoning-management-market-num-established-invalid": "Số chợ mới không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-market-num-dissolution-invalid": "Số chợ giải tỏa không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-market-num-upgraded-invalid": "Số chợ nâng cấp không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-market-num-cancel-invalid": "Số chợ đưa ra khỏi quy hoạch không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-market-total-planning-invalid": "Tổng số chợ dự kiến không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
+    "zoning-management-market-required-area-invalid": "Diện tích đất yêu cầu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-market-cost-planning-invalid": "Vốn khái toán không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-market-create": "Tạo mới thông tin quy hoạch chợ",
+    "zoning-management-market-update": "Cập nhật thông tin quy hoạch chợ",
+
+    "zoning-management-market-det-create": "Tạo mới phân bổ quy hoạch chợ",
+    "zoning-management-market-det-update": "Cập nhật phân bổ quy hoạch chợ",
+    "zoning-management-market-det-code": "Mã chợ",
+    "zoning-management-market-det-name": "Tên chợ",
+    "zoning-management-market-det-district": "Huyện/Thị xã/Thành phố",
+    "zoning-management-market-det-ward": "Phường/Xã/Thị trấn",
+    "zoning-management-market-det-address": "Địa điểm",
+    "zoning-management-market-det-area": "Diện tích",
+    "zoning-management-market-det-kiot": "Số Kiot",
+    "zoning-management-market-det-kind": "Hạng",
+    "zoning-management-market-det-type": "Loại chợ",
+    "zoning-management-market-det-management-role": "Hình thức quy hoạch",
+    "zoning-management-market-det-investor": "Chủ đầu tư",
+    "zoning-management-market-det-certificate": "Số GCNQSDĐ",
+    "zoning-management-market-det-purpose": "Mục đích sử dụng đất",
+    "zoning-management-market-det-note": "Ghi chú",
+    "zoning-management-market-det-create-at": "Thời điểm tạo",
+    "zoning-management-market-det-updated-at": "Thời điểm cập nhật",
+    "zoning-management-market-det": "Phân bổ quy hoạch Chợ",
+    "zoning-management-market-det-code-required": "Vui lòng nhập mã Chợ",
+    "zoning-management-market-det-name-required": "Vui lòng nhập tên Chợ",
+    "zoning-management-market-det-type-select": "--- Chọn loại chợ ---",
+    "zoning-management-market-det-kind-select": "--- Chọn hạng chợ ---"
+
+
+
+
+
 }
