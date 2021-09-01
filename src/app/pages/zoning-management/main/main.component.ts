@@ -244,11 +244,15 @@ export class MainComponent implements AfterViewInit {
         this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
         break;
       case "market":
         this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
         break;
 
       default:
@@ -841,9 +845,11 @@ export class MainComponent implements AfterViewInit {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
+          this.closeOtherWidgets("industrial-cluster");
           break;
         case "ITPMarket":
           this.openMarket();
+          this.closeOtherWidgets("market");
           break;
 
         default:
@@ -877,7 +883,7 @@ export class MainComponent implements AfterViewInit {
 
   closePopupWard() {
     this._industrialCluster.unHide();
-
+    this.mapService.resetDraw();
   }
   onSelectLocation() {
     this.mapService.drawPoint((e) => {
