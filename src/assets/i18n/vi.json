@@ -796,6 +796,7 @@
     "category-product-sector-confirmdelete_subtitle": "Sau khi xóa thành công, Ngành sản phẩm này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-product-sector-code_require": "Vui lòng nhập vào mã ngành sản phẩm",
     "category-product-sector-name_require": "Vui lòng nhập vào tên ngành sản phẩm",
+    "category-product-sector-hide-title": "Ẩn danh mục ngành sản phẩm",
 
     "category-exim-good_category_title": "Hàng hóa xuất nhập khẩu",
     "category-exim-good-name": "Tên hàng hóa",
@@ -810,6 +811,7 @@
     "category-exim-good-confirmdelete_subtitle": "Sau khi xóa thành công, Hàng hóa xuất khẩu/nhập khẩu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-exim-good-code_require": "Vui lòng nhập vào mã hàng hóa xuất khẩu/nhập khẩu",
     "category-exim-good-name_require": "Vui lòng nhập vào tên hàng hóa xuất khẩu/nhập khẩu",
+    "category-exim-good-hide-title": "Ẩn danh mục hàng hóa xuất/nhập khẩu",
 
     "category-business-admstr-unit-type_category_title": "Đơn vị kinh tế, hành chính sự nghiệp",
     "category-business-admstr-unit-type-name": "Tên",
@@ -820,6 +822,7 @@
     "category-business-admstr-unit-type-confirmdelete_subtitle": "Sau khi xóa thành công, Đơn vị kinh tế, hành chính sự nghiệp này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-business-admstr-unit-type-code_require": "Vui lòng nhập vào mã đơn vị kinh tế, hành chính sự nghiệp",
     "category-business-admstr-unit-type-name_require": "Vui lòng nhập vào tên đơn vị kinh tế, hành chính sự nghiệp",
+    "category-business-admstr-unit-type-hide-title": "Ẩn danh mục đơn vị kinh tế, hành chính sự nghiệp",
 
     "category-ins-trade-sector_category_title": "Lĩnh vực công thương",
     "category-ins-trade-sector-name": "Tên",
@@ -830,7 +833,8 @@
     "category-ins-trade-sector-confirmdelete_subtitle": "Sau khi xóa thành công, lĩnh vực công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-ins-trade-sector-code_require": "Vui lòng nhập vào mã lĩnh vực công thương",
     "category-ins-trade-sector-name_require": "Vui lòng nhập vào tên lĩnh vực công thương",
-    
+    "category-ins-trade-sector-hide-title": "Ẩn danh mục lĩnh vực công thương",
+
     "category-ins-trade-target_category_title": "Chỉ tiêu công thương",
     "category-ins-trade-target-name": "Tên chỉ tiêu",
     "category-ins-trade-target-code": "Mã chỉ tiêu",
@@ -842,6 +846,7 @@
     "category-ins-trade-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-ins-trade-target-code_require": "Vui lòng nhập vào mã chỉ tiêu công thương",
     "category-ins-trade-target-name_require": "Vui lòng nhập vào tên chỉ tiêu công thương",
+    "category-ins-trade-target-hide-title": "Ẩn danh mục chỉ tiêu công thương",
 
     "category-product-of-industry_category_title": "Sản phẩm công nghiệp",
     "category-product-of-industry-name": "Tên sản phẩm công nghiệp",
@@ -872,6 +877,7 @@
     "category-exim-service-confirmdelete_subtitle": "Sau khi xóa thành công, dịch vụ xuất nhập khẩu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-exim-service-code_require": "Vui lòng nhập vào mã dịch vụ xuất nhập khẩu",
     "category-exim-service-name_require": "Vui lòng nhập vào tên dịch vụ xuất nhập khẩu",
+    "category-exim-service-hide-title": "Ẩn danh mục dịch vụ xuất/nhập khẩu",
 
     "category-price-stabilized-good_category_title": "Hàng hóa, dịch vụ thực hiện bình ổn giá",
     "category-price-stabilized-good-name": "Tên",

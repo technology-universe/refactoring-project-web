@@ -87,4 +87,30 @@ export class ProductOfIndustryService {
         const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
+
+    getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_HIDE).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_SHOW).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
 }

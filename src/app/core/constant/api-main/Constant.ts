@@ -98,12 +98,15 @@ export const Constant = {
     PRODUCTSECTOR_DELETE: "ProductSector/{id}",
     PRODUCTSECTOR_GET_BY_ID: "ProductSector/{id}",
     PRODUCTSECTOR_GET_BY_PARENTCODE: "ProductSector/of/{id}",
+    PRODUCTSECTOR_GET_HIDE: 'ProductSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTSECTOR_GET_SHOW: 'ProductSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
 
     // ADMSTRPROCEDLEVEL
     ADMSTRPROCEDLEVEL_GET_LIST: 'AdmstrProcedLevel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // EXIM GOOD CATEGORY
-    EXIMGOOD_LIST: "ExImGood",
+    EXIMGOOD_LIST: "ExImGood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EXIMGOOD_LIST_PAGING: "ExImGood/listPaging",
     EXIMGOOD_SEARCH: "ExImGood?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EXIMGOOD_CREATE: "ExImGood",
@@ -111,6 +114,9 @@ export const Constant = {
     EXIMGOOD_DELETE: "ExImGood/{id}",
     EXIMGOOD_GET_BY_ID: "ExImGood/{id}",
     EXIMGOOD_GET_BY_PARENTCODE: "ExImGood/of/{id}",
+    EXIMGOOD_GET_HIDE: 'ExImGood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMGOOD_GET_SHOW: 'ExImGood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
 
     // BUSINESS ADMS UNIT TYPE
     BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType',
@@ -119,6 +125,9 @@ export const Constant = {
     BUSINESSADMSUNITTYPE_CREATE: "BusinessAdmstrUnitType",
     BUSINESSADMSUNITTYPE_UPDATE: "BusinessAdmstrUnitType/{id}",
     BUSINESSADMSUNITTYPE_DELETE: "BusinessAdmstrUnitType/{id}",
+    BUSINESSADMSUNITTYPE_GET_HIDE: 'BusinessAdmstrUnitType/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    BUSINESSADMSUNITTYPE_GET_SHOW: 'BusinessAdmstrUnitType/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
 
     // INS TRADE SECTOR
     INSTRADESECTOR_LIST: 'InsTradeSector',
@@ -127,16 +136,20 @@ export const Constant = {
     INSTRADESECTOR_CREATE: "InsTradeSector",
     INSTRADESECTOR_UPDATE: "InsTradeSector/{id}",
     INSTRADESECTOR_DELETE: "InsTradeSector/{id}",
+    INSTRADESECTOR_GET_HIDE: 'InsTradeSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    INSTRADESECTOR_GET_SHOW: 'InsTradeSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // INS TRADE TARGET
-    INSTRADETARGET_LIST: 'InsTradeTarget',
+    INSTRADETARGET_LIST: 'InsTradeTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     INSTRADETARGET_SEARCH: "InsTradeTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INSTRADETARGET_CREATE: "InsTradeTarget",
     INSTRADETARGET_UPDATE: "InsTradeTarget/{id}",
     INSTRADETARGET_DELETE: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_ID: "InsTradeTarget/{id}",
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
-    
+    INSTRADETARGET_GET_HIDE: 'InsTradeTarget/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    INSTRADETARGET_GET_SHOW: 'InsTradeTarget/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
     // PRODUCT OF INDUSTRY
     PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry',
     PRODUCTOFINDUSTRY_SEARCH: "ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -145,15 +158,19 @@ export const Constant = {
     PRODUCTOFINDUSTRY_DELETE: "ProductOfIndustry/{id}",
     PRODUCTOFINDUSTRY_GET_BY_ID: "ProductOfIndustry/{id}",
     PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
-    
+    PRODUCTOFINDUSTRY_GET_HIDE: 'ProductOfIndustry/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTOFINDUSTRY_GET_SHOW: 'ProductOfIndustry/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+
     // EXIMSERVICE
-    EXIMSERVICE_LIST: 'ExImService',
+    EXIMSERVICE_LIST: 'ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMSERVICE_SEARCH: "ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     EXIMSERVICE_CREATE: "ExImService",
     EXIMSERVICE_UPDATE: "ExImService/{id}",
     EXIMSERVICE_DELETE: "ExImService/{id}",
     EXIMSERVICE_GET_BY_ID: "ExImService/{id}",
     EXIMSERVICE_GET_BY_PARENTCODE: "ExImService/of/{id}",
+    EXIMSERVICE_GET_HIDE: 'ExImService/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMSERVICE_GET_SHOW: 'ExImService/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRICESTABILIZEDGOOD
     PRICESTABILIZEDGOOD_LIST: 'PriceStabilizedGood',
@@ -162,6 +179,8 @@ export const Constant = {
     PRICESTABILIZEDGOOD_UPDATE: "PriceStabilizedGood/{id}",
     PRICESTABILIZEDGOOD_DELETE: "PriceStabilizedGood/{id}",
     PRICESTABILIZEDGOOD_GET_BY_ID: "PriceStabilizedGood/{id}",
+    PRICESTABILIZEDGOOD_GET_HIDE: 'PriceStabilizedGood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRICESTABILIZEDGOOD_GET_SHOW: 'PriceStabilizedGood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // UNIT
     UNIT_LIST: 'Unit',
@@ -170,6 +189,8 @@ export const Constant = {
     UNIT_UPDATE: "Unit/{id}",
     UNIT_DELETE: "Unit/{id}",
     UNIT_GET_BY_ID: "Unit/{id}",
+    UNIT_GET_HIDE: 'Unit/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    UNIT_GET_SHOW: 'Unit/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCTION EQUIPMENT GAS
     PRODEQPTGAS_LIST: 'ProdEqptGas',
@@ -178,6 +199,8 @@ export const Constant = {
     PRODEQPTGAS_CREATE: "ProdEqptGas",
     PRODEQPTGAS_UPDATE: "ProdEqptGas/{id}",
     PRODEQPTGAS_DELETE: "ProdEqptGas/{id}",
+    PRODEQPTGAS_GET_HIDE: 'ProdEqptGas/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTGAS_GET_SHOW: 'ProdEqptGas/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCTION EQUIPMENT CHEMICAL
     PRODEQPTCHEMICAL_LIST: 'ProdEqptChemical',
@@ -186,6 +209,8 @@ export const Constant = {
     PRODEQPTCHEMICAL_CREATE: "ProdEqptChemical",
     PRODEQPTCHEMICAL_UPDATE: "ProdEqptChemical/{id}",
     PRODEQPTCHEMICAL_DELETE: "ProdEqptChemical/{id}",
+    PRODEQPTCHEMICAL_GET_HIDE: 'ProdEqptChemical/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTCHEMICAL_GET_SHOW: 'ProdEqptChemical/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // PRODUCTION EQUIPMENT WINE
@@ -195,6 +220,8 @@ export const Constant = {
     PRODEQPTWINE_CREATE: "ProdEqptWine",
     PRODEQPTWINE_UPDATE: "ProdEqptWine/{id}",
     PRODEQPTWINE_DELETE: "ProdEqptWine/{id}",
+    PRODEQPTWINE_GET_HIDE: 'ProdEqptWine/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTWINE_GET_SHOW: 'ProdEqptWine/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // PRODUCTION EQUIPMENT ELECTRIC
@@ -204,6 +231,8 @@ export const Constant = {
     PRODEQPTELECTRIC_CREATE: "ProdEqptElectric",
     PRODEQPTELECTRIC_UPDATE: "ProdEqptElectric/{id}",
     PRODEQPTELECTRIC_DELETE: "ProdEqptElectric/{id}",
+    PRODEQPTELECTRIC_GET_HIDE: 'ProdEqptElectric/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTELECTRIC_GET_SHOW: 'ProdEqptElectric/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // PRODUCTION EQUIPMENT FOOD
@@ -213,6 +242,8 @@ export const Constant = {
     PRODEQPTFOOD_CREATE: "ProdEqptFood",
     PRODEQPTFOOD_UPDATE: "ProdEqptFood/{id}",
     PRODEQPTFOOD_DELETE: "ProdEqptFood/{id}",
+    PRODEQPTFOOD_GET_HIDE: 'ProdEqptFood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTFOOD_GET_SHOW: 'ProdEqptFood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // PRODUCTION EQUIPMENT PETROL
@@ -222,6 +253,8 @@ export const Constant = {
     PRODEQPTPETROL_CREATE: "ProdEqptPetrol",
     PRODEQPTPETROL_UPDATE: "ProdEqptPetrol/{id}",
     PRODEQPTPETROL_DELETE: "ProdEqptPetrol/{id}",
+    PRODEQPTPETROL_GET_HIDE: 'ProdEqptPetrol/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTPETROL_GET_SHOW: 'ProdEqptPetrol/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCTION EQUIPMENT TOBACCO
     PRODEQPTTOBACCO_LIST: 'ProdEqptTobacco',
@@ -230,6 +263,8 @@ export const Constant = {
     PRODEQPTTOBACCO_CREATE: "ProdEqptTobacco",
     PRODEQPTTOBACCO_UPDATE: "ProdEqptTobacco/{id}",
     PRODEQPTTOBACCO_DELETE: "ProdEqptTobacco/{id}",
+    PRODEQPTTOBACCO_GET_HIDE: 'ProdEqptTobacco/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTTOBACCO_GET_SHOW: 'ProdEqptTobacco/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCTION EQUIPMENT PETROL
     PRODEQPTIT_LIST: 'ProdEqptIT',
@@ -238,6 +273,8 @@ export const Constant = {
     PRODEQPTIT_CREATE: "ProdEqptIT",
     PRODEQPTIT_UPDATE: "ProdEqptIT/{id}",
     PRODEQPTIT_DELETE: "ProdEqptIT/{id}",
+    PRODEQPTIT_GET_HIDE: 'ProdEqptIT/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODEQPTIT_GET_SHOW: 'ProdEqptIT/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // FRESH FOOD
     FRESHFOOD_LIST: 'FreshFood',
@@ -246,6 +283,8 @@ export const Constant = {
     FRESHFOOD_CREATE: "FreshFood",
     FRESHFOOD_UPDATE: "FreshFood/{id}",
     FRESHFOOD_DELETE: "FreshFood/{id}",
+    FRESHFOOD_GET_HIDE: 'FreshFood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    FRESHFOOD_GET_SHOW: 'FreshFood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCT QUALITY
     PRODUCT_QUALITY_LIST: 'ProductQuality',
@@ -254,6 +293,8 @@ export const Constant = {
     PRODUCT_QUALITY_CREATE: "ProductQuality",
     PRODUCT_QUALITY_UPDATE: "ProductQuality/{id}",
     PRODUCT_QUALITY_DELETE: "ProductQuality/{id}",
+    PRODUCT_QUALITY_GET_HIDE: 'ProductQuality/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCT_QUALITY_GET_SHOW: 'ProductQuality/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PROCESS TIME CATEGORY
     PROCESS_TIME_GET_LIST: "ProcessTime?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -422,6 +463,6 @@ export const Constant = {
     HIDE_CATEGORY_LIST: 'HideCategory?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     HIDE_CATEGORY_CREATE: 'HideCategory',
     HIDE_CATEGORY_UPDATE: 'HideCategory/{id}',
-    HIDE_CATEGORY_DELETE: 'HideCategory/{id}'
+    HIDE_CATEGORY_DELETE: 'HideCategory/{id}?objClass={objClass}'
     
 }

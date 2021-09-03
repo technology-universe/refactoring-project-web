@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { FreshFoodModel } from '../models/fresh-food.model';
@@ -51,13 +51,13 @@ export class HideCategoryService {
           return this.http.put(url, data, {headers: headers});
     }
 
-    delete(userId: string) {
+    delete(userId: string, objClass: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token 
         });
-  
-        const url = this.apiUrl.concat(Constant.HIDE_CATEGORY_DELETE).replace('{id}', userId)
+
+        const url = this.apiUrl.concat(Constant.HIDE_CATEGORY_DELETE).replace('{id}', userId).replace('{objClass}', objClass)
         return this.http.delete(url, {headers: headers})
     }
 }

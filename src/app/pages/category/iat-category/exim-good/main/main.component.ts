@@ -10,6 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import { TreeService } from '@app/pages/category/shared/utils/tree.service';
+import { TreeNodeItem } from '@app/pages/category/shared/utils/tree-node-item';
 
 @Component({
     selector: 'app-main',
@@ -35,77 +37,59 @@ export class MainComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    constructor(public exImGoodService: ExImGoodService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+    listExImGood: ExImGoodModel[] = []
+
+    constructor(public exImGoodService: ExImGoodService, public toast: ToastrService, 
+                private routerService: Router, public translate: TranslateService,
+                private treeService: TreeService) { }
 
     ngOnInit(): void {
-        this.loadNodes();
+        this.loadTreeTable();
     }
 
-    json2TreeNode(jsonNode: any) : TreeNode {
-        let newNode : TreeNode = {
-            leaf: jsonNode.childCount == 0,
+    // json => tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
-                type: jsonNode.type,
-                unit: jsonNode.unit,
                 show: jsonNode.show,
-            }
+                unit: jsonNode.unit,
+                type: jsonNode.type,
+                syncDate: jsonNode.syncDate,
+            },
+            children: []
         }
         return newNode;
     }
 
-    loadNodes(){
+    // tạo TreeTable (PrimeNG)
+    loadTreeTable() {
         this.loading = true;
-
+        this.listExImGood = []
         try {
-            this.exImGoodService.getByParentCode("0").subscribe(rs => {
+            this.exImGoodService.getListShow(this.exImGoodService.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes : TreeNode[] = [];
-                    let eximGoods : ExImGoodModel[] = result.data;
-                    
-                    for (let ex of eximGoods) {
-                        treeNodes.push(this.json2TreeNode(ex));
+                    this.listExImGood = result.data;
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < this.listExImGood.length; i++) {
+                        const ecomValue = this.listExImGood[i];
+                        let treeNode = this.json2TreeNode(ecomValue);
+                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
                     }
+
+                    this.treeService.buildTree();
+                    // this.treeNodes = this.treeService.treeNodes;
+                    this.trees = this.treeService.treeNodes
                     
-                    this.trees = treeNodes
                     this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-
-    onPageChange(){
-        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-    }
-
-    onNodeExpand(event) {
-        this.loading = true;
-        const node = event.node;
-        
-        try {
-            this.exImGoodService.getByParentCode(node.data.code).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let eximGoods : ExImGoodModel[] = result.data;
-                    
-                    for (let ex of eximGoods) {
-                        node.children.push(this.json2TreeNode(ex));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
+                    this.treeService.nodeArray = []
                 } else {
                     this.toast.error(result.message);
                 }
@@ -127,10 +111,10 @@ export class MainComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               let treeNodes: TreeNode[] = [];
-              let eximGoods : ExImGoodModel[] = result.data;
+              let exImGoods : ExImGoodModel[] = result.data;
                     
-              for (let ex of eximGoods) {
-                  treeNodes.push(this.json2TreeNode(ex));
+              for (let ecom of exImGoods) {
+                  treeNodes.push(this.json2TreeNode(ecom));
               }
 
               this.treeNodes = treeNodes;
@@ -146,10 +130,14 @@ export class MainComponent implements OnInit {
         this.loading = false;
     }
 
+    onPageChange(){
+        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+    }
+
     search($event) {
         this.searchKey = $event['search_string'];
         if(this.searchKey == "")
-            this.loadNodes();
+            this.loadTreeTable();
         else
             this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -175,8 +163,8 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
-
-                    this.loadNodes();
+                    this.page = 1
+                    this.loadTreeTable();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -190,4 +178,8 @@ export class MainComponent implements OnInit {
         this.deleteModal.close();
     }
 
+    // route to hide component
+    hide() {
+        this.routerService.navigate(['category/industry-and-trade/3/hide'], { queryParams: {} });
+    }
 }

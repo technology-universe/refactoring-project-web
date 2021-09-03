@@ -10,8 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
-import { TreeService } from '@app/pages/indicators/shared/utils/tree.service';
-import { TreeNodeItem } from '@app/pages/indicators/shared/utils/tree-node-item';
+import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+import { TreeService } from '../../../shared/utils/tree.service';
 
 @Component({
     selector: 'app-main',
@@ -47,76 +47,6 @@ export class MainComponent implements OnInit {
         this.loadTreeTable();
     }
 
-    // json2TreeNode(jsonNode: any) : TreeNode {
-    //     let newNode : TreeNode = {
-    //         leaf: jsonNode.childCount == 0,
-    //         data: {
-    //             id: jsonNode.id,
-    //             code: jsonNode.code,
-    //             name: jsonNode.name,
-    //             parentCode: jsonNode.parentCode,
-    //             show: jsonNode.show
-    //         }
-    //     }
-    //     return newNode;
-    // }
-
-    // loadNodes(){
-    //     this.loading = true;
-
-    //     try {
-    //         this.economicSectorService.getByParentCode("0").subscribe(rs => {
-    //             let result = rs as ApiReturnModel;
-    //             if (result.code == 0) {
-    //                 let treeNodes : TreeNode[] = [];
-    //                 let ecoms : EconomicSectorModel[] = result.data;
-                    
-    //                 for (let ecom of ecoms) {
-    //                     treeNodes.push(this.json2TreeNode(ecom));
-    //                 }
-    //                 this.trees = treeNodes
-    //                 this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
-    //             } else {
-    //                 this.toast.error(result.message);
-    //             }
-    //         }, error => {
-    //             this.toast.error(error.statusText);
-    //         })
-
-    //     } catch (error) {
-    //         this.toast.error(error.statusText);
-    //     }
-    //     this.loading = false;
-    // }
-
-    // onNodeExpand(event) {
-    //     this.loading = true;
-    //     const node = event.node;
-        
-    //     try {
-    //         this.economicSectorService.getByParentCode(node.data.code).subscribe(rs => {
-    //             let result = rs as ApiReturnModel;
-    //             if (result.code == 0) {
-    //                 node.children = [];
-    //                 let ecoms : EconomicSectorModel[] = result.data;
-                    
-    //                 for (let ecom of ecoms) {
-    //                     node.children.push(this.json2TreeNode(ecom));
-    //                 }
-
-    //                 this.treeNodes = [...this.treeNodes];
-    //             } else {
-    //                 this.toast.error(result.message);
-    //             }
-    //         }, error => {
-    //             this.toast.error(error.statusText);
-    //         })
-
-    //     } catch (error) {
-    //         this.toast.error(error.statusText);
-    //     }
-    //     this.loading = false;
-    // }
     // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
@@ -126,7 +56,8 @@ export class MainComponent implements OnInit {
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
-                show: jsonNode.show
+                show: jsonNode.show,
+                syncDate: jsonNode.syncDate,
             },
             children: []
         }
@@ -152,7 +83,10 @@ export class MainComponent implements OnInit {
                     }
 
                     this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes;
+                    // this.treeNodes = this.treeService.treeNodes;
+                    this.trees = this.treeService.treeNodes
+                    
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
                     this.treeService.nodeArray = []
 
                 } else {
@@ -229,6 +163,7 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
 
+                    this.page = 1
                     this.loadTreeTable();
                 } else {
                     this.toast.error(result.message);

@@ -10,8 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
-import { TreeNodeItem } from '@app/pages/indicators/shared/utils/tree-node-item';
-import { TreeService } from '@app/pages/indicators/shared/utils/tree.service';
+import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+import { TreeService } from '../../../shared/utils/tree.service';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 import { HideCategoryModel } from '@app/pages/category/shared/models/hide-show-model';
 
@@ -34,8 +34,8 @@ export class HideComponent implements OnInit {
     // node selected
     selectedNodes: any = []
     //
+    objClass: string = 'EconomicSector'
     listHide = []
-    hideCategory: HideCategoryModel[] = []
 
     constructor(public economicSectorService: EconomicSectorService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
@@ -45,9 +45,7 @@ export class HideComponent implements OnInit {
     ngOnInit(): void {
         this.treeNodes = []
         this.loadTreeTable();
-        this.loadHideCategoryTable();
         this.listHide = []
-        
     }
 
     // json => tree
@@ -71,7 +69,7 @@ export class HideComponent implements OnInit {
         this.loading = true;
         this.ecoms = []
         try {
-            this.economicSectorService.get_list('code', 'asc', '').subscribe(async rs => {
+            this.economicSectorService.get_list('code', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.ecoms = result.data;
@@ -100,27 +98,6 @@ export class HideComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
-    }
-
-    // Load dữ liệu bảng ITC_Hide_Show ứng với userId
-    loadHideCategoryTable() {
-        try {
-            this.hideCateSvc.getList('', '', '').subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.hideCategory = result.data
-                    this.hideCategory = this.hideCategory.filter(ele => ele.userId == this.hideCateSvc.userId && ele.objClass == 'ITC_EconomicSector')
-                }
-                else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        }
-        catch (error) {
-            this.toast.error(error.statusText);
-        }
     }
 
     loadCheckbox() {
@@ -157,47 +134,32 @@ export class HideComponent implements OnInit {
                 let reqObjectData = {
                     userId: this.hideCateSvc.userId,
                     objectId: node.data.id,
-                    objClass: 'ITC_EconomicSector'
+                    objClass: this.objClass
                 }
                 this.listHide.push(reqObjectData)
             })
         }
         else { }
-        // bang ITC_Hide_Show ứng với userId có dữ liệu
-        if (this.hideCategory.length > 0) {
-            // 1. Xóa
-            this.hideCateSvc.delete(this.hideCateSvc.userId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    // tạo mới
-                    this.hideCateSvc.create(this.listHide).subscribe(rs => {
-                        let result = rs as ApiReturnModel;
-                        if (result.code == 0) {
-                            this.toast.success(this.translate.instant("hide-success"));
-                            console.log(new Date());
-                        }
-                        else {
-                            this.toast.error(result.message);
-                        }
-                        this.routerService.navigate(['category/industry-and-trade/1'], { queryParams: {} });
-                    })
-                }
-                else {
-                    this.toast.error(result.message);
-                }
-            })
-        }
-        else {
-            this.hideCateSvc.create(this.listHide).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.toast.success(this.translate.instant("hide-success"));
-                }
-                else {
-                    this.toast.error(result.message);
-                }
-                this.routerService.navigate(['category/industry-and-trade/1'], { queryParams: {} });
-            })
-        }
+
+        // 1. Xóa
+        this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                // tạo mới
+                this.hideCateSvc.create(this.listHide).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("hide-success"));
+                    }
+                    else {
+                        this.toast.error(result.message);
+                    }
+                    this.routerService.navigate(['category/industry-and-trade/1'], { queryParams: {} });
+                })
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
     }
 }
