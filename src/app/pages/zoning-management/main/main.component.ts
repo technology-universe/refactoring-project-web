@@ -26,6 +26,8 @@ import { IndustrialClustersDetailService } from '../shared/services/industrial-c
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 import { MarketComponent } from '../market/market.component';
+import { MallComponent } from '../mall/mall.component';
+import { SupermarketComponent } from '../supermarket/supermarket.component';
 
 @Component({
   selector: 'app-main',
@@ -45,6 +47,9 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(IndustrialClustersComponent) _industrialCluster;
   @ViewChild(PopupDataWardComponent) _popupDataWard;
   @ViewChild(MarketComponent) _market;
+  @ViewChild(SupermarketComponent) _supermarket;
+  @ViewChild(MallComponent) _mall;
+
   @Input() data: any;
 
   _map: any;
@@ -64,6 +69,8 @@ export class MainComponent implements AfterViewInit {
   isShowChangeType: boolean = false;
   isShowIndustrialCluster: boolean = false;
   isShowMarket: boolean = false;
+  isShowSuperMarket: boolean = false;
+  isShowMall: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -254,7 +261,20 @@ export class MainComponent implements AfterViewInit {
         this._popupCreate.close();
         this._popup.close();
         break;
-
+      case "supermarket":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "mall":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
       default:
         break;
     }
@@ -851,7 +871,14 @@ export class MainComponent implements AfterViewInit {
           this.openMarket();
           this.closeOtherWidgets("market");
           break;
-
+        case "ITPSupermarket":
+          this.openSuperMarket();
+          this.closeOtherWidgets("supermarket");
+          break;
+        case "ITPMall":
+          this.openMall();
+          this.closeOtherWidgets("mall");
+          break;
         default:
           break;
       }
@@ -1069,6 +1096,31 @@ export class MainComponent implements AfterViewInit {
     this.isShowMarket = false;
   }
 
+  openSuperMarket() {
+    if (!this.isShowSuperMarket) {
+      this._supermarket.open();
+      this.isShowSuperMarket = !this.isShowSuperMarket;
+      this.closeOtherWidgets("supermarket");
+    }
+    else this._supermarket.close();
+  }
+
+  closeSuperMarket() {
+    this.isShowSuperMarket = false;
+  }
+
+  openMall() {
+    if (!this.isShowMall) {
+      this._mall.open();
+      this.isShowMall = !this.isShowMall;
+      this.closeOtherWidgets("mall");
+    }
+    else this._mall.close();
+  }
+
+  closeMall() {
+    this.isShowMall = false;
+  }
   // choseLocation() {
   //   this._popupDataWard.open();
   // }

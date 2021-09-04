@@ -9,7 +9,9 @@
         <change-type (onClose)="closeZonningForm()" ></change-type>
         <industrial-clusters [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-clusters>
         <market [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></market>
-        
+        <supermarket [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></supermarket>
+        <mall [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></mall>
+
         <app-popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></app-popup-data-ward>
         
         <div class="group-btn">

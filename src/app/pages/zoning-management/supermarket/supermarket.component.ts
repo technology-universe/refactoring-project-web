@@ -14,7 +14,7 @@ import { SupermarketCreateComponent } from './supermarket-create/supermarket-cre
 import { StageModel } from '../shared/models/stage.model';
 
 @Component({
-  selector: 'app-supermarket',
+  selector: 'supermarket',
   templateUrl: './supermarket.component.html',
   styleUrls: ['./supermarket.component.scss']
 })
