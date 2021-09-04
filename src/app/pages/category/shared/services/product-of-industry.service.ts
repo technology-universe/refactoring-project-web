@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { ProductOfIndustryModel } from '../models/product-of-industry.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
     providedIn: 'root'
@@ -11,18 +12,22 @@ import { ProductOfIndustryModel } from '../models/product-of-industry.model';
 export class ProductOfIndustryService {
     apiUrl = environment.MAIN_API_URL;
     token: string
+    userId: string
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token")
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_LIST)
+        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_LIST).replace("{sortBy}", sortBy)
+                                                                    .replace("{sortOrder}", sortOrder)
+                                                                    .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
 

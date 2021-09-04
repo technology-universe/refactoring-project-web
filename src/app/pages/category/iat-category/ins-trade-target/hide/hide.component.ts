@@ -40,7 +40,7 @@ export class HideComponent implements OnInit {
         this.treeNodes = []
         this.loadTreeTable();
         this.listHide = []
-        
+
     }
 
     // json => tree
@@ -136,26 +136,26 @@ export class HideComponent implements OnInit {
         }
         else { }
 
-            // 1. Xóa
-            this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    // tạo mới
-                    this.hideCateSvc.create(this.listHide).subscribe(rs => {
-                        let result = rs as ApiReturnModel;
-                        if (result.code == 0) {
-                            this.toast.success(this.translate.instant("hide-success"));
-                        }
-                        else {
-                            this.toast.error(result.message);
-                        }
-                        this.routerService.navigate(['category/industry-and-trade/6'], { queryParams: {} });
-                    })
-                }
-                else {
-                    this.toast.error(result.message);
-                }
-            })
+        // 1. Xóa
+        this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                // tạo mới
+                this.hideCateSvc.create(this.listHide).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("hide-success"));
+                    }
+                    else {
+                        this.toast.error(result.message);
+                    }
+                    this.routerService.navigate(['category/industry-and-trade/6'], { queryParams: {} });
+                })
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
     }
 
 }

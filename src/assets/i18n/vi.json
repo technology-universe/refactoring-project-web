@@ -863,6 +863,7 @@
     "category-product-of-industry-confirmdelete_subtitle": "Sau khi xóa thành công, sản phẩm công nghiệp này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-product-of-industry-code_require": "Vui lòng nhập vào mã sản phẩm công nghiệp",
     "category-product-of-industry-name_require": "Vui lòng nhập vào tên sản phẩm công nghiệp",
+    "category-product-of-industry-hide-title": "Ẩn danh mục sản phẩm công nghiệp",
 
     "category-exim-service_category_title": "Dịch vụ xuất nhập khẩu",
     "category-exim-service-name": "Tên dịch vụ",

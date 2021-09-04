@@ -151,7 +151,7 @@ export const Constant = {
     INSTRADETARGET_GET_SHOW: 'InsTradeTarget/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCT OF INDUSTRY
-    PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry',
+    PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTOFINDUSTRY_SEARCH: "ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     PRODUCTOFINDUSTRY_CREATE: "ProductOfIndustry",
     PRODUCTOFINDUSTRY_UPDATE: "ProductOfIndustry/{id}",
@@ -351,7 +351,8 @@ export const Constant = {
     ZONING_INDUSTRIAL_PARK_MAP: "ITPIndustrialPark/MapServer",
 
     // CONNECT LGSP
-    CONNECT_LGSP_DVCQG: "ConnectLGSP/get?service={service}",
+    CONNECT_LGSP_DVCQG: "ConnectLGSP/dvcqg?service={service}",
+    CONNECT_LGSP_DVCMC: "ConnectLGSP/dvcmc",
     // ITP Industrial Cluster
     ITP_INDUSTRIAL_CLUSTER_LIST: 'ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_INDUSTRIAL_CLUSTER_SEARCH: "ITPIndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
