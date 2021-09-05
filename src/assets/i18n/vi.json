@@ -889,6 +889,7 @@
     "category-price-stabilized-good-confirmdelete_subtitle": "Sau khi xóa thành công, hàng hóa, dịch vụ thực hiện bình ổn giá này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-price-stabilized-good-code_require": "Vui lòng nhập vào mã hàng hóa, dịch vụ thực hiện bình ổn giá",
     "category-price-stabilized-good-name_require": "Vui lòng nhập vào tên hàng hóa, dịch vụ thực hiện bình ổn giá",
+    "category-price-stabilized-good-hide-title": "Ẩn danh mục hàng hóa, dịch vụ thực hiện bình ổn giá",
 
     "category-unit_category_title": "Đơn vị tính",
     "category-unit-name": "Tên đơn vị tính",
@@ -899,6 +900,7 @@
     "category-unit-confirmdelete_subtitle": "Sau khi xóa thành công, đơn vị tính này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-unit-code_require": "Vui lòng nhập vào mã đơn vị tính",
     "category-unit-name_require": "Vui lòng nhập vào tên đơn vị tính",
+    "category-unit-hide-title": "Ẩn danh mục Đơn vị tính",
 
     "category-prod-eqpt-gas-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh LPG/LNG/CNG",
     "category-prod-eqpt-gas-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh LPG/LNG/CNG",
@@ -911,6 +913,7 @@
     "category-prod-eqpt-gas-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh LPG/LNG/CNG này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-gas_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh LPG/LNG/CNG",
     "category-prod-eqpt-gas_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh LPG/LNG/CNG",
+    "category-prod-eqpt-gas-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh LPG/LNG/CNG",
 
     "category-prod-eqpt-chemical-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh hóa chất",
     "category-prod-eqpt-chemical-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh hóa chất",
@@ -923,6 +926,7 @@
     "category-prod-eqpt-chemical-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh hóa chất này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-chemical_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh hóa chất",
     "category-prod-eqpt-chemical_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh hóa chất",
+    "category-prod-eqpt-chemical-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh hóa chất",
 
     "category-prod-eqpt-wine-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh rượu",
     "category-prod-eqpt-wine-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh rượu",
@@ -935,6 +939,7 @@
     "category-prod-eqpt-wine-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh rượu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-wine_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh rượu",
     "category-prod-eqpt-wine_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh rượu",
+    "category-prod-eqpt-wine-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh rượu",
 
     "category-prod-eqpt-electric-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh phát điện",
     "category-prod-eqpt-electric-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh phát điện",
@@ -947,6 +952,7 @@
     "category-prod-eqpt-electric-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh phát điện này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-electric_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh phát điện",
     "category-prod-eqpt-electric_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh phát điện",
+    "category-prod-eqpt-electric-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh phát điện",
 
     "category-prod-eqpt-food-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thực phẩm",
     "category-prod-eqpt-food-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thực phẩm",
@@ -959,6 +965,7 @@
     "category-prod-eqpt-food-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thực phẩm này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-food_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thực phẩm",
     "category-prod-eqpt-food_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thực phẩm",
+    "category-prod-eqpt-food-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thực phẩm",
 
     "category-prod-eqpt-petrol-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh xăng dầu",
     "category-prod-eqpt-petrol-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh xăng dầu",
@@ -971,6 +978,7 @@
     "category-prod-eqpt-petrol-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh xăng dầu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-petrol_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh xăng dầu",
     "category-prod-eqpt-petrol_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh xăng dầu",
+    "category-prod-eqpt-petrol-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh xăng dầu",
 
     "category-prod-eqpt-tobacco-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thuốc lá",
     "category-prod-eqpt-tobacco-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thuốc lá",
@@ -983,6 +991,7 @@
     "category-prod-eqpt-tobacco-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thuốc lá này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-tobacco_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thuốc lá",
     "category-prod-eqpt-tobacco_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thuốc lá",
+    "category-prod-eqpt-tobacco-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh thuốc lá",
 
     "category-prod-eqpt-it-title": "Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
     "category-prod-eqpt-it-name": "Tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
@@ -995,6 +1004,7 @@
     "category-prod-eqpt-it-confirmdelete_subtitle": "Sau khi xóa thành công, trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-prod-eqpt-it_name_require": "Vui lòng nhập vào tên trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
     "category-prod-eqpt-it_code_require": "Vui lòng nhập vào mã trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
+    "category-prod-eqpt-it-hide-title": "Ẩn danh mục Trang thiết bị đối với doanh nghiệp sản xuất/kinh doanh trong lĩnh vực công thương",
 
     "category-fresh-food-title": "Thực phẩm tươi sống",
     "category-fresh-food-name": "Tên thực phẩm tươi sống",
@@ -1007,6 +1017,7 @@
     "category-fresh-food-confirmdelete_subtitle": "Sau khi xóa thành công, thực phẩm tươi sống này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-fresh-food_name_require": "Vui lòng nhập tên thực phẩm tươi sống",
     "category-fresh-food_code_require": "Vui lòng nhập mã thực phẩm tươi sống",
+    "category-fresh-food-hide-title": "Ẩn danh mục thực phẩm tươi sống",
 
     "category-product-quality-title": "Chất lượng sản phẩm hàng hóa thuộc ngành công thương",
     "category-product-quality-name": "Tên chất lượng sản phẩm hàng hóa thuộc ngành công thương",
@@ -1019,6 +1030,7 @@
     "category-product-quality-confirmdelete_subtitle": "Sau khi xóa thành công, chất lượng sản phẩm hàng hóa thuộc ngành công thương này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "category-product-quality_name_require": "Vui lòng nhập tên chất lượng sản phẩm hàng hóa thuộc ngành công thương",
     "category-product-quality_code_require": "Vui lòng nhập mã chất lượng sản phẩm hàng hóa thuộc ngành công thương",
+    "category-product-quality-hide-title": "Ẩn danh mục Chất lượng sản phẩm hàng hóa thuộc ngành công thương",
 
     "category-process-time_title": "Dữ liệu thời gian xử lý hồ sơ",
     "category-process-time-name": "Tên",

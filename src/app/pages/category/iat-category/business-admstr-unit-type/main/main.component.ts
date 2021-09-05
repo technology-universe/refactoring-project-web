@@ -19,41 +19,24 @@ export class MainComponent implements OnInit {
   pageSize: number = 10;
 
   searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+  sortBy: string = 'code';
+  sortOrder: string = 'asc';
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
   subTitle: string;
   modalType: string;
-  
+
   constructor(private router: Router, private businessAdmstrUnitTypeService: BusinessAdmstrUnitTypeService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.loadData();
+    this.loadData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
-  loadData() {
+  loadData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      this.businessAdmstrUnitTypeService.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allBusinessAdmstrUnitTypes = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.businessAdmstrUnitTypeService.search(sortOrder, sortBy, searchKey).subscribe(rs => {
+      this.businessAdmstrUnitTypeService.getListShow(this.businessAdmstrUnitTypeService.userId, sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allBusinessAdmstrUnitTypes = result.data;
@@ -71,7 +54,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    this.loadData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
   create() {
@@ -82,32 +65,36 @@ export class MainComponent implements OnInit {
     this.routerService.navigate(['category/industry-and-trade/4/update', id], { queryParams: {} });
   }
 
-  delete(id: string){
+  delete(id: string) {
     this.title = "category-business-admstr-unit-type-confirmdelete_title";
     this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
 
-  submit($event){
+  submit($event) {
     try {
       this.businessAdmstrUnitTypeService.delete($event).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-              this.toast.success(this.translate.instant("delete-success"));
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
 
-              this.loadData();
-          } else {
-              this.toast.error(result.message);
-          }
+          this.loadData(this.sortBy, this.sortOrder, this.searchKey);
+        } else {
+          this.toast.error(result.message);
+        }
       }, error => {
-          this.toast.error(error.statusText);
+        this.toast.error(error.statusText);
       })
-  } catch (error) {
+    } catch (error) {
       this.toast.error(error.statusText);
+    }
+
+    this.deleteModal.close();
+  }
+  // route to hide component
+  hide() {
+    this.routerService.navigate(['category/industry-and-trade/4/hide'], { queryParams: {} });
   }
 
-  this.deleteModal.close();
-  }
-  
 }

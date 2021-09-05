@@ -119,8 +119,7 @@ export const Constant = {
 
 
     // BUSINESS ADMS UNIT TYPE
-    BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType',
-    BUSINESSADMSUNITTYPE_SEARCH: "BusinessAdmstrUnitType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    BUSINESSADMSUNITTYPE_LIST: 'BusinessAdmstrUnitType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     BUSINESSADMSUNITTYPE_DETAIL: 'BusinessAdmstrUnitType/{id}',
     BUSINESSADMSUNITTYPE_CREATE: "BusinessAdmstrUnitType",
     BUSINESSADMSUNITTYPE_UPDATE: "BusinessAdmstrUnitType/{id}",

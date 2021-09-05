@@ -9,6 +9,8 @@
                 </form>
                 <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
                     {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
+                    translate}}</button>
                 <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i>
                     {{"global_create" |
                     translate}}</button>
@@ -29,19 +31,18 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr
-                            *ngFor="let food of allFreshFood | slice: (page-1) * pageSize : page * pageSize">
+                        <tr *ngFor="let food of allFreshFood | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{food.code}}</td>
                             <td>{{food.name}}</td>
-                            <td class="text-center" *ngIf="food.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
-                            <td class="text-center" *ngIf="food.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
+                            <td class="text-center" *ngIf="food.show == 0"><span
+                                    class="mdi mdi-eye-off text-primary"></span></td>
+                            <td class="text-center" *ngIf="food.show == 1"><span
+                                    class="mdi mdi-eye text-primary"></span></td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                    (click)="edit(food.id)"><span
-                                        class="mdi mdi-pencil text-primary"></span></button>
+                                    (click)="edit(food.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                    (click)="delete(food.id)"><span
-                                        class="mdi mdi-delete text-danger"></span></button>
+                                    (click)="delete(food.id)"><span class="mdi mdi-delete text-danger"></span></button>
                             </td>
                         </tr>
                     </tbody>

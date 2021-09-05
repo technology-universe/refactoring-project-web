@@ -5,6 +5,7 @@ import { ReusedModule } from '@reused/reused.module';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+import {TableModule} from 'primeng/table';
 
 import { CategoryRoutingModule } from './category-routing.module';
 import { CategoryComponent } from './category.component';
@@ -33,7 +34,8 @@ import { FileStatusComponent } from './shared-category/file-status/file-status.c
     ReusedModule,
     TranslateModule.forChild(),
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+    TableModule
   ]
 })
 export class CategoryModule { }

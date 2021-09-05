@@ -69,7 +69,7 @@ export class MainComponent implements OnInit {
         this.loading = true;
         this.listInsTradeTarget = []
         try {
-            this.insTradeTargetService.getListShow(this.insTradeTargetService.userId, 'code', 'asc', '').subscribe(async rs => {
+            this.insTradeTargetService.getListShow(this.insTradeTargetService.userId, 'code', 'asc', this.searchKey).subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listInsTradeTarget = result.data;
@@ -101,33 +101,6 @@ export class MainComponent implements OnInit {
         }
         this.loading = false;
     }
-
-    searchData(sortOrder: string, sortBy: string, searchKey: string) {
-        this.loading = true;
-
-        try {
-          this.insTradeTargetService.search(sortOrder, sortBy, searchKey).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              let treeNodes: TreeNode[] = [];
-              let ecoms : InsTradeTargetModel[] = result.data;
-                    
-              for (let ecom of ecoms) {
-                  treeNodes.push(this.json2TreeNode(ecom));
-              }
-
-              this.treeNodes = treeNodes;
-            } else {
-              this.toast.error(result.message);
-            }
-          }, error => {
-            this.toast.error(error.statusText);
-          })
-        } catch (error) {
-          this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
     
     onPageChange(){
         this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
@@ -135,10 +108,7 @@ export class MainComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        if(this.searchKey == "")
-            this.loadTreeTable();
-        else
-            this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.loadTreeTable();
     }
 
     create() {

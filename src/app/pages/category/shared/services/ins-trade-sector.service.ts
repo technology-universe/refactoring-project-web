@@ -5,6 +5,7 @@ import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { EconomicSectorModel } from '../models/economic-sector.model';
 import { InsTradeSectorModel } from '../models/ins-trade-sector.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
     providedIn: 'root'
@@ -12,19 +13,11 @@ import { InsTradeSectorModel } from '../models/ins-trade-sector.model';
 export class InsTradeSectorService {
     apiUrl = environment.MAIN_API_URL;
     token: string
+    userId: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
-    }
-
-    getList() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        const url = this.apiUrl.concat(Constant.INSTRADESECTOR_LIST)
-        return this.http.get(url, { headers: headers });
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
     getDetail(id: string) {
@@ -77,5 +70,31 @@ export class InsTradeSectorService {
   
         const url = this.apiUrl.concat(Constant.INSTRADESECTOR_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
+    }
+
+    getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INSTRADESECTOR_GET_HIDE).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INSTRADESECTOR_GET_SHOW).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
     }
 }
