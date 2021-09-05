@@ -14,19 +14,40 @@
             </div>
         </div>
     </div>
+    <br>
     <div class="row">
-        <label for="se-option"
-            style="font-weight: bold; padding-right: 13px; line-height: 34px; ">{{'category-province-name' |
-            translate}}:</label>
-        <div>
-            <select id="se-option" [(ngModel)]="provinceValue" (change)="getDistrict($event.target.value)"
-                class="custom-select">
-                <option value="" disabled selected>{{'category-level-1-select' | translate}}</option>
-                <option *ngFor="let province of listProvince" [value]="province.code"> {{province.name}} </option>
-            </select>
+        <div class="col-6">
+            <div class="row">
+                <label for="se-option"
+                    style="font-weight: bold; padding-right: 13px; line-height: 34px; ">{{'category-province-name' |
+                    translate}}:</label>
+                <div>
+                    <select id="se-option" [(ngModel)]="provinceValue" (change)="getDistrict($event.target.value)"
+                        class="custom-select">
+                        <option value="" disabled selected>{{'category-level-1-select' | translate}}</option>
+                        <option *ngFor="let province of listProvince" [value]="province.code"> {{province.name}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="row">
+                <label for="se-option"
+                    style="font-weight: bold; padding-right: 28px; line-height: 34px; ">{{'category-district-name' |
+                    translate}}:</label>
+                <div>
+                    <select id="se-option" [(ngModel)]='opSelect' (change)="loadData($event.target.value)"
+                        class="custom-select">
+                        <option value="" disabled selected>{{'category-level-2-select' | translate}}</option>
+                        <option *ngFor="let district of listDistrict" [value]="district.code">{{district.name}}</option>
+                        <option value="width" hidden>{{'category-level-1-select' | translate}}</option>
+                    </select>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="row">
+    <!-- <div class="row">
         <label for="se-option"
             style="font-weight: bold; padding-right: 28px; line-height: 34px; ">{{'category-district-name' |
             translate}}:</label>
@@ -38,7 +59,7 @@
                 <option value="width" hidden>{{'category-level-1-select' | translate}}</option>
             </select>
         </div>
-    </div>
+    </div> -->
     <br>
 
     <div class="table-responsive">
@@ -64,5 +85,4 @@
             [rotate]="true" [ellipses]="false"></ngb-pagination>
     </div>
 </div>
-<confirm-sync-modal (onClick)="submit()" [title]="title" 
-                    [content]="subTitle"></confirm-sync-modal>
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle"></confirm-sync-modal>
