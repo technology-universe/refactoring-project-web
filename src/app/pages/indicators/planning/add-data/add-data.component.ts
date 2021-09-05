@@ -94,8 +94,11 @@ export class AddDataComponent implements OnInit {
         for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
             const node = this.valueTargetListTargets[i];
 
-            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
             this.actionFormGroup.addControl("valueTarget-valueUnitId-" + node.id, new FormControl(node.valueUnitId));
+            this.actionFormGroup.addControl("valueTarget-valueUnitName-" + node.id, new FormControl(node.valueUnitName));
+            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
+            this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl(node.amountUnitName));
+            
 
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
             this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
@@ -192,11 +195,11 @@ export class AddDataComponent implements OnInit {
                 name: jsonNode.name,
                 description: jsonNode.description,
 
-                unitName: jsonNode.unitName,
+                valueUnitId: jsonNode.valueUnitId,
+                valueUnitName: jsonNode.valueUnitName,
                 amountUnitId: jsonNode.amountUnitId,
                 amountUnitName: jsonNode.amountUnitName,
-                valueUnitId: jsonNode.valueUnitId,
-
+                
                 amount: jsonNode.amount,
                 value: jsonNode.value,
                 compare1: jsonNode.compare1,

@@ -73,11 +73,13 @@
                                         <th>{{'indicator-target-name' | translate}}</th>
                                         <th>{{'indicator-target-description' | translate}}</th>
                                         <th>{{'indicator-target-targetValue' | translate}}</th>
-                                        <!-- <th>{{'indicator-target-targetValueUnitId' | translate}}</th> -->
                                         <th>{{'indicator-target-forecast' | translate}}</th>
-                                        <!-- <th>{{'indicator-target-forecastUnitId' | translate}}</th> -->
                                         <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
-                                        <th *ngIf="planDetail.report == '2'">{{'indicator-target-amountUnitId' | translate}}</th>
+                                        <ng-container *ngIf="planDetail.report == '2'">
+                                        <th>{{'indicator-target-amount' | translate}}</th>
+                                        <th>{{'indicator-target-forecast' | translate}}</th>
+                                        <th>{{'indicator-target-amountUnitId' | translate}}</th>
+                                        </ng-container>
                                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                                     </tr>
                                 </ng-template>
@@ -88,12 +90,14 @@
                                             {{rowData.name}}
                                         </td>
                                         <td>{{rowData.description}}</td>
-                                        <td>{{rowData.targetValue}}</td>
-                                        <!-- <td>{{rowData.targetValueUnitName}}</td> -->
-                                        <td>{{rowData.forecast}}</td>
-                                        <!-- <td>{{rowData.forecastUnitName}}</td> -->
-                                        <td>{{rowData.unitName}}</td>
-                                        <td *ngIf="planDetail.report == '2'">{{rowData.amountUnitName}}</td>
+                                        <td>{{rowData.valueTarget}}</td>
+                                        <td>{{rowData.valueForecast}}</td>
+                                        <td>{{rowData.valueUnitName}}</td>
+                                        <ng-container *ngIf="planDetail.report == '2'">
+                                        <td>{{rowData.amountTarget}}</td>
+                                        <td>{{rowData.amountForecast}}</td>
+                                        <td>{{rowData.amountUnitName}}</td>
+                                        </ng-container>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>

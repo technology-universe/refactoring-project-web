@@ -247,12 +247,17 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
-                unitName: jsonNode.unitName,
+
+                valueUnitId: jsonNode.valueUnitId,
+                valueUnitName: jsonNode.valueUnitName,
+                valueTarget: jsonNode.valueTarget,
+                valueForecast: jsonNode.valueForecast,
+
+                amountUnitId: jsonNode.amountUnitId,
                 amountUnitName: jsonNode.amountUnitName,
-                targetValue: jsonNode.targetValue,
-                targetValueUnitName: jsonNode.targetValueUnitName,
-                forecast: jsonNode.forecast,
-                forecastUnitName: jsonNode.forecastUnitName,
+                amountTarget: jsonNode.amountTarget,
+                amountForecast: jsonNode.amountForecast,
+
                 parentId: jsonNode.parentId,
             }
         }

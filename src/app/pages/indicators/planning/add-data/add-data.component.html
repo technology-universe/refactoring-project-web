@@ -119,7 +119,7 @@
 
                                     <ng-container *ngIf="planDetail && planDetail.report == '1'">
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
-                                        <td class="text-center">{{ rowData.unitName }}</td>
+                                        <td class="text-center">{{ rowData.valueUnitName }}</td>
 
                                         <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                         <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -129,7 +129,7 @@
                                     <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-amountUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
-                                        <td class="text-center">{{ rowData.unitName }}</td>
+                                        <td class="text-center">{{ rowData.valueUnitName }}</td>
                                         <td class="text-center">{{ rowData.amountUnitName }}</td>
 
                                         <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -152,7 +152,7 @@
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
-                                        <td class="text-center">{{ rowData.unitName }}</td>
+                                        <td class="text-center">{{ rowData.valueUnitName }}</td>
 
                                         <td class="text-center"><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data1' | translate}}"></td>
                                         <td class="text-center"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data2' | translate}}"></td>

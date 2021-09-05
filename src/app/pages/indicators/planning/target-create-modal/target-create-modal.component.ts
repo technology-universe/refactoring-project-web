@@ -38,7 +38,6 @@ export class TargetCreateModalComponent implements OnInit {
   loading: boolean;
   treeNodes: TreeNode[] = [];
   treeService: TreeService;
-  //trees: TreeNode[] = [];
   hideTree: boolean;
   selectedNode: TreeNode;
   targets: TargetModel[] = [];
@@ -47,7 +46,8 @@ export class TargetCreateModalComponent implements OnInit {
   pageSize: number = 10;
 
   units: UnitModel[] = [];
-
+  valueUnitName: string;
+  amountUnitName: string;
 
   constructor(private modalService: NgbModal
     , private unitService: UnitService
@@ -67,16 +67,22 @@ export class TargetCreateModalComponent implements OnInit {
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
-      unitId: new FormControl('', [Validators.required]),
+      
+      valueUnitId: new FormControl('', [Validators.required]),
+      valueTarget: new FormControl(''),
+      valueForecast: new FormControl(''),
+      
       amountUnitId: new FormControl('', [Validators.required]),
-      targetValue: new FormControl(''),
-      targetValueUnitId: new FormControl(''),
-      forecast: new FormControl(''),
-      forecastUnitId: new FormControl(''),      
+      amountTarget: new FormControl(''),
+      amountForecast: new FormControl(''),
+
       parentId: new FormControl(''),
       parentText: new FormControl(''),
       planId: new FormControl(''),
     });
+
+    this.valueUnitName = "";
+    this.amountUnitName = "";
   }
 
   open() {
@@ -102,22 +108,6 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.get('description');
   }
 
-  get targetValue() {
-    return this.actionFormGroup.get('targetValue');
-  }
-
-  get forecast() {
-    return this.actionFormGroup.get('forecast');
-  }
-
-  get unitId() {
-    return this.actionFormGroup.get('unitId');
-  }
-
-  get amountUnitId() {
-    return this.actionFormGroup.get('amountUnitId');
-  }
-
   get parentId() {
     return this.actionFormGroup.get('parentId');
   }
@@ -130,51 +120,49 @@ export class TargetCreateModalComponent implements OnInit {
     return this.actionFormGroup.controls;
   }
 
-  loadUnit() {
+  async loadUnit() {
     try {
-      this.unitService.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.units = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+      const result = <ApiReturnModel>await this.unitService.getList().toPromise();
+      if (result.code == 0) {
+        this.units = result.data;
+      } else {
+        this.toast.error(result.message);
+      }
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
 
-  loadData() {
+  async loadData() {
     try {
-      this.service.getDetail(this.targetId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.targetDetail = result.data;
+      const result = <ApiReturnModel>await this.service.getDetail(this.targetId).toPromise();
+      if (result.code == 0) {
+        this.targetDetail = result.data;
 
-          this.actionFormGroup.setValue({
-            "id": this.targetDetail.id,
-            "name": this.targetDetail.name,
-            "description": this.targetDetail.description,
-            "unitId": this.targetDetail.unitId,
-            "amountUnitId": this.targetDetail.amountUnitId,
-            "targetValue": this.targetDetail.targetValue,
-            "targetValueUnitId": this.targetDetail.targetValueUnitId,
-            "forecast": this.targetDetail.forecast,
-            "forecastUnitId": this.targetDetail.forecastUnitId,
-            "parentId": this.targetDetail.parentId,
-            "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
-            "planId": this.targetDetail.planId
-          });
+        this.actionFormGroup.setValue({
+          "id": this.targetDetail.id,
+          "name": this.targetDetail.name,
+          "description": this.targetDetail.description,
+          
+          "valueUnitId": this.targetDetail.valueUnitId, 
+          "valueTarget": this.targetDetail.valueTarget,
+          "valueForecast": this.targetDetail.valueForecast,
 
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+          "amountUnitId": this.targetDetail.amountUnitId,
+          "amountTarget": this.targetDetail.amountTarget,
+          "amountForecast": this.targetDetail.amountForecast,
+          
+          "parentId": this.targetDetail.parentId,
+          "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
+          "planId": this.targetDetail.planId
+        });
+
+        this.valueUnitName = this.units.find(x => x.id == this.targetDetail.valueUnitId).name;
+        this.amountUnitName = this.units.find(x => x.id == this.targetDetail.amountUnitId).name;
+
+      } else {
+        this.toast.error(result.message);
+      }
     } catch (error) {
       this.toast.error(error.statusText);
     }
@@ -196,13 +184,16 @@ export class TargetCreateModalComponent implements OnInit {
         const reqObjectData = {
           "name": data.name,
           "description": data.description,
-          "unitId": data.unitId,
-          "amountUnitId": data.amountUnitId,
           "show": "1",
-          "targetValue": data.targetValue,
-          "targetValueUnitId": data.targetValueUnitId,
-          "forecast": data.forecast,
-          "forecastUnitId": data.forecastUnitId,
+
+          "valueUnitId": data.valueUnitId,
+          "valueTarget": data.valueTarget,
+          "valueForecast": data.valueForecast,
+
+          "amountUnitId": data.amountUnitId,
+          "amountTarget": data.amountTarget,
+          "amountForecast": data.amountForecast,
+          
           "parentId": data.parentId,
           "planid": this.planId
         }
@@ -312,10 +303,11 @@ export class TargetCreateModalComponent implements OnInit {
   }
 
   onValueUnitChange(unitId: string) {
-    this.actionFormGroup.patchValue({
-      "targetValueUnitId": unitId,
-      "forecastUnitId": unitId
-    });
+    this.valueUnitName = this.units.find(x => x.id == unitId).name;
+  }
+
+  onAmountUnitChange(unitId: string) {
+    this.amountUnitName = this.units.find(x => x.id == unitId).name;
   }
 
 }
