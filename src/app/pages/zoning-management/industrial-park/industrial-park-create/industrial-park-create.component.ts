@@ -349,7 +349,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     //#endregion
 
     //#region industrial cluster detail
-    openIndustrialClusterDetail(type: string) {
+    openIndustrialParkDetail(type: string) {
         if (!this.isShowIndCltDet) {
             this.industrialClusterCode = this.indClusterDetail.code;
             this._industrialParkDetail.industrialClusterCode = this.industrialClusterCode;
@@ -360,7 +360,7 @@ export class IndustrialParkCreateComponent implements OnInit {
         else this._industrialParkDetail.close();
     }
 
-    closeIndustrialClusterDetail() {
+    closeIndustrialParkDetail() {
         this.isShowIndCltDet = false;
         // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }

@@ -8,6 +8,7 @@
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <change-type (onClose)="closeZonningForm()" ></change-type>
         <industrial-clusters [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-clusters>
+        <industrial-park [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-park>
         <market [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></market>
         <supermarket [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></supermarket>
         <mall [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></mall>

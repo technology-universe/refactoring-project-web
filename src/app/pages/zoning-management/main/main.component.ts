@@ -28,6 +28,7 @@ import { IndustrialClustersModel } from '../shared/models/industrial-clusters.mo
 import { MarketComponent } from '../market/market.component';
 import { MallComponent } from '../mall/mall.component';
 import { SupermarketComponent } from '../supermarket/supermarket.component';
+import { IndustrialParkComponent } from '../industrial-park/industrial-park.component';
 
 @Component({
   selector: 'app-main',
@@ -45,6 +46,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) _popupCreate;
   @ViewChild(ChangeTypeComponent) _changeType;
   @ViewChild(IndustrialClustersComponent) _industrialCluster;
+  @ViewChild(IndustrialParkComponent) _industrialPark;
   @ViewChild(PopupDataWardComponent) _popupDataWard;
   @ViewChild(MarketComponent) _market;
   @ViewChild(SupermarketComponent) _supermarket;
@@ -68,6 +70,7 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
   isShowChangeType: boolean = false;
   isShowIndustrialCluster: boolean = false;
+  isShowIndustrialPark: boolean = false;
   isShowMarket: boolean = false;
   isShowSuperMarket: boolean = false;
   isShowMall: boolean = false;
@@ -248,6 +251,13 @@ export class MainComponent implements AfterViewInit {
         this._editorWidget.close();
         break;
       case "industrial-cluster":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "industrial-park":
         this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
@@ -867,6 +877,10 @@ export class MainComponent implements AfterViewInit {
           this.openIndustrialCluster();
           this.closeOtherWidgets("industrial-cluster");
           break;
+          case "ITPIndustrialParksDetail":
+            this.openIndustrialPark();
+            this.closeOtherWidgets("industrial-park");
+            break;
         case "ITPMarket":
           this.openMarket();
           this.closeOtherWidgets("market");
@@ -1120,6 +1134,19 @@ export class MainComponent implements AfterViewInit {
 
   closeMall() {
     this.isShowMall = false;
+  }
+
+  openIndustrialPark() {
+    if (!this.isShowIndustrialPark) {
+      this._industrialPark.open();
+      this.isShowIndustrialPark = !this.isShowIndustrialPark;
+      this.closeOtherWidgets("industrial-park");
+    }
+    else this._industrialPark.close();
+  }
+
+  closeIndustrialPark() {
+    this.isShowIndustrialPark = false;
   }
   // choseLocation() {
   //   this._popupDataWard.open();
