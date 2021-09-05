@@ -8,7 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { environment } from '@env/environment';
-import { Constant } from '@core/constant/api-main/Constant';
+// import { Constant } from '@core/constant/api-main/Constant';
 
 @Component({
   selector: 'layer-list',
@@ -96,7 +96,7 @@ export class LayerListComponent implements OnInit {
   }
 
   toggleLayer(data: LayerListModel, isVisible: boolean) {
-    // console.log({toggleLayer: data, isVisible});
+    console.log({toggleLayer: data, isVisible});
     if (isVisible) {
       this.selectedLayers.push(data.id);
     } else {

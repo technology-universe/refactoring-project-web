@@ -12,7 +12,9 @@
         <market [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></market>
         <supermarket [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></supermarket>
         <mall [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></mall>
-
+        <lpg [stageCodeValue]="stageCodeValue" (onClose)="closeLpg()" (choseLocationMain)="choseLocation()"></lpg>
+        <petrol [stageCodeValue]="stageCodeValue" (onClose)="closePetrol()" (choseLocationMain)="choseLocation()"></petrol>
+        
         <app-popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></app-popup-data-ward>
         
         <div class="group-btn">

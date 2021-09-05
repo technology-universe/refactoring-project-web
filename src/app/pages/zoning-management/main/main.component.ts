@@ -29,6 +29,8 @@ import { MarketComponent } from '../market/market.component';
 import { MallComponent } from '../mall/mall.component';
 import { SupermarketComponent } from '../supermarket/supermarket.component';
 import { IndustrialParkComponent } from '../industrial-park/industrial-park.component';
+import { PetrolComponent } from '../petrol/petrol.component';
+import { LpgComponent } from '../lpg/lpg.component';
 
 @Component({
   selector: 'app-main',
@@ -51,6 +53,8 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(MarketComponent) _market;
   @ViewChild(SupermarketComponent) _supermarket;
   @ViewChild(MallComponent) _mall;
+  @ViewChild(PetrolComponent) _petrol;
+  @ViewChild(LpgComponent) _lpg;
 
   @Input() data: any;
 
@@ -74,6 +78,8 @@ export class MainComponent implements AfterViewInit {
   isShowMarket: boolean = false;
   isShowSuperMarket: boolean = false;
   isShowMall: boolean = false;
+  isShowLpg: boolean = false;
+  isShowPetrol: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -285,6 +291,21 @@ export class MainComponent implements AfterViewInit {
         this._popupCreate.close();
         this._popup.close();
         break;
+      case "lpg":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "petrol":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+
       default:
         break;
     }
@@ -877,10 +898,10 @@ export class MainComponent implements AfterViewInit {
           this.openIndustrialCluster();
           this.closeOtherWidgets("industrial-cluster");
           break;
-          case "ITPIndustrialParksDetail":
-            this.openIndustrialPark();
-            this.closeOtherWidgets("industrial-park");
-            break;
+        case "ITPIndustrialParksDetail":
+          this.openIndustrialPark();
+          this.closeOtherWidgets("industrial-park");
+          break;
         case "ITPMarket":
           this.openMarket();
           this.closeOtherWidgets("market");
@@ -893,6 +914,16 @@ export class MainComponent implements AfterViewInit {
           this.openMall();
           this.closeOtherWidgets("mall");
           break;
+        case "ITPPetrol":
+          this.openPetrol();
+          this.closeOtherWidgets("petrol");
+          break;
+        case "ITPLpg":
+          this.openLpg();
+          this.closeOtherWidgets("lpg");
+          break;
+
+
         default:
           break;
       }
@@ -1239,5 +1270,36 @@ export class MainComponent implements AfterViewInit {
   // }
   //#endregion
 
+  //#region lpg
+  openLpg() {
+    if (!this.isShowLpg) {
+      this._lpg.open();
+      this.isShowLpg = !this.isShowLpg;
+      this.closeOtherWidgets("plg");
+    }
+    else this._lpg.close();
+  }
+
+  closeLpg() {
+    this.isShowLpg = false;
+  }
+  //#endregion lpg
+
+  //#region petrol
+  openPetrol() {
+    if (!this.isShowPetrol) {
+      this._petrol.open();
+      this.isShowPetrol = !this.isShowPetrol;
+      this.closeOtherWidgets("_petrol");
+    }
+    else this._petrol.close();
+  }
+
+  closePetrol() {
+    this.isShowPetrol = false;
+  }
+  //#endregion
+
+  
 
 }
