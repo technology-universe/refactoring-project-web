@@ -27,96 +27,68 @@
                             </div>
                         </div>
 
-                    <table class="MainTable" style="width:100%">
-                        <tr class="MainTable_Header">
-                            <td rowspan="2">TT</td>
-                            <td rowspan="2">Chỉ tiêu</td>
-                            <td colspan="6">Năm báo cáo</td>                          
-                            <td colspan="4">Năm trước</td> 
-                            <td colspan="6">Tỷ lệ (%)</td> 
-                        </tr>
-                        <tr class="MainTable_Header">
-                            <td colspan="2">Thực hiện tháng trước</td>
-                            <td colspan="2">Ước tính tháng báo cáo</td>
-                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
-                            <td colspan="2">Thực hiện tháng báo cáo</td>
-                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
-                            <td colspan="2">Ước tính tháng báo cáo so với thực hiện tháng trước</td>
-                            <td colspan="2">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</td>
-                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</td>
-                        </tr>
-                        <tr class="MainTable_Header">
-                            <td></td>
-                            <td></td>
+                        <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>{{'indicator-target-name' | translate}}</th>
+                                    <th colspan="2">Thực hiện tháng trước</th>
+                                    <th colspan="2">Ước tính tháng báo cáo</th>
+                                    <th colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th colspan="2">Thực hiện tháng báo cáo</th>
+                                    <th colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th colspan="2">Ước tính tháng báo cáo so với thực hiện tháng trước</th>
+                                    <th colspan="2">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
+                                    <th colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
+                                </tr>
+                                <tr>
+                                    <th></th>
 
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
 
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-                            <td>Số lượng</td>
-                            <td>Trị giá</td>
-                        </tr>
-                        <tr class="MainTable_SubHeader">
-                            <td>A</td>
-                            <td>B</td>
-                            <td>1</td>
-                            <td>2</td>
-                            <td>3</td>
-                            <td>4</td>
-                            <td>5</td>
-                            <td>6</td>
-                            <td>7</td>
-                            <td>8</td>
-                            <td>9</td>
-                            <td>10</td>
-                            <td>11=3/1</td>
-                            <td>12=4/2</td>
-                            <td>13=3/7</td>
-                            <td>14=4/8</td>
-                            <td>15=5/9</td>
-                            <td>16=6/10</td>
-                        </tr>
-                        <ng-container *ngFor="let vl of currentValueModel; let i = index">
-                            <tr class="MainTable_Row">
-                                <td>{{ i + 1 }}</td>
-                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
-
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Amount }}</td>
-
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3Amount }}</td>
-                            </tr>
-                        </ng-container>
-                    </table>
-
-                    <br /><br />
-
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                    <th>S.L</th>
+                                    <th>T.G</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                    <td style="white-space: nowrap;">
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        {{rowData.name}}
+                                    </td>
+                                    <td>{{rowData.data1Amount}}</td>
+                                    <td>{{rowData.data1Value}}</td>
+                                    <td>{{rowData.data2Amount}}</td>
+                                    <td>{{rowData.data2Value}}</td>
+                                    <td>{{rowData.data3Amount}}</td>
+                                    <td>{{rowData.data3Value}}</td>
+                                    <td>{{rowData.data4Amount}}</td>
+                                    <td>{{rowData.data4Value}}</td>
+                                    <td>{{rowData.data5Amount}}</td>
+                                    <td>{{rowData.data5Value}}</td>
+                                    
+                                    <td>{{rowData.compare1Amount}}</td>
+                                    <td>{{rowData.compare1}}</td>
+                                    <td>{{rowData.compare2Amount}}</td>
+                                    <td>{{rowData.compare2}}</td>
+                                    <td>{{rowData.compare3Amount}}</td>
+                                    <td>{{rowData.compare3}}</td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                        
                     </div>
                 </div>
             </div>

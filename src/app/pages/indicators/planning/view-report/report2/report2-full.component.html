@@ -123,23 +123,23 @@
                                 <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
                                 <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
 
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Value }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Value }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Value }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Amount }}</td>
-
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Value }}</td>
+                                
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2Amount }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>                          
                             </tr>
                         </ng-container>
                     </table>

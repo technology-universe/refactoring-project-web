@@ -18,7 +18,7 @@
                     <div class="detail-page">
                         <div class="title">
                             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
-                            <span>{{'indicator-report' | translate}}</span>
+                            <span>{{'indicator-valuetarget' | translate}}</span>
 
                             <div class="group-right-items row">
                                 <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
@@ -27,58 +27,39 @@
                             </div>
                         </div>
 
-                    <table class="MainTable" style="width:100%">
-                        <tr class="MainTable_Header">
-                            <td rowspan="2">TT</td>
-                            <td rowspan="2">Chỉ tiêu</td>
-                            <td colspan="3">Năm báo cáo</td>                          
-                            <td colspan="2">Năm trước</td> 
-                            <td colspan="3">Tỷ lệ (%)</td> 
-                        </tr>
-                        <tr class="MainTable_Header">
-                            <td>Thực hiện tháng trước</td>
-                            <td>Ước tính tháng báo cáo</td>
-                            <td>Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
-                            <td>Thực hiện tháng báo cáo</td>
-                            <td>Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
-                            <td>Ước tính tháng báo cáo so với thực hiện tháng trước</td>
-                            <td>Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</td>
-                            <td>Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</td>
-                        </tr>
-                        <tr class="MainTable_SubHeader">
-                            <td>A</td>
-                            <td>B</td>
-                            <td>1</td>
-                            <td>2</td>
-                            <td>3</td>
-                            <td>4</td>
-                            <td>5</td>
-                            <td>6=2/1</td>
-                            <td>7=2/4</td>
-                            <td>8=3/5</td>
-                        </tr>
-                        <ng-container *ngFor="let vl of currentValueModel; let i = index">
-                            <tr class="MainTable_Row">
-                                <td>{{ i + 1 }}</td>
-                                <td *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+                        <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>{{'indicator-target-name' | translate}}</th>
+                                    <th>Thực hiện tháng trước</th>
+                                    <th>Ước tính tháng báo cáo</th>
+                                    <th>Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th>Thực hiện tháng báo cáo</th>
+                                    <th>Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th>Ước tính tháng báo cáo so với thực hiện tháng trước</th>
+                                    <th>Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
+                                    <th>Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                    <td style="white-space: nowrap;">
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        {{rowData.name}}
+                                    </td>
+                                    <td>{{rowData.data1Value}}</td>
+                                    <td>{{rowData.data2Value}}</td>
+                                    <td>{{rowData.data3Value}}</td>
+                                    <td>{{rowData.data4Value}}</td>
+                                    <td>{{rowData.data5Value}}</td>
 
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Value }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Value }}</td>
-
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>
-                            </tr>
-                        </ng-container>
-                    </table>
-
-                    <br /><br />
-
-
+                                    <td>{{rowData.compare1}}</td>
+                                    <td>{{rowData.compare2}}</td>
+                                    <td>{{rowData.compare3}}</td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                        
                     </div>
                 </div>
             </div>
