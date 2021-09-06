@@ -9,8 +9,8 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="isCreatePage">{{'zoning-management-ind-cluster-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span *ngIf="isCreatePage">{{'zoning-management-petrol-create' | translate}}</span>
+                <span *ngIf="!isCreatePage">{{'zoning-management-petrol-update' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -20,15 +20,15 @@
             <form *ngIf="actionFormGroupControl" class="form" [formGroup]='actionFormGroup'>
                 <div class="row">
                     <div class="col-lg-6 col-md-12">
-                        <!-- Mã thông tin CCN -->
+                        <!-- Mã -->
                         <input type="hidden" formControlName="id">
                         <div class="row">
                             <label for="code"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-code'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-code'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-6 col-md-6">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'zoning-management-ind-cluster-code' | translate}}">
+                                    placeholder="{{'zoning-management-petrol-code' | translate}}">
                                 <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
@@ -41,7 +41,7 @@
                         <!-- Mã giai đoạn -->
                         <div class="row">
                             <label for="stageCode"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-stage'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-stage'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-6 col-md-6">
                                 <select formControlName="stageCode" class="form-control custom-select edit-form"
@@ -65,13 +65,13 @@
                         <!-- Đính kèm -->
                         <div class="row">
                             <label for="attachedFile"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-attached-file'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-attached-file'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
+                                        placeholder="{{'zoning-management-petrol-attached-file' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'upload-file-title' | translate}}">
@@ -81,16 +81,156 @@
                             </div>
                         </div>
 
-                        <!-- Số CNN mới -->
+                        <!-- Khoảng cách ngoài phạm vi bảo vệ -->
                         <div class="row">
-                            <label for="numOfNewIndClt"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-number-of-new-industrial-clusters'
+                            <label for="OutOfRanProDis"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-out-of-range-protection-distance'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="OutOfRanProDis"
+                                            formControlName="OutOfRanProDis"
+                                            placeholder="{{'zoning-management-petrol-out-of-range-protection-distance' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m)</span>
+                                    </div>
+                                    <div *ngIf="OutOfRanProDis.value && OutOfRanProDis.invalid" class="error-status">
+                                        {{'zoning-management-petrol-distance-invalid' |
+                                        translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Khoảng cách điểm có tầm nhìn cản trở -->
+                        <div class="row">
+                            <label for="PointViewObsDis"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-point-of-view-obstructed-distance'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="PointViewObsDis"
+                                            formControlName="PointViewObsDis"
+                                            placeholder="{{'zoning-management-petrol-point-of-view-obstructed-distance' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m)</span>
+                                    </div>
+                                    <div *ngIf="PointViewObsDis.value && PointViewObsDis.invalid" class="error-status">
+                                        {{'zoning-management-petrol-distance-invalid' |
+                                        translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Khoảng cách nơi đông người -->
+                        <div class="row">
+                            <label for="CrowPlaDis"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-crowded-place-distance'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="CrowPlaDis"
+                                            formControlName="CrowPlaDis"
+                                            placeholder="{{'zoning-management-petrol-crowded-place-distance' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="CrowPlaDis.value && CrowPlaDis.invalid" class="error-status">
+                                    {{'zoning-management-petrol-distance-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Khoảng cách danh lam thắng cảnh -->
+                        <div class="row">
+                            <label for="FamPlaDis"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-famous-place-distance'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="FamPlaDis"
+                                            formControlName="FamPlaDis"
+                                            placeholder="{{'zoning-management-petrol-famous-place-distance' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="FamPlaDis.value && FamPlaDis.invalid" class="error-status">
+                                    {{'zoning-management-petrol-distance-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+
+                        <!-- Khoảng cách giữa cửa hàng -->
+                        <div class="row">
+                            <label for="DisBet2Store"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-distance-between-two-store'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="DisBet2Store"
+                                            formControlName="DisBet2Store"
+                                            placeholder="{{'zoning-management-petrol-distance-between-two-store' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="DisBet2Store.value && DisBet2Store.invalid" class="error-status">
+                                    {{'zoning-management-petrol-distance-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Độ cao mái che -->
+                        <div class="row">
+                            <label for="RoofHeight"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-roof-height'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="RoofHeight"
+                                            formControlName="RoofHeight"
+                                            placeholder="{{'zoning-management-petrol-roof-height' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="RoofHeight.value && RoofHeight.invalid" class="error-status">
+                                    {{'zoning-management-petrol-distance-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số lượng cửa hàng mới -->
+                        <div class="row">
+                            <label for="NumOfNewStore"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-num-new-store'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfNewIndClt"
-                                        formControlName="numOfNewIndClt"
-                                        placeholder="{{'zoning-management-ind-cluster-number-of-new-industrial-clusters' | translate}}">
+
+                                    <input type="text" class="form-control form-control-lg" id="NumOfNewStore"
+                                        formControlName="NumOfNewStore"
+                                        placeholder="{{'zoning-management-petrol-num-new-store' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
@@ -99,297 +239,57 @@
                                             <i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numOfNewIndClt.value && numOfNewIndClt.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-numOfNewIndClt-invalid' |
+                                <div *ngIf="NumOfNewStore.value && NumOfNewStore.invalid" class="error-status">
+                                    {{'zoning-management-petrol-num-new-store-invalid' |
                                     translate}}
                                 </div>
-
                             </div>
                         </div>
 
-                        <!-- Số CCN chỉnh trang -->
+                        <!--  Số lượng kho mới -->
                         <div class="row">
-                            <label for="numOfUpgIndClt"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters'
+                            <label for="NumOfNewStorage"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-num-new-storage'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfUpgIndClt"
-                                        formControlName="numOfUpgIndClt"
-                                        placeholder="{{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters' | translate}}">
+                                    <input type="text" class="form-control form-control-lg" id="NumOfNewStorage"
+                                        formControlName="NumOfNewStorage"
+                                        placeholder="{{'zoning-management-petrol-num-new-storage' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail('CCN_CHINHTRANG')"
-                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
+                                            (click)="openIndustrialClusterDetail('CCN_MOI')"
+                                            [hidden]="isDisabledButton">
+                                            <i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-
-                                <div *ngIf="numOfUpgIndClt.value && numOfUpgIndClt.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-numOfUpgIndClt-invalid' |
+                                <div *ngIf="NumOfNewStorage.value && NumOfNewStorage.invalid" class="error-status">
+                                    {{'zoning-management-petrol-num-new-storage-invalid' |
                                     translate}}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Số CCN mở rộng -->
+                        <!-- Tổng dung tích kho mới -->
                         <div class="row">
-                            <label for="numOfNewIndCltExp"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfNewIndCltExp"
-                                        formControlName="numOfNewIndCltExp"
-                                        placeholder="{{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail('CCN_MORONG')"
-                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-                                <div *ngIf="numOfNewIndCltExp.value && numOfNewIndCltExp.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-numOfNewIndCltExp-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Số CNN lũy kế -->
-                        <div class="row">
-                            <label for="accOfIndClt"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-accumulation-of-industrial-clusters'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="accOfIndClt"
-                                    formControlName="accOfIndClt"
-                                    placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
-                                <div *ngIf="accOfIndClt.value && accOfIndClt.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-accOfIndClt-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Ngành nghề ưu tiên -->
-                        <div class="row">
-                            <label for="economicSectors"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-priority-industry'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <!-- <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="priIndustry"
-                                        formControlName="priIndustry"
-                                        placeholder="{{'zoning-management-ind-cluster-priority-industry' | translate}}">
-                                    <div class="input-group-append" *ngIf="false">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}" (click)="openPriIndustry()"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div> -->
-                                <div class="dropdownTree_container">
-                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
-                                        formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
-                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
-                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
-                                            class="mdi mdi-close text-primary"></span></div>
-                                    <div class="dropdownTree_content" [hidden]="hideTree"
-                                        style="height: 300px !important">
-                                        <perfect-scrollbar class="scrollView">
-                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
-                                                [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
-                                                [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                                selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
-                                                (onNodeSelect)="onNodeSelect($event)"
-                                                (onNodeUnselect)="onNodeUnselect($event)">
-                                                <ng-template pTemplate="header">
-                                                    <tr>
-                                                        <th style="width: 100px;">{{'category-economic-sector-code' |
-                                                            translate}}</th>
-                                                        <th>{{'category-economic-sector-name' | translate}}</th>
-                                                    </tr>
-                                                </ng-template>
-                                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                                    <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                        <td style="white-space: nowrap;">
-                                                            <p-treeTableToggler [rowNode]="rowNode">
-                                                            </p-treeTableToggler>
-                                                            {{rowData.code}}
-                                                        </td>
-                                                        <td>{{rowData.name}}</td>
-                                                    </tr>
-                                                </ng-template>
-                                            </p-treeTable>
-                                        </perfect-scrollbar>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- Diện tích tối đa -->
-                        <div class="row">
-                            <label for="maxArea"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-maximum-area'
+                            <label for="TotalNewStorageCap"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-petrol-total-storage-capacity'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="maxArea"
-                                            formControlName="maxArea"
-                                            placeholder="{{'zoning-management-ind-cluster-maximum-area' | translate}}">
+                                        <input type="text" class="form-control form-control-lg" id="TotalNewStorageCap"
+                                            formControlName="TotalNewStorageCap"
+                                            placeholder="{{'zoning-management-petrol-total-storage-capacity' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(m<sup>3</sup>)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="maxArea.value && maxArea.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-maxArea-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="col-lg-6 col-md-12">
-
-                        <!-- Diện tích đất CCN lũy kế -->
-                        <div class="row">
-                            <label for="accOfIndCltLandArea"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="accOfIndCltLandArea"
-                                            formControlName="accOfIndCltLandArea"
-                                            placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="accOfIndCltLandArea.value && accOfIndCltLandArea.invalid"
+                                <div *ngIf="TotalNewStorageCap.value && TotalNewStorageCap.invalid"
                                     class="error-status">
-                                    {{'zoning-management-ind-cluster-accOfIndCltLandArea-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Diện tích tối đa sau mở rộng -->
-                        <div class="row">
-                            <label for="maxAreaAftExp"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-maximum-area-after-expansion'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="maxAreaAftExp"
-                                            formControlName="maxAreaAftExp"
-                                            placeholder="{{'zoning-management-ind-cluster-maximum-area-after-expansion' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="maxAreaAftExp.value && maxAreaAftExp.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-maxAreaAftExp-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--  TỈ lệ lắp đầy -->
-                        <div class="row">
-                            <label for="fillRate"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-fill-rate'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="fillRate"
-                                            formControlName="fillRate"
-                                            placeholder="{{'zoning-management-ind-cluster-fill-rate' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(%)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="fillRate.value && fillRate.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-fillRate-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Chi phí giải phóng mặt bằng -->
-                        <div class="row">
-                            <label for="siteCpstCost"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-site-compensation-cost'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="siteCpstCost"
-                                            formControlName="siteCpstCost"
-                                            placeholder="{{'zoning-management-ind-cluster-site-compensation-cost' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(Tỷ đồng)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="siteCpstCost.value && siteCpstCost.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-siteCpstCost-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Chi phí đầu tư hạ tầng -->
-                        <div class="row">
-                            <label for="infIvmCost"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-infrastructure-investment-costs'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="infIvmCost"
-                                            formControlName="infIvmCost"
-                                            placeholder="{{'zoning-management-ind-cluster-infrastructure-investment-costs' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(Tỷ đồng)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="infIvmCost.value && infIvmCost.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-infIvmCost-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Chi phí đầu tư hạ tầng ngoài CNN -->
-                        <div class="row">
-                            <label for="infIvmCostOutSide"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="infIvmCostOutSide"
-                                            formControlName="infIvmCostOutSide"
-                                            placeholder="{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(Tỷ đồng)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="infIvmCostOutSide.value && infIvmCostOutSide.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-infIvmCostOutSide-invalid' |
+                                    {{'zoning-management-petrol-capital-invalid' |
                                     translate}}
                                 </div>
                             </div>
@@ -399,11 +299,10 @@
                         <div class="row">
                             <label for="isActive"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-isActive'
-                                | translate}}: <span style="color:red;">*</span></label>
+                                | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <input type="checkbox" class="form-check-input my-auto" id="isActive"
                                     formControlName="isActive">
-
                             </div>
                         </div>
                     </div>
@@ -415,7 +314,6 @@
                         <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
                             {{'global_cancel' | translate}}</button>
                     </div>
-
                 </div>
             </form>
         </div>

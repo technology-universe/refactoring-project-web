@@ -79,56 +79,132 @@ export class LpgCreateComponent implements OnInit {
         return this.actionFormGroup.get('attachedFile');
     }
 
-    get numOfNewIndClt() {
-        return this.actionFormGroup.get('numOfNewIndClt');
+    get numOfWarehouse() {
+        return this.actionFormGroup.get('numOfWarehouse');
     }
 
-    get accOfIndClt() {
-        return this.actionFormGroup.get('accOfIndClt')
+    get totalCapacityWarehouse() {
+        return this.actionFormGroup.get('totalCapacityWarehouse')
     }
 
-    get accOfIndCltLandArea() {
-        return this.actionFormGroup.get('accOfIndCltLandArea')
+    get landAreaWarehouse() {
+        return this.actionFormGroup.get('landAreaWarehouse')
     }
 
-    get fillRate() {
-        return this.actionFormGroup.get('fillRate')
+    get capitalWarehouse() {
+        return this.actionFormGroup.get('capitalWarehouse')
     }
 
-    get economicSectors() {
-        return this.actionFormGroup.get('economicSectors')
+    get planningWarehouse() {
+        return this.actionFormGroup.get('planningWarehouse')
     }
 
-    get maxArea() {
-        return this.actionFormGroup.get('maxArea')
+    get numOfFillingStation() {
+        return this.actionFormGroup.get('numOfFillingStation')
     }
 
-    get maxAreaAftExp() {
-        return this.actionFormGroup.get('maxAreaAftExp')
+    get landAreaFillStation() {
+        return this.actionFormGroup.get('landAreaFillStation')
     }
 
-    get numOfNewIndCltExp() {
-        return this.actionFormGroup.get('numOfNewIndCltExp')
+    get capitalFillStation() {
+        return this.actionFormGroup.get('capitalFillStation')
     }
 
-    get numOfUpgIndClt() {
-        return this.actionFormGroup.get('numOfUpgIndClt')
+    get numOfFinishedProduct() {
+        return this.actionFormGroup.get('numOfFinishedProduct');
     }
 
-    get siteCpstCost() {
-        return this.actionFormGroup.get('siteCpstCost')
+    get totalCapacityFinishedProduct() {
+        return this.actionFormGroup.get('totalCapacityFinishedProduct')
     }
 
-    get infIvmCost() {
-        return this.actionFormGroup.get('infIvmCost')
+    get landAreaFinishedProduct() {
+        return this.actionFormGroup.get('landAreaFinishedProduct')
     }
 
-    get infIvmCostOutSide() {
-        return this.actionFormGroup.get('infIvmCostOutSide')
+    get capitalFinishedProduct() {
+        return this.actionFormGroup.get('capitalFinishedProduct')
     }
 
-    get upgIndCltCost() {
-        return this.actionFormGroup.get('upgIndCltCost')
+    get planningFinishedProduct() {
+        return this.actionFormGroup.get('planningFinishedProduct')
+    }
+
+    get numOfFeedStation() {
+        return this.actionFormGroup.get('numOfFeedStation');
+    }
+
+    get totalCapacityFeedStation() {
+        return this.actionFormGroup.get('totalCapacityFeedStation')
+    }
+
+    get landAreaFeedStation() {
+        return this.actionFormGroup.get('landAreaFeedStation')
+    }
+
+    get capitalFeedStation() {
+        return this.actionFormGroup.get('capitalFeedStation')
+    }
+
+    get planningFeedStation() {
+        return this.actionFormGroup.get('planningFeedStation')
+    }
+
+    get numOfCarStation() {
+        return this.actionFormGroup.get('numOfCarStation');
+    }
+
+    get totalCapacityCarStation() {
+        return this.actionFormGroup.get('totalCapacityCarStation')
+    }
+
+    get landAreaCarStation() {
+        return this.actionFormGroup.get('landAreaCarStation')
+    }
+
+    get capitalCarStation() {
+        return this.actionFormGroup.get('capitalCarStation')
+    }
+
+    get planningCarStation() {
+        return this.actionFormGroup.get('planningCarStation')
+    }
+    
+    get gasStation() { 
+        return this.actionFormGroup.get('gasStation')
+    }
+
+    get landAreaGasStation() {
+        return this.actionFormGroup.get('landAreaGasStation')
+    }
+
+    get capitalGasStation() {
+        return this.actionFormGroup.get('capitalGasStation')
+    }
+
+    get radius() {
+        return this.actionFormGroup.get('radius')
+    }
+
+    get people() {
+        return this.actionFormGroup.get('people')
+    }
+
+    get density() {
+        return this.actionFormGroup.get('density')
+    }
+
+    get destroyedShop() {
+        return this.actionFormGroup.get('destroyedShop')
+    }
+
+    get planShop() {
+        return this.actionFormGroup.get('planShop')
+    }
+    
+    get distance() {
+        return this.actionFormGroup.get('distance')
     }
 
     get isActive() {
@@ -142,6 +218,7 @@ export class LpgCreateComponent implements OnInit {
     get updatedAt() {
         return this.actionFormGroup.get('updatedAt')
     }
+    
 
     get actionFormGroupControl() {
         return this.actionFormGroup.controls;
@@ -150,58 +227,58 @@ export class LpgCreateComponent implements OnInit {
 
     //#region load data & crud data
     loadData() {
-        try {
-            this.service.getDetail(this.indCltCode).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.indClusterDetail = result.data;
+        // try {
+        //     this.service.getDetail(this.indCltCode).subscribe(rs => {
+        //         let result = rs as ApiReturnModel;
+        //         if (result.code == 0) {
+        //             this.indClusterDetail = result.data;
 
-                    let listEco = this.indClusterDetail['economicSectors']
-                    let eco = ''
-                    if (listEco.length > 0) {
-                        for (let i = 0; i < listEco.length; i++) {
-                            if (i == listEco.length - 1) {
-                                eco = eco + listEco[i]['name']
-                            }
-                            else {
-                                eco = eco + listEco[i]['name'] + ','
-                            }
-                        }
-                    }
+        //             let listEco = this.indClusterDetail['economicSectors']
+        //             let eco = ''
+        //             if (listEco.length > 0) {
+        //                 for (let i = 0; i < listEco.length; i++) {
+        //                     if (i == listEco.length - 1) {
+        //                         eco = eco + listEco[i]['name']
+        //                     }
+        //                     else {
+        //                         eco = eco + listEco[i]['name'] + ','
+        //                     }
+        //                 }
+        //             }
 
-                    this.actionFormGroup.setValue({
-                        'id': this.indClusterDetail.id,
-                        'code': this.indClusterDetail.code,
-                        'stageCode': this.indClusterDetail.stageCode,
-                        'attachedFile': this.indClusterDetail.attachedFile,
-                        'numOfNewIndClt': this.indClusterDetail.numOfNewIndClt,
-                        'accOfIndClt': this.indClusterDetail.accOfIndClt,
-                        'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
-                        'fillRate': this.indClusterDetail.fillRate,
-                        // 'priIndustry': this.indClusterDetail.priIndustry,
-                        'maxArea': this.indClusterDetail.maxArea,
-                        'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
-                        'numOfNewIndCltExp': this.indClusterDetail.numOfNewIndCltExp,
-                        'numOfUpgIndClt': this.indClusterDetail.numOfUpgIndClt,
-                        'siteCpstCost': this.indClusterDetail.siteCpstCost,
-                        'infIvmCost': this.indClusterDetail.infIvmCost,
-                        'infIvmCostOutSide': this.indClusterDetail.infIvmCostOutSide,
-                        'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
-                        'isActive': this.indClusterDetail.isActive == '1' ? true : false,
-                        'createdAt': this.indClusterDetail.createdAt,
-                        'updatedAt': this.indClusterDetail.updatedAt,
-                        economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
-                    });
+        //             this.actionFormGroup.setValue({
+        //                 'id': this.indClusterDetail.id,
+        //                 'code': this.indClusterDetail.code,
+        //                 'stageCode': this.indClusterDetail.stageCode,
+        //                 'attachedFile': this.indClusterDetail.attachedFile,
+        //                 'numOfWarehouse': this.indClusterDetail.numOfWarehouse,
+        //                 'capitalWarehouse': this.indClusterDetail.capitalWarehouse,
+        //                 'landAreaFillStation': this.indClusterDetail.landAreaFillStation,
+        //                 'fillRate': this.indClusterDetail.fillRate,
+        //                 // 'priIndustry': this.indClusterDetail.priIndustry,
+        //                 'planningWarehouse': this.indClusterDetail.planningWarehouse,
+        //                 'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
+        //                 'landAreaWarehouse': this.indClusterDetail.landAreaWarehouse,
+        //                 'totalCapacityWarehouse': this.indClusterDetail.totalCapacityWarehouse,
+        //                 'siteCpstCost': this.indClusterDetail.siteCpstCost,
+        //                 'infIvmCost': this.indClusterDetail.infIvmCost,
+        //                 'infIvmCostOutSide': this.indClusterDetail.infIvmCostOutSide,
+        //                 'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
+        //                 'isActive': this.indClusterDetail.isActive == '1' ? true : false,
+        //                 'createdAt': this.indClusterDetail.createdAt,
+        //                 'updatedAt': this.indClusterDetail.updatedAt,
+        //                 economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
+        //             });
 
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        //         } else {
+        //             this.toast.error(result.message);
+        //         }
+        //     }, error => {
+        //         this.toast.error(error.statusText);
+        //     })
+        // } catch (error) {
+        //     this.toast.error(error.statusText);
+        // }
     }
 
     initFormGroup() {
@@ -210,19 +287,41 @@ export class LpgCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
-            fillRate: new FormControl('', [Validator.FloatValidator]),
-            economicSectors: new FormControl(''),
-            maxArea: new FormControl('', [Validator.FloatValidator]),
-            maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgIndClt: new FormControl('', [Validator.IntegerValidator]),
-            siteCpstCost: new FormControl('', [Validator.FloatValidator]),
-            infIvmCost: new FormControl('', [Validator.FloatValidator]),
-            infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
-            upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
+            numOfWarehouse: new FormControl('', [Validator.IntegerValidator]),
+            totalCapacityWarehouse: new FormControl('', [Validator.FloatValidator]),
+            landAreaWarehouse: new FormControl('', [Validator.FloatValidator]),
+            capitalWarehouse: new FormControl('', [Validator.FloatValidator]),
+            planningWarehouse: new FormControl('', [Validator.IntegerValidator]),
+            numOfFillingStation: new FormControl('', [Validator.IntegerValidator]),
+            landAreaFillStation: new FormControl('', [Validator.FloatValidator]),
+            capitalFillStation: new FormControl('', [Validator.FloatValidator]),
+            numOfFinishedProduct: new FormControl('', [Validator.IntegerValidator]),
+            totalCapacityFinishedProduct: new FormControl('', [Validator.FloatValidator]),
+            landAreaFinishedProduct: new FormControl('', [Validator.FloatValidator]),
+            capitalFinishedProduct: new FormControl('', [Validator.FloatValidator]),
+            planningFinishedProduct: new FormControl('', [Validator.IntegerValidator]),
+            numOfFeedStation: new FormControl('', [Validator.IntegerValidator]),
+            totalCapacityFeedStation: new FormControl('', [Validator.FloatValidator]),
+            landAreaFeedStation: new FormControl('', [Validator.FloatValidator]),
+            capitalFeedStation: new FormControl('', [Validator.FloatValidator]),
+            planningFeedStation: new FormControl('', [Validator.IntegerValidator]),
+            numOfCarStation: new FormControl('', [Validator.IntegerValidator]),
+            totalCapacityCarStation: new FormControl('', [Validator.FloatValidator]),
+            landAreaCarStation: new FormControl('', [Validator.FloatValidator]),
+            capitalCarStation: new FormControl('', [Validator.FloatValidator]),
+            planningCarStation: new FormControl('', [Validator.IntegerValidator]),
+            gasStation: new FormControl('', [Validator.IntegerValidator]),
+            landAreaGasStation: new FormControl('', [Validator.FloatValidator]),
+            capitalGasStation: new FormControl('', [Validator.FloatValidator]),
+            radius: new FormControl('', [Validator.FloatValidator]),
+            people: new FormControl('', [Validator.IntegerValidator]),
+            density: new FormControl('', [Validator.IntegerValidator]),
+            destroyedShop: new FormControl('', [Validator.IntegerValidator]),
+            planShop: new FormControl('', [Validator.IntegerValidator]),
+            distance: new FormControl('', [Validator.FloatValidator]),
+
+
+            
             isActive: new FormControl('', [Validators.required]),
             createdAt: new FormControl(''),
             updatedAt: new FormControl('')
@@ -234,75 +333,75 @@ export class LpgCreateComponent implements OnInit {
     }
 
     submit() {
-        const form = this.actionFormGroup.value;
-        let data = form as IndustrialClustersModel;
+        // const form = this.actionFormGroup.value;
+        // let data = form as IndustrialClustersModel;
 
-        let ecoValue = []
-        this.listEconomicCodes.forEach(element => {
-            ecoValue.push({
-                'code': element
-            })
-        });
+        // let ecoValue = []
+        // this.listEconomicCodes.forEach(element => {
+        //     ecoValue.push({
+        //         'code': element
+        //     })
+        // });
 
-        const reqObjectData = {
-            'id': data.id ? data.id : null,
-            'code': data.code,
-            'stageCode': data.stageCode,
-            'attachedFile': data.attachedFile ? data.attachedFile : null,
-            'numOfNewIndClt': data.numOfNewIndClt ? data.numOfNewIndClt : null,
-            'accOfIndClt': data.accOfIndClt ? data.accOfIndClt : null,
-            'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea : null,
-            'fillRate': data.fillRate ? data.fillRate : null,
-            'priIndustry': data.priIndustry ? data.priIndustry : null,
-            'maxArea': data.maxArea ? data.maxArea : null,
-            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
-            'numOfNewIndCltExp': data.numOfNewIndCltExp ? data.numOfNewIndCltExp : null,
-            'numOfUpgIndClt': data.numOfUpgIndClt ? data.numOfUpgIndClt : null,
-            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
-            'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
-            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
-            'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
-            "isActive": data.isActive ? "1" : "0",
-            'createdAt': data.createdAt ? data.createdAt : null,
-            'updatedAt': data.updatedAt ? data.updatedAt : null,
-            economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
-        }
-        if (data.id.toString() === '') {
-            // Tạo mới
-            try {
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.close()
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        } else {
-            // Cập nhật
-            try {
-                this.service.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
+        // const reqObjectData = {
+        //     'id': data.id ? data.id : null,
+        //     'code': data.code,
+        //     'stageCode': data.stageCode,
+        //     'attachedFile': data.attachedFile ? data.attachedFile : null,
+        //     'numOfWarehouse': data.numOfWarehouse ? data.numOfWarehouse : null,
+        //     'capitalWarehouse': data.capitalWarehouse ? data.capitalWarehouse : null,
+        //     'landAreaFillStation': data.landAreaFillStation ? data.landAreaFillStation : null,
+        //     'fillRate': data.fillRate ? data.fillRate : null,
+        //     'priIndustry': data.priIndustry ? data.priIndustry : null,
+        //     'planningWarehouse': data.planningWarehouse ? data.planningWarehouse : null,
+        //     'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
+        //     'landAreaWarehouse': data.landAreaWarehouse ? data.landAreaWarehouse : null,
+        //     'totalCapacityWarehouse': data.totalCapacityWarehouse ? data.totalCapacityWarehouse : null,
+        //     'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
+        //     'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
+        //     'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
+        //     'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
+        //     "isActive": data.isActive ? "1" : "0",
+        //     'createdAt': data.createdAt ? data.createdAt : null,
+        //     'updatedAt': data.updatedAt ? data.updatedAt : null,
+        //     economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
+        // }
+        // if (data.id.toString() === '') {
+        //     // Tạo mới
+        //     try {
+        //         this.service.create(reqObjectData).subscribe(rs => {
+        //             let result = rs as ApiReturnModel;
+        //             if (result.code == 0) {
+        //                 this.toast.success(this.translate.instant("create-success"));
+        //                 this.close()
+        //             } else {
+        //                 this.toast.error(result.message);
+        //             }
+        //         }, error => {
+        //             this.toast.error(error.statusText);
+        //         })
+        //     } catch (error) {
+        //         this.toast.error(error.statusText);
+        //     }
+        // } else {
+        //     // Cập nhật
+        //     try {
+        //         this.service.update(reqObjectData).subscribe(rs => {
+        //             let result = rs as ApiReturnModel;
+        //             if (result.code == 0) {
+        //                 this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        }
+        //                 this.close()
+        //             } else {
+        //                 this.toast.error(result.message);
+        //             }
+        //         }, error => {
+        //             this.toast.error(error.statusText);
+        //         })
+        //     } catch (error) {
+        //         this.toast.error(error.statusText);
+        //     }
+        // }
     }
     //#endregion
 
@@ -347,18 +446,18 @@ export class LpgCreateComponent implements OnInit {
     //#endregion
 
     //#region industrial cluster detail
-    openIndustrialClusterDetail(type: string) {
+    openLPGDetail(type: string) {
         if (!this.isShowIndCltDet) {
-            this.industrialClusterCode = this.indClusterDetail.code;
-            this._lpgDetail.industrialClusterCode = this.industrialClusterCode;
-            this._lpgDetail.typeIndClt = type;
+            // this.industrialClusterCode = this.indClusterDetail.code;
+            // this._lpgDetail.industrialClusterCode = this.industrialClusterCode;
+            // this._lpgDetail.typeIndClt = type;
             this._lpgDetail.open();
             this.isShowIndCltDet = !this.isShowIndCltDet;
         }
         else this._lpgDetail.close();
     }
 
-    closeIndustrialClusterDetail() {
+    closeLPGDetail() {
         this.isShowIndCltDet = false;
         // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
