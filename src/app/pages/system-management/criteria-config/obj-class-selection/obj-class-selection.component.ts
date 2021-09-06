@@ -30,8 +30,8 @@ export class ObjClassSelectionComponent implements OnInit {
   //search
   searchKey: string = "";
   //sort
-  sort: string = "desc";
-  sortBy: string = "createdAt";
+  sort: string = "asc";
+  sortBy: string = "name";
 
   constructor(private routerService: Router, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
     private criteriaConfigService: CriteriaConfigService, public layerListService:LayerListService) { 
