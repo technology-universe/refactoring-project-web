@@ -27,14 +27,15 @@ export class MainComponent implements OnInit {
 
   publishEventToCriteria(data: LayerListModel){
     this.criteriaSelectionComponent.subscribeFromMain(data);
+    this.objTypesListComponent.subscribeOnChangeObjClass(data);
   }
 
   onSelectedCriteria(data: CriteriaEvent){
-    this.publishEventToObjTypeList(data.criteria)
+    this.publishEventToObjTypeList(data.criteria);
   }
 
   publishEventToObjTypeList(data: CriteriaModel){
-    this.objTypesListComponent.subscribeFromMain(data);
+    this.objTypesListComponent.subscribeOnChangeCriteria(data);
   }
 
 }

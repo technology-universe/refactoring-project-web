@@ -22,8 +22,8 @@ export class CriteriaSelectionComponent implements OnInit {
   //search
   searchKey: string = "";
   //sort
-  sort: string = "desc";
-  sortBy: string = "createdAt";
+  sort: string = "asc";
+  sortBy: string = "name";
   constructor(public toast: ToastrService, private criteriaConfigService: CriteriaConfigService) { }
 
   ngOnInit(): void {
