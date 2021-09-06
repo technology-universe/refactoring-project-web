@@ -96,7 +96,6 @@ export class LayerListComponent implements OnInit {
   }
 
   toggleLayer(data: LayerListModel, isVisible: boolean) {
-    console.log({toggleLayer: data, isVisible});
     if (isVisible) {
       this.selectedLayers.push(data.id);
     } else {
@@ -126,8 +125,14 @@ export class LayerListComponent implements OnInit {
     this.isCollapseZoningLayer = !this.isCollapseZoningLayer;
   }
 
-  getSelectedLayers() {
+  getAllLayers() {
     return this.listLayers;
   }
+
+  getSelectedLayers() {
+    return this.selectedLayers;
+  }
+
+  
 
 }

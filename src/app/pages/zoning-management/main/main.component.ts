@@ -199,7 +199,7 @@ export class MainComponent implements AfterViewInit {
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
           if (data.data) {
-            for (let layer of this._layerlist.getSelectedLayers()) {
+            for (let layer of this._layerlist.getAllLayers()) {
               if (layer.code === data.objClass.code) {
                 this.selectedLayerToEditor = layer;
               }
@@ -569,7 +569,7 @@ export class MainComponent implements AfterViewInit {
   //     this.toast.error(error.statusText);
   //   }
   // }
-  // 11111
+
   // addFeature(data) {
   //   try {
   //     const attributes = {};
@@ -892,7 +892,9 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
-    if (this.selectedFeatureLayer.length > 0) {
+    console.log({length: this._layerlist.getSelectedLayers()});
+
+    if (this._layerlist.getSelectedLayers().length === 1) {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
@@ -902,23 +904,23 @@ export class MainComponent implements AfterViewInit {
           this.openIndustrialPark();
           this.closeOtherWidgets("industrial-park");
           break;
-        case "ITPMarket":
+        case "ITPMarketDetail":
           this.openMarket();
           this.closeOtherWidgets("market");
           break;
-        case "ITPSupermarket":
+        case "ITPSupermarketDetail":
           this.openSuperMarket();
           this.closeOtherWidgets("supermarket");
           break;
-        case "ITPMall":
+        case "ITPMallDetail":
           this.openMall();
           this.closeOtherWidgets("mall");
           break;
-        case "ITPPetrol":
+        case "ITPPetrolDetail":
           this.openPetrol();
           this.closeOtherWidgets("petrol");
           break;
-        case "ITPLpg":
+        case "ITPLpgDetail":
           this.openLpg();
           this.closeOtherWidgets("lpg");
           break;
@@ -927,6 +929,8 @@ export class MainComponent implements AfterViewInit {
         default:
           break;
       }
+    } else {
+      this.toast.warning(this.translate.instant("zoning-management-chose-many-layer"));
     }
   }
 
@@ -967,6 +971,7 @@ export class MainComponent implements AfterViewInit {
   onActionDataWard($event) {
     if ($event.type === "submit") {
       this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+      this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._industrialCluster.unHide();
       this._popupDataWard.close();
@@ -1067,7 +1072,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   getPlanningLayerByStage(stage: StageModel) {
-    for (let layer of this._layerlist.getSelectedLayers()) {
+    for (let layer of this._layerlist.getAllLayers()) {
       switch (layer.code) {
         case "ITPIndustrialClusterDetail":
           this.loadDataIndustrialClusters(stage, layer);
