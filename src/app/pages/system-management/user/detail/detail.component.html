@@ -76,7 +76,8 @@
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'global_avatar' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <img src="{{userDetail.avatarUrl}}" class="rounded-circle" alt="" width="80" height="80">
+                                    <img *ngIf="checkAvatarUrl(userDetail.avatarUrl)" src="{{userDetail.avatarUrl}}" class="rounded-circle" alt="" width="80" height="80">
+                                    <span *ngIf="!checkAvatarUrl(userDetail.avatarUrl)" class="avatar-title user-default-avt bg-primary">{{userDetail.firstName.charAt(0)}}{{userDetail.lastName.charAt(0)}}</span>
                                 </div>
                             </div> 
                             <div class="row mb-3">

@@ -2,7 +2,6 @@
     <div ngbDropdown>
         <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
             <i class="mdi mdi-export-variant mr-2 colorDown"></i>
-
             {{"statistic-export" | translate}}
         </button>
         <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
@@ -36,4 +35,5 @@
 
         </div>
     </div>
+    <canvas id="myChart" #exportChart></canvas>
 </div>
