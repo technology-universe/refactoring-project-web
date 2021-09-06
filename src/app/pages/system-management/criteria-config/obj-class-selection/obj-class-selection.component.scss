@@ -1,0 +1,22 @@
+td {
+    min-height: 45px!important;
+    p.title {
+        font-size: .9rem;
+        padding: 0;
+        margin: 0;
+    }
+    p.sub-title {
+        font-size: .75rem;
+        color: #ccc;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+.active-row {
+    td {
+        p.sub-title {
+            color: #555!important;
+        }
+    }
+}
