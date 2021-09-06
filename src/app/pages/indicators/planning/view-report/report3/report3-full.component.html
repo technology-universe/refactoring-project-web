@@ -53,7 +53,7 @@
                     <h3 style="text-align:center">Tháng {{this.month}} năm {{this.year}}</h3>
                     
                     <br />
-                    <h4 style="text-align:right">Đơn vị:  %</h4>
+                    <h4 style="text-align:right">Đơn vị tính: Tỷ đồng</h4>
                     <br />
 
                     <table class="MainTable" style="width:100%">
@@ -89,7 +89,7 @@
                         <ng-container *ngFor="let vl of currentValueModel; let i = index">
                             <tr class="MainTable_Row">
                                 <td>{{ i + 1 }}</td>
-                                <td *ngIf="vl.parentId">{{vl.name}}</td>
+                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
                                 <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
 
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>

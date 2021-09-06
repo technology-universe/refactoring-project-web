@@ -61,18 +61,18 @@
                                     <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                         <th rowspan="2">{{'indicator-target-name' | translate}}</th>
 
-                                        <th rowspan="2">{{'indicator-valuetarget-valueUnit' | translate}}</th>
-                                        <th rowspan="2">{{'indicator-valuetarget-amountUnit' | translate}}</th>
+                                        <!-- <th rowspan="2">{{'indicator-valuetarget-valueUnit' | translate}}</th> -->
+                                        <!-- <th rowspan="2">{{'indicator-valuetarget-amountUnit' | translate}}</th> -->
 
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-data1' | translate}}</th>
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-data2' | translate}}</th>
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-data3' | translate}}</th>
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-data4' | translate}}</th>
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-data5' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data1' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data2' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data3' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data4' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data5' | translate}}</th>
                                         
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-compare1' | translate}}</th>
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-compare2' | translate}}</th>
-                                        <th colspan="2" style="width: 300px !important;">{{'indicator-valuetarget-compare3' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare1' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare2' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare3' | translate}}</th>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                         <th>{{'indicator-target-name' | translate}}</th>
@@ -91,22 +91,22 @@
                                     </ng-container>
                                 </tr>
                                 <tr class="SubHeader" *ngIf="planDetail && planDetail.report == '2'">
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
-                                    <th>Số lượng</th>
-                                    <th>Trị giá</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -129,8 +129,8 @@
                                     <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-amountUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
-                                        <td class="text-center">{{ rowData.valueUnitName }}</td>
-                                        <td class="text-center">{{ rowData.amountUnitName }}</td>
+                                        <!-- <td class="text-center">{{ rowData.valueUnitName }}</td> -->
+                                        <!-- <td class="text-center">{{ rowData.amountUnitName }}</td> -->
 
                                         <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                         <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
@@ -173,7 +173,8 @@
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                         <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit-changes' | translate}}</button>
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu thay đổi và thêm mới </button>
                             <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                         </div>
                     </div>

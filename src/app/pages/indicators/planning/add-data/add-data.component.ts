@@ -45,6 +45,8 @@ export class AddDataComponent implements OnInit {
 
     units: UnitModel[] = [];
 
+    valueUnitName: string = "";
+    amountUnitName: string = "";
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -88,6 +90,8 @@ export class AddDataComponent implements OnInit {
         await this.loadUnit();
         await this.loadData();
         this.loadNodes();
+
+        this.routerService.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
     createFormGroup() {
@@ -118,6 +122,11 @@ export class AddDataComponent implements OnInit {
             this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl(node.data4Amount));
             this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl(node.data5Value));
             this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl(node.data5Amount));
+        }
+
+        if(this.valueTargetListTargets.length > 0) {
+            this.valueUnitName = this.valueTargetListTargets[0].valueUnitName;
+            this.amountUnitName = this.valueTargetListTargets[0].amountUnitName;
         }
     }
 
@@ -258,7 +267,7 @@ export class AddDataComponent implements OnInit {
         this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
     }
 
-    async submit() {
+    async saveData() {
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
 
@@ -325,12 +334,32 @@ export class AddDataComponent implements OnInit {
 
             const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
             if (result.code == 0) {
-                this.toast.success(this.translate.instant("update-success"));
-                this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+
             } else {
-                this.toast.error(result.message);
+                throw new Error(result.message);
             }
         }
     }
 
+    async submit() {
+        try{
+            await this.saveData();
+            this.toast.success(this.translate.instant("update-success"));
+            this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+        } catch (error) {
+            this.toast.error(error);
+        }    
+    }
+
+    async createNew() {
+        try{
+            await this.saveData();
+            this.toast.success(this.translate.instant("update-success"));
+            
+            this.routerService.navigated = false;
+            this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });            
+        } catch (error) {
+            this.toast.error(error);
+        } 
+    }
 }

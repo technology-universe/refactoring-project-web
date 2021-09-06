@@ -4,7 +4,7 @@ table, h2, h3, h4 {
 
 .MainTable td{
     border: 1px solid black;
-    padding: 5px;
+    padding: 10px !important;
 }
 
 .MainTable_Header td{
@@ -25,6 +25,5 @@ table, h2, h3, h4 {
 }
 
 .MainTable_RowName {
-    padding: 10px !important;
     min-width: 150px;
 }
