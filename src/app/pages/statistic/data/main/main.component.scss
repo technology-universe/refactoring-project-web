@@ -53,3 +53,8 @@ label {
     height: calc(100vh - 12rem);
     overflow:auto;
 }
+
+.card .card-footer.btn-footer {
+    text-align: right!important;
+    height: 60px;
+}

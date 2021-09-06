@@ -1,0 +1,27 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-table-cog mdi-18px"></i></span> 
+            {{'sidebar-menu-system_management_criteria-config' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-system_management_criteria-config' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+            <obj-class-selection (onSelectedObjClass)="onSelectedObjClass($event)" class="w-100"></obj-class-selection>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+            <criteria-selection (onSelectedCriteria)="onSelectedCriteria($event)" class="w-100"></criteria-selection>
+        </div>
+        <div class="col-lg-4 col-md-12 col-12 p-1 stretch-card">
+            <obj-types-list class="w-100"></obj-types-list>
+        </div>
+    </div>
+</div>
+<!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal> -->
+<!-- <notify-modal [title]="title" [content]="subTitle" [type]="modalType"></notify-modal> -->

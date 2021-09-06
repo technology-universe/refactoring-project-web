@@ -16,7 +16,8 @@ import { TimeService } from '../../shared/services/time.service';
 import { ValueTargetModel } from '../../shared/models/value-target.model';
 import { ValueTargetListTargetModel } from '../../shared/models/value-target-listtarget.model';
 import { ValueTargetService } from '../../shared/services/value-target.service';
-
+import { UnitModel } from '../../../category/shared/models/unit.model';
+import { UnitService } from '../../../category/shared/services/unit.service';
 
 @Component({
     selector: 'app-create',
@@ -40,11 +41,18 @@ export class AddDataComponent implements OnInit {
 
     module: string;
 
-    valueTargetListTargets: ValueTargetListTargetModel[]
+    valueTargetListTargets: ValueTargetListTargetModel[];
+
+    units: UnitModel[] = [];
+
+    // Style
+    treeTableWidth = "100%";
 
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
+        , private unitService: UnitService
+
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
@@ -80,6 +88,7 @@ export class AddDataComponent implements OnInit {
         }
 
         await this.loadTime();
+        await this.loadUnit();
         await this.loadData();
         this.loadNodes();
     }
@@ -88,11 +97,27 @@ export class AddDataComponent implements OnInit {
         for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
             const node = this.valueTargetListTargets[i];
 
+            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
+            this.actionFormGroup.addControl("valueTarget-valueUnitId-" + node.id, new FormControl(node.valueUnitId));
+
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
             this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
             this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
+            this.actionFormGroup.addControl("valueTarget-compare1Amount-" + node.id, new FormControl(node.compare1Amount));
             this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
+            this.actionFormGroup.addControl("valueTarget-compare2Amount-" + node.id, new FormControl(node.compare2Amount));
             this.actionFormGroup.addControl("valueTarget-compare3-" + node.id, new FormControl(node.compare3));
+            this.actionFormGroup.addControl("valueTarget-compare3Amount-" + node.id, new FormControl(node.compare3Amount));
+            this.actionFormGroup.addControl("valueTarget-data1Value-" + node.id, new FormControl(node.data1Value));
+            this.actionFormGroup.addControl("valueTarget-data1Amount-" + node.id, new FormControl(node.data1Amount));
+            this.actionFormGroup.addControl("valueTarget-data2Value-" + node.id, new FormControl(node.data2Value));
+            this.actionFormGroup.addControl("valueTarget-data2Amount-" + node.id, new FormControl(node.data2Amount));
+            this.actionFormGroup.addControl("valueTarget-data3Value-" + node.id, new FormControl(node.data3Value));
+            this.actionFormGroup.addControl("valueTarget-data3Amount-" + node.id, new FormControl(node.data3Amount));
+            this.actionFormGroup.addControl("valueTarget-data4Value-" + node.id, new FormControl(node.data4Value));
+            this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl(node.data4Amount));
+            this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl(node.data5Value));
+            this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl(node.data5Amount));
         }
     }
 
@@ -123,6 +148,10 @@ export class AddDataComponent implements OnInit {
                     "timeId": this.isCreatePage ? this.times[0].id : this.timeId
                 });
                 this.planDetail = result.data;
+
+                if (this.planDetail.report == "2") {
+                    this.treeTableWidth = "3600px";
+                }
             } else {
                 this.toast.error(result.message);
             }
@@ -136,6 +165,19 @@ export class AddDataComponent implements OnInit {
             const result = <ApiReturnModel>await this.timeService.getList().toPromise();
             if (result.code == 0) {
                 this.times = result.data;
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    async loadUnit() {
+        try {
+            const result = <ApiReturnModel>await this.unitService.getList().toPromise();
+            if (result.code == 0) {
+                this.units = result.data;
             } else {
                 this.toast.error(result.message);
             }
@@ -158,11 +200,27 @@ export class AddDataComponent implements OnInit {
                 description: jsonNode.description,
                 unitName: jsonNode.unitName,
 
+                amountUnitId: jsonNode.amountUnitId,
+                valueUnitId: jsonNode.valueUnitId,
+
                 amount: jsonNode.amount,
                 value: jsonNode.value,
                 compare1: jsonNode.compare1,
+                compare1Amount: jsonNode.compare1Amount,
                 compare2: jsonNode.compare2,
-                compare3: jsonNode.compare3
+                compare2Amount: jsonNode.compare2Amount,
+                compare3: jsonNode.compare3,
+                compare3Amount: jsonNode.compare3Amount,
+                data1Value: jsonNode.data1Value,
+                data1Amount: jsonNode.data1Amount,
+                data2Value: jsonNode.data2Value,
+                data2Amount: jsonNode.data2Amount,
+                data3Value: jsonNode.data3Value,
+                data3Amount: jsonNode.data3Amount,
+                data4Value: jsonNode.data4Value,
+                data4Amount: jsonNode.data4Amount,
+                data5Value: jsonNode.data5Value,
+                data5Amount: jsonNode.data5Amount,
             }
         }
         return newNode;
@@ -215,11 +273,27 @@ export class AddDataComponent implements OnInit {
         }
 
         this.valueTargetListTargets.forEach(valueTarget => {
+            let amountUnitId = form["valueTarget-amountUnitId-" + valueTarget.id];
+            let valueUnitId = form["valueTarget-valueUnitId-" + valueTarget.id];
+
             let amount = form["valueTarget-amount-" + valueTarget.id];
             let value = form["valueTarget-value-" + valueTarget.id];
             let compare1 = form["valueTarget-compare1-" + valueTarget.id];
+            let compare1Amount = form["valueTarget-compare1Amount-" + valueTarget.id];
             let compare2 = form["valueTarget-compare2-" + valueTarget.id];
+            let compare2Amount = form["valueTarget-compare2Amount-" + valueTarget.id];
             let compare3 = form["valueTarget-compare3-" + valueTarget.id];
+            let compare3Amount = form["valueTarget-compare3Amount-" + valueTarget.id];
+            let data1Value = form["valueTarget-data1Value-" + valueTarget.id];
+            let data1Amount = form["valueTarget-data1Amount-" + valueTarget.id];
+            let data2Value = form["valueTarget-data2Value-" + valueTarget.id];
+            let data2Amount = form["valueTarget-data2Amount-" + valueTarget.id];
+            let data3Value = form["valueTarget-data3Value-" + valueTarget.id];
+            let data3Amount = form["valueTarget-data3Amount-" + valueTarget.id];
+            let data4Value = form["valueTarget-data4Value-" + valueTarget.id];
+            let data4Amount = form["valueTarget-data4Amount-" + valueTarget.id];
+            let data5Value = form["valueTarget-data5Value-" + valueTarget.id];
+            let data5Amount = form["valueTarget-data5Amount-" + valueTarget.id];
 
             if (amount || value || compare1 || compare2 || compare3) {
                 const reqObjectData = {
@@ -227,11 +301,27 @@ export class AddDataComponent implements OnInit {
                     "targetId": valueTarget.id,
                     "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
 
+                    "amountUnitId": amountUnitId,
+                    "valueUnitId": valueUnitId,
+
                     "amount": amount,
                     "value": value,
                     "compare1": compare1,
+                    "compare1Amount": compare1Amount,
                     "compare2": compare2,
+                    "compare2Amount": compare2Amount,
                     "compare3": compare3,
+                    "compare3Amount": compare3Amount,
+                    "data1Value": data1Value,
+                    "data1Amount": data1Amount,
+                    "data2Value": data2Value,
+                    "data2Amount": data2Amount,
+                    "data3Value": data3Value,
+                    "data3Amount": data3Amount,
+                    "data4Value": data4Value,
+                    "data4Amount": data4Amount,
+                    "data5Value": data5Value,
+                    "data5Amount": data5Amount,
                 }
 
                 this.valueTargetService.create(reqObjectData).subscribe(rs => {
