@@ -10,19 +10,20 @@
                     </form>
                 </form>
                 <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
                 <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
-
+    <br>
     <div class="row mt-4">
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
                         <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>
                         <th>{{'category-economic-sector-name' | translate}}</th>
-                        <th class="text-center" style="width: 15%;">{{'sync-date' | translate}}</th>
+                        <!-- <th class="text-center" style="width: 15%;">{{'sync-date' | translate}}</th> -->
                         <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
@@ -34,7 +35,7 @@
                             {{rowData.code}}
                         </td>
                         <td>{{rowData.name}}</td>
-                        <td class="text-center"></td>
+                        <!-- <td class="text-center"></td> -->
                         <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
                         <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
                         <td class="text-center">

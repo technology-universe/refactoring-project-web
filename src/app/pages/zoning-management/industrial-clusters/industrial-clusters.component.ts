@@ -186,7 +186,7 @@ export class IndustrialClustersComponent implements OnInit {
 
     getStage() {
         try {
-            this.stageService.getList('name', 'asc', '').subscribe(rs => {
+            this.stageService.getList('name', 'desc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.liststageCodes = result.data

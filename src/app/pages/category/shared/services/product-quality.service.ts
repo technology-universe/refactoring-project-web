@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { ProductQualityModel } from '../models/product-quality.model';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
     providedIn: 'root'
@@ -11,9 +12,10 @@ import { ProductQualityModel } from '../models/product-quality.model';
 export class ProductQualityService {
     apiUrl = environment.MAIN_API_URL;
     token: string
-
+    userId: string
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
     getList() {
@@ -76,5 +78,31 @@ export class ProductQualityService {
   
         const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
+    }
+
+    getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_GET_HIDE).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_GET_SHOW).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
     }
 }

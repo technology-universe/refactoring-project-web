@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
+import { ApiReturnModel } from '@shared/models/global.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +27,26 @@ export class AuthService {
     let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
     if (token) return true;
     else return false;
+  }
+
+  checkValidUser(callback){
+    let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    try {
+      this.checkValidToken(token).subscribe((rs) => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          callback(true)
+        } else {
+          callback(false)
+        }
+      }, (error) => {
+        this.toast.error(error.statusText);
+        callback(false);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+      callback(false);
+    }
   }
 
   isAdmin(): boolean{
@@ -93,6 +114,16 @@ export class AuthService {
 
     const url = this.systemApiUrl.concat(Constant.AUTH_RESET_PASS);
     return this.http.post(url, data, {headers: headers});
+  }
+
+  checkValidToken(token: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.AUTH_TOKEN_VALIDATE);
+    return this.http.get(url, {headers: headers});
   }
 
   redirectToLoginPage(){

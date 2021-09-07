@@ -12,18 +12,22 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 export class ExImServiceService {
     apiUrl = environment.MAIN_API_URL;
     token: string
+    userId: string
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.EXIMSERVICE_LIST)
+        const url = this.apiUrl.concat(Constant.EXIMSERVICE_LIST).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
 
@@ -87,5 +91,31 @@ export class ExImServiceService {
   
         const url = this.apiUrl.concat(Constant.EXIMSERVICE_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
+    }
+
+    getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.EXIMSERVICE_GET_HIDE).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.EXIMSERVICE_GET_SHOW).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
     }
 }
