@@ -93,4 +93,9 @@ export class DetailComponent implements OnInit {
   formatDate(date: string){
     return Basic.formatDate(date);
   }
+  
+  checkAvatarUrl(str: string){
+    if (str) return true;
+    else return false;
+  }
 }

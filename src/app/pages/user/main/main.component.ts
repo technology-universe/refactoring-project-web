@@ -36,7 +36,8 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.userDetail = result.data;
-          this.imgUrl = this.userDetail.avatarUrl ? this.userDetail.avatarUrl : Constant.UNKNOWN_IMG_URL;
+          // this.imgUrl = this.userDetail.avatarUrl ? this.userDetail.avatarUrl : Constant.UNKNOWN_IMG_URL;
+          this.imgUrl = this.userDetail.avatarUrl
         } else {
           this.toast.error(result.message);
         }

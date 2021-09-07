@@ -91,5 +91,12 @@ export const Constant = {
     SM_BPR_DELETE_BY_ID: 'busiProcRcpt/{id}',
     SM_BPR_DELETE_BY_BPS_ID: 'busiProcRcpt/byBusiProcStepId/{busiProcStepId}',
     SM_BPR_DELETE_BY_RECIPIENT_ID: 'busiProcRcpt/byRecipientId/{recipientId}',
-    SM_BPR_DELETE_BY_BPS_AND_RECIPIENT_ID: 'busiProcRcpt/{busiProcStepId}/{recipientId}'
+    SM_BPR_DELETE_BY_BPS_AND_RECIPIENT_ID: 'busiProcRcpt/{busiProcStepId}/{recipientId}',
+    //OBJECT CLASS FOR PERMISSION
+    OBJECT_TYPE_GET_CRITERIA_BY_OBJ_CLASS: "objField/byCode?classCode={objClass}&classSubCode={objSubClass}&searchKey={searchKey}&sortOrder={sort}&sortBy={sortBy}",
+    OBJECT_TYPE_GET_LIST_BY_OBJ_CLASS: 'objType/byObjClass/{objClass}?searchKey={searchKey}&sortOrder={sort}&sortBy={sortBy}',
+    OBJECT_TYPE_DETAIL: 'objType/{id}',
+    OBJECT_TYPE_UPDATE: 'objType/{id}',
+    OBJECT_TYPE_DELETE: 'objType/{id}',
+    OBJECT_TYPE_CREATE: 'objType'
 }

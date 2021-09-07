@@ -126,38 +126,42 @@ export class SidebarComponent implements OnInit {
   initSidebarData() {
     this.sidebarData = [
       {
-        name: "Quản trị hệ thống",//"sidebar-menu-system_management",
+        name: "Quản trị hệ thống",
         routerLink: "/system-management",
         icon: "mdi-cogs",
         isExpand: false,
         isAdmin: true,
         child: [
           {
-            name: "Quản trị người dùng",//"sidebar-menu-system_management_user",
+            name: "Quản trị người dùng",
             routerLink: "/system-management/user",
           },
           {
-            name: "Phân quyền", //"sidebar-menu-system_management_bussiness_process_config",
+            name: "Phân quyền",
             routerLink: "/system-management/permission",
           },
           {
-            name: "Cấu hình quy trình nghiệp vụ", //"sidebar-menu-system_management_bussiness_process_config",
+            name: "Cấu hình quy trình nghiệp vụ",
             routerLink: "/system-management/business-process-config",
           },
           {
-            name: "Cấu hình sao lưu", //"sider-menu-system_management_backup"
+            name: "Cấu hình sao lưu",
             routerLink: "/system-management/backup"
           },
           {
-            name: "Cấu hình hệ thống mail", //"sider-menu-system_management_mail"
+            name: "Cấu hình hệ thống mail",
             routerLink: "/system-management/mail"
           },
           {
-            name: "Cấu hình đồng bộ", //"sider-menu-system_management_mail"
+            name: "Cấu hình đồng bộ", 
             routerLink: "/system-management/sync-config"
           },
           {
-            name: "Nhật ký", //"sider-menu-system_management_log"mdi-history
+            name: "Cấu hình tiêu chí",
+            routerLink: "/system-management/criteria-config"
+          },
+          {
+            name: "Nhật ký",
             routerLink: "/system-management/log/system"
           }
         ]
@@ -321,48 +325,48 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: []
       }, {
-        name: "Quản lý dữ liệu", //"sidebar-menu-data_management",
+        name: "Quản lý dữ liệu",
         routerLink: "/data-management",
         icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
         child: []
       }, {
-        name: "Quản lý quy hoạch", //"sidebar-menu-zoning",
+        name: "Quản lý quy hoạch",
         routerLink: "/zoning-management",
         icon: "mdi-map",
         isExpand: false,
         isAdmin: false,
         child: [{
-          name: "Dữ liệu quy hoạch", //"sidebar-menu-zoning",
+          name: "Dữ liệu quy hoạch",
           routerLink: "/zoning-management/data",
         },
         {
-          name: "Danh mục giai đoạn", //"sidebar-menu-zoning-stage",
+          name: "Danh mục giai đoạn",
           routerLink: "/zoning-management/stage",
         }]
       }, {
-        name: "Quản lý chỉ tiêu", //"sidebar-menu-indicators",
+        name: "Quản lý chỉ tiêu",
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
         isAdmin: false,
         child: [
           {
-            name: "Quản lý kế hoạch chỉ tiêu", //"sidebar-menu-indicators_planning",
+            name: "Quản lý kế hoạch chỉ tiêu",
             routerLink: "/indicators/planning",
           },
           {
-            name: "Cập nhật dữ liệu cho các chỉ tiêu", //"sidebar-menu-indicators_target",
+            name: "Cập nhật dữ liệu cho các chỉ tiêu",
             routerLink: "/indicators/value-target",
           },
           {
-            name: "Xem báo cáo", //"sidebar-menu-indicators_report",
+            name: "Xem báo cáo",
             routerLink: "/indicators/report",
           }
         ]
       }, {
-        name: "Báo cáo thống kê", //"sidebar-menu-statistic",
+        name: "Báo cáo thống kê",
         routerLink: "/statistic",
         icon: "mdi-chart-line",
         isExpand: false,
@@ -380,27 +384,27 @@ export class SidebarComponent implements OnInit {
           routerLink: "/statistic/sample",
         }]
       }, {
-        name: "Báo cáo doanh nghiệp", //"sidebar-menu-business_report",
+        name: "Báo cáo doanh nghiệp",
         routerLink: "/business-report",
         icon: "mdi-office-building",
         isExpand: false,
         isAdmin: false,
         child: [
           {
-            name: "Mẫu báo cáo", //"sidebar-menu-business_report_sample",
+            name: "Mẫu báo cáo",
             routerLink: "/business-report/sample",
           },
           {
-            name: "Cung cấp thông tin", //"sidebar-menu-business_report_provide_infor",
+            name: "Cung cấp thông tin",
             routerLink: "/business-report/provide-infor",
           },
           {
-            name: "Tổng hợp số liệu", //"sidebar-menu-business_report_data_synthesis",
+            name: "Tổng hợp số liệu",
             routerLink: "/business-report/data-synthesis",
           }
         ]
       }, {
-        name: "Chia sẻ dữ liệu", //"sidebar-menu-data_sharing",
+        name: "Chia sẻ dữ liệu",
         routerLink: "/data-sharing",
         icon: "mdi-share-variant",
         isExpand: false,
