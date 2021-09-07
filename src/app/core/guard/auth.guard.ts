@@ -5,6 +5,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { Router, NavigationEnd } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { CacheAll } from '../lib/cache';
+import { CacheConst } from '../constant/AnyConstant';
 
 
 @Injectable({
@@ -19,10 +21,15 @@ export class AuthGuard implements CanActivate, CanLoad {
     //get current user and check valid token
     //check token if need
     this.currentUrl = this.routerService.url;
-
+    let userSession = CacheAll.getCookie(CacheConst.USER_SESSION); 
     if (this.authService.isLoginUser()) return true;
     else {
-      this.toast.warning("Đã hết phiên đăng nhập. Vui lòng đăng nhập lại để sử dụng phần mềm!!");
+      if (userSession) {
+        CacheAll.deleteCookie(CacheConst.USER_SESSION);
+        this.toast.warning("Đã hết phiên đăng nhập. Vui lòng đăng nhập để sử dụng phần mềm!");
+      } else {
+        this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm!")
+      }
       this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }
@@ -30,9 +37,15 @@ export class AuthGuard implements CanActivate, CanLoad {
 
   canLoad() :boolean {
     this.currentUrl = this.routerService.url;
+    let userSession = CacheAll.getCookie(CacheConst.USER_SESSION); 
     if (this.authService.isLoginUser()) return true;
     else {
-      this.toast.warning("Đã hết phiên đăng nhập. Vui lòng đăng nhập lại để sử dụng phần mềm!!");
+      if (userSession) {
+        CacheAll.deleteCookie(CacheConst.USER_SESSION);
+        this.toast.warning("Đã hết phiên đăng nhập. Vui lòng đăng nhập để sử dụng phần mềm!");
+      } else {
+        this.toast.warning("Vui lòng đăng nhập để sử dụng phần mềm!")
+      }
       this.routerService.navigate(["auth"], {queryParams: {redirectUrl: this.currentUrl}});
       return false;
     }

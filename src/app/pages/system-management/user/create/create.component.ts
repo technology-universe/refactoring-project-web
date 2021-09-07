@@ -119,12 +119,24 @@ export class CreateComponent implements OnInit {
   }
 
   disabledCreateButton(){
-    if (this.firstName.valid && this.lastName.valid && this.email.valid && this.password.valid && this.username.valid && this.role.valid) return false;
+    if (
+      this.firstName.valid && this.lastName.valid && this.email.valid && this.password.valid && this.username.valid && this.role.valid
+      && (!this.phone.value || (this.phone.value && this.phone.valid))
+      && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
+      && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
+      && (!this.address.value || (this.address.value && this.address.valid))
+    ) return false;
     else return true;
   }
 
   disabledEditButton(){
-    if (this.firstName.valid && this.lastName.valid && this.email.valid) return false;
+    if (
+      this.firstName.valid && this.lastName.valid && this.email.valid
+      && (!this.phone.value || (this.phone.value && this.phone.valid))
+      && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
+      && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
+      && (!this.address.value || (this.address.value && this.address.valid))
+    ) return false;
     else return true;
   }
 

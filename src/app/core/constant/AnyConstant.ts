@@ -1,7 +1,8 @@
 export const TTL = {
     TOKEN: 1000*60*60*2,
     DEVICEID: 1000*60*60*24*30,
-    DICTIONARY: 1000*60*60*24
+    DICTIONARY: 1000*60*60*24,
+    SESSION: 1000*60*60*24
 }
 
 export const Constant = {
@@ -15,6 +16,7 @@ export const CacheConst = {
     USER_DETAIL: "user:detail",
     USER_ID: "user_id",
     USER_IMAGE: "user:image_url",
+    USER_SESSION: "user:sessions",
     RESETPASS_MAIL: "repass:mail",
     SIDEBAR_COLLAPSED: "sidebar:collapsed",
     DICTIONARY_FIELDS: "dictionary:fields"
