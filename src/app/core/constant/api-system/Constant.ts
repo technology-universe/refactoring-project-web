@@ -19,9 +19,12 @@ export const Constant = {
     //statistic
     STATISTIC_GET_CREATEREPORT: "statistic",
     STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
+    STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
+    STATISTIC_GET_REPORT: "savereport",
+    STATISTIC_DELETE_REPORT: "savereport/{id}",
+
     STATISTIC_GET_LIST_DATA: "statistic/data",
     STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
 
     
     GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

@@ -25,7 +25,7 @@ const moment = _moment;
 export class MainComponent implements OnInit {
 
   formatdate = 'dd/MM/yyyy';
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
   districtName: any;
   // wardName: any;
@@ -49,7 +49,7 @@ export class MainComponent implements OnInit {
   selectionQuarter: number = null;
   selectionYear: number = null;
   selectionDistrict: string = null;
-  selectionWard: string = "all";
+  selectionWard: string = null;
   serkey: string = "";
   timeSatistic: any;
   areaSatistic: any;
@@ -121,7 +121,7 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  
+
   loadListDistrict() {
     try {
       this.statistictService.getListDistrict("").subscribe(rs => {
@@ -159,7 +159,26 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
-    console.log(e)
+    let data = {
+      name: e,
+      data: this.data
+    }
+    try {
+      this.statistictService.saveReportCtrol(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+
+          this.toast.success(result.message);
+
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   statistic() {
@@ -179,7 +198,7 @@ export class MainComponent implements OnInit {
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId
     }
-    console.log(this.data);
+    console.log(this.data)
     this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
   }
@@ -192,6 +211,7 @@ export class MainComponent implements OnInit {
           this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;
+
         } else {
           this.toast.error(result.message);
         }
@@ -237,7 +257,7 @@ export class MainComponent implements OnInit {
   //   }
   // }
   checkArea() {
-    if (this.selectionWard == null && this.selectionDistrict != null) {
+    if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
       this.selectionWard = 'all';
     }
     // if (this.selectionWard == null && this.selectionDistrict == null) {
@@ -323,10 +343,11 @@ export class MainComponent implements OnInit {
   }
 
   onChangeDistrict(event) {
+    console.log(event.target.value)
     this.selectionDistrict = event.target.value;
-    this.selectionWard = "all";
+    this.selectionWard = null;
     this.wardNames = [];
-    if (this.selectionDistrict == '') {
+    if (this.selectionDistrict == 'null') {
       this.selectionDistrict = null;
     }
     if (this.selectionDistrict != null && this.selectionDistrict != 'all') {

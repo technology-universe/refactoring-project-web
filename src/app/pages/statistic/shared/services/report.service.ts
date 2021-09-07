@@ -117,23 +117,30 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-
         const url = this.reportAPI.concat(Constant.STATISTIC_GET_CREATEREPORT);
-        console.log(this.http.post(url, data, { headers: headers }))
+
+        return this.http.post(url, data, { headers: headers });
+    }
+
+    saveReportCtrol(data:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_REPORT);
 
         return this.http.post(url, data, { headers: headers });
     }
 
 
-    // getListStatistic() {
-    //     const headers = new HttpHeaders({
-    //         'Content-Type': 'application/json',
-    //         'Authorization': 'Bearer ' + this.token
-    //     });
-
-    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST);
-    //     return this.http.get(url, { headers: headers });
-    // }
+    getListStatistic() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = this.reportAPI.concat(Constant.STATISTIC_GET_REPORT);
+        return this.http.get(url, { headers: headers });
+    }
 
     getListPagingStaticList(page: number, sort: string, sortBy: string, searchKey: string) {
         const headers = new HttpHeaders({
