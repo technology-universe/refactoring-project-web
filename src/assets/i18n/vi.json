@@ -184,7 +184,7 @@
     "user-confirmdelete_subtitle": "Sau khi xóa thành công, người dùng này sẽ không thể đăng nhập vào hệ thống được nữa.",
     "user-delete-success": "Xóa người dùng thành công",
     "user-confirm_resetpass_title": "Chắc chắn đặt lại mật khẩu người dùng?",
-    "user-confirm_resetpass_subtitle": "Sau khi đặt lại mật khẩu, mật khẩu cũ sẽ không còn hiệu lực và hệ thống sẽ tự động gởi mật khẩu mới đến email đăng ký tài khoản của người dùng.",
+    "user-confirm_resetpass_subtitle": "Sau khi đặt lại mật khẩu, mật khẩu cũ sẽ không còn hiệu lực và hệ thống sẽ tự động gửi mật khẩu mới đến email đăng ký tài khoản của người dùng.",
     "user-detail-title": "Thông tin người dùng",
     "user-create-title": "Tạo mới người dùng",
     "user-create-success": "Tạo mới người dùng thành công",

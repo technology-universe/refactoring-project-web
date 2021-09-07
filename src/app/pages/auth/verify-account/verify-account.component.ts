@@ -88,8 +88,10 @@ export class VerifyAccountComponent implements OnInit {
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
+          let loginSession = new Date().getTime();
           CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
@@ -111,6 +113,7 @@ export class VerifyAccountComponent implements OnInit {
 
   resendOTP(){
     try {
+      this.loginData.otpCode = null;
       this.authService.login(this.loginData).subscribe((rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {

@@ -105,10 +105,11 @@ export class SidebarComponent implements OnInit {
     }, error => {
       this.toast.error(error.statusText);
     })
-    CacheAll.deleteCookie("token");
-    CacheAll.deleteCookie("user_id");
-    CacheAll.deleteCookie("user_image_url");
+    CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+    CacheAll.deleteCookie(CacheConst.USER_ID);
+    CacheAll.deleteCookie(CacheConst.USER_IMAGE);
     CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+    CacheAll.deleteCookie(CacheConst.USER_SESSION);
     this.routerService.navigate(['auth'], { queryParams: {} });
   }
 
