@@ -119,7 +119,7 @@ export class FormalityComponent implements OnInit {
                 secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
                 DonViID: "3"
             }
-            this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res["access_token"], body).subscribe(data => {
+            this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res.toString(), body).subscribe(data => {
                 var result = data["resultObject"]
                 this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
             })
