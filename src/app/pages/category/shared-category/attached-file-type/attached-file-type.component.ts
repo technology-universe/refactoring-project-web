@@ -6,6 +6,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 
 @Component({
     selector: 'app-attached-file-type',
@@ -19,66 +21,63 @@ export class AttachedFileTypeComponent implements OnInit {
     @ViewChild('tt') treeTable
 
     searchKey: string = "";
-    sortBy: string = '';
-    sortOrder: string = '';
+    sortBy: string = 'code';
+    sortOrder: string = 'asc';
 
     trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
 
-    constructor(public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+    listFiles: AttachedFileTypeModel[] = []
+    constructor(public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService, 
+        private routerService: Router, public translate: TranslateService, 
+        private treeService: TreeService) { }
 
     ngOnInit(): void {
-        this.searchData('code', 'asc', '')
+        this.loadTreeTable()
     }
 
-    search($event) {
-        this.treeTable.filterGlobal($event.search_string, 'contains')
-        if ($event.search_string == '') {
-            this.expand(this.treeNodes, false)
-        }
-        else {
-            this.expand(this.treeNodes, true)
-        }
-    }
-
-    expand(event, checked: boolean) {
-        event.forEach(element => {
-            element.expanded = checked;
-            this.expand(element.children, checked);
-        });
-    }
-
+    // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
-            leaf: jsonNode.childCount == 0,
+            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                description: jsonNode.description,
-                parentCode: jsonNode.parentCode
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show,
+                syncDate: jsonNode.syncDate,
             },
-            children: jsonNode.children,
-            expanded: false
+            children: []
         }
         return newNode;
     }
 
-    searchData(sortOrder: string, sortBy: string, searchKey: string) {
+    // tạo TreeTable (PrimeNG)
+    loadTreeTable() {
         this.loading = true;
+        this.listFiles = []
         try {
-            this.attachedFileTypeService.getList(sortOrder, sortBy, searchKey).subscribe(rs => {
+            this.attachedFileTypeService.getList(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let ecoms: AttachedFileTypeModel[] = result.data;
-                    this.treeNodes = this.unflatten(ecoms)
+                    this.listFiles = result.data;
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < this.listFiles.length; i++) {
+                        const ecomValue = this.listFiles[i];
+                        let treeNode = this.json2TreeNode(ecomValue);
+                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
 
-                    let treeNodes = this.treeNodes
-
-                    this.trees = treeNodes
-                    this.treeNodes = treeNodes
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
+                    this.treeService.buildTree();
+                    // this.treeNodes = this.treeService.treeNodes;
+                    this.trees = this.treeService.treeNodes
+                    
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
+                    this.treeService.nodeArray = []
 
                 } else {
                     this.toast.error(result.message);
@@ -86,40 +85,19 @@ export class AttachedFileTypeComponent implements OnInit {
             }, error => {
                 this.toast.error(error.statusText);
             })
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
         this.loading = false;
     }
 
+    search($event) {
+        this.searchKey = $event['search_string'];
+        this.loadTreeTable();
+    }
+
     onPageChange() {
         this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
-
-    unflatten(arr) {
-        var tree: TreeNode[] = [],
-            mappedArr = {},
-            arrElem,
-            mappedElem;
-
-        for (var i = 0, len = arr.length; i < len; i++) {
-            arrElem = arr[i];
-            mappedArr[arrElem.code] = arrElem;
-            mappedArr[arrElem.code]['children'] = [];
-        }
-
-        for (var code in mappedArr) {
-            if (mappedArr.hasOwnProperty(code)) {
-                mappedElem = mappedArr[code];
-                if (mappedElem.parentCode) {
-                    let x = mappedArr[mappedElem['parentCode']]['children'].push(this.json2TreeNode(mappedElem));
-                }
-                else {
-                    tree.push(this.json2TreeNode(mappedElem));
-                }
-            }
-        }
-        return tree;
-    }
-
 }
