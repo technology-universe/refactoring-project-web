@@ -22,7 +22,6 @@ export class AuthGuard implements CanActivate, CanLoad {
     //check token if need
     this.currentUrl = this.routerService.url;
     let userSession = CacheAll.getCookie(CacheConst.USER_SESSION); 
-    console.log(CacheAll.getCookie(CacheConst.USER_TOKEN))
     if (this.authService.isLoginUser()) return true;
     else {
       if (userSession) {
