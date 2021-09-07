@@ -497,3 +497,33 @@ p-treetable{
     margin-right: 20px;
   }
 }
+
+p-table{
+  table{
+    thead{
+      tr{
+        th{
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.9rem !important;
+          font-weight: 600;
+          //padding: 1rem !important;
+          background-color: white !important;
+          border: none !important;
+          height: 45px !important;
+        }
+      }
+    }
+    tbody{
+      tr
+      {
+        td{ 
+          font-family: "ubuntu-medium", sans-serif;
+          font-size: 0.875rem !important;
+          font-weight: initial;
+          height: 45px !important;
+          padding: 0.2rem !important;
+        }
+      }
+    }
+  }
+}

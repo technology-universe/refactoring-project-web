@@ -10,6 +10,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { LgspAdmstrProcedSectorModel } from '../../../shared/models/lgsp.model'
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-sector',
@@ -28,7 +29,7 @@ export class SectorComponent implements OnInit {
     createCheck: number
     updateCheck: number
     //
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     title: string;
     subTitle: string;
@@ -204,9 +205,11 @@ export class SectorComponent implements OnInit {
 
     notify(){
         let exist = 0
+        this.notifyModal.listItem = []
         for (let lgsp of this.lgspList){
             if (this.listSector.length == 0){
                 this.createCount++
+                this.notifyModal.listItem = this.lgspList
             }
             else {
                 for (let sector of this.listSector){
@@ -214,6 +217,7 @@ export class SectorComponent implements OnInit {
                         exist = 1;
                         if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
                             this.updateCount++
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -224,6 +228,7 @@ export class SectorComponent implements OnInit {
                 
                 if (exist == 0){
                     this.createCount++
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -233,11 +238,12 @@ export class SectorComponent implements OnInit {
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 }

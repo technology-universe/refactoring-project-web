@@ -9,9 +9,10 @@ import { TreeNode } from 'primeng/api';
 
 import { CreateComponent } from './create/create.component';
 import { MainComponent } from './main/main.component';
+import { HideComponent } from './hide/hide.component';
 
 @NgModule({
-  declarations: [CreateComponent, MainComponent],
+  declarations: [CreateComponent, MainComponent, HideComponent],
   imports: [
     CommonModule,
     ProductOfIndustryRoutingModule,
