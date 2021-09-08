@@ -146,7 +146,9 @@ export class LpgComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationMain.emit();
+        this.choseLocationMain.emit({
+            widget: "lpg"
+        });
         this.isHidden = true;
     }
 

@@ -952,7 +952,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   closePopupWard() {
-    this._industrialCluster.unHide();
     this.mapService.resetDraw();
   }
   onSelectLocation() {
@@ -970,14 +969,23 @@ export class MainComponent implements AfterViewInit {
       this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._popupDataWard.close(); // 11111
+
+      // if (!this.addingFeatureDistWard) {
+
+      //   this._popupDataWard.onAddingFeature('', '');
+      // }
+
       switch ($event.widget) {
         case "industrial-cluster":
-          this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-          // this.industrialClustersDetailService.districtCode = this.addingFeatureDistWard.ward.code;
-          // this.industrialClustersDetailService.wardCode = this.addingFeatureDistWard.district.code;
-          this.industrialClustersDetailService.distWard = this.addingFeatureDistWard;
-          console.log(this.addingFeatureDistWard);
-          console.log(this._industrialCluster._industrialClusterCreate._industrialClusterDetailComponent.IndustrialClusterDetailCreateComponent);
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.industrialClustersDetailService.districtCode = $event.districtCode;
+            this.industrialClustersDetailService.wardCode = $event.wardCode;
+          } else {
+            this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.industrialClustersDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.industrialClustersDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.industrialClustersDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._industrialCluster.unHide();
           break;
         case "industrial-park":
@@ -1210,85 +1218,6 @@ export class MainComponent implements AfterViewInit {
   closeIndustrialPark() {
     this.isShowIndustrialPark = false;
   }
-  // closePopupWard() {
-  //   this._market.unHide();
-
-  // }
-
-  // onActionDataWard($event) {
-  //   if ($event.type === "submit") {
-  //     this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
-  //     this.mapService.resetDraw();
-  //     this._market.unHide();
-  //     this._popupDataWard.close();
-  //   } else if ($event.type === "changeWard") {
-  //     let query = this._wardFeatureLayer.createQuery();
-  //     query.returnGeometry = true;
-  //     query.outFields = ["*"];
-  //     query.where = "Code = " + $event.ward;
-  //     this._wardFeatureLayer.queryFeatures(query).then(function (response) {
-  //       if (response.features.length > 0) {
-  //         let returnData = response.features[0].attributes;
-  //         const shape = new ShapeModel();
-  //         shape.type = response.features[0].geometry.type;
-  //         if (response.features[0].geometry.type == 'polygon') {
-  //           shape.coordinates = response.features[0].geometry.rings[0];
-  //         } else if (response.features[0].geometry.type == 'point') {
-  //           shape.coordinates = [];
-  //           shape.coordinates[0] = response.features[0].geometry.longitude;
-  //           shape.coordinates[1] = response.features[0].geometry.latitude;
-  //         }
-  //         this.mapService.zoomToPolygon(shape, 13);
-  //         this.mapService.highlightFeature(response.features[0].geometry);
-  //         let district;
-
-  //         for (let dis of District) {
-  //           if (dis.code === returnData.DistrictCode) district = dis;
-  //         }
-  //         let cbResult = {
-  //           district: district,
-  //           ward: {
-  //             name: returnData.Name,
-  //             code: returnData.Code
-  //           }
-  //         }
-
-  //       } else {
-  //         let cbResult = {
-  //           district: {
-  //             name: "",
-  //             code: "",
-  //             type: ""
-  //           },
-  //           ward: {
-  //             name: "",
-  //             code: ""
-  //           }
-  //         }
-  //       }
-  //     }.bind(this));
-  //   } else if ($event.type === "changeDistrict") {
-  //     let query = this._wardFeatureLayer.createQuery();
-  //     query.returnGeometry = true;
-  //     query.outFields = ["*"];
-  //     query.where = "DistrictCode = " + $event.district;
-  //     this._wardFeatureLayer.queryFeatures(query).then(function (response) {
-  //       if (response.features.length > 0) {
-  //         const shape = new ShapeModel();
-  //         shape.type = response.features[0].geometry.type;
-  //         if (response.features[0].geometry.type == 'polygon') {
-  //           shape.coordinates = response.features[0].geometry.rings[0];
-  //         } else if (response.features[0].geometry.type == 'point') {
-  //           shape.coordinates = [];
-  //           shape.coordinates[0] = response.features[0].geometry.longitude;
-  //           shape.coordinates[1] = response.features[0].geometry.latitude;
-  //         }
-  //         this.mapService.zoomToPolygon(shape, 11);
-  //       }
-  //     }.bind(this));
-  //   }
-
-  // }
   //#endregion
 
   //#region lpg

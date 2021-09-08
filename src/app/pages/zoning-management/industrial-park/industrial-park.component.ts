@@ -146,7 +146,9 @@ export class IndustrialParkComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationMain.emit();
+        this.choseLocationMain.emit({
+            widget: "industrial-park"
+        });
         this.isHidden = true;
     }
 

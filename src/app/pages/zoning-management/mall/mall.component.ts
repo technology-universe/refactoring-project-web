@@ -145,7 +145,9 @@ export class MallComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationMain.emit();
+        this.choseLocationMain.emit({
+            widget: "mall"
+        });
         this.isHidden = true;
     }
 

@@ -17,7 +17,7 @@ export class IndustrialClustersDetailService {
     token: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie("token");  
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {

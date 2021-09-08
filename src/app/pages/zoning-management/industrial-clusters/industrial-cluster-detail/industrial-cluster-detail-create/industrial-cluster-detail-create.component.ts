@@ -90,7 +90,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             industrialClustersCode: new FormControl(''),
             industrialClustersDetailType: new FormControl(this.typeIndClt)
         });
-
+        
+        this.getAllWard();
     }
 
     //#region load data & crud data
@@ -333,9 +334,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        // Quận/huyện
         this.getDistrict();
-        this.getAllWard();
         // Thông tin quy hoạch
         this.getIndCluster();
         // Loại phân bổ
@@ -392,9 +391,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     unHide() {
         this.isHidden = false;
         this.actionFormGroup.patchValue({
-            "districtCode": this.industrialClustersDetailService.distWard.district.code
+            "districtCode": this.industrialClustersDetailService.districtCode,
+            "wardCode": this.industrialClustersDetailService.wardCode
         });
-        //this.getWard(this.industrialClustersDetailService.districtCode);
+        this.getWard(this.industrialClustersDetailService.districtCode);
     }
     //#endregion
 
@@ -423,7 +423,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                 this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.listWardCodes = result.data
+                        this.listWardCodes = result.data;
                     } else {
                         this.toast.error(result.message);
                     }
@@ -441,7 +441,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listWardCodes = result.data
+                    this.listWardCodes = result.data;
                 } else {
                     this.toast.error(result.message);
                 }

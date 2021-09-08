@@ -146,7 +146,9 @@ export class PetrolComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationMain.emit();
+        this.choseLocationMain.emit({
+            widget: "petrol"
+        });
         this.isHidden = true;
     }
 

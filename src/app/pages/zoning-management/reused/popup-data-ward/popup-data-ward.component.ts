@@ -207,11 +207,17 @@ export class PopupDataWardComponent implements OnInit {
     })
   }
 
-  onAddingFeature(coord, dataDistWard ) {
-    this.isAddingFeature = true;
-    this.addingData = coord;
-    this.districtCode = dataDistWard.district.code;
-    this.wardCode = dataDistWard.ward.code;
+  onAddingFeature(coord, dataDistWard) {
+    if (coord !== '') {
+      this.isAddingFeature = true;
+      this.addingData = coord;
+      this.districtCode = dataDistWard.district.code;
+      this.wardCode = dataDistWard.ward.code;
+    } else {
+      this.districtCode = dataDistWard.district.code;
+      this.wardCode = dataDistWard.ward.code;
+    }
+
   }
   //#endregion
 }

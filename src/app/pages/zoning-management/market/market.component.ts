@@ -145,7 +145,9 @@ export class MarketComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationMain.emit();
+        this.choseLocationMain.emit({
+            widget: "market"
+        });
         this.isHidden = true;
     }
 
