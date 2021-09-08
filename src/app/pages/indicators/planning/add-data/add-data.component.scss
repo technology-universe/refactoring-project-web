@@ -5,10 +5,15 @@ p-treeTable {
 
     .SubHeader th {
         font-weight: initial !important;
+        font-size: 0.8em !important;
     }
 
     input {
         padding: 12px !important;
+    }
+
+    .stripedRow {
+        background-color: #f0f2f4 !important;
     }
 }
 

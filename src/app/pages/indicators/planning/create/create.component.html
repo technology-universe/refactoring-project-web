@@ -94,9 +94,9 @@
                                         <td>{{rowData.valueForecast}}</td>
                                         <td>{{rowData.valueUnitName}}</td>
                                         <ng-container *ngIf="planDetail.report == '2'">
-                                        <td>{{rowData.amountTarget}}</td>
-                                        <td>{{rowData.amountForecast}}</td>
-                                        <td>{{rowData.amountUnitName}}</td>
+                                        <td class="stripedRow">{{rowData.amountTarget}}</td>
+                                        <td class="stripedRow">{{rowData.amountForecast}}</td>
+                                        <td class="stripedRow">{{rowData.amountUnitName}}</td>
                                         </ng-container>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"

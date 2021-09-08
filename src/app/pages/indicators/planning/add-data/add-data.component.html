@@ -65,14 +65,14 @@
                                         <!-- <th rowspan="2">{{'indicator-valuetarget-amountUnit' | translate}}</th> -->
 
                                         <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data1' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data2' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
                                         <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data3' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data4' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
                                         <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data5' | translate}}</th>
                                         
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare1' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
                                         <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare2' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare3' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                         <th>{{'indicator-target-name' | translate}}</th>
@@ -93,20 +93,20 @@
                                 <tr class="SubHeader" *ngIf="planDetail && planDetail.report == '2'">
                                     <th>Số lượng <br > ({{ amountUnitName }})</th>
                                     <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
                                     <th>Số lượng <br > ({{ amountUnitName }})</th>
                                     <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
                                     <th>Số lượng <br > ({{ amountUnitName }})</th>
                                     <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
                                     <th>Số lượng <br > ({{ amountUnitName }})</th>
                                     <th>Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -132,37 +132,37 @@
                                         <!-- <td class="text-center">{{ rowData.valueUnitName }}</td> -->
                                         <!-- <td class="text-center">{{ rowData.amountUnitName }}</td> -->
 
-                                        <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td colspan="1" class="text-center"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                         
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <td class="text-center">{{ rowData.valueUnitName }}</td>
 
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data1' | translate}}"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data2' | translate}}"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data3' | translate}}"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data4' | translate}}"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data5' | translate}}"></td>
+                                        <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                         
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare1' | translate}}"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare2' | translate}}"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare3' | translate}}"></td>
+                                        <td><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                 </tr>
                             </ng-template>
@@ -173,8 +173,8 @@
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                         <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit-changes' | translate}}</button>
-                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu thay đổi và thêm mới </button>
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> Lưu</button>
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
                             <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                         </div>
                     </div>

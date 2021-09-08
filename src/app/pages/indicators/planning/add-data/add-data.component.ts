@@ -38,6 +38,7 @@ export class AddDataComponent implements OnInit {
     treeService: TreeService;
 
     times: TimeModel[] = [];
+    currentTimeId: string;
 
     module: string;
 
@@ -102,7 +103,6 @@ export class AddDataComponent implements OnInit {
             this.actionFormGroup.addControl("valueTarget-valueUnitName-" + node.id, new FormControl(node.valueUnitName));
             this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
             this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl(node.amountUnitName));
-            
 
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
             this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
@@ -154,7 +154,7 @@ export class AddDataComponent implements OnInit {
                 this.actionFormGroup.setValue({
                     "id": this.planDetail.id,
                     "name": this.planDetail.name,
-                    "timeId": this.isCreatePage ? this.times[0].id : this.timeId
+                    "timeId": this.isCreatePage ? (this.currentTimeId ? this.currentTimeId : this.times[0].id) : this.timeId
                 });
                 this.planDetail = result.data;
             } else {
@@ -170,6 +170,11 @@ export class AddDataComponent implements OnInit {
             const result = <ApiReturnModel>await this.timeService.getList().toPromise();
             if (result.code == 0) {
                 this.times = result.data;
+
+                let date = new Date();
+                let firstDay = (new Date(date.getFullYear(), date.getMonth(), 1)).getTime();
+                const t = this.times.find(x => (new Date(x.startDate)).getTime() == firstDay);
+                this.currentTimeId = t ? t.id : null;
             } else {
                 this.toast.error(result.message);
             }
@@ -277,6 +282,12 @@ export class AddDataComponent implements OnInit {
                 const vt = this.valueTargetListTargets[i];
                 const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
             }
+        } else {
+            let resultCheck = <ApiReturnModel> await this.valueTargetService.getTimeList(this.planId).toPromise();
+            if (resultCheck.code == 0) {
+                let checker = resultCheck.data.find(x => x.id == this.actionFormGroup.value["timeId"]);
+                if(checker) { throw new Error("Dữ liệu chỉ tiêu của tháng này đã tồn tại.") };
+            } else { throw new Error(resultCheck.message); }
         }
 
         for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
