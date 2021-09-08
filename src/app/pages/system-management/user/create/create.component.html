@@ -20,7 +20,7 @@
                     <span *ngIf="!isCreatePage">{{'user-edit-title' | translate}}</span>
                 </div>  
                 <div class="pr-5 pl-5">
-                    <form class="form" [formGroup]='actionFormGroup'>
+                    <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">
                         <div class="row">
                             <div class="col-lg-6 col-md-12">
                                 <div class="row mb-3" *ngIf="isCreatePage">
