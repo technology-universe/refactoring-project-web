@@ -16,19 +16,7 @@ export const Constant = {
     DEPARTMENT_GET_LIST: "Department",
     //POSITION
     POSITION_GET_LIST: "position",
-    //statistic
-    STATISTIC_GET_CREATEREPORT: "statistic",
-    STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
-    STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
-    STATISTIC_GET_REPORT: "savereport",
-    STATISTIC_DELETE_REPORT: "savereport/{id}",
 
-    STATISTIC_GET_LIST_DATA: "statistic/data",
-    STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-
-    
-    GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    GET_LIST_WARD_OF_DISTRICT: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',
