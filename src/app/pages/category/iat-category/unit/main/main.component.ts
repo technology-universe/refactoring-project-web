@@ -31,29 +31,12 @@ export class MainComponent implements OnInit {
   constructor(private router: Router, private unitService: UnitService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.loadData();
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey)
   }
 
-  loadData() {
+  searchData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      this.unitService.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allUnitModels = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.unitService.search(sortOrder, sortBy, searchKey).subscribe(rs => {
+      this.unitService.getListShow(this.unitService.userId, sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allUnitModels = result.data;
@@ -71,7 +54,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey)
   }
 
   create() {
@@ -96,7 +79,7 @@ export class MainComponent implements OnInit {
           if (result.code == 0) {
               this.toast.success(this.translate.instant("delete-success"));
 
-              this.loadData();
+              this.searchData(this.sortBy, this.sortOrder, this.searchKey)
           } else {
               this.toast.error(result.message);
           }
@@ -110,4 +93,8 @@ export class MainComponent implements OnInit {
   this.deleteModal.close();
   }
   
+  hide() {
+    this.routerService.navigate(['category/industry-and-trade/9/hide'], { queryParams: {} });
+  }
+
 }

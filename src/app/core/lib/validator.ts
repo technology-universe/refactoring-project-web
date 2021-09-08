@@ -18,7 +18,8 @@ export class Validator{
   public static PhoneValidator: ValidatorFn = (control: AbstractControl) => {
       
       let phone = control.value;
-      let pattern = new RegExp(/(\+843|\+847|\+848|\+849|\+841|03|07|08|09|01[2|6|8|9])+([0-9]{8})\b/);
+      // let pattern = new RegExp(/(\+843|\+847|\+848|\+849|\+841|03|07|08|09|01[2|6|8|9])+([0-9]{8})\b/);
+      let pattern = new RegExp(/0+(2\d\d|3[2-9]|5[6|8|9]|9\d(?!5)|8[1-9]|7[0|6-9])+([0-9]{7})\b/);
       let valid =  pattern.test(phone);
       if (!valid) {
         return  {

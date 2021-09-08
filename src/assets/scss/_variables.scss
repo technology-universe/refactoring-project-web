@@ -41,11 +41,11 @@ $colors: (
 
 
 $theme-colors: (
-  primary:         #2198e7,
+  primary:         #61AFFE,
   secondary:       #d8d8d8,
-  success:         #34c38f,
-  info:            #b66dff,
-  warning:         #fed713,
+  success:         #49CC90,
+  info:            #3E48B3,//#b66dff,
+  warning:         #ffd500,
   danger:          #f46a6a,//#fe7c96,
   light:           #f8f9fa,
   dark:            #3e4b5b
@@ -57,7 +57,7 @@ $theme-gradient-colors: (
   success:         linear-gradient(to right, #84d9d2, #07cdae),
   info:            linear-gradient(to right, #da8cff, #9a55ff),
   warning:         linear-gradient(to right, #f6e384, #ffd500),
-  danger:          linear-gradient(to right, #ffbf96, #fe7096),
+  danger:          linear-gradient(to right, #ffbf96, #f46a6a),
   light:           linear-gradient(to bottom, #f4f4f4, #e4e4e9),
   dark:            linear-gradient(89deg, #5e7188, #3e4b5b)
 );

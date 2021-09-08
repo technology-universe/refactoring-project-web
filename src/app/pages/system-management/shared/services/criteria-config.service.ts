@@ -4,7 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
-import { ObjTypeModel } from '../models/criteria-config.model';
+import { ObjTypeModel, CriteriaModel, CreateObjTypeModel, UpdateObjTypeModel } from '../../shared/models/criteria-config.model';
 
 @Injectable({
   providedIn: 'root'
@@ -66,5 +66,45 @@ export class CriteriaConfigService {
     else url = url.replace("&classSubCode={objSubClass}", "");
 
     return this.http.get(url, {headers: headers});
+  }
+
+  getObjTypeDetail(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_DETAIL).replace("{id}", id);
+                                
+    return this.http.get(url, {headers: headers});
+  }
+
+  createObjType(data: CreateObjTypeModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_CREATE);
+                                
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  updateObjType(id: string, data: UpdateObjTypeModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_UPDATE).replace("{id}", id);
+                                
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  deleteObjType(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.mainApiUrl.concat(Constant.OBJECT_TYPE_DELETE).replace("{id}", id);
+                                
+    return this.http.delete(url, {headers: headers});
   }
 }

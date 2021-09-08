@@ -19,7 +19,8 @@ import { ListComponent } from './list/list.component';
     ReusedModule,
     DataRoutingModule,
     NgxDaterangepickerMd.forRoot(),
-    TabshareModule
+    TabshareModule,
+    
   ]
 })
 export class DataModule { }

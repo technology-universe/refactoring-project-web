@@ -105,10 +105,11 @@ export class SidebarComponent implements OnInit {
     }, error => {
       this.toast.error(error.statusText);
     })
-    CacheAll.deleteCookie("token");
-    CacheAll.deleteCookie("user_id");
-    CacheAll.deleteCookie("user_image_url");
+    CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+    CacheAll.deleteCookie(CacheConst.USER_ID);
+    CacheAll.deleteCookie(CacheConst.USER_IMAGE);
     CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+    CacheAll.deleteCookie(CacheConst.USER_SESSION);
     this.routerService.navigate(['auth'], { queryParams: {} });
   }
 
@@ -166,14 +167,23 @@ export class SidebarComponent implements OnInit {
           }
         ]
       }, {
-        name: "Danh mục",
+        name: "Danh mục", //"sidebar-menu-shared-category",
         routerLink: "/category",
         icon: "mdi-format-list-bulleted",
         isExpand: false,
         isAdmin: false,
-        child: []
+        child: [
+          {
+            name: "Danh mục dùng chung",
+            routerLink: "/category/shared/1",
+          },
+          {
+            name: "Danh mục ngành công thương", 
+            routerLink: "/category/industry-and-trade/1",
+          }
+        ]
       }, {
-        name: "Xử lý nghiệp vụ",
+        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
         routerLink: "/major-handling",
         icon: "mdi-checkbox-multiple-marked-outline",
         isExpand: false,

@@ -12,19 +12,10 @@ import { ProductSectorModel } from '../models/product-sector.model';
 export class ProductSectorService {
     apiUrl = environment.MAIN_API_URL;
     token: string
-
+    userId: string
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
-    }
-
-    get_list() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        const url = this.apiUrl.concat(Constant.PRODUCTSECTOR_LIST)
-        return this.http.get(url, { headers: headers });
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
     getDetail(id: string) {
@@ -47,7 +38,7 @@ export class ProductSectorService {
         return this.http.get(url, {headers: headers});
     }
 
-    search(sortBy: string, sortOrder: string, searchKey: string) {
+    get_list(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.apiUrl.concat(Constant.PRODUCTSECTOR_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
@@ -87,5 +78,31 @@ export class ProductSectorService {
   
         const url = this.apiUrl.concat(Constant.PRODUCTSECTOR_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
+    }
+
+    getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.PRODUCTSECTOR_GET_HIDE).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.PRODUCTSECTOR_GET_SHOW).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
     }
 }

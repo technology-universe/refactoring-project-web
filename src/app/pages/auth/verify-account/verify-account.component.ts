@@ -88,8 +88,10 @@ export class VerifyAccountComponent implements OnInit {
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
+          let loginSession = new Date().getTime();
           CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
@@ -98,6 +100,10 @@ export class VerifyAccountComponent implements OnInit {
             window.location.reload();
           });
         } 
+        else if (result.code === 2) {
+          this.routerService.navigate(['auth']);
+          this.toast.error(result.message);
+        }
         else {
           this.toast.error(this.translate.instant('auth_incorrect-otp'));
         }
@@ -111,6 +117,7 @@ export class VerifyAccountComponent implements OnInit {
 
   resendOTP(){
     try {
+      this.loginData.otpCode = null;
       this.authService.login(this.loginData).subscribe((rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
@@ -129,6 +136,28 @@ export class VerifyAccountComponent implements OnInit {
       this.toast.error(this.translate.instant('auth_otp-resend-fail'));
       this.routerService.navigate(['auth']);
     }
+  }
+
+  refreshOTP(){
+    this.otp = null;
+    this.digitOne = null;
+    this.digitTwo = null;
+    this.digitThree = null;
+    this.digitFour = null;
+    this.digitFive = null;
+    this.digitSix = null;
+    let dig1 = document.getElementById("digit1-input") as HTMLInputElement;
+    let dig2 = document.getElementById("digit2-input") as HTMLInputElement;
+    let dig3 = document.getElementById("digit3-input") as HTMLInputElement;
+    let dig4 = document.getElementById("digit4-input") as HTMLInputElement;
+    let dig5 = document.getElementById("digit5-input") as HTMLInputElement;
+    let dig6 = document.getElementById("digit6-input") as HTMLInputElement;
+    dig1.value = null;
+    dig2.value = null;
+    dig3.value = null;
+    dig4.value = null;
+    dig5.value = null;
+    dig6.value = null;
   }
 
   onPaste($event: ClipboardEvent) {

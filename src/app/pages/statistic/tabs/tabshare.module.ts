@@ -10,11 +10,13 @@ import { ChartsModule } from 'ng2-charts';
 
 
 
+
 @NgModule({
   declarations: [  
     TabsChartComponent, 
     TabsRecordComponent, 
     TabsCountComponent,
+
    ],
   imports: [
     CommonModule,
@@ -26,7 +28,7 @@ import { ChartsModule } from 'ng2-charts';
   exports:[
     TabsChartComponent, 
     TabsRecordComponent, 
-    TabsCountComponent, 
+    TabsCountComponent,
   ]
 })
 export class TabshareModule { }

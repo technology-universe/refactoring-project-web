@@ -16,21 +16,21 @@ import { timer } from 'rxjs';
 // import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
-  'rgba(255, 99, 132, 0.2)',
-  'rgba(54, 162, 235, 0.2)',
-  'rgba(255, 206, 86, 0.2)',
-  'rgba(75, 192, 192, 0.2)',
-  'rgba(153, 102, 255, 0.2)',
-  'rgba(255, 159, 64, 0.2)',
-  'rgb(169, 157, 12 , 0.2)',
-  'rgb(167, 12 ,169 , 0.2)',
-  'rgb(12, 162, 169 , 0.2)',
-  'rgb(51, 169, 12 , 0.2)',
-  'rgb(109, 96 ,7 , 0.2)',
-  'rgb(93, 128, 25 , 0.2)',
-  'rgb(57, 150, 142 , 0.2)',
-  'rgb(26, 146, 74 , 0.2)',
-  'rgb(38, 169, 208 , 0.2)'
+  'rgba(255, 99, 132, 0.8)',
+  'rgba(54, 162, 235, 0.8)',
+  'rgba(255, 206, 86, 0.8)',
+  'rgba(75, 192, 192, 0.8)',
+  'rgba(153, 102, 255, 0.8)',
+  'rgba(255, 159, 64, 0.8)',
+  'rgb(169, 157, 12 , 0.8)',
+  'rgb(167, 12 ,169 , 0.8)',
+  'rgb(12, 162, 169 , 0.8)',
+  'rgb(51, 169, 12 , 0.8)',
+  'rgb(109, 96 ,7 , 0.8)',
+  'rgb(93, 128, 25 , 0.8)',
+  'rgb(57, 150, 142 , 0.8)',
+  'rgb(26, 146, 74 , 0.8)',
+  'rgb(38, 169, 208 , 0.8)'
 ]
 export const borderColor = [
   'rgba(255,99,132,1)',
@@ -80,6 +80,7 @@ export class TabsChartComponent implements OnInit {
   doc: any;
   indexSelectTab: number;
   show: boolean = false;
+  isLoading: boolean = false;
   @ViewChild('mychart') mychart: ElementRef;
 
   //chart export pdf
@@ -567,6 +568,8 @@ export class TabsChartComponent implements OnInit {
   // var img = doc.addImage(dataURL, 'png', 20, 40, 170, 80); //addImage(image, format, x-coordinate, y-coordinate, width, height)
   // doc.output('dataurlnewwindow');
   SavePDF() {
+    this.isLoading = true;
+
     jsPdfTable.openSanFont();
     this.doc = new jsPDF();
     var splitTitle = this.doc.splitTextToSize(this.title, 120, { align: 'center' });
@@ -627,9 +630,10 @@ export class TabsChartComponent implements OnInit {
     setTimeout(() => {
       if (this.titleStatictis.length > 1) {
         this.selectItem(this.titleStatictis[this.indexSelectTab], this.indexSelectTab);
-
       }
       this.doc.save(`${this.title}.pdf`);
+      this.isLoading = false;
+
     }, timeout);
 
   }
@@ -731,6 +735,7 @@ export class TabsChartComponent implements OnInit {
   }
 
   saveExcel() {
+    this.isLoading = true;
     this.initExcelForChart();
     //Generate Excel File with given name
     let timeout = 250 * this.titleStatictis.length;
@@ -741,6 +746,7 @@ export class TabsChartComponent implements OnInit {
       this.chartWorkbook.xlsx.writeBuffer().then((data) => {
         let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
         fs.saveAs(blob, this.title + '.xlsx');
+        this.isLoading = false;
       })
     }, timeout);
   }

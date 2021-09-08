@@ -6,22 +6,34 @@
         </button>
         <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
             <a class="dropdown-item fontDrop" (click)="saveExcel()">
-            <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
-            {{"statistic-export-excel" | translate}}</a>
+                <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+                {{"statistic-export-excel" | translate}}</a>
             <a class="dropdown-item fontDrop" (click)="SavePDF()">
-            <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
-            {{"statistic-export-pdf"| translate}}</a>
+                <i class="mdi mdi-file-pdf mr-2 colorPdf"></i>
+                {{"statistic-export-pdf"| translate}}</a>
         </div>
     </div>
 </div>
-<div class="card">
-    <h4 class="text-center font-weight-bold col-12 m-0 p-0 mb-2 mt-1">{{title}}</h4>
-    <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1">
-        <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
-            <a class="nav-link border" (click)="selectItem(item,id)"
-                [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
-                [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
-        </nav>
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        
+        <div *ngIf="isLoading" class="backSpin">
+            <div class="spinner-border spiner text-primary"></div>
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="text-center font-weight-bold col-12 m-0 p-0">{{title}}</h4>
+            <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1">
+                <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
+                    <a class="nav-link border" (click)="selectItem(item,id)"
+                        [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
+                        [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
+                </nav>
+            </div>
+            <canvas id="myChart" #exportChart></canvas>
+
+        </div>
     </div>
     <canvas id="myChart" #exportChart></canvas>
 </div>

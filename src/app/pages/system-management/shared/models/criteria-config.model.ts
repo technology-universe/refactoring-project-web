@@ -7,6 +7,16 @@ export class ObjTypeModel {
     objClass: string;
 }
 
+export class CreateObjTypeModel {
+    code: string;
+    name: string;
+    objClass: string;
+}
+
+export class UpdateObjTypeModel {
+    name: string;
+}
+
 export class CriteriaModel {
     code: string;
     name: string;

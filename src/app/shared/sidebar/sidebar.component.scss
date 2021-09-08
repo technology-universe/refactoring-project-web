@@ -597,6 +597,13 @@
   text-overflow: ellipsis; 
 }
 
+.overflow-title{
+  max-width: 200px; 
+  overflow: hidden;
+  line-height: 1.6!important;
+  text-overflow: ellipsis; 
+}
+
 .scrollbar-config {
   max-height: calc(100vh - 155px);
 }

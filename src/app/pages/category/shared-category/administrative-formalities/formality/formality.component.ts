@@ -12,6 +12,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspAdmstrProcedModel } from '@app/pages/category/shared/models/lgsp.model';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-formality',
@@ -37,7 +38,7 @@ export class FormalityComponent implements OnInit {
     createCheck: number
     updateCheck: number
     //
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     title: string;
     subTitle: string;
@@ -118,7 +119,7 @@ export class FormalityComponent implements OnInit {
                 secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
                 DonViID: "3"
             }
-            this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res["access_token"], body).subscribe(data => {
+            this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res.toString(), body).subscribe(data => {
                 var result = data["resultObject"]
                 this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
             })
@@ -126,13 +127,13 @@ export class FormalityComponent implements OnInit {
     }
 
     async submit() {
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
         let createMes = 0
         let updateMes = 0
-        for (let lgsp of this.lgspList){
+        for (let lgsp of this.lgspList) {
             let data = {
                 'code': lgsp.ThuTucID.toString(),
                 'name': lgsp.TenThuTuc.toString(),
@@ -142,9 +143,9 @@ export class FormalityComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as FormalityModel
-            if (this.listFormality.length == 0){
-                await this.service.create(data).then(rs =>{
-                    if (rs['code'] == 0){
+            if (this.listFormality.length == 0) {
+                await this.service.create(data).then(rs => {
+                    if (rs['code'] == 0) {
                         createMes = 0
                     }
                     else {
@@ -154,13 +155,13 @@ export class FormalityComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let sector of this.listFormality){
-                    if (sector.lgspId == lgsp.ThuTucID){
+                for (let sector of this.listFormality) {
+                    if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
-                        if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc 
-                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet)){
-                            await this.service.update(data, sector.id).then(rs =>  {
-                                if (rs['code'] == 0){
+                        if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
+                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet)) {
+                            await this.service.update(data, sector.id).then(rs => {
+                                if (rs['code'] == 0) {
                                     updateMes = 0
                                 }
                                 else {
@@ -174,10 +175,10 @@ export class FormalityComponent implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     await this.service.create(data).then(rs => {
-                        if (rs['code'] == 0){
+                        if (rs['code'] == 0) {
                             createMes = 0
                         }
                         else {
@@ -187,41 +188,46 @@ export class FormalityComponent implements OnInit {
                 }
             }
         }
-        if (this.createCheck > 0){
-            if (createMes == 0){
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
                 this.toast.success(this.translate.instant("category-admstrproced-sector-create-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-admstrproced-sector-create-failed"));
-            }    
+            }
         }
-        
+
         if (this.updateCheck > 0) {
             if (updateMes == 0 && this.updateCount > 0) {
                 this.toast.success(this.translate.instant("category-admstrproced-sector-update-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-admstrproced-sector-update-failed"))
-            }    
+            }
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
         this.notifyModal.close();
     }
 
-    notify(){
+    notify() {
         let exist = 0
-        for (let lgsp of this.lgspList){
-            if (this.listFormality.length == 0){
+        this.notifyModal.listItem = []
+        for (let lgsp of this.lgspList) {
+            if (this.listFormality.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let sector of this.listFormality){
-                    if (sector.lgspId == lgsp.ThuTucID){
+                for (let sector of this.listFormality) {
+                    if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
-                        if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc 
-                            && sector.resolvedDate == lgsp.SoNgayGiaiQuyet)){
+                        if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
+                            && sector.resolvedDate == lgsp.SoNgayGiaiQuyet)) {
                             this.updateCount++
+                            // show list in modal
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -229,9 +235,11 @@ export class FormalityComponent implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     this.createCount++
+                    // show list in modal
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -241,12 +249,13 @@ export class FormalityComponent implements OnInit {
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 
 }
