@@ -26,8 +26,8 @@
                             </div>
                             <div class="table-responsive">
                                 <table class="table table-borderless table-hover">
-                                    <tbody *ngIf="showingData.length > 0">
-                                        <tr *ngFor="let stats of showingData" 
+                                    <tbody *ngIf="dataStatistic.length > 0">
+                                        <tr *ngFor="let stats of dataStatistic" 
                                             [ngClass]="{ 'active-row' : selectedStatsId === stats.id}" 
                                             style="cursor: pointer;" 
                                             (click)="onSelect(stats)">
@@ -35,24 +35,31 @@
                                             <td style="height: 45px;">{{stats.name}}</td>                                     
                                             <td class="middle-right">
                                                 <!-- <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="GP_openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button> -->
-                                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
+                                                <button (click)="deleteStatistic(stats)" class="btn btn-action hover-show" title="{{'global_delete' | translate}}" ><span class="mdi mdi-delete text-danger"></span></button>
                                             </td>
                                         </tr>
                                     </tbody> 
                                 </table>
-                                <div class="mt-2" *ngIf="showingData.length == 0">
+                                <div class="mt-2" *ngIf="dataStatistic.length == 0">
                                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer" *ngIf="allData.length">
+                    <div class="card-footer" *ngIf="dataStatistic.length">
+                        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+                            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                            [ellipses]="false" aria-label="Default pagination"
+                            class="pt-3 pagination-rounded d-flex justify-content-end">
+                        </ngb-pagination>
+                    </div>
+                    <!-- <div class="card-footer" *ngIf="allData.length">
                         <ngb-pagination 
                             [(page)]="page" (pageChange)="changePage($event)"
                             [pageSize]="pageSize" [collectionSize]="allData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                         </ngb-pagination> 
-                    </div>
+                    </div> -->
                 </div>
             </perfect-scrollbar>
         </div>
@@ -70,3 +77,5 @@
         </div>
     </div>
 </div>
+
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

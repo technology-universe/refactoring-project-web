@@ -148,7 +148,7 @@ export class TabsCountComponent implements OnInit {
     this.checkTitleArea();
   }
   checkTitleArea() {
-    console.log(this.typeLocation);
+  
     if (this.typeLocation == 'district') {
       this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
       this.checkTitleTime();
@@ -319,17 +319,17 @@ export class TabsCountComponent implements OnInit {
     }
   }
   selectItem(time, idx) {
-    // debugger
+
     this.itemClicked = -1;
     if (this.modelCode == 3) {
-      console.log(time)
+ 
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
       this.generateData3(time.code)
 
     }
     if (this.modelCode == 4) {
-      // console.log(time)
+  
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
       this.generateData(time.code)
@@ -521,7 +521,7 @@ export class TabsCountComponent implements OnInit {
   saveExcel() {
     try {
       this.reported.callExcel(this.dataStatistic).subscribe(res => {
-        console.log(res)
+     
 
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
@@ -548,7 +548,7 @@ export class TabsCountComponent implements OnInit {
 
   }
   RowSelected(e, idx) {
-    console.log(e)
+
     this.rowClicked = -1;
     if (this.rowClicked === idx) this.rowClicked = -1;
     else this.rowClicked = idx;

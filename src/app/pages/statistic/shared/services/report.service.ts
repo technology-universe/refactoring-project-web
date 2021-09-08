@@ -75,7 +75,7 @@ export class ReportService {
         });
 
         const url = this.reportAPI.concat(Constant.STATISTIC_GET_CRITERION).replace("{code}", searchKey);
-        console.log(url)
+
         return this.http.get(url, { headers: headers });
     }
     getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -140,6 +140,17 @@ export class ReportService {
         });
         const url = this.reportAPI.concat(Constant.STATISTIC_GET_REPORT);
         return this.http.get(url, { headers: headers });
+    }
+
+    deleteStatistic(id: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.reportAPI.concat(Constant.STATISTIC_DELETE_REPORT).replace("{id}", id);
+
+        return this.http.delete(url, { headers: headers });
     }
 
     getListPagingStaticList(page: number, sort: string, sortBy: string, searchKey: string) {

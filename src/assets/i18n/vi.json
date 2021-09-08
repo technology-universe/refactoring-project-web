@@ -450,6 +450,9 @@
     "error_401-desc": "Tài khoản của bạn không có quyền truy cập vào đường dẫn này.",
     "error_back-to-home": "Trở về trang chủ",
 
+
+    "statistic-confirmdelete_title":"Chắc chắn xóa mẫu báo cáo này?",
+    "statistic-confirmdelete_subtitle":"Sau khi xóa thành công, mẫu báo cáo này sẽ không còn trên hệ thống nữa.",
     "statistic-infor": "Thông tin thống kê",
     "statistic-criterion":"Tiêu chí thống kê",
     "statistic-data": "Lớp dữ liệu",

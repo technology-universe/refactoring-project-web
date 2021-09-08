@@ -58,6 +58,8 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
+
+
   isHiddenEditorWidget: boolean = true;
   selectboxTitle: string = "search-widget-selectbox_title";
   // selectboxTitleCriterion: string = "statistic-select-criterion";
@@ -84,26 +86,8 @@ export class MainComponent implements OnInit {
     this.years = this.getyear();
     this.loadListLayer();
     this.loadListDistrict();
-    // this.loadListWard();
   }
-  // loadListWard() {
-  //   try {
-  //     this.statistictService.getListWard(this.selectionDistrict).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this.wardNames = result.data;
 
-  //         console.log(this.wardNames)
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
 
   loadListLayer() {
     try {
@@ -198,7 +182,6 @@ export class MainComponent implements OnInit {
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId
     }
-    console.log(this.data)
     this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
   }
@@ -343,7 +326,6 @@ export class MainComponent implements OnInit {
   }
 
   onChangeDistrict(event) {
-    console.log(event.target.value)
     this.selectionDistrict = event.target.value;
     this.selectionWard = null;
     this.wardNames = [];
