@@ -30,14 +30,14 @@
                         <table class="table table-hover fixed-width">
                             <thead class="table-light">
                                 <tr >
-                                    <th>#</th>                            
-                                    <th>{{'user-fullname' | translate}}</th>
+                                    <th class="row-w-60">#</th>                            
+                                    <th class="row-w-20-perc">{{'user-fullname' | translate}}</th>
                                     <!-- <th>{{'user-username' | translate}}</th> -->
-                                    <th>{{'user-role' | translate}}</th>
-                                    <th>{{'user-mail' | translate}}</th>
+                                    <th class="row-w-120">{{'user-role' | translate}}</th>
+                                    <th class="row-w-300">{{'user-mail' | translate}}</th>
                                     <th>{{'user-organization' | translate}}</th>
-                                    <th>{{'user-status' | translate}}</th>                              
-                                    <th style="width: 100px" class="text-center">{{'global_action' | translate}}</th>
+                                    <th class="row-w-120">{{'user-status' | translate}}</th>                              
+                                    <th class="row-w-120 text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody *ngIf="listUsers.length > 0">
