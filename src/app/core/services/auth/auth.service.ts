@@ -81,11 +81,20 @@ export class AuthService {
   checkLoginType(str: string){
     if (str.includes('@') && str.includes('.')){
       return 'mail';
-    } else if (!isNaN(parseFloat(str))){
+    } else if (!isNaN(parseFloat(str)) && this.checkPhoneNumber(str)){
       return 'phone';
     } else {
       return 'username';
     }
+  }
+
+  checkPhoneNumber(value) :boolean{
+    let pattern = new RegExp(/0+(2\d\d|3[2-9]|5[6|8|9]|9\d(?!5)|8[1-9]|7[0|6-9])+([0-9]{7})\b/);
+    let valid =  pattern.test(value);
+    if (!valid) {
+      return  false
+    }
+    else return true;
   }
 
   login(data: LoginModel){
