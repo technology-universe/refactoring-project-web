@@ -41,6 +41,8 @@ export class PlanningTimeComponent implements OnInit {
   module: string;
   allowEdit: boolean;
 
+  isLoading: boolean;
+
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService
@@ -70,6 +72,7 @@ export class PlanningTimeComponent implements OnInit {
 
   loadData() {
     try {
+      this.isLoading = true;
       this.valueTargetService.getTimeList(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -77,7 +80,9 @@ export class PlanningTimeComponent implements OnInit {
         } else {
           this.toast.error(result.message);
         }
+        this.isLoading = false;
       }, error => {
+        this.isLoading = false;
         this.toast.error(error.statusText);
       })
 

@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -45,7 +47,7 @@
                             </div>
                         </div>
                         
-                        <p-treeTable [scrollable]="true" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <ng-container *ngIf="planDetail && planDetail.report == '1'">

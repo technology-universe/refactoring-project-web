@@ -33,7 +33,6 @@ export class AddDataComponent implements OnInit {
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
 
-    loading: boolean;
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
 
@@ -48,6 +47,8 @@ export class AddDataComponent implements OnInit {
 
     valueUnitName: string = "";
     amountUnitName: string = "";
+
+    isLoading: boolean;
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -238,8 +239,8 @@ export class AddDataComponent implements OnInit {
     }
 
     loadNodes() {
-        this.loading = true;
         try {
+            this.isLoading = true;
             this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -258,14 +259,16 @@ export class AddDataComponent implements OnInit {
                 } else {
                     this.toast.error(result.message);
                 }
+                this.isLoading = false;
             }, error => {
                 this.toast.error(error.statusText);
+                this.isLoading = false;
             })
 
         } catch (error) {
             this.toast.error(error.statusText);
+            this.isLoading = false;
         }
-        this.loading = false;
     }
 
     back() {
@@ -354,11 +357,14 @@ export class AddDataComponent implements OnInit {
 
     async submit() {
         try{
+            this.isLoading = true;
             await this.saveData();
             this.toast.success(this.translate.instant("update-success"));
             this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+            this.isLoading = false;
         } catch (error) {
             this.toast.error(error);
+            this.isLoading = false;
         }    
     }
 

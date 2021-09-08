@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -65,7 +67,7 @@
                         </div>
 
                         <div class="row mb-3" *ngIf="planId">
-                            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
                                 styleClass="p-treetable-sm">
                                 <ng-template pTemplate="header">
@@ -75,7 +77,7 @@
                                         <th>{{'indicator-target-targetValue' | translate}}</th>
                                         <th>{{'indicator-target-forecast' | translate}}</th>
                                         <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
-                                        <ng-container *ngIf="planDetail.report == '2'">
+                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                         <th>{{'indicator-target-amount' | translate}}</th>
                                         <th>{{'indicator-target-forecast' | translate}}</th>
                                         <th>{{'indicator-target-amountUnitId' | translate}}</th>
@@ -93,7 +95,7 @@
                                         <td>{{rowData.valueTarget}}</td>
                                         <td>{{rowData.valueForecast}}</td>
                                         <td>{{rowData.valueUnitName}}</td>
-                                        <ng-container *ngIf="planDetail.report == '2'">
+                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                         <td class="stripedRow">{{rowData.amountTarget}}</td>
                                         <td class="stripedRow">{{rowData.amountForecast}}</td>
                                         <td class="stripedRow">{{rowData.amountUnitName}}</td>

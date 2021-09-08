@@ -35,7 +35,6 @@ export class TargetCreateModalComponent implements OnInit {
   actionFormGroup: FormGroup;
   targetDetail: TargetModel;
 
-  loading: boolean;
   treeNodes: TreeNode[] = [];
   treeService: TreeService;
   hideTree: boolean;
@@ -158,8 +157,10 @@ export class TargetCreateModalComponent implements OnInit {
         });
 
         this.valueUnitName = this.units.find(x => x.id == this.targetDetail.valueUnitId).name;
-        this.amountUnitName = this.units.find(x => x.id == this.targetDetail.amountUnitId).name;
-
+        if(this.targetDetail.amountUnitId) {
+          this.amountUnitName = this.units.find(x => x.id == this.targetDetail.amountUnitId).name;
+        }
+        
       } else {
         this.toast.error(result.message);
       }
@@ -250,8 +251,6 @@ export class TargetCreateModalComponent implements OnInit {
   }
 
   loadNodes() {
-    this.loading = true;
-
     try {
       this.service.getByPlanId(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -277,8 +276,7 @@ export class TargetCreateModalComponent implements OnInit {
 
     } catch (error) {
       this.toast.error(error.statusText);
-    }
-    this.loading = false;
+    }   
   }
 
   onNodeSelect(event) {
