@@ -77,7 +77,8 @@ export class IndustrialClusterDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type
+                                                                                      && item.industrialClustersCode == this.industrialClusterCode);
         } else {
           this.toast.error(result.message);
         }

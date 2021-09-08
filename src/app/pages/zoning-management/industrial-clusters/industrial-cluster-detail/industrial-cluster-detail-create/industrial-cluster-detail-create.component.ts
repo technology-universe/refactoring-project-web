@@ -88,7 +88,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
             industrialClustersCode: new FormControl(''),
-            industrialClustersDetailType: new FormControl('')
+            industrialClustersDetailType: new FormControl(this.typeIndClt)
         });
 
     }
