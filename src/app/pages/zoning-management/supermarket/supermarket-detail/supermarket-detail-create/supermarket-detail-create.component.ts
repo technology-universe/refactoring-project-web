@@ -411,7 +411,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
                         this.listWardCodes = result.data
                         if (wardCode !== "" && wardCode) {
                             this.actionFormGroup.patchValue({
-                                "wardCode": this.industrialClustersDetailService.wardCode
+                                "wardCode": this.industrialClustersDetailService.distWard.ward.code
                             });
                         }
                         console.log({getWardcode: this.wardCode.value});

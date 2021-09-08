@@ -21,6 +21,7 @@ export const Constant = {
     DISTRICT_CREATE: 'District',
     DISTRICT_UPDATE: 'District/{id}',
     WARD_OF: 'Ward/of/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    WARD_BY: 'Ward/by/{code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     WARD_GET: 'Ward',
     WARD_CREATE: 'Ward',
     WARD_UPDATE: 'Ward/{id}',

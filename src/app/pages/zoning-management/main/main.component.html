@@ -7,15 +7,15 @@
         <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
         <editor-widget (onSelectLayer)="onSelectLayerEditor($event)" (onAction)="onActionEditor($event)" (onClose)="closeEditorWidget()"></editor-widget>
         <change-type (onClose)="closeZonningForm()" ></change-type>
-        <industrial-clusters [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-clusters>
-        <industrial-park [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></industrial-park>
-        <market [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></market>
-        <supermarket [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></supermarket>
-        <mall [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation()"></mall>
-        <lpg [stageCodeValue]="stageCodeValue" (onClose)="closeLpg()" (choseLocationMain)="choseLocation()"></lpg>
-        <petrol [stageCodeValue]="stageCodeValue" (onClose)="closePetrol()" (choseLocationMain)="choseLocation()"></petrol>
+        <industrial-clusters [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialCluster()" (choseLocationMain)="choseLocation($event)"></industrial-clusters>
+        <industrial-park [stageCodeValue]="stageCodeValue" (onClose)="closeIndustrialPark()" (choseLocationMain)="choseLocation($event)"></industrial-park>
+        <market [stageCodeValue]="stageCodeValue" (onClose)="closeMarket()" (choseLocationMain)="choseLocation($event)"></market>
+        <supermarket [stageCodeValue]="stageCodeValue" (onClose)="closeSuperMarket()" (choseLocationMain)="choseLocation($event)"></supermarket>
+        <mall [stageCodeValue]="stageCodeValue" (onClose)="closeMall()" (choseLocationMain)="choseLocation($event)"></mall>
+        <lpg [stageCodeValue]="stageCodeValue" (onClose)="closeLpg()" (choseLocationMain)="choseLocation($event)"></lpg>
+        <petrol [stageCodeValue]="stageCodeValue" (onClose)="closePetrol()" (choseLocationMain)="choseLocation($event)"></petrol>
         
-        <app-popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></app-popup-data-ward>
+        <popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></popup-data-ward>
         
         <div class="group-btn">
             <div class="btn-group me-2" role="group" aria-label="First group">

@@ -14,7 +14,7 @@ import { IndustrialClustersDetailService } from '../../shared/services/industria
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 
 @Component({
-  selector: 'app-popup-data-ward',
+  selector: 'popup-data-ward',
   templateUrl: './popup-data-ward.component.html',
   styleUrls: ['./popup-data-ward.component.scss'],
   animations: [
@@ -59,6 +59,7 @@ export class PopupDataWardComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  widgetChose: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
@@ -81,20 +82,15 @@ export class PopupDataWardComponent implements OnInit {
     this._currentRole = this.authService.getCurrentRole();
   }
 
-  //#region sort original when show data
-  // originalOrder() {
-  //   return 0;
-  // }
-  //#endregion
-
   //#region init form
-  open() {
+  open($event) {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
-
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
     this.getDistrict();
+    this.getAllWard();
+    this.widgetChose = $event;
   }
 
   close() {
@@ -146,6 +142,23 @@ export class PopupDataWardComponent implements OnInit {
     }
   }
 
+  getAllWard() {
+    try {
+      this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listWardCodes = result.data
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   getWard(districtCode: any) {
     if (districtCode) {
       try {
@@ -174,7 +187,7 @@ export class PopupDataWardComponent implements OnInit {
       type: "changeDistrict",
       district: evt
     });
-    this.industrialClustersDetailService.districtCode = evt;
+    // this.industrialClustersDetailService.districtCode = evt;
   }
 
   onChangeWard(evt) {
@@ -182,20 +195,23 @@ export class PopupDataWardComponent implements OnInit {
       type: "changeWard",
       ward: evt
     });
-    this.industrialClustersDetailService.wardCode = evt;
+    // this.industrialClustersDetailService.wardCode = evt;
   }
 
   updateLocation() {
     this.onAction.emit({
       type: "submit",
       districtCode: this.districtCode,
-      wardCode: this.wardCode
+      wardCode: this.wardCode,
+      widget: this.widgetChose
     })
   }
 
-  onAddingFeature(data) {
+  onAddingFeature(coord, dataDistWard ) {
     this.isAddingFeature = true;
-    this.addingData = data;
+    this.addingData = coord;
+    this.districtCode = dataDistWard.district.code;
+    this.wardCode = dataDistWard.ward.code;
   }
   //#endregion
 }
