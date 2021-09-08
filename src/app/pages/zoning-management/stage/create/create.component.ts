@@ -124,7 +124,7 @@ export class CreateComponent implements OnInit {
       try {
         const reqObjectData = {
           "code": data.code,
-          "stage": data.name,
+          "name": data.name,
           "fromDate": data.fromDate,
           "toDate": data.toDate,
         }

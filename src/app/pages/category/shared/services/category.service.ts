@@ -57,7 +57,7 @@ export class CategoryService {
       category: ""
     },{
       id: 8,
-      name: "Hàng hóa, dịch vụ thực hiện bình ổn giá",
+      name: "Hàng hóa, dịch vụ bình ổn giá",
       url: "category/industry-and-trade",
       category: ""
     },{

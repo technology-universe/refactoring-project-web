@@ -1,5 +1,4 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Router, ActivatedRoute } from '@angular/router'
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +9,7 @@ import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspReligion } from '../../shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-religion',
@@ -38,10 +38,10 @@ export class ReligionComponent implements OnInit {
 
     lgspList: LgspReligion[] = []
 
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, 
+        private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -107,7 +107,7 @@ export class ReligionComponent implements OnInit {
         this.changeUrl()
     }
 
-    getListFromLgspDVC(){
+    getListFromLgspDVC() {
         this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').subscribe(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspReligion[]
@@ -115,7 +115,7 @@ export class ReligionComponent implements OnInit {
     }
     //
     async submit() {
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
@@ -198,9 +198,12 @@ export class ReligionComponent implements OnInit {
 
     notify() {
         let exist = 0
+        this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
             if (this.listReligion.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
                 for (let gender of this.listReligion) {
@@ -208,6 +211,8 @@ export class ReligionComponent implements OnInit {
                         exist = 1;
                         if (!(gender.code == lgsp.TONGIAO && gender.name == lgsp.TENTONGIAO)) {
                             this.updateCount++
+                            // show list in modal
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -218,21 +223,24 @@ export class ReligionComponent implements OnInit {
 
                 if (exist == 0) {
                     this.createCount++
+                    // show list in modal
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
     }
-    
+
     syncConfig() {
         this.notify()
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 }

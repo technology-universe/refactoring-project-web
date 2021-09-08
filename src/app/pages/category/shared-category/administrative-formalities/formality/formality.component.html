@@ -1,15 +1,15 @@
 <div class="card">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12">
-                <div class="group-right-items row">
-                    <form class="app-search mr-2">
-                        <div class="position-relative">
-                            <searchbox [id]='"searchAdmstrProced"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                        </div>
-                    </form>
-                    <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
-                </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchAdmstrProced"' [value]="searchKey" (onSearch)="search($event)">
+                        </searchbox>
+                    </div>
+                </form>
+                <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                    {{"log_system-sync" | translate}}</button>
             </div>
         </div>
     </div>
@@ -31,7 +31,8 @@
                     <td class="text-center" style="height: 45px;">{{formality.code}}</td>
                     <td>{{formality.name}}</td>
                     <td *ngIf="formality.sectorName" class="text-center">{{formality.sectorName}}</td>
-                    <td *ngIf="!formality.sectorName" class="text-center not-found-content">{{'global_no-infor' | translate}}</td>
+                    <td *ngIf="!formality.sectorName" class="text-center not-found-content">{{'global_no-infor' |
+                        translate}}</td>
                     <td class="text-center">{{formality.resolvedDate}}</td>
                 </tr>
             </tbody>
@@ -45,4 +46,5 @@
         </ngb-pagination>
     </div>
 </div>
-<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-sync-modal (onClick)="submit()" [title]="title" 
+                    [content]="subTitle"></confirm-sync-modal>

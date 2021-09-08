@@ -1,0 +1,114 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
+import { ProdEqptPetrolModel } from '@app/pages/category/shared/models/pro-eqpt-petrol.model';
+import { ProdEqptPetrolService } from '@app/pages/category/shared/services/prod-eqpt-petrol.service';
+
+@Component({
+  selector: 'app-hide',
+  templateUrl: './hide.component.html',
+  styleUrls: ['./hide.component.scss']
+})
+export class HideComponent implements OnInit {
+
+  products: ProdEqptPetrolModel[] = [];
+
+    page: number = 1;
+    pageSize: number = 10;
+
+    searchKey: string = "";
+    sortBy: string = '';
+    sortOrder: string = '';
+
+    selectedNodes: any = []
+
+    objClass: string = 'ProdEqptPetrol'
+    listHide = []
+
+    constructor(private router: Router, private prodEqptPetrolService: ProdEqptPetrolService,
+        public toast: ToastrService, private routerService: Router, public translate: TranslateService,
+        private hideCateSvc: HideCategoryService) { }
+
+    ngOnInit(): void {
+        this.loadData();
+    }
+
+    loadData() {
+        try {
+            this.prodEqptPetrolService.search('code', 'asc', '').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.products = result.data;
+
+                    this.loadCheckbox()
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadCheckbox() {
+        try {
+            this.prodEqptPetrolService.getListHide(this.prodEqptPetrolService.userId, 'code', 'asc', '').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.selectedNodes = result.data;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    back() {
+        this.routerService.navigate(['category/industry-and-trade/15'], { queryParams: {} });
+    }
+
+    hide() {
+        this.listHide = []
+        // chọn checkbox
+        if (this.selectedNodes.length > 0) {
+            this.selectedNodes.forEach(node => {
+                let reqObjectData = {
+                    userId: this.hideCateSvc.userId,
+                    objectId: node.id,
+                    objClass: this.objClass
+                }
+                this.listHide.push(reqObjectData)
+            })
+        }
+        else { }
+        // 1. Xóa
+        this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                // tạo mới
+                this.hideCateSvc.create(this.listHide).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("hide-success"));
+                    }
+                    else {
+                        this.toast.error(result.message);
+                    }
+                    this.routerService.navigate(['category/industry-and-trade/15'], { queryParams: {} });
+                })
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+}

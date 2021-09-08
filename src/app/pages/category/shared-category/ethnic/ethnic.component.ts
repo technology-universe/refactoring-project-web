@@ -1,5 +1,4 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { Router, ActivatedRoute } from '@angular/router'
 import { EthnicModel } from '../../shared/models/ethnic.model';
 import { EthnicService } from '../../shared/services/ethnic.service';
@@ -10,6 +9,7 @@ import { LgspEthnic } from '../../shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-ethnic',
@@ -37,10 +37,10 @@ export class EthnicComponent implements OnInit {
 
     lgspList: LgspEthnic[] = []
 
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: EthnicService, public toast: ToastrService,
-        private basicService: BasicService, public activatedRoute: ActivatedRoute, 
+        private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -105,7 +105,7 @@ export class EthnicComponent implements OnInit {
         this.changeUrl()
     }
 
-    getListFromLgspDVC(){
+    getListFromLgspDVC() {
         this.lgspService.getLGSP_DVCQG('LayDanhMucDanToc').subscribe(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspEthnic[]
@@ -113,7 +113,7 @@ export class EthnicComponent implements OnInit {
     }
     // 
     async submit() {
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
@@ -196,9 +196,12 @@ export class EthnicComponent implements OnInit {
     // Thông báo
     notify() {
         let exist = 0
+        this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
             if (this.listEthnic.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
                 for (let ethnic of this.listEthnic) {
@@ -206,6 +209,8 @@ export class EthnicComponent implements OnInit {
                         exist = 1;
                         if (!(ethnic.code == lgsp.MADANTOC && ethnic.name == lgsp.TENGOI)) {
                             this.updateCount++
+                            // show list in modal
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -216,6 +221,8 @@ export class EthnicComponent implements OnInit {
 
                 if (exist == 0) {
                     this.createCount++
+                    // show list in modal
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -226,11 +233,12 @@ export class EthnicComponent implements OnInit {
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 }

@@ -9,6 +9,8 @@
                 </form>
                 <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
                     {{"log_system-sync" | translate}}</button>
+                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' |
+                    translate}}</button>
                 <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i>
                     {{"global_create" |
                     translate}}</button>
@@ -19,7 +21,7 @@
     <div class="row mt-4">
         <div class="col-12">
             <div class="table-responsive">
-                <table class="table table-hover fixed-width">
+                <table class="table table-hover">
                     <thead>
                         <tr>
                             <th>{{'category-prod-eqpt-tobacco-code_label' | translate}}</th>

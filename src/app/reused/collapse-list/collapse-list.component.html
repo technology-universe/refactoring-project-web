@@ -1,12 +1,12 @@
 <div class="custom-nav">
     <ul class="nav">
         <li class="nav-item">
-            <a class="nav-link" (click)="toggleCollapse()" [attr.aria-expanded]="!isCollapse" attr.aria-controls="{{id}}">
+            <!-- <a class="nav-link" (click)="toggleCollapse()" [attr.aria-expanded]="!isCollapse" attr.aria-controls="{{id}}">
                 <i *ngIf="isCollapse" class="mdi mdi-folder text-warning"></i>
                 <i *ngIf="!isCollapse" class="mdi mdi-folder-open text-warning"></i>
                 <span class="menu-title ml-2">{{listName | translate}}</span>
-                <!-- <i class="menu-arrow menu-icon"></i> -->
-            </a>
+                <i class="menu-arrow menu-icon"></i>
+            </a> -->
             <div class="collapse" id="{{id}}" [ngbCollapse]="isCollapse">
                 <ul class="nav flex-column sub-menu" *ngFor="let child of listData">
                     <li class="nav-item"> 

@@ -1,0 +1,40 @@
+<ng-template #confirmModal let-modal>
+    <!-- Modal body -->
+    <div class="m-auto">
+        <span class="mdi mdi-alert text-warning icon-img"></span>
+    </div>
+    <div class="text-center">
+        <b class="mb-2">{{title | translate}}</b>
+        <p class="sub-title">{{content | translate}}</p>
+
+        <!-- table -->
+        <perfect-scrollbar class="scrollView">
+            <div class="table-responsive" style="max-height: 300px;">
+                <table class="table table-hover" *ngIf="!isHide">
+                    <thead>
+                        <tr>
+                            <th *ngFor="let header of headers">{{header}}</th>
+                            <!-- <th>Mã</th>
+                        <th>Tên</th> -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of listItem">
+                            <td *ngFor="let col of headers">{{item[col]}}</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </perfect-scrollbar>
+
+        <div class="modal-body mx-auto">
+            <button type="button" *ngIf="isHide" class="btn btn-primary p-2" (click)="expandTable()">{{'global_detail' |
+                translate}}</button>
+            <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink()">{{'global_submit' |
+                translate}}</button>
+            <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
+                translate}}</button>
+        </div>
+    </div>
+</ng-template>

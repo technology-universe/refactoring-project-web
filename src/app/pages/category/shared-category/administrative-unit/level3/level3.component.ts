@@ -1,7 +1,6 @@
-import { Component, OnInit, ViewChild, SimpleChanges, Input} from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Component, OnInit, ViewChild, SimpleChanges, Input } from '@angular/core';
 import { DistrictModel, ProvinceModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { ApiReturnModel,ChangeURLModel } from '@shared/models/global.model';
+import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,6 +10,7 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { LgspWard } from '@app/pages/category/shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 
 @Component({
@@ -47,7 +47,8 @@ export class Level3Component implements OnInit {
 
     lgspList: LgspWard[] = []
 
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    provinceValue: string
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
@@ -64,9 +65,15 @@ export class Level3Component implements OnInit {
         this.getProvince()
         this.getAllWard()
         this.getListFromLgspDVC()
+
+        // default value
+        this.provinceValue = '74'
+        this.getDistrict(this.provinceValue)
+        this.opSelect = '718'
+        this.loadData(this.opSelect)
     }
 
-    ngOnChanges(changes: SimpleChanges){
+    ngOnChanges(changes: SimpleChanges) {
         this.getWard(this.districtCode)
     }
 
@@ -83,12 +90,12 @@ export class Level3Component implements OnInit {
     }
 
     getDistrict(provinceCode: string) {
+        this.opSelect = ""
         this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listDistrict = result['data']
                 this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
-                this.opSelect = ""
             }
             else {
                 this.toast.error(result.message);
@@ -143,7 +150,7 @@ export class Level3Component implements OnInit {
         this.getWard(this.districtCode);
     }
 
-    getAllWard(){
+    getAllWard() {
         this.service.getAllWard().subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
@@ -155,7 +162,7 @@ export class Level3Component implements OnInit {
         })
     }
 
-    getListFromLgspDVC(){
+    getListFromLgspDVC() {
         this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').subscribe(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspWard[]
@@ -164,27 +171,27 @@ export class Level3Component implements OnInit {
 
     //
     async submit() {
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
 
         let createMes = 0
         let updateMes = 0
-        for (let lgsp of this.lgspList){
+        for (let lgsp of this.lgspList) {
             let data = {
                 'code': lgsp.MAPHUONGXA.toString(),
                 'name': lgsp.TENPHUONGXA.toString(),
-                'district' : {
+                'district': {
                     'code': lgsp.MAQUANHUYEN.toString()
                 },
                 'lgspId': lgsp.MAPHUONGXA.toString(),
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             }
-            if (this.allWards.length == 0){
-                await this.service.createWard(data).then(rs =>{
-                    if (rs['code'] == 0){
+            if (this.allWards.length == 0) {
+                await this.service.createWard(data).then(rs => {
+                    if (rs['code'] == 0) {
                         createMes = 0
                     }
                     else {
@@ -194,12 +201,12 @@ export class Level3Component implements OnInit {
             }
             else {
                 let exist = 0
-                for (let ward of this.allWards){
-                    if (ward.lgspId === lgsp.MAPHUONGXA.toString()){
+                for (let ward of this.allWards) {
+                    if (ward.lgspId === lgsp.MAPHUONGXA.toString()) {
                         exist = 1;
-                        if (!(ward.code === lgsp.MAPHUONGXA.toString() && ward.name === lgsp.TENPHUONGXA.toString())){
-                            await this.service.updateWard(data, ward.id).then(rs =>  {
-                                if (rs['code'] == 0){
+                        if (!(ward.code === lgsp.MAPHUONGXA.toString() && ward.name === lgsp.TENPHUONGXA.toString())) {
+                            await this.service.updateWard(data, ward.id).then(rs => {
+                                if (rs['code'] == 0) {
                                     updateMes = 0
                                 }
                                 else {
@@ -213,10 +220,10 @@ export class Level3Component implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     await this.service.createWard(data).then(rs => {
-                        if (rs['code'] == 0){
+                        if (rs['code'] == 0) {
                             createMes = 0
                         }
                         else {
@@ -226,40 +233,45 @@ export class Level3Component implements OnInit {
                 }
             }
         }
-        if (this.createCheck > 0){
-            if (createMes == 0){
+        if (this.createCheck > 0) {
+            if (createMes == 0) {
                 this.toast.success(this.translate.instant("category-ward-create-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-ward-create-failed"));
-            }    
+            }
         }
-        
+
         if (this.updateCheck > 0) {
             if (updateMes == 0) {
                 this.toast.success(this.translate.instant("category-ward-update-success"));
             }
             else {
                 this.toast.error(this.translate.instant("category-ward-update-failed"))
-            }    
+            }
         }
 
-        this.getWard(this.districtCode)        
+        this.getWard(this.districtCode)
         this.notifyModal.close();
     }
 
-    notify(){
+    notify() {
         let exist = 0
-        for (let lgsp of this.lgspList){
-            if (this.allWards.length == 0){
+        this.notifyModal.listItem = []
+        for (let lgsp of this.lgspList) {
+            if (this.allWards.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let ward of this.allWards){
-                    if (ward.lgspId == lgsp.MAPHUONGXA.toString()){
+                for (let ward of this.allWards) {
+                    if (ward.lgspId == lgsp.MAPHUONGXA.toString()) {
                         exist = 1;
-                        if (!(ward.code == lgsp.MAPHUONGXA && ward.name == lgsp.TENPHUONGXA)){
+                        if (!(ward.code == lgsp.MAPHUONGXA && ward.name == lgsp.TENPHUONGXA)) {
                             this.updateCount++
+                            // show list in modal
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -267,9 +279,11 @@ export class Level3Component implements OnInit {
                         exist = 0
                     }
                 }
-                
-                if (exist == 0){
+
+                if (exist == 0) {
                     this.createCount++
+                    // show list in modal
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -278,12 +292,12 @@ export class Level3Component implements OnInit {
         this.notify()
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
-        this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 }
