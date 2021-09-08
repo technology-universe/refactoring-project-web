@@ -6,6 +6,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { Basic } from '@core/lib/basic';
+import { FileSizeType } from '@shared/enums/fileSizeType';
 
 @Component({
   selector: 'change-avatar-modal',
@@ -40,8 +42,12 @@ export class ChangeAvatarModalComponent implements OnInit {
 
   onFileSelected($event){
     this.fileUpload = $event.target.files[0];
-    if (this.fileUpload.type === "image/gif" || this.fileUpload.type === "image/png" || this.fileUpload.type === "image/jpeg") this.isDisabled = false;
-    else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"))
+    let sizeInMB = Basic.formatFileSize(this.fileUpload.size, FileSizeType.mb)
+    if (this.fileUpload.type === "image/gif" || this.fileUpload.type === "image/png" || this.fileUpload.type === "image/jpeg") {
+      if (sizeInMB <= 15) this.isDisabled = false;
+      else this.toast.error(this.translate.instant("user-upload_avatar-invalid_size"));
+    }
+    else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"));
     //review avatar name
     var fileName = this.fileUpload.name;
     var nextSibling = $event.target.nextElementSibling;
