@@ -1,0 +1,37 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'criteria_config-criteria_title' | translate}}</span>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"CriteriaCriteriaListSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover">
+                    <tbody *ngIf="listCriterias.length > 0">
+                        <tr *ngFor="let criteria of listCriterias | slice: (page-1) * pageSize : page * pageSize" 
+                            [ngClass]="{ 'active-row' : selectedCriteriaId == criteria.id }" 
+                            style="cursor: pointer;" 
+                            (click)="onSelect(criteria)">
+                            <td>
+                                <p class="title">{{criteria.name}}</p>
+                                <p class="sub-title">{{criteria.code}}</p>
+                            </td>                                     
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="listCriterias.length == 0">
+                    <i *ngIf="!selectedLayer" class="not-found-content">{{'criteria_config-criteria_not_found' | translate}}</i>
+                    <i *ngIf="selectedLayer" class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" *ngIf="listCriterias.length">
+        <ngb-pagination 
+            [(page)]="page" [pageSize]="pageSize" [collectionSize]="listCriterias.length" 
+            [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+    </div>
+</div>

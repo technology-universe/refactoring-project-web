@@ -79,56 +79,40 @@ export class PetrolCreateComponent implements OnInit {
         return this.actionFormGroup.get('attachedFile');
     }
 
-    get numOfNewIndClt() {
-        return this.actionFormGroup.get('numOfNewIndClt');
+    get OutOfRanProDis() {
+        return this.actionFormGroup.get('OutOfRanProDis');
     }
 
-    get accOfIndClt() {
-        return this.actionFormGroup.get('accOfIndClt')
+    get PointViewObsDis() {
+        return this.actionFormGroup.get('PointViewObsDis')
     }
 
-    get accOfIndCltLandArea() {
-        return this.actionFormGroup.get('accOfIndCltLandArea')
+    get CrowPlaDis() {
+        return this.actionFormGroup.get('CrowPlaDis')
     }
 
-    get fillRate() {
-        return this.actionFormGroup.get('fillRate')
+    get FamPlaDis() {
+        return this.actionFormGroup.get('FamPlaDis')
     }
 
-    get economicSectors() {
-        return this.actionFormGroup.get('economicSectors')
+    get DisBet2Store() {
+        return this.actionFormGroup.get('DisBet2Store')
     }
 
-    get maxArea() {
-        return this.actionFormGroup.get('maxArea')
+    get RoofHeight() {
+        return this.actionFormGroup.get('RoofHeight')
     }
 
-    get maxAreaAftExp() {
-        return this.actionFormGroup.get('maxAreaAftExp')
+    get NumOfNewStore() {
+        return this.actionFormGroup.get('NumOfNewStore')
     }
 
-    get numOfNewIndCltExp() {
-        return this.actionFormGroup.get('numOfNewIndCltExp')
+    get NumOfNewStorage() {
+        return this.actionFormGroup.get('NumOfNewStorage')
     }
 
-    get numOfUpgIndClt() {
-        return this.actionFormGroup.get('numOfUpgIndClt')
-    }
-
-    get siteCpstCost() {
-        return this.actionFormGroup.get('siteCpstCost')
-    }
-
-    get infIvmCost() {
-        return this.actionFormGroup.get('infIvmCost')
-    }
-
-    get infIvmCostOutSide() {
-        return this.actionFormGroup.get('infIvmCostOutSide')
-    }
-
-    get upgIndCltCost() {
-        return this.actionFormGroup.get('upgIndCltCost')
+    get TotalNewStorageCap() {
+        return this.actionFormGroup.get('TotalNewStorageCap')
     }
 
     get isActive() {
@@ -150,58 +134,7 @@ export class PetrolCreateComponent implements OnInit {
 
     //#region load data & crud data
     loadData() {
-        try {
-            this.service.getDetail(this.indCltCode).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.indClusterDetail = result.data;
-
-                    let listEco = this.indClusterDetail['economicSectors']
-                    let eco = ''
-                    if (listEco.length > 0) {
-                        for (let i = 0; i < listEco.length; i++) {
-                            if (i == listEco.length - 1) {
-                                eco = eco + listEco[i]['name']
-                            }
-                            else {
-                                eco = eco + listEco[i]['name'] + ','
-                            }
-                        }
-                    }
-
-                    this.actionFormGroup.setValue({
-                        'id': this.indClusterDetail.id,
-                        'code': this.indClusterDetail.code,
-                        'stageCode': this.indClusterDetail.stageCode,
-                        'attachedFile': this.indClusterDetail.attachedFile,
-                        'numOfNewIndClt': this.indClusterDetail.numOfNewIndClt,
-                        'accOfIndClt': this.indClusterDetail.accOfIndClt,
-                        'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
-                        'fillRate': this.indClusterDetail.fillRate,
-                        // 'priIndustry': this.indClusterDetail.priIndustry,
-                        'maxArea': this.indClusterDetail.maxArea,
-                        'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
-                        'numOfNewIndCltExp': this.indClusterDetail.numOfNewIndCltExp,
-                        'numOfUpgIndClt': this.indClusterDetail.numOfUpgIndClt,
-                        'siteCpstCost': this.indClusterDetail.siteCpstCost,
-                        'infIvmCost': this.indClusterDetail.infIvmCost,
-                        'infIvmCostOutSide': this.indClusterDetail.infIvmCostOutSide,
-                        'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
-                        'isActive': this.indClusterDetail.isActive == '1' ? true : false,
-                        'createdAt': this.indClusterDetail.createdAt,
-                        'updatedAt': this.indClusterDetail.updatedAt,
-                        economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
-                    });
-
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        
     }
 
     initFormGroup() {
@@ -210,19 +143,15 @@ export class PetrolCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
-            fillRate: new FormControl('', [Validator.FloatValidator]),
-            economicSectors: new FormControl(''),
-            maxArea: new FormControl('', [Validator.FloatValidator]),
-            maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgIndClt: new FormControl('', [Validator.IntegerValidator]),
-            siteCpstCost: new FormControl('', [Validator.FloatValidator]),
-            infIvmCost: new FormControl('', [Validator.FloatValidator]),
-            infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
-            upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
+            OutOfRanProDis: new FormControl('', [Validator.FloatValidator]),
+            PointViewObsDis: new FormControl('', [Validator.FloatValidator]),
+            CrowPlaDis: new FormControl('', [Validator.FloatValidator]),
+            FamPlaDis: new FormControl('', [Validator.FloatValidator]),
+            DisBet2Store: new FormControl('', [Validator.FloatValidator]),
+            RoofHeight: new FormControl('', [Validator.FloatValidator]),
+            NumOfNewStore: new FormControl('', [Validator.IntegerValidator]),
+            NumOfNewStorage: new FormControl('', [Validator.IntegerValidator]),
+            TotalNewStorageCap: new FormControl('', [Validator.IntegerValidator]),
             isActive: new FormControl('', [Validators.required]),
             createdAt: new FormControl(''),
             updatedAt: new FormControl('')
@@ -234,75 +163,7 @@ export class PetrolCreateComponent implements OnInit {
     }
 
     submit() {
-        const form = this.actionFormGroup.value;
-        let data = form as IndustrialClustersModel;
-
-        let ecoValue = []
-        this.listEconomicCodes.forEach(element => {
-            ecoValue.push({
-                'code': element
-            })
-        });
-
-        const reqObjectData = {
-            'id': data.id ? data.id : null,
-            'code': data.code,
-            'stageCode': data.stageCode,
-            'attachedFile': data.attachedFile ? data.attachedFile : null,
-            'numOfNewIndClt': data.numOfNewIndClt ? data.numOfNewIndClt : null,
-            'accOfIndClt': data.accOfIndClt ? data.accOfIndClt : null,
-            'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea : null,
-            'fillRate': data.fillRate ? data.fillRate : null,
-            'priIndustry': data.priIndustry ? data.priIndustry : null,
-            'maxArea': data.maxArea ? data.maxArea : null,
-            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
-            'numOfNewIndCltExp': data.numOfNewIndCltExp ? data.numOfNewIndCltExp : null,
-            'numOfUpgIndClt': data.numOfUpgIndClt ? data.numOfUpgIndClt : null,
-            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
-            'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
-            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
-            'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
-            "isActive": data.isActive ? "1" : "0",
-            'createdAt': data.createdAt ? data.createdAt : null,
-            'updatedAt': data.updatedAt ? data.updatedAt : null,
-            economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
-        }
-        if (data.id.toString() === '') {
-            // Tạo mới
-            try {
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.close()
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        } else {
-            // Cập nhật
-            try {
-                this.service.update(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-
-                        this.close()
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        }
+        
     }
     //#endregion
 
@@ -349,9 +210,9 @@ export class PetrolCreateComponent implements OnInit {
     //#region industrial cluster detail
     openIndustrialClusterDetail(type: string) {
         if (!this.isShowIndCltDet) {
-            this.industrialClusterCode = this.indClusterDetail.code;
-            this._petrolDetail.industrialClusterCode = this.industrialClusterCode;
-            this._petrolDetail.typeIndClt = type;
+            // this.industrialClusterCode = this.indClusterDetail.code;
+            // this._petrolDetail.industrialClusterCode = this.industrialClusterCode;
+            // this._petrolDetail.typeIndClt = type;
             this._petrolDetail.open();
             this.isShowIndCltDet = !this.isShowIndCltDet;
         }

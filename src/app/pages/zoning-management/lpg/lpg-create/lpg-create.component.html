@@ -1,6 +1,6 @@
 <div class="card stretch-card lpg-create" [hidden]="isHidden">
     <lpg-detail [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
-        (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()">
+        (onClose)="closeLPGDetail()" (choseLocationIndCltDet)="choseLocation()">
     </lpg-detail>
     <div class="card-header">
         <div class="row">
@@ -9,8 +9,8 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="isCreatePage">{{'zoning-management-ind-cluster-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span *ngIf="isCreatePage">{{'zoning-management-lpg-create' | translate}}</span>
+                <span *ngIf="!isCreatePage">{{'zoning-management-lpg-update' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -24,29 +24,29 @@
                         <input type="hidden" formControlName="id">
                         <div class="row">
                             <label for="code"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-code'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-code'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-6 col-md-6">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'zoning-management-ind-cluster-code' | translate}}">
+                                    placeholder="{{'zoning-management-lpg-code' | translate}}">
                                 <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
-                                        {{'zoning-management-ind-cluster-code-required' | translate}}
+                                        {{'zoning-management-lpg-code-required' | translate}}
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Mã giai đoạn -->
+                        <!-- Giai đoạn -->
                         <div class="row">
                             <label for="stageCode"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-stage'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-stage'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-6 col-md-6">
                                 <select formControlName="stageCode" class="form-control custom-select edit-form"
                                     name="stageCode">
-                                    <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
+                                    <option value="">{{'zoning-management-lpg-stage-select' | translate}}
                                     </option>
                                     <option *ngFor="let stage of liststageCodes" [value]="stage.code">
                                         {{stage.name}}
@@ -55,7 +55,7 @@
                                 <div *ngIf="actionFormGroupControl.stageCode.invalid && (actionFormGroupControl.stageCode.dirty || actionFormGroupControl.stageCode.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.stageCode.errors.required">
-                                        {{'zoning-management-ind-cluster-stage-required' | translate}}
+                                        {{'zoning-management-lpg-stage-required' | translate}}
                                     </div>
                                 </div>
                             </div>
@@ -65,13 +65,13 @@
                         <!-- Đính kèm -->
                         <div class="row">
                             <label for="attachedFile"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-attached-file'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-attached-file'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
+                                        placeholder="{{'zoning-management-lpg-attached-file' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'upload-file-title' | translate}}">
@@ -81,172 +81,349 @@
                             </div>
                         </div>
 
-                        <!-- Số CNN mới -->
+                        <!-- Số kho mới -->
                         <div class="row">
-                            <label for="numOfNewIndClt"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-number-of-new-industrial-clusters'
+                            <label for="numOfWarehouse"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-of-warehouse'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfNewIndClt"
-                                        formControlName="numOfNewIndClt"
-                                        placeholder="{{'zoning-management-ind-cluster-number-of-new-industrial-clusters' | translate}}">
+                                    <input type="text" class="form-control form-control-lg" id="numOfWarehouse"
+                                        formControlName="numOfWarehouse"
+                                        placeholder="{{'zoning-management-lpg-num-of-warehouse' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail('CCN_MOI')"
+                                            (click)="openLPGDetail('CCN_MOI')"
                                             [hidden]="isDisabledButton">
                                             <i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numOfNewIndClt.value && numOfNewIndClt.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-numOfNewIndClt-invalid' |
+                                <div *ngIf="numOfWarehouse.value && numOfWarehouse.invalid" class="error-status">
+                                    {{'zoning-management-lpg-numOfWarehouse-invalid' |
                                     translate}}
                                 </div>
 
                             </div>
                         </div>
 
-                        <!-- Số CCN chỉnh trang -->
+                        <!-- Tổng dung tích chứa -->
                         <div class="row">
-                            <label for="numOfUpgIndClt"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfUpgIndClt"
-                                        formControlName="numOfUpgIndClt"
-                                        placeholder="{{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail('CCN_CHINHTRANG')"
-                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-
-                                <div *ngIf="numOfUpgIndClt.value && numOfUpgIndClt.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-numOfUpgIndClt-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Số CCN mở rộng -->
-                        <div class="row">
-                            <label for="numOfNewIndCltExp"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numOfNewIndCltExp"
-                                        formControlName="numOfNewIndCltExp"
-                                        placeholder="{{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
-                                            (click)="openIndustrialClusterDetail('CCN_MORONG')"
-                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-                                <div *ngIf="numOfNewIndCltExp.value && numOfNewIndCltExp.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-numOfNewIndCltExp-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Số CNN lũy kế -->
-                        <div class="row">
-                            <label for="accOfIndClt"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-accumulation-of-industrial-clusters'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="accOfIndClt"
-                                    formControlName="accOfIndClt"
-                                    placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
-                                <div *ngIf="accOfIndClt.value && accOfIndClt.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-accOfIndClt-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Ngành nghề ưu tiên -->
-                        <div class="row">
-                            <label for="economicSectors"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-priority-industry'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <!-- <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="priIndustry"
-                                        formControlName="priIndustry"
-                                        placeholder="{{'zoning-management-ind-cluster-priority-industry' | translate}}">
-                                    <div class="input-group-append" *ngIf="false">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}" (click)="openPriIndustry()"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div> -->
-                                <div class="dropdownTree_container">
-                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
-                                        formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
-                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
-                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
-                                            class="mdi mdi-close text-primary"></span></div>
-                                    <div class="dropdownTree_content" [hidden]="hideTree"
-                                        style="height: 300px !important">
-                                        <perfect-scrollbar class="scrollView">
-                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
-                                                [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
-                                                [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                                selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
-                                                (onNodeSelect)="onNodeSelect($event)"
-                                                (onNodeUnselect)="onNodeUnselect($event)">
-                                                <ng-template pTemplate="header">
-                                                    <tr>
-                                                        <th style="width: 100px;">{{'category-economic-sector-code' |
-                                                            translate}}</th>
-                                                        <th>{{'category-economic-sector-name' | translate}}</th>
-                                                    </tr>
-                                                </ng-template>
-                                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                                    <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                        <td style="white-space: nowrap;">
-                                                            <p-treeTableToggler [rowNode]="rowNode">
-                                                            </p-treeTableToggler>
-                                                            {{rowData.code}}
-                                                        </td>
-                                                        <td>{{rowData.name}}</td>
-                                                    </tr>
-                                                </ng-template>
-                                            </p-treeTable>
-                                        </perfect-scrollbar>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- Diện tích tối đa -->
-                        <div class="row">
-                            <label for="maxArea"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-maximum-area'
+                            <label for="totalCapacityWarehouse"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-total-capacity-warehouse'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="maxArea"
-                                            formControlName="maxArea"
-                                            placeholder="{{'zoning-management-ind-cluster-maximum-area' | translate}}">
+                                        <input type="text" class="form-control form-control-lg"
+                                            id="totalCapacityWarehouse" formControlName="totalCapacityWarehouse"
+                                            placeholder="{{'zoning-management-lpg-total-capacity-warehouse' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(m<sup>3</sup>)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="maxArea.value && maxArea.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-maxArea-invalid' |
+                                <div *ngIf="totalCapacityWarehouse.value && totalCapacityWarehouse.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-total-capacity-warehouse-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu diện tích đất cho kho mới -->
+                        <div class="row">
+                            <label for="landAreaWarehouse"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-land-area-warehouse'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="landAreaWarehouse"
+                                            formControlName="landAreaWarehouse"
+                                            placeholder="{{'zoning-management-lpg-land-area-warehouse' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>2</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="landAreaWarehouse.value && landAreaWarehouse.invalid" class="error-status">
+                                    {{'zoning-management-lpg-land-area-warehouse-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu vốn cho kho mới -->
+                        <div class="row">
+                            <label for="capitalWarehouse"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-warehouse'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="capitalWarehouse"
+                                            formControlName="capitalWarehouse"
+                                            placeholder="{{'zoning-management-lpg-capital-warehouse' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(Tỷ đồng)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="capitalWarehouse.value && capitalWarehouse.invalid" class="error-status">
+                                    {{'zoning-management-lpg-capital-warehouse-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số kho dự kiến -->
+                        <div class="row">
+                            <label for="planningWarehouse"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-planning-warehouse'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+
+                                <input type="text" class="form-control form-control-lg" id="planningWarehouse"
+                                    formControlName="planningWarehouse"
+                                    placeholder="{{'zoning-management-lpg-num-planning-warehouse' | translate}}">
+
+                                <div *ngIf="planningWarehouse.value && planningWarehouse.invalid" class="error-status">
+                                    {{'zoning-management-lpg-planning-warehouse-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số trạm chiết nạp -->
+                        <div class="row">
+                            <label for="numOfFillingStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-of-warehouse'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numOfFillingStation"
+                                        formControlName="numOfFillingStation"
+                                        placeholder="{{'zoning-management-lpg-num-of-warehouse' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openLPGDetail('CCN_MOI')"
+                                            [hidden]="isDisabledButton">
+                                            <i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numOfFillingStation.value && numOfFillingStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-num-filling-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu diện tích đất cho trạm nạp -->
+                        <div class="row">
+                            <label for="landAreaFillStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-land-area-filling-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="landAreaFillStation"
+                                            formControlName="landAreaFillStation"
+                                            placeholder="{{'zoning-management-lpg-land-area-filling-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>2</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="landAreaFillStation.value && landAreaFillStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-land-area-fill-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu vốn cho trạm nạp -->
+                        <div class="row">
+                            <label for="capitalFillStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-filling-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="capitalFillStation"
+                                            formControlName="capitalFillStation"
+                                            placeholder="{{'zoning-management-lpg-capital-filling-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(Tỷ đồng)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="capitalFillStation.value && capitalFillStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-capital-fill-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số kho thành phẩm -->
+                        <div class="row">
+                            <label for="numOfFinishedProduct"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-finished-product'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="numOfFinishedProduct"
+                                    formControlName="numOfFinishedProduct"
+                                    placeholder="{{'zoning-management-lpg-num-finished-product' | translate}}">
+                                <div *ngIf="numOfFinishedProduct.value && numOfFinishedProduct.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-num-finished-product-invalid' |
+                                    translate}}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Tổng dung tích chứa thành phẩm -->
+                        <div class="row">
+                            <label for="totalCapacityFinishedProduct"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-total-capacity-finished-product'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg"
+                                            id="totalCapacityFinishedProduct"
+                                            formControlName="totalCapacityFinishedProduct"
+                                            placeholder="{{'zoning-management-lpg-total-capacity-finished-product' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>3</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="totalCapacityFinishedProduct.value && totalCapacityFinishedProduct.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-total-capacity-finished-product-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu diện tích đất cho kho thành phẩm -->
+                        <div class="row">
+                            <label for="landAreaFinishedProduct"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-land-area-finished-product'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg"
+                                            id="landAreaFinishedProduct" formControlName="landAreaFinishedProduct"
+                                            placeholder="{{'zoning-management-lpg-land-area-finished-product' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>2</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="landAreaFinishedProduct.value && landAreaFinishedProduct.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-land-area-finished-product-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu vốn cho kho thành phẩm -->
+                        <div class="row">
+                            <label for="capitalFinishedProduct"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-filling-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg"
+                                            id="capitalFinishedProduct" formControlName="capitalFinishedProduct"
+                                            placeholder="{{'zoning-management-lpg-capital-filling-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(Tỷ đồng)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="capitalFinishedProduct.value && capitalFinishedProduct.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-capital-warehouse-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số kho thành phẩm dự kiến -->
+                        <div class="row">
+                            <label for="planningFinishedProduct"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-planning-finished-product'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+
+                                <input type="text" class="form-control form-control-lg" id="planningFinishedProduct"
+                                    formControlName="planningFinishedProduct"
+                                    placeholder="{{'zoning-management-lpg-num-planning-finished-product' | translate}}">
+
+                                <div *ngIf="planningFinishedProduct.value && planningFinishedProduct.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-planning-warehouse-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số trạm cấp bằng đường ống -->
+                        <div class="row">
+                            <label for="numOfFeedStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-pipeline-feed-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numOfFeedStation"
+                                        formControlName="numOfFeedStation"
+                                        placeholder="{{'zoning-management-lpg-num-pipeline-feed-station' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openLPGDetail('CCN_MOI')"
+                                            [hidden]="isDisabledButton">
+                                            <i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numOfFeedStation.value && numOfFeedStation.invalid" class="error-status">
+                                    {{'zoning-management-lpg-num-pipeline-feed-station-invalid' |
+                                    translate}}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Tổng dung tích chứa trạm cấp bằng đường ống -->
+                        <div class="row">
+                            <label for="totalCapacityFeedStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-total-capacity-pipeline-feed-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg"
+                                            id="totalCapacityFeedStation" formControlName="totalCapacityFeedStation"
+                                            placeholder="{{'zoning-management-lpg-total-capacity-pipeline-feed-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>3</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="totalCapacityFeedStation.value && totalCapacityFeedStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-total-capacity-pipeline-feed-station-invalid' |
                                     translate}}
                                 </div>
                             </div>
@@ -256,140 +433,352 @@
 
                     <div class="col-lg-6 col-md-12">
 
-                        <!-- Diện tích đất CCN lũy kế -->
+                        <!-- Nhu cầu diện tích đất cho trạm cấp bằng đường ống -->
                         <div class="row">
-                            <label for="accOfIndCltLandArea"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area'
+                            <label for="landAreaFeedStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-land-area-pipeline-feed-station'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="accOfIndCltLandArea"
-                                            formControlName="accOfIndCltLandArea"
-                                            placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
+                                        <input type="text" class="form-control form-control-lg" id="landAreaFeedStation"
+                                            formControlName="landAreaFeedStation"
+                                            placeholder="{{'zoning-management-lpg-land-area-pipeline-feed-station' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(m<sup>2</sup>)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="accOfIndCltLandArea.value && accOfIndCltLandArea.invalid"
+                                <div *ngIf="landAreaFeedStation.value && landAreaFeedStation.invalid"
                                     class="error-status">
-                                    {{'zoning-management-ind-cluster-accOfIndCltLandArea-invalid' |
+                                    {{'zoning-management-lpg-land-area-pipeline-feed-station-invalid' |
                                     translate}}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Diện tích tối đa sau mở rộng -->
+                        <!-- Nhu cầu vốn cho trạm cấp bằng đường ống -->
                         <div class="row">
-                            <label for="maxAreaAftExp"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-maximum-area-after-expansion'
+                            <label for="capitalFeedStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-pipeline-feed-station'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="maxAreaAftExp"
-                                            formControlName="maxAreaAftExp"
-                                            placeholder="{{'zoning-management-ind-cluster-maximum-area-after-expansion' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="maxAreaAftExp.value && maxAreaAftExp.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-maxAreaAftExp-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--  TỈ lệ lắp đầy -->
-                        <div class="row">
-                            <label for="fillRate"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-fill-rate'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="fillRate"
-                                            formControlName="fillRate"
-                                            placeholder="{{'zoning-management-ind-cluster-fill-rate' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(%)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="fillRate.value && fillRate.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-fillRate-invalid' |
-                                    translate}}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Chi phí giải phóng mặt bằng -->
-                        <div class="row">
-                            <label for="siteCpstCost"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-site-compensation-cost'
-                                | translate}}:</label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="siteCpstCost"
-                                            formControlName="siteCpstCost"
-                                            placeholder="{{'zoning-management-ind-cluster-site-compensation-cost' | translate}}">
+                                        <input type="text" class="form-control form-control-lg" id="capitalFeedStation"
+                                            formControlName="capitalFeedStation"
+                                            placeholder="{{'zoning-management-lpg-capital-pipeline-feed-station' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
                                         <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="siteCpstCost.value && siteCpstCost.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-siteCpstCost-invalid' |
+                                <div *ngIf="capitalFeedStation.value && capitalFeedStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-capital-pipeline-feed-station-invalid' |
                                     translate}}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Chi phí đầu tư hạ tầng -->
+                        <!-- Số trạm cấp bằng đường ống dự kiến -->
                         <div class="row">
-                            <label for="infIvmCost"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-infrastructure-investment-costs'
+                            <label for="planningFeedStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-planning-pipeline-feed-station'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="infIvmCost"
-                                            formControlName="infIvmCost"
-                                            placeholder="{{'zoning-management-ind-cluster-infrastructure-investment-costs' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(Tỷ đồng)</span>
-                                    </div>
-                                </div>
-                                <div *ngIf="infIvmCost.value && infIvmCost.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-infIvmCost-invalid' |
+
+                                <input type="text" class="form-control form-control-lg" id="planningFeedStation"
+                                    formControlName="planningFeedStation"
+                                    placeholder="{{'zoning-management-lpg-num-planning-pipeline-feed-station' | translate}}">
+
+                                <div *ngIf="planningFeedStation.value && planningFeedStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-planning-pipeline-feed-station-invalid' |
                                     translate}}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Chi phí đầu tư hạ tầng ngoài CNN -->
+                        <!-- Số trạm nạp ô tô -->
                         <div class="row">
-                            <label for="infIvmCostOutSide"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster'
+                            <label for="numOfCarStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-car-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numOfCarStation"
+                                        formControlName="numOfCarStation"
+                                        placeholder="{{'zoning-management-lpg-num-car-station' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openLPGDetail('CCN_MOI')"
+                                            [hidden]="isDisabledButton">
+                                            <i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numOfCarStation.value && numOfCarStation.invalid" class="error-status">
+                                    {{'zoning-management-lpg-num-car-station-invalid' |
+                                    translate}}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Tổng dung tích chứa trạm nạp ô tô -->
+                        <div class="row">
+                            <label for="totalCapacityCarStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-total-capacity-car-station'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="infIvmCostOutSide"
-                                            formControlName="infIvmCostOutSide"
-                                            placeholder="{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster' | translate}}">
+                                        <input type="text" class="form-control form-control-lg"
+                                            id="totalCapacityCarStation" formControlName="totalCapacityCarStation"
+                                            placeholder="{{'zoning-management-lpg-total-capacity-car-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>3</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="totalCapacityCarStation.value && totalCapacityCarStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-total-capacity-car-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu diện tích đất cho trạm nạp ô tô -->
+                        <div class="row">
+                            <label for="landAreaCarStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-land-area-car-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="landAreaCarStation"
+                                            formControlName="landAreaCarStation"
+                                            placeholder="{{'zoning-management-lpg-land-area-car-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>2</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="landAreaCarStation.value && landAreaCarStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-land-area-car-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu vốn cho trạm nạp ô tô -->
+                        <div class="row">
+                            <label for="capitalCarStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-car-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="capitalCarStation"
+                                            formControlName="capitalCarStation"
+                                            placeholder="{{'zoning-management-lpg-capital-car-station' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
                                         <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="infIvmCostOutSide.value && infIvmCostOutSide.invalid" class="error-status">
-                                    {{'zoning-management-ind-cluster-infIvmCostOutSide-invalid' |
+                                <div *ngIf="capitalCarStation.value && capitalCarStation.invalid" class="error-status">
+                                    {{'zoning-management-lpg-capital-car-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số trạm nạp ô tô dự kiến -->
+                        <div class="row">
+                            <label for="planningCarStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-planning-car-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+
+                                <input type="text" class="form-control form-control-lg" id="planningCarStation"
+                                    formControlName="planningCarStation"
+                                    placeholder="{{'zoning-management-lpg-num-planning-car-station' | translate}}">
+
+                                <div *ngIf="planningCarStation.value && planningCarStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-planning-car-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số cửa hàng bán lẻ -->
+                        <div class="row">
+                            <label for="gasStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-gas-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+
+                                <input type="text" class="form-control form-control-lg" id="gasStation"
+                                    formControlName="gasStation"
+                                    placeholder="{{'zoning-management-lpg-num-gas-station' | translate}}">
+
+                                <div *ngIf="gasStation.value && gasStation.invalid" class="error-status">
+                                    {{'zoning-management-lpg-gas-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu diện tích đất cho cửa hàng bán lẻ -->
+                        <div class="row">
+                            <label for="landAreaGasStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-land-area-gas-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="landAreaGasStation"
+                                            formControlName="landAreaGasStation"
+                                            placeholder="{{'zoning-management-lpg-land-area-gas-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(m<sup>2</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="landAreaGasStation.value && landAreaGasStation.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-lpg-land-area-gas-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu vốn cho cửa hàng bán lẻ -->
+                        <div class="row">
+                            <label for="capitalGasStation"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-gas-station'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="capitalGasStation"
+                                            formControlName="capitalGasStation"
+                                            placeholder="{{'zoning-management-lpg-capital-gas-station' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(Tỷ đồng)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="capitalGasStation.value && capitalGasStation.invalid" class="error-status">
+                                    {{'zoning-management-lpg-capital-gas-station-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bán kinh phục vụ -->
+                        <div class="row">
+                            <label for="radius"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-radius-service'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="radius"
+                                            formControlName="radius"
+                                            placeholder="{{'zoning-management-lpg-radius-service' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(km)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="radius.value && radius.invalid" class="error-status">
+                                    {{'zoning-management-lpg-capital-radius-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số dân phục vụ -->
+                        <div class="row">
+                            <label for="people"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-people-service'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="people"
+                                    formControlName="people"
+                                    placeholder="{{'zoning-management-lpg-num-people-service' | translate}}">
+                                <div *ngIf="people.value && people.invalid" class="error-status">
+                                    {{'zoning-management-lpg-people-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mật độ cửa hàng -->
+                        <div class="row">
+                            <label for="density"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-density-gas-shop'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="density"
+                                    formControlName="density"
+                                    placeholder="{{'zoning-management-lpg-density-gas-shop' | translate}}">
+                                <div *ngIf="density.value && density.invalid" class="error-status">
+                                    {{'zoning-management-lpg-capital-density-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số cửa hàng bị loại bỏ -->
+                        <div class="row">
+                            <label for="destroyedShop"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-gas-shop-destroy'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="destroyedShop"
+                                    formControlName="destroyedShop"
+                                    placeholder="{{'zoning-management-lpg-num-gas-shop-destroy' | translate}}">
+                                <div *ngIf="destroyedShop.value && destroyedShop.invalid" class="error-status">
+                                    {{'zoning-management-lpg-destroy-shop-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số cửa hàng dự kiến -->
+                        <div class="row">
+                            <label for="planShop"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-planning-gas-shop'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="planShop"
+                                    formControlName="planShop"
+                                    placeholder="{{'zoning-management-lpg-num-planning-gas-shop' | translate}}">
+                                <div *ngIf="planShop.value && planShop.invalid" class="error-status">
+                                    {{'zoning-management-lpg-plan-shop-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- khoảng cách an toàn -->
+                        <div class="row">
+                            <label for="distance"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-safe-distance'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="distance"
+                                    formControlName="distance"
+                                    placeholder="{{'zoning-management-lpg-safe-distance' | translate}}">
+                                <div *ngIf="distance.value && distance.invalid" class="error-status">
+                                    {{'zoning-management-lpg-safe-distance-invalid' |
                                     translate}}
                                 </div>
                             </div>
@@ -399,7 +788,7 @@
                         <div class="row">
                             <label for="isActive"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-isActive'
-                                | translate}}: <span style="color:red;">*</span></label>
+                                | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <input type="checkbox" class="form-check-input my-auto" id="isActive"
                                     formControlName="isActive">

@@ -100,8 +100,8 @@ export class LpgComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.title = "zoning-management-lpg-confirmdelete_title";
+        this.subTitle = "zoning-management-lpg-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
