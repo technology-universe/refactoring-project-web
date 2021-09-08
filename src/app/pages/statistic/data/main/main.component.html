@@ -7,25 +7,23 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" |
-                        translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" | translate}}</a></li>
                 <li class="breadcrumb-item active">{{'sidebar-menu-statistic_data' | translate}}</li>
             </ol>
         </nav>
     </div>
     <div class="row">
         <div class="col-xl-3 col-lg-3 col-md-4 col-xs-6 col-12 stretch-card pl-2">
-            <perfect-scrollbar style="max-height: calc(100vh - 90px);" [config]="scrollbarConfig">
-                <div class="card full-height">
+            <div class="card full-height">
+                <perfect-scrollbar style="max-height: calc(100vh - 150px);" [config]="scrollbarConfig">
                     <div class="card-body">
                         <h4>{{"statistic-infor" | translate }}</h4>
-                        <div class="line mt-3 mb-4"></div>
-                        <div class="ml-2" style="margin-bottom: 0.5rem !important;">
+                        <div class="line mt-3"></div>
+                        <div class="ml-2 mt-3">
                             <h5>{{"statistic-data" | translate }}</h5>
-                            <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="layer" 
-                                [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
+                            <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="layer" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
                         </div>
-                        <div class="ml-2" style="margin-bottom: 0.5rem !important;">
+                        <div class="ml-2 mt-3">
                             <h5>{{"statistic-criterion" | translate }}</h5>
                             <select class="form-control custom-select mb-0"
                                 [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionId">
@@ -34,14 +32,12 @@
                             </select>
                         </div>
                         <!-- Range -->
-                        <div class="ml-2" style="margin-bottom: 0.5rem !important;">
+                        <div class="ml-2 mt-3">
                             <h5>{{"statistic-range" | translate }}</h5>
                             <!-- Range By Time -->
                             <div class="pl-2" style="margin-bottom: 0.5rem !important;" >
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
-                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)"
-                                [(ngModel)]="statisticByTimeId" >
-                                    
+                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)" [(ngModel)]="statisticByTimeId">
                                     <option class="title" value= "null">{{'statistic-range_by_time-selectbox_title'| translate}}</option>
                                     <option value="Date2Date">{{'statistic-range_by_time-d2d' | translate}}</option>
                                     <option value="Month">{{'statistic-range_by_time-month' | translate}}</option>
@@ -145,21 +141,19 @@
                             <div class="pl-2" style="margin-bottom: 0.63rem !important;" >
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
                                 <select style="margin-bottom: 0.63rem;" class="form-control custom-select" (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict">
-                                    <option class="title" value=null>{{'statistic-range_by_zone-district' | translate}}
-                                    </option>
+                                    <option class="title" value=null>{{'statistic-range_by_zone-district' | translate}}</option>
                                     <option value="all">{{'statistic-range-all' | translate}}</option>
                                     <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
                                     </option>
                                 </select>
-                                <select class="custom-select form-control mb-0"
-                                    [attr.disabled]="selectionDistrict ? null : true" (change)="onChangeWard($event)" [(ngModel)]="selectionWard">
-                                    <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}
-                                    </option>
+                                <select class="custom-select form-control mb-0" [attr.disabled]="(!selectionDistrict || selectionDistrict == 'all') ? true : null" (change)="onChangeWard($event)" [(ngModel)]="selectionWard">
+                                    <!-- <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}</option> -->
+                                    <option value="all">{{'statistic-range_by_zone-ward-all' | translate}}</option>
                                     <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="header-stats p-0">
+                        <!-- <div class="p-0 mt-3">
                             <button class="btn btn-primary float-right m-0" (click)="statistic()"
                                 [disabled]="isDisabledStatisticBtn()">
                                 <i class="mdi mdi-chart-arc"></i> {{"statistic-btn-title" | translate }}
@@ -167,18 +161,23 @@
                             <button class="btn btn-success float-right mr-2" (click)="resetStatistic()">
                                 <i class="mdi mdi-refresh"></i> {{"statistic-reset" | translate }}
                             </button>
-                        </div>
-
+                        </div> -->
                     </div>
+                </perfect-scrollbar>
+                <div class="card-footer btn-footer">
+                    <button class="btn btn-success mr-2" (click)="resetStatistic()">
+                        <i class="mdi mdi-refresh"></i> {{"statistic-reset" | translate }}
+                    </button>
+                    <button class="btn btn-primary m-0" (click)="statistic()" [disabled]="isDisabledStatisticBtn()">
+                        <i class="mdi mdi-chart-arc"></i> {{"statistic-btn-title" | translate }}
+                    </button>
                 </div>
-            </perfect-scrollbar>
+            </div>     
         </div>
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
             <div class="header-stats">
-                <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i
-                        class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
-                <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i
-                        class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
+                <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
+                <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
             </div>
             <div class="card report-detail">
                 <div class="card-body">

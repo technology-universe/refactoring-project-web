@@ -297,34 +297,34 @@ export class PopupDataComponent implements OnInit {
   }
 
   downloadExcel(){
-    try {
-      this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
-        let fileName = "downloadfile.xlsx"
-            var newBlob = new Blob([rs], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
+    // try {
+    //   this.mapService.downloadFeatureFromLayer(this._layerCode, this._layerSubCode, "").subscribe(rs => {
+    //     let fileName = "downloadfile.xlsx"
+    //         var newBlob = new Blob([rs], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
             
-            if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-                window.navigator.msSaveOrOpenBlob(newBlob, fileName);
-                return;
-            }
+    //         if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+    //             window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+    //             return;
+    //         }
             
-            const data = window.URL.createObjectURL(newBlob);
+    //         const data = window.URL.createObjectURL(newBlob);
             
-            var link = document.createElement('a');
-            link.href = data;
-            link.download = fileName;
+    //         var link = document.createElement('a');
+    //         link.href = data;
+    //         link.download = fileName;
 
-            link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+    //         link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
             
-            setTimeout(function () {
-                window.URL.revokeObjectURL(data);
-                link.remove();
-            }, 100);
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }  
+    //         setTimeout(function () {
+    //             window.URL.revokeObjectURL(data);
+    //             link.remove();
+    //         }, 100);
+    //   }, error => {
+    //     this.toast.error(error.statusText);
+    //   })
+    // } catch (error) {
+    //   this.toast.error(error.statusText);
+    // }  
   }
 
   toggleBasicInfor(){

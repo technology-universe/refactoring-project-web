@@ -26,7 +26,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbModule,
     FormsModule,
     ReactiveFormsModule,
-    PerfectScrollbarModule
+    PerfectScrollbarModule,
+    
   ],
   exports: [
     CommonModule,

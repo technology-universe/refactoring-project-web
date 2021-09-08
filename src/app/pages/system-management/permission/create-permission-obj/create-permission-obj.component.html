@@ -63,7 +63,7 @@
             <div class="row mb-1 pt-0 pb-0">
                 <label for="funcModuleCode" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'permission-perm_obj_funcmodulecode' | translate}}</label>
                 <div class="col-lg-8 col-md-7">
-                    <select formControlName="funcModuleCode" class="form-control form-control-lg custom-select" name="funcModuleCode">
+                    <select formControlName="funcModuleCode" class="form-control form-control-lg custom-select edit-form" name="funcModuleCode">
                         <option value="">{{'permission-perm_obj_select-funcmodulecode' | translate}}</option>  
                         <option *ngFor="let fnModule of listFuncModules" [value]="fnModule.code">
                             {{fnModule.name}}

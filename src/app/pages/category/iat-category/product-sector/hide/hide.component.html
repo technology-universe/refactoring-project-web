@@ -1,0 +1,47 @@
+<div class="card-header">
+    <div class="row">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <h4 class="title font-weight-bold pt-2 pl-2">
+            <span>{{'category-product-sector-hide-title' | translate}}</span>
+        </h4>
+    </div>
+</div>
+<div class="col-12">
+    <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true"
+        columnResizeMode="expand" styleClass="p-treetable-sm"
+        selectionMode="checkbox" [(selection)]="selectedNodes">
+        
+        <ng-template pTemplate="caption">
+            <div class="p-d-flex">
+                <p-treeTableHeaderCheckbox></p-treeTableHeaderCheckbox>
+                <span class="p-ml-2">{{'global_toogle-select-all' | translate}}</span>
+
+                <button class="group-right-items btnHeader btn btn-primary" (click)="hide()">{{'global_submit' | translate}}</button>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>#</th>
+                <th style="width: 100px;">{{'category-product-sector-code' | translate}}</th>
+                <th>{{'category-product-sector-name' | translate}}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+            <tr>
+                <td>
+                    <p-treeTableCheckbox [value]="rowNode"></p-treeTableCheckbox>
+                </td>
+                <td style="white-space: nowrap;">
+                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                    {{rowData.code}}
+                </td>
+                <td>{{rowData.name}}</td>
+
+            </tr>
+        </ng-template>
+    </p-treeTable>
+
+</div>

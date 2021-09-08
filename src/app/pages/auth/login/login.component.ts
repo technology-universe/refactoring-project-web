@@ -40,6 +40,7 @@ export class LoginComponent implements OnInit {
       'Password': new FormControl('', [Validators.required])
     });
     this.checkDeviceId();
+    this.checkLoginUser();
   }
 
   get Username() {
@@ -92,8 +93,10 @@ export class LoginComponent implements OnInit {
         if (result.code === 0 && result.data) {
           let data = result.data as LoginSuccessDataModel;
           let userId = data.user.id;
+          let loginSession = new Date().getTime();
           CacheAll.setCookie(CacheConst.USER_ID, userId, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_IMAGE, data.user.avatarUrl, TTL.TOKEN);
+          CacheAll.setCookie(CacheConst.USER_SESSION, loginSession+"", TTL.SESSION);
           CacheAll.setCookie(CacheConst.USER_TOKEN, data.accessToken, TTL.TOKEN);
           CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
           //notify and redirect
@@ -125,5 +128,10 @@ export class LoginComponent implements OnInit {
   checkValidRedirectUrl(url: string) :boolean {
     if (!url || url === "/" || url.includes("auth")) return false;
     else return true;
+  }
+
+  checkLoginUser(){
+    this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+    if (this.token) this.routerService.navigate(['data-management'], {});
   }
 }

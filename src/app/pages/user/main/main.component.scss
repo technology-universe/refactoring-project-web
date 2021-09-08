@@ -48,12 +48,12 @@
 
 .image-container {
     position: relative;
-    width: 50%;
+    // width: 50%;
     .image {
         opacity: 1;
         display: block;
-        width: 100%;
-        height: auto;
+        width: 250px;
+        height: 250px;
         transition: .5s ease;
         backface-visibility: hidden;
     }
@@ -92,6 +92,13 @@
         width: 100%;
       }
 }  
+
+.user-default-avt {
+    height: 250px;
+    width: 250px;
+    font-size: 5rem;
+    font-weight: 600;
+}
 
   
 

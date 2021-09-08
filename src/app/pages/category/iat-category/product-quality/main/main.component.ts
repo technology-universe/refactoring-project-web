@@ -38,7 +38,7 @@ export class MainComponent implements OnInit {
 
   searchData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      this.productQualityService.search(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.productQualityService.getListShow(this.productQualityService.userId, sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allProductQuality = result.data;
@@ -92,6 +92,10 @@ export class MainComponent implements OnInit {
   }
 
   this.deleteModal.close()
+  }
+
+  hide() {
+    this.routerService.navigate(['category/industry-and-trade/19/hide'], { queryParams: {} });
   }
 
 }

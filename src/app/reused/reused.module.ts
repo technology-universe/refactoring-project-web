@@ -16,6 +16,7 @@ import { SelectboxWSearchComponent } from './selectbox-w-search/selectbox-w-sear
 import { SelecboxSingleChoiceComponent } from './popup-editor/selecbox-single-choice/selecbox-single-choice.component';
 import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
 import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
+import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-modal.component';
 import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
 
 @NgModule({
@@ -34,6 +35,7 @@ import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
     SelecboxSingleChoiceComponent, 
     SelecboxMultiChoiceComponent, 
     RoleInfoModalComponent,
+    ConfirmSyncModalComponent,
     SpinnerComponent
   ],
   imports: [
@@ -52,7 +54,9 @@ import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
     PopupDataComponent,
     PopupEditorComponent,
     RoleInfoModalComponent,
+    ConfirmSyncModalComponent,
     SpinnerComponent
+
   ]
 })
 export class ReusedModule { }

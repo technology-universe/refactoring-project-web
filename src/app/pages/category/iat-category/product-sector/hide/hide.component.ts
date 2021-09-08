@@ -1,0 +1,164 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Router } from '@angular/router';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { TreeNode } from 'primeng/api';
+import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+import { TreeService } from '../../../shared/utils/tree.service';
+import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
+import { HideCategoryModel } from '@app/pages/category/shared/models/hide-show-model';
+import { ProductSectorService } from '@app/pages/category/shared/services/product-sector.service';
+import { ProductSectorModel } from '@app/pages/category/shared/models/product-sector.model';
+
+@Component({
+    selector: 'app-hide',
+    templateUrl: './hide.component.html',
+    styleUrls: ['./hide.component.scss']
+})
+export class HideComponent implements OnInit {
+
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    //delete modal
+    @ViewChild(ConfirmModalComponent) deleteModal;
+    title: string;
+    subTitle: string;
+    modalType: string;
+    // List Products
+    products: ProductSectorModel[] = []
+    // node selected
+    selectedNodes: any = []
+    //
+    objClass: string = 'ProductSector'
+    listHide = []
+
+    constructor(public productSectorService: ProductSectorService, public toast: ToastrService,
+        private routerService: Router, public translate: TranslateService,
+        private treeService: TreeService,
+        private hideCateSvc: HideCategoryService) { }
+
+    ngOnInit(): void {
+        this.treeNodes = []
+        this.loadTreeTable();
+        this.listHide = []
+
+    }
+
+    // json => tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: jsonNode.childCount,
+            data: {
+                id: jsonNode.id,
+                code: jsonNode.code,
+                name: jsonNode.name,
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show
+            },
+            children: []
+        }
+        return newNode;
+    }
+
+    // tạo TreeTable (PrimeNG)
+    loadTreeTable() {
+        this.loading = true;
+        this.products = []
+        try {
+            this.productSectorService.get_list('code', 'asc', '').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.products = result.data;
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < this.products.length; i++) {
+                        const ecomValue = this.products[i];
+                        let treeNode = this.json2TreeNode(ecomValue);
+                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
+                    }
+
+                    this.treeService.buildTree();
+                    this.treeNodes = this.treeService.treeNodes;
+
+                    this.loadCheckbox()
+                    this.treeService.nodeArray = []
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+        this.loading = false;
+    }
+
+    loadCheckbox() {
+        this.productSectorService.getListHide(this.hideCateSvc.userId, 'code', 'asc', '').subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                let listTree = result.data
+
+                this.selectedNodes = []
+
+                for (let i = 0; i < listTree.length; i++) {
+                    const ecomValue = listTree[i];
+                    let treeNode = this.json2TreeNode(ecomValue);
+                    let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
+                    this.selectedNodes.push(treeNodeItem.treeNode)
+                }
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+
+    back() {
+        this.routerService.navigate(['category/industry-and-trade/2'], { queryParams: {} });
+    }
+
+    // Button "Ẩn"
+    hide() {
+        this.listHide = []
+        // chọn checkbox
+        if (this.selectedNodes.length > 0) {
+            this.selectedNodes.forEach(node => {
+                let reqObjectData = {
+                    userId: this.hideCateSvc.userId,
+                    objectId: node.data.id,
+                    objClass: this.objClass
+                }
+                this.listHide.push(reqObjectData)
+            })
+        }
+        else { }
+
+        // 1. Xóa
+        this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                // tạo mới
+                this.hideCateSvc.create(this.listHide).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("hide-success"));
+                    }
+                    else {
+                        this.toast.error(result.message);
+                    }
+                    this.routerService.navigate(['category/industry-and-trade/2'], { queryParams: {} });
+                })
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
+
+}

@@ -28,15 +28,15 @@ export class UpdateInforComponent implements OnInit {
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
       this.actionFormGroup = new FormGroup({
-        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TrimValidator, Validator.TextValidator]),
-        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TrimValidator, Validator.TextValidator]),
+        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
         email: new FormControl('', [Validators.required, Validator.EmailValidator]),
-        phone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
-        secondPhone: new FormControl('', [Validators.required, Validator.PhoneValidator]),
-        avatarUrl: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.AvatarUrlValidator]),
-        address: new FormControl('', [Validators.required, Validators.maxLength(500), Validator.TrimValidator, Validator.TextValidator]),
-        birthday: new FormControl('', [Validators.required]),
-        gender: new FormControl('', [Validators.required]),
+        phone: new FormControl('', [Validator.PhoneValidator]),
+        secondPhone: new FormControl('', [Validator.PhoneValidator]),
+        avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.AvatarUrlValidator]),
+        address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
+        birthday: new FormControl('', []),
+        gender: new FormControl('', []),
       });
     }
 
@@ -107,6 +107,10 @@ export class UpdateInforComponent implements OnInit {
   submit(){
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
+    data = this.checkAndReplaceNull(data);
+    data.firstName = data.firstName.trim();
+    data.lastName = data.lastName.trim();
+    data.address = data.address.trim();
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -135,5 +139,22 @@ export class UpdateInforComponent implements OnInit {
       this.actionFormGroup.controls.avatarUrl.setValue($event);
     }
     this.changeAvtModal.close();
+  }
+
+  disabledEditButton(){
+    if (this.firstName.valid && this.lastName.valid && this.email.valid 
+        && (!this.phone.value || (this.phone.value && this.phone.valid))
+        && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
+        && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
+        && (!this.address.value || (this.address.value && this.address.valid))
+      ) return false;
+    else return true;
+  }
+
+  checkAndReplaceNull(data: UpdateUserModel){
+    for (const [key, value] of Object.entries(data)) { 
+      if (value == "") data[key] = null 
+    }
+    return data;
   }
 }

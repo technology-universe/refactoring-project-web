@@ -9,6 +9,7 @@ import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspGender } from '../../shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
+import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 
 @Component({
     selector: 'app-gender',
@@ -32,11 +33,10 @@ export class GenderComponent implements OnInit {
     //
     title: string;
     subTitle: string;
-    modalType: string;
 
     lgspList: LgspGender[] = []
 
-    @ViewChild(ConfirmModalComponent) notifyModal;
+    @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private genderService: GenderService, 
             public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
@@ -160,9 +160,12 @@ export class GenderComponent implements OnInit {
 
     notify() {
         let exist = 0
+        this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
             if (this.allGenders.length == 0) {
                 this.createCount++
+                // show list in modal
+                this.notifyModal.listItem = this.lgspList
             }
             else {
                 for (let gender of this.allGenders) {
@@ -170,6 +173,8 @@ export class GenderComponent implements OnInit {
                         exist = 1;
                         if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
                             this.updateCount++
+                            // show list in modal (update)
+                            this.notifyModal.listItem.push(lgsp)
                         }
                         break
                     }
@@ -180,6 +185,8 @@ export class GenderComponent implements OnInit {
 
                 if (exist == 0) {
                     this.createCount++
+                    // show list in modal (create)
+                    this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
@@ -189,12 +196,12 @@ export class GenderComponent implements OnInit {
         this.notify()
         this.title = "warning-conflict-data";
         this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
-        this.modalType = "normal";
-        this.notifyModal.open();
 
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+
+        this.notifyModal.open();
     }
 }

@@ -33,8 +33,8 @@ export class UpdateNameComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
+      name: new FormControl('', [Validators.required, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
       seqNum: new FormControl('', [Validators.required])
     })
   }
@@ -56,6 +56,8 @@ export class UpdateNameComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     let data = form as UpdateFieldNameModel;
+    data.name = data.name.trim();
+    data.nameEn = data.nameEn.trim();
     this.submit(this.id, data);
   }
 

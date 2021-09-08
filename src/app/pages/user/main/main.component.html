@@ -15,9 +15,10 @@
           <div class="card">
             <div class="card-body">
               <div class="d-flex flex-column align-items-center text-center">
-                <div class="image-container">
+                <div class="image-container text-center">
                     <div class="overlay"></div>
-                    <img src="{{imgUrl}}" alt="" class="rounded-circle image" width="150">
+                    <img *ngIf="imgUrl" src="{{imgUrl}}" alt="" class="rounded-circle image" width="150" height="150">
+                    <span *ngIf="!imgUrl" class="avatar-title user-default-avt bg-primary">{{userDetail.firstName.charAt(0)}}{{userDetail.lastName.charAt(0)}}</span>
                     <div class="middle">
                       <button class="btn btn-icon text-white" title="{{'user-change_avatar' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-pencil mdi-24px"></i></button>
                     </div>
@@ -49,6 +50,12 @@
                             <span>{{'auth_user-detail' | translate}}</span>
                         </div> 
                         <div *ngIf="userDetail" class="pr-5 pl-5">
+                            <div class="row mb-3">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-username' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span class="font-weight-bold">{{userDetail.username}}</span>
+                                </div>
+                            </div> 
                             <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-fullname' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
