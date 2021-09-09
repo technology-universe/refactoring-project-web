@@ -108,7 +108,6 @@ export class UserPermissionComponent implements OnInit {
   onSearch($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    console.log(this.searchKey)
     this.loadData(this.groupPermissionId, this.searchKey);
   }
 

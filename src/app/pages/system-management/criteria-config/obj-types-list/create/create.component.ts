@@ -174,4 +174,8 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  forceUppercaseConditionally(formControlName, event) {
+    this.actionFormGroup.get(formControlName).setValue(event.target.value.toUpperCase()); 
+  }
 }
