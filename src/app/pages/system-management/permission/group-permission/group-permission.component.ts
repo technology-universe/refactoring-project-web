@@ -18,6 +18,7 @@ import { Basic } from '@core/lib/basic';
 })
 export class GroupPermissionComponent implements OnInit {
   @Output() onSelectGroupPermission = new EventEmitter<object>();
+  @Output() onDeleteGroupPermission = new EventEmitter<object>();
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
@@ -196,6 +197,7 @@ export class GroupPermissionComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-group_perm_delete_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+          if (this.selectedGroupPermissionId === id) this.onDeleteGroupPermission.emit();
         } else {
           this.toast.error(result.message);
         }

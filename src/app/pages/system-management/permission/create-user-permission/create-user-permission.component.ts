@@ -27,7 +27,7 @@ export class CreateUserPermissionComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  UP_page: number = 1;
+  page: number = 1;
   pageSize: number = 5;
   searchKey: string = "";
 
@@ -66,6 +66,7 @@ export class CreateUserPermissionComponent implements OnInit {
     });
     this.groupPermissionId = groupPermissionId;
     this.selectionUsers = [];
+    this.searchKey = "";
     this.loadData(this.searchKey, this.groupPermissionId);
   }
 
@@ -139,6 +140,7 @@ export class CreateUserPermissionComponent implements OnInit {
   }
 
   search($event){
+    this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey, this.groupPermissionId);
   }
