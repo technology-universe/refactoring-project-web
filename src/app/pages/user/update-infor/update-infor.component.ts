@@ -12,6 +12,7 @@ import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
 import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-update-infor',
@@ -28,13 +29,13 @@ export class UpdateInforComponent implements OnInit {
   constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
       this.actionFormGroup = new FormGroup({
-        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TrimValidator, Validator.TextValidator]),
-        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TrimValidator, Validator.TextValidator]),
+        firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+        lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
         email: new FormControl('', [Validators.required, Validator.EmailValidator]),
         phone: new FormControl('', [Validator.PhoneValidator]),
         secondPhone: new FormControl('', [Validator.PhoneValidator]),
         avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.AvatarUrlValidator]),
-        address: new FormControl('', [Validators.maxLength(500), Validator.TrimValidator, Validator.TextValidator]),
+        address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
         birthday: new FormControl('', []),
         gender: new FormControl('', []),
       });
@@ -108,6 +109,9 @@ export class UpdateInforComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
     data = this.checkAndReplaceNull(data);
+    data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
+    data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
+    data.address = Basic.trimAndRemoveDoubleSpace(data.address);
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;

@@ -235,8 +235,9 @@ export class Validator{
   }
 
   public static AvatarUrlValidator: ValidatorFn = (control: AbstractControl) => {
-    let type = control.value;
-    if (!type) return null
+    let type = control.value as string;
+    if (!type) return null;
+    type = type.toLowerCase();
     let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif|svg)$/);
     let valid =  pattern.test(type);
     if (!valid) {

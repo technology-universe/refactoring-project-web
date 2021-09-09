@@ -5,6 +5,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 
+import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';
 import { TimeModel } from '../../../shared/models/time.model';
@@ -28,10 +32,14 @@ export class Report1Component implements OnInit {
   currentValueModel: ValueTargetListTargetModel[];
   month: number;
   year: number;
-  
+
   data: any[] = [];
 
   module: string;
+
+  loading: boolean;
+  treeNodes: TreeNode[] = [];
+  treeService: TreeService;
 
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
@@ -95,7 +103,7 @@ export class Report1Component implements OnInit {
             }
             this.times.push(result.data[i]);
           }
-          
+
           this.loadData_report();
         } else {
           this.toast.error(result.message);
@@ -126,9 +134,53 @@ export class Report1Component implements OnInit {
           this.toast.error(result.message);
         }
       }
+
+      this.buildTree();
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  buildTree() {
+    this.treeService = new TreeService();
+    this.treeService.expandAll = true;
+
+    for (let i = 0; i < this.currentValueModel.length; ++i) {
+      const x = this.currentValueModel[i];
+      let treeNode = this.json2TreeNode(x);
+      
+      for (let t = 0; t < this.times.length; ++t) {
+        treeNode.data[this.times[t].id] = this.data[t][i].value;
+      }
+
+      let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+      this.treeService.nodeArray.push(treeNodeItem);
+    }
+
+    this.treeService.buildTree();
+
+    this.treeNodes = this.treeService.treeNodes;
+  }
+
+  json2TreeNode(jsonNode: any): TreeNode {
+    let newNode: TreeNode = {
+      key: jsonNode.id,
+      label: jsonNode.name,
+
+      leaf: jsonNode.childCount == 0,
+      data: {
+        id: jsonNode.id,
+        name: jsonNode.name,
+        description: jsonNode.description,
+
+        value: jsonNode.value,
+
+        compare1: jsonNode.compare1,
+        compare2: jsonNode.compare2,
+        compare3: jsonNode.compare3,
+      }
+    }
+    return newNode;
   }
 
   exportExcel() {
@@ -156,6 +208,5 @@ export class Report1Component implements OnInit {
   back() {
     this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
   }
-
 
 }

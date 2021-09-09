@@ -10,6 +10,7 @@ import { UsersModel, CreateUserModel, UpdateUserModel } from '../../shared/model
 import { RoleModel } from "@shared/models/auth.model";
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-create',
@@ -53,13 +54,13 @@ export class CreateComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       username: new FormControl('', [Validators.required, Validator.Username]),
       password: new FormControl('', [Validators.required, Validator.Password]),
-      firstName: new FormControl('', [Validators.required, Validator.TrimValidator, Validators.maxLength(50), Validator.TextValidator]),
-      lastName: new FormControl('', [Validators.required, Validator.TrimValidator, Validators.maxLength(50), Validator.TextValidator]),
+      firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
+      lastName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
       email: new FormControl('', [Validators.required, Validator.EmailValidator]),
       phone: new FormControl('', [Validator.PhoneValidator]),
       secondPhone: new FormControl('', [Validator.PhoneValidator]),
       avatarUrl: new FormControl('', [Validators.maxLength(500), Validator.AvatarUrlValidator]),
-      address: new FormControl('', [Validators.maxLength(500), Validator.TrimValidator, Validator.TextValidator]),
+      address: new FormControl('', [Validators.maxLength(500), Validator.TextValidator]),
       birthday: new FormControl('', []),
       gender: new FormControl('', []),
       role: new FormControl('', [Validators.required]),
@@ -190,11 +191,11 @@ export class CreateComponent implements OnInit {
       data = {
         username: form.username,
         password: form.password,
-        firstName: form.firstName,
-        lastName: form.lastName,
+        firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
+        lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
         email: form.email,
         birthday: form.birthday ? form.birthday : null,
-        address: form.address ? form.address : null,
+        address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,
@@ -213,11 +214,11 @@ export class CreateComponent implements OnInit {
     } else {
       let data: UpdateUserModel;
       data = {
-        firstName: form.firstName,
-        lastName: form.lastName,
+        firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
+        lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
         email: form.email,
         birthday: form.birthday ? form.birthday : null,
-        address: form.address ? form.address : null,
+        address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
         phone: form.phone ? form.phone : null,
         secondPhone: form.secondPhone ? form.secondPhone : null,

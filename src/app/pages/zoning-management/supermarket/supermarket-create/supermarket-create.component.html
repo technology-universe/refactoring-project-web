@@ -1,0 +1,268 @@
+<div class="card stretch-card supermarket-create" [hidden]="isHidden">
+    <supermarket-detail [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
+        (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()">
+    </supermarket-detail>
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">
+                <span *ngIf="isCreatePage">{{'zoning-management-supermarket-create' | translate}}</span>
+                <span *ngIf="!isCreatePage">{{'zoning-management-supermarket-update' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <br>
+            <form *ngIf="actionFormGroupControl" class="form" [formGroup]='actionFormGroup'>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Mã thông tin CCN -->
+                        <input type="hidden" formControlName="id">
+                        <div class="row">
+                            <label for="code"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-code'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
+                                    placeholder="{{'zoning-management-supermarket-code' | translate}}">
+                                <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.code.errors.required">
+                                        {{'zoning-management-supermarket-code-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mã giai đoạn -->
+                        <div class="row">
+                            <label for="stageCode"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-stage-code'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-6 col-md-6">
+                                <select formControlName="stageCode" class="form-control custom-select edit-form"
+                                    name="stageCode">
+                                    <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
+                                    </option>
+                                    <option *ngFor="let stage of liststageCodes" [value]="stage.code">
+                                        {{stage.name}}
+                                    </option>
+                                </select>
+                                <div *ngIf="actionFormGroupControl.stageCode.invalid && (actionFormGroupControl.stageCode.dirty || actionFormGroupControl.stageCode.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.stageCode.errors.required">
+                                        {{'zoning-management-supermarket-stage-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Đính kèm -->
+                        <div class="row">
+                            <label for="attachedFile"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-attached-file'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="attachedFile"
+                                        formControlName="attachedFile"
+                                        placeholder="{{'zoning-management-supermarket-attached-file' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'upload-file-title' | translate}}">
+                                            <i class="mdi mdi-upload"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số chợ mới -->
+                        <div class="row">
+                            <label for="numEstablised"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-established'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numEstablised"
+                                        formControlName="numEstablised"
+                                        placeholder="{{'zoning-management-supermarket-num-established' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openSupermarketDetail('CCN_MOI')"
+                                            [hidden]="isDisabledButton">
+                                            <i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numEstablised.value && numEstablised.invalid" class="error-status">
+                                    {{'zoning-management-supermarket-num-established-invalid' |
+                                    translate}}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Số chợ giải tỏa -->
+                        <div class="row">
+                            <label for="numDissolution"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-dissolution'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numDissolution"
+                                        formControlName="numDissolution"
+                                        placeholder="{{'zoning-management-supermarket-num-dissolution' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openSupermarketDetail('CCN_CHINHTRANG')"
+                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="numDissolution.value && numDissolution.invalid" class="error-status">
+                                    {{'zoning-management-supermarket-num-dissolution-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Số chợ mở rộng -->
+                        <div class="row">
+                            <label for="numUpgraded"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-upgraded'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numUpgraded"
+                                        formControlName="numUpgraded"
+                                        placeholder="{{'zoning-management-supermarket-num-upgraded' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openSupermarketDetail('CCN_MORONG')"
+                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numUpgraded.value && numUpgraded.invalid" class="error-status">
+                                    {{'zoning-management-supermarket-num-upgraded-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+
+                        <!-- Số chợ đưa ra khỏi quy hoạch -->
+                        <div class="row">
+                            <label for="numCancel"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-cancel'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="numCancel"
+                                    formControlName="numCancel"
+                                    placeholder="{{'zoning-management-supermarket-num-cancel' | translate}}">
+                                <div *ngIf="numCancel.value && numCancel.invalid" class="error-status">
+                                    {{'zoning-management-supermarket-num-cancel-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <!-- Tổng chợ dự kiến -->
+                        <div class="row">
+                            <label for="totalPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-total-planning'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="totalPlanning" formControlName="totalPlanning"
+                                    placeholder="{{'zoning-management-supermarket-total-planning' | translate}}">
+                                <div *ngIf="totalPlanning.value && totalPlanning.invalid" class="error-status">
+                                    {{'zoning-management-supermarket-total-planning-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diện tích đất dự kiến -->
+                        <div class="row">
+                            <label for="requiredArea"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-required-area'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="requiredArea"
+                                            formControlName="requiredArea"
+                                            placeholder="{{'zoning-management-supermarket-required-area' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(km<sup>2</sup>)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="requiredArea.value && requiredArea.invalid"
+                                    class="error-status">
+                                    {{'zoning-management-supermarket-required-area-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vốn khái toán -->
+                        <div class="row">
+                            <label for="costPlaning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-cost-planning'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="row">
+                                    <div class="col-lg-9 col-md-9">
+                                        <input type="text" class="form-control form-control-lg" id="costPlaning"
+                                            formControlName="costPlaning"
+                                            placeholder="{{'zoning-management-supermarket-cost-planning' | translate}}">
+                                    </div>
+                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                        <span>(Tỷ đồng)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="costPlaning.value && costPlaning.invalid" class="error-status">
+                                    {{'zoning-management-supermarket-cost-planning-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Quy hoạch được áp dụng -->
+                        <div class="row">
+                            <label for="isActive"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-isActive'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="checkbox" class="form-check-input my-auto" id="isActive"
+                                    formControlName="isActive">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-right" style="padding-right: 50px">
+                        <button class="btn btn-primary p-2" (click)="submit()"><span
+                                class="mdi mdi-content-save"></span> {{'global_submit' |
+                            translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                            {{'global_cancel' | translate}}</button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

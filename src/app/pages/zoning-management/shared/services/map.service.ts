@@ -382,14 +382,14 @@ export class MapService {
     return graphic.geometry;
   }
 
-  public drawPoint(callback) {
+  public drawPoint(callback){
     if (!this._drawTool) {
       this._drawTool = new Draw({
         view: this.mapView
       });
     }
 
-    let action = this._drawTool.create("point", { mode: "click" });
+    let action = this._drawTool.create("point", {mode: "click"});
 
     action.on('cursor-update', (evt) => {
       this.createPointGraphic(evt.coordinates);
@@ -397,11 +397,13 @@ export class MapService {
 
     action.on("draw-complete", function (evt) {
       let spatialRef = this.spatialReferenceVn2000BDG();
+      
+      let lnglatArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
 
-      let latlngArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
-
-      this.transformProjectionPoint(latlngArr, SpatialReference.WGS84, spatialRef, (e) => {
-        callback(e)
+      let geometry = this.createPointGraphic(evt.coordinates);
+      
+      this.transformProjectionPoint(lnglatArr, SpatialReference.WGS84, spatialRef, (coord) => {
+        callback(coord, geometry)
       })
     }.bind(this));
   }

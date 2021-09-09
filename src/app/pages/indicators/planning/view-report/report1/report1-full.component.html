@@ -23,13 +23,14 @@
                             <div class="group-right-items row">
                                 <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
 
 
 
 
-                    <table style="width: 100%;">
+                    <table style="width: 100%; font-style: italic">
                         <tr>
                             <td style="width: 50%">Biểu số 01/SCT-BCT</td>
                             <td style="text-align:center; padding-left:13pt">Đơn vị báo cáo: Sở Công Thương Tỉnh Bình Dương</td>
@@ -52,7 +53,7 @@
                     <h3 style="text-align:center">Tháng {{this.month}} năm {{this.year}}</h3>
                     
                     <br />
-                    <h3 style="text-align:right">Đơn vị:  %</h3>
+                    <h4 style="text-align:right">Đơn vị:  %</h4>
                     <br />
 
                     <table class="MainTable" style="width:100%">
@@ -84,9 +85,9 @@
                         </tr>
                         <ng-container *ngFor="let vl of data[0]; let i = index">
                             <tr class="MainTable_Row">
-                                <td></td>
-                                <td *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>          
+                                <td>{{ i + 1 }}</td>
+                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
+                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>          
                                     <ng-container *ngFor="let vlArr of data; let j = index">
                                         <td>{{ (data[j])[i].value }}</td>
                                     </ng-container>

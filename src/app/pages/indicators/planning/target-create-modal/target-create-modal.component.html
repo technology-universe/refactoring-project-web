@@ -20,7 +20,7 @@
                         <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span class="mdi mdi-close text-primary"></span></div>
                         <div class="dropdownTree_content" [hidden]="hideTree">
 
-                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
+                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
                                 (onNodeSelect)="onNodeSelect($event)" (onNodeUnselect)="onNodeUnselect($event)">
                                 <ng-template pTemplate="header">
                                     <tr>
@@ -62,9 +62,17 @@
             </div>
 
             <div class="row">
+                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
+                <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
+                    <hr style="border-top: 1px solid #8c8b8b">
+                    <span style="position: absolute; background: #f8f8fb; padding: 10px; top: 0px; left: 40%;" class="mb-2">{{'indicator-target-targetValue' | translate}}</span>
+                </div>                
+            </div>
+
+            <div class="row">
                 <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
                 <div class="col-lg-8 col-md-7">
-                    <select class="custom-select" formControlName="unitId">
+                    <select class="custom-select" formControlName="valueUnitId" (change)="onValueUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
                     </select>
                 </div>
@@ -73,28 +81,67 @@
             <div class="row">
                 <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}</label>
                 <div class="col-lg-4 col-md-3">
-                    <input type="text" class="form-control form-control-lg" id="targetValue" formControlName="targetValue">
+                    <input type="text" class="form-control form-control-lg" id="valueTarget" formControlName="valueTarget">
                 </div>
                 <div class="col-lg-1 col-md-1"></div>
                 <div class="col-lg-3 col-md-3">
-                    <select class="custom-select" formControlName="targetValueUnitId">
-                        <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                    </select>
+                    <input type="text" class="form-control form-control-lg" [value]="valueUnitName" disabled>
                 </div>
             </div>
 
             <div class="row">
                 <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}</label>
                 <div class="col-lg-4 col-md-3">
-                    <input type="text" class="form-control form-control-lg" id="forecast" formControlName="forecast">
+                    <input type="text" class="form-control form-control-lg" id="valueForecast" formControlName="valueForecast">
                 </div>
                 <div class="col-lg-1 col-md-1"></div>
                 <div class="col-lg-3 col-md-3">
-                    <select class="custom-select" formControlName="forecastUnitId">
+                    <input type="text" class="form-control form-control-lg" [value]="valueUnitName" disabled>
+                </div>
+            </div>
+
+            <ng-container  *ngIf="report == '2'" >
+
+            <div class="row">
+                <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
+                <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
+                    <hr style="border-top: 1px solid #8c8b8b">
+                    <span style="position: absolute; background: #f8f8fb; padding: 10px; top: 0px; left: 40%;" class="mb-2">{{'indicator-target-amount' | translate}}</span>
+                </div>                
+            </div>
+
+            <div class="row">
+                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <select class="custom-select" formControlName="amountUnitId" (change)="onAmountUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
                     </select>
                 </div>
             </div>
+
+            <div class="row">
+                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}</label>
+                <div class="col-lg-4 col-md-3">
+                    <input type="text" class="form-control form-control-lg" id="amountTarget" formControlName="amountTarget">
+                </div>
+                <div class="col-lg-1 col-md-1"></div>
+                <div class="col-lg-3 col-md-3">
+                    <input type="text" class="form-control form-control-lg" [value]="amountUnitName" disabled>
+                </div>
+            </div>
+
+            <div class="row">
+                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}</label>
+                <div class="col-lg-4 col-md-3">
+                    <input type="text" class="form-control form-control-lg" id="amountForecast" formControlName="amountForecast">
+                </div>
+                <div class="col-lg-1 col-md-1"></div>
+                <div class="col-lg-3 col-md-3">
+                    <input type="text" class="form-control form-control-lg" [value]="amountUnitName" disabled>
+                </div>
+            </div>
+
+            </ng-container>
         </form>
 
 

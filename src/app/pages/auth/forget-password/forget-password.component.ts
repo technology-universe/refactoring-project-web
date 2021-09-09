@@ -23,8 +23,8 @@ export class ForgetPasswordComponent implements OnInit {
   //notify modal
   @ViewChild(NotifyModalComponent) notifyModal;
   type: string = "success";
-  title: string = "Gởi xác nhận thành công";
-  content: string = "Vui lòng kiểm tra email và làm theo hướng dẫn để đặt lại mật khẩu";
+  title: string = "auth_forget-pass-notify-title";
+  content: string = "auth_forget-pass-notify-content";
 
   constructor(public authService: AuthService, public translate: TranslateService, private routerService: Router, public toast: ToastrService) { }
 
@@ -51,6 +51,8 @@ export class ForgetPasswordComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
           this.notifyModal.open();
+        } else {
+          this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

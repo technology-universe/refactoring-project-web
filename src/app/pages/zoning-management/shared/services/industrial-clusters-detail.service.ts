@@ -11,12 +11,13 @@ export class IndustrialClustersDetailService {
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";
-    location: any;
+    distWard: any;
+    districtWardCoord: any;
     apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie("token");  
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
@@ -91,6 +92,19 @@ export class IndustrialClustersDetailService {
         });
 
         const url = this.apiUrl.concat(Constant.WARD_OF).replace('{code}', districtCode)
+                                                            .replace('{sortBy}', 'name')
+                                                            .replace('{sortOrder}', 'asc')
+                                                            .replace('{searchKey}', '')
+        return this.http.get(url, { headers: headers });
+    }
+
+    getWardByProvice(proviceCode: any){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.WARD_BY).replace('{code}', proviceCode)
                                                             .replace('{sortBy}', 'name')
                                                             .replace('{sortOrder}', 'asc')
                                                             .replace('{searchKey}', '')

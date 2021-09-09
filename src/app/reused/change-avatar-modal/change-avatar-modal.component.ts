@@ -49,7 +49,7 @@ export class ChangeAvatarModalComponent implements OnInit {
     }
     else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"));
     //review avatar name
-    var fileName = this.fileUpload.name;
+    var fileName = Basic.removeAllSpaces(this.fileUpload.name);
     var nextSibling = $event.target.nextElementSibling;
     nextSibling.innerText = fileName;
     //review avatar

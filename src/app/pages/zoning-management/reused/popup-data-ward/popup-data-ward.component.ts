@@ -1,14 +1,12 @@
-import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
-import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-//import { PopupConfig } from '@app/pages/zoning-management/shared/configs/pop';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LayerListModel } from '@shared/models/layerlist.model';
@@ -16,7 +14,7 @@ import { IndustrialClustersDetailService } from '../../shared/services/industria
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 
 @Component({
-  selector: 'app-popup-data-ward',
+  selector: 'popup-data-ward',
   templateUrl: './popup-data-ward.component.html',
   styleUrls: ['./popup-data-ward.component.scss'],
   animations: [
@@ -32,10 +30,9 @@ import { DistrictModel, WardModel } from '@app/pages/category/shared/models/admi
   ]
 })
 export class PopupDataWardComponent implements OnInit {
-  /********************************
-   **Component hiển thị giao diện**
-   **popup cho các lớp dữ liệu*****
-   ********************************/
+  /**********************************************************************
+   **Component hiển thị chọn quận/huyện phường/xã khi phân bổ quy hoạch**
+   **********************************************************************/
 
   //#region variable constant
   @Output() onClose = new EventEmitter<object>();
@@ -51,29 +48,22 @@ export class PopupDataWardComponent implements OnInit {
   //popup
   _dic: LayerFieldsModel[] = [];
   _sortDic: LayerFieldsModel[] = [];
-  //_basicInforFields: string[] = PopupConfig.basicInforFields;
-  //_notShowingFields: string[] = PopupConfig.notShowingFields;
   _basicInforData: object;
   _detailInforData: object;
-
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
-
-  //@Input() position: string;
   position: string = 'top-right';
-
-  //@ViewChild(PopupExtendComponent) popupExtend;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
   subTitle: string;
   modalType: string;
-
+  widgetChose: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
-
+  // disctric and ward data
   listDistrictCodes: DistrictModel[] = [];
   listWardCodes: WardModel[] = [];
   districtCode: string = "";
@@ -83,32 +73,24 @@ export class PopupDataWardComponent implements OnInit {
   //#endregion
 
   constructor(public translate: TranslateService, private pubSubService: PubSubService, public industrialClustersDetailService: IndustrialClustersDetailService,
-    private mapService: MapService, private toast: ToastrService, private authService: AuthService) {
+    private toast: ToastrService, private authService: AuthService) {
   }
 
   ngOnInit(): void {
     //check permission
     this._isAdmin = this.authService.isAdmin();
     this._currentRole = this.authService.getCurrentRole();
-    // this.loadData();
-
-    //if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
   }
-
-  //#region sort original when show data
-  originalOrder() {
-    return 0;
-  }
-  //#endregion
 
   //#region init form
-  open() {
+  open($event) {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
-
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
     this.getDistrict();
+    this.getAllWard();
+    this.widgetChose = $event;
   }
 
   close() {
@@ -116,6 +98,8 @@ export class PopupDataWardComponent implements OnInit {
     this.pubSubService.onClosedPopupData();
     this.isAddingFeature = false;
     this.addingData = null;
+    this.wardCode = "";
+    this.districtCode = "";
     this.onClose.emit();
   }
 
@@ -158,6 +142,23 @@ export class PopupDataWardComponent implements OnInit {
     }
   }
 
+  getAllWard() {
+    try {
+      this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listWardCodes = result.data
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   getWard(districtCode: any) {
     if (districtCode) {
       try {
@@ -185,28 +186,40 @@ export class PopupDataWardComponent implements OnInit {
     this.onAction.emit({
       type: "changeDistrict",
       district: evt
-    })
-    console.log(evt);
+    });
+    // this.industrialClustersDetailService.districtCode = evt;
   }
 
   onChangeWard(evt) {
     this.onAction.emit({
       type: "changeWard",
       ward: evt
-    })
-    console.log(evt);
+    });
+    // this.industrialClustersDetailService.wardCode = evt;
   }
 
   updateLocation() {
     this.onAction.emit({
-      type: "submit"
+      type: "submit",
+      districtCode: this.districtCode,
+      wardCode: this.wardCode,
+      widget: this.widgetChose
     })
   }
 
-  onAddingFeature(data) {
-    this.isAddingFeature = true;
-    this.addingData = data;
+  onAddingFeature(coord, dataDistWard) {
+    if (coord !== '') {
+      this.isAddingFeature = true;
+      this.addingData = coord;
+      this.districtCode = dataDistWard.district.code;
+      this.wardCode = dataDistWard.ward.code;
+    } else {
+      this.districtCode = dataDistWard.district.code;
+      this.wardCode = dataDistWard.ward.code;
+    }
+
   }
+  //#endregion
 }
 
 

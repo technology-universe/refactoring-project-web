@@ -33,8 +33,8 @@
                             *ngFor="let stage of listStage | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{stage.code}}</td>
                             <td>{{stage.name}}</td>
-                            <td class="text-center">{{stage.fromDate | date: 'yyyy-MM-dd'}}</td>
-                            <td class="text-center">{{stage.toDate | date: 'yyyy-MM-dd'}}</td>
+                            <td class="text-center">{{stage.fromDate | date: 'dd/MM/yyyy'}}</td>
+                            <td class="text-center">{{stage.toDate | date: 'dd/MM/yyyy'}}</td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="edit(stage.id)"><span
