@@ -145,7 +145,7 @@ export class CreateComponent implements OnInit {
                         "id": this.targetDetail.id,
                         "name": this.targetDetail.name,
                         "description": this.targetDetail.description,
-                        "unitId": this.targetDetail.unitId,
+                        "valueUnitId": this.targetDetail.valueUnitId,
                         "parentId": this.targetDetail.parentId,
                         "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
                         "show": this.targetDetail.show
@@ -178,7 +178,7 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = { 
                     "name": data.name,
                     "description": data.description,
-                    "unitId": data.unitId,
+                    "valueUnitId": data.valueUnitId,
                     "parentId": data.parentId,
                     "show": data.show
                 }

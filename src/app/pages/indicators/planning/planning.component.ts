@@ -9,6 +9,7 @@ import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
 import { TimeService } from '../shared/services/time.service';
 import { TimeModel } from '../shared/models/time.model';
+import { AppComponent } from '@app/app.component';
 
 @Component({
   selector: 'app-planning',
@@ -34,9 +35,11 @@ export class PlanningComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  isLoading: boolean;
+
   constructor(private service: PlanService
     , private timeService: TimeService
-    
+
     , private router: Router
     , public toast: ToastrService
     , private routerService: Router
@@ -53,14 +56,14 @@ export class PlanningComponent implements OnInit {
   }
 
   loadData() {
-    if(!this.year || this.year == "0"){
+    if (!this.year || this.year == "0") {
       this.loadAll_all();
     } else {
       this.loadData_byYear();
     }
   }
 
-  loadAll_all(){
+  loadAll_all() {
     try {
       this.service.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -77,7 +80,8 @@ export class PlanningComponent implements OnInit {
     }
   }
 
-  loadData_byYear(){
+  loadData_byYear() {
+    this.isLoading = true;
     try {
       this.service.searchByYear(this.sortBy, this.sortOrder, this.searchKey, this.year).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -86,11 +90,14 @@ export class PlanningComponent implements OnInit {
         } else {
           this.toast.error(result.message);
         }
+        this.isLoading = false;
       }, error => {
         this.toast.error(error.statusText);
+        this.isLoading = false;
       })
     } catch (error) {
       this.toast.error(error.statusText);
+      this.isLoading = false;
     }
   }
 
@@ -112,7 +119,7 @@ export class PlanningComponent implements OnInit {
     this.routerService.navigate(['indicators/planning/add-data', id], { queryParams: {} });
   }
 
-  addTime(id: string){
+  addTime(id: string) {
     this.routerService.navigate(['indicators/planning/time', id], { queryParams: { Module: "planning" } });
   }
 
@@ -143,5 +150,4 @@ export class PlanningComponent implements OnInit {
 
     this.deleteModal.close();
   }
-
 }

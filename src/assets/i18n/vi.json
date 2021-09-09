@@ -1166,6 +1166,7 @@
     "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
     "indicator-plan_buttonViewReport": "Xem báo cáo",
+    "indicator-plan_buttonViewData": "Xem dữ liệu",
 
     "indicator-target": "Chỉ tiêu",
     "indicator-target-create": "Tạo chỉ tiêu",
@@ -1177,6 +1178,8 @@
     "indicator-target-targetValueUnitId": "Đơn vị tính của trị giá",
     "indicator-target-forecast": "Dự báo",
     "indicator-target-forecastUnitId": "Đơn vị tính của dự báo",
+    "indicator-target-amount": "Số lượng",
+    "indicator-target-amountUnitId": "Đơn vị tính số lượng",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
     "indicator-target-parent_label": "Nhóm cha",
     "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",

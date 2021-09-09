@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -65,18 +67,21 @@
                         </div>
 
                         <div class="row mb-3" *ngIf="planId">
-                            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
                                 styleClass="p-treetable-sm">
                                 <ng-template pTemplate="header">
                                     <tr>
                                         <th>{{'indicator-target-name' | translate}}</th>
                                         <th>{{'indicator-target-description' | translate}}</th>
-                                        <th>{{'category-exim-good-unit' | translate}}</th>
                                         <th>{{'indicator-target-targetValue' | translate}}</th>
-                                        <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
                                         <th>{{'indicator-target-forecast' | translate}}</th>
-                                        <th>{{'indicator-target-forecastUnitId' | translate}}</th>
+                                        <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
+                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <th>{{'indicator-target-amount' | translate}}</th>
+                                        <th>{{'indicator-target-forecast' | translate}}</th>
+                                        <th>{{'indicator-target-amountUnitId' | translate}}</th>
+                                        </ng-container>
                                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                                     </tr>
                                 </ng-template>
@@ -87,11 +92,14 @@
                                             {{rowData.name}}
                                         </td>
                                         <td>{{rowData.description}}</td>
-                                        <td>{{rowData.unitName}}</td>
-                                        <td>{{rowData.targetValue}}</td>
-                                        <td>{{rowData.targetValueUnitName}}</td>
-                                        <td>{{rowData.forecast}}</td>
-                                        <td>{{rowData.forecastUnitName}}</td>
+                                        <td>{{rowData.valueTarget}}</td>
+                                        <td>{{rowData.valueForecast}}</td>
+                                        <td>{{rowData.valueUnitName}}</td>
+                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <td class="stripedRow">{{rowData.amountTarget}}</td>
+                                        <td class="stripedRow">{{rowData.amountForecast}}</td>
+                                        <td class="stripedRow">{{rowData.amountUnitName}}</td>
+                                        </ng-container>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>

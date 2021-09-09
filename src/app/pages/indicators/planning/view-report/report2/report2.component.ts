@@ -5,6 +5,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 
+import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';
 import { TimeModel } from '../../../shared/models/time.model';
@@ -29,6 +33,10 @@ export class Report2Component implements OnInit {
   year: number;
 
   module: string;
+
+  loading: boolean;
+  treeNodes: TreeNode[] = [];
+  treeService: TreeService;
 
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
@@ -93,12 +101,66 @@ export class Report2Component implements OnInit {
       const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId).toPromise();
       if (result.code == 0) {
         this.currentValueModel = result.data;
+
+        this.treeService = new TreeService();
+        this.treeService.expandAll = true;
+        this.currentValueModel.forEach(x => {
+          let treeNode = this.json2TreeNode(x);
+          let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+          this.treeService.nodeArray.push(treeNodeItem);
+        });
+        this.treeService.buildTree();
+
+        this.treeNodes = this.treeService.treeNodes;
       } else {
         this.toast.error(result.message);
       }
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  json2TreeNode(jsonNode: any): TreeNode {
+    let newNode: TreeNode = {
+      key: jsonNode.id,
+      label: jsonNode.name,
+
+      leaf: jsonNode.childCount == 0,
+      data: {
+        id: jsonNode.id,
+        name: jsonNode.name,
+        description: jsonNode.description,
+
+        valueUnitId: jsonNode.valueUnitId,
+        valueUnitName: jsonNode.valueUnitName,
+        valueTarget: jsonNode.valueTarget,
+        valueForecast: jsonNode.valueForecast,
+
+        amountUnitId: jsonNode.amountUnitId,
+        amountUnitName: jsonNode.amountUnitName,
+        amountTarget: jsonNode.amountTarget,
+        amountForecast: jsonNode.amountForecast,
+
+        data1Value: jsonNode.data1Value,
+        data1Amount: jsonNode.data1Amount,
+        data2Value: jsonNode.data2Value,
+        data2Amount: jsonNode.data2Amount,
+        data3Value: jsonNode.data3Value,
+        data3Amount: jsonNode.data3Amount,
+        data4Value: jsonNode.data4Value,
+        data4Amount: jsonNode.data4Amount,
+        data5Value: jsonNode.data5Value,
+        data5Amount: jsonNode.data5Amount,
+
+        compare1: jsonNode.compare1,
+        compare1Amount: jsonNode.compare1Amount,
+        compare2: jsonNode.compare2,
+        compare2Amount: jsonNode.compare2Amount,
+        compare3: jsonNode.compare3,
+        compare3Amount: jsonNode.compare3Amount,
+      }
+    }
+    return newNode;
   }
 
   exportExcel() {
