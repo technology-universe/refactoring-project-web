@@ -13,19 +13,24 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } from '@shared/models/layerlist.model';
-import { Polygon, Point } from '@arcgis/core/geometry';
+import { Polygon } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
-import Graphic from '@arcgis/core/Graphic';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
-import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
 import { SearchWidgetConfig } from '../widgets/search-widget/search-widget.config';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
+import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
+import { District } from '@core/map/constants/district.const';
+import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
+import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
-import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
-import { District } from '@core/map/constants/district.const';
+import { MarketComponent } from '../market/market.component';
+import { MallComponent } from '../mall/mall.component';
+import { SupermarketComponent } from '../supermarket/supermarket.component';
+import { IndustrialParkComponent } from '../industrial-park/industrial-park.component';
+import { PetrolComponent } from '../petrol/petrol.component';
+import { LpgComponent } from '../lpg/lpg.component';
 
 @Component({
   selector: 'app-main',
@@ -43,7 +48,14 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PopupEditorComponent) _popupCreate;
   @ViewChild(ChangeTypeComponent) _changeType;
   @ViewChild(IndustrialClustersComponent) _industrialCluster;
+  @ViewChild(IndustrialParkComponent) _industrialPark;
   @ViewChild(PopupDataWardComponent) _popupDataWard;
+  @ViewChild(MarketComponent) _market;
+  @ViewChild(SupermarketComponent) _supermarket;
+  @ViewChild(MallComponent) _mall;
+  @ViewChild(PetrolComponent) _petrol;
+  @ViewChild(LpgComponent) _lpg;
+
   @Input() data: any;
 
   _map: any;
@@ -62,6 +74,12 @@ export class MainComponent implements AfterViewInit {
   isShowEditorWidget: boolean = false;
   isShowChangeType: boolean = false;
   isShowIndustrialCluster: boolean = false;
+  isShowIndustrialPark: boolean = false;
+  isShowMarket: boolean = false;
+  isShowSuperMarket: boolean = false;
+  isShowMall: boolean = false;
+  isShowLpg: boolean = false;
+  isShowPetrol: boolean = false;
 
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
@@ -70,7 +88,7 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayerToEditor: FeatureLayer;
   addingFeatureData: any;
   addingFeatureDistWard: any;
-  addingFeatureDistWardLoacation: any;
+  addingFeatureDistWardCoord: any;
   inputShapeEditor: ShapeModel;
 
   selectedLayerToSearchSpatial: LayerListModel;
@@ -181,7 +199,7 @@ export class MainComponent implements AfterViewInit {
         if (result.code == 0) {
           let data = result.data as ClickResultModel;
           if (data.data) {
-            for (let layer of this._layerlist.getSelectedLayers()) {
+            for (let layer of this._layerlist.getAllLayers()) {
               if (layer.code === data.objClass.code) {
                 this.selectedLayerToEditor = layer;
               }
@@ -242,6 +260,50 @@ export class MainComponent implements AfterViewInit {
         this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "industrial-park":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "market":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "supermarket":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "mall":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "lpg":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
+        break;
+      case "petrol":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupCreate.close();
+        this._popup.close();
         break;
 
       default:
@@ -415,9 +477,17 @@ export class MainComponent implements AfterViewInit {
     this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
     let shapeType = this.selectedLayerToEditor.shapeType;
     if (shapeType == "Point") {
-      this.mapService.drawPoint((e) => {
-        this.addingFeatureData = e;
-        this._editorWidget.onAddingFeature(this.addingFeatureData);
+      this.mapService.drawPoint((coord, geometry) => {
+        this.addingFeatureData = coord;
+        this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+          this.addingFeatureDistWard = e;
+          let result = {
+            distWard: this.addingFeatureDistWard,
+            coord: this.addingFeatureData
+          }
+          this._editorWidget.onAddingFeature(result);
+        })
+        // this._editorWidget.onAddingFeature(this.addingFeatureData);
       })
     }
     if (shapeType == "Polygon") {
@@ -457,7 +527,6 @@ export class MainComponent implements AfterViewInit {
   }
 
   onSubmitPopupEditor($event) {
-    // console.log($event)
   }
 
   closeEditorWidget() {
@@ -469,121 +538,235 @@ export class MainComponent implements AfterViewInit {
 
   }
 
-  addFeature_old(data: object) {
-    this.mapService.resetDraw();
-    let obj = {}; obj['shape'] = {
+  // addFeature_old(data: object) {
+  //   this.mapService.resetDraw();
+  //   let obj = {}; obj['shape'] = {
+  //     type: this.selectedLayerToEditor.shapeType,
+  //     coordinates: this.addingFeatureData
+  //   }
+  //   for (const [key, value] of Object.entries(data)) {
+  //     obj[key] = value.value;
+  //   }
+  //   try {
+  //     this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
+  //         // reload featurelayer
+  //         this.selectedFeatureLayerToEditor.refresh();
+  //         // remove draw obj
+  //         this._popupCreate.close();
+  //         this.mapService.removeDrawObj();
+  //         // publish add success to Editor Widget
+  //         this.publishAddingSuccess();
+  //       } else {
+  //         this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+
+  // addFeature(data) {
+  //   try {
+  //     const attributes = {};
+  //     //attributes["Id"] = this.guid();
+  //     attributes["Name"] = data.Name.value;
+  //     attributes["Code"] = data.Code.value;
+  //     attributes["Address"] = data.Address.value;
+
+  //     let geometry;
+  //     if (this.selectedLayerToEditor.shapeType == 'Polygon') {
+  //       geometry = new Polygon({
+  //         hasZ: false,
+  //         hasM: false,
+  //         rings: this.addingFeatureData,
+  //         spatialReference: this.mapService.spatialReferenceVn2000BDG()
+  //       });
+  //     } else if (this.selectedLayerToEditor.shapeType == 'Point') {
+  //       geometry = new Point({
+  //         hasZ: false,
+  //         hasM: false,
+  //         x: this.addingFeatureData[0],
+  //         y: this.addingFeatureData[1],
+  //         spatialReference: this.mapService.spatialReferenceVn2000BDG()
+  //       });
+  //     }
+
+  //     const addFeature = new Graphic({
+  //       geometry: geometry,
+  //       attributes: attributes
+  //     });
+
+  //     const addData = { addFeatures: [addFeature] };
+
+  //     this.selectedFeatureLayerToEditor.applyEdits(addData).then((result) => {
+  //       this.toast.success(this.translate.instant("editor-widget-create_success"));
+  //       this._popupCreate.close();
+  //       this._editorWidget.close();
+
+  //       this.selectedFeatureLayerToEditor.refresh();
+  //       this._editorWidget.refreshAdd();
+
+  //       this.isShowEditorWidget = false;
+  //       this.mapService.resetDraw();
+  //     }).catch((error) => {
+  //       this.toast.error(error.statusText);
+  //     })
+
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+  //ok
+  // addFeature(data: object){
+  //   let obj = this.dataProcessingForActionObj(data);
+  //   // let obj = data;
+  //   //create shape
+  //   obj['shape'] = {
+  //     type: this.selectedLayerToEditor.shapeType,
+  //     coordinates: this.addingFeatureData
+  //   }
+  //   //create dist/ward
+  //   if (this.selectedLayerToEditor.shapeType === "Point"){
+  //     obj['district'] = {
+  //       code: this.addingFeatureDistWard.district.code,
+  //     }
+  //     obj['ward'] = {
+  //       code: this.addingFeatureDistWard.ward.code,
+  //     }
+  //   }
+  //   try {
+  //     this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
+  //         // publish add success to Editor Widget
+  //         this.publishAddingSuccess(); 
+  //       } else {
+  //         this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(this.translate.instant("global_system_error"));
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(this.translate.instant("global_system_error"));
+  //   }
+  // }
+  addFeature(data: object) {
+    let obj = this.dataProcessingForActionObj(data);
+    // let obj = data;
+    //create shape
+    obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
       coordinates: this.addingFeatureData
     }
-    for (const [key, value] of Object.entries(data)) {
-      obj[key] = value.value;
+    //create dist/ward
+    if (this.selectedLayerToEditor.shapeType === "Point") {
+      obj['district'] = {
+        code: this.addingFeatureDistWard.district.code,
+      }
+      obj['ward'] = {
+        code: this.addingFeatureDistWard.ward.code,
+      }
     }
     try {
-      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
+      this.industrialClustersDetailService.create(obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
-          // reload featurelayer
-          this.selectedFeatureLayerToEditor.refresh();
-          // remove draw obj
-          this._popupCreate.close();
-          this.mapService.removeDrawObj();
           // publish add success to Editor Widget
           this.publishAddingSuccess();
         } else {
           this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        this.toast.error(this.translate.instant("global_system_error"));
       })
     } catch (error) {
-      this.toast.error(error.statusText);
+      this.toast.error(this.translate.instant("global_system_error"));
     }
   }
 
-  addFeature(data) {
-    try {
-      const attributes = {};
-      //attributes["Id"] = this.guid();
-      attributes["Name"] = data.Name.value;
-      attributes["Code"] = data.Code.value;
-      attributes["Address"] = data.Address.value;
-
-      let geometry;
-      if (this.selectedLayerToEditor.shapeType == 'Polygon') {
-        geometry = new Polygon({
-          hasZ: false,
-          hasM: false,
-          rings: this.addingFeatureData,
-          spatialReference: this.mapService.spatialReferenceVn2000BDG()
-        });
-      } else if (this.selectedLayerToEditor.shapeType == 'Point') {
-        geometry = new Point({
-          hasZ: false,
-          hasM: false,
-          x: this.addingFeatureData[0],
-          y: this.addingFeatureData[1],
-          spatialReference: this.mapService.spatialReferenceVn2000BDG()
-        });
-
-      }
-
-      const addFeature = new Graphic({
-        geometry: geometry,
-        attributes: attributes
-      });
-
-      const addData = { addFeatures: [addFeature] };
-
-      this.selectedFeatureLayerToEditor.applyEdits(addData).then((result) => {
-        this.toast.success(this.translate.instant("update-success"));
-        this._popupCreate.close();
-        this._editorWidget.close();
-
-        this.selectedFeatureLayerToEditor.refresh();
-        this._editorWidget.refreshAdd();
-
-        this.isShowEditorWidget = false;
-        this.mapService.resetDraw();
-      }).catch((error) => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  addFeature_MainAPI(data) {
-    try {
-
-      let shape = (this.mapService.highlightLayer.geometry as Polygon);
-
-      const reqObjectData = {
-        "code": data.Code.value,
-        "name": data.Name.value,
-        "address": data.Address.value,
-        "shape": {
-          type: shape.type,
-          coordinates: shape.rings
-        }
-      }
-
-      this.industrialClustersService.create(reqObjectData).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("create-success"));
-
+  dataProcessingForActionObj(data) {
+    let obj = {}
+    for (const [key, value] of Object.entries(data)) {
+      let _value = value as any
+      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = {
+            code: _value.value
+          }
         } else {
-          this.toast.error(result.message);
+          obj[key] = null
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
+        if (_value.value) {
+          let stringArr = _value.value as string[];
+          let arr = [];
+          for (let i of stringArr) {
+            arr.push({
+              code: i
+            })
+          }
+          obj[key] = arr;
+        } else {
+          obj[key] = null
+        }
+      } else {
+        obj[key] = _value.value;
+      }
+      //edit coordinates/district/ward
+      if (key === "district" || key === "shape") {
+        obj["district"] = {
+          code: _value.code
+        };
+      }
+      if (key === "ward") {
+        obj["ward"] = {
+          code: _value.code
+        };
+      }
+      if (key === "shape") {
+        obj["shape"] = _value;
+      }
     }
+    return obj;
   }
+
+  // addFeature_MainAPI(data) {
+  //   try {
+
+  //     let shape = (this.mapService.highlightLayer.geometry as Polygon);
+
+  //     const reqObjectData = {
+  //       "code": data.Code.value,
+  //       "name": data.Name.value,
+  //       "address": data.Address.value,
+  //       "shape": {
+  //         type: shape.type,
+  //         coordinates: shape.rings
+  //       }
+  //     }
+
+  //     this.industrialClustersService.create(reqObjectData).subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.toast.success(this.translate.instant("create-success"));
+
+  //       } else {
+  //         this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
 
   publishAddingSuccess() {
     this._editorWidget.onAddingSuccess();
@@ -705,15 +888,43 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
-    if (this.selectedFeatureLayer.length > 0) {
+    if (this._layerlist.getSelectedLayers().length === 1) {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
+          this.closeOtherWidgets("industrial-cluster");
           break;
+        case "ITPIndustrialParksDetail":
+          this.openIndustrialPark();
+          this.closeOtherWidgets("industrial-park");
+          break;
+        case "ITPMarketDetail":
+          this.openMarket();
+          this.closeOtherWidgets("market");
+          break;
+        case "ITPSupermarketDetail":
+          this.openSuperMarket();
+          this.closeOtherWidgets("supermarket");
+          break;
+        case "ITPMallDetail":
+          this.openMall();
+          this.closeOtherWidgets("mall");
+          break;
+        case "ITPPetrolDetail":
+          this.openPetrol();
+          this.closeOtherWidgets("petrol");
+          break;
+        case "ITPLpgDetail":
+          this.openLpg();
+          this.closeOtherWidgets("lpg");
+          break;
+
 
         default:
           break;
       }
+    } else {
+      this.toast.warning(this.translate.instant("zoning-management-chose-many-layer"));
     }
   }
 
@@ -736,26 +947,68 @@ export class MainComponent implements AfterViewInit {
     this.isShowIndustrialCluster = false;
   }
 
-  choseLocation() {
-    this._popupDataWard.open();
+  choseLocation($event) {
+    this._popupDataWard.open($event.widget);
   }
 
   closePopupWard() {
-    this._industrialCluster.unHide();
+    this.mapService.resetDraw();
   }
   onSelectLocation() {
-    this.mapService.drawPoint((e) => {
-      this.addingFeatureDistWardLoacation = e;
-      this._popupDataWard.onAddingFeature(this.addingFeatureDistWardLoacation);
-    })
+    this.mapService.drawPoint((coord, geometry) => {
+      this.addingFeatureDistWardCoord = coord;
+      this.mapService.spatialQueryGetWardDistrict(geometry, (e) => {
+        this.addingFeatureDistWard = e;
+        this._popupDataWard.onAddingFeature(this.addingFeatureDistWardCoord, this.addingFeatureDistWard);
+      });
+    });
   }
 
   onActionDataWard($event) {
     if ($event.type === "submit") {
-      this.industrialClustersDetailService.location = this.addingFeatureDistWardLoacation;
-      this._industrialCluster.unHide();
-      this._popupDataWard.close();
+      this.removeAllVisibleLayer();
       this.mapService.resetDraw();
+      this._popupDataWard.close(); // 11111
+
+      // if (!this.addingFeatureDistWard) {
+
+      //   this._popupDataWard.onAddingFeature('', '');
+      // }
+
+      switch ($event.widget) {
+        case "industrial-cluster":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.industrialClustersDetailService.districtCode = $event.districtCode;
+            this.industrialClustersDetailService.wardCode = $event.wardCode;
+          } else {
+            this.industrialClustersDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.industrialClustersDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.industrialClustersDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.industrialClustersDetailService.distWard = this.addingFeatureDistWard;
+          }
+          this._industrialCluster.unHide();
+          break;
+        case "industrial-park":
+          this._industrialPark.unHide();
+          break;
+        case "market":
+          this._market.unHide();
+          break;
+        case "supermarket":
+          this._supermarket.unHide();
+          break;
+        case "mall":
+          this._mall.unHide();
+          break;
+        case "lpg":
+          this._lpg.unHide();
+          break;
+        case "petrol":
+          this._petrol.unHide();
+          break;
+        default:
+          break;
+      }
     } else if ($event.type === "changeWard") {
       let query = this._wardFeatureLayer.createQuery();
       query.returnGeometry = true;
@@ -787,7 +1040,7 @@ export class MainComponent implements AfterViewInit {
               code: returnData.Code
             }
           }
-          console.log({ cbResult: cbResult });
+
         } else {
           let cbResult = {
             district: {
@@ -800,7 +1053,6 @@ export class MainComponent implements AfterViewInit {
               code: ""
             }
           }
-          console.log({ cbResult: cbResult });
         }
       }.bind(this));
     } else if ($event.type === "changeDistrict") {
@@ -854,7 +1106,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   getPlanningLayerByStage(stage: StageModel) {
-    for (let layer of this._layerlist.getSelectedLayers()) {
+    for (let layer of this._layerlist.getAllLayers()) {
       switch (layer.code) {
         case "ITPIndustrialClusterDetail":
           this.loadDataIndustrialClusters(stage, layer);
@@ -914,6 +1166,89 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
+  //#region industrial cluster
+  openMarket() {
+    if (!this.isShowMarket) {
+      this._market.open();
+      this.isShowMarket = !this.isShowMarket;
+      this.closeOtherWidgets("market");
+    }
+    else this._market.close();
+  }
+
+  closeMarket() {
+    this.isShowMarket = false;
+  }
+
+  openSuperMarket() {
+    if (!this.isShowSuperMarket) {
+      this._supermarket.open();
+      this.isShowSuperMarket = !this.isShowSuperMarket;
+      this.closeOtherWidgets("supermarket");
+    }
+    else this._supermarket.close();
+  }
+
+  closeSuperMarket() {
+    this.isShowSuperMarket = false;
+  }
+
+  openMall() {
+    if (!this.isShowMall) {
+      this._mall.open();
+      this.isShowMall = !this.isShowMall;
+      this.closeOtherWidgets("mall");
+    }
+    else this._mall.close();
+  }
+
+  closeMall() {
+    this.isShowMall = false;
+  }
+
+  openIndustrialPark() {
+    if (!this.isShowIndustrialPark) {
+      this._industrialPark.open();
+      this.isShowIndustrialPark = !this.isShowIndustrialPark;
+      this.closeOtherWidgets("industrial-park");
+    }
+    else this._industrialPark.close();
+  }
+
+  closeIndustrialPark() {
+    this.isShowIndustrialPark = false;
+  }
+  //#endregion
+
+  //#region lpg
+  openLpg() {
+    if (!this.isShowLpg) {
+      this._lpg.open();
+      this.isShowLpg = !this.isShowLpg;
+      this.closeOtherWidgets("plg");
+    }
+    else this._lpg.close();
+  }
+
+  closeLpg() {
+    this.isShowLpg = false;
+  }
+  //#endregion lpg
+
+  //#region petrol
+  openPetrol() {
+    if (!this.isShowPetrol) {
+      this._petrol.open();
+      this.isShowPetrol = !this.isShowPetrol;
+      this.closeOtherWidgets("_petrol");
+    }
+    else this._petrol.close();
+  }
+
+  closePetrol() {
+    this.isShowPetrol = false;
+  }
+  //#endregion
 
 
 

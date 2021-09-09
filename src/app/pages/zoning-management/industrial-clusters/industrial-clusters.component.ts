@@ -10,7 +10,6 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersCreateComponent } from './industrial-clusters-create/industrial-clusters-create.component';
-import { IndustrialClusterDetailComponent } from './industrial-cluster-detail/industrial-cluster-detail.component';
 import { StageModel } from '../shared/models/stage.model';
 
 @Component({
@@ -19,11 +18,10 @@ import { StageModel } from '../shared/models/stage.model';
     styleUrls: ['./industrial-clusters.component.scss']
 })
 export class IndustrialClustersComponent implements OnInit {
-    /********************************
+    /*****************************************
     **Component hiển thị thông tin quy hoạch**
-    ********************************/
+    ******************************************/
     @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
-    @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
 
     @Input() stageCodeValue: string;
@@ -128,7 +126,7 @@ export class IndustrialClustersComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.getStage()
+        this.getStage();
         //
         this.stage = this.stageCodeValue
         //
@@ -145,7 +143,9 @@ export class IndustrialClustersComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationMain.emit();
+        this.choseLocationMain.emit({
+            widget: "industrial-cluster"
+        });
         this.isHidden = true;
     }
 

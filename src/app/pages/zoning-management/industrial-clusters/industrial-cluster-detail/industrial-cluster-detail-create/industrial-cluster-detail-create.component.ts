@@ -21,9 +21,9 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
     styleUrls: ['./industrial-cluster-detail-create.component.scss']
 })
 export class IndustrialClusterDetailCreateComponent implements OnInit {
-    /********************************
-    **Component chỉnh sửa phân bổ quy hoạch cụm công nghiêp**
-    ********************************/
+    /********************************************************
+    **Component chỉnh sửa phân bổ quy hoạch cụm công nghiệp**
+    *********************************************************/
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
@@ -32,7 +32,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     @Output() onClose = new EventEmitter<object>();
     @Input() industrialClusterCode: string;
     @Input() typeIndClt: string;
-  
+
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -49,18 +49,18 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     changeCluster: boolean = false;
     actionFormGroup: FormGroup;
-    listDistrictCodes: DistrictModel[] = []
-    listWardCodes: WardModel[] = []
-    listClusters: IndustrialClustersModel[] = []
-    listTypes: ObjTypeModel[] = []
-    listEconomicCodes = []
-    isCreatePage: boolean = true
+    listDistrictCodes: DistrictModel[] = [];
+    listWardCodes: WardModel[] = [];
+    listClusters: IndustrialClustersModel[] = [];
+    listTypes: ObjTypeModel[] = [];
+    listEconomicCodes = [];
+    isCreatePage: boolean = true;
     // PrimeNG TreeTable trong combobox
     hideTree: boolean;
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
-    listEconomicNames = []
+    listEconomicNames = [];
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
@@ -88,9 +88,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
             industrialClustersCode: new FormControl(''),
-            industrialClustersDetailType: new FormControl('')
+            industrialClustersDetailType: new FormControl(this.typeIndClt)
         });
-
+        
+        this.getAllWard();
     }
 
     //#region load data & crud data
@@ -114,7 +115,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         }
                     }
 
-                    if (this.listDetail['district'] != null){
+                    if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
                     this.actionFormGroup.setValue({
@@ -173,11 +174,11 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
 
         let shape: any;
-        if (this.industrialClustersDetailService.location && this.industrialClustersDetailService.location !== null) {
+        if (this.industrialClustersDetailService.districtWardCoord && this.industrialClustersDetailService.districtWardCoord !== null) {
             shape = {
-                coordinates: [this.industrialClustersDetailService.location[0], this.industrialClustersDetailService.location[1]],
+                coordinates: [this.industrialClustersDetailService.districtWardCoord[0], this.industrialClustersDetailService.districtWardCoord[1]],
                 type: "Point"
-              }
+            }
         } else shape = null;
 
         const reqObjectData = {
@@ -332,17 +333,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-        console.log(this.typeIndClt)
-        console.log(this.industrialClusterCode)
         this.isHidden = false;
-        // Quận/huyện
-        this.getDistrict()
+        this.getDistrict();
         // Thông tin quy hoạch
-        this.getIndCluster()
+        this.getIndCluster();
         // Loại phân bổ
-        this.getIndClusterDetailType()
+        this.getIndClusterDetailType();
         // Ngành nghề
-        this.loadNodes()
+        this.loadNodes();
         //
         if (this.indCltDetId == "" || this.indCltDetId === undefined) {
             this.actionFormGroup.patchValue({
@@ -386,12 +384,17 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null
-        this.industrialClustersDetailService.location = null;
+        this.industrialClustersDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
 
     unHide() {
         this.isHidden = false;
+        this.actionFormGroup.patchValue({
+            "districtCode": this.industrialClustersDetailService.districtCode,
+            "wardCode": this.industrialClustersDetailService.wardCode
+        });
+        this.getWard(this.industrialClustersDetailService.districtCode);
     }
     //#endregion
 
@@ -420,7 +423,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                 this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.listWardCodes = result.data
+                        this.listWardCodes = result.data;
                     } else {
                         this.toast.error(result.message);
                     }
@@ -431,10 +434,25 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                 this.toast.error(error.statusText);
             }
         }
-        else {
+    }
 
+    getAllWard() {
+        try {
+            this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listWardCodes = result.data;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
+
     // lẤY MÃ THÔNG TIN CCN
     getIndCluster() {
         try {
@@ -544,7 +562,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     onNodeSelect(event) {
         if (this.listDetail != null) {
             let listEco = this.listDetail['economicSectors']
-            let eco = ''
+            // let eco = ''
             if (listEco.length > 0) {
                 for (let i = 0; i < listEco.length; i++) {
                     this.listEconomicNames.push(listEco[i]['name'])
