@@ -12,6 +12,7 @@ import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
 import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-update-infor',
@@ -108,9 +109,9 @@ export class UpdateInforComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
     data = this.checkAndReplaceNull(data);
-    data.firstName = data.firstName.trim();
-    data.lastName = data.lastName.trim();
-    data.address = data.address.trim();
+    data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
+    data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
+    data.address = Basic.trimAndRemoveDoubleSpace(data.address);
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;

@@ -276,5 +276,10 @@ export class Basic {
         }
         return returnVal;
     }
+
+    public static trimAndRemoveDoubleSpace(str: string) :string{
+        str = str.trim();
+        return str.replace(/\s+/g, ' ');
+    }
 }
 

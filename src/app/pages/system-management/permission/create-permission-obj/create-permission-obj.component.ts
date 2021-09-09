@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ObjClassModel, FuncModuleModel } from '../../shared/models/permission.model';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'create-permission-obj',
@@ -71,9 +72,9 @@ export class CreatePermissionObjComponent implements OnInit {
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    form.name = form.name.trim();
-    form.nameEn = form.nameEn.trim();
-    form.code = form.code.trim();
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
+    form.nameEn = Basic.trimAndRemoveDoubleSpace(form.nameEn);
+    form.code = Basic.trimAndRemoveDoubleSpace(form.code);
     let returnData = {
       id: this.id,
       form: form

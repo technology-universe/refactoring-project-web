@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { StepModel } from '../shared/models/step.model';
 import { StepService } from '../shared/services/step.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'bpc-create-step',
@@ -63,7 +64,7 @@ export class CreateStepComponent implements OnInit {
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    form.name = form.name.trim();
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
     let returnData = {
       action: this.actionType,
       id: this.stepId,

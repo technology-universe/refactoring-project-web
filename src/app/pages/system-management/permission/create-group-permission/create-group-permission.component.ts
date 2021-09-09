@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { GroupPermissionModel } from '../../shared/models/permission.model';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'create-group-permission',
@@ -51,7 +52,7 @@ export class CreateGroupPermissionComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     form.id = this.groupPermissionId;
-    form.name = form.name.trim();
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
     let returnData = {
       action: this.actionType,
       form: form

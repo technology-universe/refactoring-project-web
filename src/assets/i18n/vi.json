@@ -391,7 +391,7 @@
     "validate-lastname_require": "Vui lòng nhập vào Tên",
     "validate-lastname_invalid": "Tên không hợp lệ (Gợi ý: Tên chứa tối đa 50 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-address_require": "Vui lòng nhập vào Địa chỉ",
-    "validate-address_invalid": "Địa chỉ không hợp lệ (Gợi ý: Địa chỉ chứa tối đa 500 ký tự, tối đa 50 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
+    "validate-address_invalid": "Địa chỉ không hợp lệ (Gợi ý: Địa chỉ chứa tối đa 500 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-username_require": "Vui lòng nhập vào Tài khoản",
     "validate-username-mail-phone_require": "Vui lòng nhập vào Tài khoản hoặc Số điện thoại hoặc Email",
     "validate-username_invalid": "Tài khoản phải có tối thiểu 3 ký tự, tối đa 30 ký tự và không chứa các ký tự đặc biệt",
