@@ -281,5 +281,10 @@ export class Basic {
         str = str.trim();
         return str.replace(/\s+/g, ' ');
     }
+
+    public static removeAllSpaces(str: string) :string{
+        str = str.trim();
+        return str.replace(/\s+/g, '');
+    }
 }
 
