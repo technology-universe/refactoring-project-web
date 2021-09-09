@@ -146,9 +146,9 @@
                                     <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
                                     </option>
                                 </select>
-                                <select class="custom-select form-control mb-0" [attr.disabled]="(!selectionDistrict || selectionDistrict == 'all') ? true : null" (change)="onChangeWard($event)" [(ngModel)]="selectionWard">
+                                <select class="custom-select form-control mb-0" [attr.disabled]="(selectionDistrict==null || selectionDistrict == 'all') ? true : null" (change)="onChangeWard($event)" [(ngModel)]="selectionWard">
                                     <!-- <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}</option> -->
-                                    <option value="all">{{'statistic-range_by_zone-ward-all' | translate}}</option>
+                                    <option value=null>{{'statistic-range_by_zone-ward-all' | translate}}</option>
                                     <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
                                 </select>
                             </div>
