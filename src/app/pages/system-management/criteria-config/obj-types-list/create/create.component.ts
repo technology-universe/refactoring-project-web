@@ -37,7 +37,7 @@ export class CreateComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
+      name: new FormControl('', [Validators.required, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.CodeValidator]),
     })
   }
@@ -59,13 +59,13 @@ export class CreateComponent implements OnInit {
       let objClassType = this.criteria.apiURL.replace("{MainApiURL}/ObjType/byObjClass/", "");
       let data = {
         code: form.code,
-        name: form.name,
+        name: form.name.trim(),
         objClass: objClassType
       } as CreateObjTypeModel;
       this.create(data);
     } else {
       let data = {
-        name: form.name
+        name: form.name.trim()
       } as UpdateObjTypeModel;
       this.update(this.objTypeId, data);
     }

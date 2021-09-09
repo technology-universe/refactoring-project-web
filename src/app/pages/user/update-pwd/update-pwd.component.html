@@ -18,7 +18,7 @@
                   <span>{{'auth_user-change_pass' | translate}}</span>
               </div>  
               <div class="pr-5 pl-5">
-                <form class="form" [formGroup]='actionFormGroup'>
+                <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">
                   <div class="row mb-3">
                     <label for="oldPassword" autocomplete="off" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-old_password' | translate}}:</label>
                     <div class="col-lg-8 col-md-7">

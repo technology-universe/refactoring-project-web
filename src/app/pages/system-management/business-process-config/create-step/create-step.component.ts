@@ -33,7 +33,7 @@ export class CreateStepComponent implements OnInit {
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
+      name: new FormControl('', [Validators.required, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.CodeValidator]),
       sequenceNumber: new FormControl('', [Validators.required, Validator.IntegerValidator]),
       handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
@@ -63,6 +63,7 @@ export class CreateStepComponent implements OnInit {
 
   clickLink(){
     let form = this.actionFormGroup.value;
+    form.name = form.name.trim();
     let returnData = {
       action: this.actionType,
       id: this.stepId,
@@ -105,13 +106,7 @@ export class CreateStepComponent implements OnInit {
   checkActionType(){
     if (this.actionType == "create") {
       this.isCreateModal = true;
-      this.actionFormGroup.setValue({
-        name: "",
-        code: "",
-        sequenceNumber: null,
-        handlingTime: null,
-        upcExpWarningTime: null
-      })
+      this.actionFormGroup.reset();
     }
     else if (this.actionType == "update" && this.stepData) {
       this.isCreateModal = false;

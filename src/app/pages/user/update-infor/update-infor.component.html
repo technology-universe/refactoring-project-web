@@ -18,7 +18,7 @@
                   <span>{{'auth_user-settings' | translate}}</span>
               </div>  
               <div class="pr-5 pl-5">
-                  <form class="form" [formGroup]='actionFormGroup'>  
+                  <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">  
                       <div class="row mb-3">
                           <label for="firstName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-firstname' | translate}} <span class="text-danger">*</span>:</label>
                           <div class="col-lg-8 col-md-7">
