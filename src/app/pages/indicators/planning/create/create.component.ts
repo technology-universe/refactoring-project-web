@@ -34,7 +34,6 @@ export class CreateComponent implements OnInit {
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
 
-    loading: boolean;
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
 
@@ -50,6 +49,7 @@ export class CreateComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
+    isLoading: boolean;
 
     constructor(public service: PlanService
         , public reportService: ReportService
@@ -117,6 +117,7 @@ export class CreateComponent implements OnInit {
     }
 
     loadData() {
+        this.isLoading = true;
         try {
             this.service.getDetail(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -133,11 +134,14 @@ export class CreateComponent implements OnInit {
                 } else {
                     this.toast.error(result.message);
                 }
+                this.isLoading = false;
             }, error => {
                 this.toast.error(error.statusText);
+                this.isLoading = false;
             })
         } catch (error) {
             this.toast.error(error.statusText);
+            this.isLoading = false;
         }
     }
 
@@ -158,6 +162,7 @@ export class CreateComponent implements OnInit {
                     "year": data.year.toString()
                 }
 
+                this.isLoading = true;
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
@@ -168,8 +173,10 @@ export class CreateComponent implements OnInit {
                     } else {
                         this.toast.error(result.message);
                     }
+                    this.isLoading = false;
                 }, error => {
                     this.toast.error(error.statusText);
+                    this.isLoading = false;
                 })
             } catch (error) {
                 this.toast.error(error.statusText);
@@ -177,6 +184,7 @@ export class CreateComponent implements OnInit {
         } else {
             // Cập nhật
             try {
+                this.isLoading = true;
                 this.service.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
@@ -187,8 +195,10 @@ export class CreateComponent implements OnInit {
                     } else {
                         this.toast.error(result.message);
                     }
+                    this.isLoading = false;
                 }, error => {
                     this.toast.error(error.statusText);
+                    this.isLoading = false;
                 })
             } catch (error) {
                 this.toast.error(error.statusText);
@@ -247,11 +257,17 @@ export class CreateComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
-                unitName: jsonNode.unitName,
-                targetValue: jsonNode.targetValue,
-                targetValueUnitName: jsonNode.targetValueUnitName,
-                forecast: jsonNode.forecast,
-                forecastUnitName: jsonNode.forecastUnitName,
+
+                valueUnitId: jsonNode.valueUnitId,
+                valueUnitName: jsonNode.valueUnitName,
+                valueTarget: jsonNode.valueTarget,
+                valueForecast: jsonNode.valueForecast,
+
+                amountUnitId: jsonNode.amountUnitId,
+                amountUnitName: jsonNode.amountUnitName,
+                amountTarget: jsonNode.amountTarget,
+                amountForecast: jsonNode.amountForecast,
+
                 parentId: jsonNode.parentId,
             }
         }
@@ -261,8 +277,9 @@ export class CreateComponent implements OnInit {
     loadNodes() {
         if (!this.planId) return;
 
-        this.loading = true;
         try {
+            this.isLoading = true;
+
             this.targetService.getByPlanId(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -282,20 +299,21 @@ export class CreateComponent implements OnInit {
                 } else {
                     this.toast.error(result.message);
                 }
+                this.isLoading = false;
             }, error => {
                 this.toast.error(error.statusText);
+                this.isLoading = false;
             })
-
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;
     }
 
     openTargetModal() {
         this.targetCreateModal.isCreatePage = true;
         this.targetCreateModal.targetId = undefined;
         this.targetCreateModal.planId = this.planId;
+        this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.resetForm();
         this.targetCreateModal.loadNodes();
@@ -314,6 +332,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.isCreatePage = false;
         this.targetCreateModal.targetId = id;
         this.targetCreateModal.planId = this.planId;
+        this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
@@ -368,47 +387,43 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    submitPlanSelect($event) {
+    async submitPlanSelect($event) {
         try {
-            this.targetService.getByPlanId($event).subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let targets: TargetModel[] = result.data;
+            const result = <ApiReturnModel>await this.targetService.getByPlanId($event).toPromise();
+            if (result.code == 0) {
+                let targets: TargetModel[] = result.data;
 
-                    let map: string[] = [];
-                    for (let i = 0; i < targets.length; ++i) {
-                        const target = targets[i];
-                        if (!target.parentId) {
+                let map: string[] = [];
+                for (let i = 0; i < targets.length; ++i) {
+                    const target = targets[i];
+                    if (!target.parentId) {
 
-                            const oldId = target.id;
-                            target.id = undefined;
-                            target.planId = this.planId;
+                        const oldId = target.id;
+                        target.id = undefined;
+                        target.planId = this.planId;
 
-                            const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-                            map[oldId] = result2.data.id;
-                        }
+                        const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
+                        map[oldId] = result2.data.id;
                     }
-
-                    for (let i = 0; i < targets.length; ++i) {
-                        const target = targets[i];
-                        if (target.parentId) {
-
-                            const oldId = target.id;
-                            target.id = undefined;
-                            target.planId = this.planId;
-                            target.parentId = map[target.parentId];
-
-                            const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-                            map[oldId] = result2.data.id;
-                        }
-                    }
-
-                } else {
-                    this.toast.error(result.message);
                 }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
+
+                for (let i = 0; i < targets.length; ++i) {
+                    const target = targets[i];
+                    if (target.parentId) {
+
+                        const oldId = target.id;
+                        target.id = undefined;
+                        target.planId = this.planId;
+                        target.parentId = map[target.parentId];
+
+                        const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
+                        map[oldId] = result2.data.id;
+                    }
+                }
+
+            } else {
+                this.toast.error(result.message);
+            }
         } catch (error) {
             this.toast.error(error.statusText);
         }

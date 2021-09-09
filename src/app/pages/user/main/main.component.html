@@ -51,6 +51,12 @@
                         </div> 
                         <div *ngIf="userDetail" class="pr-5 pl-5">
                             <div class="row mb-3">
+                                <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-username' | translate}}:</p>
+                                <div class="col-lg-9 col-md-8">
+                                    <span class="font-weight-bold">{{userDetail.username}}</span>
+                                </div>
+                            </div> 
+                            <div class="row mb-3">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'user-fullname' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
                                     <span *ngIf="userDetail.firstName || userDetail.lastName" class="font-weight-bold">{{userDetail.firstName}} {{userDetail.lastName}}</span>

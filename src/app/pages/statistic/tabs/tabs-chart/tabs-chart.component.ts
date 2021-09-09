@@ -178,7 +178,6 @@ export class TabsChartComponent implements OnInit {
     this.checkTitleArea();
   }
   checkTitleArea() {
-    console.log(this.typeLocation);
     if (this.typeLocation == 'district') {
       this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
       this.checkTitleTime();
@@ -250,7 +249,6 @@ export class TabsChartComponent implements OnInit {
       for (let i = 0; i < data.length; i++) {
         this.barChartLabels.push(data[i].name);
       }
-      console.log(this.barChartLabels);
 
     }
     if (data.length == 1) {
@@ -259,7 +257,6 @@ export class TabsChartComponent implements OnInit {
       for (let i = 0; i < listWard.length; i++) {
         this.barChartLabels.push(listWard[i].name);
       }
-      console.log(this.barChartLabels);
     }
   }
   loadDataChart(index) {
@@ -294,7 +291,6 @@ export class TabsChartComponent implements OnInit {
           dataTableGenerate.push(value);
         }
         this.dataChartGenerateAll.push(dataTableGenerate);
-        console.log(this.dataChartGenerateAll);
       }
     }
 
@@ -313,7 +309,6 @@ export class TabsChartComponent implements OnInit {
 
         this.barChartData.push(value);
       }
-      console.log(this.dataChartGenerateAll);
       this.loadChart();
 
     }
@@ -328,7 +323,6 @@ export class TabsChartComponent implements OnInit {
 
         this.barChartData.push(value);
       }
-      console.log(this.barChartData);
       this.loadChart();
 
     }
@@ -348,7 +342,6 @@ export class TabsChartComponent implements OnInit {
     this.indexSelectTab = idx;
     if (this.modelCode == 3) {
       this.loadDataChart3(item.code);
-      console.log(item, idx)
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
 
@@ -356,7 +349,6 @@ export class TabsChartComponent implements OnInit {
 
     if (this.modelCode == 4) {
       this.loadDataChart(item.code);
-      console.log(item, idx)
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
     }
@@ -365,7 +357,6 @@ export class TabsChartComponent implements OnInit {
     this.itemClicked = -1;
     if (this.modelCode == 3) {
       this.loadDataChart3(item.code);
-      console.log(item, idx)
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
 
@@ -373,7 +364,6 @@ export class TabsChartComponent implements OnInit {
 
     if (this.modelCode == 4) {
       this.loadDataChart(item.code);
-      console.log(item, idx)
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
     }
@@ -448,7 +438,6 @@ export class TabsChartComponent implements OnInit {
         }
       }
 
-      console.log(this.barChartData);
       this.loadChart();
     }
     if (this.typeLocation == 'district') {
@@ -526,7 +515,6 @@ export class TabsChartComponent implements OnInit {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
     }
-    console.log(this.barChartData);
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {

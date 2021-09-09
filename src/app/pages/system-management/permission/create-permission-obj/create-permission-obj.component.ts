@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ObjClassModel, FuncModuleModel } from '../../shared/models/permission.model';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'create-permission-obj',
@@ -33,9 +34,9 @@ export class CreatePermissionObjComponent implements OnInit {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
-      nameEn: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.TextValidator]),
-      code: new FormControl('', [Validators.required, Validator.TrimValidator, Validator.ObjClassCodeValidator]),
+      name: new FormControl('', [Validators.required, Validator.TextValidator]),
+      nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
+      code: new FormControl('', [Validators.required, Validator.ObjClassCodeValidator]),
       subCode: new FormControl('', [Validator.CodeValidator]),
       funcModuleCode: new FormControl('', []),
       iconUrl: new FormControl('', [Validator.AvatarUrlValidator]),
@@ -71,6 +72,9 @@ export class CreatePermissionObjComponent implements OnInit {
 
   clickLink(){
     let form = this.actionFormGroup.value;
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
+    form.nameEn = Basic.trimAndRemoveDoubleSpace(form.nameEn);
+    form.code = Basic.trimAndRemoveDoubleSpace(form.code);
     let returnData = {
       id: this.id,
       form: form

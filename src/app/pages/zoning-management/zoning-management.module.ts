@@ -35,6 +35,34 @@ import { IndustrialClusterDetailCreateComponent } from './industrial-clusters/in
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { PopupDataWardComponent } from './reused/popup-data-ward/popup-data-ward.component';
+import { MarketComponent } from './market/market.component';
+import { MarketCreateComponent } from './market/market-create/market-create.component';
+import { MarketDetailComponent } from './market/market-detail/market-detail.component';
+import { MarketDetailCreateComponent } from './market/market-detail/market-detail-create/market-detail-create.component';
+import { IndustrialParkComponent } from './industrial-park/industrial-park.component';
+import { IndustrialParkCreateComponent } from './industrial-park/industrial-park-create/industrial-park-create.component';
+import { IndustrialParkDetailComponent } from './industrial-park/industrial-park-detail/industrial-park-detail.component';
+import { IndustrialParkDetailCreateComponent } from './industrial-park/industrial-park-detail/industrial-park-detail-create/industrial-park-detail-create.component';
+import { SupermarketComponent } from './supermarket/supermarket.component';
+import { SupermarketCreateComponent } from './supermarket/supermarket-create/supermarket-create.component';
+import { SupermarketDetailComponent } from './supermarket/supermarket-detail/supermarket-detail.component';
+import { SupermarketDetailCreateComponent } from './supermarket/supermarket-detail/supermarket-detail-create/supermarket-detail-create.component';
+import { MallComponent } from './mall/mall.component';
+import { MallCreateComponent } from './mall/mall-create/mall-create.component';
+import { MallDetailComponent } from './mall/mall-detail/mall-detail.component';
+import { MallDetailCreateComponent } from './mall/mall-detail/mall-detail-create/mall-detail-create.component';
+import { LpgComponent } from './lpg/lpg.component';
+import { LpgCreateComponent } from './lpg/lpg-create/lpg-create.component';
+import { LpgDetailComponent } from './lpg/lpg-detail/lpg-detail.component';
+import { LpgDetailCreateComponent } from './lpg/lpg-detail/lpg-detail-create/lpg-detail-create.component';
+import { PetrolComponent } from './petrol/petrol.component';
+import { PetrolCreateComponent } from './petrol/petrol-create/petrol-create.component';
+import { PetrolDetailComponent } from './petrol/petrol-detail/petrol-detail.component';
+import { PetrolDetailCreateComponent } from './petrol/petrol-detail/petrol-detail-create/petrol-detail-create.component';
+import { TradeSectorComponent } from './trade-sector/trade-sector.component';
+import { TradeSectorCreateComponent } from './trade-sector/trade-sector-create/trade-sector-create.component';
+import { TradeSectorDetailComponent } from './trade-sector/trade-sector-detail/trade-sector-detail.component';
+import { TradeSectorDetailCreateComponent } from './trade-sector/trade-sector-detail/trade-sector-detail-create/trade-sector-detail-create.component';
 
 @NgModule({
   declarations: [
@@ -63,7 +91,35 @@ import { PopupDataWardComponent } from './reused/popup-data-ward/popup-data-ward
     IndustrialClustersCreateComponent,
     IndustrialClusterDetailComponent,
     IndustrialClusterDetailCreateComponent,
-    PopupDataWardComponent
+    PopupDataWardComponent,
+    MarketComponent,
+    MarketCreateComponent,
+    MarketDetailComponent,
+    MarketDetailCreateComponent,
+    IndustrialParkComponent,
+    IndustrialParkCreateComponent,
+    IndustrialParkDetailComponent,
+    IndustrialParkDetailCreateComponent,
+    SupermarketComponent,
+    SupermarketCreateComponent,
+    SupermarketDetailComponent,
+    SupermarketDetailCreateComponent,
+    MallComponent,
+    MallCreateComponent,
+    MallDetailComponent,
+    MallDetailCreateComponent,
+    LpgComponent,
+    LpgCreateComponent,
+    LpgDetailComponent,
+    LpgDetailCreateComponent,
+    PetrolComponent,
+    PetrolCreateComponent,
+    PetrolDetailComponent,
+    PetrolDetailCreateComponent,
+    TradeSectorComponent,
+    TradeSectorCreateComponent,
+    TradeSectorDetailComponent,
+    TradeSectorDetailCreateComponent
   ],
   imports: [
     CommonModule,

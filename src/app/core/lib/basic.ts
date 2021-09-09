@@ -1,3 +1,4 @@
+import { FileSizeType } from "@shared/enums/fileSizeType";
 export class Basic {
     public static addDays (date, daysToAdd) {
         var _24HoursInMilliseconds = 86400000;
@@ -252,6 +253,38 @@ export class Basic {
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
         return `${time} ${day}-${month}-${year}`;
+    }
+
+    public static formatFileSize(size: number, type: FileSizeType) :number{
+        let returnVal = 0;
+        switch (type) {
+            case "KB":
+                returnVal = (size / (1024));
+                break;
+            case "MB":
+                returnVal = (size / (1024*1024));
+                break;
+            case "GB":
+                returnVal = (size / (1024*1024*1024));
+                break;
+            case "TB":
+                returnVal = (size / (1024*1024*1024*1024));
+                break;
+            default:
+                returnVal = size;
+                break;
+        }
+        return returnVal;
+    }
+
+    public static trimAndRemoveDoubleSpace(str: string) :string{
+        str = str.trim();
+        return str.replace(/\s+/g, ' ');
+    }
+
+    public static removeAllSpaces(str: string) :string{
+        str = str.trim();
+        return str.replace(/\s+/g, '');
     }
 }
 

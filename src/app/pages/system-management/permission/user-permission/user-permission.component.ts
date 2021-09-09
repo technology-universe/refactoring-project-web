@@ -59,6 +59,11 @@ export class UserPermissionComponent implements OnInit {
     this.selectedUser = [];
   }
 
+  onDeleteGroupPermission(){
+    this.selectedGroupPermission = null;
+    this.groupPermissionId = "";
+  }
+
   loadData(GP_id: string, searchKey: string){
     try {
       this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
@@ -108,7 +113,6 @@ export class UserPermissionComponent implements OnInit {
   onSearch($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    console.log(this.searchKey)
     this.loadData(this.groupPermissionId, this.searchKey);
   }
 

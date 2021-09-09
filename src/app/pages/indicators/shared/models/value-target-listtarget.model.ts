@@ -19,7 +19,9 @@ export class ValueTargetListTargetModel {
     //endDate: string
 
     valueUnitId: string
+    valueUnitName: string
     amountUnitId: string
+    amountUnitName: string
 
     amount: string
     value: string

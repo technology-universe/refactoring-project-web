@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -45,122 +47,136 @@
                             </div>
                         </div>
                         
-                        <div class="row mb-3">
-                            <p-treeTable [style.width]="treeTableWidth" [scrollable]="true" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
-                                <ng-template pTemplate="header">
-                                    <tr>
+                        <p-treeTable [scrollable]="true" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <ng-container *ngIf="planDetail && planDetail.report == '1'">
                                         <th>{{'indicator-target-name' | translate}}</th>
-                                        <!-- <th>{{'category-exim-good-unit' | translate}}</th> -->
+
+                                        <th>{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-value' | translate}}</th>
                                         
-                                        <ng-container *ngIf="planDetail && planDetail.report == '1'">
-                                            <th>{{'indicator-valuetarget-valueUnit' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-value' | translate}}</th>
-                                            
-                                            <th>{{'indicator-valuetarget-compare1' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-compare2' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-compare3' | translate}}</th>
-                                        </ng-container>
-                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
-                                            <th>{{'indicator-valuetarget-valueUnit' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-amountUnit' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-compare1' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-compare2' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-compare3' | translate}}</th>
+                                    </ng-container>
+                                    <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <th rowspan="2">{{'indicator-target-name' | translate}}</th>
 
-                                            <th>{{'indicator-valuetarget-data1' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-data1' | translate}} (Trị giá)</th>
-                                            <th>{{'indicator-valuetarget-data2' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-data2' | translate}} (Trị giá)</th>
-                                            <th>{{'indicator-valuetarget-data3' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-data3' | translate}} (Trị giá)</th>
-                                            <th>{{'indicator-valuetarget-data4' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-data4' | translate}} (Trị giá)</th>
-                                            <th>{{'indicator-valuetarget-data5' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-data5' | translate}} (Trị giá)</th>
-                                            
-                                            <th>{{'indicator-valuetarget-compare1' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-compare1' | translate}} (Trị giá)</th>
-                                            <th>{{'indicator-valuetarget-compare2' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-compare2' | translate}} (Trị giá)</th>
-                                            <th>{{'indicator-valuetarget-compare3' | translate}} (Số lượng)</th>
-                                            <th>{{'indicator-valuetarget-compare3' | translate}} (Trị giá)</th>
-                                        </ng-container>
-                                        <ng-container *ngIf="planDetail && planDetail.report == '3'">
-                                            <th>{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                        <!-- <th rowspan="2">{{'indicator-valuetarget-valueUnit' | translate}}</th> -->
+                                        <!-- <th rowspan="2">{{'indicator-valuetarget-amountUnit' | translate}}</th> -->
 
-                                            <th>{{'indicator-valuetarget-data1' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-data2' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-data3' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-data4' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-data5' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data1' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data3' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data5' | translate}}</th>
+                                        
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare2' | translate}}</th>
+                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
+                                    </ng-container>
+                                    <ng-container *ngIf="planDetail && planDetail.report == '3'">
+                                        <th>{{'indicator-target-name' | translate}}</th>
 
-                                            <th>{{'indicator-valuetarget-compare1' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-compare2' | translate}}</th>
-                                            <th>{{'indicator-valuetarget-compare3' | translate}}</th>
-                                        </ng-container>
-                                    </tr>
-                                </ng-template>
-                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                    <tr>
-                                        <td style="white-space: nowrap;">
-                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                            {{rowData.name}}
-                                        </td>
-                                        <!-- <td>{{rowData.unitName}}</td> -->
+                                        <th>{{'indicator-valuetarget-valueUnit' | translate}}</th>
 
-                                        <ng-container *ngIf="planDetail && planDetail.report == '1'">
-                                            <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id"><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td>
-                                            
-                                            <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        </ng-container>
-                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
-                                            <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id"><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td>
-                                            <td><select class="custom-select" [formControlName]="'valueTarget-amountUnitId-' + rowData.id"><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td>
-                                            
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <th>{{'indicator-valuetarget-data1' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-data2' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-data3' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-data4' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-data5' | translate}}</th>
 
-                                            <!-- <td>Đơn vị tính</td> -->
-                                        </ng-container>
-                                        <ng-container *ngIf="planDetail && planDetail.report == '3'">
-                                            <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id"><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td>
+                                        <th>{{'indicator-valuetarget-compare1' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-compare2' | translate}}</th>
+                                        <th>{{'indicator-valuetarget-compare3' | translate}}</th>
+                                    </ng-container>
+                                </tr>
+                                <tr class="SubHeader" *ngIf="planDetail && planDetail.report == '2'">
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th>Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th>Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="white-space: nowrap;">
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        {{rowData.name}}
+                                    </td>
+                                    <!-- <td>{{rowData.unitName}}</td> -->
 
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data1' | translate}}"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data2' | translate}}"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data3' | translate}}"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data4' | translate}}"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-data5' | translate}}"></td>
-                                            
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare1' | translate}}"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare2' | translate}}"></td>
-                                            <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg" placeholder="{{'indicator-valuetarget-compare3' | translate}}"></td>
-                                        </ng-container>
-                                    </tr>
-                                </ng-template>
-                            </p-treeTable>
-                        </div>
+                                    <ng-container *ngIf="planDetail && planDetail.report == '1'">
+                                        <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
+                                        <td class="text-center">{{ rowData.valueUnitName }}</td>
+
+                                        <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    </ng-container>
+                                    <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
+                                        <!-- <td><select class="custom-select" [formControlName]="'valueTarget-amountUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
+                                        <!-- <td class="text-center">{{ rowData.valueUnitName }}</td> -->
+                                        <!-- <td class="text-center">{{ rowData.amountUnitName }}</td> -->
+
+                                        <td><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    </ng-container>
+                                    <ng-container *ngIf="planDetail && planDetail.report == '3'">
+                                        <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
+                                        <td class="text-center">{{ rowData.valueUnitName }}</td>
+
+                                        <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        
+                                        <td><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                    </ng-container>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
 
 
                     </form>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                         <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> Lưu</button>
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
                             <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                         </div>
                     </div>

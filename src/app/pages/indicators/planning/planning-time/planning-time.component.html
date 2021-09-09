@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -42,9 +44,10 @@
                     <tr *ngFor="let time of times | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{time.name}}</td>
                         <td class="text-center">
-                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewReport' | translate}}"
+                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewData' | translate}}"
                                 (click)="viewReport(time.id)"><span class="mdi mdi-file-document text-primary"></span></button>
-
+                            <button class="btn btn-action" title="{{'indicator-plan_buttonViewReport' | translate}}"
+                                (click)="viewReportFull(time.id)"><span class="mdi mdi-file-excel text-primary"></span></button>
 
                             <button *ngIf="allowEdit" class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(time.id)"><span class="mdi mdi-pencil text-primary"></span></button>

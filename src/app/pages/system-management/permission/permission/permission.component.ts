@@ -63,6 +63,11 @@ export class PermissionComponent implements OnInit {
     this.loadPermissionByGroup(this.groupPermissionId);
   }
 
+  onDeleteGroupPermission(){
+    this.selectedGroupPermission = null;
+    this.groupPermissionId = "";
+  }
+
   //#region Object Class & Func Module
   loadObjClass(searchKey: string, funcModuleCode: string){
     try {
