@@ -65,6 +65,7 @@ export class CreateUserPermissionComponent implements OnInit {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
     this.groupPermissionId = groupPermissionId;
+    this.page = 1;
     this.selectionUsers = [];
     this.searchKey = "";
     this.loadData(this.searchKey, this.groupPermissionId);
