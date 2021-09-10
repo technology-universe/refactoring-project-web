@@ -26,6 +26,7 @@ export class LayerFieldsModel {
     apiURL: string;
     componentUI: string;
     seqNum: number;
+    required: number;
 }
 
 export class LayerEditorModel {

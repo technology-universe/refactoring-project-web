@@ -221,8 +221,6 @@ export class PopupDataComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }
-    console.log(this._basicInforData)
-    console.log(this._detailInforData)
   } 
 
   checkAndFormatValue(data: PopupDataModel, value: string){
