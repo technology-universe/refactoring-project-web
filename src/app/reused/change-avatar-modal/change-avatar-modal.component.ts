@@ -41,21 +41,30 @@ export class ChangeAvatarModalComponent implements OnInit {
   }
 
   onFileSelected($event){
-    this.fileUpload = $event.target.files[0];
-    let sizeInMB = Basic.formatFileSize(this.fileUpload.size, FileSizeType.mb)
-    if (this.fileUpload.type === "image/gif" || this.fileUpload.type === "image/png" || this.fileUpload.type === "image/jpeg") {
-      if (sizeInMB <= 15) this.isDisabled = false;
+    this.isDisabled = true;
+    this.fileUpload = null;
+    let file = $event.target.files[0] as File;
+    let type = file.type;
+    let size = file.size;
+    //rename input
+    let fileName = Basic.removeAllSpaces(file.name);
+    let nextSibling = $event.target.nextElementSibling;
+        nextSibling.innerText = fileName;
+    let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
+    if (type === "image/gif" || type === "image/png" || type === "image/jpeg") {
+      if (sizeInMB <= 15) {
+        this.isDisabled = false;
+        //convert new file
+        let blob = file.slice(0, size, type); 
+        this.fileUpload = new File([blob], fileName, {type: type});
+        //review avatar
+        const reader = new FileReader();
+        reader.onload = e => this.imgUrl = reader.result;
+        reader.readAsDataURL(this.fileUpload);
+      }
       else this.toast.error(this.translate.instant("user-upload_avatar-invalid_size"));
     }
     else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"));
-    //review avatar name
-    var fileName = Basic.removeAllSpaces(this.fileUpload.name);
-    var nextSibling = $event.target.nextElementSibling;
-    nextSibling.innerText = fileName;
-    //review avatar
-    const reader = new FileReader();
-    reader.onload = e => this.imgUrl = reader.result;
-    reader.readAsDataURL(this.fileUpload);
   }
 
   clickLink(){
