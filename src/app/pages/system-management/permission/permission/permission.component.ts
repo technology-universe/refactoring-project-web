@@ -303,9 +303,7 @@ export class PermissionComponent implements OnInit {
   }
 
   Perm_submitSaveChanges(data: PermissionActionModel){
-    let id = Basic.returnPermissionId(this.Perm_allPermission, data);
-    if (id) this.Perm_update(id, data);
-    else this.Perm_create(data);
+    this.Perm_update(data);
   }
 
   Perm_create(data: PermissionActionModel){
@@ -326,11 +324,9 @@ export class PermissionComponent implements OnInit {
     }
   }
 
-  Perm_update(id: string, data: PermissionActionModel){
+  Perm_update(data: PermissionActionModel){
     try {
-      this.permService.Perm_update(id, data).subscribe(rs => {
-        console.log(data)
-        console.log(rs)
+      this.permService.Perm_update(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_action_success'));
