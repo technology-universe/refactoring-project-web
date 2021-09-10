@@ -255,37 +255,40 @@ export class PermissionComponent implements OnInit {
 
   Perm_checkboxAll(type: string){
     let check;
-    let arr = [];
-    if (this.Perm_listPermissionByGroup.length < this.showingData.length) return false;
-    else {
-      for (let objClass of this.showingData) {
-        for (let perm of this.Perm_listPermissionByGroup){ 
-          if (objClass.id == perm.objClass.id) arr.push(perm);
+    if (this.groupPermissionId) {
+      let arr = [];
+      if (this.Perm_listPermissionByGroup.length < this.showingData.length) return false;
+      else {
+        for (let objClass of this.showingData) {
+          for (let perm of this.Perm_listPermissionByGroup){ 
+            if (objClass.id == perm.objClass.id) arr.push(perm);
+          }
         }
+        if (type == "view") {
+          check = arr.every(function (e) {
+            return e.allowView === 1;
+          });
+        }
+        if (type == "create") {
+          check = arr.every(function (e) {
+            return e.allowCreate === 1;
+          });
+         }
+         if (type == "update") {
+          check = arr.every(function (e) {
+            return e.​​​allowUpdate === 1;
+          });
+         }
+         if (type == "delete") {
+          check = arr.every(function (e) {
+            return e.allowDelete === 1;
+          });
+         }
       }
-      if (type == "view") {
-        check = arr.every(function (e) {
-          return e.allowView === 1;
-        });
-      }
-      if (type == "create") {
-        check = arr.every(function (e) {
-          return e.allowCreate === 1;
-        });
-       }
-       if (type == "update") {
-        check = arr.every(function (e) {
-          return e.​​​allowUpdate === 1;
-        });
-       }
-       if (type == "delete") {
-        check = arr.every(function (e) {
-          return e.allowDelete === 1;
-        });
-       }
-      
-      return check;
+    } else {
+      check = false;
     }
+    return check;
   }
 
   Perm_onCheckAll(type: string, isCheck: boolean) {
