@@ -42,29 +42,34 @@ export class ChangeAvatarModalComponent implements OnInit {
 
   onFileSelected($event){
     this.isDisabled = true;
-    this.fileUpload = null;
     let file = $event.target.files[0] as File;
-    let type = file.type;
-    let size = file.size;
-    //rename input
-    let fileName = Basic.removeAllSpaces(file.name);
-    let nextSibling = $event.target.nextElementSibling;
-        nextSibling.innerText = fileName;
-    let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
-    if (type === "image/gif" || type === "image/png" || type === "image/jpeg") {
-      if (sizeInMB <= 15) {
-        this.isDisabled = false;
-        //convert new file
-        let blob = file.slice(0, size, type); 
-        this.fileUpload = new File([blob], fileName, {type: type});
-        //review avatar
-        const reader = new FileReader();
-        reader.onload = e => this.imgUrl = reader.result;
-        reader.readAsDataURL(this.fileUpload);
+    //check if upload file
+    if (file) this.fileUpload = null;
+    else if (!file && this.fileUpload) file = this.fileUpload;
+    //check file exist
+    if (file) {
+      let type = file.type;
+      let size = file.size;
+      //rename input
+      let fileName = Basic.removeAllSpaces(file.name);
+      let nextSibling = $event.target.nextElementSibling;
+          nextSibling.innerText = fileName;
+      let sizeInMB = Basic.formatFileSize(size, FileSizeType.mb);
+      if (type === "image/gif" || type === "image/png" || type === "image/jpeg") {
+        if (sizeInMB <= 15) {
+          this.isDisabled = false;
+          //convert new file
+          let blob = file.slice(0, size, type); 
+          this.fileUpload = new File([blob], fileName, {type: type});
+          //review avatar
+          const reader = new FileReader();
+          reader.onload = e => this.imgUrl = reader.result;
+          reader.readAsDataURL(this.fileUpload);
+        }
+        else this.toast.error(this.translate.instant("user-upload_avatar-invalid_size"));
       }
-      else this.toast.error(this.translate.instant("user-upload_avatar-invalid_size"));
+      else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"));
     }
-    else this.toast.error(this.translate.instant("user-upload_avatar-invalid_format"));
   }
 
   clickLink(){
