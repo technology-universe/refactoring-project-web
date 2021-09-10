@@ -17,6 +17,12 @@ p-treeTable {
     }
 }
 
-.p-treetable-scrollable-body {
+/* .p-treetable-scrollable-body {
     padding-bottom: 20px !important;
+} */
+
+.content-wrapper {
+    .card-body {
+        padding-bottom: 0px !important;
+    }
 }

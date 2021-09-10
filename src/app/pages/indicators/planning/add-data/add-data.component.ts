@@ -49,6 +49,7 @@ export class AddDataComponent implements OnInit {
     amountUnitName: string = "";
 
     isLoading: boolean;
+    scrollHeight: string;
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -94,6 +95,10 @@ export class AddDataComponent implements OnInit {
         this.loadNodes();
 
         this.routerService.routeReuseStrategy.shouldReuseRoute = () => false;
+    }
+
+    ngAfterViewInit() {
+        this.scrollHeight = (window.innerHeight - 400).toString() + "px";
     }
 
     createFormGroup() {

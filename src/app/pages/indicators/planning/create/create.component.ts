@@ -91,6 +91,10 @@ export class CreateComponent implements OnInit {
     }
 
     ngAfterViewInit() {
+        this.targetCreateModal.passEntry.subscribe(() => {
+            this.closeTargetModal();
+        })
+
         this.planningSelectModal.passEntry.subscribe(() => {
             this.closePlanModal();
         })
@@ -318,10 +322,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.resetForm();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
-
-        this.targetCreateModal.passEntry.subscribe(() => {
-            this.closeTargetModal();
-        })
     }
 
     closeTargetModal() {
@@ -337,10 +337,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
-
-        this.targetCreateModal.passEntry.subscribe(() => {
-            this.closeTargetModal();
-        })
     }
 
     targetDelete(id: string) {

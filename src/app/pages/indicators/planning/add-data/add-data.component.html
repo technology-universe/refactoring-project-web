@@ -26,7 +26,7 @@
 
                         <input type="hidden" formControlName="id">
 
-                        <div class="row mb-3">
+                        <div class="row">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" formControlName="name">
@@ -38,7 +38,7 @@
                             </div>
                         </div>
 
-                        <div class="row mb-3">
+                        <div class="row">
                             <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="custom-select" style="width: 25%;" formControlName="timeId">
@@ -47,7 +47,7 @@
                             </div>
                         </div>
                         
-                        <p-treeTable [scrollable]="true" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <ng-container *ngIf="planDetail && planDetail.report == '1'">
@@ -61,20 +61,14 @@
                                         <th>{{'indicator-valuetarget-compare3' | translate}}</th>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '2'">
-                                        <th rowspan="2">{{'indicator-target-name' | translate}}</th>
+                                        <th rowspan="3" style="width: 300px !important">{{'indicator-target-name' | translate}}</th>
 
                                         <!-- <th rowspan="2">{{'indicator-valuetarget-valueUnit' | translate}}</th> -->
                                         <!-- <th rowspan="2">{{'indicator-valuetarget-amountUnit' | translate}}</th> -->
 
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data1' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data3' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data5' | translate}}</th>
-                                        
-                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare2' | translate}}</th>
-                                        <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
+                                        <th colspan="6" style="width: 720px !important; background-color: #e9ecef !important;">Năm báo cáo</th>
+                                        <th colspan="4" style="width: 480px !important; background-color: #d4d4d4 !important;">Năm trước</th>
+                                        <th colspan="6" style="width: 720px !important; background-color: #e9ecef !important;">Tỷ lệ (%)</th>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                         <th>{{'indicator-target-name' | translate}}</th>
@@ -91,6 +85,17 @@
                                         <th>{{'indicator-valuetarget-compare2' | translate}}</th>
                                         <th>{{'indicator-valuetarget-compare3' | translate}}</th>
                                     </ng-container>
+                                </tr>
+                                <tr *ngIf="planDetail && planDetail.report == '2'">                                       
+                                    <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data1' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data3' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-data4' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-data5' | translate}}</th>
+                                    
+                                    <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare1' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;">{{'indicator-valuetarget-compare2' | translate}}</th>
+                                    <th colspan="2" style="width: 240px !important;" class="stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
                                 </tr>
                                 <tr class="SubHeader" *ngIf="planDetail && planDetail.report == '2'">
                                     <th>Số lượng <br > ({{ amountUnitName }})</th>
@@ -113,13 +118,9 @@
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
-                                    <td style="white-space: nowrap;">
-                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                        {{rowData.name}}
-                                    </td>
-                                    <!-- <td>{{rowData.unitName}}</td> -->
-
                                     <ng-container *ngIf="planDetail && planDetail.report == '1'">
+                                        <td><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <td class="text-center">{{ rowData.valueUnitName }}</td>
 
@@ -129,6 +130,10 @@
                                         <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <td style="width: 300px !important">
+                                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
+                                        </td>
+
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-amountUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <!-- <td class="text-center">{{ rowData.valueUnitName }}</td> -->
@@ -153,6 +158,8 @@
                                         <td class="stripedRow"><input [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
+                                        <td><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <td class="text-center">{{ rowData.valueUnitName }}</td>
 
