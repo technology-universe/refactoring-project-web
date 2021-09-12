@@ -40,9 +40,11 @@ export class ClickResultModel {
     objClass: LayerEditorModel;
 }
 
-export class UpdateFieldNameModel {
+export class UpdateObjFieldModel {
     name: string;
     nameEn: string;
+    seqNum: number;
+    required: number;
 }
 
 export class PopupDataModel {
