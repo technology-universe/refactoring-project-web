@@ -38,6 +38,8 @@ export class Report2Component implements OnInit {
   treeNodes: TreeNode[] = [];
   treeService: TreeService;
 
+  scrollHeight: string;
+
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService
@@ -70,6 +72,8 @@ export class Report2Component implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planDetail = result.data;
+
+          this.scrollHeight = (window.innerHeight - 310).toString() + "px";
         } else {
           this.toast.error(result.message);
         }

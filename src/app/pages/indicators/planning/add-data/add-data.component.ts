@@ -92,13 +92,9 @@ export class AddDataComponent implements OnInit {
         await this.loadTime();
         await this.loadUnit();
         await this.loadData();
-        this.loadNodes();
+        await this.loadNodes();
 
         this.routerService.routeReuseStrategy.shouldReuseRoute = () => false;
-    }
-
-    ngAfterViewInit() {
-        this.scrollHeight = (window.innerHeight - 400).toString() + "px";
     }
 
     createFormGroup() {
@@ -163,6 +159,14 @@ export class AddDataComponent implements OnInit {
                     "timeId": this.isCreatePage ? (this.currentTimeId ? this.currentTimeId : this.times[0].id) : this.timeId
                 });
                 this.planDetail = result.data;
+
+                if(this.planDetail.report == "1") {
+                    this.scrollHeight = (window.innerHeight - 360).toString() + "px";
+                } else if(this.planDetail.report == "2") {
+                    this.scrollHeight = (window.innerHeight - 440).toString() + "px";
+                } else {
+                    this.scrollHeight = (window.innerHeight - 450).toString() + "px";
+                }
             } else {
                 this.toast.error(result.message);
             }
@@ -243,33 +247,29 @@ export class AddDataComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes() {
+    async loadNodes() {
         try {
             this.isLoading = true;
-            this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.valueTargetListTargets = result.data;
-                    this.createFormGroup();
 
-                    for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
-                        const valueTargetListTarget = this.valueTargetListTargets[i];
-                        let treeNode = this.json2TreeNode(valueTargetListTarget);
-                        let treeNodeItem = new TreeNodeItem(valueTargetListTarget.id, valueTargetListTarget.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
+            const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).toPromise();
+            if (result.code == 0) {
+                this.valueTargetListTargets = result.data;
+                this.createFormGroup();
 
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes;
-                } else {
-                    this.toast.error(result.message);
+                for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+                    const valueTargetListTarget = this.valueTargetListTargets[i];
+                    let treeNode = this.json2TreeNode(valueTargetListTarget);
+                    let treeNodeItem = new TreeNodeItem(valueTargetListTarget.id, valueTargetListTarget.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-                this.isLoading = false;
-            }, error => {
-                this.toast.error(error.statusText);
-                this.isLoading = false;
-            })
 
+                this.treeService.buildTree();
+                this.treeNodes = this.treeService.treeNodes;
+            } else {
+                this.toast.error(result.message);
+            }
+
+            this.isLoading = false;
         } catch (error) {
             this.toast.error(error.statusText);
             this.isLoading = false;
