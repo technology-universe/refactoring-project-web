@@ -10,7 +10,9 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-ind-clt-det' | translate}}</span>
+                <span *ngIf="typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-new' | translate}}</span>
+                <span *ngIf="typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-upgrade' | translate}}</span>
+                <span *ngIf="typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-expand' | translate}}</span>
             </h4>
         </div>
     </div>

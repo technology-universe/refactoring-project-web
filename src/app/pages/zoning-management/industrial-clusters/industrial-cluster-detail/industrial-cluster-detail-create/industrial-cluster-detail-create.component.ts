@@ -61,6 +61,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
     listEconomicNames = [];
+
+    type: string;
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
@@ -170,7 +172,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
 
         let typeValue = {
-            'code': data.industrialClustersDetailType
+            'code': this.typeIndClt
         }
 
         let shape: any;
@@ -333,26 +335,27 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.type = this.typeIndClt
         this.isHidden = false;
         this.getDistrict();
         // Thông tin quy hoạch
-        this.getIndCluster();
+        // this.getIndCluster();
         // Loại phân bổ
-        this.getIndClusterDetailType();
+        this.getObjTypeByObjClass('IndustrialClustersType', this.typeIndClt);
         // Ngành nghề
         this.loadNodes();
         //
-        if (this.indCltDetId == "" || this.indCltDetId === undefined) {
-            this.actionFormGroup.patchValue({
-                industrialClustersCode: this.industrialClusterCode,
-                industrialClustersDetailType: this.typeIndClt
-            })
-            this.isCreatePage = true
-        }
-        else {
-            this.loadData(this.indCltDetId);
-            this.isCreatePage = false
-        }
+        // if (this.indCltDetId == "" || this.indCltDetId === undefined) {
+        //     this.actionFormGroup.patchValue({
+        //         industrialClustersCode: this.industrialClusterCode,
+        //         industrialClustersDetailType: this.type
+        //     })
+        //     this.isCreatePage = true
+        // }
+        // else {
+        //     this.loadData(this.indCltDetId);
+        //     this.isCreatePage = false
+        // }
     }
 
     close() {
@@ -453,32 +456,27 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
     }
 
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
+    getObjTypeByObjClass(type: string, typeDetail: string){
         try {
-            this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    // LẤY LOAI PHÂN BỔ
-    getIndClusterDetailType() {
-        try {
-            this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
+            this.industrialClustersDetailService.getIndClusterDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
+                    this.type = Object.assign({}, ...this.listTypes).name
+
+
+                    if (this.indCltDetId == "" || this.indCltDetId === undefined) {
+                        this.actionFormGroup.patchValue({
+                            industrialClustersCode: this.industrialClusterCode,
+                            industrialClustersDetailType: this.type
+                        })
+                        this.isCreatePage = true
+                    }
+                    else {
+                        this.loadData(this.indCltDetId);
+                        this.isCreatePage = false
+                    }
                 } else {
                     this.toast.error(result.message);
                 }

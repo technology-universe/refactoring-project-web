@@ -6,8 +6,13 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-clt-det-update' | translate}}</span>
-                <span *ngIf="isCreatePage">{{'zoning-management-ind-clt-det-create' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-update-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-update-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-update-expand' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-create-new' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-create-upgrade' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-create-expand' | translate}}</span>
+                
             </h4>
         </div>
     </div>
@@ -370,13 +375,15 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-type'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="industrialClustersDetailType"
+                                <!-- <select formControlName="industrialClustersDetailType"
                                     class="form-control custom-select edit-form" name="industrialClustersDetailType"
                                     disabled>
                                     <option *ngFor="let type of listTypes" [value]="type.code">
                                         {{type.name}}
                                     </option>
-                                </select>
+                                </select> -->
+                                <input type="text" class="form-control form-control-lg" id="industrialClustersDetailType" 
+                                            formControlName="industrialClustersDetailType" readonly>
                                 <div *ngIf="actionFormGroupControl.industrialClustersDetailType.invalid && (actionFormGroupControl.industrialClustersDetailType.dirty || actionFormGroupControl.industrialClustersDetailType.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.industrialClustersDetailType.errors.required">

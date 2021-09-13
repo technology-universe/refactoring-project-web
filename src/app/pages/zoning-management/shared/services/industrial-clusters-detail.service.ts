@@ -136,4 +136,15 @@ export class IndustrialClustersDetailService {
                                                             .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
+
+    getIndClusterDetailTypeByObjClass(type: string){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+                                                            .replace('{objClass}', type)
+        return this.http.get(url, { headers: headers });
+    }
 }

@@ -223,7 +223,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             infIvmCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
             upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('', [Validators.required]),
+            isActive: new FormControl('1', [Validators.required]),
             createdAt: new FormControl(''),
             updatedAt: new FormControl('')
         });
