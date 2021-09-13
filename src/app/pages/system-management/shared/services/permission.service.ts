@@ -267,12 +267,12 @@ export class PermissionService {
     return this.http.post(url, data, {headers: headers});
   }
 
-  Perm_update(id: string, data: PermissionActionModel){
+  Perm_update( data: PermissionActionModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE).replace("{id}", id);    
+    const url = this.systemApiUrl.concat(Constant.SM_PERM_UPDATE);    
     return this.http.put(url, data, {headers: headers});
   }
   //#endregion

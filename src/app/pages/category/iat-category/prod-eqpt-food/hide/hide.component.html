@@ -11,7 +11,9 @@
 </div>
 
 <div class="col-12">
-    <p-table [value]="products" [(selection)]="selectedNodes" dataKey="code">
+    <p-table [value]="products" [(selection)]="selectedNodes" dataKey="code"
+    [scrollable]="true" scrollHeight="calc(60vh - 50px)">
+
         <ng-template pTemplate="caption">
             <div class="p-d-flex">
                 <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
@@ -23,16 +25,16 @@
         <ng-template pTemplate="header">
             <tr>
                 <th style="width: 5% !important;">#</th>
-                <th>{{'category-prod-eqpt-food-code_label' | translate}}</th>
+                <th style="width: 25% !important;">{{'category-prod-eqpt-food-code_label' | translate}}</th>
                 <th>{{'category-prod-eqpt-food-name_label' | translate}}</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-product>
             <tr>
-                <td>
+                <td style="width: 5%">
                     <p-tableCheckbox [value]="product"></p-tableCheckbox>
                 </td>
-                <td>{{product.code}}</td>
+                <td style="width: 25%">{{product.code}}</td>
                 <td>{{product.name}}</td>
             </tr>
         </ng-template>

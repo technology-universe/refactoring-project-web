@@ -128,7 +128,7 @@ export class PopupComponent implements OnInit {
           let layerFields = result.data as LayerFieldsModel[];
           this.checkNotSharingFields(layerFields);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

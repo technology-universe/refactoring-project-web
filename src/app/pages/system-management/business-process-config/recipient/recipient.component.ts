@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, SimpleChanges, ViewChild } from '@angular/core';
 import { RecipientService } from '../shared/services/recipient.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -11,6 +11,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { UsersModel } from '../../shared/models/user.model';
 import { Basic } from '@core/lib/basic';
 import { CreateRecipientComponent } from '../create-recipient/create-recipient.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'bpc-recipient',
@@ -34,7 +35,7 @@ export class RecipientComponent implements OnInit {
   //create
   @ViewChild(CreateRecipientComponent) createModal;
   
-  constructor(private recipientService: RecipientService, private router: Router, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, private recipientService: RecipientService, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
 
   ngOnInit(): void {
@@ -52,7 +53,7 @@ export class RecipientComponent implements OnInit {
         if (result.code == 0) {
           this.showingData = result.data as RecipientModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -129,7 +130,7 @@ export class RecipientComponent implements OnInit {
             else this.toast.success(this.translate.instant('busi-proc-config-recipient_delete-success'));
             this.loadData(this.searchKey, this.stepId);
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -163,7 +164,7 @@ export class RecipientComponent implements OnInit {
             this.toast.success(this.translate.instant('busi-proc-config-recipient_create-success'));
             this.loadData(this.searchKey, this.stepId);
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);

@@ -31,6 +31,8 @@ export class CreateComponent implements OnInit {
   loading: boolean;
   treeNodes: TreeNode[] = [];
   selectedNode: TreeNode;
+  isShow: boolean;
+  showValue: string;
 
   constructor(public service: DepartmentService, public toast: ToastrService
     , private routerService: Router
@@ -56,11 +58,14 @@ export class CreateComponent implements OnInit {
       name: new FormControl('', [Validators.required]),
       parentId: new FormControl(''),
       parentText: new FormControl(''),
-      show: new FormControl('1', [Validators.required])
     });
     this.checkUrl();
     if (!this.isCreatePage && this._id) {
       this.loadData();
+    }
+    else {
+      this.showValue = '1';
+      this.isShow = true;
     }
     this.loadNodes();
   }
@@ -83,10 +88,6 @@ export class CreateComponent implements OnInit {
 
   get parentText() {
     return this.actionFormGroup.get('parentText');
-  }
-
-  get show() {
-    return this.actionFormGroup.get('show');
   }
 
   get actionFormGroupComtrol() {
@@ -112,8 +113,14 @@ export class CreateComponent implements OnInit {
             "name": this._detail.name,
             "parentId": this._detail.parentId,
             "parentText": this._detail.parent == null ? "" : (this._detail.parent.code + ": " + this._detail.parent.name),
-            "show": this._detail.show
           });
+          this.showValue = this._detail.show
+          if (this.showValue == '0'){
+            this.isShow = false;
+          }
+          else {
+            this.isShow = true
+          }
 
         } else {
           this.toast.error(result.message);
@@ -127,15 +134,14 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    this.routerService.navigate(['category/shared/7'], { queryParams: {} });
+    this.routerService.navigate(['category/shared/7/'], { queryParams: {} });
   }
 
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as DepartmentModel;
-
     data.parentId = data.parentId == '' ? null : data.parentId;
-
+    data.show = this.showValue
     if (data.id.toString() === '') {
       // Tạo mới
       try {
@@ -143,7 +149,7 @@ export class CreateComponent implements OnInit {
           "code": data.code,
           "name": data.name,
           "parentId": data.parentId,
-          "show": data.show
+          "show": this.showValue
         }
 
         this.service.create(reqObjectData).subscribe(rs => {
@@ -273,5 +279,13 @@ export class CreateComponent implements OnInit {
     this.selectedNode = null;
   }
 
-
+  toggleShow(){
+    this.isShow = !this.isShow;
+    if (this.isShow == true){
+      this.showValue = '1';
+    }
+    else {
+      this.showValue = '0';
+    }
+  }
 }

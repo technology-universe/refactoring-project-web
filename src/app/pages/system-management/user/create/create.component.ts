@@ -11,6 +11,7 @@ import { RoleModel } from "@shared/models/auth.model";
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-create',
@@ -36,7 +37,7 @@ export class CreateComponent implements OnInit {
    //role infor modal
    @ViewChild(RoleInfoModalComponent) roleInforModal;
 
-  constructor(public toast: ToastrService, public translate: TranslateService, private userService: UserService,
+  constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private userService: UserService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
     this.activatedRoute.params.subscribe(params => {
       this.userId = params.id
@@ -170,7 +171,7 @@ export class CreateComponent implements OnInit {
             "department":this.userDetail.department ? this.userDetail.department.code : ""
           });
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -246,7 +247,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this.listRoles = result.data as RoleModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -262,7 +263,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this.listPositions = result.data as RoleModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -278,7 +279,7 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this.listDepartments = result.data as RoleModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -296,7 +297,7 @@ export class CreateComponent implements OnInit {
           this.toast.success(this.translate.instant("user-create-success"));
           this.routerService.navigate(['system-management/user'], {queryParams: {}});
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -314,7 +315,7 @@ export class CreateComponent implements OnInit {
           this.toast.success(this.translate.instant("user-edit-success"));
           this.routerService.navigate(['system-management/user'], {queryParams: {}});
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

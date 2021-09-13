@@ -9,6 +9,7 @@ import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'layer-list',
@@ -36,7 +37,7 @@ export class LayerListComponent implements OnInit {
   isCollapseDataLayer: boolean = false;
   isCollapseZoningLayer: boolean = false;
   
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
+  constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private userPermService: UserPermissionService) { 
       //subcribes when search select layer and turn layer visible
       this.pubSubService.onSelectLayerSubjectEvent.subscribe(data=>{
@@ -59,7 +60,7 @@ export class LayerListComponent implements OnInit {
             if (!this.checkPermission(layer, this._permissionViewType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

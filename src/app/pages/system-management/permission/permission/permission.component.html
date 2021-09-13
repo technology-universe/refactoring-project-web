@@ -3,10 +3,6 @@
         <div class="detail-page">
             <div class="title">
                 <span>{{'permission-perm-obj' | translate}}</span>
-                <div class="group-right-items">
-                    <!-- <button class="btn btn-success" *ngIf="Perm_isShowSaveBtn" (click)="Perm_submitSaveChanges()" title="{{'global_submit-all-changes' | translate}}"><i class="mdi mdi-content-save-outline"></i></button> -->
-                    <!-- <button class="btn btn-primary" (click)="PO_openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button> -->
-                </div>
             </div> 
             <div class="mb-2">
                 <searchbox [id]='"searchPermissionId"' (onSearch)="searchObjClass($event)"></searchbox>

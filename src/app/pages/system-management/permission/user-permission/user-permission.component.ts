@@ -11,6 +11,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'user-permission',
@@ -45,7 +46,7 @@ export class UserPermissionComponent implements OnInit {
   selectedUser: string[] = [];
   isCheckAll: boolean = false;
 
-  constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
 
   ngOnInit(): void {
@@ -59,6 +60,11 @@ export class UserPermissionComponent implements OnInit {
     this.selectedUser = [];
   }
 
+  onDeleteGroupPermission(){
+    this.selectedGroupPermission = null;
+    this.groupPermissionId = "";
+  }
+
   loadData(GP_id: string, searchKey: string){
     try {
       this.permService.UP_getListByGroupPermission(GP_id, searchKey).subscribe(rs => {
@@ -66,7 +72,7 @@ export class UserPermissionComponent implements OnInit {
         if (result.code == 0) {
           this.showingData = result.data  as UserPermissionModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -108,7 +114,6 @@ export class UserPermissionComponent implements OnInit {
   onSearch($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    console.log(this.searchKey)
     this.loadData(this.groupPermissionId, this.searchKey);
   }
 
@@ -131,7 +136,7 @@ export class UserPermissionComponent implements OnInit {
               this.toast.success(this.translate.instant('permission-user_perm_create_success'));
               this.loadData(this.groupPermissionId, this.searchKey)
             } else {
-              this.toast.error(result.message);
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
           }, error => {
             this.toast.error(error.statusText);
@@ -183,7 +188,7 @@ export class UserPermissionComponent implements OnInit {
             this.loadData(this.groupPermissionId, this.searchKey);
             this.selectedUser = [];
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);

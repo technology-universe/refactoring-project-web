@@ -8,6 +8,7 @@ import { Basic } from '@core/lib/basic';
 import { Validator, MustMatch } from '@core/lib/validator';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ChangePassUserModel } from '../shared/models/user.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-update-pwd',
@@ -23,7 +24,7 @@ export class UpdatePwdComponent implements OnInit {
   //form
   actionFormGroup: FormGroup;
 
-  constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
+  constructor(public authService:AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, private formBuilder: FormBuilder) { }
 
   ngOnInit(): void {
@@ -55,7 +56,7 @@ export class UpdatePwdComponent implements OnInit {
           this.toast.success(this.translate.instant("user-change-pass-success"));
           this.routerService.navigate(['/user'], {})
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

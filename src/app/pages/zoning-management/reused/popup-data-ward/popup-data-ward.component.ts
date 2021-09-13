@@ -1,12 +1,10 @@
-import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import { LayerListModel } from '@shared/models/layerlist.model';
@@ -34,7 +32,7 @@ export class PopupDataWardComponent implements OnInit {
    **Component hiển thị chọn quận/huyện phường/xã khi phân bổ quy hoạch**
    **********************************************************************/
 
-  //#region variable constant
+  //#region variable golbal
   @Output() onClose = new EventEmitter<object>();
   @Output() onSelectLocation = new EventEmitter<object>();
   @Output() onAction = new EventEmitter<object>();
@@ -43,25 +41,10 @@ export class PopupDataWardComponent implements OnInit {
   _currentRole: string = "";
   _permissionUpdateType: PermissionType = PermissionType.update;
   _permissionDeleteType: PermissionType = PermissionType.delete;
-  listLayers: LayerListModel[] = [];
-  currentLayer: LayerListModel;
   //popup
-  _dic: LayerFieldsModel[] = [];
-  _sortDic: LayerFieldsModel[] = [];
-  _basicInforData: object;
-  _detailInforData: object;
-  _isShowBasicInfor: boolean = true;
-  _isShowDetailInfor: boolean = true;
   _isMinimizePopup: boolean = false;
-  position: string = 'top-right';
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
-  widgetChose: string;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
-  content: string = "";
+  position: string = 'top-right';
   isHiddenPopup: boolean = true;
   // disctric and ward data
   listDistrictCodes: DistrictModel[] = [];
@@ -70,6 +53,8 @@ export class PopupDataWardComponent implements OnInit {
   wardCode: string = "";
   addingData: any;
   isAddingFeature: boolean = false;
+  // other widget call
+  widgetChose: string;
   //#endregion
 
   constructor(public translate: TranslateService, private pubSubService: PubSubService, public industrialClustersDetailService: IndustrialClustersDetailService,
@@ -86,8 +71,6 @@ export class PopupDataWardComponent implements OnInit {
   open($event) {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
-    this._isShowBasicInfor = true;
-    this._isShowDetailInfor = true;
     this.getDistrict();
     this.getAllWard();
     this.widgetChose = $event;
@@ -107,14 +90,6 @@ export class PopupDataWardComponent implements OnInit {
     return typeof value;
   }
 
-  toggleBasicInfor() {
-    this._isShowBasicInfor = !this._isShowBasicInfor;
-  }
-
-  toggleDetailInfor() {
-    this._isShowDetailInfor = !this._isShowDetailInfor;
-  }
-
   tooglePopupSize() {
     this._isMinimizePopup = !this._isMinimizePopup;
   }
@@ -130,7 +105,7 @@ export class PopupDataWardComponent implements OnInit {
       this.industrialClustersDetailService.getDistrict().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listDistrictCodes = result.data
+          this.listDistrictCodes = result.data;
         } else {
           this.toast.error(result.message);
         }
@@ -147,7 +122,7 @@ export class PopupDataWardComponent implements OnInit {
       this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listWardCodes = result.data
+          this.listWardCodes = result.data;
         } else {
           this.toast.error(result.message);
         }

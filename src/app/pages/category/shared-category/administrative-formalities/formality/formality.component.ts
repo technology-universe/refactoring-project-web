@@ -45,7 +45,7 @@ export class FormalityComponent implements OnInit {
     modalType: string;
 
     lgspList: LgspAdmstrProcedModel[] = []
-
+    isHide: boolean
     constructor(private router: Router, private service: FormalityService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: SectorService,
         private lgspService: LgspService, public translate: TranslateService) {
@@ -247,9 +247,15 @@ export class FormalityComponent implements OnInit {
     syncConfig() {
         this.notify()
         this.title = "warning-conflict-data";
-        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
-        this.modalType = "normal";
-
+        if (this.createCount == 0 && this.updateCount == 0) {
+            this.isHide = false;
+            this.subTitle = this.translate.instant('no-data-need-sync')
+        }
+        else
+        {
+            this.isHide = true;
+            this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        }
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0

@@ -1,7 +1,7 @@
 export class FreshFoodModel {
     id: string;
     name: string
-    show: number
+    show: string
     lgspId: string
     syncStatus: string
     syncDate: string
