@@ -10,10 +10,11 @@
     </div>
 </div>
 <div class="col-12">
-    <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true"
-        columnResizeMode="expand" styleClass="p-treetable-sm"
-        selectionMode="checkbox" [(selection)]="selectedNodes">
-        
+    <p-treeTable [value]="treeNodes"
+    styleClass="p-treetable-sm"
+    [resizableColumns]="true"
+    selectionMode="checkbox" [(selection)]="selectedNodes"
+    [scrollable]="true" scrollHeight="calc(60vh - 50px)">        
         <ng-template pTemplate="caption">
             <div class="p-d-flex">
                 <p-treeTableHeaderCheckbox></p-treeTableHeaderCheckbox>
@@ -24,8 +25,8 @@
         </ng-template>
         <ng-template pTemplate="header">
             <tr>
-                <th>#</th>
-                <th style="width: 100px;">{{'category-exim-good-code' | translate}}</th>
+                <th style="width: 5%;">#</th>
+                <th style="width: 25%;">{{'category-exim-good-code' | translate}}</th>
                 <th>{{'category-exim-good-name' | translate}}</th>
             </tr>
         </ng-template>
@@ -34,7 +35,7 @@
                 <td style="width: 5% !important">
                     <p-treeTableCheckbox [value]="rowNode"></p-treeTableCheckbox>
                 </td>
-                <td style="white-space: nowrap;">
+                <td style="width: 25%;">
                     <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                     {{rowData.code}}
                 </td>
