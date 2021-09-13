@@ -238,7 +238,7 @@ export class Validator{
     let type = control.value as string;
     if (!type) return null;
     type = type.toLowerCase();
-    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif|svg)$/);
+    let pattern = new RegExp(/^https?:\/\/.[^\s]+\.(?:png|jpe?g|gif|svg)$/);
     let valid =  pattern.test(type);
     if (!valid) {
       return  {

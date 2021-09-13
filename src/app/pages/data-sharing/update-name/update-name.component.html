@@ -8,7 +8,7 @@
     <div class="modal-body bg-white">
         <form class="form" [formGroup]='actionFormGroup'>
             <div class="row mb-1 pt-0 pb-0">
-                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name' | translate}}:</label>
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name' | translate}} <span class="text-danger">*</span>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'global_name' | translate}}">
                     <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
@@ -22,7 +22,7 @@
                 </div>
             </div>
             <div class="row mb-1 pt-0 pb-0">
-                <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name_en' | translate}}:</label>
+                <label for="nameEn" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'global_name_en' | translate}} <span class="text-danger">*</span>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="nameEn" formControlName="nameEn" placeholder="{{'global_name_en' | translate}}">
                     <div *ngIf="nameEn.invalid && (nameEn.dirty || nameEn.touched)" class="error-status">
@@ -36,7 +36,24 @@
                 </div>
             </div>
             <div class="row mb-1 pt-0 pb-0">
-                <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}}:</label>
+                <label for="required" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-required' | translate}} <span class="text-danger">*</span>:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="required" class="form-control custom-select edit-form" name="required" [attr.disabled]="(data.required == 2 || data.required == 3) ? true : null">
+                        <option value="">{{'data_sharing-select_required' | translate}}</option> 
+                        <option value="0">{{'global_optional' | translate}}</option>
+                        <option value="1">{{'global_required' | translate}}</option>       
+                        <option [hidden]="data.required === 0 || data.required === 1" value="2">{{'global_optional' | translate}}</option>
+                        <option [hidden]="data.required === 0 || data.required === 1" value="3">{{'global_required' | translate}}</option>                     
+                    </select>
+                    <div *ngIf="required.invalid && (required.dirty || required.touched)" class="error-status">
+                        <div *ngIf="required.errors.required">
+                            {{'validate-required_require' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}} <span class="text-danger">*</span>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="number" class="form-control form-control-lg" id="seqNum" formControlName="seqNum" placeholder="{{'data_sharing-seq_numnber' | translate}}">
                     <div *ngIf="seqNum.invalid && (seqNum.dirty || seqNum.touched)" class="error-status">

@@ -6,7 +6,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { LayerFieldsModel, UpdateFieldNameModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, UpdateObjFieldModel } from '@shared/models/layerlist.model';
 import { Basic } from '@app/core/lib/basic';
 
 @Component({
@@ -28,7 +28,7 @@ export class UpdateNameComponent implements OnInit {
   actionType: string;
 
   id: string;
-  data: LayerFieldsModel;
+  data: LayerFieldsModel = this.layerListService.sampleLayerField;
 
   constructor(private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
@@ -36,7 +36,8 @@ export class UpdateNameComponent implements OnInit {
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
-      seqNum: new FormControl('', [Validators.required])
+      seqNum: new FormControl('', [Validators.required]),
+      required: new FormControl('', [Validators.required])
     })
   }
 
@@ -52,14 +53,19 @@ export class UpdateNameComponent implements OnInit {
   get seqNum() {
     return this.actionFormGroup.get('seqNum');
   }
-
+  get required() {
+    return this.actionFormGroup.get('required');
+  }
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    let data = form as UpdateFieldNameModel;
-    data.name = Basic.trimAndRemoveDoubleSpace(data.name);
-    data.nameEn = Basic.trimAndRemoveDoubleSpace(data.nameEn);
-    this.submit(this.id, data);
+    let updateData = {
+      name: Basic.trimAndRemoveDoubleSpace(form.name),
+      nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
+      seqNum: (this.data.required == 2 || this.data.required == 3) ? this.data.required : form.seqNum,
+      required: parseFloat(form.required)
+    } as UpdateObjFieldModel;
+    this.submit(this.id, updateData);
   }
 
   open(id) {
@@ -98,10 +104,12 @@ export class UpdateNameComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data as LayerFieldsModel;
+          this.actionFormGroup.reset();
           this.actionFormGroup.setValue({
             name: this.data.name,
             nameEn: this.data.nameEn,
-            seqNum: this.data.seqNum
+            seqNum: this.data.seqNum,
+            required: this.data.required
           })
         } else {
           this.toast.error(result.message);
@@ -114,7 +122,7 @@ export class UpdateNameComponent implements OnInit {
     }
   }
 
-  submit(id: string, data: UpdateFieldNameModel){
+  submit(id: string, data: UpdateObjFieldModel){
     try {
       this.layerListService.updateLayerFieldName(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;

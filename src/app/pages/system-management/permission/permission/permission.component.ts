@@ -255,37 +255,40 @@ export class PermissionComponent implements OnInit {
 
   Perm_checkboxAll(type: string){
     let check;
-    let arr = [];
-    if (this.Perm_listPermissionByGroup.length < this.showingData.length) return false;
-    else {
-      for (let objClass of this.showingData) {
-        for (let perm of this.Perm_listPermissionByGroup){ 
-          if (objClass.id == perm.objClass.id) arr.push(perm);
+    if (this.groupPermissionId) {
+      let arr = [];
+      if (this.Perm_listPermissionByGroup.length < this.showingData.length) return false;
+      else {
+        for (let objClass of this.showingData) {
+          for (let perm of this.Perm_listPermissionByGroup){ 
+            if (objClass.id == perm.objClass.id) arr.push(perm);
+          }
         }
+        if (type == "view") {
+          check = arr.every(function (e) {
+            return e.allowView === 1;
+          });
+        }
+        if (type == "create") {
+          check = arr.every(function (e) {
+            return e.allowCreate === 1;
+          });
+         }
+         if (type == "update") {
+          check = arr.every(function (e) {
+            return e.​​​allowUpdate === 1;
+          });
+         }
+         if (type == "delete") {
+          check = arr.every(function (e) {
+            return e.allowDelete === 1;
+          });
+         }
       }
-      if (type == "view") {
-        check = arr.every(function (e) {
-          return e.allowView === 1;
-        });
-      }
-      if (type == "create") {
-        check = arr.every(function (e) {
-          return e.allowCreate === 1;
-        });
-       }
-       if (type == "update") {
-        check = arr.every(function (e) {
-          return e.​​​allowUpdate === 1;
-        });
-       }
-       if (type == "delete") {
-        check = arr.every(function (e) {
-          return e.allowDelete === 1;
-        });
-       }
-      
-      return check;
+    } else {
+      check = false;
     }
+    return check;
   }
 
   Perm_onCheckAll(type: string, isCheck: boolean) {
@@ -303,9 +306,7 @@ export class PermissionComponent implements OnInit {
   }
 
   Perm_submitSaveChanges(data: PermissionActionModel){
-    let id = Basic.returnPermissionId(this.Perm_allPermission, data);
-    if (id) this.Perm_update(id, data);
-    else this.Perm_create(data);
+    this.Perm_update(data);
   }
 
   Perm_create(data: PermissionActionModel){
@@ -326,11 +327,9 @@ export class PermissionComponent implements OnInit {
     }
   }
 
-  Perm_update(id: string, data: PermissionActionModel){
+  Perm_update(data: PermissionActionModel){
     try {
-      this.permService.Perm_update(id, data).subscribe(rs => {
-        console.log(data)
-        console.log(rs)
+      this.permService.Perm_update(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('permission-perm_action_success'));

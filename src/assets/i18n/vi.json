@@ -67,6 +67,8 @@
     "global_unknown": "Không xác định",
     "global_more_detail": "Tìm hiểu thêm",
     "global_system_error": "Lỗi hệ thống. Vui lòng liên hệ Quản trị viên để khắc phục lỗi!",
+    "global_required": "Bắt buộc",
+    "global_optional": "Không bắt buộc",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -300,6 +302,8 @@
     "data_sharing-update_fields": "Cập nhật thuộc tính",
     "data_sharing-update_fields_success": "Cập nhật tên thuộc tính thành công",
     "data_sharing-seq_numnber": "Thứ tự hiển thị",
+    "data_sharing-required": "Ràng buộc dữ liệu",
+    "data_sharing-select_required": "--- Chọn ràng buộc dữ liệu ---",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
@@ -445,6 +449,7 @@
     "validate-latitude_invalid": "Vĩ độ không hợp lệ (Gợi ý: Vĩ độ phải là dạng số)",
     "validate-seq_numnber_require": "Vui lòng nhập vào Thứ tự hiển thị",
     "validate-seq_numnber_invalid": "Thứ tự hiển thị không hợp lệ (Gợi ý: Thứ tự hiển thị phải là dạng số)",
+    "validate-required_require": "Vui lòng chọn Ràng buộc dữ liệu",
     "validate_url_invalid": "Đường dẫn không hợp lệ",
 
     "error_404-title": "404 - Không tìm thấy trang",

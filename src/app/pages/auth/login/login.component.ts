@@ -79,7 +79,8 @@ export class LoginComponent implements OnInit {
         this.loginData.phone = form.Username;
         break;
       default:
-        this.loginData.username = form.Username;
+        this.loginData.username = form.Username as string;
+        this.loginData.username = this.loginData.username.toLowerCase();
         break;
     }
     this.isShowLoading = true;
