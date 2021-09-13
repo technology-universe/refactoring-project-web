@@ -5,7 +5,8 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
+// import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
+import { SelectboxWSearchComponent } from '../selectbox-w-search/selectbox-w-search.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -14,7 +15,6 @@ import { SearchWidgetConfig } from './search-widget.config';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
 import { AuthService } from '@core/services/auth/auth.service';
 import { MapService } from '../../shared/services/map.service';
-
 
 @Component({
   selector: 'search-widget',
