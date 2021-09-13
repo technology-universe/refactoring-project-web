@@ -18,6 +18,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 })
 export class StepComponent implements OnInit {
   @Output() onSelect = new EventEmitter<string>();
+  @Output() onDeleteStep = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   showingSteps: StepModel[] = [];
@@ -186,6 +187,7 @@ export class StepComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("busi-proc-config-step_delete-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+          if (id === this.selectedStepId) this.onDeleteStep.emit();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
