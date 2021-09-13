@@ -179,6 +179,11 @@ export class TargetCreateModalComponent implements OnInit {
     data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
     data.planId = this.planId;
 
+    if(!data.valueUnitId) {
+      this.toast.error("Bạn chưa chọn đơn vị tính của trị giá");
+      return;
+    }
+
     if (data.id.toString() === '') {
       // Tạo mới
       try {
@@ -285,6 +290,7 @@ export class TargetCreateModalComponent implements OnInit {
       "parentText": event.node.data.name
     });
     this.hideTree = true;
+    this.selectedNode = null;
   }
 
   onNodeUnselect(event) {

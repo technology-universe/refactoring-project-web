@@ -10,6 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'group-permission',
@@ -43,7 +44,7 @@ export class GroupPermissionComponent implements OnInit {
   selectedData: GroupPermissionModel;
   @ViewChild(CreateGroupPermissionComponent) actionModal;
 
-  constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -82,7 +83,7 @@ export class GroupPermissionComponent implements OnInit {
           this.getList(searchKey);
           if (result.data.content) this.showingData = result.data.content as GroupPermissionModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -99,7 +100,7 @@ export class GroupPermissionComponent implements OnInit {
         if (result.code == 0) {
           this.allData = result.data as GroupPermissionModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -162,7 +163,7 @@ export class GroupPermissionComponent implements OnInit {
           this.toast.success(this.translate.instant('permission-group_perm_create_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -180,7 +181,7 @@ export class GroupPermissionComponent implements OnInit {
           this.toast.success(this.translate.instant('permission-group_perm_update_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -199,7 +200,7 @@ export class GroupPermissionComponent implements OnInit {
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           if (this.selectedGroupPermissionId === id) this.onDeleteGroupPermission.emit();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -219,7 +220,7 @@ export class GroupPermissionComponent implements OnInit {
         
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

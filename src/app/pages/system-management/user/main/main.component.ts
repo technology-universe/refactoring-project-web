@@ -9,6 +9,7 @@ import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { UsersModel } from '../../shared/models/user.model';
 import { Constant } from '@core/constant/AnyConstant';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-main',
@@ -37,7 +38,7 @@ export class MainComponent implements OnInit {
   subTitle: string;
   modalType: string;
   
-  constructor(public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -76,7 +77,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.allUsers = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -110,7 +111,7 @@ export class MainComponent implements OnInit {
           this.getListUsers(searchKey);
           if (result.data.content) this.listUsers = result.data.content as UsersModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -152,7 +153,7 @@ export class MainComponent implements OnInit {
           if (bool) this.toast.success(this.translate.instant("user-unlock_success"))
           else this.toast.success(this.translate.instant("user-lock_success"))
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -186,7 +187,7 @@ export class MainComponent implements OnInit {
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           this.toast.success(this.translate.instant("user-update_role-success"));
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -221,7 +222,7 @@ export class MainComponent implements OnInit {
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           this.page = 1;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -237,7 +238,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant('user-reset_password-success'));
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

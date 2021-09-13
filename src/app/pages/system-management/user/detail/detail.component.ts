@@ -8,6 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { UsersModel } from '../../shared/models/user.model';
 import { Constant } from '@core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-detail',
@@ -24,7 +25,7 @@ export class DetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
+  constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute) { 
       this.activatedRoute.params.subscribe(params => {
         this.userId = params.id;
@@ -42,7 +43,7 @@ export class DetailComponent implements OnInit {
         if (result.code == 0) {
           this.userDetail = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -80,7 +81,7 @@ export class DetailComponent implements OnInit {
           this.toast.success(this.translate.instant('user-delete-success'));
           this.routerService.navigate(['system-management/user'], {queryParams: {}});
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

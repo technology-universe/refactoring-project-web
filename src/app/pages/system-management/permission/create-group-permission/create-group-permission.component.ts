@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { GroupPermissionModel } from '../../shared/models/permission.model';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'create-group-permission',
@@ -29,7 +30,7 @@ export class CreateGroupPermissionComponent implements OnInit {
   groupPermissionId: string;
   groupPermissionData: GroupPermissionModel = this.permService.GP_sampleData;
 
-  constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
@@ -108,7 +109,7 @@ export class CreateGroupPermissionComponent implements OnInit {
               code: this.groupPermissionData.code
             })
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);

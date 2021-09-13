@@ -7,6 +7,7 @@ import { PopupComponent } from '../popup/popup.component';
 import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'data-sharing-maps',
@@ -34,7 +35,7 @@ export class MapComponent implements AfterViewInit {
   clickData: object = {};
   clickLayerName: string = "";
 
-  constructor(readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService) {
+  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -71,7 +72,7 @@ export class MapComponent implements AfterViewInit {
             this._popup.open(this.clickLayerName, this.clickData, data.objClass.code, data.objClass.subCode);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

@@ -126,6 +126,7 @@
     "auth_otp-resend-success": "Gửi lại OTP thành công, vui lòng kiểm tra email!",
     "auth_otp-resend-fail": "Có lỗi xảy ra trong quá trình gửi lại OTP. Vui lòng đăng nhập lại, xin cảm ơn!",
     "auth_otp-reset": "Nhập lại",
+    "auth_invalid-user": "Người dùng không hợp lệ, vui lòng đăng nhập lại!",
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Quản trị người dùng",

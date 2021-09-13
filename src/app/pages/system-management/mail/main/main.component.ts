@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { MailModel } from '../../shared/models/mail.model';
 import { BasicService } from '@core/services/basic/basic.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-main',
@@ -31,7 +32,7 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  constructor(private mailService: MailService, private router: Router, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, private mailService: MailService, private router: Router, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -70,7 +71,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.allMails = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -104,7 +105,7 @@ export class MainComponent implements OnInit {
           this.getListMails(searchKey);
           if (result.data.content) this.listMails = result.data.content as MailModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -149,7 +150,7 @@ export class MainComponent implements OnInit {
           this.toast.success(this.translate.instant('mail-delete_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -175,7 +176,7 @@ export class MainComponent implements OnInit {
           this.toast.success(this.translate.instant("mail-active_config_success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

@@ -7,6 +7,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { CreateComponent } from './create/create.component';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'obj-types-list',
@@ -35,7 +36,7 @@ export class ObjTypesListComponent implements OnInit {
   //update & create modal
   @ViewChild(CreateComponent) actionModal;
 
-  constructor(public toast: ToastrService, private translate: TranslateService, private criteriaConfigService: CriteriaConfigService) { }
+  constructor(public authService: AuthService, public toast: ToastrService, private translate: TranslateService, private criteriaConfigService: CriteriaConfigService) { }
 
   ngOnInit(): void {
   }
@@ -58,7 +59,7 @@ export class ObjTypesListComponent implements OnInit {
         if (result.code == 0) {
           this.listObjTypes = result.data as ObjTypeModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -109,7 +110,7 @@ export class ObjTypesListComponent implements OnInit {
           this.deleteModal.close();
           this.loadData(this.selectedCriteria, this.searchKey, this.sort, this.sortBy);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

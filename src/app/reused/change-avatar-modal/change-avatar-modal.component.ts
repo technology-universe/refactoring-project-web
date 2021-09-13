@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Basic } from '@core/lib/basic';
 import { FileSizeType } from '@shared/enums/fileSizeType';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'change-avatar-modal',
@@ -30,7 +31,7 @@ export class ChangeAvatarModalComponent implements OnInit {
   token: string
   imgUrl: string | ArrayBuffer;
 
-  constructor(private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
+  constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
    
   }
 
@@ -80,7 +81,7 @@ export class ChangeAvatarModalComponent implements OnInit {
           let avtUrl = result.data[0].downloadFileURI;
           this.onClick.emit(avtUrl);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(this.translate.instant("user-upload_avatar-fail"));

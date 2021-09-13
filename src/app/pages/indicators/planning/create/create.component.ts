@@ -50,6 +50,7 @@ export class CreateComponent implements OnInit {
     modalType: string;
 
     isLoading: boolean;
+    scrollHeight: string;
 
     constructor(public service: PlanService
         , public reportService: ReportService
@@ -88,12 +89,27 @@ export class CreateComponent implements OnInit {
             this.loadData();
         }
         this.loadNodes();
+        this.actionFormGroup.patchValue({
+            "name": this.reports[0].name
+        })
     }
 
     ngAfterViewInit() {
+        this.targetCreateModal.passEntry.subscribe(() => {
+            this.closeTargetModal();
+        })
+
         this.planningSelectModal.passEntry.subscribe(() => {
             this.closePlanModal();
         })
+
+        this.scrollHeight = (window.innerHeight - 470).toString() + "px";
+    }
+
+    onReportChange(reportId: string) {
+        this.actionFormGroup.patchValue({
+            "name": this.reports.find(x => x.id == reportId).name
+          });
     }
 
     get id() {
@@ -130,7 +146,7 @@ export class CreateComponent implements OnInit {
                         "report": this.planDetail.report,
                         "year": this.planDetail.year
                     });
-
+                    
                 } else {
                     this.toast.error(result.message);
                 }
@@ -318,10 +334,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.resetForm();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
-
-        this.targetCreateModal.passEntry.subscribe(() => {
-            this.closeTargetModal();
-        })
     }
 
     closeTargetModal() {
@@ -337,10 +349,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
-
-        this.targetCreateModal.passEntry.subscribe(() => {
-            this.closeTargetModal();
-        })
     }
 
     targetDelete(id: string) {

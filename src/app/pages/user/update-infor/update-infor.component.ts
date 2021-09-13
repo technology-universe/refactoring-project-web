@@ -13,6 +13,7 @@ import { UserDataModel } from  '@shared/models/auth.model';
 import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'app-update-infor',
@@ -26,7 +27,7 @@ export class UpdateInforComponent implements OnInit {
   //form
   actionFormGroup: FormGroup;
 
-  constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
+  constructor(public authService:AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
       this.actionFormGroup = new FormGroup({
         firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
@@ -91,7 +92,7 @@ export class UpdateInforComponent implements OnInit {
             "gender":this.userDetail.gender ? this.userDetail.gender : ""
           });
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -122,7 +123,7 @@ export class UpdateInforComponent implements OnInit {
           this.pubSubService.onChangeAvatar();
           this.routerService.navigate(['/user'], {});
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
