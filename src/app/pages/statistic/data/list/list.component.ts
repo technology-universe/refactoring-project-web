@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-list',
@@ -40,6 +41,7 @@ export class ListComponent implements OnInit {
     public toast: ToastrService,
     public translate: TranslateService,
     public basicService: BasicService,
+    private authService: AuthService,
     private statistictService: ReportService) {
 
   }
@@ -60,7 +62,7 @@ export class ListComponent implements OnInit {
           this.toast.success(result.message);
 
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -83,7 +85,7 @@ export class ListComponent implements OnInit {
             this.loadData();
             this.deleteModal.close();
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -116,7 +118,7 @@ export class ListComponent implements OnInit {
           // this.toast.success(result.message);
           // this.showOrHiden = true;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

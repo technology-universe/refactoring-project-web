@@ -13,6 +13,7 @@ import { ReportSaveModalComponent } from '../report-save-modal/report-save-modal
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 const moment = _moment;
@@ -73,6 +74,7 @@ export class MainComponent implements OnInit {
     public baseService: BasicService,
     public LayerListService: LayerListService,
     public toast: ToastrService,
+    private authService: AuthService,
 
   ) {
 
@@ -96,7 +98,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.layer = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -113,7 +115,8 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.districtName = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -155,7 +158,7 @@ export class MainComponent implements OnInit {
           this.toast.success(result.message);
 
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -196,7 +199,8 @@ export class MainComponent implements OnInit {
           this.showOrHiden = true;
 
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -287,7 +291,8 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.listCriterion = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -339,7 +344,7 @@ export class MainComponent implements OnInit {
           if (result.code == 0) {
             this.wardNames = result.data;
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
