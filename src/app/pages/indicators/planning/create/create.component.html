@@ -73,16 +73,16 @@
                                 <ng-template pTemplate="header">
                                     <tr>
                                         <th>{{'indicator-target-name' | translate}}</th>
-                                        <th>{{'indicator-target-description' | translate}}</th>
-                                        <th class="text-center">{{'indicator-target-targetValue' | translate}}</th>
-                                        <th class="text-center">{{'indicator-target-forecast' | translate}}</th>
-                                        <th class="text-center">{{'indicator-target-targetValueUnitId' | translate}}</th>
+                                        <!-- <th>{{'indicator-target-description' | translate}}</th> -->
+                                        <th class="MainTable_RowHeader">{{'indicator-target-targetValue' | translate}}</th>
+                                        <th class="MainTable_RowHeader">{{'indicator-target-forecast' | translate}}</th>
+                                        <th class="MainTable_RowHeader">{{'indicator-target-targetValueUnitId' | translate}}</th>
                                         <ng-container *ngIf="planDetail && planDetail.report == '2'">
-                                        <th class="text-center">{{'indicator-target-amount' | translate}}</th>
-                                        <th class="text-center">{{'indicator-target-forecast' | translate}}</th>
-                                        <th class="text-center">{{'indicator-target-amountUnitId' | translate}}</th>
+                                        <th class="MainTable_RowHeader">{{'indicator-target-amount' | translate}}</th>
+                                        <th class="MainTable_RowHeader">{{'indicator-target-forecast' | translate}}</th>
+                                        <th class="MainTable_RowHeader">{{'indicator-target-amountUnitId' | translate}}</th>
                                         </ng-container>
-                                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                        <th class="MainTable_RowHeader">{{'global_action' | translate}}</th>
                                     </tr>
                                 </ng-template>
                                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -91,16 +91,16 @@
                                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                             {{rowData.name}}
                                         </td>
-                                        <td>{{rowData.description}}</td>
-                                        <td class="text-center">{{rowData.valueTarget}}</td>
-                                        <td class="text-center">{{rowData.valueForecast}}</td>
-                                        <td class="text-center">{{rowData.valueUnitName}}</td>
+                                        <!-- <td>{{rowData.description}}</td> -->
+                                        <td class="MainTable_RowData">{{rowData.valueTarget}}</td>
+                                        <td class="MainTable_RowData">{{rowData.valueForecast}}</td>
+                                        <td class="MainTable_RowData">{{rowData.valueUnitName}}</td>
                                         <ng-container *ngIf="planDetail && planDetail.report == '2'">
-                                        <td class="text-center stripedRow">{{rowData.amountTarget}}</td>
-                                        <td class="text-center stripedRow">{{rowData.amountForecast}}</td>
-                                        <td class="text-center stripedRow">{{rowData.amountUnitName}}</td>
+                                        <td class="MainTable_RowData stripedRow">{{rowData.amountTarget}}</td>
+                                        <td class="MainTable_RowData stripedRow">{{rowData.amountForecast}}</td>
+                                        <td class="MainTable_RowData stripedRow">{{rowData.amountUnitName}}</td>
                                         </ng-container>
-                                        <td class="text-center">
+                                        <td class="MainTable_RowData">
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}"

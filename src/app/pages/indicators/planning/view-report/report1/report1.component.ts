@@ -75,7 +75,7 @@ export class Report1Component implements OnInit {
         if (result.code == 0) {
           this.planDetail = result.data;
 
-          this.scrollHeight = (window.innerHeight - 240).toString() + "px";
+          this.scrollHeight = (window.innerHeight - 250).toString() + "px";
         } else {
           this.toast.error(result.message);
         }
