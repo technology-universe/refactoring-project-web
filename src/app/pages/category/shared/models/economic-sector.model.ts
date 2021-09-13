@@ -7,7 +7,7 @@ export class EconomicSectorModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: number
+    show: string
     parent: EconomicSectorModel
     childCount: number
 }

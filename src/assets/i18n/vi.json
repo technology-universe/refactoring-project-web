@@ -781,8 +781,7 @@
 
     "category-nationality_category_title": "Quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
-    "category-nationality-code" : "Mã quốc tịch",
-    "category-nationality-code2" : "Mã 2 ký tự",
+    "category-nationality-code2" : "Mã quốc giá, quốc tịch",
     "category-nationality-code3" : "Mã 3 ký tự",
     "category-nationality-name" : "Tên quốc gia, quốc tịch",
     "category-nationality-create-success": "Tạo mới quốc gia, quốc tịch thành công",
@@ -1160,8 +1159,8 @@
     "sync-config-task-select-repeat-type": "--- Chọn trạng thái ---",
     "sync-config-job-select-objclass": "--- Chọn lớp đối tượng ---",
 
-    "warning-conflict-data": "Cảnh báo dữ liệu mâu thuẫn",
-    "database-vs-lgsp": "Có {0} dữ liệu cần thêm mới và {1} dữ liệu cần đồng bộ",
+    "warning-conflict-data": "Cảnh báo đồng bộ dữ liệu",
+    "sync-data-from-lgsp": "Có {1} dữ liệu cần cập nhật và {0} dữ liệu cần thêm mới",
     "no-data-need-sync": "Không có dữ liệu cần đồng bộ",
     
     "indicator-plan": "Kế hoạch",
@@ -1277,7 +1276,7 @@
     "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
-    "zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
+    "zoning-management-selectbox_stage": "Tất cả giai đoạn quy hoạch",
 	"zoning-management-industrial-cluster": "Thông tin quy hoạch cụm công nghiệp",
 	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
 	
@@ -1559,6 +1558,7 @@
     "zoning-management-ind-park-det-confirmdelete_subtitle": "Sau khi xóa thành công, thông tin phân bổ quy hoạch khu công nghiệp sẽ xóa vĩnh viễn và không thể khôi phục.",
 	
 	"zoning-management-chose-many-layer": "Vui lòng chỉ chọn 1 lớp.",
+	"zoning-management-chose-no-layer": "Vui lòng chọn 1 lớp quy hoạch.",
 
     "zoning-management-lpg": "Thông tin quy hoạch kinh doanh khí",
     "zoning-management-lpg-code": "Mã dự án quy hoạch",

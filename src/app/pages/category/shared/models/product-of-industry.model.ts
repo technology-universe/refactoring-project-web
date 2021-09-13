@@ -7,7 +7,7 @@ export class ProductOfIndustryModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: number
+    show: string
     unit: string
     parent: ProductOfIndustryModel
     childCount: number

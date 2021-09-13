@@ -29,6 +29,8 @@ export class CreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
+    isShow: boolean;
+    showValue: string;
 
     constructor(public service: ExImServiceService, public toast: ToastrService
         , private routerService: Router
@@ -50,16 +52,19 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),    
+            code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
             parentCode: new FormControl(''),
             parentId: new FormControl(''),
             parentText: new FormControl(''),
-            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.eximServiceId) {
             this.loadData();
+        }
+        else {
+            this.showValue = '1';
+            this.isShow = true;
         }
         this.loadNodes();
     }
@@ -92,10 +97,6 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.controls;
     }
 
-    get show() {
-        return this.actionFormGroup.get('show');
-    }
-
     checkUrl() {
         this.activeUrl = this.routerService.url;
         if (this.activeUrl.includes("/create")) this.isCreatePage = true;
@@ -116,9 +117,14 @@ export class CreateComponent implements OnInit {
                         "parentCode": this.eximServiceDetail.parentCode,
                         "parentId": this.eximServiceDetail.parentId,
                         "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
-                        "show": this.eximServiceDetail.show
                     });
-
+                    this.showValue = this.eximServiceDetail.show
+                    if (this.showValue == '0') {
+                        this.isShow = false;
+                    }
+                    else {
+                        this.isShow = true
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -140,6 +146,7 @@ export class CreateComponent implements OnInit {
 
         data.parentCode = data.parentCode == '' ? null : data.parentCode;
         data.parentId = data.parentId == '' ? null : data.parentId;
+        data.show = this.showValue
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -189,8 +196,8 @@ export class CreateComponent implements OnInit {
     }
 
     // DropDown Tree
-    json2TreeNode(jsonNode: any) : TreeNode {
-        let newNode : TreeNode = {
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
             leaf: false,
             data: {
                 id: jsonNode.id,
@@ -201,20 +208,20 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes(){
+    loadNodes() {
         this.loading = true;
 
         try {
             this.service.getByParentCode("0").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes : TreeNode[] = [];
-                    let exImServices : ExImServiceModel[] = result.data;
-                    
+                    let treeNodes: TreeNode[] = [];
+                    let exImServices: ExImServiceModel[] = result.data;
+
                     for (let exImService of exImServices) {
                         treeNodes.push(this.json2TreeNode(exImService));
                     }
-                    
+
                     this.treeNodes = treeNodes;
                 } else {
                     this.toast.error(result.message);
@@ -222,7 +229,7 @@ export class CreateComponent implements OnInit {
             }, error => {
                 this.toast.error(error.statusText);
             })
-            
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
@@ -231,14 +238,14 @@ export class CreateComponent implements OnInit {
 
     onNodeExpand(event) {
         const node = event.node;
-        
+
         try {
             this.service.getByParentCode(node.data.code).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     node.children = [];
-                    let exImServices : ExImServiceModel[] = result.data;
-                    
+                    let exImServices: ExImServiceModel[] = result.data;
+
                     for (let exImService of exImServices) {
                         node.children.push(this.json2TreeNode(exImService));
                     }
@@ -256,7 +263,7 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    onNodeSelect(event){
+    onNodeSelect(event) {
         this.actionFormGroup.patchValue({
             "parentCode": event.node.data.code,
             "parentId": event.node.data.id,
@@ -265,11 +272,11 @@ export class CreateComponent implements OnInit {
         this.hideTree = true;
     }
 
-    onNodeUnselect(event){
+    onNodeUnselect(event) {
         this.deleteNodeSelect();
     }
 
-    deleteNodeSelect(){
+    deleteNodeSelect() {
         this.actionFormGroup.patchValue({
             "parentCode": "",
             "parentId": "",
@@ -279,5 +286,13 @@ export class CreateComponent implements OnInit {
         this.selectedNode = null;
     }
 
-
+    toggleShow() {
+        this.isShow = !this.isShow;
+        if (this.isShow == true) {
+            this.showValue = '1';
+        }
+        else {
+            this.showValue = '0';
+        }
+    }
 }

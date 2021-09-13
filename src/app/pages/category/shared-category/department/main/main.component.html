@@ -12,12 +12,12 @@
         </div>
     </div>
 
-    <div class="row mt-4">
+    <div class="row">
         <div class="col-12">
             <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 100px;">{{'category-department-code_label' | translate}}</th>
+                        <th>{{'category-department-code' | translate}}</th>
                         <th>{{'category-department-name' | translate}}</th>
                         <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
@@ -30,8 +30,8 @@
                             {{rowData.code}}
                         </td>
                         <td>{{rowData.name}}</td>
-                        <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
-                        <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
+                        <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-danger"></span></td>
+                        <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-success"></span></td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
