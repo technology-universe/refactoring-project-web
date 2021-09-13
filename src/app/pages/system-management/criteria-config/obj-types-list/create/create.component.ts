@@ -9,6 +9,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ObjTypeModel, CriteriaModel, CreateObjTypeModel, UpdateObjTypeModel } from '../../../shared/models/criteria-config.model';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'create-obj-type',
@@ -34,7 +35,8 @@ export class CreateComponent implements OnInit {
   objTypeId: string;
   objTypeData: ObjTypeModel = this.criteriaConfigService.sampleObjType;
 
-  constructor(private criteriaConfigService: CriteriaConfigService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private criteriaConfigService: CriteriaConfigService, public toast: ToastrService, 
+    public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
@@ -127,7 +129,7 @@ export class CreateComponent implements OnInit {
             code: this.objTypeData.code
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -146,7 +148,7 @@ export class CreateComponent implements OnInit {
           this.onActionCompleted.emit();
           this.close();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -165,7 +167,7 @@ export class CreateComponent implements OnInit {
           this.onActionCompleted.emit();
           this.close();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

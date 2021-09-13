@@ -7,6 +7,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { RoleModel } from "@shared/models/auth.model";
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { UsersModel } from '../../shared/models/user.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'update-role-modal',
@@ -26,7 +27,7 @@ export class UpdateRoleModalComponent implements OnInit {
   modalReference: NgbModalRef;
   confirmData: any;
 
-  constructor(public userService: UserService, private modalService: NgbModal, 
+  constructor(public authService: AuthService, public userService: UserService, private modalService: NgbModal, 
     public toast: ToastrService, public translate: TranslateService) { 
       this.actionFormGroup = new FormGroup({   
         role: new FormControl('', [Validators.required]),
@@ -47,7 +48,7 @@ export class UpdateRoleModalComponent implements OnInit {
         if (result.code == 0) {
           this.listRoles = result.data as RoleModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -104,7 +105,7 @@ export class UpdateRoleModalComponent implements OnInit {
             role: this.userDetail.role.code,
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

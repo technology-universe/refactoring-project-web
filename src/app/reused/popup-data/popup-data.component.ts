@@ -102,7 +102,7 @@ export class PopupDataComponent implements OnInit {
           //   if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
           // }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -171,7 +171,7 @@ export class PopupDataComponent implements OnInit {
           let layerFields = result.data as LayerFieldsModel[];
           this.checkNotSharingFields(layerFields);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -271,7 +271,7 @@ export class PopupDataComponent implements OnInit {
             subCode: this._layerSubCode
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

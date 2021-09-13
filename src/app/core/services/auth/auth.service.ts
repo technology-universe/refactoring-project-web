@@ -49,6 +49,22 @@ export class AuthService {
     }
   }
 
+  checkInvalidResponse(data: ApiReturnModel) :boolean{
+    if (data.code == 1){
+      CacheAll.deleteCookie(CacheConst.USER_TOKEN);
+      CacheAll.deleteCookie(CacheConst.USER_ID);
+      CacheAll.deleteCookie(CacheConst.USER_IMAGE);
+      CacheAll.deleteCookie(CacheConst.USER_DETAIL);
+      CacheAll.deleteCookie(CacheConst.USER_SESSION);
+      this.routerService.navigate(['auth'], { queryParams: {} });
+      if (this.translate) this.toast.error(this.translate.instant("auth_invalid-user"));
+      else this.toast.error("Người dùng không hợp lệ, vui lòng đăng nhập lại!");
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   isAdmin(): boolean{
     if (this.userDetail == null) {
       this.userDetail = this.getCurrentUser();

@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Router, ActivatedRoute } from '@angular/router'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-sync-log',
@@ -30,7 +31,7 @@ export class SyncLogComponent implements OnInit {
     modalType: string;
 
 
-    constructor(private router: Router, private service: SyncLogService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: SyncLogService, public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.pageIndex = data.page ? parseInt(data.page) : 1;
@@ -53,7 +54,7 @@ export class SyncLogComponent implements OnInit {
                 this.allPages = this.logPaging.totalElements
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

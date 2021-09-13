@@ -8,6 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { SyncTaskModel } from '../../../shared/models/sync-task.model';
 import { SyncTaskService } from '../../../shared/services/sync-task.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-sync-job',
@@ -32,7 +33,7 @@ export class SyncJobComponent implements OnInit {
     modalType: string;
 
 
-    constructor(private router: Router, private service: SyncJobService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: SyncJobService, public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService,
         private taskService: SyncTaskService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -55,7 +56,7 @@ export class SyncJobComponent implements OnInit {
                 this.jobs = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -108,7 +109,7 @@ export class SyncJobComponent implements OnInit {
                     this.loadData(this.sortOrder, this.sortBy, this.searchKey);
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -128,7 +129,7 @@ export class SyncJobComponent implements OnInit {
                         this.tasks.push(element.syncJobId.toString())
                     });
                 } else {
-                    this.toast.error(result.message)
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message)
                 }
             })
         } catch (error) {

@@ -146,7 +146,7 @@ export class MainComponent implements AfterViewInit {
           }
           this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -168,7 +168,7 @@ export class MainComponent implements AfterViewInit {
             this.openPopupData(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -266,7 +266,7 @@ export class MainComponent implements AfterViewInit {
             this.openPopupData(this.clickLayerName, layer.code, layer.subCode, this.clickData)
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -311,7 +311,6 @@ export class MainComponent implements AfterViewInit {
       }
     } else if (type == "all"){
       let data = $event.data;
-      console.log(data)
       this.invisibleAllLayers();
       if (isVisible){
         for (let item of data){
@@ -411,6 +410,7 @@ export class MainComponent implements AfterViewInit {
 
   onSelectLayerEditor($event){
     this.selectedLayerToEditor = $event.data;
+    this._popupEditor.close();
     let mode = $event.mode;
     if (mode == EditorWidgetConfig.mode.handmade) {
       let shapeType = this.selectedLayerToEditor.shapeType;
@@ -523,7 +523,7 @@ export class MainComponent implements AfterViewInit {
           // publish add success to Editor Widget
           this.publishAddingSuccess(); 
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(this.translate.instant("global_system_error"));
@@ -555,7 +555,7 @@ export class MainComponent implements AfterViewInit {
             this.getClickData({Id: featureId})
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(this.translate.instant("global_system_error"));

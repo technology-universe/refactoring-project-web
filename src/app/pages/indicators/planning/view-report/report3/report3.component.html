@@ -27,7 +27,7 @@
                             </div>
                         </div>
 
-                        <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th>{{'indicator-target-name' | translate}}</th>
@@ -43,7 +43,7 @@
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                    <td style="white-space: nowrap;">
+                                    <td>
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         {{rowData.name}}
                                     </td>

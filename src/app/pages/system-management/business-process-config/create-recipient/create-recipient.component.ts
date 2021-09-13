@@ -9,6 +9,7 @@ import { UsersModel } from '../../shared/models/user.model';
 import { Basic } from '@core/lib/basic';
 import { RecipientModel } from '../shared/models/recipient.model';
 import { Constant } from '@core/constant/AnyConstant';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'bpc-create-recipient',
@@ -36,7 +37,8 @@ export class CreateRecipientComponent implements OnInit {
   showingUsers: UsersModel[] = [];
   selectionUsers: UsersModel[] = [];
 
-  constructor(private recipientService: RecipientService, private userService: UserService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private recipientService: RecipientService, private userService: UserService, public toast: ToastrService, 
+    public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
 
@@ -99,7 +101,7 @@ export class CreateRecipientComponent implements OnInit {
           // }
           this.getRecipient(this.stepId);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -121,7 +123,7 @@ export class CreateRecipientComponent implements OnInit {
           }
           this.showingUsers = Basic.diffArray(this.allUsers, this.recipientUsers);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

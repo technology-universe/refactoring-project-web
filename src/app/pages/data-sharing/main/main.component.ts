@@ -8,6 +8,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { MapComponent } from '../map/map.component';
 import { UpdateNameComponent } from '../update-name/update-name.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-main',
@@ -35,7 +36,7 @@ export class MainComponent implements OnInit {
   layerAttributes: LayerFieldsModel[] = [];
   numberOfSharingAttrs: number = 0;
 
-  constructor(public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
+  constructor(public authService: AuthService, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.ll_searchKey = data.searchKey ? data.searchKey : "";
@@ -92,7 +93,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -112,7 +113,7 @@ export class MainComponent implements OnInit {
           this.publishData(this.selectedLayer);
           this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -158,7 +159,7 @@ export class MainComponent implements OnInit {
           })
           this.numberOfSharingAttrs = sharingArr.length;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -215,7 +216,7 @@ export class MainComponent implements OnInit {
             this.la_getList(this.selectedLayer.code, this.selectedLayer.subCode, this.la_searchKey);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

@@ -6,6 +6,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'role-info-modal',
@@ -28,7 +29,7 @@ export class RoleInfoModalComponent implements OnInit {
   token: string
   imgUrl: string | ArrayBuffer;
 
-  constructor(private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
+  constructor(public authService: AuthService, private modalService: NgbModal, public userService: UserService, public toast: ToastrService, public translate: TranslateService) { 
    
   }
 
@@ -46,7 +47,7 @@ export class RoleInfoModalComponent implements OnInit {
           let avtUrl = result.data[0].downloadFileURI;
           this.onClick.emit(avtUrl);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(this.translate.instant("user-upload_avatar-fail"));
