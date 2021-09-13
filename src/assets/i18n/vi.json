@@ -1263,7 +1263,7 @@
     "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
-    "zoning-management-selectbox_stage": "--- Chọn giai đoạn ---",
+    "zoning-management-selectbox_stage": "Tất cả giai đoạn quy hoạch",
 	"zoning-management-industrial-cluster": "Thông tin quy hoạch cụm công nghiệp",
 	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
 	
@@ -1545,6 +1545,7 @@
     "zoning-management-ind-park-det-confirmdelete_subtitle": "Sau khi xóa thành công, thông tin phân bổ quy hoạch khu công nghiệp sẽ xóa vĩnh viễn và không thể khôi phục.",
 	
 	"zoning-management-chose-many-layer": "Vui lòng chỉ chọn 1 lớp.",
+	"zoning-management-chose-no-layer": "Vui lòng chọn 1 lớp quy hoạch.",
 
     "zoning-management-lpg": "Thông tin quy hoạch kinh doanh khí",
     "zoning-management-lpg-code": "Mã dự án quy hoạch",

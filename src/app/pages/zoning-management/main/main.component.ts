@@ -38,7 +38,10 @@ import { LpgComponent } from '../lpg/lpg.component';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements AfterViewInit {
-
+  /***************************************
+   **Component hiển thị bản đồ quy hoạch**
+   ***************************************/
+  //#region variable golbal
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup;
@@ -57,7 +60,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(LpgComponent) _lpg;
 
   @Input() data: any;
-
+  // map
   _map: any;
   _view: any;
   _layerId: string;
@@ -95,46 +98,41 @@ export class MainComponent implements AfterViewInit {
   selectedFeatureLayerToSearchSpatial: FeatureLayer;
   searchSpatialResultData: any;
 
-  // Click Event
+  // Click Event map
   _objectId: number;
   clickLayer: SelectedLayers;
   clickAttributes: any;
   clickObjClass: LayerEditorModel;
-
-  //#region contanst stage
-  searchKey: string = "";
-  searchKeyForDownload: string = "";
+  // stage
+  // searchKey: string = "";
+  // searchKeyForDownload: string = "";
   selectboxTitle: string = "zoning-management-selectbox_stage";
   stageCodeValue: string = "";
-
-  selectedSearchSpatialType: string = "";
-  searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
-  allSpatialQueryResults: any = [];
-  allResultIds: string[] = [];
-  page: number = 1;
-  isSearchAttributes: boolean = true;
-
+  // selectedSearchSpatialType: string = "";
+  // searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
+  // allSpatialQueryResults: any = [];
+  // allResultIds: string[] = [];
+  // page: number = 1;
+  // isSearchAttributes: boolean = true;
   selectedStage: StageModel;
-  selectedLayerFields: LayerFieldsModel[];
-  showingResults: any = [];
-  allResults: any = [];
+  // selectedLayerFields: LayerFieldsModel[];
+  // showingResults: any = [];
+  // allResults: any = [];
   listStage: StageModel[] = [];
-  //#endregion
-
-  //#region constant industrialCluster
+  // industrial Cluster
   listIndustrialCluster: IndustrialClustersModel[] = [];
-  //#endregion
-
-  //#region chose ward
+  //chose ward
   isHiddenPopup: boolean = false;
   //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
-    private stageService: StageService, private industrialClustersService: IndustrialClustersService, private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private stageService: StageService, private industrialClustersService: IndustrialClustersService,
+    private industrialClustersDetailService: IndustrialClustersDetailService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
+  //#region init form
   ngOnInit(): void {
     this.loadDataStage();
   }
@@ -169,7 +167,7 @@ export class MainComponent implements AfterViewInit {
       }
     })
 
-    this.loadDataStage();
+    // this.loadDataStage();
   }
 
   ngOnDestroy(): void {
@@ -177,6 +175,7 @@ export class MainComponent implements AfterViewInit {
       this.mapService.mapView.destroy();
     }
   }
+  //#endregion init form
 
   //#region Main Func
   initMap() {
@@ -844,7 +843,6 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
-
   //#region Popup Data
   closePopupData() {
     this.mapService.removeHighlightFeature();
@@ -923,6 +921,8 @@ export class MainComponent implements AfterViewInit {
         default:
           break;
       }
+    } else if (this._layerlist.getSelectedLayers().length === 0) {
+      this.toast.warning(this.translate.instant("zoning-management-chose-no-layer"));
     } else {
       this.toast.warning(this.translate.instant("zoning-management-chose-many-layer"));
     }
@@ -933,20 +933,7 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
-  //#region industrial cluster
-  openIndustrialCluster() {
-    if (!this.isShowIndustrialCluster) {
-      this._industrialCluster.open();
-      this.isShowIndustrialCluster = !this.isShowIndustrialCluster;
-      this.closeOtherWidgets("industrial-cluster");
-    }
-    else this._industrialCluster.close();
-  }
-
-  closeIndustrialCluster() {
-    this.isShowIndustrialCluster = false;
-  }
-
+  //#region popup data ward
   choseLocation($event) {
     this._popupDataWard.open($event.widget);
   }
@@ -968,13 +955,7 @@ export class MainComponent implements AfterViewInit {
     if ($event.type === "submit") {
       this.removeAllVisibleLayer();
       this.mapService.resetDraw();
-      this._popupDataWard.close(); // 11111
-
-      // if (!this.addingFeatureDistWard) {
-
-      //   this._popupDataWard.onAddingFeature('', '');
-      // }
-
+      this._popupDataWard.close();
       switch ($event.widget) {
         case "industrial-cluster":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -1086,6 +1067,11 @@ export class MainComponent implements AfterViewInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listStage = result.data;
+          const allStage = new StageModel();
+          allStage.code = "";
+          allStage.name = this.translate.instant("zoning-management-selectbox_stage");
+          this.listStage.unshift(allStage);
+          this.selectedStage = allStage;
         } else {
           this.toast.error(result.message);
         }
@@ -1098,11 +1084,11 @@ export class MainComponent implements AfterViewInit {
   }
 
   onSelectStage(typeOfSearch, $event) {
-    if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
-    else this.isSearchAttributes = false;
+    // if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
+    // else this.isSearchAttributes = false;
     this.selectedStage = $event.data as StageModel;
     this.getPlanningLayerByStage(this.selectedStage);
-    this.stageCodeValue = $event.data.code
+    this.stageCodeValue = $event.data.code;
   }
 
   getPlanningLayerByStage(stage: StageModel) {
@@ -1119,21 +1105,34 @@ export class MainComponent implements AfterViewInit {
   }
 
   clearAttributesSearch() {
-    this.searchKey = "";
-    this.searchKeyForDownload = "";
-    this.showingResults = [];
-    this.allResults = [];
+    // this.searchKey = "";
+    // this.searchKeyForDownload = "";
+    // this.showingResults = [];
+    // this.allResults = [];
   }
 
   clearSpatialSearch() {
-    this.selectedSearchSpatialType = "";
-    this.allSpatialQueryResults = [];
+    // this.selectedSearchSpatialType = "";
+    // this.allSpatialQueryResults = [];
     this.mapService.clearSpatialQueryResults();
     this.mapService.clearDraw();
   }
-  //#endregion
+  //#endregion stage
 
-  //#region IndustrialClusters
+  //#region industrial cluster
+  openIndustrialCluster() {
+    if (!this.isShowIndustrialCluster) {
+      this._industrialCluster.open();
+      this.isShowIndustrialCluster = !this.isShowIndustrialCluster;
+      this.closeOtherWidgets("industrial-cluster");
+    }
+    else this._industrialCluster.close();
+  }
+
+  closeIndustrialCluster() {
+    this.isShowIndustrialCluster = false;
+  }
+  // get industrical cluster by stage planning
   loadDataIndustrialClusters(stage?: StageModel, layer?,) {
     try {
       this.industrialClustersService.getList("", "", "").subscribe(rs => {
@@ -1166,7 +1165,7 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
-  //#region industrial cluster
+  //#region market
   openMarket() {
     if (!this.isShowMarket) {
       this._market.open();
@@ -1180,6 +1179,10 @@ export class MainComponent implements AfterViewInit {
     this.isShowMarket = false;
   }
 
+
+  //#endregion market
+
+  //#region supper market
   openSuperMarket() {
     if (!this.isShowSuperMarket) {
       this._supermarket.open();
@@ -1192,7 +1195,9 @@ export class MainComponent implements AfterViewInit {
   closeSuperMarket() {
     this.isShowSuperMarket = false;
   }
+  //#endregion super market
 
+  //#region mall
   openMall() {
     if (!this.isShowMall) {
       this._mall.open();
@@ -1205,7 +1210,9 @@ export class MainComponent implements AfterViewInit {
   closeMall() {
     this.isShowMall = false;
   }
+  //#endregion
 
+  //#region industrial park
   openIndustrialPark() {
     if (!this.isShowIndustrialPark) {
       this._industrialPark.open();
