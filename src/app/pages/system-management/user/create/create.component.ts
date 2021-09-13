@@ -32,6 +32,8 @@ export class CreateComponent implements OnInit {
   listRoles: RoleModel[] = [];
   listPositions: RoleModel[] = [];
   listDepartments: RoleModel[] = [];
+  //date to check birthday
+  today: Date = new Date();
    //change avt modal
    @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
    //role infor modal
@@ -127,6 +129,7 @@ export class CreateComponent implements OnInit {
       && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
       && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
       && (!this.address.value || (this.address.value && this.address.valid))
+      && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
     ) return false;
     else return true;
   }
@@ -138,6 +141,7 @@ export class CreateComponent implements OnInit {
       && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
       && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
       && (!this.address.value || (this.address.value && this.address.valid))
+      && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
     ) return false;
     else return true;
   }
@@ -338,5 +342,10 @@ export class CreateComponent implements OnInit {
       this.actionFormGroup.controls.avatarUrl.setValue($event);
     }
     this.changeAvtModal.close();
+  }
+
+  isSelectFutureDate(date: string){
+    const x = new Date(date);
+    return x >= this.today;
   }
 }

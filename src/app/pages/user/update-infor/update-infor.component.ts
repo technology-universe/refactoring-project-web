@@ -22,7 +22,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 })
 export class UpdateInforComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
-
+  //date to check birthday
+  today: Date = new Date();
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
   //form
   actionFormGroup: FormGroup;
@@ -149,6 +150,7 @@ export class UpdateInforComponent implements OnInit {
         && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
         && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
         && (!this.address.value || (this.address.value && this.address.valid))
+        && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
       ) return false;
     else return true;
   }
@@ -158,5 +160,10 @@ export class UpdateInforComponent implements OnInit {
       if (value == "") data[key] = null 
     }
     return data;
+  }
+  
+  isSelectFutureDate(date: string){
+    const x = new Date(date);
+    return x >= this.today;
   }
 }

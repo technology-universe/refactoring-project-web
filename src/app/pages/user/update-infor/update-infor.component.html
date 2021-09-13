@@ -107,6 +107,9 @@
                             <div *ngIf="birthday.value && birthday.invalid" class="error-status">
                                 {{'validate-birthday_invalid' | translate}}
                             </div>
+                            <div *ngIf="birthday.value && isSelectFutureDate(birthday.value)" class="error-status">
+                                {{'validate-birthday_in_future' | translate}}
+                            </div>
                         </div>
                     </div>
                     <div class="row mb-3">

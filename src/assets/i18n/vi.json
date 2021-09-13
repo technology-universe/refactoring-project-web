@@ -414,6 +414,7 @@
     "validate-fullname_require": "Vui lòng nhập đầy đủ họ và tên của bạn",
     "validate-birthday_require": "Vui lòng nhập ngày sinh",
     "validate-birthday_invalid": "Ngày sinh không hợp lệ",
+    "validate-birthday_in_future": "Ngày sinh không hợp lý",
     "validate-gender_require": "Vui lòng chọn giới tính",
     "validate-old_password_require": "Vui lòng nhập vào Mật khẩu hiện tại",
     "validate-new_password_require": "Vui lòng nhập vào Mật khẩu mới",
