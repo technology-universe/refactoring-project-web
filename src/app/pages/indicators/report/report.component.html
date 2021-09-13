@@ -46,14 +46,14 @@
                 <thead>
                     <tr>
                         <th>{{'indicator-plan-name' | translate}}</th>
-                        <th>{{'indicator-plan-year_label' | translate}}</th>
+                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
-                        <td>{{plan.year}}</td>
+                        <td class="text-center">{{plan.year}}</td>
                         <td class="text-center">
                             <button class="btn btn-action" title="indicator-plan_buttonTime"
                                 (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>

@@ -27,64 +27,62 @@
                             </div>
                         </div>
 
-                        <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th>{{'indicator-target-name' | translate}}</th>
-                                    <th colspan="2">Thực hiện tháng trước</th>
-                                    <th colspan="2">Ước tính tháng báo cáo</th>
-                                    <th colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th colspan="2">Thực hiện tháng báo cáo</th>
-                                    <th colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th colspan="2">Ước tính tháng báo cáo so với thực hiện tháng trước</th>
-                                    <th colspan="2">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
-                                    <th colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
+                                    <th rowspan="2" style="width: 280px; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Thực hiện tháng trước</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Thực hiện tháng báo cáo</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng trước</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
+                                    <th colspan="2" class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
                                 </tr>
                                 <tr>
-                                    <th></th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
 
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-                                    <th>S.L</th>
-                                    <th>T.G</th>
-                                    <th>S.L</th>
-                                    <th>T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
+                                    <th class="MainTable_RowHeader">S.L</th>
+                                    <th class="MainTable_RowHeader">T.G</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                    <td style="white-space: nowrap;">
+                                    <td style="width: 280px">
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         {{rowData.name}}
                                     </td>
-                                    <td>{{rowData.data1Amount}}</td>
-                                    <td>{{rowData.data1Value}}</td>
-                                    <td>{{rowData.data2Amount}}</td>
-                                    <td>{{rowData.data2Value}}</td>
-                                    <td>{{rowData.data3Amount}}</td>
-                                    <td>{{rowData.data3Value}}</td>
-                                    <td>{{rowData.data4Amount}}</td>
-                                    <td>{{rowData.data4Value}}</td>
-                                    <td>{{rowData.data5Amount}}</td>
-                                    <td>{{rowData.data5Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data1Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data1Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data2Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data2Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data3Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data3Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data4Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data4Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data5Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data5Value}}</td>
                                     
-                                    <td>{{rowData.compare1Amount}}</td>
-                                    <td>{{rowData.compare1}}</td>
-                                    <td>{{rowData.compare2Amount}}</td>
-                                    <td>{{rowData.compare2}}</td>
-                                    <td>{{rowData.compare3Amount}}</td>
-                                    <td>{{rowData.compare3}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare1Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare2Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare2}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare3Amount}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare3}}</td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
