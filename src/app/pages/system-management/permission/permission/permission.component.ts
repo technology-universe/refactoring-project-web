@@ -11,7 +11,7 @@ import { CreatePermissionObjComponent } from '../create-permission-obj/create-pe
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { Basic } from '@core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'obj-class-permission',
@@ -45,7 +45,7 @@ export class PermissionComponent implements OnInit {
   selectedFuncModuleCode: string = "";
   selectboxFuncModuleTitle: string = "permission-perm_obj_select-funcmodulecode_all";
 
-  constructor(private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, private permService: PermissionService, public userService: UserService, private routerService: Router, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
 
   ngOnInit(): void {
@@ -76,7 +76,7 @@ export class PermissionComponent implements OnInit {
         if (result.code == 0) {
           this.showingData = result.data as ObjClassModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -93,7 +93,7 @@ export class PermissionComponent implements OnInit {
         if (result.code == 0) {
           this.listFuncModules = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -135,7 +135,7 @@ export class PermissionComponent implements OnInit {
           this.toast.success(this.translate.instant('permission-perm_obj_update_success'));
           this.loadObjClass(this.searchKey, this.selectedFuncModuleCode);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -154,7 +154,7 @@ export class PermissionComponent implements OnInit {
         if (result.code == 0) {
           this.Perm_allPermission = result.data as _PermissionModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -171,7 +171,7 @@ export class PermissionComponent implements OnInit {
         if (result.code == 0) {
           this.Perm_listPermissionByGroup = result.data as _PermissionModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -317,7 +317,7 @@ export class PermissionComponent implements OnInit {
           this.toast.success(this.translate.instant('permission-perm_action_success'));
           this.loadPermissionByGroup(this.groupPermissionId);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -335,7 +335,7 @@ export class PermissionComponent implements OnInit {
           this.toast.success(this.translate.instant('permission-perm_action_success'));
           this.loadPermissionByGroup(this.groupPermissionId);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

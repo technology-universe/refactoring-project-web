@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import {formatDate } from '@angular/common';
 import { DatePipe } from '@angular/common';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-task-detail',
@@ -24,7 +25,7 @@ export class TaskDetailComponent implements OnInit {
 
     taskId: string;
     taskDetail: SyncTaskModel = this.taskService.sampleTask
-    constructor(private taskService: SyncTaskService, private routerService: Router, public toast: ToastrService, 
+    constructor(public authService: AuthService, private taskService: SyncTaskService, private routerService: Router, public toast: ToastrService, 
                 public translate: TranslateService, private activatedRoute: ActivatedRoute,
                 private datePipe: DatePipe) {
         this.activatedRoute.params.subscribe(params => {
@@ -43,7 +44,7 @@ export class TaskDetailComponent implements OnInit {
                 if (result.code == 0) {
                     this.taskDetail = result.data;
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -73,7 +74,7 @@ export class TaskDetailComponent implements OnInit {
                     this.toast.success(this.translate.instant('sync-config-task-delete_success'));
                     this.back();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

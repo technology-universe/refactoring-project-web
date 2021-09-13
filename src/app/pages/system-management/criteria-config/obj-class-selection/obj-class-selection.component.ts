@@ -1,5 +1,4 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
-import { CriteriaConfigService } from '../../shared/services/criteria-config.service';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -7,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ObjTypeModel, ObjClassEvent } from '../../shared/models/criteria-config.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'obj-class-selection',
@@ -33,15 +33,10 @@ export class ObjClassSelectionComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "name";
 
-  constructor(private routerService: Router, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, 
-    private criteriaConfigService: CriteriaConfigService, public layerListService:LayerListService) { 
+  constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, public layerListService:LayerListService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.searchKey = data.searchKey ? data.searchKey : "";
         this.page = data.page ? data.page : 1;
-        // this.selectedLayerId = data.layerId ? data.layerId : "";
-        // if (this.selectedLayerId) {
-        //   this.getDetail(this.selectedLayerId)
-        // }
       })
     }
 
@@ -83,7 +78,7 @@ export class ObjClassSelectionComponent implements OnInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -102,7 +97,7 @@ export class ObjClassSelectionComponent implements OnInit {
           this.selectedLayer = result.data as LayerListModel;
           // this.publishData(this.selectedLayer);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

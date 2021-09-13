@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerFieldsModel, UpdateObjFieldModel } from '@shared/models/layerlist.model';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'update-name',
@@ -30,7 +31,7 @@ export class UpdateNameComponent implements OnInit {
   id: string;
   data: LayerFieldsModel = this.layerListService.sampleLayerField;
 
-  constructor(private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private layerListService: LayerListService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
@@ -112,7 +113,7 @@ export class UpdateNameComponent implements OnInit {
             required: this.data.required
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -131,7 +132,7 @@ export class UpdateNameComponent implements OnInit {
           this.close();
           this.onUpdateSuccess.emit();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
