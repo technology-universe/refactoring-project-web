@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
-import { UpdateFieldNameModel } from '@shared/models/layerlist.model';
+import { UpdateObjFieldModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 
 @Injectable({
@@ -14,6 +14,21 @@ export class LayerListService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   token: string;
+  sampleLayerField: LayerFieldsModel = {
+    allowShare: 0, ​​
+    ​​​code: "",
+    createdAt: "",
+    dataType: "",​​
+    id: "",​​
+    name: "", ​​
+    nameEn: "",  ​​
+    objClassCode: "",  ​​
+    objClassSubCode: "",
+    apiURL: "",
+    componentUI: "",
+    seqNum: 0,
+    required: 0,
+  }
 
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
@@ -87,7 +102,7 @@ export class LayerListService {
     return this.http.get(url, {headers: headers});
   }
 
-  updateLayerFieldName(id: string, data: UpdateFieldNameModel){
+  updateLayerFieldName(id: string, data: UpdateObjFieldModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token

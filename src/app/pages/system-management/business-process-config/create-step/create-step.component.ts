@@ -35,7 +35,7 @@ export class CreateStepComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      code: new FormControl('', [Validators.required, Validator.CodeValidator]),
+      code: new FormControl('', [Validators.required, Validator.CodeValidator, Validators.minLength(1), Validators.maxLength(50)]),
       sequenceNumber: new FormControl('', [Validators.required, Validator.IntegerValidator]),
       handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
       upcExpWarningTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
@@ -121,4 +121,7 @@ export class CreateStepComponent implements OnInit {
     }
   }
 
+  forceUppercaseConditionally(formControlName, event) {
+    this.actionFormGroup.get(formControlName).setValue(event.target.value.toUpperCase()); 
+  }
 }

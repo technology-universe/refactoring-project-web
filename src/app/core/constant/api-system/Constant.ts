@@ -16,16 +16,7 @@ export const Constant = {
     DEPARTMENT_GET_LIST: "Department",
     //POSITION
     POSITION_GET_LIST: "position",
-    //statistic
-    STATISTIC_GET_CREATEREPORT: "statistic",
-    STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
-    STATISTIC_GET_LIST_DATA: "statistic/data",
-    STATISTIC_GET_LISTPAGING: 'emailConfig/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
 
-    
-    GET_LIST_DISTRICT: 'district/of/74?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    GET_LIST_WARD_OF_DISTRICT: 'ward/of/{districtCode}?sortBy={sortBy}&sortOrder={sortOrder}&&searchKey={searchKey}',
     //SYSTEM MANAGEMENT USER
     SM_USER_CREATE: 'user',
     SM_USER_DELETE: 'user/{user_id}',
@@ -70,7 +61,7 @@ export const Constant = {
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
     SM_PERM_GET_LIST: 'permission',
     SM_PERM_CREATE: 'permission',
-    SM_PERM_UPDATE: 'permission/{id}',
+    SM_PERM_UPDATE: 'permission',
     //USER PERMISSION
     SM_UP_GET_LIST_BY_GP: 'userPermGroup?permissionGroupId={id}&searchKey={searchKey}',
     SM_UP_CREATE: 'userPermGroup',

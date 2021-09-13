@@ -67,6 +67,8 @@
     "global_unknown": "Không xác định",
     "global_more_detail": "Tìm hiểu thêm",
     "global_system_error": "Lỗi hệ thống. Vui lòng liên hệ Quản trị viên để khắc phục lỗi!",
+    "global_required": "Bắt buộc",
+    "global_optional": "Không bắt buộc",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -124,6 +126,7 @@
     "auth_otp-resend-success": "Gửi lại OTP thành công, vui lòng kiểm tra email!",
     "auth_otp-resend-fail": "Có lỗi xảy ra trong quá trình gửi lại OTP. Vui lòng đăng nhập lại, xin cảm ơn!",
     "auth_otp-reset": "Nhập lại",
+    "auth_invalid-user": "Người dùng không hợp lệ, vui lòng đăng nhập lại!",
 
     "sidebar-menu-system_management": "Quản trị hệ thống",
     "sidebar-menu-system_management_user": "Quản trị người dùng",
@@ -300,6 +303,8 @@
     "data_sharing-update_fields": "Cập nhật thuộc tính",
     "data_sharing-update_fields_success": "Cập nhật tên thuộc tính thành công",
     "data_sharing-seq_numnber": "Thứ tự hiển thị",
+    "data_sharing-required": "Ràng buộc dữ liệu",
+    "data_sharing-select_required": "--- Chọn ràng buộc dữ liệu ---",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
@@ -418,12 +423,14 @@
     "validate-host_require": "Vui lòng nhập vào Host",
     "validate-host_invalid": "Host không hợp lệ (Gợi ý: Định dạng của Host xxx.xxx)",
     "validate-code_require": "Vui lòng nhập vào Mã",
-    "validate-code_invalid": "Mã không hợp lệ (Gợi ý: Mã chỉ chứa chữ in hoa, số và dấu '_')",
+    "validate-code_invalid": "Mã không hợp lệ (Gợi ý: Mã chứa tối thiểu 2 ký tự, tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
+    "validate-code_step_require": "Vui lòng nhập vào Mã bước",
+    "validate-code_step_invalid": "Mã bước không hợp lệ (Gợi ý: Mã bước chứa tối đa 50 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-category_name_require": "Vui lòng nhập vào Tên danh mục",
     "validate-category_name_invalid": "Tên danh mục không hợp lệ (Gợi ý: Tên chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-category_code_require": "Vui lòng nhập vào Mã danh mục",
-    "validate-category_code_invalid": "Mã danh mục không hợp lệ (Gợi ý: Mã chỉ chứa chữ in hoa, số và dấu '_')",
-    "validate-sub_code_invalid": "Mã con không hợp lệ (Gợi ý: Mã chỉ chứa chữ in hoa, số và dấu '_')",
+    "validate-category_code_invalid": "Mã danh mục không hợp lệ (Gợi ý: Mã danh mục chứa tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
+    "validate-sub_code_invalid": "Mã con không hợp lệ (Gợi ý: Mã con chứa tối thiểu 2 ký tự, tối đa 30 ký tự, chỉ chứa chữ in hoa, số và dấu '_')",
     "validate-funcmodulecode_invalid": "Phân hệ chức năng không hợp lệ (Gợi ý: Phân hệ chức năng không được chứa ký tự đặc biệt và tối đa 50 ký tự)",
     "validate-type_require": "Vui lòng nhập vào Kiểu",
     "validate-type_invalid": "Kiểu không hợp lệ (Gợi ý: Kiểu chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
@@ -443,6 +450,7 @@
     "validate-latitude_invalid": "Vĩ độ không hợp lệ (Gợi ý: Vĩ độ phải là dạng số)",
     "validate-seq_numnber_require": "Vui lòng nhập vào Thứ tự hiển thị",
     "validate-seq_numnber_invalid": "Thứ tự hiển thị không hợp lệ (Gợi ý: Thứ tự hiển thị phải là dạng số)",
+    "validate-required_require": "Vui lòng chọn Ràng buộc dữ liệu",
     "validate_url_invalid": "Đường dẫn không hợp lệ",
 
     "error_404-title": "404 - Không tìm thấy trang",
@@ -451,6 +459,9 @@
     "error_401-desc": "Tài khoản của bạn không có quyền truy cập vào đường dẫn này.",
     "error_back-to-home": "Trở về trang chủ",
 
+
+    "statistic-confirmdelete_title":"Chắc chắn xóa mẫu báo cáo này?",
+    "statistic-confirmdelete_subtitle":"Sau khi xóa thành công, mẫu báo cáo này sẽ không còn trên hệ thống nữa.",
     "statistic-infor": "Thông tin thống kê",
     "statistic-criterion":"Tiêu chí thống kê",
     "statistic-data": "Lớp dữ liệu",

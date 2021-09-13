@@ -29,4 +29,11 @@ export class MainComponent implements OnInit {
     this.ObjClassPermComp.onSelectedGroupPermission(groupPerm);
     this.UserPermComp.onSelectedGroupPermission(groupPerm);
   }
+
+  onDeleteGroupPermission(){
+    this.selectedGroupPermission = null;
+    this.groupPermissionId = "";
+    this.ObjClassPermComp.onDeleteGroupPermission();
+    this.UserPermComp.onDeleteGroupPermission();
+  }
 }

@@ -22,7 +22,7 @@
                     </tr>
                 </thead>
                 <tbody *ngIf="showingUsers.length > 0">
-                    <tr *ngFor="let user of showingUsers | slice: (UP_page-1) * pageSize : UP_page * pageSize">
+                    <tr *ngFor="let user of showingUsers | slice: (page-1) * pageSize : page * pageSize">
                         <td style="height: 40px;"> 
                             <input type="checkbox" class="form-check-input my-auto" #checkUser (change)="onCheck(user, checkUser.checked)">
                         </td>
@@ -39,7 +39,7 @@
             </div>
             <div *ngIf="showingUsers.length">
                 <ngb-pagination 
-                    [(page)]="UP_page" 
+                    [(page)]="page" 
                     [pageSize]="pageSize" [collectionSize]="showingUsers.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
                 ></ngb-pagination>

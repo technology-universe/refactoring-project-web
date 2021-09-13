@@ -4,6 +4,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { CriteriaEvent, CriteriaModel } from '../../shared/models/criteria-config.model';
 import { LayerListModel } from '@shared/models/layerlist.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'criteria-selection',
@@ -24,7 +25,7 @@ export class CriteriaSelectionComponent implements OnInit {
   //sort
   sort: string = "asc";
   sortBy: string = "name";
-  constructor(public toast: ToastrService, private criteriaConfigService: CriteriaConfigService) { }
+  constructor(public authService: AuthService, public toast: ToastrService, private criteriaConfigService: CriteriaConfigService) { }
 
   ngOnInit(): void {
   }
@@ -42,7 +43,7 @@ export class CriteriaSelectionComponent implements OnInit {
         if (result.code == 0) {
           this.listCriterias = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
