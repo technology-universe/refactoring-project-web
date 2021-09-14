@@ -6,13 +6,15 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-update-new' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-update-upgrade' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-update-expand' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-expand' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-expand' | translate}}</span>
                 <span *ngIf="isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-create-new' | translate}}</span>
                 <span *ngIf="isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-create-upgrade' | translate}}</span>
                 <span *ngIf="isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-create-expand' | translate}}</span>
-                
             </h4>
         </div>
     </div>
@@ -283,7 +285,7 @@
                                 <div class="dropdownTree_container">
                                     <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
+                                        (click)="hideTree = !hideTree"
                                         placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>

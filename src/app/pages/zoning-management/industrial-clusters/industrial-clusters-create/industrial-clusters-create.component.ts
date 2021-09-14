@@ -14,6 +14,8 @@ import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
 import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
 import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -25,9 +27,12 @@ export class IndustrialClustersCreateComponent implements OnInit {
     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
+    @ViewChild(FileUploadComponent) uploadFileModal;
+
     @Input() indCltCode: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
+    @Input() isShowDetail: boolean;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationIndCltCre = new EventEmitter<object>();
 
@@ -55,7 +60,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     constructor(public service: IndustrialClustersService, public toast: ToastrService, 
                 public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService, public serviceEco: EconomicSectorService) {
+                private stageService: StageService, public serviceEco: EconomicSectorService, 
+                private http: HttpClient) {
     }
 
     ngOnInit(): void {
@@ -173,7 +179,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         'id': this.indClusterDetail.id,
                         'code': this.indClusterDetail.code,
                         'stageCode': this.indClusterDetail.stageCode,
-                        'attachedFile': this.indClusterDetail.attachedFile,
+                        'attachedFile': this.indClusterDetail.attachedFile == null ? '' : this.indClusterDetail.attachedFile,
                         'numOfNewIndClt': this.indClusterDetail.numOfNewIndClt,
                         'accOfIndClt': this.indClusterDetail.accOfIndClt,
                         'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
@@ -308,6 +314,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+               
         this.isHidden = false;
         this.initFormGroup();
         // ngành nghề
@@ -323,6 +330,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                 stageCode: this.passStageCode
             })
         }
+        this.disableAll(this.isShowDetail)
     }
 
     close() {
@@ -359,6 +367,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     closeIndustrialClusterDetail() {
+        this.disableAll(this.isShowDetail)
         this.isShowIndCltDet = false;
         // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
@@ -502,5 +511,32 @@ export class IndustrialClustersCreateComponent implements OnInit {
         this.listEconomicCodes = [];
         this.listEconomicNames = [];
         this.indClusterDetail = null
+    }
+
+    disableAll(check: boolean) {
+        let inputs = document.querySelectorAll("input");
+        inputs.forEach(a => {
+            a.disabled = check;
+        })
+
+        let selects = document.querySelectorAll("select");
+        selects.forEach(s => {
+            s.disabled = check;
+        })
+    }
+
+    submitChangeAvt($event){
+        if ($event) {
+          this.actionFormGroup.controls.attachedFile.setValue($event);
+        }
+        this.uploadFileModal.close();
+      }
+
+    openUploadFileModal() {
+        this.uploadFileModal.open();
+    }
+
+    downloadFile() {
+        window.location.href = this.actionFormGroup.controls.attachedFile.value
     }
 }

@@ -162,6 +162,12 @@ export class IndustrialClusterDetailComponent implements OnInit {
   //#region industrial cluster detail create
   openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
     if (!this.isShowIndCltDetailCreate) {
+      if (isEdit == 1) {
+        this._industrialClusterDetailCreateComponent.isShowDetail = true;
+      }
+      else {
+        this._industrialClusterDetailCreateComponent.isShowDetail = false;
+      }
       this._industrialClusterDetailCreateComponent.industrialClusterCode = this.industrialClusterCode;
       this._industrialClusterDetailCreateComponent.typeIndClt = this.typeIndClt;
 
@@ -170,7 +176,9 @@ export class IndustrialClusterDetailComponent implements OnInit {
       this._industrialClusterDetailCreateComponent.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
-    else this._industrialClusterDetailCreateComponent.close();
+    else {
+      this._industrialClusterDetailCreateComponent.close();
+    }
   }
 
   closeIndustrialClusterDetailCreate() {

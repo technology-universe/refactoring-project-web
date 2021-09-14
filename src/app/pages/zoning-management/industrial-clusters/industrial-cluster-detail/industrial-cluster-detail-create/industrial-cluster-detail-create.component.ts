@@ -32,7 +32,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     @Output() onClose = new EventEmitter<object>();
     @Input() industrialClusterCode: string;
     @Input() typeIndClt: string;
-
+    @Input() isShowDetail: boolean;
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -126,20 +126,20 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         name: this.listDetail.name,
                         districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
                         wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
-                        address: this.listDetail.address,
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
                         area: this.listDetail.area,
                         totalInvestment: this.listDetail.totalInvestment,
                         siteCpstCost: this.listDetail.siteCpstCost,
                         infIvmCost: this.listDetail.infIvmCost,
-                        managementModel: this.listDetail.managementModel,
+                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
                         curLandUseStt: this.listDetail.curLandUseStt,
                         investmentFunds: this.listDetail.investmentFunds,
                         economicSectors: this.listDetail['economicSectors'].length != 0 ? eco : null,
-                        note: this.listDetail.note,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
                         createdAt: this.listDetail.createdAt,
                         updatedAt: this.listDetail.updatedAt,
                         industrialClustersCode: this.listDetail.industrialClustersCode,
-                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
+                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
                     });
                     eco = ''
                 } else {
@@ -335,6 +335,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.disableAll(this.isShowDetail)
+
         this.type = this.typeIndClt
         this.isHidden = false;
         this.getDistrict();
@@ -359,6 +361,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     close() {
+        this.disableAll(false);
         this.isHidden = true;
         this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
@@ -595,5 +598,17 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     openChoseLocation() {
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+    }
+
+    disableAll(check: boolean) {
+        let inputs = document.querySelectorAll("input");
+        inputs.forEach(a => {
+            a.disabled = check;
+        })
+
+        let selects = document.querySelectorAll("select");
+        selects.forEach(s => {
+            s.disabled = check;
+        })
     }
 }

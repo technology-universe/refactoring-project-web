@@ -1261,6 +1261,7 @@
     "zoning-management-ind-cluster-delete-success": "Xóa thông tin quy hoạch cụm công nghiệp thành công",
     "zoning-management-ind-cluster-create": "Tạo mới thông tin quy hoạch cụm công nghiệp",
     "zoning-management-ind-cluster-update": "Cập nhật thông tin quy hoạch cụm công nghiệp",
+    "zoning-management-ind-cluster-detail": "Thông tin chi tiết quy hoạch cụm công nghiệp",
     "zoning-management-ind-cluster-stage-select": "--- Chọn giai đoạn ---",
 
     "zoning-management-ind-cluster-numOfNewIndClt-invalid": "Số cụm công nghiệp không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
@@ -1315,6 +1316,10 @@
     "zoning-management-ind-clt-det-update-new": "Cập nhật phân bổ Cụm công nghiệp mới",
     "zoning-management-ind-clt-det-update-expand": "Cập nhật phân bổ Cụm công nghiệp mở rộng",
     "zoning-management-ind-clt-det-update-upgrade": "Cập nhật phân bổ Cụm công nghiệp chỉnh trang",
+    "zoning-management-ind-clt-det-detail-new": "Chi tiết phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-detail-expand": "Chi tiết phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-detail-upgrade": "Chi tiết phân bổ Cụm công nghiệp mới",
+
 
     "zoning-management-ind-clt-det-industrial-clusters-code-required": "Vui lòng nhập mã thông tin quy hoạch Cụm công nghiệp",
     "zoning-management-ind-clt-det-industrial-clusters-type-required": "Vui lòng loại phân bổ Cụm công nghiệp",
@@ -1691,6 +1696,12 @@
     "zoning-management-petrol-create": "Tạo mới thông tin quy hoạch kinh doanh xăng dầu",
     "zoning-management-petrol-update": "Cập nhật thông tin quy hoạch kinh doanh xăng dầu",
 
-    "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu"
+    "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu",
+    "file-upload-title": "Đính kèm tệp tin",
+    "file-upload-choose-file": "Chọn tệp tải lên",
+    "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 10MB",
+    "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
+    "file-download-title": "Tải xuống tệp đính kèm",
+    "file-download-success": "Tải xuống tệp đính kèm thành công"
 
 }

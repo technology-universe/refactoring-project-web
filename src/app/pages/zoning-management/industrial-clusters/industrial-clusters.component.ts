@@ -161,15 +161,18 @@ export class IndustrialClustersComponent implements OnInit {
             if (modeView === "create") {
                 this.indCltCode = "";
                 this._industrialClusterCreate.modeView = "create";
+                this._industrialClusterCreate.isShowDetail = false;
                 this._industrialClusterCreate.indCltCode = this.indCltCode;
             } else if (modeView === "edit") {
                 this.indCltCode = id;
                 this._industrialClusterCreate.modeView = "edit";
+                this._industrialClusterCreate.isShowDetail = false;
                 this._industrialClusterCreate.indCltCode = this.indCltCode;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.indCltCode = id;
                 this._industrialClusterCreate.modeView = "view";
-                this._industrialClusterCreate.isHidden = this.indCltCode;
+                this._industrialClusterCreate.isShowDetail = true
+                this._industrialClusterCreate.indCltCode = this.indCltCode;
             }
             this.passStageCode = this.stage
             this._industrialClusterCreate.passStageCode = this.passStageCode
@@ -182,6 +185,8 @@ export class IndustrialClustersComponent implements OnInit {
     closeCreateComponent() {
         this.isShowCreate = false;
         this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+        this._industrialClusterCreate.isShowDetail = false;
+        this.disableAll(false);
     }
 
     getStage() {
@@ -204,6 +209,18 @@ export class IndustrialClustersComponent implements OnInit {
 
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
+    }
+
+    disableAll(check: boolean) {
+        let inputs = document.querySelectorAll("input");
+        inputs.forEach(a => {
+            a.disabled = check;
+        })
+
+        let selects = document.querySelectorAll("select");
+        selects.forEach(s => {
+            s.disabled = check;
+        })
     }
     //#endregion
 }

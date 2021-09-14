@@ -30,7 +30,7 @@
                                 </div>
                             </form>
                             <button class="btn btn-primary btnHeader"
-                                (click)="openIndustrialClusterDetailCreate('', 1)"><i class="mdi mdi-plus"></i>
+                                (click)="openIndustrialClusterDetailCreate('', 2)"><i class="mdi mdi-plus"></i>
                                 {{"global_create" |
                                 translate}}</button>
                         </div>
@@ -57,12 +57,11 @@
                                         <td>{{item.name}}</td>
                                         <td class="text-center">{{item.address}}</td>
                                         <td class="text-center">{{item.area}}</td>
-                                        <!-- <td class="text-center">{{item.fromDate | date: 'yyyy-MM-dd'}}</td>
-                                        <td class="text-center">{{item.toDate | date: 'yyyy-MM-dd'}}</td> -->
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action" title="{{'global_view-detail' | translate}}">
+                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
+                                            (click)="openIndustrialClusterDetailCreate(item.id, 1)">
                                                 <span class="mdi mdi-eye text-primary"></span>
-                                            </button> -->
+                                            </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="openIndustrialClusterDetailCreate(item.id, 2)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>

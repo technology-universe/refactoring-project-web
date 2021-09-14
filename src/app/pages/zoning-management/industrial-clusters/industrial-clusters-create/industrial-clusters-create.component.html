@@ -10,7 +10,8 @@
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
                 <span *ngIf="isCreatePage">{{'zoning-management-ind-cluster-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span *ngIf="!isCreatePage && isShowDetail == false">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span *ngIf="!isCreatePage && isShowDetail == true">{{'zoning-management-ind-cluster-detail' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -65,17 +66,20 @@
                         <!-- Đính kèm -->
                         <div class="row">
                             <label for="attachedFile"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-attached-file'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3 align-self-center">{{'zoning-management-ind-cluster-attached-file'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="attachedFile"
+                                    <input type="text" class="form-control form-control-lg align-self-center" id="attachedFile"
                                         formControlName="attachedFile"
                                         placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}">
-                                            <i class="mdi mdi-upload"></i></button>
+                                    <div class="input-group-append d-flex flex-column">
+                                        <button class="btn btn-success ml-2 one-half align-self-center" title="{{'upload-file-title' | translate}}"
+                                                (click)="openUploadFileModal()">
+                                                <i class="mdi mdi-upload"></i></button>
+                                        <button class="btn btn-warning ml-2 one-half align-self-center" title="{{'file-download-title' | translate}}"
+                                                (click)="downloadFile()">
+                                                <i class="mdi mdi-download"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -178,20 +182,10 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-priority-industry'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <!-- <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="priIndustry"
-                                        formControlName="priIndustry"
-                                        placeholder="{{'zoning-management-ind-cluster-priority-industry' | translate}}">
-                                    <div class="input-group-append" *ngIf="false">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}" (click)="openPriIndustry()"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div> -->
                                 <div class="dropdownTree_container">
                                     <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
+                                        (click)="hideTree = !hideTree"
                                         placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>
@@ -421,3 +415,5 @@
         </div>
     </div>
 </div>
+
+<app-file-upload (onClick)="submitChangeAvt($event)"></app-file-upload>
