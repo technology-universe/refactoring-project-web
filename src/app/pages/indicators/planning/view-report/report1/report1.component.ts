@@ -87,6 +87,7 @@ export class Report1Component implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  
   async loadData_times() {
     try {
       const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
@@ -120,6 +121,7 @@ export class Report1Component implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
   async loadData_report() {
     try {
       for (let i = 0; i < this.times.length; ++i) {

@@ -1,8 +1,10 @@
-.content-wrapper .row {
-    overflow-x: scroll !important;
+.content-wrapper {
+    > .row {
+        overflow-x: scroll !important;
 
-    .col-12 {
-        display: inline-table;
+        > .col-12 {
+            display: inline-table;
+        }
     }
 }
 

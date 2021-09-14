@@ -107,9 +107,11 @@ export class CreateComponent implements OnInit {
     }
 
     onReportChange(reportId: string) {
-        this.actionFormGroup.patchValue({
-            "name": this.reports.find(x => x.id == reportId).name
-          });
+        if(this.isCreatePage) {
+            this.actionFormGroup.patchValue({
+                "name": this.reports.find(x => x.id == reportId).name
+            });
+        }
     }
 
     get id() {
