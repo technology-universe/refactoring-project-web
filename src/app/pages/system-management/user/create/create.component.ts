@@ -12,6 +12,7 @@ import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-a
 import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Constant } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-create',
@@ -32,6 +33,8 @@ export class CreateComponent implements OnInit {
   listRoles: RoleModel[] = [];
   listPositions: RoleModel[] = [];
   listDepartments: RoleModel[] = [];
+  //date to check birthday
+  today: Date = new Date();
    //change avt modal
    @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
    //role infor modal
@@ -127,6 +130,7 @@ export class CreateComponent implements OnInit {
       && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
       && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
       && (!this.address.value || (this.address.value && this.address.valid))
+      && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
     ) return false;
     else return true;
   }
@@ -138,6 +142,7 @@ export class CreateComponent implements OnInit {
       && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
       && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
       && (!this.address.value || (this.address.value && this.address.valid))
+      && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
     ) return false;
     else return true;
   }
@@ -190,11 +195,11 @@ export class CreateComponent implements OnInit {
     if (this.isCreatePage){
       let data: CreateUserModel;
       data = {
-        username: form.username,
+        username: form.username.toLowerCase(),
         password: form.password,
         firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
-        email: form.email,
+        email: form.email.toLowerCase(),
         birthday: form.birthday ? form.birthday : null,
         address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
@@ -215,9 +220,10 @@ export class CreateComponent implements OnInit {
     } else {
       let data: UpdateUserModel;
       data = {
+        appliedFields: Constant.APPLIES_NULL_EDIT_USER_FIELDS_FOR_ADMIN,
         firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
-        email: form.email,
+        email: form.email.toLowerCase(),
         birthday: form.birthday ? form.birthday : null,
         address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
@@ -338,5 +344,10 @@ export class CreateComponent implements OnInit {
       this.actionFormGroup.controls.avatarUrl.setValue($event);
     }
     this.changeAvtModal.close();
+  }
+
+  isSelectFutureDate(date: string){
+    const x = new Date(date);
+    return x >= this.today;
   }
 }

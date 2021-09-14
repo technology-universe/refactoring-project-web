@@ -19,6 +19,7 @@ import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.compon
 import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-modal.component';
 import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
 import { FileUploadComponent } from './file-upload/file-upload.component';
+import { RequiredNotifyComponent } from './required-notify/required-notify.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { FileUploadComponent } from './file-upload/file-upload.component';
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
     SpinnerComponent,
-    FileUploadComponent
+    FileUploadComponent,
+    RequiredNotifyComponent
   ],
   imports: [
     CommonModule,
@@ -58,7 +60,8 @@ import { FileUploadComponent } from './file-upload/file-upload.component';
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
     SpinnerComponent,
-    FileUploadComponent
+    FileUploadComponent,
+    RequiredNotifyComponent
   ]
 })
 export class ReusedModule { }

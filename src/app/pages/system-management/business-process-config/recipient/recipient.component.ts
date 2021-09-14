@@ -46,6 +46,10 @@ export class RecipientComponent implements OnInit {
     if (this.stepId) this.loadData(this.searchKey, this.stepId);
   }
 
+  subscribeOnDeleteStep(){
+    this.stepId = "";
+  }
+
   loadData(searchKey: string, stepId: string){
     try {
       this.recipientService.getListRecipients(stepId, searchKey).subscribe(rs => {

@@ -64,6 +64,7 @@ export class CreateRecipientComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.searchKey = "";
     this.stepId = stepId;
     this.selectionUsers = [];
     this.loadData(this.searchKey, this.stepId);
@@ -142,6 +143,7 @@ export class CreateRecipientComponent implements OnInit {
   }
 
   search($event){
+    this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey, this.stepId);
   }

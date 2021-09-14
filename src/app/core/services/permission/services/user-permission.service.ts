@@ -81,13 +81,19 @@ export class UserPermissionService {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               this._currentPermission = result.data;
+              let allValidPerm = [] as UserPermisisonModel[];
               let permToCheck;
               let isHavePerm;
               for (let perm of this._currentPermission) {
-                if (perm.objClass.id === objClass.id) permToCheck = perm as UserPermisisonModel;
+                if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
               }
-              if (permToCheck) {
-                isHavePerm = this.checkByType(permToCheck, type);
+              if (allValidPerm.length > 0) {
+                permToCheck = this.mergePermission(allValidPerm);
+                if (permToCheck) {
+                  isHavePerm = this.checkByType(permToCheck, type)
+                } else {
+                  isHavePerm = false;
+                }
               } else {
                 isHavePerm = false;
               }
@@ -102,15 +108,21 @@ export class UserPermissionService {
           console.error(error.statusText);
         }
       } else {
+        let allValidPerm = [] as UserPermisisonModel[];
         let permToCheck;
         let isHavePerm;
         for (let perm of this._currentPermission) {
-          if (perm.objClass.id === objClass.id) permToCheck = perm as UserPermisisonModel;
+          if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
         }
-        if (permToCheck) {
-          isHavePerm = this.checkByType(permToCheck, type)
+        if (allValidPerm.length > 0) {
+          permToCheck = this.mergePermission(allValidPerm);
+          if (permToCheck) {
+            isHavePerm = this.checkByType(permToCheck, type)
+          } else {
+            isHavePerm = false;
+          }
         } else {
-          isHavePerm = false
+          isHavePerm = false;
         }
         return isHavePerm;
       }
@@ -134,5 +146,20 @@ export class UserPermissionService {
       default:
         return false;
     }
+  }
+
+  mergePermission(perms: UserPermisisonModel[]){
+    let returnData = new UserPermisisonModel;
+    for (let perm of perms){
+      if (returnData) {
+        returnData.allowView = returnData.allowView || perm.allowView;
+        returnData.allowCreate = returnData.allowCreate || perm.allowCreate;
+        returnData.allowUpdate = returnData.allowUpdate || perm.allowUpdate;
+        returnData.allowDelete = returnData.allowDelete || perm.allowDelete;
+      } else {
+        returnData = perm;
+      }
+    }
+    return returnData;
   }
 }

@@ -10,6 +10,7 @@ import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { sha256 } from 'js-sha256';
 
 @Injectable({
   providedIn: 'root'
@@ -156,5 +157,9 @@ export class AuthService {
       this.toast.error(this.translate.instant('auth_out-of-session'));
       this.routerService.navigate(['auth/login'], {});
     }
+  }
+
+  encryptedPassword(password: string){
+    return sha256.hex(password)
   }
 }
