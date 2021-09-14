@@ -238,11 +238,11 @@ export class Validator{
     let type = control.value as string;
     if (!type) return null;
     type = type.toLowerCase();
-    let pattern = new RegExp(/^https?:\/\/.[^\s]+\.(?:png|jpe?g|gif|svg)$/);
+    let pattern = new RegExp(/^https?:\/\/.[^\s]+\.(?:png|jpe?g|gif)$/);
     let valid =  pattern.test(type);
     if (!valid) {
       return  {
-        'invalid': { value: 'Invalid Avartar URL' }
+        'invalid': { value: 'Invalid Avatar URL' }
       }
     }
     else return null;
