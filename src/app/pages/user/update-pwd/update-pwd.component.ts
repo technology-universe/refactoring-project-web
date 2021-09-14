@@ -46,8 +46,8 @@ export class UpdatePwdComponent implements OnInit {
   submit(){
     const form = this.actionFormGroup.value;
     let data = {
-      password: form.oldPassword,
-      newPassword: form.newPassword
+      password: this.authService.encryptedPassword(form.oldPassword),
+      newPassword: this.authService.encryptedPassword(form.newPassword)
     } as ChangePassUserModel;
     try {
       this.userService.changePassUser(data).subscribe(rs => {

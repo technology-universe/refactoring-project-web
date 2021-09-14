@@ -73,10 +73,9 @@ export class CreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     if (this.isCreatePage){
-      console.log("create")
       let data = {
         address: form.address,
-        password: form.password,
+        password: this.authService.encryptedPassword(form.password),
         host: form.protocol + "." + form.host,
         port: form.port
       } as CreateMailModel;
