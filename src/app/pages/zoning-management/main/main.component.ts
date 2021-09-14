@@ -16,7 +16,6 @@ import { LayerListModel, LayerEditorModel, ClickResultModel, LayerFieldsModel } 
 import { Polygon } from '@arcgis/core/geometry';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
-import { SearchWidgetConfig } from '../widgets/search-widget/search-widget.config';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
 import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
@@ -104,23 +103,16 @@ export class MainComponent implements AfterViewInit {
   clickAttributes: any;
   clickObjClass: LayerEditorModel;
   // stage
-  // searchKey: string = "";
-  // searchKeyForDownload: string = "";
   selectboxTitle: string = "zoning-management-selectbox_stage";
   stageCodeValue: string = "";
-  // selectedSearchSpatialType: string = "";
-  // searchSpatialType = SearchWidgetConfig.typeOfSearchSpatial;
-  // allSpatialQueryResults: any = [];
-  // allResultIds: string[] = [];
-  // page: number = 1;
-  // isSearchAttributes: boolean = true;
   selectedStage: StageModel;
-  // selectedLayerFields: LayerFieldsModel[];
-  // showingResults: any = [];
-  // allResults: any = [];
   listStage: StageModel[] = [];
   // industrial Cluster
   listIndustrialCluster: IndustrialClustersModel[] = [];
+  listIndustrialClusterData: IndustrialClustersModel[] = [];
+  // industrial park
+  listIndustrialPark: IndustrialClustersModel[] = [];
+  listIndustrialParkData: IndustrialClustersModel[] = [];
   //chose ward
   isHiddenPopup: boolean = false;
   //#endregion
@@ -1083,9 +1075,7 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  onSelectStage(typeOfSearch, $event) {
-    // if (typeOfSearch === SearchWidgetConfig.typeOfSearch.attributes) this.isSearchAttributes = true;
-    // else this.isSearchAttributes = false;
+  onSelectStage($event) {
     this.selectedStage = $event.data as StageModel;
     this.getPlanningLayerByStage(this.selectedStage);
     this.stageCodeValue = $event.data.code;
@@ -1104,19 +1094,6 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  clearAttributesSearch() {
-    // this.searchKey = "";
-    // this.searchKeyForDownload = "";
-    // this.showingResults = [];
-    // this.allResults = [];
-  }
-
-  clearSpatialSearch() {
-    // this.selectedSearchSpatialType = "";
-    // this.allSpatialQueryResults = [];
-    this.mapService.clearSpatialQueryResults();
-    this.mapService.clearDraw();
-  }
   //#endregion stage
 
   //#region industrial cluster
@@ -1132,13 +1109,14 @@ export class MainComponent implements AfterViewInit {
   closeIndustrialCluster() {
     this.isShowIndustrialCluster = false;
   }
+
   // get industrical cluster by stage planning
-  loadDataIndustrialClusters(stage?: StageModel, layer?,) {
+  loadDataIndustrialClusters(stage?: StageModel, layer?) {
     try {
       this.industrialClustersService.getList("", "", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          if (stage) {
+          if (stage && stage.code !== "") {
             this.listIndustrialCluster = result.data.filter(item => item.stageCode === stage.code)
           }
           else this.listIndustrialCluster = result.data;
@@ -1149,7 +1127,12 @@ export class MainComponent implements AfterViewInit {
           }
           this.removeVisibleLayer(objSelectFeature.data[0]);
           if (this.listIndustrialCluster.length > 0) {
-            this.toggleLayer(objSelectFeature, 'IndustrialClustersCode = ' + this.listIndustrialCluster[0].code);
+            let expression = '';
+            for (let indClt of this.listIndustrialCluster) {
+              expression = expression + ",'" +  indClt.code + "'";
+            }
+            expression = "IndustrialClustersCode in (''" + expression + ")";
+            this.toggleLayer(objSelectFeature, expression);
           } else {
             this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
           }

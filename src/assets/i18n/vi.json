@@ -1263,7 +1263,7 @@
     "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
-    "zoning-management-selectbox_stage": "Tất cả giai đoạn quy hoạch",
+    "zoning-management-selectbox_stage": "Tất cả",
 	"zoning-management-industrial-cluster": "Thông tin quy hoạch cụm công nghiệp",
 	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
 	

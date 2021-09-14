@@ -1,6 +1,6 @@
-import { Component, OnInit, Output, Input, ViewChild, EventEmitter, OnChanges, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, Output, Input, EventEmitter, OnChanges, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { Geometry, PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
@@ -10,7 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '../../shared/services/map.service';
 import { ShapeModel } from '@shared/models/global.model';
-import * as geometry from '@arcgis/core/geometry';
+// import * as geometry from '@arcgis/core/geometry';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 
@@ -24,6 +24,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
    **Component hiển thị giao diện popup****
    **chỉnh sửa + thêm mới các lớp dữ liệu**
    ****************************************/
+
   _data: object = {};
   _title: string = "";
   _layerData: LayerEditorModel;
@@ -47,8 +48,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   @Input() inputShape: ShapeModel;
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
-
-  //  @ViewChild(PopupEditorExtendComponent) popupExtend;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -88,44 +87,47 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   close() {
     this.isHiddenPopup = true;
     this.onClose.emit();
+    this.mapService._sketchViewModel.destroy();
+    this.mapService.removeAllHighlightFeature();
+    this.mapService.removeSketchToMap();
   }
 
   submit() {
-    // console.log(this._returnData);
     this.onSubmit.emit(this._returnData);
   }
 
   submitUpdate() {
-    // console.log(this._returnData);
     this.onSubmit.emit(this._returnData);
+    this.mapService._sketchViewModel.destroy();
+    this.mapService.removeAllHighlightFeature();
+    this.mapService.removeSketchToMap();
   }
 
   checkType(value) {
     return typeof value;
   }
 
-  originalOrder(){
+  originalOrder() {
     return 0;
   }
-  //#endregion
-  
-  toggleBasicInfor(){
+
+  toggleBasicInfor() {
     this._isShowBasicInfor = !this._isShowBasicInfor;
   }
 
-  toggleDetailInfor(){
+  toggleDetailInfor() {
     this._isShowDetailInfor = !this._isShowDetailInfor;
   }
 
-  togglePopupMinimize(){
+  togglePopupMinimize() {
     this._isMinimizePopup = !this._isMinimizePopup;
   }
 
-  togglePopupSize(size: string){
+  togglePopupSize(size: string) {
     this._popupSize = size;
   }
 
-  headerClick(){
+  headerClick() {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
 
@@ -135,6 +137,8 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          // check allow share
+          this.layerFields = result.data.filter(item => item.allowShare === 1);
           this.filterNotInputFields();
         } else {
           this.toast.error(result.message);
@@ -147,13 +151,13 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     }
   }
 
-  checkNotShowingField(field: string){
+  checkNotShowingField(field: string) {
     if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
   filterNotInputFields() {
-    for (let field of this.layerFields){
+    for (let field of this.layerFields) {
       if (this.checkNotShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
@@ -165,9 +169,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
         if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
           let value;
-          if (this._isCreatePopup)  value = null
+          if (this._isCreatePopup) value = null
           else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
+
           this._returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -179,19 +183,19 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
-          if (this._isCreatePopup)  {
+          if (this._isCreatePopup) {
             value = null
           } else {
             let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue.length){
+            if (currentValue.length) {
               value = [];
-              for (let item of currentValue){
+              for (let item of currentValue) {
                 value.push(item.code)
               }
             } else {
               value = null;
             }
-          } 
+          }
           this._returnData[field.code] = {
             type: "ArrayObjType",
             name: field.name,
@@ -200,11 +204,11 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
             componentUi: field.componentUI ? field.componentUI : ""
           } as PopupEditorInputModel;
         }
-        
+
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value: this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : ""
         } as PopupEditorInputModel;
@@ -217,16 +221,23 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   changeTab($event) {
     if ($event.nextId === 'spatial') {
       this.mapService.addSketchToMap();
-
       this.mapService._sketchViewModel.on("update", (event) => {
         // on complete
         if (event.state === "complete") {
           let geo = event.graphics[0].geometry as any;
-          this.shapeFillInput.coordinates = geo.rings[0];
-        }
-  
-      });
+          if (geo.type === "polygon") {
+            this.shapeFillInput.coordinates = geo.rings[0];
+          } else {
 
+          }
+          // remove graphic sketch on the map
+          //this.mapService.removeSketchToMap(event.graphics);
+        }
+      });
+    } else {
+      this.mapService._sketchViewModel.destroy();
+      this.mapService.removeAllHighlightFeature();
+      this.mapService.removeSketchToMap();
     }
   }
 
