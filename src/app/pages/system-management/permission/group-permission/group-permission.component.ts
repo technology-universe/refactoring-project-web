@@ -70,7 +70,6 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   submitDelete($event){
-    this.deleteModal.close();
     this.onDelete($event);
   }
 
@@ -146,7 +145,6 @@ export class GroupPermissionComponent implements OnInit {
   }
 
   submitAction($event){
-    this.actionModal.close();
     let data = {
       code: $event.form.code,
       name: $event.form.name
@@ -160,6 +158,7 @@ export class GroupPermissionComponent implements OnInit {
       this.permService.GP_create(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.actionModal.close();
           this.toast.success(this.translate.instant('permission-group_perm_create_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
@@ -178,6 +177,7 @@ export class GroupPermissionComponent implements OnInit {
       this.permService.GP_update(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.actionModal.close();
           this.toast.success(this.translate.instant('permission-group_perm_update_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
@@ -196,6 +196,7 @@ export class GroupPermissionComponent implements OnInit {
       this.permService.GP_delete(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.deleteModal.close();
           this.toast.success(this.translate.instant('permission-group_perm_delete_success'));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           if (this.selectedGroupPermissionId === id) this.onDeleteGroupPermission.emit();

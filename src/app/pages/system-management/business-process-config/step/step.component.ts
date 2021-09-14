@@ -135,11 +135,11 @@ export class StepComponent implements OnInit {
   }
 
   submitCreateStep(data: ActionStepModel){
-    this.actionModal.close();
     try {
       this.stepService.createStep(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.actionModal.close();
           this.toast.success(this.translate.instant("busi-proc-config-step_create-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
@@ -154,11 +154,11 @@ export class StepComponent implements OnInit {
   }
 
   submitUpdateStep(id: string, data: ActionStepModel){
-    this.actionModal.close();
     try {
       this.stepService.updateStep(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.actionModal.close();
           this.toast.success(this.translate.instant("busi-proc-config-step_update-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
@@ -180,11 +180,11 @@ export class StepComponent implements OnInit {
   }
 
   delete(id: string){
-    this.deleteModal.close();
     try {
       this.stepService.deleteStep(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.deleteModal.close();
           this.toast.success(this.translate.instant("busi-proc-config-step_delete-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
           if (id === this.selectedStepId) this.onDeleteStep.emit();

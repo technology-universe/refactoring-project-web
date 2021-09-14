@@ -194,11 +194,11 @@ export class CreateComponent implements OnInit {
     if (this.isCreatePage){
       let data: CreateUserModel;
       data = {
-        username: form.username,
+        username: form.username.toLowerCase(),
         password: form.password,
         firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
-        email: form.email,
+        email: form.email.toLowerCase(),
         birthday: form.birthday ? form.birthday : null,
         address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,
@@ -221,7 +221,7 @@ export class CreateComponent implements OnInit {
       data = {
         firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
-        email: form.email,
+        email: form.email.toLowerCase(),
         birthday: form.birthday ? form.birthday : null,
         address: form.address ? Basic.trimAndRemoveDoubleSpace(form.address) : null,
         avatarUrl: form.avatarUrl ? form.avatarUrl : null,

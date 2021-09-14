@@ -114,6 +114,7 @@ export class UpdateInforComponent implements OnInit {
     data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
     data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
     data.address = Basic.trimAndRemoveDoubleSpace(data.address);
+    data.email = data.email.toLowerCase();
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
