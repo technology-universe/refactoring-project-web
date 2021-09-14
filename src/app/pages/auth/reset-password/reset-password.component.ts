@@ -6,9 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ResetPassModel } from '@shared/models/auth.model';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { CacheAll } from '@core/lib/cache';
 import { AuthService } from '@core/services/auth/auth.service';
-import { CacheConst } from '@app/core/constant/AnyConstant';
 import { Crypto } from '@core/lib/crypto';
 
 @Component({
@@ -68,7 +66,7 @@ export class ResetPasswordComponent implements OnInit {
     this.resetData = {
       email: this.email,
       secretCode: this.securedId,
-      newPassword: form.newPassword
+      newPassword: this.authService.encryptedPassword(form.newPassword)
     }
     try {
       this.authService.resetPassword(this.resetData).subscribe(rs => {

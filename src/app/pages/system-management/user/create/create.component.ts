@@ -12,6 +12,7 @@ import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-a
 import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Constant } from '@app/core/constant/AnyConstant';
 
 @Component({
   selector: 'app-create',
@@ -219,6 +220,7 @@ export class CreateComponent implements OnInit {
     } else {
       let data: UpdateUserModel;
       data = {
+        appliedFields: Constant.APPLIES_NULL_EDIT_USER_FIELDS_FOR_ADMIN,
         firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
         email: form.email.toLowerCase(),

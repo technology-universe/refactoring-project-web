@@ -1,4 +1,5 @@
 export class UpdateUserModel {
+  appliedFields: string[];
   firstName: string;
   lastName: string;
   email: string;

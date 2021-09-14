@@ -278,13 +278,19 @@ export class Basic {
     }
 
     public static trimAndRemoveDoubleSpace(str: string) :string{
-        str = str.trim();
-        return str.replace(/\s+/g, ' ');
+        if (str)  {
+            str = str.trim();
+            str = str.replace(/\s+/g, ' ');
+        }
+        return str;
     }
 
     public static removeAllSpaces(str: string) :string{
-        str = str.trim();
-        return str.replace(/\s+/g, '');
+        if (str) {
+            str = str.trim();
+            str = str.replace(/\s+/g, '');
+        }
+        return str;
     }
 }
 

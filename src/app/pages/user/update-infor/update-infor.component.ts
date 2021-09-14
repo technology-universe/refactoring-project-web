@@ -10,7 +10,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
-import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
+import { CacheConst, Constant, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -115,6 +115,7 @@ export class UpdateInforComponent implements OnInit {
     data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
     data.address = Basic.trimAndRemoveDoubleSpace(data.address);
     data.email = data.email.toLowerCase();
+    data.appliedFields = Constant.APPLIES_NULL_EDIT_USER_FIELDS;
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
