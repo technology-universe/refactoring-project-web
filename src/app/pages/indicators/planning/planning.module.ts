@@ -21,6 +21,9 @@ import { Report1FullComponent } from './view-report/report1/report1-full.compone
 import { Report2FullComponent } from './view-report/report2/report2-full.component';
 import { Report3FullComponent } from './view-report/report3/report3-full.component';
 
+import { NgxMaskModule, IConfig } from 'ngx-mask';
+//export const options: Partial<IConfig> | (() => Partial<IConfig>) = null;
+
 @NgModule({
   declarations: [PlanningComponent,
     CreateComponent,
@@ -41,7 +44,8 @@ import { Report3FullComponent } from './view-report/report3/report3-full.compone
     ReusedModule,
 
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+    NgxMaskModule.forRoot()
   ]
 })
 export class PlanningModule { }

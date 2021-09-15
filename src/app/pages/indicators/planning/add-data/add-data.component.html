@@ -124,10 +124,10 @@
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <td class="text-center">{{ rowData.valueUnitName }}</td>
 
-                                        <td class="text-center"><input [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="text-center"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="text-center"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                         <td style="width: 300px !important">
@@ -139,23 +139,23 @@
                                         <!-- <td class="text-center">{{ rowData.valueUnitName }}</td> -->
                                         <!-- <td class="text-center">{{ rowData.amountUnitName }}</td> -->
 
-                                        <td><input [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data4Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data5Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                         
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare1Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare2Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare3Amount-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                     <ng-container *ngIf="planDetail && planDetail.report == '3'">
                                         <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
@@ -163,15 +163,15 @@
                                         <!-- <td><select class="custom-select" [formControlName]="'valueTarget-valueUnitId-' + rowData.id" disabled><option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option></select></td> -->
                                         <td class="text-center">{{ rowData.valueUnitName }}</td>
 
-                                        <td><input [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data3Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data4Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-data5Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                         
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td><input [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
-                                        <td class="stripedRow"><input [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare1-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare2-' + rowData.id" type="text" class="form-control form-control-lg"></td>
+                                        <td class="stripedRow"><input mask="separator" thousandSeparator="." [formControlName]="'valueTarget-compare3-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     </ng-container>
                                 </tr>
                             </ng-template>

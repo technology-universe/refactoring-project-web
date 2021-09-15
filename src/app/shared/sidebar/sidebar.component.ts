@@ -218,7 +218,7 @@ export class SidebarComponent implements OnInit {
         isAdmin: false,
         child: [
           {
-            name: "Kế hoạch & Chỉ tiêu",
+            name: "Kế hoạch, chỉ tiêu",
             routerLink: "/indicators/planning",
           },
           {

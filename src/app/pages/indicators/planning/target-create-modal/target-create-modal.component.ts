@@ -250,6 +250,8 @@ export class TargetCreateModalComponent implements OnInit {
         id: jsonNode.id,
         name: jsonNode.name,
         description: '',
+        valueUnitId: jsonNode.valueUnitId,
+        amountUnitId: jsonNode.amountUnitId
       }
     }
     return newNode;
@@ -289,6 +291,19 @@ export class TargetCreateModalComponent implements OnInit {
       "parentId": event.node.data.id,
       "parentText": event.node.data.name
     });
+    
+    if(event.node.data.valueUnitId) {
+      this.actionFormGroup.patchValue({
+        "valueUnitId": event.node.data.valueUnitId,
+      });
+    }
+
+    if(event.node.data.amountUnitId) {
+      this.actionFormGroup.patchValue({
+        "amountUnitId": event.node.data.amountUnitId,
+      });
+    }
+
     this.hideTree = true;
     this.selectedNode = null;
   }

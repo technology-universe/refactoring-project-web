@@ -103,11 +103,18 @@
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         {{rowData.name}}
                                     </td>
-                                    <!-- <td>{{rowData.description}}</td> -->
+
+                                    <ng-container *ngIf="planDetail && planDetail.report != '2'">
+                                    <td class="MainTable_RowData">{{rowData.valueTarget}}</td>
+                                    <td class="MainTable_RowData">{{rowData.valueForecast}}</td>
+                                    <td class="MainTable_RowData">{{rowData.valueUnitName}}</td>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="planDetail && planDetail.report == '2'">
                                     <td class="MainTable_RowData stripedRow0">{{rowData.valueTarget}}</td>
                                     <td class="MainTable_RowData stripedRow0">{{rowData.valueForecast}}</td>
                                     <td class="MainTable_RowData stripedRow0">{{rowData.valueUnitName}}</td>
-                                    <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                    
                                     <td class="MainTable_RowData stripedRow1">{{rowData.amountTarget}}</td>
                                     <td class="MainTable_RowData stripedRow1">{{rowData.amountForecast}}</td>
                                     <td class="MainTable_RowData stripedRow1">{{rowData.amountUnitName}}</td>
