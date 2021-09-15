@@ -3,12 +3,8 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-system/Constant';
 import { UserPermisisonModel, ObjClassModel} from '@shared/models/user-permission.model';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
-import { Base64 } from '@core/lib/encode';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '../enums/permission.enum';
@@ -81,13 +77,19 @@ export class UserPermissionService {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               this._currentPermission = result.data;
+              let allValidPerm = [] as UserPermisisonModel[];
               let permToCheck;
               let isHavePerm;
               for (let perm of this._currentPermission) {
-                if (perm.objClass.id === objClass.id) permToCheck = perm as UserPermisisonModel;
+                if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
               }
-              if (permToCheck) {
-                isHavePerm = this.checkByType(permToCheck, type);
+              if (allValidPerm.length > 0) {
+                permToCheck = this.mergePermission(allValidPerm);
+                if (permToCheck) {
+                  isHavePerm = this.checkByType(permToCheck, type)
+                } else {
+                  isHavePerm = false;
+                }
               } else {
                 isHavePerm = false;
               }
@@ -102,15 +104,21 @@ export class UserPermissionService {
           console.error(error.statusText);
         }
       } else {
+        let allValidPerm = [] as UserPermisisonModel[];
         let permToCheck;
         let isHavePerm;
         for (let perm of this._currentPermission) {
-          if (perm.objClass.id === objClass.id) permToCheck = perm as UserPermisisonModel;
+          if (perm.objClass.id === objClass.id) allValidPerm.push(perm);
         }
-        if (permToCheck) {
-          isHavePerm = this.checkByType(permToCheck, type)
+        if (allValidPerm.length > 0) {
+          permToCheck = this.mergePermission(allValidPerm);
+          if (permToCheck) {
+            isHavePerm = this.checkByType(permToCheck, type)
+          } else {
+            isHavePerm = false;
+          }
         } else {
-          isHavePerm = false
+          isHavePerm = false;
         }
         return isHavePerm;
       }
@@ -134,5 +142,20 @@ export class UserPermissionService {
       default:
         return false;
     }
+  }
+
+  mergePermission(perms: UserPermisisonModel[]){
+    let returnData = new UserPermisisonModel;
+    for (let perm of perms){
+      if (returnData) {
+        returnData.allowView = returnData.allowView || perm.allowView;
+        returnData.allowCreate = returnData.allowCreate || perm.allowCreate;
+        returnData.allowUpdate = returnData.allowUpdate || perm.allowUpdate;
+        returnData.allowDelete = returnData.allowDelete || perm.allowDelete;
+      } else {
+        returnData = perm;
+      }
+    }
+    return returnData;
   }
 }

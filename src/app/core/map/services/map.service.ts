@@ -355,12 +355,6 @@ export class MapService {
 
       return returnData
     }
-    
-    public showingQueryResult(graphic){
-      var geometry = graphic.geometry;
-      //highlight feature
-      this.highlightFeature(geometry);
-    }
 
     public highlightFeature(geometry){
       let symbol;
@@ -370,6 +364,35 @@ export class MapService {
         symbol = MapDefaultConfig.highlightFeature.point;
       }
       if (this.highlightLayer) this.mapView.graphics.remove(this.highlightLayer);
+      this.highlightLayer = new Graphic({
+        geometry: geometry,
+        symbol: symbol
+      });
+      this.mapView.graphics.add(this.highlightLayer);
+    }
+
+    public highlightFeatureByShape(shape: ShapeModel){
+      let type = shape.type;
+      let coord = shape.coordinates;
+      let symbol = type == "Point" ? MapDefaultConfig.highlightFeature.point : MapDefaultConfig.highlightFeature.polygon;
+      let geometry;
+      if (type === "Polygon") {
+        geometry = new Polygon({
+          hasZ: false,
+          hasM: false,
+          rings: [coord],
+          spatialReference: this.spatialReferenceVn2000BDG()
+        });
+      } 
+      else {
+        geometry = {
+          type: 'point',
+          x: coord[0],
+          y: coord[1],
+          spatialReference: this.spatialReferenceVn2000BDG()
+        };
+      }
+      this.removeHighlightFeature();
       this.highlightLayer = new Graphic({
         geometry: geometry,
         symbol: symbol

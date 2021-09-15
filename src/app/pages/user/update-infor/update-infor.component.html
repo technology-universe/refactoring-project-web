@@ -20,7 +20,7 @@
               <div class="pr-5 pl-5">
                   <form class="form" [formGroup]='actionFormGroup' (keydown.enter)="$event.preventDefault()">  
                       <div class="row mb-3">
-                          <label for="firstName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-firstname' | translate}} <span class="text-danger">*</span>:</label>
+                          <label for="firstName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-firstname' | translate}}<required-notify></required-notify>:</label>
                           <div class="col-lg-8 col-md-7">
                               <input type="text" class="form-control form-control-lg" id="firstName" formControlName="firstName" placeholder="{{'user-firstname' | translate}}">
                               <div *ngIf="firstName.invalid && (firstName.dirty || firstName.touched)" class="error-status">
@@ -34,7 +34,7 @@
                           </div>
                       </div>  
                       <div class="row mb-3">
-                        <label for="lastName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-lastname' | translate}} <span class="text-danger">*</span>:</label>
+                        <label for="lastName" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-lastname' | translate}}<required-notify></required-notify>:</label>
                         <div class="col-lg-8 col-md-7">
                             <input type="text" class="form-control form-control-lg" id="lastName" formControlName="lastName" placeholder="{{'user-lastname' | translate}}">
                             <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" class="error-status">
@@ -48,7 +48,7 @@
                         </div>
                       </div>  
                       <div class="row mb-3">
-                          <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-mail' | translate}} <span class="text-danger">*</span>:</label>
+                          <label for="email" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-mail' | translate}}<required-notify></required-notify>:</label>
                           <div class="col-lg-8 col-md-7">
                               <input type="text" class="form-control form-control-lg" id="email" formControlName="email" placeholder="{{'user-mail' | translate}}">
                               <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-status">
@@ -106,6 +106,9 @@
                             <input type="date" class="form-control form-control-lg" id="birthday" formControlName="birthday" placeholder="{{'user-birthday' | translate}}">
                             <div *ngIf="birthday.value && birthday.invalid" class="error-status">
                                 {{'validate-birthday_invalid' | translate}}
+                            </div>
+                            <div *ngIf="birthday.value && isSelectFutureDate(birthday.value)" class="error-status">
+                                {{'validate-birthday_in_future' | translate}}
                             </div>
                         </div>
                     </div>

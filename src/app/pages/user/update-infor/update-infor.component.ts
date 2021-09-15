@@ -10,7 +10,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
-import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
+import { CacheConst, Constant, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -22,7 +22,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 })
 export class UpdateInforComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
-
+  //date to check birthday
+  today: Date = new Date();
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
   //form
   actionFormGroup: FormGroup;
@@ -113,6 +114,8 @@ export class UpdateInforComponent implements OnInit {
     data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
     data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
     data.address = Basic.trimAndRemoveDoubleSpace(data.address);
+    data.email = data.email.toLowerCase();
+    data.appliedFields = Constant.APPLIES_NULL_EDIT_USER_FIELDS;
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -149,6 +152,7 @@ export class UpdateInforComponent implements OnInit {
         && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
         && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
         && (!this.address.value || (this.address.value && this.address.valid))
+        && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
       ) return false;
     else return true;
   }
@@ -158,5 +162,10 @@ export class UpdateInforComponent implements OnInit {
       if (value == "") data[key] = null 
     }
     return data;
+  }
+  
+  isSelectFutureDate(date: string){
+    const x = new Date(date);
+    return x >= this.today;
   }
 }

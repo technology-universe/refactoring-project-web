@@ -37,8 +37,8 @@ export class CreateStepComponent implements OnInit {
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       code: new FormControl('', [Validators.required, Validator.CodeValidator, Validators.minLength(1), Validators.maxLength(50)]),
       sequenceNumber: new FormControl('', [Validators.required, Validator.IntegerValidator]),
-      handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
-      upcExpWarningTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
+      handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator, Validators.max(8760)]),
+      upcExpWarningTime: new FormControl('', [Validators.required, Validator.IntegerValidator, Validators.max(525600)]),
     })
   }
 

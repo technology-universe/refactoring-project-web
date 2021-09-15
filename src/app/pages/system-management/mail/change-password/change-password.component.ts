@@ -48,7 +48,7 @@ export class ChangePasswordComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = {
-      password: form.newPassword,
+      password: this.authService.encryptedPassword(form.newPassword),
     } as ChangePasswordMailModel;
     
     try {
