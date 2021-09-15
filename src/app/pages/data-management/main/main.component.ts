@@ -165,7 +165,7 @@ export class MainComponent implements AfterViewInit {
           if (data.data) {
             this.clickData = data.data;
             this.clickLayerName = data.objClass.name;
-            this.openPopupData(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
+            this.openPopupDataAndHighlight(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -544,12 +544,16 @@ export class MainComponent implements AfterViewInit {
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
           if (obj.shape){
-            this.mapImageLayers.refresh();
-            setTimeout(() => { 
-              this.mapService.promiseZoomToPoint(obj.shape, this._view.zoom, (e) => {
-                this.getClickData({Id: featureId});
-              });   
-            }, 1000)
+            // this.mapImageLayers.refresh();
+            this._view.center.x = this._view.center.x + 1000;
+            this._view.goTo(this._view.center);
+            // this.mapService.promiseZoomToPoint(obj.shape, this._view.zoom, (e) => {
+             
+            // });  
+            // setTimeout(() => {
+            //   this._view.zoom = this._view.zoom + 1
+            // }, 2000)
+            this.getClickData({Id: featureId});
           } else {
             this.mapImageLayers.refresh();
             this.getClickData({Id: featureId})
@@ -627,6 +631,12 @@ export class MainComponent implements AfterViewInit {
   openPopupData(layerName: string, layerCode:string, layerSubCode: string, data: any){
     this._popup.open(layerName, data, layerCode, layerSubCode);
     this._popupEditor.close();
+  }
+
+  openPopupDataAndHighlight(layerName: string, layerCode:string, layerSubCode: string, data: any){
+    this._popup.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditor.close();
+    this.mapService.highlightFeatureByShape(data.shape);
   }
 
   closePopupData(){
