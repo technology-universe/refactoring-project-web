@@ -17,8 +17,6 @@ import { TargetModel } from '../../shared/models/target.model';
 import { TargetModelListTarget } from '../../shared/models/target-listtarget.model';
 import { TargetService } from '../../shared/services/target.service';
 import { TimeService } from '../../shared/services/time.service';
-import { PlanTargetModel } from '../../shared/models/plan-target.model';
-import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
 import { PlanningSelectModalComponent } from '../planning-select-modal/planning-select-modal.component';
 
@@ -55,7 +53,6 @@ export class CreateComponent implements OnInit {
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
-        , public planTargetService: PlanTargetService
         , public timeService: TimeService
 
         , public toast: ToastrService
@@ -185,7 +182,6 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.planId = result.data.id;
-                        this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("create-success"));
                         this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
                     } else {
@@ -206,8 +202,6 @@ export class CreateComponent implements OnInit {
                 this.service.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.submit_DeletePlanTarget();
-                        this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("update-success"));
                         this.routerService.navigate(['/indicators/planning'], {});
                     } else {
@@ -221,45 +215,6 @@ export class CreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-    submit_DeletePlanTarget() {
-        try {
-            this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let planTargets: TargetModelListTarget[] = result.data;
-                    planTargets.forEach(x => {
-                        this.planTargetService.delete(x.id).subscribe(rs2 => {
-                            let result2 = rs2 as ApiReturnModel;
-                        });
-                    })
-                } else {
-                    throw new Error(result.message);
-                }
-            }, error => {
-                throw new Error(error.statusText);
-            })
-        } catch (error) {
-            throw new Error(error.statusText);
-        }
-    }
-    submit_AddPlanTarget() {
-        for (let node of this.treeService.selectedNode) {
-            let planTargetModel: PlanTargetModel = new PlanTargetModel();
-            planTargetModel.planId = this.planId;
-            planTargetModel.targetId = node.data.id;
-
-            this.planTargetService.create(planTargetModel).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-
-                } else {
-                    throw new Error(result.message);
-                }
-            }, error => {
-                throw new Error(error.statusText);
-            })
         }
     }
 
