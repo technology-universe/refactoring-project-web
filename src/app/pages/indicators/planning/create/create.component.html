@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -24,7 +26,16 @@
 
                         <input type="hidden" formControlName="id">
 
-                        <div class="row mb-3">
+                        <div class="row">
+                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
+                            <div class="col-lg-8 col-md-7">
+                                <select class="custom-select" formControlName="report" (change)="onReportChange($event.target.value)">
+                                    <option *ngFor="let report of reports" [value]="report.id">{{report.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
@@ -36,16 +47,7 @@
                             </div>
                         </div>
 
-                        <div class="row mb-3">
-                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
-                            <div class="col-lg-8 col-md-7">
-                                <select class="custom-select" formControlName="report">
-                                    <option *ngFor="let report of reports" [value]="report.id">{{report.name}}</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
+                        <div class="row">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="custom-select" formControlName="year">
@@ -54,7 +56,7 @@
                             </div>
                         </div>
 
-                        <div class="row mb-3" *ngIf="planId">
+                        <div class="row" *ngIf="planId">
                             <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
 
@@ -65,33 +67,39 @@
                         </div>
 
                         <div class="row mb-3" *ngIf="planId">
-                            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                            <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
                                 styleClass="p-treetable-sm">
                                 <ng-template pTemplate="header">
                                     <tr>
                                         <th>{{'indicator-target-name' | translate}}</th>
                                         <th>{{'indicator-target-description' | translate}}</th>
-                                        <th>{{'category-exim-good-unit' | translate}}</th>
-                                        <th>{{'indicator-target-targetValue' | translate}}</th>
-                                        <th>{{'indicator-target-targetValueUnitId' | translate}}</th>
-                                        <th>{{'indicator-target-forecast' | translate}}</th>
-                                        <th>{{'indicator-target-forecastUnitId' | translate}}</th>
+                                        <th class="text-center">{{'indicator-target-targetValue' | translate}}</th>
+                                        <th class="text-center">{{'indicator-target-forecast' | translate}}</th>
+                                        <th class="text-center">{{'indicator-target-targetValueUnitId' | translate}}</th>
+                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <th class="text-center">{{'indicator-target-amount' | translate}}</th>
+                                        <th class="text-center">{{'indicator-target-forecast' | translate}}</th>
+                                        <th class="text-center">{{'indicator-target-amountUnitId' | translate}}</th>
+                                        </ng-container>
                                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                                     </tr>
                                 </ng-template>
                                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                     <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                        <td style="white-space: nowrap;">
+                                        <td>
                                             <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                             {{rowData.name}}
                                         </td>
                                         <td>{{rowData.description}}</td>
-                                        <td>{{rowData.unitName}}</td>
-                                        <td>{{rowData.targetValue}}</td>
-                                        <td>{{rowData.targetValueUnitName}}</td>
-                                        <td>{{rowData.forecast}}</td>
-                                        <td>{{rowData.forecastUnitName}}</td>
+                                        <td class="text-center">{{rowData.valueTarget}}</td>
+                                        <td class="text-center">{{rowData.valueForecast}}</td>
+                                        <td class="text-center">{{rowData.valueUnitName}}</td>
+                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <td class="text-center stripedRow">{{rowData.amountTarget}}</td>
+                                        <td class="text-center stripedRow">{{rowData.amountForecast}}</td>
+                                        <td class="text-center stripedRow">{{rowData.amountUnitName}}</td>
+                                        </ng-container>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>

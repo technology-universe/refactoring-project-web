@@ -7,6 +7,8 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ObjClassModel, FuncModuleModel } from '../../shared/models/permission.model';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'create-permission-obj',
@@ -29,7 +31,7 @@ export class CreatePermissionObjComponent implements OnInit {
   data: ObjClassModel = this.permService.OC_sampleData;
   listFuncModules: FuncModuleModel[] = [];
 
-  constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'update';
     this.actionFormGroup = new FormGroup({
@@ -71,9 +73,9 @@ export class CreatePermissionObjComponent implements OnInit {
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    form.name = form.name.trim();
-    form.nameEn = form.nameEn.trim();
-    form.code = form.code.trim();
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
+    form.nameEn = Basic.trimAndRemoveDoubleSpace(form.nameEn);
+    form.code = Basic.trimAndRemoveDoubleSpace(form.code);
     let returnData = {
       id: this.id,
       form: form
@@ -127,7 +129,7 @@ export class CreatePermissionObjComponent implements OnInit {
             layerUrl: this.data.layerUrl ? this.data.layerUrl : ""
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -144,7 +146,7 @@ export class CreatePermissionObjComponent implements OnInit {
         if (result.code == 0) {
           this.listFuncModules = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

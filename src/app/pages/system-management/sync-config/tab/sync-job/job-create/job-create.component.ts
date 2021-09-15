@@ -7,6 +7,7 @@ import { SyncJobService } from '../../../../shared/services/sync-job.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
     selector: 'app-job-create',
     templateUrl: './job-create.component.html',
@@ -22,7 +23,7 @@ export class JobCreateComponent implements OnInit {
     jobDetail: SyncJobModel = this.jobService.sampleJob
     isShowPassword: boolean = false;
 
-    constructor(private routerService: Router, private activatedRoute: ActivatedRoute, private jobService: SyncJobService,
+    constructor(public authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, private jobService: SyncJobService,
         public toast: ToastrService, public translate: TranslateService) {
         this.activatedRoute.params.subscribe(params => {
             this.jobId = params.id;
@@ -87,7 +88,7 @@ export class JobCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("sync-config-job-create_success"));
                         this.back();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -111,7 +112,7 @@ export class JobCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("sync-config-job-update_success"));
                         this.back();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -145,7 +146,7 @@ export class JobCreateComponent implements OnInit {
                         apiMain: this.jobDetail.apiMain
                     })
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -162,7 +163,7 @@ export class JobCreateComponent implements OnInit {
                 this.listObjClass = result.data
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

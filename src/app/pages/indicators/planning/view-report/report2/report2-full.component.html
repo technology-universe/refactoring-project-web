@@ -23,20 +23,21 @@
                             <div class="group-right-items row">
                                 <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
+                                <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
 
 
 
 
-                    <table style="width: 100%;">
+                    <table style="width: 100%; font-style: italic">
                         <tr>
-                            <td style="width: 50%">Biểu số 01/SCT-BCT</td>
+                            <td style="width: 50%">Biểu số 07/SCT-BCT</td>
                             <td style="text-align:center; padding-left:13pt">Đơn vị báo cáo: Sở Công Thương Tỉnh Bình Dương</td>
                         </tr>
                         <tr>
                             <td>Ban hành kèm theo Thông tư số 41/2016/TT-BCT</td>
-                            <td style="text-align:center;">Đơn vị nhận báo cáo: Cục Công nghiệp địa phương</td>
+                            <td style="text-align:center;">Đơn vị nhận báo cáo: Đơn vị nhận báo cáo: Cục Công nghiệp địa phương</td>
                         </tr>
                         <tr>
                             <td>ngày 30 tháng 12 năm 2016 của Bộ trưởng Bộ Công Thương</td>
@@ -48,51 +49,97 @@
                         </tr>
                     </table>
                     <br />
-                    <h2 style="text-align:center">BÁO CÁO CHỈ SỐ SẢN XUẤT CÔNG NGHIỆP</h2>
+                    <h2 style="text-align:center">BÁO CÁO KIM NGẠCH XUẤT KHẨU, NHẬP KHẨU</h2>
                     <h3 style="text-align:center">Tháng {{this.month}} năm {{this.year}}</h3>
                     
                     <br />
-                    <h3 style="text-align:right">Đơn vị:  %</h3>
+                    <h4 style="text-align:right">Đơn vị tính: Số lượng: Nghìn tấn; Giá trị: Triệu USD</h4>
                     <br />
 
                     <table class="MainTable" style="width:100%">
                         <tr class="MainTable_Header">
                             <td rowspan="2">TT</td>
                             <td rowspan="2">Chỉ tiêu</td>
-                            <td [attr.colspan]="data.length">Các tháng năm {{this.year}} so với tháng bình quân năm gốc 2010</td>                          
-                            <td rowspan="2">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</td> 
-                            <td rowspan="2">Tháng {{this.month}} so với tháng cùng kỳ năm trước</td> 
-                            <td rowspan="2">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</td>
-                            <!-- <td rowspan="2">{{"indicator-valuetarget-compare1" | translate}}</td>
-                            <td rowspan="2">{{"indicator-valuetarget-compare2" | translate}}</td>
-                            <td rowspan="2">{{"indicator-valuetarget-compare3" | translate}}</td> -->   
+                            <td colspan="6">Năm báo cáo</td>                          
+                            <td colspan="4">Năm trước</td> 
+                            <td colspan="6">Tỷ lệ (%)</td> 
                         </tr>
                         <tr class="MainTable_Header">
-                            <td *ngFor="let time of times">
-                                {{ time.label }}
-                            </td>
+                            <td colspan="2">Thực hiện tháng trước</td>
+                            <td colspan="2">Ước tính tháng báo cáo</td>
+                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
+                            <td colspan="2">Thực hiện tháng báo cáo</td>
+                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo</td>
+                            <td colspan="2">Ước tính tháng báo cáo so với thực hiện tháng trước</td>
+                            <td colspan="2">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</td>
+                            <td colspan="2">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</td>
+                        </tr>
+                        <tr class="MainTable_Header">
+                            <td></td>
+                            <td></td>
+
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
+                            <td>Số lượng</td>
+                            <td>Trị giá</td>
                         </tr>
                         <tr class="MainTable_SubHeader">
                             <td>A</td>
                             <td>B</td>
-                            <td *ngFor="let time of times; let i = index;">
-                                {{ i + 1 }}
-                            </td>
-                            <td>{{times.length + 1}}</td>
-                            <td>{{times.length + 2}}</td>
-                            <td>{{times.length + 3}}</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>10</td>
+                            <td>11=3/1</td>
+                            <td>12=4/2</td>
+                            <td>13=3/7</td>
+                            <td>14=4/8</td>
+                            <td>15=5/9</td>
+                            <td>16=6/10</td>
                         </tr>
-                        <ng-container *ngFor="let vl of data[0]; let i = index">
+                        <ng-container *ngFor="let vl of currentValueModel; let i = index">
                             <tr class="MainTable_Row">
-                                <td></td>
-                                <td *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>          
-                                    <ng-container *ngFor="let vlArr of data; let j = index">
-                                        <td>{{ (data[j])[i].value }}</td>
-                                    </ng-container>
+                                <td>{{ i + 1 }}</td>
+                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
+                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>
+
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data1Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data2Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data3Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data4Value }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].data5Value }}</td>
+                                
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1Amount }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2Amount }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3Amount }}</td>
+                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>                          
                             </tr>
                         </ng-container>
                     </table>

@@ -88,7 +88,7 @@ export class SearchWidgetComponent implements OnInit {
             if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -117,7 +117,7 @@ export class SearchWidgetComponent implements OnInit {
           if (this._currentRole === "LGSP") this.filterNotShowingAndSharingFields();
           else this.filterNotShowingFields();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -231,7 +231,7 @@ export class SearchWidgetComponent implements OnInit {
           }
           this.searchAttributesAll();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -248,7 +248,7 @@ export class SearchWidgetComponent implements OnInit {
         if (result.code == 0) {
           this.allResults = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -383,6 +383,7 @@ export class SearchWidgetComponent implements OnInit {
             }
           } else {
             console.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);

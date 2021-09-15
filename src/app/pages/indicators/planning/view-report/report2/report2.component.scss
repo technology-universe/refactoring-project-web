@@ -11,15 +11,18 @@
     text-align: center;
 }
 
-.MainTable_Row td{
-    text-align: center;
-}
-
-.MainTable_Row td:nth-child(2){
-    text-align: left;
-}
-
 .MainTable_RowName {
     padding: 10px;
     min-width: 150px;
+}
+
+.MainTable_RowHeader {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.MainTable_RowData {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
 }

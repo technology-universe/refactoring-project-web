@@ -33,11 +33,11 @@ export class AddDataComponent implements OnInit {
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
 
-    loading: boolean;
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
 
     times: TimeModel[] = [];
+    currentTimeId: string;
 
     module: string;
 
@@ -45,9 +45,11 @@ export class AddDataComponent implements OnInit {
 
     units: UnitModel[] = [];
 
-    // Style
-    treeTableWidth = "100%";
+    valueUnitName: string = "";
+    amountUnitName: string = "";
 
+    isLoading: boolean;
+    scrollHeight: string;
 
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -90,15 +92,19 @@ export class AddDataComponent implements OnInit {
         await this.loadTime();
         await this.loadUnit();
         await this.loadData();
-        this.loadNodes();
+        await this.loadNodes();
+
+        this.routerService.routeReuseStrategy.shouldReuseRoute = () => false;
     }
 
     createFormGroup() {
         for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
             const node = this.valueTargetListTargets[i];
 
-            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
             this.actionFormGroup.addControl("valueTarget-valueUnitId-" + node.id, new FormControl(node.valueUnitId));
+            this.actionFormGroup.addControl("valueTarget-valueUnitName-" + node.id, new FormControl(node.valueUnitName));
+            this.actionFormGroup.addControl("valueTarget-amountUnitId-" + node.id, new FormControl(node.amountUnitId));
+            this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl(node.amountUnitName));
 
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
             this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
@@ -118,6 +124,11 @@ export class AddDataComponent implements OnInit {
             this.actionFormGroup.addControl("valueTarget-data4Amount-" + node.id, new FormControl(node.data4Amount));
             this.actionFormGroup.addControl("valueTarget-data5Value-" + node.id, new FormControl(node.data5Value));
             this.actionFormGroup.addControl("valueTarget-data5Amount-" + node.id, new FormControl(node.data5Amount));
+        }
+
+        if(this.valueTargetListTargets.length > 0) {
+            this.valueUnitName = this.valueTargetListTargets[0].valueUnitName;
+            this.amountUnitName = this.valueTargetListTargets[0].amountUnitName;
         }
     }
 
@@ -145,12 +156,16 @@ export class AddDataComponent implements OnInit {
                 this.actionFormGroup.setValue({
                     "id": this.planDetail.id,
                     "name": this.planDetail.name,
-                    "timeId": this.isCreatePage ? this.times[0].id : this.timeId
+                    "timeId": this.isCreatePage ? (this.currentTimeId ? this.currentTimeId : this.times[0].id) : this.timeId
                 });
                 this.planDetail = result.data;
 
-                if (this.planDetail.report == "2") {
-                    this.treeTableWidth = "3600px";
+                if(this.planDetail.report == "1") {
+                    this.scrollHeight = (window.innerHeight - 360).toString() + "px";
+                } else if(this.planDetail.report == "2") {
+                    this.scrollHeight = (window.innerHeight - 440).toString() + "px";
+                } else {
+                    this.scrollHeight = (window.innerHeight - 450).toString() + "px";
                 }
             } else {
                 this.toast.error(result.message);
@@ -165,6 +180,11 @@ export class AddDataComponent implements OnInit {
             const result = <ApiReturnModel>await this.timeService.getList().toPromise();
             if (result.code == 0) {
                 this.times = result.data;
+
+                let date = new Date();
+                let firstDay = (new Date(date.getFullYear(), date.getMonth(), 1)).getTime();
+                const t = this.times.find(x => (new Date(x.startDate)).getTime() == firstDay);
+                this.currentTimeId = t ? t.id : null;
             } else {
                 this.toast.error(result.message);
             }
@@ -198,11 +218,12 @@ export class AddDataComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
-                unitName: jsonNode.unitName,
 
-                amountUnitId: jsonNode.amountUnitId,
                 valueUnitId: jsonNode.valueUnitId,
-
+                valueUnitName: jsonNode.valueUnitName,
+                amountUnitId: jsonNode.amountUnitId,
+                amountUnitName: jsonNode.amountUnitName,
+                
                 amount: jsonNode.amount,
                 value: jsonNode.value,
                 compare1: jsonNode.compare1,
@@ -226,53 +247,60 @@ export class AddDataComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes() {
-        this.loading = true;
+    async loadNodes() {
         try {
-            this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.valueTargetListTargets = result.data;
-                    this.createFormGroup();
+            this.isLoading = true;
 
-                    for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
-                        const valueTargetListTarget = this.valueTargetListTargets[i];
-                        let treeNode = this.json2TreeNode(valueTargetListTarget);
-                        let treeNodeItem = new TreeNodeItem(valueTargetListTarget.id, valueTargetListTarget.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
+            const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId == undefined ? '0' : this.timeId).toPromise();
+            if (result.code == 0) {
+                this.valueTargetListTargets = result.data;
+                this.createFormGroup();
 
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes;
-                } else {
-                    this.toast.error(result.message);
+                for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+                    const valueTargetListTarget = this.valueTargetListTargets[i];
+                    let treeNode = this.json2TreeNode(valueTargetListTarget);
+                    let treeNodeItem = new TreeNodeItem(valueTargetListTarget.id, valueTargetListTarget.parentId, treeNode);
+                    this.treeService.nodeArray.push(treeNodeItem);
                 }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
 
+                this.treeService.buildTree();
+                this.treeNodes = this.treeService.treeNodes;
+            } else {
+                this.toast.error(result.message);
+            }
+
+            this.isLoading = false;
         } catch (error) {
             this.toast.error(error.statusText);
+            this.isLoading = false;
         }
-        this.loading = false;
     }
 
     back() {
         this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
     }
 
-    submit() {
+    async saveData() {
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
 
         if (this.timeId) {
-            // Xóa ValueTarget cữ
-            this.valueTargetListTargets.forEach(vt => {
-                this.valueTargetService.delete(vt.valueTargetId).subscribe();
-            })
+            // Xóa ValueTarget cũ
+            for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+                const vt = this.valueTargetListTargets[i];
+                const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+            }
+        } else {
+            let resultCheck = <ApiReturnModel> await this.valueTargetService.getTimeList(this.planId).toPromise();
+            if (resultCheck.code == 0) {
+                let checker = resultCheck.data.find(x => x.id == this.actionFormGroup.value["timeId"]);
+                if(checker) { throw new Error("Dữ liệu chỉ tiêu của tháng này đã tồn tại.") };
+            } else { throw new Error(resultCheck.message); }
         }
 
-        this.valueTargetListTargets.forEach(valueTarget => {
+        for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+            const valueTarget = this.valueTargetListTargets[i];
+
             let amountUnitId = form["valueTarget-amountUnitId-" + valueTarget.id];
             let valueUnitId = form["valueTarget-valueUnitId-" + valueTarget.id];
 
@@ -295,51 +323,65 @@ export class AddDataComponent implements OnInit {
             let data5Value = form["valueTarget-data5Value-" + valueTarget.id];
             let data5Amount = form["valueTarget-data5Amount-" + valueTarget.id];
 
-            if (amount || value || compare1 || compare2 || compare3) {
-                const reqObjectData = {
-                    "planId": this.planDetail.id,
-                    "targetId": valueTarget.id,
-                    "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
+            const reqObjectData = {
+                "planId": this.planDetail.id,
+                "targetId": valueTarget.id,
+                "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
 
-                    "amountUnitId": amountUnitId,
-                    "valueUnitId": valueUnitId,
+                "amountUnitId": amountUnitId,
+                "valueUnitId": valueUnitId,
 
-                    "amount": amount,
-                    "value": value,
-                    "compare1": compare1,
-                    "compare1Amount": compare1Amount,
-                    "compare2": compare2,
-                    "compare2Amount": compare2Amount,
-                    "compare3": compare3,
-                    "compare3Amount": compare3Amount,
-                    "data1Value": data1Value,
-                    "data1Amount": data1Amount,
-                    "data2Value": data2Value,
-                    "data2Amount": data2Amount,
-                    "data3Value": data3Value,
-                    "data3Amount": data3Amount,
-                    "data4Value": data4Value,
-                    "data4Amount": data4Amount,
-                    "data5Value": data5Value,
-                    "data5Amount": data5Amount,
-                }
-
-                this.valueTargetService.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
+                "amount": amount,
+                "value": value,
+                "compare1": compare1,
+                "compare1Amount": compare1Amount,
+                "compare2": compare2,
+                "compare2Amount": compare2Amount,
+                "compare3": compare3,
+                "compare3Amount": compare3Amount,
+                "data1Value": data1Value,
+                "data1Amount": data1Amount,
+                "data2Value": data2Value,
+                "data2Amount": data2Amount,
+                "data3Value": data3Value,
+                "data3Amount": data3Amount,
+                "data4Value": data4Value,
+                "data4Amount": data4Amount,
+                "data5Value": data5Value,
+                "data5Amount": data5Amount,
             }
 
-        });
+            const result = <ApiReturnModel>await this.valueTargetService.create(reqObjectData).toPromise();
+            if (result.code == 0) {
 
+            } else {
+                throw new Error(result.message);
+            }
+        }
     }
 
+    async submit() {
+        try{
+            this.isLoading = true;
+            await this.saveData();
+            this.toast.success(this.translate.instant("update-success"));
+            this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+            this.isLoading = false;
+        } catch (error) {
+            this.toast.error(error);
+            this.isLoading = false;
+        }    
+    }
 
+    async createNew() {
+        try{
+            await this.saveData();
+            this.toast.success(this.translate.instant("update-success"));
+            
+            this.routerService.navigated = false;
+            this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });            
+        } catch (error) {
+            this.toast.error(error);
+        } 
+    }
 }

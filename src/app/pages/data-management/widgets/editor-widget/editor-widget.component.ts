@@ -13,6 +13,7 @@ import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import * as XLSX from 'xlsx';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'editor-widget',
@@ -54,7 +55,7 @@ export class EditorWidgetComponent implements OnInit {
    excelFileData: any;
    isDisabledSubmitImport: boolean = true;
 
-   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
+   constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private mapService:MapService, private userPermService: UserPermissionService) { 
    }
  
@@ -72,7 +73,7 @@ export class EditorWidgetComponent implements OnInit {
             if (!this.checkPermission(layer, this._permissionCreateType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -299,7 +300,7 @@ export class EditorWidgetComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-import_file_success"));
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

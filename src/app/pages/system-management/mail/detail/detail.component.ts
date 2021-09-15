@@ -6,6 +6,8 @@ import { MailService } from '../../shared/services/mail.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-detail',
@@ -20,7 +22,8 @@ export class DetailComponent implements OnInit {
 
   mailId: string;
   mailDetail: MailModel = this.mailService.sampleMail;
-  constructor(private mailService: MailService, private routerService: Router, public toast: ToastrService, public translate: TranslateService, private activatedRoute: ActivatedRoute) {
+  constructor(public authService: AuthService, private mailService: MailService, private routerService: Router, public toast: ToastrService, 
+    public translate: TranslateService, private activatedRoute: ActivatedRoute) {
     this.activatedRoute.params.subscribe(params => {
       this.mailId = params.id;
     })
@@ -37,7 +40,7 @@ export class DetailComponent implements OnInit {
         if (result.code == 0) {
           this.mailDetail = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -67,7 +70,7 @@ export class DetailComponent implements OnInit {
           this.toast.success(this.translate.instant('mail-delete_success'));
           this.back();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -97,7 +100,7 @@ export class DetailComponent implements OnInit {
           this.toast.success(this.translate.instant("mail-active_config_success"));
           this.loadData();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -109,5 +112,9 @@ export class DetailComponent implements OnInit {
 
   changePass(){
     this.routerService.navigate(['system-management/mail/change-password', this.mailId], {queryParams: {}});
+  }
+
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
   }
 }

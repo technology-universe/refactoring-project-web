@@ -9,7 +9,7 @@
     <div class="modal-body bg-white">
         <form class="form" [formGroup]='actionFormGroup'>
             <div class="row mb-1 pt-0 pb-0">
-                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'criteria_config-objtype_name_of_category' | translate}} <span class="text-danger">*</span>:</label>
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'criteria_config-objtype_name_of_category' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'criteria_config-objtype_name_of_category' | translate}}">
                     <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
@@ -23,9 +23,9 @@
                 </div>
             </div>
             <div class="row mb-1 pt-0 pb-0" [hidden]="!isCreateModal">
-                <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'criteria_config-objtype_code_of_category' | translate}} <span class="text-danger">*</span>:</label>
+                <label for="code" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'criteria_config-objtype_code_of_category' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" id="code" formControlName="code" placeholder="{{'criteria_config-objtype_code_of_category' | translate}}">
+                    <input type="text" class="form-control form-control-lg" id="code" formControlName="code" style="text-transform:uppercase" (keydown.space)="$event.preventDefault();" (input)="forceUppercaseConditionally('code', $event);" placeholder="{{'criteria_config-objtype_code_of_category' | translate}}">
                     <div *ngIf="code.invalid && (code.dirty || code.touched)" class="error-status">
                         <div *ngIf="code.errors.required">
                             {{'validate-category_code_require' | translate}}

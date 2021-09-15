@@ -17,6 +17,8 @@ import { SelecboxSingleChoiceComponent } from './popup-editor/selecbox-single-ch
 import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
 import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
 import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-modal.component';
+import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
+import { RequiredNotifyComponent } from './required-notify/required-notify.component';
 
 @NgModule({
   declarations: [
@@ -33,8 +35,10 @@ import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-mod
     SelectboxWSearchComponent, 
     SelecboxSingleChoiceComponent, 
     SelecboxMultiChoiceComponent, 
-    RoleInfoModalComponent, 
-    ConfirmSyncModalComponent
+    RoleInfoModalComponent,
+    ConfirmSyncModalComponent,
+    SpinnerComponent,
+    RequiredNotifyComponent
   ],
   imports: [
     CommonModule,
@@ -52,7 +56,9 @@ import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-mod
     PopupDataComponent,
     PopupEditorComponent,
     RoleInfoModalComponent,
-    ConfirmSyncModalComponent
+    ConfirmSyncModalComponent,
+    SpinnerComponent,
+    RequiredNotifyComponent
   ]
 })
 export class ReusedModule { }

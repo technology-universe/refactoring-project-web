@@ -7,6 +7,8 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { GroupPermissionModel } from '../../shared/models/permission.model';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'create-group-permission',
@@ -28,12 +30,12 @@ export class CreateGroupPermissionComponent implements OnInit {
   groupPermissionId: string;
   groupPermissionData: GroupPermissionModel = this.permService.GP_sampleData;
 
-  constructor(private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private permService: PermissionService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      code: new FormControl('', [Validators.required, Validator.CodeValidator]),
+      code: new FormControl('', [Validators.required, Validator.CodeValidator, Validators.minLength(2), Validators.maxLength(30)]),
     })
   }
 
@@ -51,7 +53,7 @@ export class CreateGroupPermissionComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     form.id = this.groupPermissionId;
-    form.name = form.name.trim();
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
     let returnData = {
       action: this.actionType,
       form: form
@@ -92,10 +94,7 @@ export class CreateGroupPermissionComponent implements OnInit {
   checkActionType(){
     if (this.actionType == "create") {
       this.isCreateModal = true;
-      this.actionFormGroup.setValue({
-        name: "",
-        code: ""
-      })
+      this.actionFormGroup.reset();
     }
     else if (this.actionType == "update" && this.groupPermissionId) {
       //if edit call load data
@@ -110,7 +109,7 @@ export class CreateGroupPermissionComponent implements OnInit {
               code: this.groupPermissionData.code
             })
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -119,5 +118,9 @@ export class CreateGroupPermissionComponent implements OnInit {
         this.toast.error(error.statusText);
       }
     }
+  }
+
+  forceUppercaseConditionally(formControlName, event) {
+    this.actionFormGroup.get(formControlName).setValue(event.target.value.toUpperCase()); 
   }
 }

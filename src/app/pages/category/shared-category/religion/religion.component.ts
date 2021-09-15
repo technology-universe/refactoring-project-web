@@ -37,7 +37,7 @@ export class ReligionComponent implements OnInit {
     modalType: string;
 
     lgspList: LgspReligion[] = []
-
+    isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
@@ -233,9 +233,15 @@ export class ReligionComponent implements OnInit {
     syncConfig() {
         this.notify()
         this.title = "warning-conflict-data";
-        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
-        this.modalType = "normal";
-
+        if (this.createCount == 0 && this.updateCount == 0) {
+            this.isHide = false;
+            this.subTitle = this.translate.instant('no-data-need-sync')
+        }
+        else
+        {
+            this.isHide = true;
+            this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        }
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0

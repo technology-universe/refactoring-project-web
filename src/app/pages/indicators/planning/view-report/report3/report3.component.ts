@@ -5,6 +5,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 
+import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';
 import { TimeModel } from '../../../shared/models/time.model';
@@ -29,6 +33,12 @@ export class Report3Component implements OnInit {
   year: number;
 
   module: string;
+
+  loading: boolean;
+  treeNodes: TreeNode[] = [];
+  treeService: TreeService;
+
+  scrollHeight: string;
 
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
@@ -62,6 +72,8 @@ export class Report3Component implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planDetail = result.data;
+
+          this.scrollHeight = (window.innerHeight - 310).toString() + "px";
         } else {
           this.toast.error(result.message);
         }
@@ -93,12 +105,58 @@ export class Report3Component implements OnInit {
       const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId).toPromise();
       if (result.code == 0) {
         this.currentValueModel = result.data;
+
+        this.treeService = new TreeService();
+        this.treeService.expandAll = true;
+        this.currentValueModel.forEach(x => {
+          let treeNode = this.json2TreeNode(x);
+          let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+          this.treeService.nodeArray.push(treeNodeItem);
+        });
+        this.treeService.buildTree();
+
+        this.treeNodes = this.treeService.treeNodes;
       } else {
         this.toast.error(result.message);
       }
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  json2TreeNode(jsonNode: any): TreeNode {
+    let newNode: TreeNode = {
+      key: jsonNode.id,
+      label: jsonNode.name,
+
+      leaf: jsonNode.childCount == 0,
+      data: {
+        id: jsonNode.id,
+        name: jsonNode.name,
+        description: jsonNode.description,
+
+        valueUnitId: jsonNode.valueUnitId,
+        valueUnitName: jsonNode.valueUnitName,
+        valueTarget: jsonNode.valueTarget,
+        valueForecast: jsonNode.valueForecast,
+
+        amountUnitId: jsonNode.amountUnitId,
+        amountUnitName: jsonNode.amountUnitName,
+        amountTarget: jsonNode.amountTarget,
+        amountForecast: jsonNode.amountForecast,
+
+        data1Value: jsonNode.data1Value,
+        data2Value: jsonNode.data2Value,
+        data3Value: jsonNode.data3Value,
+        data4Value: jsonNode.data4Value,
+        data5Value: jsonNode.data5Value,
+
+        compare1: jsonNode.compare1,
+        compare2: jsonNode.compare2,
+        compare3: jsonNode.compare3,
+      }
+    }
+    return newNode;
   }
 
   exportExcel() {

@@ -10,8 +10,10 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { CacheAll } from '@core/lib/cache';
 import { Validator } from '@core/lib/validator';
 import { UserDataModel } from  '@shared/models/auth.model';
-import { CacheConst, TTL } from '@app/core/constant/AnyConstant';
+import { CacheConst, Constant, TTL } from '@app/core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'app-update-infor',
@@ -20,12 +22,13 @@ import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-a
 })
 export class UpdateInforComponent implements OnInit {
   userDetail: UserDataModel = this.userService.userSample;
-
+  //date to check birthday
+  today: Date = new Date();
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
   //form
   actionFormGroup: FormGroup;
 
-  constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
+  constructor(public authService:AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService: PubSubService) {
       this.actionFormGroup = new FormGroup({
         firstName: new FormControl('', [Validators.required, Validators.maxLength(50), Validator.TextValidator]),
@@ -90,7 +93,7 @@ export class UpdateInforComponent implements OnInit {
             "gender":this.userDetail.gender ? this.userDetail.gender : ""
           });
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -108,9 +111,11 @@ export class UpdateInforComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as UpdateUserModel;
     data = this.checkAndReplaceNull(data);
-    data.firstName = data.firstName.trim();
-    data.lastName = data.lastName.trim();
-    data.address = data.address.trim();
+    data.firstName = Basic.trimAndRemoveDoubleSpace(data.firstName);
+    data.lastName = Basic.trimAndRemoveDoubleSpace(data.lastName);
+    data.address = Basic.trimAndRemoveDoubleSpace(data.address);
+    data.email = data.email.toLowerCase();
+    data.appliedFields = Constant.APPLIES_NULL_EDIT_USER_FIELDS;
     try {
       this.userService.updateUser(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -121,7 +126,7 @@ export class UpdateInforComponent implements OnInit {
           this.pubSubService.onChangeAvatar();
           this.routerService.navigate(['/user'], {});
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -147,6 +152,7 @@ export class UpdateInforComponent implements OnInit {
         && (!this.secondPhone.value || (this.secondPhone.value && this.secondPhone.valid))
         && (!this.avatarUrl.value || (this.avatarUrl.value && this.avatarUrl.valid))
         && (!this.address.value || (this.address.value && this.address.valid))
+        && (!this.birthday.value || (this.birthday.value && !this.isSelectFutureDate(this.birthday.value)))
       ) return false;
     else return true;
   }
@@ -156,5 +162,10 @@ export class UpdateInforComponent implements OnInit {
       if (value == "") data[key] = null 
     }
     return data;
+  }
+  
+  isSelectFutureDate(date: string){
+    const x = new Date(date);
+    return x >= this.today;
   }
 }

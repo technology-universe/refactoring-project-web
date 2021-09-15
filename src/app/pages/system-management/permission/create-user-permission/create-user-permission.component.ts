@@ -1,16 +1,14 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { PermissionService } from '../../shared/services/permission.service';
 import { UserService } from '../../shared/services/user.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { UserPermissionModel } from '../../shared/models/permission.model';
 import { UsersModel } from '../../shared/models/user.model';
 import { Basic } from '@core/lib/basic';
 import { Constant } from '@core/constant/AnyConstant';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'create-user-permission',
@@ -27,7 +25,7 @@ export class CreateUserPermissionComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  UP_page: number = 1;
+  page: number = 1;
   pageSize: number = 5;
   searchKey: string = "";
 
@@ -38,7 +36,8 @@ export class CreateUserPermissionComponent implements OnInit {
   showingUsers: UsersModel[] = [];
   selectionUsers: UsersModel[] = [];
 
-  constructor(private permService: PermissionService, private userService: UserService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  constructor(public authService: AuthService, private permService: PermissionService, private userService: UserService, public toast: ToastrService, 
+    public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
 
@@ -65,7 +64,9 @@ export class CreateUserPermissionComponent implements OnInit {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
     this.groupPermissionId = groupPermissionId;
+    this.page = 1;
     this.selectionUsers = [];
+    this.searchKey = "";
     this.loadData(this.searchKey, this.groupPermissionId);
   }
 
@@ -99,7 +100,7 @@ export class CreateUserPermissionComponent implements OnInit {
           }
           this.getUserPermission(this.groupPermissionId);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -120,7 +121,7 @@ export class CreateUserPermissionComponent implements OnInit {
           }
           this.showingUsers = Basic.diffArray(this.allUsers, this.permUsers);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -139,6 +140,7 @@ export class CreateUserPermissionComponent implements OnInit {
   }
 
   search($event){
+    this.page = 1;
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey, this.groupPermissionId);
   }

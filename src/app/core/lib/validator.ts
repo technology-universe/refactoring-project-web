@@ -235,13 +235,14 @@ export class Validator{
   }
 
   public static AvatarUrlValidator: ValidatorFn = (control: AbstractControl) => {
-    let type = control.value;
-    if (!type) return null
-    let pattern = new RegExp(/^https?:\/\/.+\.(?:png|jpe?g|gif|svg)$/);
+    let type = control.value as string;
+    if (!type) return null;
+    type = type.toLowerCase();
+    let pattern = new RegExp(/^https?:\/\/.[^\s]+\.(?:png|jpe?g|gif)$/);
     let valid =  pattern.test(type);
     if (!valid) {
       return  {
-        'invalid': { value: 'Invalid Avartar URL' }
+        'invalid': { value: 'Invalid Avatar URL' }
       }
     }
     else return null;

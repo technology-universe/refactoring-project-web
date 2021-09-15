@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ReportService } from '../../shared/services/report.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -6,6 +6,8 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { BasicService } from '@core/services/basic/basic.service';
+import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-list',
@@ -16,55 +18,139 @@ export class ListComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   showingData: any[] = [];
   allData: any[] = [];
+  dataStatistic: any[] = [];
+  filterData: any[] = [];
   //pagination
+  // page: number = 1;
+  // pageSize: number = 10;
+  searchKey: string = "";
+  selectedStatsId: string = "";
+
   page: number = 1;
   pageSize: number = 10;
-  searchKey: string = "";
-  selectedStatsId: string = ""
+  collectionSize = 0;
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  title: string;
+  subTitle: string;
+  modalType: string;
 
-  constructor(private routerService: Router, public activatedRoute: ActivatedRoute, public reportService:ReportService,
-    public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
+  constructor(
+    private routerService: Router,
+    public activatedRoute: ActivatedRoute,
+    public reportService: ReportService,
+    public toast: ToastrService,
+    public translate: TranslateService,
+    public basicService: BasicService,
+    private authService: AuthService,
+    private statistictService: ReportService) {
 
-    }
+  }
 
   ngOnInit(): void {
     this.loadData();
   }
 
-  loadData(){
-    this.showingData = [
-      {
-        id: "1",
-        name: "Báo cáo 1"
-      },
-      {
-        id: "2",
-        name: "Báo cáo 2"
+  loadData() {
+    try {
+      this.statistictService.getListStatistic().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.allData = result.data;
+          this.showingData = result.data;
+          this.collectionSize = this.allData.length;
+          this.changePage();
+          this.toast.success(result.message);
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+
+
+  submit($event) {
+
+    if ($event.type === "delete") {
+      try {
+        this.statistictService.deleteStatistic($event.id).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(result.message);
+            this.loadData();
+            this.deleteModal.close();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
       }
-    ];
-    this.allData = [
-      {
-        id: "1",
-        name: "Báo cáo 1"
-      },
-      {
-        id: "2",
-        name: "Báo cáo 2"
-      }
-    ];
-  }
 
-  search($event){
-    console.log($event)
+    }
   }
+  deleteStatistic(stats: any) {
+    let deleteStatisticId = stats.id;
+    this.title = "statistic-confirmdelete_title";
+    this.subTitle = "statistic-confirmdelete_subtitle";
+    this.modalType = "delete";
+    let data = {
+      type: "delete",
+      id: deleteStatisticId
+    }
+    this.deleteModal.open(data);
 
-  changePage($event){
-    console.log($event)
   }
-
-  onSelect(stats: any){
-    console.log(stats)
+  onSelect(stats: any) {
     this.selectedStatsId = stats.id;
+    try {
+      this.statistictService.createReportCtrol(stats.data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.statistictService.shreData(result);
+          // this.toast.success(result.message);
+          // this.showOrHiden = true;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  changePage() {
+    this.dataStatistic = this.showingData.map((statistic, i) => ({ id: i + 1, ...statistic }))
+      .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
+  }
+
+  search(event) {
+    let a = event.search_string;
+    let sear = a.trim().toLowerCase();
+
+    if (a == '') {
+      this.showingData = this.allData;
+    }
+    else {
+      this.filterData = this.allData.filter(x => {
+        let row = x.name;
+        let cell = row.toString().toLowerCase()
+        if (cell.includes(sear)) {
+          return row
+        }
+
+      });
+      this.showingData = this.filterData;
+    }
+    this.changePage();
   }
 
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { StepService } from '../shared/services/step.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,6 +9,7 @@ import { ActionStepModel, StepModel } from '../shared/models/step.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { CreateStepComponent } from '../create-step/create-step.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'bpc-step',
@@ -17,6 +18,7 @@ import { CreateStepComponent } from '../create-step/create-step.component';
 })
 export class StepComponent implements OnInit {
   @Output() onSelect = new EventEmitter<string>();
+  @Output() onDeleteStep = new EventEmitter<any>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   showingSteps: StepModel[] = [];
@@ -37,7 +39,7 @@ export class StepComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(CreateStepComponent) actionModal;
 
-  constructor(private stepService: StepService, private router: Router, private routerService: Router, public activatedRoute: ActivatedRoute, 
+  constructor(public authService: AuthService, private stepService: StepService, public activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -60,7 +62,7 @@ export class StepComponent implements OnInit {
           this.getListSteps(searchKey);
           if (result.data.content) this.showingSteps = result.data.content as StepModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -77,7 +79,7 @@ export class StepComponent implements OnInit {
         if (result.code == 0) {
           this.allSteps = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -133,15 +135,15 @@ export class StepComponent implements OnInit {
   }
 
   submitCreateStep(data: ActionStepModel){
-    this.actionModal.close();
     try {
       this.stepService.createStep(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.actionModal.close();
           this.toast.success(this.translate.instant("busi-proc-config-step_create-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -152,15 +154,15 @@ export class StepComponent implements OnInit {
   }
 
   submitUpdateStep(id: string, data: ActionStepModel){
-    this.actionModal.close();
     try {
       this.stepService.updateStep(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.actionModal.close();
           this.toast.success(this.translate.instant("busi-proc-config-step_update-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -178,15 +180,16 @@ export class StepComponent implements OnInit {
   }
 
   delete(id: string){
-    this.deleteModal.close();
     try {
       this.stepService.deleteStep(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.deleteModal.close();
           this.toast.success(this.translate.instant("busi-proc-config-step_delete-success"));
           this.loadData(this.page, this.sort, this.sortBy, this.searchKey);
+          if (id === this.selectedStepId) this.onDeleteStep.emit();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

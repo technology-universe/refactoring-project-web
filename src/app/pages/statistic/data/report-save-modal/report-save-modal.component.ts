@@ -42,6 +42,7 @@ export class ReportSaveModalComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     this.onClick.emit(form.name);
+    this.modalReference.close();
   }
 
   open(data) {

@@ -18,7 +18,7 @@
                     <div class="detail-page">
                         <div class="title">
                             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
-                            <span>{{'indicator-report' | translate}}</span>
+                            <span>{{'indicator-valuetarget' | translate}}</span>
 
                             <div class="group-right-items row">
                                 <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
@@ -26,121 +26,37 @@
                                 <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
+                        
+                        <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>{{'indicator-target-name' | translate}}</th>
+                                    <th *ngFor="let time of times" class="text-center">
+                                        {{ time.label }}
+                                    </th>
 
+                                    <th class="text-center">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
+                                    <th class="text-center">Tháng {{this.month}} so với tháng cùng kỳ năm trước</th> 
+                                    <th class="text-center">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                    <td>
+                                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        {{rowData.name}}
+                                    </td>
+                                    <td *ngFor="let time of times" class="text-center">
+                                        {{ rowData[time.id] }}
+                                    </td>
 
-
-
-                    <table style="width: 100%;">
-                        <tr>
-                            <td style="width: 50%">Biểu số 01/SCT-BCT</td>
-                            <td style="text-align:center; padding-left:13pt">Đơn vị báo cáo: Sở Công Thương Tỉnh Bình Dương</td>
-                        </tr>
-                        <tr>
-                            <td>Ban hành kèm theo Thông tư số 41/2016/TT-BCT</td>
-                            <td style="text-align:center;">Đơn vị nhận báo cáo: Cục Công nghiệp địa phương</td>
-                        </tr>
-                        <tr>
-                            <td>ngày 30 tháng 12 năm 2016 của Bộ trưởng Bộ Công Thương</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>Ngày nhận báo cáo: Ngày 22 hàng tháng</td>
-                            <td></td>
-                        </tr>
-                    </table>
-                    <br />
-                    <h2 style="text-align:center">BÁO CÁO CHỈ SỐ SẢN XUẤT CÔNG NGHIỆP</h2>
-                    <h3 style="text-align:center">Tháng {{this.month}} năm {{this.year}}</h3>
+                                    <td class="text-center">{{rowData.compare1}}</td>
+                                    <td class="text-center">{{rowData.compare2}}</td>
+                                    <td class="text-center">{{rowData.compare3}}</td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
                     
-                    <br />
-                    <h3 style="text-align:right">Đơn vị:  %</h3>
-                    <br />
-
-                    <table class="MainTable" style="width:100%">
-                        <tr class="MainTable_Header">
-                            <td rowspan="2">TT</td>
-                            <td rowspan="2">Chỉ tiêu</td>
-                            <td [attr.colspan]="data.length">Các tháng năm {{this.year}} so với tháng bình quân năm gốc 2010</td>                          
-                            <td rowspan="2">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</td> 
-                            <td rowspan="2">Tháng {{this.month}} so với tháng cùng kỳ năm trước</td> 
-                            <td rowspan="2">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</td>
-                            <!-- <td rowspan="2">{{"indicator-valuetarget-compare1" | translate}}</td>
-                            <td rowspan="2">{{"indicator-valuetarget-compare2" | translate}}</td>
-                            <td rowspan="2">{{"indicator-valuetarget-compare3" | translate}}</td> -->   
-                        </tr>
-                        <tr class="MainTable_Header">
-                            <td *ngFor="let time of times">
-                                {{ time.label }}
-                            </td>
-                        </tr>
-                        <tr class="MainTable_SubHeader">
-                            <td>A</td>
-                            <td>B</td>
-                            <td *ngFor="let time of times; let i = index;">
-                                {{ i + 1 }}
-                            </td>
-                            <td>{{times.length + 1}}</td>
-                            <td>{{times.length + 2}}</td>
-                            <td>{{times.length + 3}}</td>
-                        </tr>
-                        <ng-container *ngFor="let vl of data[0]; let i = index">
-                            <tr class="MainTable_Row">
-                                <td>{{ i + 1 }}</td>
-                                <td class="MainTable_RowName" *ngIf="vl.parentId">{{vl.name}}</td>
-                                <td class="MainTable_RowName" *ngIf="!vl.parentId"><b>{{vl.name}}</b></td>          
-                                    <ng-container *ngFor="let vlArr of data; let j = index">
-                                        <td>{{ (data[j])[i].value }}</td>
-                                    </ng-container>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>
-                            </tr>
-                        </ng-container>
-                    </table>
-
-                    <br /><br />
-
-                    <table style="width:100%">
-                        <tr>
-                            <td style="text-align:center; font-size:13pt"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td>
-                            <td style="text-align:center; font-size:13pt"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </td>
-                            <td style="text-align:center; font-size:13pt">..., ngày ... tháng ... năm ...</td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:center; font-size:13pt"><b>Người lập biểu</b></td>
-                            <td style="text-align:center; font-size:13pt"><b>Người kiểm tra biểu</b></td>
-                            <td style="text-align:center; font-size:13pt"><b>Thủ trưởng đơn vị</b></td>
-                        </tr>
-                        <tr>
-                            <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>
-                            <td style="text-align:center; font-size:13pt">(Ký, ghi rõ họ tên)</td>
-                            <td style="text-align:center; font-size:13pt">(Ký, họ và tên, đóng dấu)</td>
-                        </tr>
-                        <tr>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                    </table>
-
-
-
-
                     </div>
                 </div>
             </div>

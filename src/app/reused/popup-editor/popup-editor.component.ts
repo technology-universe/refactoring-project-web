@@ -12,6 +12,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '../shared/config/popup.config';
 import { PopupEditorInputModel } from "../shared/models/popup.model";
 import { MapService } from '@core/map/services/map.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'popup-editor',
@@ -66,7 +67,7 @@ export class PopupEditorComponent implements OnInit {
   editedLongitude: string = "";
   editedLatitude: string = "";
    
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
+  constructor(private authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private mapService: MapService) { 
   }
  
@@ -129,6 +130,7 @@ export class PopupEditorComponent implements OnInit {
   open(layerEditor: LayerEditorModel, data?: object){
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
+    this.resetPopup();
     
     if (data) this._isCreatePopup = false;
     else this._isCreatePopup = true;
@@ -154,11 +156,7 @@ export class PopupEditorComponent implements OnInit {
   close(){
     this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
-    this._data = null;
-    this._title = "";
-    this._returnData = {};
-    this._basicInforData = {};
-    this._detailInforData = {};
+    this.resetPopup();
     this.onClose.emit();
   }
 
@@ -192,7 +190,7 @@ export class PopupEditorComponent implements OnInit {
           this.layerFields = result.data as LayerFieldsModel[];
           this.filterNotInputFields();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -207,6 +205,14 @@ export class PopupEditorComponent implements OnInit {
     else return true;
   }
 
+  resetPopup() {
+    this._data = null;
+    this._title = "";
+    this._basicInforData = {};
+    this._detailInforData = {};
+    this._returnData = {};
+  }
+
   filterNotInputFields() {
     for (let field of this.layerFields){
       if (this.checkShowingField(field.code)) {
@@ -216,7 +222,8 @@ export class PopupEditorComponent implements OnInit {
           seqNumber: field.seqNum,
           value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
         } as PopupEditorInputModel;
 
         if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
@@ -230,7 +237,8 @@ export class PopupEditorComponent implements OnInit {
             seqNumber: field.seqNum,
             value: value,
             apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : ""
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
 
@@ -255,7 +263,8 @@ export class PopupEditorComponent implements OnInit {
             seqNumber: field.seqNum,
             value: this._isCreatePopup ? null : value,//dạng string[]
             apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : ""
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
         
@@ -265,7 +274,8 @@ export class PopupEditorComponent implements OnInit {
           seqNumber: field.seqNum,
           value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
         } as PopupEditorInputModel; 
 
         if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
@@ -274,7 +284,8 @@ export class PopupEditorComponent implements OnInit {
           seqNumber: field.seqNum,
           value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
         } as PopupEditorInputModel; 
       }
     }

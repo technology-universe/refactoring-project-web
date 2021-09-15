@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { StepModel } from '../shared/models/step.model';
 import { StepService } from '../shared/services/step.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'bpc-create-step',
@@ -34,10 +35,10 @@ export class CreateStepComponent implements OnInit {
     if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
-      code: new FormControl('', [Validators.required, Validator.CodeValidator]),
+      code: new FormControl('', [Validators.required, Validator.CodeValidator, Validators.minLength(1), Validators.maxLength(50)]),
       sequenceNumber: new FormControl('', [Validators.required, Validator.IntegerValidator]),
-      handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
-      upcExpWarningTime: new FormControl('', [Validators.required, Validator.IntegerValidator]),
+      handlingTime: new FormControl('', [Validators.required, Validator.IntegerValidator, Validators.max(8760)]),
+      upcExpWarningTime: new FormControl('', [Validators.required, Validator.IntegerValidator, Validators.max(525600)]),
     })
   }
 
@@ -63,7 +64,7 @@ export class CreateStepComponent implements OnInit {
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    form.name = form.name.trim();
+    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
     let returnData = {
       action: this.actionType,
       id: this.stepId,
@@ -120,4 +121,7 @@ export class CreateStepComponent implements OnInit {
     }
   }
 
+  forceUppercaseConditionally(formControlName, event) {
+    this.actionFormGroup.get(formControlName).setValue(event.target.value.toUpperCase()); 
+  }
 }

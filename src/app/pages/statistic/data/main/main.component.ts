@@ -13,6 +13,7 @@ import { ReportSaveModalComponent } from '../report-save-modal/report-save-modal
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 const moment = _moment;
@@ -25,7 +26,7 @@ const moment = _moment;
 export class MainComponent implements OnInit {
 
   formatdate = 'dd/MM/yyyy';
-  scrollbarConfig: PerfectScrollbarConfigInterface = { };
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
   districtName: any;
   // wardName: any;
@@ -49,7 +50,7 @@ export class MainComponent implements OnInit {
   selectionQuarter: number = null;
   selectionYear: number = null;
   selectionDistrict: string = null;
-  selectionWard: string = "all";
+  selectionWard: string = null;
   serkey: string = "";
   timeSatistic: any;
   areaSatistic: any;
@@ -57,6 +58,8 @@ export class MainComponent implements OnInit {
   showOrHiden: boolean;
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
+
+
 
   isHiddenEditorWidget: boolean = true;
   selectboxTitle: string = "search-widget-selectbox_title";
@@ -71,6 +74,7 @@ export class MainComponent implements OnInit {
     public baseService: BasicService,
     public LayerListService: LayerListService,
     public toast: ToastrService,
+    private authService: AuthService,
 
   ) {
 
@@ -84,26 +88,8 @@ export class MainComponent implements OnInit {
     this.years = this.getyear();
     this.loadListLayer();
     this.loadListDistrict();
-    // this.loadListWard();
   }
-  // loadListWard() {
-  //   try {
-  //     this.statistictService.getListWard(this.selectionDistrict).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         this.wardNames = result.data;
 
-  //         console.log(this.wardNames)
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
 
   loadListLayer() {
     try {
@@ -112,7 +98,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.layer = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -121,7 +107,7 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  
+
   loadListDistrict() {
     try {
       this.statistictService.getListDistrict("").subscribe(rs => {
@@ -129,7 +115,8 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.districtName = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -159,7 +146,26 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
-    console.log(e)
+    let data = {
+      name: e,
+      data: this.data
+    }
+    try {
+      this.statistictService.saveReportCtrol(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+
+          this.toast.success(result.message);
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   statistic() {
@@ -179,7 +185,6 @@ export class MainComponent implements OnInit {
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId
     }
-    console.log(this.data);
     this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
   }
@@ -192,8 +197,10 @@ export class MainComponent implements OnInit {
           this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;
+
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -237,7 +244,7 @@ export class MainComponent implements OnInit {
   //   }
   // }
   checkArea() {
-    if (this.selectionWard == null && this.selectionDistrict != null) {
+    if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
       this.selectionWard = 'all';
     }
     // if (this.selectionWard == null && this.selectionDistrict == null) {
@@ -284,7 +291,8 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.listCriterion = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -324,9 +332,9 @@ export class MainComponent implements OnInit {
 
   onChangeDistrict(event) {
     this.selectionDistrict = event.target.value;
-    this.selectionWard = "all";
+    this.selectionWard = null;
     this.wardNames = [];
-    if (this.selectionDistrict == '') {
+    if (this.selectionDistrict == 'null') {
       this.selectionDistrict = null;
     }
     if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
@@ -336,7 +344,7 @@ export class MainComponent implements OnInit {
           if (result.code == 0) {
             this.wardNames = result.data;
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);

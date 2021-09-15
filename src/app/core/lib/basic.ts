@@ -276,5 +276,21 @@ export class Basic {
         }
         return returnVal;
     }
+
+    public static trimAndRemoveDoubleSpace(str: string) :string{
+        if (str)  {
+            str = str.trim();
+            str = str.replace(/\s+/g, ' ');
+        }
+        return str;
+    }
+
+    public static removeAllSpaces(str: string) :string{
+        if (str) {
+            str = str.trim();
+            str = str.replace(/\s+/g, '');
+        }
+        return str;
+    }
 }
 

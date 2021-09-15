@@ -7,7 +7,7 @@ export class ExImGoodModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: number
+    show: string
     type: number
     unit: string
     parent: ExImGoodModel

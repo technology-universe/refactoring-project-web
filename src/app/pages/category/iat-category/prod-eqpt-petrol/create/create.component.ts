@@ -10,9 +10,9 @@ import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-create',
-  templateUrl: './create.component.html',
-  styleUrls: ['./create.component.scss']
+    selector: 'app-create',
+    templateUrl: './create.component.html',
+    styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
 
@@ -21,6 +21,8 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     prodEqptPetrolDetail: ProdEqptPetrolModel;
+    isShow: boolean;
+    showValue: string;
 
     constructor(public service: ProdEqptPetrolService, public toast: ToastrService
         , private routerService: Router
@@ -43,28 +45,28 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.prodEqptPetrolId) {
             this.loadData();
         }
+        else {
+            this.showValue = '1';
+            this.isShow = true;
+        }
+
     }
 
     get id() {
         return this.actionFormGroup.get('id');
     }
 
-    get code(){
+    get code() {
         return this.actionFormGroup.get("code");
     }
 
     get name() {
         return this.actionFormGroup.get('name');
-    }
-
-    get show() {
-        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -88,8 +90,14 @@ export class CreateComponent implements OnInit {
                         "id": this.prodEqptPetrolDetail.id,
                         "code": this.prodEqptPetrolDetail.code,
                         "name": this.prodEqptPetrolDetail.name,
-                        "show": this.prodEqptPetrolDetail.show
                     });
+                    this.showValue = this.prodEqptPetrolDetail.show
+                    if (this.showValue == '0') {
+                        this.isShow = false;
+                    }
+                    else {
+                        this.isShow = true
+                    }
 
                 } else {
                     this.toast.error(result.message);
@@ -109,6 +117,7 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as ProdEqptPetrolModel;
+        data.show = this.showValue
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -155,4 +164,13 @@ export class CreateComponent implements OnInit {
         }
     }
 
+    toggleShow() {
+        this.isShow = !this.isShow;
+        if (this.isShow == true) {
+            this.showValue = '1';
+        }
+        else {
+            this.showValue = '0';
+        }
+    }
 }

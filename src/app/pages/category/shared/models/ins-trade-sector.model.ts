@@ -5,5 +5,5 @@ export class InsTradeSectorModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: number
+    show: string
 }

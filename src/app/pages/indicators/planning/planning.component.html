@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -47,14 +49,14 @@
                 <thead>
                     <tr>
                         <th>{{'indicator-plan-name' | translate}}</th>
-                        <th>{{'indicator-plan-year_label' | translate}}</th>
+                        <th class="text-center">{{'indicator-plan-year_label' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let plan of plans | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{plan.name}}</td>
-                        <td>{{plan.year}}</td>
+                        <td class="text-center">{{plan.year}}</td>
                         <td class="text-center">
                             <button class="btn btn-action" title="Nhập số liệu chỉ tiêu cho kế hoạch"
                                 (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
