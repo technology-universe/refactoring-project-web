@@ -53,8 +53,6 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -78,14 +76,6 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
-    }
-
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
     }
 
     get parentText() {
@@ -113,8 +103,6 @@ export class CreateComponent implements OnInit {
                         "id": this.economicDetail.id,
                         "code": this.economicDetail.code,
                         "name": this.economicDetail.name,
-                        "parentCode": this.economicDetail.parentCode,
-                        "parentId": this.economicDetail.parentId,
                         "parentText": this.economicDetail.parent == null ? "" : (this.economicDetail.parent.code + ": " + this.economicDetail.parent.name),
                     });
                     this.showValue = this.economicDetail.show
@@ -264,8 +252,6 @@ export class CreateComponent implements OnInit {
 
     onNodeSelect(event) {
         this.actionFormGroup.patchValue({
-            "parentCode": event.node.data.code,
-            "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
         this.hideTree = true;
@@ -277,8 +263,6 @@ export class CreateComponent implements OnInit {
 
     deleteNodeSelect() {
         this.actionFormGroup.patchValue({
-            "parentCode": "",
-            "parentId": "",
             "parentText": ""
         });
         this.hideTree = true;

@@ -27,6 +27,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   @Input() industrialClusterCode: string;
   @Input() typeIndClt: string;
+  @Input() numOfIndClusterDetail: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
@@ -161,6 +162,25 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   //#region industrial cluster detail create
   openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+    // 1: no load data (create), 2: load data (create/detail)
+    // check constraint
+    if (indCltDelId == '' && isEdit == 2) {
+      let parent = this.numOfIndClusterDetail
+      let child = this.listIndustrialClustersDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+        }
+      }
+    }
+    //
     if (!this.isShowIndCltDetailCreate) {
       if (isEdit == 1) {
         this._industrialClusterDetailCreateComponent.isShowDetail = true;

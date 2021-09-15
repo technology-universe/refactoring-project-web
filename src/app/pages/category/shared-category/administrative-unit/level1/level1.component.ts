@@ -40,7 +40,7 @@ export class Level1Component implements OnInit {
     lgspList: LgspProvince[] = []
     // ẩn nút chi tiết modal
     isHide: boolean
-
+    isLoading: boolean;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
@@ -56,7 +56,7 @@ export class Level1Component implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC()
+        // this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -110,9 +110,12 @@ export class Level1Component implements OnInit {
     }
 
     getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(res => {
-            var result = JSON.parse(res.toString())
+        this.isLoading = true;
+        this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(async res => {
+            var result = await JSON.parse(res.toString())
             this.lgspList = result as LgspProvince[]
+
+            this.notify()
         })
 
     }
@@ -234,7 +237,7 @@ export class Level1Component implements OnInit {
         }
     }
     syncConfig() {
-        this.notify()
+        this.getListFromLgspDVC()
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -251,6 +254,8 @@ export class Level1Component implements OnInit {
         this.createCount = 0
         this.updateCount = 0
 
+        this.isLoading = false;
         this.notifyModal.open();
+        
     }
 }

@@ -99,7 +99,7 @@ export class Level2Component implements OnInit {
 
     loadData(provinceCode: string) {
         try {
-            // this.changeUrl();
+            this.page = 1;
             this.getDistrict(provinceCode);
 
         } catch (error) {

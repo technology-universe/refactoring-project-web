@@ -71,15 +71,17 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg align-self-center" id="attachedFile"
-                                        formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
-                                    <div class="input-group-append d-flex flex-column">
-                                        <button class="btn btn-success ml-2 one-half align-self-center" title="{{'upload-file-title' | translate}}"
-                                                (click)="openUploadFileModal()">
-                                                <i class="mdi mdi-upload"></i></button>
-                                        <button class="btn btn-warning ml-2 one-half align-self-center" title="{{'file-download-title' | translate}}"
-                                                (click)="downloadFile()">
-                                                <i class="mdi mdi-download"></i></button>
+                                        formControlName="attachedFile" placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
+                                    <div class="input-group-append d-flex flex-column align-self-center">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2 align-self-center"
+                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2 align-self-center one-half"
+                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2 align-self-center one-half mt-1"
+                                            title="{{'file-download-title' | translate}}" (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -236,7 +238,7 @@
                                             placeholder="{{'zoning-management-ind-cluster-maximum-area' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="maxArea.value && maxArea.invalid" class="error-status">
@@ -263,7 +265,7 @@
                                             placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="accOfIndCltLandArea.value && accOfIndCltLandArea.invalid"
@@ -287,7 +289,7 @@
                                             placeholder="{{'zoning-management-ind-cluster-maximum-area-after-expansion' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="maxAreaAftExp.value && maxAreaAftExp.invalid" class="error-status">
@@ -416,4 +418,4 @@
     </div>
 </div>
 
-<app-file-upload (onClick)="submitChangeAvt($event)"></app-file-upload>
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

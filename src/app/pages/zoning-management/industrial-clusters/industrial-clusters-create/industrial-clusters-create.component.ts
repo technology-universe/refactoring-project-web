@@ -357,6 +357,16 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region industrial cluster detail
     openIndustrialClusterDetail(type: string) {
         if (!this.isShowIndCltDet) {
+            if (type == 'CCN_MOI'){
+                this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfNewIndClt.value
+            }
+            else if (type == 'CCN_CHINHTRANG') {
+                this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfUpgIndClt.value
+            }
+            else if (type == 'CCN_MORONG') {
+                this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfNewIndCltExp.value
+            }
+            else {}
             this.industrialClusterCode = this.indClusterDetail.code;
             this._industrialClusterDetailComponent.industrialClusterCode = this.industrialClusterCode;
             this._industrialClusterDetailComponent.typeIndClt = type;
@@ -525,7 +535,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
         })
     }
 
-    submitChangeAvt($event){
+    submitUploadFile($event){
         if ($event) {
           this.actionFormGroup.controls.attachedFile.setValue($event);
         }
@@ -537,6 +547,12 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     downloadFile() {
-        window.location.href = this.actionFormGroup.controls.attachedFile.value
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+            this.toast.error(this.translate.instant('file-download-invalid'))
+        }
+        else {
+            // window.location.href = this.actionFormGroup.controls.attachedFile.value
+            window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
     }
 }

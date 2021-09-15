@@ -157,7 +157,9 @@
     "sidebar-menu-business_report_provide_infor": "Cung cấp thông tin",
     "sidebar-menu-business_report_data_synthesis": "Tổng hợp số liệu",
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
-
+    "sidebar-menu-zoning-management": "Quản lý quy hoạch",
+    "sidebar-menu-zoning-management-stage": "Danh mục giai đoạn",
+    
     "user-title": "Quản trị người dùng",
     "user-firstname": "Họ",
     "user-lastname": "Tên",
@@ -1136,9 +1138,9 @@
     "sync-config-task-description": "Mô tả",
     "sync-config-task-description-detail": "Mô tả tác vụ",
     "sync-config-task-exec-date": "Ngày thực hiện lần đầu",
-    "sync-config-task-exec-time": "Thời gian thực hiện lần đầu",
+    "sync-config-task-exec-time": "Thời gian thực hiện",
     "sync-config-task-repeat-type": "Lặp lại",
-    "sync-config-task-started-at": "Thời gian thực thi",
+    "sync-config-task-started-at": "Thời gian thực thi lần đầu",
     "sync-config-task-done-at": "Thời gian hoàn thành",
     "sync-config-task-exec-next-at": "Thời gian thực thi lần tiếp theo",
     "sync-config-task-status": "Trạng thái",
@@ -1241,7 +1243,7 @@
     "zoning-management-ind-cluster-number-of-new-industrial-clusters": "Số cụm CN mới",
     "zoning-management-ind-cluster-accumulation-of-industrial-clusters": "Số CCN lũy kế",
     "zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area": "Diện tích đất CCN lũy kế",
-    "zoning-management-ind-cluster-fill-rate": "Tỷ lệ lấp đầy",
+    "zoning-management-ind-cluster-fill-rate": "Tỉ lệ lấp đầy",
     "zoning-management-ind-cluster-priority-industry": "Ngành nghề ưu tiên",
     "zoning-management-ind-cluster-maximum-area": "Diện tích tối đa",
     "zoning-management-ind-cluster-maximum-area-after-expansion": "Diện tích tối đa sau mở rộng",
@@ -1333,6 +1335,7 @@
     "zoning-management-ind-clt-det-new": "Phân bổ Cụm công nghiệp mới",
     "zoning-management-ind-clt-det-upgrade": "Phân bổ Cụm công nghiệp chỉnh trang",
     "zoning-management-ind-clt-det-expand": "Phân bổ Cụm công nghiệp mở rộng",
+    "zoning-management-ind-clt-det-create-invalid": "Không thể tạo mới. Danh sách phân bổ không được vượt quá số lượng được phân bổ",
 
     "sync-config-log-objClass": "Lớp đối tượng",
     "sync-config-log-action": "Thao tác",
@@ -1498,7 +1501,7 @@
     "zoning-management-ind-park-number-of-new-industrial-park": "Số KCN mới",
     "zoning-management-ind-park-accumulation-of-industrial-park": "Số KCN lũy kế",
     "zoning-management-ind-park-accumulation-of-industrial-park-land-area": "Diện tích đất KCN lũy kế",
-    "zoning-management-ind-park-fill-rate": "Tỷ lệ lấp đầy",
+    "zoning-management-ind-park-fill-rate": "Tỉ lệ lấp đầy",
     "zoning-management-ind-park-priority-industry": "Ngành nghề ưu tiên",
     "zoning-management-ind-park-maximum-area": "Diện tích tối đa",
     "zoning-management-ind-park-maximum-area-after-expansion": "Diện tích tối đa sau mở rộng",
@@ -1703,6 +1706,6 @@
     "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 10MB",
     "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
     "file-download-title": "Tải xuống tệp đính kèm",
-    "file-download-success": "Tải xuống tệp đính kèm thành công"
-
+    "file-download-success": "Tải xuống tệp đính kèm thành công",
+    "file-download-invalid": "Không tìm thấy đường dẫn đính kèm"
 }
