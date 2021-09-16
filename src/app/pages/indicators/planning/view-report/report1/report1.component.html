@@ -21,23 +21,22 @@
                             <span>{{'indicator-valuetarget' | translate}}</span>
 
                             <div class="group-right-items row">
-                                <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
                         
-                        <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 270px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th>{{'indicator-target-name' | translate}}</th>
-                                    <th *ngFor="let time of times" class="text-center">
+                                    <th style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th *ngFor="let time of times" class="MainTable_RowHeader">
                                         {{ time.label }}
                                     </th>
 
-                                    <th class="text-center">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
-                                    <th class="text-center">Tháng {{this.month}} so với tháng cùng kỳ năm trước</th> 
-                                    <th class="text-center">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</th>
+                                    <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
+                                    <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng cùng kỳ năm trước</th> 
+                                    <th class="MainTable_RowHeader">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -46,13 +45,13 @@
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         {{rowData.name}}
                                     </td>
-                                    <td *ngFor="let time of times" class="text-center">
+                                    <td *ngFor="let time of times" class="MainTable_RowData">
                                         {{ rowData[time.id] }}
                                     </td>
 
-                                    <td class="text-center">{{rowData.compare1}}</td>
-                                    <td class="text-center">{{rowData.compare2}}</td>
-                                    <td class="text-center">{{rowData.compare3}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare2}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare3}}</td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>
