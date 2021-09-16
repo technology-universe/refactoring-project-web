@@ -32,6 +32,7 @@ export class CreateComponent implements OnInit {
     isShow: boolean;
     showValue: string;
     parentId: string
+    parentCode: string
     constructor(public service: ExImServiceService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -132,7 +133,7 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ExImServiceModel;
 
-        data.parentCode = data.parentCode == '' ? null : data.parentCode;
+        data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;
         data.show = this.showValue
 
@@ -258,6 +259,7 @@ export class CreateComponent implements OnInit {
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
         this.parentId = event.node.data.id
+        this.parentCode =event.node.data.code
         this.hideTree = true;
     }
 
@@ -271,6 +273,8 @@ export class CreateComponent implements OnInit {
             "parentId": "",
             "parentText": ""
         });
+        this.parentId = ''
+        this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
     }

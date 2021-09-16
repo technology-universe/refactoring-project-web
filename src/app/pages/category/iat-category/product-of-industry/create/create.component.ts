@@ -32,6 +32,7 @@ export class CreateComponent implements OnInit {
     isShow: boolean;
     showValue: string;
     parentId: string
+    parentCode: string
     constructor(public service: ProductOfIndustryService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -141,7 +142,7 @@ export class CreateComponent implements OnInit {
         let data = form as ProductOfIndustryModel;
         data.show = this.showValue
 
-        data.parentCode = data.parentCode == '' ? null : data.parentCode;
+        data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
@@ -269,6 +270,7 @@ export class CreateComponent implements OnInit {
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
         this.parentId = event.node.data.id
+        this.parentCode = event.node.data.code
         this.hideTree = true;
     }
 
@@ -282,6 +284,8 @@ export class CreateComponent implements OnInit {
             "parentId": "",
             "parentText": ""
         });
+        this.parentCode = ''
+        this.parentId = ''
         this.hideTree = true;
         this.selectedNode = null;
     }
