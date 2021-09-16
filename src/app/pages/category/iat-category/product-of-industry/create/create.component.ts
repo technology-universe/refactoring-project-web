@@ -31,7 +31,8 @@ export class CreateComponent implements OnInit {
     selectedNode: TreeNode;
     isShow: boolean;
     showValue: string;
-
+    parentId: string
+    parentCode: string
     constructor(public service: ProductOfIndustryService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -55,8 +56,6 @@ export class CreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
             unit: new FormControl(''),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -87,14 +86,6 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('unit');
     }
 
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
-    }
-
     get parentText() {
         return this.actionFormGroup.get('parentText');
     }
@@ -119,10 +110,8 @@ export class CreateComponent implements OnInit {
                     this.actionFormGroup.setValue({
                         "id": this.detail.id,
                         "code": this.detail.code,
-                        "name": this.detail.name,
-                        "unit": this.detail.unit,
-                        "parentCode": this.detail.parentCode,
-                        "parentId": this.detail.parentId,
+                        "name": this.detail.name == null ? "" : this.detail.name,
+                        "unit": this.detail.unit == null ? "" : this.detail.unit,
                         "parentText": this.detail.parent == null ? "" : (this.detail.parent.code + ": " + this.detail.parent.name),
                     });
                     this.showValue = this.detail.show
@@ -153,8 +142,8 @@ export class CreateComponent implements OnInit {
         let data = form as ProductOfIndustryModel;
         data.show = this.showValue
 
-        data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentCode = data.parentCode == '' ? null : this.parentCode;
+        data.parentId = data.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -280,6 +269,8 @@ export class CreateComponent implements OnInit {
             "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
+        this.parentCode = event.node.data.code
         this.hideTree = true;
     }
 
@@ -293,6 +284,8 @@ export class CreateComponent implements OnInit {
             "parentId": "",
             "parentText": ""
         });
+        this.parentCode = ''
+        this.parentId = ''
         this.hideTree = true;
         this.selectedNode = null;
     }

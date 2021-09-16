@@ -6,6 +6,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 
 @Component({
   selector: 'app-insTradeSector',
@@ -27,8 +28,11 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  
-  constructor(private router: Router, private insTradeSectorService: InsTradeSectorService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+  objClass: string = 'InsTradeSectors'
+
+  constructor(private router: Router, private insTradeSectorService: InsTradeSectorService, 
+        public toast: ToastrService, private routerService: Router, 
+        public translate: TranslateService, private hideCateSvc: HideCategoryService) { }
 
   ngOnInit(): void {
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
@@ -97,4 +101,25 @@ export class MainComponent implements OnInit {
     this.routerService.navigate(['category/industry-and-trade/5/hide'], { queryParams: {} });
   }
 
+  toggleHide(id: any) {
+    let listHide = []
+    let reqObjectData = {
+      userId: this.hideCateSvc.userId,
+      objectId: id,
+      objClass: this.objClass
+    }
+    listHide.push(reqObjectData)
+
+    // tạo mới
+    this.hideCateSvc.create(listHide).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("hide-success"));
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey)
+      }
+      else {
+        this.toast.error(result.message);
+      }
+    })
+  }
 }

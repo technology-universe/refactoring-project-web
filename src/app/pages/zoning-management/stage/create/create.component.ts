@@ -46,8 +46,8 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            fromDate: new FormControl(''),
-            toDate: new FormControl('')
+            fromDate: new FormControl('', [Validators.required]),
+            toDate: new FormControl('', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.stageId) {

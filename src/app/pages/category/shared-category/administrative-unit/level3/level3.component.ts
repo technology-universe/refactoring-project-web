@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, SimpleChanges, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, SimpleChanges, Input, ValueProvider } from '@angular/core';
 import { DistrictModel, ProvinceModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
@@ -48,7 +48,8 @@ export class Level3Component implements OnInit {
     lgspList: LgspWard[] = []
     // ẩn nút chi tiết modal
     isHide: boolean
-
+    // loadiing
+    isLoading: boolean;
     provinceValue: string
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
@@ -63,16 +64,15 @@ export class Level3Component implements OnInit {
         })
     }
 
-    ngOnInit(): void {
+    async ngOnInit(): Promise<void> {
         this.getProvince()
-        this.getAllWard()
-        this.getListFromLgspDVC()
-
+        // this.getAllWard()
+        // this.getListFromLgspDVC()
         // default value
         this.provinceValue = '74'
-        this.getDistrict(this.provinceValue)
+        await this.getDistrict(this.provinceValue)
         this.opSelect = '718'
-        this.loadData(this.opSelect)
+        await this.getWard(this.opSelect)
     }
 
     ngOnChanges(changes: SimpleChanges) {
@@ -91,9 +91,9 @@ export class Level3Component implements OnInit {
         })
     }
 
-    getDistrict(provinceCode: string) {
+    async getDistrict(provinceCode: string) {
         this.opSelect = ""
-        this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').subscribe(data => {
+        await this.service.getDistrictWithProviceCode(provinceCode, 'name', 'asc', '').toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listDistrict = result['data']
@@ -105,9 +105,9 @@ export class Level3Component implements OnInit {
         })
     }
 
-    getWard(districtCode: string) {
+    async getWard(districtCode: string) {
         this.districtCode = districtCode
-        this.service.getWardWithDistrictCode(districtCode, this.sortBy, this.sortOrder, this.searchKey).subscribe(data => {
+        await this.service.getWardWithDistrictCode(districtCode, this.sortBy, this.sortOrder, this.searchKey).toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listWard = result['data']
@@ -116,16 +116,6 @@ export class Level3Component implements OnInit {
                 this.toast.error(result.message);
             }
         })
-    }
-
-    loadData(districtCode: string) {
-        try {
-            // this.changeUrl();
-            this.getWard(districtCode);
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
     }
 
     changeUrl() {
@@ -152,8 +142,8 @@ export class Level3Component implements OnInit {
         this.getWard(this.districtCode);
     }
 
-    getAllWard() {
-        this.service.getAllWard().subscribe(data => {
+    async getAllWard() {
+        await this.service.getAllWard().toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.allWards = result['data']
@@ -164,15 +154,19 @@ export class Level3Component implements OnInit {
         })
     }
 
-    getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').subscribe(res => {
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspWard[]
+
+        this.notify()
+
         })
     }
 
     //
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -253,7 +247,8 @@ export class Level3Component implements OnInit {
             }
         }
 
-        this.getWard(this.districtCode)
+        await this.getWard(this.districtCode)
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -264,6 +259,7 @@ export class Level3Component implements OnInit {
             if (this.allWards.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -273,6 +269,7 @@ export class Level3Component implements OnInit {
                         if (!(ward.code == lgsp.MAPHUONGXA && ward.name == lgsp.TENPHUONGXA)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -285,13 +282,13 @@ export class Level3Component implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    syncConfig() {
-        this.notify()
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -306,7 +303,12 @@ export class Level3Component implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
-
-        this.notifyModal.open();
+    }
+    async syncConfig() {
+        this.isLoading = true
+        await this.getAllWard()
+        await this.getListFromLgspDVC()
+        this.isLoading = false
+        await this.notifyModal.open().toPromise();
     }
 }

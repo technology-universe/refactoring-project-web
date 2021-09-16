@@ -31,7 +31,8 @@ export class CreateComponent implements OnInit {
     selectedNode: TreeNode;
     isShow: boolean;
     showValue: string;
-
+    parentId: string
+    parentCode: string
     constructor(public service: ExImServiceService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -54,8 +55,6 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -79,14 +78,6 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
-    }
-
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
     }
 
     get parentText() {
@@ -114,8 +105,6 @@ export class CreateComponent implements OnInit {
                         "id": this.eximServiceDetail.id,
                         "code": this.eximServiceDetail.code,
                         "name": this.eximServiceDetail.name,
-                        "parentCode": this.eximServiceDetail.parentCode,
-                        "parentId": this.eximServiceDetail.parentId,
                         "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
                     });
                     this.showValue = this.eximServiceDetail.show
@@ -144,8 +133,8 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ExImServiceModel;
 
-        data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentCode = data.parentCode == '' ? null : this.parentCode;
+        data.parentId = data.parentId == '' ? null : this.parentId;
         data.show = this.showValue
 
         if (data.id.toString() === '') {
@@ -269,6 +258,8 @@ export class CreateComponent implements OnInit {
             "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
+        this.parentCode =event.node.data.code
         this.hideTree = true;
     }
 
@@ -282,6 +273,8 @@ export class CreateComponent implements OnInit {
             "parentId": "",
             "parentText": ""
         });
+        this.parentId = ''
+        this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
     }

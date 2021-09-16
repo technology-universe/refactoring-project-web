@@ -12,6 +12,7 @@ import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@app/pages/category/shared/utils/tree-node-item';
 import { TreeService } from '@app/pages/category/shared/utils/tree.service';
+import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 
 @Component({
     selector: 'app-main',
@@ -38,10 +39,11 @@ export class MainComponent implements OnInit {
     pageSize: number = 10;
 
     listExImService: ExImServiceModel[] = []
-
+    objClass: string = 'ExImServices'
+    selectedNodes: any = []
     constructor(public ExImServiceService: ExImServiceService, public toast: ToastrService, 
             private routerService: Router, public translate: TranslateService, 
-            private treeService: TreeService) { }
+            private treeService: TreeService, private hideCateSvc: HideCategoryService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
@@ -153,4 +155,31 @@ export class MainComponent implements OnInit {
         this.routerService.navigate(['category/industry-and-trade/7/hide'], { queryParams: {} });
     }
 
+    toggleHide(node: any) {
+        this.selectedNodes = []
+        this.selectedNodes.push(node.node);
+        this.treeService.findChildrenNode(node.node, node.node, this.selectedNodes)
+        
+        let listHide = []
+        this.selectedNodes.forEach(node => {
+            let reqObjectData = {
+                userId: this.hideCateSvc.userId,
+                objectId: node.data.id,
+                objClass: this.objClass
+            }
+            listHide.push(reqObjectData)
+        })
+        
+        // tạo mới
+        this.hideCateSvc.create(listHide).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant("hide-success"));
+                this.loadTreeTable()
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
 }

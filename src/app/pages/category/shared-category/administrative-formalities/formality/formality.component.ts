@@ -46,6 +46,7 @@ export class FormalityComponent implements OnInit {
 
     lgspList: LgspAdmstrProcedModel[] = []
     isHide: boolean
+    isLoading: boolean;
     constructor(private router: Router, private service: FormalityService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: SectorService,
         private lgspService: LgspService, public translate: TranslateService) {
@@ -59,7 +60,6 @@ export class FormalityComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -112,8 +112,8 @@ export class FormalityComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgspDVC() {
-        this.lgspService.loginDVC_MC().subscribe(res => {
+    async getListFromLgspDVC() {
+        await this.lgspService.loginDVC_MC().toPromise().then(res => {
             let body = {
                 key: "MOTCUA",
                 secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
@@ -122,11 +122,15 @@ export class FormalityComponent implements OnInit {
             this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res.toString(), body).subscribe(data => {
                 var result = data["resultObject"]
                 this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
+
+                this.notify()
             })
         })
     }
 
     async submit() {
+        this.notifyModal.isLoading = true
+
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -207,6 +211,7 @@ export class FormalityComponent implements OnInit {
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -217,6 +222,7 @@ export class FormalityComponent implements OnInit {
             if (this.listFormality.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PhanLoai = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -227,6 +233,7 @@ export class FormalityComponent implements OnInit {
                             && sector.resolvedDate == lgsp.SoNgayGiaiQuyet)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PhanLoai = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -239,13 +246,13 @@ export class FormalityComponent implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PhanLoai = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    syncConfig() {
-        this.notify()
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -260,8 +267,13 @@ export class FormalityComponent implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
 
-        this.notifyModal.open();
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        this.isLoading = false
+        await this.notifyModal.open().toPromise();
     }
 
 }
