@@ -31,7 +31,7 @@
                 </p>
                 <div [hidden]="!_isShowBasicInfor">
                     <div *ngFor="let item of _basicInforData | keyvalue: orderBySeqNumber">
-                        <div class="row popup-row align-items-center">
+                        <div *ngIf="_isCreatePopup || (!_isCreatePopup && item.key != 'Code')" class="row popup-row align-items-center">
                             <div class="col-5 p-1">
                                 <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
                             </div>

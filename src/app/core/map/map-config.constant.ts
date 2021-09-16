@@ -59,7 +59,7 @@ export const MapDefaultConfig = {
     },
     animationOptions: {
         animate: true,
-        duration: 200,
+        duration: 500,
     },
     highlightFeature: {
         point: {
