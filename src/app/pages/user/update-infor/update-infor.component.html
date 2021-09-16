@@ -91,7 +91,7 @@
                       <div class="row mb-3">
                             <label for="avatarUrl" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-avatar_url' | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="avatarUrl" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
+                                <input type="text" class="form-control form-control-lg" [attr.disabled]="true" (click)="openChangeAvtModal()" id="avatarUrl" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
                                 <div *ngIf="avatarUrl.value && avatarUrl.invalid" class="error-status">
                                     {{'validate-avatar_url_invalid' | translate}}
                                 </div> 
