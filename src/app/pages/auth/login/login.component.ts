@@ -66,7 +66,7 @@ export class LoginComponent implements OnInit {
       "username": null,
       "phone": null,
       "email": null,
-      // "password": this.authService.encryptedPassword(form.Password),
+      //"password": this.authService.encryptedPassword(form.Password),
       "password": form.Password,
       "deviceId": this.deviceId,
       "otpCode": null

@@ -18,6 +18,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserPermisisonModel} from '@shared/models/user-permission.model';
+import Graphic from '@arcgis/core/Graphic';
 
 @Component({
   selector: 'app-main',
@@ -106,7 +107,7 @@ export class MainComponent implements AfterViewInit {
       } else {
         this._popup.close();
       }
-    }.bind(this))
+    }.bind(this));
   }
 
   ngOnDestroy(): void {
@@ -165,7 +166,7 @@ export class MainComponent implements AfterViewInit {
           if (data.data) {
             this.clickData = data.data;
             this.clickLayerName = data.objClass.name;
-            this.openPopupData(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
+            this.openPopupDataAndHighlight(this.clickLayerName, data.objClass.code, data.objClass.subCode, this.clickData)
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -220,12 +221,24 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  returnFeatureLayerByObjClass(code: string, subCode: string){
+    for (let item of this.listVisibleLayers){
+      if (subCode) {
+        if (item.code === code && item.subCode === subCode) return item.layer;
+      } 
+      else {
+        if (item.code === code) return item.layer
+      }
+    }
+  }
+
   returnMapServerId(layerUrl: string): number{
     let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
     return parseInt(idStr)
   }
 
   setVisibleImageLayer(id:number, visible: boolean){
+    this.mapService.removeDragGraphic();
     const sublayer = this.mapImageLayers.findSublayerById(id);
     sublayer.visible = visible;
   }
@@ -540,16 +553,35 @@ export class MainComponent implements AfterViewInit {
         
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.mapService.removeDragGraphic();
+          // this.mapService.removeDragGraphic();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
-          if (obj.shape){
-            this.mapImageLayers.refresh();
-            setTimeout(() => { 
-              this.mapService.promiseZoomToPoint(obj.shape, this._view.zoom, (e) => {
-                this.getClickData({Id: featureId});
-              });   
-            }, 1000)
+          if (obj.shape){    
+            
+            // let fLayer = this.returnFeatureLayerByObjClass(layerCode, layerSubCode);
+            // let query = fLayer.createQuery();          
+            // query.where = "Id = '" + featureId + "'";
+            // fLayer.queryFeatures(query).then(function(response){      
+            //   console.log(response.features[0].attributes)
+            //   const objId = response.features[0].attributes.OBJECTID
+            //   var feature = new Graphic({  
+            //     geometry: this.mapService.returnPointGeometryByShape(obj.shape),  
+            //     attributes: {
+            //       Id: featureId,
+            //       OBJECTID: objId
+            //     }
+            //   });
+            //   fLayer.applyEdits({updateFeatures: [feature]});
+            //   fLayer.refresh()
+            // }.bind(this));
+
+            this._view.extent = this._view.extent;
+            this._view.center.x = this._view.center.x + 1000;
+            this._view.goTo(this._view.center);
+            setTimeout(() => {
+              this.mapImageLayers.refresh();
+              this.getClickData({Id: featureId});
+            }, 1000);
           } else {
             this.mapImageLayers.refresh();
             this.getClickData({Id: featureId})
@@ -627,6 +659,12 @@ export class MainComponent implements AfterViewInit {
   openPopupData(layerName: string, layerCode:string, layerSubCode: string, data: any){
     this._popup.open(layerName, data, layerCode, layerSubCode);
     this._popupEditor.close();
+  }
+
+  openPopupDataAndHighlight(layerName: string, layerCode:string, layerSubCode: string, data: any){
+    this._popup.open(layerName, data, layerCode, layerSubCode);
+    this._popupEditor.close();
+    this.mapService.highlightFeatureByShape(data.shape);
   }
 
   closePopupData(){
