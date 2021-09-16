@@ -45,6 +45,8 @@ export class Level2Component implements OnInit {
     // ẩn nút chi tiết modal
     isHide: boolean
     provinceValue: string;
+    isLoading: boolean;
+
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
@@ -58,22 +60,20 @@ export class Level2Component implements OnInit {
         })
     }
 
-    ngOnInit(): void {
-        this.getProvince()
-        this.getAllDistrict()
-        this.getListFromLgspDVC()
+    async ngOnInit(): Promise<void> {
+        await this.getProvince()
 
         // default value
         this.provinceValue = '74'
-        this.loadData(this.provinceValue)
+        await this.loadData(this.provinceValue)
     }
 
     ngOnChanges(changes: SimpleChanges) {
         this.loadData(this.provinceCode);
     }
 
-    getProvince() {
-        this.service.getProvince('name', 'asc', '').subscribe(data => {
+    async getProvince() {
+        await this.service.getProvince('name', 'asc', '').toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
@@ -84,9 +84,9 @@ export class Level2Component implements OnInit {
         })
     }
 
-    getDistrict(code: string) {
+    async getDistrict(code: string) {
         this.provinceCode = code
-        this.service.getDistrictWithProviceCode(code, this.sortBy, this.sortOrder, this.searchKey).subscribe(data => {
+        await this.service.getDistrictWithProviceCode(code, this.sortBy, this.sortOrder, this.searchKey).toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listDistrict = result['data']
@@ -97,10 +97,10 @@ export class Level2Component implements OnInit {
         })
     }
 
-    loadData(provinceCode: string) {
+    async loadData(provinceCode: string) {
         try {
             this.page = 1;
-            this.getDistrict(provinceCode);
+            await this.getDistrict(provinceCode);
 
         } catch (error) {
             this.toast.error(error.statusText);
@@ -131,8 +131,8 @@ export class Level2Component implements OnInit {
         this.getDistrict(this.provinceCode);
     }
 
-    getAllDistrict() {
-        this.service.getAllDistrict().subscribe(data => {
+    async getAllDistrict() {
+        await this.service.getAllDistrict().toPromise().then(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.allDistricts = result['data']
@@ -143,16 +143,19 @@ export class Level2Component implements OnInit {
         })
     }
 
-    getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').subscribe(res => {
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspDistrict[]
+
+            this.notify()
         })
 
     }
 
     //
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -234,6 +237,7 @@ export class Level2Component implements OnInit {
         }
 
         this.loadData(this.provinceCode);
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -244,6 +248,7 @@ export class Level2Component implements OnInit {
             if (this.allDistricts.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -253,6 +258,7 @@ export class Level2Component implements OnInit {
                         if (!(district.code == lgsp.MAQUANHUYEN && district.name == lgsp.TENQUANHUYEN)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -265,13 +271,13 @@ export class Level2Component implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    syncConfig() {
-        this.notify()
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -287,7 +293,13 @@ export class Level2Component implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
 
+    async syncConfig() {
+        this.isLoading = true
+        await this.getAllDistrict()
+        await this.getListFromLgspDVC()
+        this.isLoading = false
         this.notifyModal.open();
     }
 

@@ -42,6 +42,8 @@ export class SectorComponent implements OnInit {
     sortBy: string = 'code'
     sortOrder: string = 'asc'
     isHide: boolean
+    isLoading: boolean;
+    
     constructor(private router: Router, private service: SectorService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         private lgspService: LgspService, public translate: TranslateService) {
@@ -108,8 +110,8 @@ export class SectorComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgspDVC(){
-        this.lgspService.loginDVC_MC().subscribe(res => {
+    async getListFromLgspDVC(){
+        await this.lgspService.loginDVC_MC().toPromise().then(res => {
             let body = {
                 key: "MOTCUA",
                 secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
@@ -118,11 +120,14 @@ export class SectorComponent implements OnInit {
             this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', res.toString(), body).subscribe(data => {
                 var result = data["resultObject"]
                 this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
+
+                this.notify()
             })
         })
     }
 
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0){
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -201,6 +206,7 @@ export class SectorComponent implements OnInit {
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.isLoading = false;
         this.notifyModal.close();
     }
 
@@ -210,6 +216,7 @@ export class SectorComponent implements OnInit {
         for (let lgsp of this.lgspList){
             if (this.listSector.length == 0){
                 this.createCount++
+                lgsp.PhanLoai = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -218,6 +225,7 @@ export class SectorComponent implements OnInit {
                         exist = 1;
                         if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
                             this.updateCount++
+                            lgsp.PhanLoai = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -229,13 +237,13 @@ export class SectorComponent implements OnInit {
                 
                 if (exist == 0){
                     this.createCount++
+                    lgsp.PhanLoai = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    syncConfig() {
-        this.notify()
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -250,7 +258,12 @@ export class SectorComponent implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
 
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        this.isLoading = false
         this.notifyModal.open();
     }
 }

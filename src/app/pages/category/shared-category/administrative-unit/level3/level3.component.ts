@@ -49,7 +49,7 @@ export class Level3Component implements OnInit {
     // ẩn nút chi tiết modal
     isHide: boolean
     // loadiing
-    isLoading: boolean
+    isLoading: boolean;
     provinceValue: string
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
@@ -65,7 +65,6 @@ export class Level3Component implements OnInit {
     }
 
     async ngOnInit(): Promise<void> {
-        this.isLoading = true;
         this.getProvince()
         // this.getAllWard()
         // this.getListFromLgspDVC()
@@ -74,7 +73,6 @@ export class Level3Component implements OnInit {
         await this.getDistrict(this.provinceValue)
         this.opSelect = '718'
         await this.getWard(this.opSelect)
-        this.isLoading = false
     }
 
     ngOnChanges(changes: SimpleChanges) {
@@ -157,14 +155,18 @@ export class Level3Component implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').toPromise().then(res => {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspWard[]
+
+        this.notify()
+
         })
     }
 
     //
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -245,7 +247,8 @@ export class Level3Component implements OnInit {
             }
         }
 
-        this.getWard(this.districtCode)
+        await this.getWard(this.districtCode)
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -256,6 +259,7 @@ export class Level3Component implements OnInit {
             if (this.allWards.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -265,6 +269,7 @@ export class Level3Component implements OnInit {
                         if (!(ward.code == lgsp.MAPHUONGXA && ward.name == lgsp.TENPHUONGXA)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -277,18 +282,13 @@ export class Level3Component implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    async syncConfig() {
-        this.isLoading = true;
-        await this.getAllWard()
-        await this.getListFromLgspDVC()
-        
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
-        this.notify()
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -303,9 +303,12 @@ export class Level3Component implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
-
-
-        this.isLoading = false;
-        await this.notifyModal.open();
+    }
+    async syncConfig() {
+        this.isLoading = true
+        await this.getAllWard()
+        await this.getListFromLgspDVC()
+        this.isLoading = false
+        await this.notifyModal.open().toPromise();
     }
 }

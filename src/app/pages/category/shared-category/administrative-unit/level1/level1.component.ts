@@ -109,10 +109,9 @@ export class Level1Component implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgspDVC() {
-        this.isLoading = true;
-        this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(async res => {
-            var result = await JSON.parse(res.toString())
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').toPromise().then(res => {
+            var result = JSON.parse(res.toString())
             this.lgspList = result as LgspProvince[]
 
             this.notify()
@@ -210,6 +209,7 @@ export class Level1Component implements OnInit {
             if (this.listProvince.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -219,6 +219,7 @@ export class Level1Component implements OnInit {
                         if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -231,13 +232,13 @@ export class Level1Component implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    syncConfig() {
-        this.getListFromLgspDVC()
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -253,6 +254,12 @@ export class Level1Component implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
+
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        
 
         this.isLoading = false;
         this.notifyModal.open();
