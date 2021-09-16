@@ -14,6 +14,7 @@ export class ConfirmSyncModalComponent implements OnInit {
     @Input() size: string;
     @Input() listItem: any[];
     @Input() isHide: boolean
+    @Input() isLoading:boolean;
     @ViewChild('confirmModal') modal: any;
     
     headers: string[] = []
@@ -22,7 +23,6 @@ export class ConfirmSyncModalComponent implements OnInit {
     modalReference: NgbModalRef;
     confirmData: any;
     // hide table
-    
     constructor(private modalService: NgbModal) { }
 
     ngOnInit(): void {

@@ -110,7 +110,7 @@ export class TaskCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+        // let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
         // Tạo mới
         if (this.isCreatePage) {
             let data = {
@@ -118,7 +118,7 @@ export class TaskCreateComponent implements OnInit {
                 description: form.description,
                 syncJobId: form.syncJob,
                 syncStatusId: form.syncStatus,
-                createdAt: createAt.toString(),
+                // createdAt: createAt.toString(),
                 repeatType: this.data.period,
                 execTime: this.data.time
             } as SyncTaskModel
@@ -168,7 +168,7 @@ export class TaskCreateComponent implements OnInit {
                 syncStatusId: form.syncStatus,
                 repeatType: this.data.period,
                 execTime: this.data.time,
-                createdAt: this.taskDetail.createdAt,
+                // createdAt: this.taskDetail.createdAt,
             } as SyncTaskModel
 
             if (data.repeatType == "MONTHLY") {

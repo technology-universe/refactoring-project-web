@@ -1,4 +1,6 @@
 <div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -30,7 +32,7 @@
     </div>
     <div class="table-responsive">
         <table class="table table-hover">
-            <thead>
+            <thead class="table-light">
                 <tr>
                     <th scope="col" class="text-center">{{'category-district-code' | translate}}</th>
                     <th scope="col" class="text-center">{{'category-district-name' | translate}}</th>

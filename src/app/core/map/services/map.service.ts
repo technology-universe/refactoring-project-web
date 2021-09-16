@@ -29,6 +29,7 @@ import Query from '@arcgis/core/tasks/support/Query';
 import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
 import { Basic } from '@app/core/lib/basic';
+import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
 
 @Injectable({
   providedIn: 'root'
@@ -400,6 +401,21 @@ export class MapService {
       this.mapView.graphics.add(this.highlightLayer);
     }
 
+    public returnPointGeometryByShape(shape: ShapeModel){
+      let type = shape.type;
+      let coord = shape.coordinates;
+      let geometry;
+      if (type === "Point"){
+        geometry = {
+          type: 'point',
+          x: coord[0],
+          y: coord[1],
+          spatialReference: this.spatialReferenceVn2000BDG()
+        };
+        return geometry;
+      } else return null;
+    }
+
     public removeHighlightFeature(){
       if (this.highlightLayer) this.mapView.graphics.remove(this.highlightLayer);
     }
@@ -756,9 +772,11 @@ export class MapService {
       return  this._drawGraphic.geometry;
     }
 
-    public dragPoint(shape, callback) {
+    public dragPoint(shape, avtUrl, callback) {
+      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
       this.removeDragGraphic();
       let coordinates = shape.coordinates;
+      
       const point = {
         type: 'point',
         x: coordinates[0],
@@ -766,14 +784,19 @@ export class MapService {
         spatialReference: this.spatialReferenceVn2000BDG()
       };
 
-      const symb = MapDefaultConfig.draggablePointGraphic;
+      // const symb = MapDefaultConfig.draggablePointGraphic;
+      const symb = new PictureMarkerSymbol({
+        url: avtUrl,
+        height: 30,
+        width: 30
+      });
 
       this._dragGraphic = new Graphic({
         geometry: point,
         attributes : {
           name: "draggablePoint"
         },
-        symbol: symb
+        symbol: symb,
       });
 
       this.mapView.graphics.add(this._dragGraphic);
@@ -1142,6 +1165,11 @@ export class MapService {
       }
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
       return this.http.post(url, data, {headers: headers, responseType: 'blob'});
+    }
+
+    public reloadData() {
+      const url = "https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/MapServer/export?bbox=11863485.344941916%2C1219483.256998781%2C11895206.71168022%2C1232878.8462057402&bboxSR=102100&imageSR=102100&size=1660%2C701&dpi=96&format=png32&transparent=true&layers=show%3A5&f=image&_ts=1631784159370";
+      return this.http.get(url);
     }
   //#endregion
 }
