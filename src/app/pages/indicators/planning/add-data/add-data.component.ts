@@ -7,7 +7,6 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { Validator } from '@core/lib/validator';
 import { TreeNode } from 'primeng/api';
 import { TreeService } from '../../shared/utils/tree.service';
 import { TreeNodeItem } from '../../shared/utils/tree-node-item';
@@ -51,9 +50,7 @@ export class AddDataComponent implements OnInit {
 
     isLoading: boolean;
     scrollHeight: string;
-
-    public customPatterns = { '0': { pattern: new RegExp('[0-9]*\.?[0-9]*')} };
-
+    
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private unitService: UnitService
@@ -110,7 +107,7 @@ export class AddDataComponent implements OnInit {
             this.actionFormGroup.addControl("valueTarget-amountUnitName-" + node.id, new FormControl(node.amountUnitName));
 
             this.actionFormGroup.addControl("valueTarget-amount-" + node.id, new FormControl(node.amount));
-            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value, [Validator.IntegerValidator]));
+            this.actionFormGroup.addControl("valueTarget-value-" + node.id, new FormControl(node.value));
             this.actionFormGroup.addControl("valueTarget-compare1-" + node.id, new FormControl(node.compare1));
             this.actionFormGroup.addControl("valueTarget-compare1Amount-" + node.id, new FormControl(node.compare1Amount));
             this.actionFormGroup.addControl("valueTarget-compare2-" + node.id, new FormControl(node.compare2));
@@ -168,7 +165,7 @@ export class AddDataComponent implements OnInit {
                 } else if(this.planDetail.report == "2") {
                     this.scrollHeight = (window.innerHeight - 440).toString() + "px";
                 } else {
-                    this.scrollHeight = (window.innerHeight - 450).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 390).toString() + "px";
                 }
             } else {
                 this.toast.error(result.message);

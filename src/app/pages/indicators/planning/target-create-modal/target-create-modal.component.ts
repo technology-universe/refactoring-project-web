@@ -296,12 +296,16 @@ export class TargetCreateModalComponent implements OnInit {
       this.actionFormGroup.patchValue({
         "valueUnitId": event.node.data.valueUnitId,
       });
+
+      this.onValueUnitChange(event.node.data.valueUnitId);
     }
 
     if(event.node.data.amountUnitId) {
       this.actionFormGroup.patchValue({
         "amountUnitId": event.node.data.amountUnitId,
       });
+
+      this.onAmountUnitChange(event.node.data.amountUnitId);
     }
 
     this.hideTree = true;

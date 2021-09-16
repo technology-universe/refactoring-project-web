@@ -146,6 +146,7 @@ export class CreateComponent implements OnInit {
                         "year": this.planDetail.year
                     });
                     
+                    this.report.disable();
                 } else {
                     this.toast.error(result.message);
                 }
