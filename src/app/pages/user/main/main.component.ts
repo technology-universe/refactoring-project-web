@@ -12,6 +12,7 @@ import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-a
 import { TTL } from '@app/core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
+import { UpdateUserModel } from '../shared/models/user.model';
 
 @Component({
   selector: 'app-main',
@@ -67,8 +68,21 @@ export class MainComponent implements OnInit {
 
   changeAvtUser(avtUrl: string){
     this.userDetail.avatarUrl = avtUrl;
+    let updateData = {
+      avatarUrl: avtUrl,
+      appliedFields: Constant.APPLIES_NULL_EDIT_USER_FIELDS,
+      firstName: this.userDetail.firstName,
+      lastName: this.userDetail.lastName,
+      email: this.userDetail.email,
+      phone: this.userDetail.phone,
+      address: this.userDetail.address,
+      birthday: this.userDetail.birthday,
+      gender: this.userDetail.gender,
+      secondPhone: this.userDetail.secondPhone
+    } as UpdateUserModel;
+
     try {
-      this.userService.updateUser(this.userDetail).subscribe(rs => {
+      this.userService.updateUser(updateData).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("user-change_avatar-success"));

@@ -6,9 +6,9 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
-import { Validator, MustMatch } from '@core/lib/validator';
+import { MustMatch } from '@core/lib/validator';
 import { AuthService } from '@app/core/services/auth/auth.service';
-
+import { AES } from '@core/lib/crypto';
 
 @Component({
   selector: 'app-change-password',
@@ -48,7 +48,7 @@ export class ChangePasswordComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = {
-      password: form.newPassword,
+      password: AES.encode(form.newPassword),
     } as ChangePasswordMailModel;
     
     try {

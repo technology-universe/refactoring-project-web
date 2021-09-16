@@ -2,7 +2,7 @@ import { Component, OnInit, Output, Input, EventEmitter } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-// import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
+import { LayerListModel } from '@shared/models/layerlist.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
@@ -51,6 +51,8 @@ export class PopupEditorComponent implements OnInit {
 
   _isCreatePopup: boolean = false;
   layerFields: LayerFieldsModel[] = [];
+  listLayers: LayerListModel[] = [];
+  selectedLayer: LayerListModel;
 
   @Input() position:string;
    
@@ -72,9 +74,37 @@ export class PopupEditorComponent implements OnInit {
   }
  
   ngOnInit(): void {
+    this.getListObjClasses()
   }
 
   //#region Main Fn
+
+  getListObjClasses(){
+    try {
+      this.layerListService.getList("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getSelectedLayerToEdit(code: string, subCode: string) :LayerListModel {
+    for (let item of this.listLayers) {
+      if (subCode) {
+        if (item.code === code && item.subCode === subCode) return item;
+      } else {
+        if (item.code === code) return item
+      }
+    }
+  }
 
   submitCreate(){
     this.onSubmit.emit(this._returnData);
@@ -82,6 +112,8 @@ export class PopupEditorComponent implements OnInit {
 
   saveUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
+    //delete fields code when update
+    delete editResult["Code"]; 
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
       let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
       //edit coordinates
@@ -138,12 +170,13 @@ export class PopupEditorComponent implements OnInit {
     this._layerData = layerEditor;
     this._title = this._layerData.name;
     this._data = data;
+    this.selectedLayer = this.getSelectedLayerToEdit(this._layerData.code, this._layerData.subCode);
     //edit coordinates
     if (this._data) {
       this.editedLatitude = this._data.shape.coordinates[1];
       this.editedLongitude = this._data.shape.coordinates[0];
       if (this._data.shape.type == "Point"){
-        this.mapService.dragPoint(this._data.shape,(e) => {
+        this.mapService.dragPoint(this._data.shape, this.selectedLayer.iconUrl ,(e) => {
           this.editedLongitude = e[0];
           this.editedLatitude = e[1];
         });
@@ -154,7 +187,7 @@ export class PopupEditorComponent implements OnInit {
   }
  
   close(){
-    this.mapService.removeDragGraphic();
+    // this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this.resetPopup();
     this.onClose.emit();

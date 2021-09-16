@@ -39,7 +39,7 @@ export class ReligionComponent implements OnInit {
     lgspList: LgspReligion[] = []
     isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
-
+    isLoading: boolean;
     constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
@@ -53,7 +53,6 @@ export class ReligionComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC()
     }
 
     getReligion(sortBy: string, sortOrder: string, searchKey: string) {
@@ -107,14 +106,17 @@ export class ReligionComponent implements OnInit {
         this.changeUrl()
     }
 
-    getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').subscribe(res => {
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspReligion[]
+
+            this.notify()
         })
     }
     //
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -193,6 +195,7 @@ export class ReligionComponent implements OnInit {
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -203,6 +206,7 @@ export class ReligionComponent implements OnInit {
             if (this.listReligion.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -212,6 +216,7 @@ export class ReligionComponent implements OnInit {
                         if (!(gender.code == lgsp.TONGIAO && gender.name == lgsp.TENTONGIAO)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -224,14 +229,13 @@ export class ReligionComponent implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
-    syncConfig() {
-        this.notify()
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -246,7 +250,12 @@ export class ReligionComponent implements OnInit {
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
 
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        this.isLoading = false
         this.notifyModal.open();
     }
 }

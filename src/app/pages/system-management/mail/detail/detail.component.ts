@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-detail',
@@ -111,5 +112,9 @@ export class DetailComponent implements OnInit {
 
   changePass(){
     this.routerService.navigate(['system-management/mail/change-password', this.mailId], {queryParams: {}});
+  }
+
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
   }
 }
