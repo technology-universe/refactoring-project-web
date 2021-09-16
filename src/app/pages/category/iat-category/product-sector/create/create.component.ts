@@ -30,7 +30,7 @@ export class CreateComponent implements OnInit {
     selectedNode: TreeNode;
     isShow: boolean;
     showValue: string;
-
+    parentId: string
     constructor(public service: ProductSectorService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -53,8 +53,6 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -79,14 +77,6 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
-    }
-
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
     }
 
     get parentText() {
@@ -114,8 +104,6 @@ export class CreateComponent implements OnInit {
                         "id": this.productDetail.id,
                         "code": this.productDetail.code,
                         "name": this.productDetail.name,
-                        "parentCode": this.productDetail.parentCode,
-                        "parentId": this.productDetail.parentId,
                         "parentText": this.productDetail.parent == null ? "" : (this.productDetail.parent.code + ": " + this.productDetail.parent.name),
                     });
                     this.showValue = this.productDetail.show
@@ -147,7 +135,7 @@ export class CreateComponent implements OnInit {
         data.show = this.showValue
 
         data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentId = data.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -267,10 +255,9 @@ export class CreateComponent implements OnInit {
 
     onNodeSelect(event) {
         this.actionFormGroup.patchValue({
-            "parentCode": event.node.data.code,
-            "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
         this.hideTree = true;
     }
 
@@ -280,8 +267,6 @@ export class CreateComponent implements OnInit {
 
     deleteNodeSelect() {
         this.actionFormGroup.patchValue({
-            "parentCode": "",
-            "parentId": "",
             "parentText": ""
         });
         this.hideTree = true;

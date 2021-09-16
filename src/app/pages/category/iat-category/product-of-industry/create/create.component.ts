@@ -31,7 +31,7 @@ export class CreateComponent implements OnInit {
     selectedNode: TreeNode;
     isShow: boolean;
     showValue: string;
-
+    parentId: string
     constructor(public service: ProductOfIndustryService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -142,7 +142,7 @@ export class CreateComponent implements OnInit {
         data.show = this.showValue
 
         data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentId = data.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -268,6 +268,7 @@ export class CreateComponent implements OnInit {
             "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
         this.hideTree = true;
     }
 

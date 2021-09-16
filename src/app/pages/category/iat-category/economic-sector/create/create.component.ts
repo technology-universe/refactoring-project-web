@@ -31,6 +31,7 @@ export class CreateComponent implements OnInit {
     isShow: boolean;
     showValue: string;
 
+    parentId: string
     constructor(public service: EconomicSectorService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -132,7 +133,7 @@ export class CreateComponent implements OnInit {
         let data = form as EconomicSectorModel;
 
         data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentId = data.parentId == '' ? null : this.parentId;
         data.show = this.showValue
 
         if (data.id.toString() === '') {
@@ -254,6 +255,7 @@ export class CreateComponent implements OnInit {
         this.actionFormGroup.patchValue({
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
         this.hideTree = true;
     }
 
