@@ -1683,6 +1683,8 @@
     "zoning-management-petrol-create": "Tạo mới thông tin quy hoạch kinh doanh xăng dầu",
     "zoning-management-petrol-update": "Cập nhật thông tin quy hoạch kinh doanh xăng dầu",
 
-    "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu"
+    "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu",
+	
+	"popup-data-title_zoning": "Thông tin Quy hoạch"
 
 }

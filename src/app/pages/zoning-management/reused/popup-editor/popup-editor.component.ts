@@ -87,7 +87,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   close() {
     this.isHiddenPopup = true;
     this.onClose.emit();
-    this.mapService._sketchViewModel.destroy();
+    if (this.mapService._sketchViewModel) {
+      this.mapService._sketchViewModel.destroy();
+    }
     this.mapService.removeAllHighlightFeature();
     this.mapService.removeSketchToMap();
   }
@@ -98,7 +100,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
   submitUpdate() {
     this.onSubmit.emit(this._returnData);
-    this.mapService._sketchViewModel.destroy();
+    if (this.mapService._sketchViewModel) {
+      this.mapService._sketchViewModel.destroy();
+    }
     this.mapService.removeAllHighlightFeature();
     this.mapService.removeSketchToMap();
   }
