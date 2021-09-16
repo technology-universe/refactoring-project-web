@@ -1,31 +1,40 @@
 import { Component, OnInit, Output, Input, EventEmitter, OnChanges, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-// import { PopupEditorExtendComponent } from './popup-extend/popup-extend.component';
-import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '../../shared/services/map.service';
 import { ShapeModel } from '@shared/models/global.model';
-// import * as geometry from '@arcgis/core/geometry';
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 
 @Component({
   selector: 'zoning-popup-editor',
   templateUrl: './popup-editor.component.html',
-  styleUrls: ['./popup-editor.component.scss']
+  styleUrls: ['./popup-editor.component.scss'],
+  animations: [
+    trigger('popupAnimations', [      
+      transition(':enter', [
+        style({transform: 'translateY(-100%)'}),
+        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+      ])
+    ])
+  ]
 })
 export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked {
   /****************************************
    **Component hiển thị giao diện popup****
    **chỉnh sửa + thêm mới các lớp dữ liệu**
    ****************************************/
-
-  _data: object = {};
+  //#region variable golbal
+  _data: any;
   _title: string = "";
   _layerData: LayerEditorModel;
   _returnData: object = {};
@@ -46,18 +55,24 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   shapeFillInput: ShapeModel;
 
   @Input() inputShape: ShapeModel;
+  @Input() position:string;
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
+  @Output() onSave = new EventEmitter<object>();
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
-  defaultTypes = ["string", "double", "int"];
+  defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
+  editedLongitude: string = "";
+  editedLatitude: string = "";
+  //#endregion
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
+  constructor(public translate: TranslateService, private layerListService: LayerListService,
     private toast: ToastrService, private mapService: MapService, private cdRef: ChangeDetectorRef) {
   }
 
+  //#region init form
   ngOnInit(): void {
   }
 
@@ -70,32 +85,45 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   ngAfterViewChecked() {
     this.cdRef.detectChanges();
   }
+  //#endregion
 
-  open(layerEditor: LayerEditorModel, data?: object) {
+  //#region event emitter
+  open(layerEditor: LayerEditorModel, data?: object){
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
-
+    this.resetPopup();
+    
     if (data) this._isCreatePopup = false;
     else this._isCreatePopup = true;
 
     this._layerData = layerEditor;
     this._title = this._layerData.name;
     this._data = data;
-    this.getLayerFields(this._layerData.code, this._layerData.subCode);
+    //edit coordinates
+    if (this._data) {
+      this.editedLatitude = this._data.shape.coordinates[1];
+      this.editedLongitude = this._data.shape.coordinates[0];
+      if (this._data.shape.type == "Point"){
+        this.mapService.dragPoint(this._data.shape,(e) => {
+          this.editedLongitude = e[0];
+          this.editedLatitude = e[1];
+        });
+      }
+    }
+    
+    this.getLayerFields(this._layerData.code, this._layerData.subCode)
   }
 
   close() {
     this.isHiddenPopup = true;
     this.onClose.emit();
+    this.resetPopup();
     if (this.mapService._sketchViewModel) {
       this.mapService._sketchViewModel.destroy();
     }
-    this.mapService.removeAllHighlightFeature();
-    this.mapService.removeSketchToMap();
-  }
-
-  submit() {
-    this.onSubmit.emit(this._returnData);
+    
+    // this.mapService.removeAllHighlightFeature();
+    // this.mapService.removeSketchToMap();
   }
 
   submitUpdate() {
@@ -103,18 +131,55 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     if (this.mapService._sketchViewModel) {
       this.mapService._sketchViewModel.destroy();
     }
-    this.mapService.removeAllHighlightFeature();
-    this.mapService.removeSketchToMap();
+    // this.mapService.removeAllHighlightFeature();
+    // this.mapService.removeSketchToMap();
   }
 
-  checkType(value) {
-    return typeof value;
+  submitCreate(){
+    this.onSubmit.emit(this._returnData);
   }
 
-  originalOrder() {
-    return 0;
+  saveUpdate(){
+    let editResult = {...this._basicInforData, ...this._detailInforData};
+    //delete fields code when update
+    delete editResult["Code"]; 
+    if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
+      let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
+      //edit coordinates
+      editResult['shape'] = {
+        type: this._data.shape.type,
+        coordinates: coord
+      }
+      //auto gen district & ward
+      let geom = this.mapService.getGeometryFromCoordinates(coord);
+      this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
+        editResult = {...editResult, ...e};
+
+        let returnData = {
+          data: editResult,
+          id: this._data.id
+        }
+        this.onSave.emit(returnData);
+      })
+    } else { // edit Polygon or not change coordinates Point
+      let returnData = {
+        data: editResult,
+        id: this._data.id
+      }
+      this.onSave.emit(returnData);
+    }
   }
 
+  resetPopup() {
+    this._data = null;
+    this._title = "";
+    this._basicInforData = {};
+    this._detailInforData = {};
+    this._returnData = {};
+  }
+  //#endregion event emitter
+
+  //#region animation popup evt
   toggleBasicInfor() {
     this._isShowBasicInfor = !this._isShowBasicInfor;
   }
@@ -134,7 +199,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   headerClick() {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
+  //#endregion animation popup evt
 
+  //#region show field
   getLayerFields(layerCode, layerSubCode) {
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
@@ -160,97 +227,97 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     else return true;
   }
 
+  checkShowingField(field: string){
+    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
+    else return true;
+  }
+
   filterNotInputFields() {
-    for (let field of this.layerFields) {
-      if (this.checkNotShowingField(field.code)) {
+    for (let field of this.layerFields){
+      if (this.checkShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
+          seqNumber: field.seqNum,
           value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
         } as PopupEditorInputModel;
 
         if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
           let value;
-          if (this._isCreatePopup) value = null
+          if (this._isCreatePopup)  value = null
           else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-
+          
           this._returnData[field.code] = {
             type: field.dataType,
             name: field.name,
+            seqNumber: field.seqNum,
             value: value,
             apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : ""
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
 
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
-          if (this._isCreatePopup) {
+          if (this._isCreatePopup)  {
             value = null
           } else {
             let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue.length) {
+            if (currentValue){
               value = [];
-              for (let item of currentValue) {
+              for (let item of currentValue){
                 value.push(item.code)
               }
             } else {
               value = null;
             }
-          }
+          } 
           this._returnData[field.code] = {
             type: "ArrayObjType",
             name: field.name,
+            seqNumber: field.seqNum,
             value: this._isCreatePopup ? null : value,//dạng string[]
             apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : ""
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
-
+        
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
-          value: this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          seqNumber: field.seqNum,
+          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : ""
-        } as PopupEditorInputModel;
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
+        } as PopupEditorInputModel; 
+
+        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          seqNumber: field.seqNum,
+          value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
+        } as PopupEditorInputModel; 
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }
 
-  changeTab($event) {
-    if ($event.nextId === 'spatial') {
-      this.mapService.addSketchToMap();
-      this.mapService._sketchViewModel.on("update", (event) => {
-        // on complete
-        if (event.state === "complete") {
-          let geo = event.graphics[0].geometry as any;
-          if (geo.type === "polygon") {
-            this.shapeFillInput.coordinates = geo.rings[0];
-          } else {
-
-          }
-          // remove graphic sketch on the map
-          //this.mapService.removeSketchToMap(event.graphics);
-        }
-      });
+  orderBySeqNumber = (old, nw) => {
+    if( old.value.seqNumber > nw.value.seqNumber){
+      return 1
     } else {
-      this.mapService._sketchViewModel.destroy();
-      this.mapService.removeAllHighlightFeature();
-      this.mapService.removeSketchToMap();
+      return -1
     }
   }
-
-  submitFillingCoordinates($event) {
-    // console.log({submitFillingCoordinates: $event});
-  }
-
-  getHiddenPopup() {
-    return this.isHiddenPopup;
-  }
-
+  //#endregion show field
 }
