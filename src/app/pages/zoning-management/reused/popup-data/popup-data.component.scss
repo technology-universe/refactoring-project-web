@@ -60,6 +60,18 @@
             font-size: .85rem;
             margin-top: .5rem;
             margin-bottom: .5rem;
+            &.bg-title-basic {
+                background-color:#8a829230;
+                border-radius: 5px;
+            }
+            &.bg-title-detail {
+                background-color: #34c38f30;
+                border-radius: 5px;
+            }
+            &.bg-title-zoning {
+                background-color: #68D5FC;
+                border-radius: 5px;
+            }
         }
         .popup-content-value{
             font-size: .8rem;
@@ -96,5 +108,10 @@
         border-radius: 50%;
     }
 }
+
+.text-overflow{
+    width: 280px!important;
+}
+
 
 

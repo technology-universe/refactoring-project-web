@@ -1,7 +1,7 @@
 <div class="esri-view">
     <div class="map-view" #map>
         <zoning-popup-data [position]="'top-right'" (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></zoning-popup-data>
-        <zoning-popup-editor (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupCreate($event)" [inputShape]="inputShapeEditor"></zoning-popup-editor>
+        <zoning-popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onClose)="closePopupEditor($event)" [inputShape]="inputShapeEditor" (onSave)="onSavePopupUpdate($event)"></zoning-popup-editor>
         <add-on-widget></add-on-widget>
         <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()"></layer-list>
         <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>
@@ -19,7 +19,7 @@
         
         <div class="group-btn">
             <div class="btn-group me-2" role="group" aria-label="First group">
-                <app-selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listStage" [title]="selectboxTitle" (onSelect)="onSelectStage('search-attributes', $event)"></app-selectbox-w-search>
+                <app-selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listStage" [title]="selectboxTitle" (onSelect)="onSelectStage($event)"></app-selectbox-w-search>
             </div>
             <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
                 <i class="mdi mdi-layers mdi-18px"></i>
