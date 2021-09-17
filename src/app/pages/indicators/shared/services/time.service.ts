@@ -27,6 +27,17 @@ export class TimeService {
         }
         return years;
     }
+
+    getOrigin(){
+        let formYear = 2010;
+        let toYear = (new Date()).getFullYear() + 1;
+
+        let origins: string[] = [];
+        for(let i = toYear ; i >= formYear ; --i){
+            origins.push(i.toString());
+        }
+        return origins;
+    }
     
     getList() {
         const headers = new HttpHeaders({

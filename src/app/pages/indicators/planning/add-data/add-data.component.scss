@@ -41,3 +41,14 @@ p-treeTable {
     border-bottom: 1px solid #e9ecef !important;
     width: 10% !important;
 }
+
+:host ::ng-deep {
+    .p-treetable-scrollable-body {
+        margin-right: -8px !important;
+    }    
+
+    .p-treetable-scrollable-body::-webkit-scrollbar {
+        width: 25px !important;
+        height: 25px !important;
+    }
+}

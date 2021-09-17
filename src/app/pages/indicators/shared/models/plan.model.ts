@@ -3,4 +3,5 @@ export class PlanModel {
     name: string
     report: string
     year: string
+    origin: string
 }
