@@ -142,11 +142,32 @@
                         </p-treeTable>
                         
 
-                        <p-treeTable *ngIf="planDetail && planDetail.report == '3'" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
-                            <ng-template pTemplate="header">
+                        <p-treeTable *ngIf="planDetail && planDetail.report == '3'" class="report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                            <ng-template pTemplate="frozencolgroup" let-columns>
+                                <colgroup>
+                                    <col style="width:300px">
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="colgroup" let-columns>
+                                <colgroup>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                </colgroup>
+                            </ng-template>
+                            <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
                                     <th style="width: 300px !important; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
-
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-valueUnit' | translate}}</th>
 
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-data1' | translate}}</th>
@@ -159,12 +180,14 @@
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-compare2' | translate}}</th>
                                     <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
                                 </tr>
-                                
+                            </ng-template>
+                            <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
+                                <tr>
+                                    <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+                                </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
-                                    <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
-
                                     <td class="text-center">{{ rowData.valueUnitName }}</td>
 
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>

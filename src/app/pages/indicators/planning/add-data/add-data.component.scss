@@ -1,4 +1,5 @@
 p-treeTable {
+    
     th, td {
         width: 120px !important;
     }
@@ -51,4 +52,10 @@ p-treeTable {
         width: 25px !important;
         height: 25px !important;
     }
+}
+
+.report3 {
+    th {
+        height: 80px !important;
+    }   
 }
