@@ -75,7 +75,7 @@ export class Report1Component implements OnInit {
         if (result.code == 0) {
           this.planDetail = result.data;
 
-          this.scrollHeight = (window.innerHeight - 240).toString() + "px";
+          this.scrollHeight = (window.innerHeight - 250).toString() + "px";
         } else {
           this.toast.error(result.message);
         }
@@ -87,6 +87,7 @@ export class Report1Component implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  
   async loadData_times() {
     try {
       const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
@@ -120,6 +121,7 @@ export class Report1Component implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
   async loadData_report() {
     try {
       for (let i = 0; i < this.times.length; ++i) {
