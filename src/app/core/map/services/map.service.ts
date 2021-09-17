@@ -381,7 +381,7 @@ export class MapService {
         geometry = new Polygon({
           hasZ: false,
           hasM: false,
-          rings: [coord],
+          rings: coord,
           spatialReference: this.spatialReferenceVn2000BDG()
         });
       } 
@@ -784,7 +784,7 @@ export class MapService {
         spatialReference: this.spatialReferenceVn2000BDG()
       };
 
-      // const symb = MapDefaultConfig.draggablePointGraphic;
+      // const symb1 = MapDefaultConfig.draggablePointGraphic;
       const symb = new PictureMarkerSymbol({
         url: avtUrl,
         height: 30,

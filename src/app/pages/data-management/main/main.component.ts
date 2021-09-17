@@ -399,6 +399,7 @@ export class MainComponent implements AfterViewInit {
   zoomToFeature($event){
     if ($event.shape) {
       let shape = $event.shape.value as ShapeModel;
+      this.getClickData({Id: $event.id.value})
       if (shape.type === "Point"){
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
@@ -574,12 +575,11 @@ export class MainComponent implements AfterViewInit {
             //   fLayer.applyEdits({updateFeatures: [feature]});
             //   fLayer.refresh()
             // }.bind(this));
-
+            this.mapImageLayers.refresh();
             this._view.extent = this._view.extent;
             this._view.center.x = this._view.center.x + 1000;
             this._view.goTo(this._view.center);
             setTimeout(() => {
-              this.mapImageLayers.refresh();
               this.getClickData({Id: featureId});
             }, 1000);
           } else {
