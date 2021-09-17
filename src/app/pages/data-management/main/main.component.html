@@ -1,7 +1,7 @@
 <div class="esri-view">
     <div class="map-view" #map>
         <popup-data [position]="'top-right'" (onClose)="closePopupData()" (onDeleteFeature)="deleteFeature($event)" (onUpdateFeature)="openPopupUpdateFeature($event)"></popup-data>
-        <popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onSave)="onSavePopupUpdate($event)"></popup-editor>
+        <popup-editor [position]="'top-right'" (onSubmit)="onSubmitPopupCreate($event)" (onSave)="onSavePopupUpdate($event)" (onClose)="onClosePopupUpdate()"></popup-editor>
         <add-on-widget></add-on-widget>
         <layer-list (onChecked)="toggleLayer($event)" (onClose)="closeLayerlist()" (onZoomToLayer)="zoomToSublayerBound($event)"></layer-list>
         <search-widget (onClickSearchRow)="zoomToFeature($event)" (onSpatialSearch)="querySpatial($event)" (onClose)="closeSearchWidget()"></search-widget>

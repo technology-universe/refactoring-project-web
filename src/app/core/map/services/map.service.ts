@@ -30,7 +30,7 @@ import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
 import { Basic } from '@app/core/lib/basic';
 import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
-
+import * as watchUtils  from '@arcgis/core/core/watchUtils'
 @Injectable({
   providedIn: 'root'
 })
@@ -53,6 +53,7 @@ export class MapService {
   _maskGraphic?: Graphic;
   _dragEvent: any;
   resultOfClickData: any;
+  beginScale: any;
 
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
@@ -259,6 +260,21 @@ export class MapService {
       
       return popupTemplate;
     }
+
+    public listenZoomEnd(view: any, callback){
+      watchUtils.when(view, "interacting", function() {        
+        this.beginScale = view.get('scale');     
+       });  
+
+      watchUtils.when(view, "stationary", function() {        
+        const currentScale = view.get('scale');        
+        if (currentScale !== this.beginScale) {          
+          console.log("zoom done");   
+          callback()       
+        }      
+      });
+    }
+
     //#endregion
     
     //#region Map Event

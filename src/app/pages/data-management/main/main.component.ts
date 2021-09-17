@@ -54,6 +54,7 @@ export class MainComponent implements AfterViewInit {
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
+  isUpdatingFeature: boolean = false;
 
   listLayers: LayerListModel[] = [];
   listFeatureLayers: ListFeatureLayersModal[] = [];
@@ -108,6 +109,10 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     }.bind(this));
+
+    this.mapService.listenZoomEnd(this._view, () => {
+      if(!this.isUpdatingFeature) this.mapService.removeDragGraphic();
+    })
   }
 
   ngOnDestroy(): void {
@@ -502,6 +507,11 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
     let data = $event.data;
     this._popupEditor.open(this.selectedLayerToUpdate, data);
+    this.isUpdatingFeature = true;
+  }
+
+  onClosePopupUpdate(){
+    this.isUpdatingFeature = false;
   }
 
   onSubmitPopupCreate($event){
@@ -551,10 +561,10 @@ export class MainComponent implements AfterViewInit {
     let obj = this.dataProcessingForActionObj(data) as any;
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
-        
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // this.mapService.removeDragGraphic();
+          this.isUpdatingFeature = false;
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
           if (obj.shape){
