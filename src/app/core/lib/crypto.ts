@@ -47,3 +47,22 @@ export class Crypto {
         let rs = rsData.split('&&')
     }
 }
+
+export class AES { 
+    public static encode(string: string) {
+        var iv = "vNpt@2021@iT2BdG";
+        var key = "m8!'cr7m5!uw<&=?";
+        
+        key = CryptoJS.enc.Utf8.parse(key);
+        iv = CryptoJS.enc.Utf8.parse(iv);
+
+        var encrypted = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(string), key, {
+            keySize: 128 / 8,
+            iv: iv,
+            mode: CryptoJS.mode.CBC,
+            padding: CryptoJS.pad.Pkcs7
+        });
+        
+        return encrypted.toString();
+    }
+}

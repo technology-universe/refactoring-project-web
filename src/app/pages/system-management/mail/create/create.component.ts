@@ -8,6 +8,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { AES } from '@core/lib/crypto';
 
 @Component({
   selector: 'app-create',
@@ -75,7 +76,7 @@ export class CreateComponent implements OnInit {
     if (this.isCreatePage){
       let data = {
         address: form.address,
-        password: this.authService.encryptedPassword(form.password),
+        password: AES.encode(form.password),
         host: form.protocol + "." + form.host,
         port: form.port
       } as CreateMailModel;
