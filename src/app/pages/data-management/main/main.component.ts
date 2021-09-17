@@ -557,8 +557,7 @@ export class MainComponent implements AfterViewInit {
           // this.mapService.removeDragGraphic();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
-          if (obj.shape){    
-            
+          if (obj.shape){
             // let fLayer = this.returnFeatureLayerByObjClass(layerCode, layerSubCode);
             // let query = fLayer.createQuery();          
             // query.where = "Id = '" + featureId + "'";
@@ -576,15 +575,11 @@ export class MainComponent implements AfterViewInit {
             //   fLayer.refresh()
             // }.bind(this));
             this.mapImageLayers.refresh();
-            this._view.extent = this._view.extent;
-            this._view.center.x = this._view.center.x + 1000;
-            this._view.goTo(this._view.center);
-            setTimeout(() => {
-              this.getClickData({Id: featureId});
-            }, 1000);
+            this.getClickData({Id: featureId});
           } else {
             this.mapImageLayers.refresh();
             this.getClickData({Id: featureId})
+            this._popupEditor.closeAndRemoveGraphic();
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

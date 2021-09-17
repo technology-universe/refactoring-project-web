@@ -193,6 +193,13 @@ export class PopupEditorComponent implements OnInit {
     this.onClose.emit();
   }
 
+  closeAndRemoveGraphic(){ 
+    this.mapService.removeDragGraphic();
+    this.isHiddenPopup = true;
+    this.resetPopup();
+    this.onClose.emit();
+  }
+
   toggleBasicInfor(){
     this._isShowBasicInfor = !this._isShowBasicInfor;
   }

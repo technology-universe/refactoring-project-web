@@ -50,6 +50,7 @@ export class MapService {
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
+  _maskGraphic?: Graphic;
   _dragEvent: any;
   resultOfClickData: any;
 
@@ -772,9 +773,42 @@ export class MapService {
       return  this._drawGraphic.geometry;
     }
 
+    public addMaskByShape(shape: ShapeModel){
+      let avtUrl;
+      if (this.map.basemap.id  === "satellite") avtUrl = "assets/icon-layer/new/mask-sat-icon.png";
+      else avtUrl = "assets/icon-layer/new/mask-icon-1.png"; 
+      let coordinates = shape.coordinates;
+      
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
+
+      const symb = new PictureMarkerSymbol({
+        url: avtUrl,
+        height: 32,
+        width: 32
+      });
+
+      this.removeMask();
+      this._maskGraphic = new Graphic({
+        geometry: point,
+        symbol: symb
+      });
+      this.mapView.graphics.add(this._maskGraphic);
+    }
+
+    public removeMask(){
+      if (this._maskGraphic) this.mapView.graphics.remove(this._maskGraphic);
+    }
+
+
     public dragPoint(shape, avtUrl, callback) {
       avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
       this.removeDragGraphic();
+      this.addMaskByShape(shape);
       let coordinates = shape.coordinates;
       
       const point = {
@@ -853,6 +887,7 @@ export class MapService {
 
     public removeDragGraphic(){
       this.mapView.graphics.remove(this._dragGraphic);
+      this.removeMask();
       if (this._dragEvent) {
         this._dragEvent.remove();
         this._dragEvent = null;

@@ -16,7 +16,7 @@
                 <button *ngIf="_isMinimizePopup" class="btn-minimize" title="{{'global_maximize' | translate}}" (click)="togglePopupMinimize()"><i class="mdi mdi-window-maximize mdi-18px"></i></button>
                 <button *ngIf="_popupSize == 'md'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('lg')"><i class="mdi mdi-arrow-expand mdi-18px"></i></button>
                 <button *ngIf="_popupSize == 'lg'" class="btn-toggle-size" title="{{'global_maximize' | translate}}" (click)="togglePopupSize('md')"><i class="mdi mdi-arrow-collapse mdi-18px"></i></button>
-                <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
+                <button class="btn-close" title="{{'global_close' | translate}}" (click)="closeAndRemoveGraphic()"><i class="mdi mdi-window-close mdi-18px"></i></button>
             </div>
         </div>
     </div>
@@ -111,7 +111,7 @@
         <div class="btn-action-group">
             <button *ngIf="_isCreatePopup" class="btn-action-popup text-primary" (click)="submitCreate()" title="{{'global_submit' | translate}}"><i class="mdi mdi-check"></i></button>
             <button *ngIf="!_isCreatePopup" class="btn-action-popup text-success" (click)="saveUpdate()" title="{{'global_submit-changes' | translate}}"><i class="mdi mdi-content-save"></i></button>
-            <button type="button" class="btn-action-popup text-dark" (click)="close()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
+            <button type="button" class="btn-action-popup text-dark" (click)="closeAndRemoveGraphic()" title="{{'global_close' | translate}}"><i class="mdi mdi-cancel"></i></button>
         </div>
     </div>
 </div>
