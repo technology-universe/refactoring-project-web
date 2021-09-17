@@ -10,7 +10,8 @@
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
                 <span *ngIf="isCreatePage">{{'zoning-management-ind-cluster-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span *ngIf="!isCreatePage && isShowDetail == false">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span *ngIf="!isCreatePage && isShowDetail == true">{{'zoning-management-ind-cluster-detail' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -65,17 +66,22 @@
                         <!-- Đính kèm -->
                         <div class="row">
                             <label for="attachedFile"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-attached-file'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3 align-self-center">{{'zoning-management-ind-cluster-attached-file'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="attachedFile"
-                                        formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}">
+                                    <input type="text" class="form-control form-control-lg align-self-center" id="attachedFile"
+                                        formControlName="attachedFile" placeholder="{{'zoning-management-ind-cluster-attached-file' | translate}}">
+                                    <div class="input-group-append d-flex flex-column align-self-center">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2 align-self-center"
+                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
                                             <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2 align-self-center one-half"
+                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2 align-self-center one-half mt-1"
+                                            title="{{'file-download-title' | translate}}" (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -178,20 +184,10 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-priority-industry'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <!-- <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="priIndustry"
-                                        formControlName="priIndustry"
-                                        placeholder="{{'zoning-management-ind-cluster-priority-industry' | translate}}">
-                                    <div class="input-group-append" *ngIf="false">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}" (click)="openPriIndustry()"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div> -->
                                 <div class="dropdownTree_container">
                                     <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
+                                        (click)="hideTree = !hideTree"
                                         placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>
@@ -242,7 +238,7 @@
                                             placeholder="{{'zoning-management-ind-cluster-maximum-area' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="maxArea.value && maxArea.invalid" class="error-status">
@@ -269,7 +265,7 @@
                                             placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="accOfIndCltLandArea.value && accOfIndCltLandArea.invalid"
@@ -293,7 +289,7 @@
                                             placeholder="{{'zoning-management-ind-cluster-maximum-area-after-expansion' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="maxAreaAftExp.value && maxAreaAftExp.invalid" class="error-status">
@@ -421,3 +417,5 @@
         </div>
     </div>
 </div>
+
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

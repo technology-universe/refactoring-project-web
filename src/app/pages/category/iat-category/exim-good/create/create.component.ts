@@ -55,8 +55,6 @@ export class CreateComponent implements OnInit {
             name: new FormControl('', [Validators.required]),
             type: new FormControl('', [Validators.required]),
             unit: new FormControl(''),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -90,14 +88,6 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('type');
     }
 
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
-    }
-
     get parentText() {
         return this.actionFormGroup.get('parentText');
     }
@@ -124,9 +114,7 @@ export class CreateComponent implements OnInit {
                         "code": this.eximGoodDetail.code,
                         "name": this.eximGoodDetail.name,
                         "type": this.eximGoodDetail.type,
-                        "unit": this.eximGoodDetail.unit,
-                        "parentCode": this.eximGoodDetail.parentCode,
-                        "parentId": this.eximGoodDetail.parentId,
+                        "unit": this.eximGoodDetail.unit == null ? "" : this.eximGoodDetail.unit,
                         "parentText": this.eximGoodDetail.parent == null ? "" : (this.eximGoodDetail.parent.code + ": " + this.eximGoodDetail.parent.name),
                     });
                     this.showValue = this.eximGoodDetail.show

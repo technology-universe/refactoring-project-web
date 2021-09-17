@@ -32,7 +32,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     @Output() onClose = new EventEmitter<object>();
     @Input() industrialClusterCode: string;
     @Input() typeIndClt: string;
-
+    @Input() isShowDetail: boolean;
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -61,6 +61,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
     listEconomicNames = [];
+
+    type: string;
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
@@ -124,20 +126,20 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         name: this.listDetail.name,
                         districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
                         wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
-                        address: this.listDetail.address,
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
                         area: this.listDetail.area,
                         totalInvestment: this.listDetail.totalInvestment,
                         siteCpstCost: this.listDetail.siteCpstCost,
                         infIvmCost: this.listDetail.infIvmCost,
-                        managementModel: this.listDetail.managementModel,
+                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
                         curLandUseStt: this.listDetail.curLandUseStt,
                         investmentFunds: this.listDetail.investmentFunds,
                         economicSectors: this.listDetail['economicSectors'].length != 0 ? eco : null,
-                        note: this.listDetail.note,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
                         createdAt: this.listDetail.createdAt,
                         updatedAt: this.listDetail.updatedAt,
                         industrialClustersCode: this.listDetail.industrialClustersCode,
-                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
+                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
                     });
                     eco = ''
                 } else {
@@ -170,7 +172,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
 
         let typeValue = {
-            'code': data.industrialClustersDetailType
+            'code': this.typeIndClt
         }
 
         let shape: any;
@@ -333,29 +335,33 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.disableAll(this.isShowDetail)
+
+        this.type = this.typeIndClt
         this.isHidden = false;
         this.getDistrict();
         // Thông tin quy hoạch
-        this.getIndCluster();
+        // this.getIndCluster();
         // Loại phân bổ
-        this.getIndClusterDetailType();
+        this.getObjTypeByObjClass('IndustrialClustersType', this.typeIndClt);
         // Ngành nghề
         this.loadNodes();
         //
-        if (this.indCltDetId == "" || this.indCltDetId === undefined) {
-            this.actionFormGroup.patchValue({
-                industrialClustersCode: this.industrialClusterCode,
-                industrialClustersDetailType: this.typeIndClt
-            })
-            this.isCreatePage = true
-        }
-        else {
-            this.loadData(this.indCltDetId);
-            this.isCreatePage = false
-        }
+        // if (this.indCltDetId == "" || this.indCltDetId === undefined) {
+        //     this.actionFormGroup.patchValue({
+        //         industrialClustersCode: this.industrialClusterCode,
+        //         industrialClustersDetailType: this.type
+        //     })
+        //     this.isCreatePage = true
+        // }
+        // else {
+        //     this.loadData(this.indCltDetId);
+        //     this.isCreatePage = false
+        // }
     }
 
     close() {
+        this.disableAll(false);
         this.isHidden = true;
         this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
@@ -453,32 +459,27 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
     }
 
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
+    getObjTypeByObjClass(type: string, typeDetail: string){
         try {
-            this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    // LẤY LOAI PHÂN BỔ
-    getIndClusterDetailType() {
-        try {
-            this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
+            this.industrialClustersDetailService.getIndClusterDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
+                    this.type = Object.assign({}, ...this.listTypes).name
+
+
+                    if (this.indCltDetId == "" || this.indCltDetId === undefined) {
+                        this.actionFormGroup.patchValue({
+                            industrialClustersCode: this.industrialClusterCode,
+                            industrialClustersDetailType: this.type
+                        })
+                        this.isCreatePage = true
+                    }
+                    else {
+                        this.loadData(this.indCltDetId);
+                        this.isCreatePage = false
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -597,5 +598,17 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     openChoseLocation() {
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+    }
+
+    disableAll(check: boolean) {
+        let inputs = document.querySelectorAll("input");
+        inputs.forEach(a => {
+            a.disabled = check;
+        })
+
+        let selects = document.querySelectorAll("select");
+        selects.forEach(s => {
+            s.disabled = check;
+        })
     }
 }
