@@ -626,7 +626,6 @@ export class MainComponent implements AfterViewInit {
     let obj = this.dataProcessingForActionObj(data) as any;
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
-
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.mapService.removeDragGraphic();

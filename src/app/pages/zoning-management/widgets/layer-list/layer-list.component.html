@@ -6,13 +6,6 @@
     <div class="card-body">
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div class="group-layers">
-                <div class="title">
-                    <a class="cursor-pointer" (click)="collapseZoningLayer()"> 
-                        <i *ngIf="isCollapseZoningLayer" class="mdi mdi-folder text-warning pr-2"></i>
-                        <i *ngIf="!isCollapseZoningLayer" class="mdi mdi-folder-open text-warning pr-2"></i>
-                        {{'layer-list-zoning_layer' | translate}}
-                    </a>
-                </div>
                 <div class="detail" [hidden]="isCollapseZoningLayer">
                     <div class="p-0">
                         <div class="row">
@@ -40,15 +33,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="group-layers">
-                <div class="title">
-                    <a class="cursor-pointer" (click)="collapseDataLayer()"> 
-                        <i *ngIf="isCollapseDataLayer" class="mdi mdi-folder text-warning pr-2"></i>
-                        <i *ngIf="!isCollapseDataLayer" class="mdi mdi-folder-open text-warning pr-2"></i>
-                        {{'layer-list-data_layer' | translate}}
-                    </a>
                 </div>
             </div>
         </perfect-scrollbar>
