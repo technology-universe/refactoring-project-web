@@ -144,6 +144,17 @@ export class PopupEditorComponent implements OnInit {
   checkType(value){
     return typeof value;
   }
+
+  isValidCoordinates(value: string){
+    if (isNaN(+value)) return false;
+    else return true;
+  }
+
+  checkDisabledSaveUpdateBtn(lon: string, lat: string){
+    if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
+      return false;
+    } else return true;
+  }
   
   originalOrder(){
     return 0;

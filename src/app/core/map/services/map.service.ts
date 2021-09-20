@@ -269,7 +269,6 @@ export class MapService {
       watchUtils.when(view, "stationary", function() {        
         const currentScale = view.get('scale');        
         if (currentScale !== this.beginScale) {          
-          console.log("zoom done");   
           callback()       
         }      
       });
