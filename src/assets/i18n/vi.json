@@ -157,7 +157,9 @@
     "sidebar-menu-business_report_provide_infor": "Cung cấp thông tin",
     "sidebar-menu-business_report_data_synthesis": "Tổng hợp số liệu",
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
-
+    "sidebar-menu-zoning-management": "Quản lý quy hoạch",
+    "sidebar-menu-zoning-management-stage": "Danh mục giai đoạn",
+    
     "user-title": "Quản trị người dùng",
     "user-firstname": "Họ",
     "user-lastname": "Tên",
@@ -782,7 +784,7 @@
 
     "category-nationality_category_title": "Quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
-    "category-nationality-code2" : "Mã quốc giá, quốc tịch",
+    "category-nationality-code2" : "Mã quốc gia, quốc tịch",
     "category-nationality-code3" : "Mã 3 ký tự",
     "category-nationality-name" : "Tên quốc gia, quốc tịch",
     "category-nationality-create-success": "Tạo mới quốc gia, quốc tịch thành công",
@@ -1136,9 +1138,9 @@
     "sync-config-task-description": "Mô tả",
     "sync-config-task-description-detail": "Mô tả tác vụ",
     "sync-config-task-exec-date": "Ngày thực hiện lần đầu",
-    "sync-config-task-exec-time": "Thời gian thực hiện lần đầu",
+    "sync-config-task-exec-time": "Thời gian thực hiện",
     "sync-config-task-repeat-type": "Lặp lại",
-    "sync-config-task-started-at": "Thời gian thực thi",
+    "sync-config-task-started-at": "Thời gian thực thi lần đầu",
     "sync-config-task-done-at": "Thời gian hoàn thành",
     "sync-config-task-exec-next-at": "Thời gian thực thi lần tiếp theo",
     "sync-config-task-status": "Trạng thái",
@@ -1176,7 +1178,7 @@
     "indicator-plan-confirmdelete_title": "Chắc chắn xóa kế hoạch?",
     "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
-    "indicator-plan_buttonViewReport": "Xem báo cáo",
+    "indicator-plan_buttonViewReport": "Báo cáo theo mẫu",
     "indicator-plan_buttonViewData": "Xem dữ liệu",
 
     "indicator-target": "Chỉ tiêu",
@@ -1186,11 +1188,12 @@
     "indicator-target-name_require": "Tên chỉ tiêu là bắt buộc",
     "indicator-target-description": "Mô tả",
     "indicator-target-targetValue": "Trị giá",
-    "indicator-target-targetValueUnitId": "Đơn vị tính của trị giá",
+    "indicator-target-targetValueUnit": "Đơn vị tính của trị giá",
     "indicator-target-forecast": "Dự báo",
-    "indicator-target-forecastUnitId": "Đơn vị tính của dự báo",
+    "indicator-target-forecastUnit": "Đơn vị tính của dự báo",
     "indicator-target-amount": "Số lượng",
     "indicator-target-amountUnitId": "Đơn vị tính số lượng",
+    "indicator-target-unit_short": "ĐVT",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
     "indicator-target-parent_label": "Nhóm cha",
     "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",
@@ -1241,7 +1244,7 @@
     "zoning-management-ind-cluster-number-of-new-industrial-clusters": "Số cụm CN mới",
     "zoning-management-ind-cluster-accumulation-of-industrial-clusters": "Số CCN lũy kế",
     "zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area": "Diện tích đất CCN lũy kế",
-    "zoning-management-ind-cluster-fill-rate": "Tỷ lệ lấp đầy",
+    "zoning-management-ind-cluster-fill-rate": "Tỉ lệ lấp đầy",
     "zoning-management-ind-cluster-priority-industry": "Ngành nghề ưu tiên",
     "zoning-management-ind-cluster-maximum-area": "Diện tích tối đa",
     "zoning-management-ind-cluster-maximum-area-after-expansion": "Diện tích tối đa sau mở rộng",
@@ -1262,6 +1265,7 @@
     "zoning-management-ind-cluster-delete-success": "Xóa thông tin quy hoạch cụm công nghiệp thành công",
     "zoning-management-ind-cluster-create": "Tạo mới thông tin quy hoạch cụm công nghiệp",
     "zoning-management-ind-cluster-update": "Cập nhật thông tin quy hoạch cụm công nghiệp",
+    "zoning-management-ind-cluster-detail": "Thông tin chi tiết quy hoạch cụm công nghiệp",
     "zoning-management-ind-cluster-stage-select": "--- Chọn giai đoạn ---",
 
     "zoning-management-ind-cluster-numOfNewIndClt-invalid": "Số cụm công nghiệp không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
@@ -1277,7 +1281,7 @@
     "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
-    "zoning-management-selectbox_stage": "Tất cả giai đoạn quy hoạch",
+    "zoning-management-selectbox_stage": "Tất cả",
 	"zoning-management-industrial-cluster": "Thông tin quy hoạch cụm công nghiệp",
 	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
 	
@@ -1309,16 +1313,30 @@
     "zoning-management-ind-clt-det-cur-land-use-stt-invalid": "Hiện trạng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-clt-investmentFunds-invalid": "Nguồn vốn đầu tư không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-clt-infIvmCost-invalid": "Phí đầu tư hạ tầng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
-    "zoning-management-ind-clt-det-create": "Tạo mới phân bổ quy hoạch Cụm công nghiệp",
-    "zoning-management-ind-clt-det-update": "Cập nhật phân bổ quy hoạch Cụm công nghiệp",
+    
+    "zoning-management-ind-clt-det-create-new": "Tạo mới phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-create-expand": "Tạo mới phân bổ Cụm công nghiệp mở rộng",
+    "zoning-management-ind-clt-det-create-upgrade": "Tạo mới phân bổ Cụm công nghiệp chỉnh trang",
+    "zoning-management-ind-clt-det-update-new": "Cập nhật phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-update-expand": "Cập nhật phân bổ Cụm công nghiệp mở rộng",
+    "zoning-management-ind-clt-det-update-upgrade": "Cập nhật phân bổ Cụm công nghiệp chỉnh trang",
+    "zoning-management-ind-clt-det-detail-new": "Chi tiết phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-detail-expand": "Chi tiết phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-detail-upgrade": "Chi tiết phân bổ Cụm công nghiệp mới",
+
+
     "zoning-management-ind-clt-det-industrial-clusters-code-required": "Vui lòng nhập mã thông tin quy hoạch Cụm công nghiệp",
     "zoning-management-ind-clt-det-industrial-clusters-type-required": "Vui lòng loại phân bổ Cụm công nghiệp",
     "zoning-management-ind-clt-det-name-required": "Vui lòng nhập tên Cụm công nghiệp",
     "zoning-management-ind-clt-det-code-required": "Vui lòng nhập mã Cụm công nghiệp",
     "upload-file-title": "Tải lên tệp đính kèm",
-    "zoning-management-ind-clt-det": "Phân bổ quy hoạch Cụm công nghiệp",
     "zoning-management-ind-clt-det-confirmdelete_title": "Chắc chắn xóa thông tin phân bổ quy hoạch cụm công nghiệp?",
     "zoning-management-ind-clt-det-confirmdelete_subtitle": "Sau khi xóa thành công, thông tin phân bổ quy hoạch cụm công nghiệp sẽ xóa vĩnh viễn và không thể khôi phục.",
+    
+    "zoning-management-ind-clt-det-new": "Phân bổ Cụm công nghiệp mới",
+    "zoning-management-ind-clt-det-upgrade": "Phân bổ Cụm công nghiệp chỉnh trang",
+    "zoning-management-ind-clt-det-expand": "Phân bổ Cụm công nghiệp mở rộng",
+    "zoning-management-ind-clt-det-create-invalid": "Không thể tạo mới. Danh sách phân bổ không được vượt quá số lượng được phân bổ",
 
     "sync-config-log-objClass": "Lớp đối tượng",
     "sync-config-log-action": "Thao tác",
@@ -1484,7 +1502,7 @@
     "zoning-management-ind-park-number-of-new-industrial-park": "Số KCN mới",
     "zoning-management-ind-park-accumulation-of-industrial-park": "Số KCN lũy kế",
     "zoning-management-ind-park-accumulation-of-industrial-park-land-area": "Diện tích đất KCN lũy kế",
-    "zoning-management-ind-park-fill-rate": "Tỷ lệ lấp đầy",
+    "zoning-management-ind-park-fill-rate": "Tỉ lệ lấp đầy",
     "zoning-management-ind-park-priority-industry": "Ngành nghề ưu tiên",
     "zoning-management-ind-park-maximum-area": "Diện tích tối đa",
     "zoning-management-ind-park-maximum-area-after-expansion": "Diện tích tối đa sau mở rộng",
@@ -1683,6 +1701,15 @@
     "zoning-management-petrol-create": "Tạo mới thông tin quy hoạch kinh doanh xăng dầu",
     "zoning-management-petrol-update": "Cập nhật thông tin quy hoạch kinh doanh xăng dầu",
 
-    "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu"
+    "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu",
+    "file-upload-title": "Đính kèm tệp tin",
+    "file-upload-choose-file": "Chọn tệp tải lên",
+    "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 10MB",
+    "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
+    "file-download-title": "Tải xuống tệp đính kèm",
+    "file-download-success": "Tải xuống tệp đính kèm thành công",
+    "file-download-invalid": "Không tìm thấy đường dẫn đính kèm",
+    "popup-data-title_zoning": "Thông tin Quy hoạch"
 
 }
+

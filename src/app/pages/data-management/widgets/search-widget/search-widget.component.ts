@@ -15,6 +15,7 @@ import { LayerEditorModel } from "@shared/models/layerlist.model";
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
 
 @Component({
   selector: 'search-widget',
@@ -31,6 +32,7 @@ export class SearchWidgetComponent implements OnInit {
    @Output() onSpatialSearch = new EventEmitter<object>();//onSpatialSearch
    @ViewChild('tabset') tabset;
    @ViewChild(SelectboxWSearchComponent) _selectbox;
+   @ViewChild(SearchboxComponent) _searchbox;
 
    //permission
   _isAdmin: boolean = false;
@@ -184,9 +186,7 @@ export class SearchWidgetComponent implements OnInit {
   changePage($event){
     this.page = $event as number;
     if (this.isSearchAttributes) {
-      this.submitSearchAttributes();
-    } else {
-      //call func search spatial
+      this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
     }
   }
 
@@ -202,6 +202,7 @@ export class SearchWidgetComponent implements OnInit {
 
   clearAttributesSearch(){
     this.searchKey = "";
+    this._searchbox.refresh();
     this.searchKeyForDownload = "";
     this.showingResults = [];
     this.allResults = [];
@@ -215,10 +216,15 @@ export class SearchWidgetComponent implements OnInit {
 
   submitSearchAttributes(){
     this.page = 1;
+    this.searchAttributesAll();
+    this.searchKeyForDownload = this.searchKey;
+    this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
+  }
+
+  loadSearchData(code: string, subCode: string, page: number, sort: string, sortBy: string, searchKey: string){
     try {
       this.isSearching = true;
-      this.searchKeyForDownload = this.searchKey;
-      this.searchService.searchListPaging(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey).subscribe(rs => {
+      this.searchService.searchListPaging(code, subCode, page, sort, sortBy, searchKey).subscribe(rs => {
         this.isSearching = false;
         let result = rs as ApiReturnModel;
         this.showingResults = [];
@@ -229,7 +235,6 @@ export class SearchWidgetComponent implements OnInit {
               this.showingResults.push(obj);
             }
           }
-          this.searchAttributesAll();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

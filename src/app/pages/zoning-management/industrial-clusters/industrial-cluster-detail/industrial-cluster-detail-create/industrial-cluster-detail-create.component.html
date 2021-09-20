@@ -6,8 +6,15 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-clt-det-update' | translate}}</span>
-                <span *ngIf="isCreatePage">{{'zoning-management-ind-clt-det-create' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-expand' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-expand' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-create-new' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-create-upgrade' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-create-expand' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -127,7 +134,7 @@
                                             placeholder="{{'zoning-management-ind-clt-det-area' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="area.value && area.invalid" class="col-lg-9 col-md-9 error-status">
@@ -237,7 +244,7 @@
                                             placeholder="{{'zoning-management-ind-clt-det-cur-land-use-stt' | translate}}">
                                     </div>
                                     <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(km<sup>2</sup>)</span>
+                                        <span>(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="curLandUseStt.value && curLandUseStt.invalid" class="error-status">
@@ -278,7 +285,7 @@
                                 <div class="dropdownTree_container">
                                     <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
+                                        (click)="hideTree = !hideTree"
                                         placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>
@@ -370,13 +377,15 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-type'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="industrialClustersDetailType"
+                                <!-- <select formControlName="industrialClustersDetailType"
                                     class="form-control custom-select edit-form" name="industrialClustersDetailType"
                                     disabled>
                                     <option *ngFor="let type of listTypes" [value]="type.code">
                                         {{type.name}}
                                     </option>
-                                </select>
+                                </select> -->
+                                <input type="text" class="form-control form-control-lg" id="industrialClustersDetailType" 
+                                            formControlName="industrialClustersDetailType" readonly>
                                 <div *ngIf="actionFormGroupControl.industrialClustersDetailType.invalid && (actionFormGroupControl.industrialClustersDetailType.dirty || actionFormGroupControl.industrialClustersDetailType.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.industrialClustersDetailType.errors.required">

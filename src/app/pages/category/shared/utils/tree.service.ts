@@ -106,4 +106,19 @@ export class TreeService {
 
   }
 
+  findChildrenNode(topNode: TreeNode, selectedNode: TreeNode, list: any) {
+    if (topNode.children != null) {
+        for (let i = 0; i < topNode.children.length; i++) {
+            if (topNode.children[i].data.id == selectedNode.data.id) {
+                return;
+            }
+            else {
+                this.findChildrenNode(topNode.children[i], selectedNode, list);
+                list.push(topNode.children[i])
+            }
+        }
+    }
+    else return;
+}
+
 }

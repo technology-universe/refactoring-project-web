@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChildren, ElementRef, QueryList } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -18,6 +18,7 @@ import { ValueTargetListTargetModel } from '../../../shared/models/value-target-
   styleUrls: ['./report1-full.component.scss']
 })
 export class Report1FullComponent implements OnInit {
+  @ViewChildren('report') reportElement: QueryList<ElementRef>;
 
   planId: string;
   planDetail: PlanModel;
@@ -157,4 +158,50 @@ export class Report1FullComponent implements OnInit {
     this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
   }
 
+  printReport() {
+    var printWindow = window.open('', 'PRINT', 'height=400,width=600');
+    printWindow.document.write('<html><head><title>' + document.title + '</title>');
+
+    printWindow.document.write(`<style>table, h2, h3, h4 {
+          font-family: 'Times New Roman', Times, serif !important;
+      }
+      
+      .MainTable td{
+          border: 1px solid black;
+          padding: 10px !important;
+      }
+      
+      .MainTable_Header td{
+          text-align: center;
+          font-weight: bold;
+      }
+      
+      .MainTable_SubHeader td{
+          text-align: center;
+      }
+      
+      .MainTable_Row td{
+          text-align: center;
+      }
+      
+      .MainTable_Row td:nth-child(2){
+          text-align: left;
+      }
+      
+      .MainTable_RowName {
+          min-width: 150px;
+      }</style>`);
+
+    printWindow.document.write('<style>table { border-collapse: collapse; }</style>');
+
+    printWindow.document.write('</head><body >');
+    printWindow.document.write(this.reportElement.toArray()[0].nativeElement.innerHTML);
+    printWindow.document.write('</body></html>');
+
+    printWindow.document.close(); // necessary for IE >= 10
+    printWindow.focus(); // necessary for IE >= 10*/
+
+    printWindow.print();
+    printWindow.close();
+  }
 }

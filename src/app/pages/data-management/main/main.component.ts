@@ -18,6 +18,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserPermisisonModel} from '@shared/models/user-permission.model';
+import Graphic from '@arcgis/core/Graphic';
 
 @Component({
   selector: 'app-main',
@@ -53,6 +54,7 @@ export class MainComponent implements AfterViewInit {
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
+  isUpdatingFeature: boolean = false;
 
   listLayers: LayerListModel[] = [];
   listFeatureLayers: ListFeatureLayersModal[] = [];
@@ -106,7 +108,11 @@ export class MainComponent implements AfterViewInit {
       } else {
         this._popup.close();
       }
-    }.bind(this))
+    }.bind(this));
+
+    this.mapService.listenZoomEnd(this._view, () => {
+      if(!this.isUpdatingFeature) this.mapService.removeDragGraphic();
+    })
   }
 
   ngOnDestroy(): void {
@@ -220,12 +226,24 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  returnFeatureLayerByObjClass(code: string, subCode: string){
+    for (let item of this.listVisibleLayers){
+      if (subCode) {
+        if (item.code === code && item.subCode === subCode) return item.layer;
+      } 
+      else {
+        if (item.code === code) return item.layer
+      }
+    }
+  }
+
   returnMapServerId(layerUrl: string): number{
     let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
     return parseInt(idStr)
   }
 
   setVisibleImageLayer(id:number, visible: boolean){
+    this.mapService.removeDragGraphic();
     const sublayer = this.mapImageLayers.findSublayerById(id);
     sublayer.visible = visible;
   }
@@ -386,6 +404,7 @@ export class MainComponent implements AfterViewInit {
   zoomToFeature($event){
     if ($event.shape) {
       let shape = $event.shape.value as ShapeModel;
+      this.getClickData({Id: $event.id.value})
       if (shape.type === "Point"){
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
@@ -488,6 +507,11 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
     let data = $event.data;
     this._popupEditor.open(this.selectedLayerToUpdate, data);
+    this.isUpdatingFeature = true;
+  }
+
+  onClosePopupUpdate(){
+    this.isUpdatingFeature = false;
   }
 
   onSubmitPopupCreate($event){
@@ -537,26 +561,35 @@ export class MainComponent implements AfterViewInit {
     let obj = this.dataProcessingForActionObj(data) as any;
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
-        
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.mapService.removeDragGraphic();
+          // this.mapService.removeDragGraphic();
+          this.isUpdatingFeature = false;
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
           if (obj.shape){
-            // this.mapImageLayers.refresh();
-            this._view.center.x = this._view.center.x + 1000;
-            this._view.goTo(this._view.center);
-            // this.mapService.promiseZoomToPoint(obj.shape, this._view.zoom, (e) => {
-             
-            // });  
-            // setTimeout(() => {
-            //   this._view.zoom = this._view.zoom + 1
-            // }, 2000)
+            // let fLayer = this.returnFeatureLayerByObjClass(layerCode, layerSubCode);
+            // let query = fLayer.createQuery();          
+            // query.where = "Id = '" + featureId + "'";
+            // fLayer.queryFeatures(query).then(function(response){      
+            //   console.log(response.features[0].attributes)
+            //   const objId = response.features[0].attributes.OBJECTID
+            //   var feature = new Graphic({  
+            //     geometry: this.mapService.returnPointGeometryByShape(obj.shape),  
+            //     attributes: {
+            //       Id: featureId,
+            //       OBJECTID: objId
+            //     }
+            //   });
+            //   fLayer.applyEdits({updateFeatures: [feature]});
+            //   fLayer.refresh()
+            // }.bind(this));
+            this.mapImageLayers.refresh();
             this.getClickData({Id: featureId});
           } else {
             this.mapImageLayers.refresh();
             this.getClickData({Id: featureId})
+            this._popupEditor.closeAndRemoveGraphic();
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

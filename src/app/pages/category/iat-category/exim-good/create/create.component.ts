@@ -31,6 +31,8 @@ export class CreateComponent implements OnInit {
     isShow: boolean;
     showValue: string;
 
+    parentId: string
+    parentCode: string
     constructor(public service: ExImGoodService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -55,8 +57,6 @@ export class CreateComponent implements OnInit {
             name: new FormControl('', [Validators.required]),
             type: new FormControl('', [Validators.required]),
             unit: new FormControl(''),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
         });
         this.checkUrl();
@@ -90,14 +90,6 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('type');
     }
 
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
-    }
-
     get parentText() {
         return this.actionFormGroup.get('parentText');
     }
@@ -124,9 +116,7 @@ export class CreateComponent implements OnInit {
                         "code": this.eximGoodDetail.code,
                         "name": this.eximGoodDetail.name,
                         "type": this.eximGoodDetail.type,
-                        "unit": this.eximGoodDetail.unit,
-                        "parentCode": this.eximGoodDetail.parentCode,
-                        "parentId": this.eximGoodDetail.parentId,
+                        "unit": this.eximGoodDetail.unit == null ? "" : this.eximGoodDetail.unit,
                         "parentText": this.eximGoodDetail.parent == null ? "" : (this.eximGoodDetail.parent.code + ": " + this.eximGoodDetail.parent.name),
                     });
                     this.showValue = this.eximGoodDetail.show
@@ -155,8 +145,8 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ExImGoodModel;
 
-        data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentCode = data.parentCode == '' ? null : this.parentCode;
+        data.parentId = data.parentId == '' ? null : this.parentId;
         data.show = this.showValue
 
         if (data.id.toString() === '') {
@@ -285,6 +275,8 @@ export class CreateComponent implements OnInit {
             "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
+        this.parentCode = event.node.data.code
         this.hideTree = true;
     }
 
@@ -298,6 +290,8 @@ export class CreateComponent implements OnInit {
             "parentId": "",
             "parentText": ""
         });
+        this.parentCode = ''
+        this.parentId = ''
         this.hideTree = true;
         this.selectedNode = null;
     }

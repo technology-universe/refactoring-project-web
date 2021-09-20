@@ -18,6 +18,7 @@ import { SelecboxMultiChoiceComponent } from './popup-editor/selecbox-multi-choi
 import { RoleInfoModalComponent } from './role-info-modal/role-info-modal.component';
 import { ConfirmSyncModalComponent } from './confirm-sync-modal/confirm-sync-modal.component';
 import { SpinnerComponent } from '@app/shared/spinner/spinner.component';
+import { FileUploadComponent } from './file-upload/file-upload.component';
 import { RequiredNotifyComponent } from './required-notify/required-notify.component';
 
 @NgModule({
@@ -38,6 +39,7 @@ import { RequiredNotifyComponent } from './required-notify/required-notify.compo
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
     SpinnerComponent,
+    FileUploadComponent,
     RequiredNotifyComponent
   ],
   imports: [
@@ -58,6 +60,7 @@ import { RequiredNotifyComponent } from './required-notify/required-notify.compo
     RoleInfoModalComponent,
     ConfirmSyncModalComponent,
     SpinnerComponent,
+    FileUploadComponent,
     RequiredNotifyComponent
   ]
 })

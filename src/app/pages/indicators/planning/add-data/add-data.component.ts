@@ -50,7 +50,7 @@ export class AddDataComponent implements OnInit {
 
     isLoading: boolean;
     scrollHeight: string;
-
+    
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private unitService: UnitService
@@ -165,7 +165,7 @@ export class AddDataComponent implements OnInit {
                 } else if(this.planDetail.report == "2") {
                     this.scrollHeight = (window.innerHeight - 440).toString() + "px";
                 } else {
-                    this.scrollHeight = (window.innerHeight - 450).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 390).toString() + "px";
                 }
             } else {
                 this.toast.error(result.message);

@@ -36,7 +36,7 @@
                                     <thead class="table-light">
                                         <tr class="p-1">
                                             <th *ngFor="let field of selectedLayerFields" class="p-1 center-title">
-                                                <p title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
+                                                <p *ngIf="field.code != 'Id'" title="{{field.name}}" class="search-table-title auto-break">{{field.name}}</p>
                                             </th>
                                         </tr>
                                     </thead>
@@ -44,8 +44,8 @@
                                         <tr *ngFor="let rs of showingResults" class="cursor-pointer" (click)="rowClick(rs)">
                                             <td *ngFor="let item of rs | keyvalue: originalOrder" style="text-align: center;">
                                                 <p class="search-table-content" *ngIf="item.key === 'shape' && item.value.value">  {{item.value.value.type | translate}}</p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
-                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
+                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' && item.value.value === 'global_no-infor'"> <i class="not-found-content">{{item.value.value | translate}}</i></p>
+                                                <p class="search-table-content" *ngIf="item.key !== 'shape' && item.key !== 'id' &&item.value.value !== 'global_no-infor'"> {{item.value.value | translate}}</p>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -128,10 +128,9 @@
                         </perfect-scrollbar>
                         <div *ngIf="allSpatialQueryResults.length > 0">
                             <ngb-pagination 
-                                [(page)]="page" [pageSize]="pageSize" [collectionSize]="showingResults.length"
-                                [boundaryLinks]="false" aria-label=""
-                                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="3" [rotate]="true"
-                                [ellipses]="false">
+                                [pageSize]="pageSize" [collectionSize]="showingResults.length" [ellipses]="false" [boundaryLinks]="false" [maxSize]="3" [rotate]="true"
+                                aria-label="" class="pt-1 pagination-rounded d-flex justify-content-end"
+                                [(page)]="page">
                             </ngb-pagination>
                         </div>
                     </ng-template>

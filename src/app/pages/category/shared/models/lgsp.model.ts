@@ -2,6 +2,7 @@ export class LgspAdmstrProcedSectorModel {
     LinhVucID: string;
     MaLinhVuc : string;
     TenLinhVuc : string;
+    PhanLoai: string
 }
 
 export class LgspAdmstrProcedModel {
@@ -9,46 +10,55 @@ export class LgspAdmstrProcedModel {
   TenThuTuc : string;
   LinhVucID : string;
   SoNgayGiaiQuyet: string
+  PhanLoai: string;
 }
 
 export class LgspEthnic {
   MADANTOC: string
   TENGOI: string
+  PHANLOAI: string
 }
 
 export class LgspGender {
   GIOITINH: string
   TENGIOITINH: string
+  PHANLOAI: string
 }
 
 export class LgspReligion {
   TONGIAO: string
   TENTONGIAO: string
+  PHANLOAI: string
 }
 
 export class LgspProvince {
   MATINHTHANH: string
   TENTINHTHANH: string
+  PHANLOAI: string
 }
 
 export class LgspDistrict {
   MAQUANHUYEN: string
   TENQUANHUYEN: string
   MATINHTHANH: string
+  PHANLOAI: string
 }
 
 export class LgspWard {
   MAPHUONGXA: string
   TENPHUONGXA: string
   MAQUANHUYEN: string
+  PHANLOAI: string
 }
 
 export class LgspNationality {
   MAQUOCGIA: string
   TEN: string
+  PHANLOAI: string
 }
 
 export class LgspFileStatus {
   TRANGTHAIHOSO: string
   TENTRANGTHAI: string
+  PHANLOAI: string
 }
