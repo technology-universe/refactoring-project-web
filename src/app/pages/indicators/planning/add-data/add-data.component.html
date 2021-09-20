@@ -21,9 +21,8 @@
                     <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
                 </div>
-                <div class="pr-5 pl-5">
-                    <form class="form" [formGroup]='actionFormGroup'>
-
+                <form class="form" [formGroup]='actionFormGroup'>
+                    <div class="pr-5 pl-5">
                         <input type="hidden" formControlName="id">
 
                         <div class="row">
@@ -46,8 +45,8 @@
                                 </select>
                             </div>
                         </div>
-                        
-
+                    </div>
+                    <div class="pr-5 pl-5" style="padding-right: 0px !important;">
                         <p-treeTable *ngIf="planDetail && planDetail.report == '1'" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
@@ -211,15 +210,15 @@
                                 </tr>
                             </ng-template>
                         </p-treeTable>
-
-                    </form>
-                    <div class="row mb-3">
-                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-                        <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-primary p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> Lưu</button>
-                            <button class="btn btn-primary p-2" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
-                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
-                        </div>
+                    </div>
+                </form>
+                
+                <div class="row mb-3">
+                    <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                    <div class="col-lg-8 col-md-7">
+                        <button class="btn btn-primary p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> Lưu</button>
+                        <button class="btn btn-primary p-2" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                     </div>
                 </div>
             </div>
