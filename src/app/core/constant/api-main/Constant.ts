@@ -457,6 +457,14 @@ export const Constant = {
     ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
     ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
     
+    // ITP PARK DETAIL
+    ITP_IND_PARK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_PARK_DET_SEARCH: "ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_IND_PARK_DET_DETAIL: 'ITPIndustrialParkDetail/{id}',
+    ITP_IND_PARK_DET_CREATE: "ITPIndustrialParkDetail",
+    ITP_IND_PARK_DET_UPDATE: "ITPIndustrialParkDetail/{id}",
+    ITP_IND_PARK_DET_DELETE: "ITPIndustrialParkDetail/{id}",
+
     //
     OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     OBJ_TYPE_OBJ_CLASS: 'ObjType/byObjClass/{objClass}',
@@ -465,6 +473,11 @@ export const Constant = {
     HIDE_CATEGORY_LIST: 'HideCategory?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     HIDE_CATEGORY_CREATE: 'HideCategory',
     HIDE_CATEGORY_UPDATE: 'HideCategory/{id}',
-    HIDE_CATEGORY_DELETE: 'HideCategory/{id}?objClass={objClass}'
-    
+    HIDE_CATEGORY_DELETE: 'HideCategory/{id}?objClass={objClass}',
+
+    CAREER_LIST: 'Career?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    CAREER_CREATE: 'Career',
+    CAREER_UPDATE: 'Career/{id}',
+    CAREER_DELETE: 'Career/{id}',
+    CAREER_GET_BY_ID: 'Career/{id}',
 }

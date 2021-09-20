@@ -1,7 +1,7 @@
 <div class="card stretch-card industrial-clusters" [hidden]="isHidden">
-    <industrial-clusters-create [indCltCode]="indCltCode" [passStageCode]="passStageCode"
+    <industrial-clusters-create [indCltId]="indCltId" [passStageCode]="passStageCode"
                         [modeView]="modeView" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></industrial-clusters-create>
-
+    <app-detail-ind-cluster (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()"></app-detail-ind-cluster>
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -69,7 +69,7 @@
                                         <td class="text-center">
                                             <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
-                                                    (click)="openCreateComponent('view', item.id)">
+                                                    (click)="openDetailComponent(item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
