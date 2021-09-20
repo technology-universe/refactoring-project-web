@@ -71,7 +71,7 @@ export class TargetCreateModalComponent implements OnInit {
       valueTarget: new FormControl(''),
       valueForecast: new FormControl(''),
       
-      amountUnitId: new FormControl('', [Validators.required]),
+      amountUnitId: new FormControl(''),
       amountTarget: new FormControl(''),
       amountForecast: new FormControl(''),
 
@@ -147,11 +147,11 @@ export class TargetCreateModalComponent implements OnInit {
           "valueTarget": this.targetDetail.valueTarget,
           "valueForecast": this.targetDetail.valueForecast,
 
-          "amountUnitId": this.targetDetail.amountUnitId,
+          "amountUnitId": this.targetDetail.amountUnitId ? this.targetDetail.amountUnitId : null,
           "amountTarget": this.targetDetail.amountTarget,
           "amountForecast": this.targetDetail.amountForecast,
           
-          "parentId": this.targetDetail.parentId,
+          "parentId": this.targetDetail.parentId ? this.targetDetail.parentId : null,
           "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
           "planId": this.targetDetail.planId
         });
@@ -250,6 +250,8 @@ export class TargetCreateModalComponent implements OnInit {
         id: jsonNode.id,
         name: jsonNode.name,
         description: '',
+        valueUnitId: jsonNode.valueUnitId,
+        amountUnitId: jsonNode.amountUnitId
       }
     }
     return newNode;
@@ -289,6 +291,23 @@ export class TargetCreateModalComponent implements OnInit {
       "parentId": event.node.data.id,
       "parentText": event.node.data.name
     });
+    
+    if(event.node.data.valueUnitId) {
+      this.actionFormGroup.patchValue({
+        "valueUnitId": event.node.data.valueUnitId,
+      });
+
+      this.onValueUnitChange(event.node.data.valueUnitId);
+    }
+
+    if(event.node.data.amountUnitId) {
+      this.actionFormGroup.patchValue({
+        "amountUnitId": event.node.data.amountUnitId,
+      });
+
+      this.onAmountUnitChange(event.node.data.amountUnitId);
+    }
+
     this.hideTree = true;
     this.selectedNode = null;
   }

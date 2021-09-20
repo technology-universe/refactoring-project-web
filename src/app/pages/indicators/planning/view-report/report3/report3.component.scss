@@ -1,17 +1,12 @@
-.MainTable td{
-    border: 1px solid black;
+.MainTable_RowHeader {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    border-bottom: 1px solid #e9ecef !important;
+    width: 10% !important;
 }
 
-.MainTable_Header td{
-    text-align: center;
-    font-weight: bold;
-}
-
-.MainTable_SubHeader td{
-    text-align: center;
-}
-
-.MainTable_RowName {
-    padding: 10px;
-    min-width: 150px;
+.MainTable_RowData {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    width: 10% !important;
 }

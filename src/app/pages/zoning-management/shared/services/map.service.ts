@@ -40,6 +40,7 @@ export class MapService {
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
   highlightLayer?: Graphic;
+  listHighlightLayer: Graphic [] = [];
   _sketchViewModel?: SketchViewModel;
   _graphicLayerSketchView?: GraphicsLayer;
   _searchSpatialGraphic?: Graphic[] = [];
@@ -245,10 +246,17 @@ export class MapService {
       attributes: attributes
     });
     this.mapView.graphics.add(this.highlightLayer);
+    this.listHighlightLayer.push(this.highlightLayer);
   }
 
   public removeHighlightFeature() {
     if (this.highlightLayer) this.mapView.graphics.remove(this.highlightLayer);
+  }
+
+  public removeAllHighlightFeature() {
+    for (let highlight of this.listHighlightLayer) {
+      this.mapView.graphics.remove(highlight);
+    }
   }
 
   public initBasemapImage() {
@@ -286,7 +294,7 @@ export class MapService {
   public initFeatureLayer(url, expression?) {
     var featureLayer = new FeatureLayer({
       url: url,
-      outFields: MapDefaultConfig.arcgisServerSettings.fields,
+      outFields: MapDefaultConfig.arcgisServerSettings.fields
     });
     if (expression) {
       featureLayer.definitionExpression = expression;
@@ -740,12 +748,10 @@ export class MapService {
       }
     });
     this._sketchViewModel.layer.add(this.highlightLayer);
-
     //this.removeHighlightFeature();
     if (this._sketchViewModel) {
       this._sketchViewModel.update([this.highlightLayer], { tool: "reshape" });
     }
-
     /* this._sketchViewModel.on("update", (event) => {
       // on complete
       if (event.state === "complete") {
@@ -753,8 +759,13 @@ export class MapService {
       }
 
     }); */
+  }
 
-
+  removeSketchToMap() {
+    if (this.highlightLayer) {
+      this._sketchViewModel.layer.remove(this.highlightLayer);
+    }
+    
   }
 
   //#endregion

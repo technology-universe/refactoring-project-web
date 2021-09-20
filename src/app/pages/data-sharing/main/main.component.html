@@ -28,10 +28,14 @@
                                         [ngClass]="{ 'active-row' : checkActiveLayerlist(layer)}" 
                                         style="cursor: pointer;" 
                                         (click)="ll_onSelect(layer)">
-                                        
-                                        <td style="height: 45px;">
-                                            <img src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt=""> 
-                                            {{layer.name}}
+                                        <td class="row">
+                                            <div class="col-2">
+                                                <img src="{{layer.iconUrl}}" class="img-fluid layerlist-img" alt="">
+                                            </div>
+                                            <div class="col-10">
+                                                <p class="title">{{layer.name}}</p>
+                                                <p class="sub-title">{{layer.code}}</p>
+                                            </div>
                                         </td>                                     
                                     </tr>
                                 </tbody> 

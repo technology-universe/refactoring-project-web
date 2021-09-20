@@ -1178,7 +1178,7 @@
     "indicator-plan-confirmdelete_title": "Chắc chắn xóa kế hoạch?",
     "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
-    "indicator-plan_buttonViewReport": "Xem báo cáo",
+    "indicator-plan_buttonViewReport": "Báo cáo theo mẫu",
     "indicator-plan_buttonViewData": "Xem dữ liệu",
 
     "indicator-target": "Chỉ tiêu",
@@ -1188,11 +1188,12 @@
     "indicator-target-name_require": "Tên chỉ tiêu là bắt buộc",
     "indicator-target-description": "Mô tả",
     "indicator-target-targetValue": "Trị giá",
-    "indicator-target-targetValueUnitId": "Đơn vị tính của trị giá",
+    "indicator-target-targetValueUnit": "Đơn vị tính của trị giá",
     "indicator-target-forecast": "Dự báo",
-    "indicator-target-forecastUnitId": "Đơn vị tính của dự báo",
+    "indicator-target-forecastUnit": "Đơn vị tính của dự báo",
     "indicator-target-amount": "Số lượng",
     "indicator-target-amountUnitId": "Đơn vị tính số lượng",
+    "indicator-target-unit_short": "ĐVT",
     "indicator-target-parent": "Nhóm chỉ tiêu cha",
     "indicator-target-parent_label": "Nhóm cha",
     "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",
@@ -1281,8 +1282,8 @@
     "zoning-management-ind-cluster-infIvmCostOutSide-invalid": "Chi phí đầu tư hạ tầng ngoài CCN không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-cluster-UpgIndCltCost-invalid": "Chi phí chỉnh trang không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
-    "zoning-management-selectbox_stage": "Tất cả giai đoạn quy hoạch",
 	"zoning-management-industrial-cluster": "Quy hoạch Cụm công nghiệp",
+    "zoning-management-selectbox_stage": "Tất cả",
 	"zoning-management-feature-not-found": "Không tìm thấy đối tượng",
 	
 	"zoning-management-ind-clt-det-code": "Mã cụm công nghiệp phân bố",
@@ -1740,5 +1741,9 @@
     "category-career-name_require": "Vui lòng nhập tên ngành nghề kinh doanh",
 
     "zoning-management-stage-date-invalid": "Ngày bắt đầu phải nhỏ hơn ngày kết thúc",
-    "zoning-management-detail-button": "Chi tiết phân bố"
+    "zoning-management-detail-button": "Chi tiết phân bố",
+
+    "popup-data-title_zoning": "Thông tin Quy hoạch"
+
 }
+

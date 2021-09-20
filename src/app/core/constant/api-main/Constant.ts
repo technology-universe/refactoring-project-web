@@ -424,13 +424,6 @@ export const Constant = {
     INDICATOR_TIME_LIST: 'IndicatorTime',
     INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
     
-    INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
-    INDICATOR_PLANTARGET_PLANID: "IndicatorPlanTarget/PlanId/{id}",
-    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
-    INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
-    INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
-
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',

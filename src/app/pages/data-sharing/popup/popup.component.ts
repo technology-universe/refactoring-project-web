@@ -180,7 +180,6 @@ export class PopupComponent implements OnInit {
         else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
       }
     }
-    console.log(this._detailInforData)
   } 
 
   checkType(value){
