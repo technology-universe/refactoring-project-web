@@ -449,6 +449,16 @@ export const Constant = {
     ITP_IND_CLT_DET_CREATE: "ITPIndustrialClusterDetail",
     ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
     ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
+
+    // ITP INDUSTRIAL CLUSTER DETAIL
+    ITP_IND_PRK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_PRK_DET_SEARCH: "ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_IND_PRK_DET_DETAIL: 'ITPIndustrialParkDetail/{id}',
+    ITP_IND_PRK_DET_CREATE: "ITPIndustrialParkDetail",
+    ITP_IND_PRK_DET_UPDATE: "ITPIndustrialParkDetail/{id}",
+    ITP_IND_PRK_DET_DELETE: "ITPIndustrialParkDetail/{id}",
+
+
     
     //
     OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

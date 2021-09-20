@@ -7,11 +7,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+//import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
+import { IndustrialParksModel } from '../shared/models/industrial-parks.model';
+//import { industrialParksService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+import { IndustrialParksService } from '@app/pages/zoning-management/shared/services/industrial-parks.service';
 import { IndustrialParkCreateComponent } from './industrial-park-create/industrial-park-create.component';
-import { IndustrialParkDetailComponent } from './industrial-park-detail/industrial-park-detail.component';
+// import { IndustrialParkDetailComponent } from './industrial-park-detail/industrial-park-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+
 
 @Component({
   selector: 'industrial-park',
@@ -20,9 +23,9 @@ import { StageModel } from '../shared/models/stage.model';
 })
 export class IndustrialParkComponent implements OnInit {
 
-  /********************************
-    **Component hiển thị thông tin quy hoạch**
-    ********************************/
+  /***********************************************************
+    **Component hiển thị thông tin quy hoạch khu công nghiệp**
+    **********************************************************/
     @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate;
     //@ViewChild(IndustrialParkDetailComponent) _industrialParkDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
@@ -32,7 +35,7 @@ export class IndustrialParkComponent implements OnInit {
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialClusters: IndustrialClustersModel[] = [];
+    listIndustrialParks: IndustrialParksModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -60,7 +63,7 @@ export class IndustrialParkComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
+        private industrialParksService: IndustrialParksService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -75,12 +78,12 @@ export class IndustrialParkComponent implements OnInit {
     //#region load data & crud data
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
         try {
-            this.industrialClustersService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            this.industrialParksService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listIndustrialClusters = result.data;
+                    this.listIndustrialParks = result.data;
                     if (this.stage != ''){
-                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                        this.listIndustrialParks = this.listIndustrialParks.filter(i => i.stageCode == this.stage)
                     }
                 } else {
                     this.toast.error(result.message);
@@ -109,7 +112,7 @@ export class IndustrialParkComponent implements OnInit {
     submit($event) {
         this.deleteModal.close();
         try {
-            this.industrialClustersService.delete($event).subscribe(rs => {
+            this.industrialParksService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
