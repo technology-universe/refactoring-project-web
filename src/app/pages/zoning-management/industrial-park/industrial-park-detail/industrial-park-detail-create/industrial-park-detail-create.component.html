@@ -6,8 +6,12 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-park-det-update' | translate}}</span>
-                <span *ngIf="isCreatePage">{{'zoning-management-ind-park-det-create' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndPark == 'KCN_MOI'">{{'zoning-management-ind-park-det-update-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndPark == 'KCN_CHINHTRANG'">{{'zoning-management-ind-park-det-update-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndPark == 'KCN_MORONG'">{{'zoning-management-ind-park-det-update-expand' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndPark == 'KCN_MOI'">{{'zoning-management-ind-park-det-create-new' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndPark == 'KCN_CHINHTRANG'">{{'zoning-management-ind-park-det-create-upgrade' | translate}}</span>
+                <span *ngIf="isCreatePage && typeIndPark == 'KCN_MORONG'">{{'zoning-management-ind-park-det-create-expand' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -29,7 +33,7 @@
                                 <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
-                                        {{'zoning-management-ind-cluster-code-required' | translate}}
+                                        {{'zoning-management-ind-park-det-code-required' | translate}}
                                     </div>
                                 </div>
                             </div>
@@ -275,43 +279,11 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-park-det-economic'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <div class="dropdownTree_container">
-                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
-                                        formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree" style="background-color: white;"
-                                        placeholder="{{'zoning-management-ind-park-det-economic' | translate}}" readonly>
-                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
-                                            class="mdi mdi-close text-primary"></span></div>
-                                    <div class="dropdownTree_content" [hidden]="hideTree"
-                                        style="height: 300px !important">
-                                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
-                                                [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
-                                                [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                                selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
-                                                (onNodeSelect)="onNodeSelect($event)"
-                                                (onNodeUnselect)="onNodeUnselect($event)">
-                                                <ng-template pTemplate="header">
-                                                    <tr>
-                                                        <th style="width: 100px;">{{'category-economic-sector-code' |
-                                                            translate}}</th>
-                                                        <th>{{'category-economic-sector-name' | translate}}</th>
-                                                    </tr>
-                                                </ng-template>
-                                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                                    <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                        <td style="white-space: nowrap;">
-                                                            <p-treeTableToggler [rowNode]="rowNode">
-                                                            </p-treeTableToggler>
-                                                            {{rowData.code}}
-                                                        </td>
-                                                        <td>{{rowData.name}}</td>
-                                                    </tr>
-                                                </ng-template>
-                                            </p-treeTable>
-                                        </perfect-scrollbar>
-                                    </div>
-                                </div>
+                                <p-multiSelect formControlName="economicSectors" 
+                                placeholder="{{'zoning-management-ind-park-det-economic-select' | translate}}"
+                                [options]="careers" [(ngModel)]="selectedCareer" optionLabel="name"
+                                [style]="{'width': '100%'}">
+                                </p-multiSelect>
                             </div>
                         </div>
                         <!-- Ghi chú -->
@@ -346,40 +318,35 @@
                                     placeholder="{{'zoning-management-ind-park-det-updated-at' | translate}}" readonly>
                             </div>
                         </div>
-                        <!-- Mã CCN -->
+                        <!-- Mã KCN -->
                         <div class="row">
-                            <label for="industrialClustersCode"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-park-code'
+                            <label for="industrialParksCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-cluster-code'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="industrialClustersCode"
-                                    formControlName="industrialClustersCode" readonly>
+                                <input type="text" class="form-control form-control-lg" id="industrialParksCode"
+                                    formControlName="industrialParksCode" readonly>
 
-                                <div *ngIf="actionFormGroupControl.industrialClustersCode.invalid && (actionFormGroupControl.industrialClustersCode.dirty || actionFormGroupControl.industrialClustersCode.touched)"
+                                <div *ngIf="actionFormGroupControl.industrialParksCode.invalid && (actionFormGroupControl.industrialParksCode.dirty || actionFormGroupControl.industrialParksCode.touched)"
                                     class="error-status">
-                                    <div *ngIf="actionFormGroupControl.industrialClustersCode.errors.required">
+                                    <div *ngIf="actionFormGroupControl.industrialParksCode.errors.required">
                                         {{'zoning-management-ind-park-det-industrial-clusters-code-required' |
                                         translate}}
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- Loại CCN -->
+                        <!-- Loại KCN -->
                         <div class="row">
-                            <label for="industrialClustersDetailType"
+                            <label for="industrialParksDetailType"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-park-det-type'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="industrialClustersDetailType"
-                                    class="form-control custom-select edit-form" name="industrialClustersDetailType"
-                                    disabled>
-                                    <option *ngFor="let type of listTypes" [value]="type.code">
-                                        {{type.name}}
-                                    </option>
-                                </select>
-                                <div *ngIf="actionFormGroupControl.industrialClustersDetailType.invalid && (actionFormGroupControl.industrialClustersDetailType.dirty || actionFormGroupControl.industrialClustersDetailType.touched)"
+                                <input type="text" class="form-control form-control-lg" id="industrialParksDetailType" 
+                                            formControlName="industrialParksDetailType" readonly>
+                                <div *ngIf="actionFormGroupControl.industrialParksDetailType.invalid && (actionFormGroupControl.industrialParksDetailType.dirty || actionFormGroupControl.industrialParksDetailType.touched)"
                                     class="error-status">
-                                    <div *ngIf="actionFormGroupControl.industrialClustersDetailType.errors.required">
+                                    <div *ngIf="actionFormGroupControl.industrialParksDetailType.errors.required">
                                         {{'zoning-management-ind-park-det-industrial-clusters-type-required' |
                                         translate}}
                                     </div>

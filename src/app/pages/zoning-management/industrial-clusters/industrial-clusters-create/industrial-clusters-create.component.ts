@@ -12,10 +12,8 @@ import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/i
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import { CareerModel } from '../../shared/models/career.model';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -29,10 +27,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
 
-    @Input() indCltCode: string;
+    @Input() indCltId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
-    @Input() isShowDetail: boolean;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationIndCltCre = new EventEmitter<object>();
 
@@ -54,14 +51,14 @@ export class IndustrialClustersCreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
-    listEconomicNames = []
-    listEconomicCodes = []
     //#endregion
+    // career
+    careers: CareerModel[] = []
+    selectedCareer: CareerModel[] = []
 
     constructor(public service: IndustrialClustersService, public toast: ToastrService, 
                 public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService, public serviceEco: EconomicSectorService, 
-                private http: HttpClient) {
+                private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -157,23 +154,10 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region load data & crud data
     loadData() {
         try {
-            this.service.getDetail(this.indCltCode).subscribe(rs => {
+            this.service.getDetail(this.indCltId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.indClusterDetail = result.data;
-
-                    let listEco = this.indClusterDetail['economicSectors']
-                    let eco = ''
-                    if (listEco.length > 0) {
-                        for (let i = 0; i < listEco.length; i++) {
-                            if (i == listEco.length - 1) {
-                                eco = eco + listEco[i]['name']
-                            }
-                            else {
-                                eco = eco + listEco[i]['name'] + ','
-                            }
-                        }
-                    }
+                    this.indClusterDetail = result.data;                  
 
                     this.actionFormGroup.setValue({
                         'id': this.indClusterDetail.id,
@@ -184,7 +168,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         'accOfIndClt': this.indClusterDetail.accOfIndClt,
                         'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
                         'fillRate': this.indClusterDetail.fillRate,
-                        // 'priIndustry': this.indClusterDetail.priIndustry,
                         'maxArea': this.indClusterDetail.maxArea,
                         'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
                         'numOfNewIndCltExp': this.indClusterDetail.numOfNewIndCltExp,
@@ -196,7 +179,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         'isActive': this.indClusterDetail.isActive == '1' ? true : false,
                         'createdAt': this.indClusterDetail.createdAt,
                         'updatedAt': this.indClusterDetail.updatedAt,
-                        economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
+                        economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? this.indClusterDetail['economicSectors'] : null,
                     });
 
                 } else {
@@ -243,13 +226,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialClustersModel;
 
-        let ecoValue = []
-        this.listEconomicCodes.forEach(element => {
-            ecoValue.push({
-                'code': element
-            })
-        });
-
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -271,7 +247,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             "isActive": data.isActive ? "1" : "0",
             'createdAt': data.createdAt ? data.createdAt : null,
             'updatedAt': data.updatedAt ? data.updatedAt : null,
-            economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
+            economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
         }
         if (data.id.toString() === '') {
             // Tạo mới
@@ -314,13 +290,14 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-               
+        this.selectedCareer = []
         this.isHidden = false;
         this.initFormGroup();
         // ngành nghề
-        this.loadNodes();
+        this.getCareers()
+        // this.loadNodes();
         this.getStage()
-        if (this.indCltCode !== "") {
+        if (this.indCltId !== "") {
             this.isCreatePage = false;
             this.loadData();
         } else {
@@ -330,7 +307,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
                 stageCode: this.passStageCode
             })
         }
-        this.disableAll(this.isShowDetail)
     }
 
     close() {
@@ -377,7 +353,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     closeIndustrialClusterDetail() {
-        this.disableAll(this.isShowDetail)
         this.isShowIndCltDet = false;
         // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
@@ -420,119 +395,22 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     // NGÀNH NGHỀ KINH DOANH
-    // DropDown Tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: false,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-            }
-        }
-        return newNode;
-    }
-
-    loadNodes() {
-        this.loading = true;
-        this.hideTree = true;
+    getCareers() {
         try {
-            this.serviceEco.getByParentCode("0").subscribe(rs => {
+            this.service.getCareers('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        treeNodes.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = treeNodes;
-                } else {
+                if (result.code == 0){
+                    this.careers = result.data
+                }
+                else {
                     this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
             })
-
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;
-    }
-
-    onNodeExpand(event) {
-        const node = event.node;
-
-        try {
-            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        node.children.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    onNodeSelect(event) {
-        if (this.indClusterDetail != null) {
-            let listEco = this.indClusterDetail['economicSectors']
-            let eco = ''
-            if (listEco.length > 0) {
-                for (let i = 0; i < listEco.length; i++) {
-                    this.listEconomicNames.push(listEco[i]['name'])
-                    this.listEconomicCodes.push(listEco[i]['code'])
-                }
-            }
-        }
-
-        this.listEconomicNames.push(event.node.data.name)
-        this.actionFormGroup.patchValue({
-            "economicSectors": this.listEconomicNames
-        });
-        this.listEconomicCodes.push(event.node.data.code)
-        this.hideTree = true;
-    }
-
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
-    }
-
-    deleteNodeSelect() {
-        this.actionFormGroup.patchValue({
-            "economicSectors": null
-        });
-        this.hideTree = true;
-        this.selectedNode = null;
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
-        this.indClusterDetail = null
-    }
-
-    disableAll(check: boolean) {
-        let inputs = document.querySelectorAll("input");
-        inputs.forEach(a => {
-            a.disabled = check;
-        })
-
-        let selects = document.querySelectorAll("select");
-        selects.forEach(s => {
-            s.disabled = check;
-        })
     }
 
     submitUploadFile($event){

@@ -7,10 +7,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
+import { IndustrialParkDetailCreateComponent } from './industrial-park-detail-create/industrial-park-detail-create.component';
 import { IndustrialParkCreateComponent } from '../industrial-park-create/industrial-park-create.component';
-import { IndustrialParkDetailCreateComponent } from './industrial-park-detail-create/industrial-park-detail-create.component'; 
-import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { DetailParkDetailComponent } from './detail-detail/detail-detail.component';
+import { IndustrialParkDetailService } from '../../shared/services/industrial-park-detail.service';
+import { IndustrialParkDetailModel } from '../../shared/models/industrial-park-detail.model';
 
 @Component({
   selector: 'industrial-park-detail',
@@ -18,20 +19,22 @@ import { IndustrialClustersDetailService } from '../../shared/services/industria
   styleUrls: ['./industrial-park-detail.component.scss']
 })
 export class IndustrialParkDetailComponent implements OnInit {
-/********************************
-  **Component hiển thị danh sách thông tin quy hoạch CCN**
+  /********************************
+  **Component hiển thị giao diện**
   ********************************/
-  // @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate _industrialClusterCreate;
-  @ViewChild(IndustrialParkDetailCreateComponent) _industrialParkDetailCreate;
+  @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate;
+  @ViewChild(IndustrialParkDetailCreateComponent) _industrialParkDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(DetailParkDetailComponent) _detailComponent
 
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+  @Input() industrialParkCode: string;
+  @Input() typeIndPark: string;
+  @Input() numOfIndParkDetail: string;
   @Output() onClose = new EventEmitter<object>();
-  @Output() choseLocationIndCltDet = new EventEmitter<object>();
+  @Output() choseLocationIndParkDet = new EventEmitter<object>();
 
   //#region variable constant
-  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
+  listIndustrialParksDetail: IndustrialParkDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -44,23 +47,23 @@ export class IndustrialParkDetailComponent implements OnInit {
   isHidden: boolean = true;
   isShowCreate: boolean = false;
   isShowDetail: boolean = false;
-  isShowIndCltDetailCreate: boolean = false;
+  isShowIndParkDetailCreate: boolean = false;
   actionFormGroup: FormGroup;
 
   title: string;
   subTitle: string;
   modalType: string;
 
-  indCltDetId: string;
+  indParkDetId: string;
   isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private industrialParksDetailService: IndustrialParkDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.industrialParkCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -73,11 +76,12 @@ export class IndustrialParkDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.industrialParksDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listIndustrialParksDetail = result.data;
+          this.listIndustrialParksDetail = this.listIndustrialParksDetail.filter(item => item.type.code === type
+                                                                                      && item.industrialParksCode == this.industrialParkCode);
         } else {
           this.toast.error(result.message);
         }
@@ -92,11 +96,11 @@ export class IndustrialParkDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndPark);
   }
 
   // edit(id: string) {
-  //   this.industrialClustersDetailService.planningId = id
+  //   this.industrialParksDetailService.planningId = id
   //   this.openCreate()
   // }
 
@@ -110,11 +114,11 @@ export class IndustrialParkDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+      this.industrialParksDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+          this.toast.success(this.translate.instant('zoning-management-ind-park-delete-success'));
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndPark);
         } else {
           this.toast.error(result.message);
         }
@@ -130,9 +134,9 @@ export class IndustrialParkDetailComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    if (this.industrialClusterCode !== "") {
+    if (this.industrialParkCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndPark);
     } else {
       this.isCreatePage = true;
     }
@@ -148,34 +152,71 @@ export class IndustrialParkDetailComponent implements OnInit {
   }
 
   choseLocation() {
-    this.choseLocationIndCltDet.emit();
+    this.choseLocationIndParkDet.emit();
     this.isHidden = true;
   }
 
   unHide() {
     this.isHidden = false;
-    this._industrialParkDetailCreate.unHide();
+    this._industrialParkDetailCreateComponent.unHide();
   }
   //#endregion
 
-  //#region industrial cluster detail create
-  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
-    if (!this.isShowIndCltDetailCreate) {
-      this._industrialParkDetailCreate.industrialClusterCode = this.industrialClusterCode;
-      this._industrialParkDetailCreate.typeIndClt = this.typeIndClt;
-
-      this.indCltDetId = indCltDelId;
-      this._industrialParkDetailCreate.indCltDetId = this.indCltDetId;
-      this._industrialParkDetailCreate.open();
-      this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
+  //#region industrial park detail create
+  openIndustrialParkDetailCreate(indParkDelId: string, isEdit: number) {
+    // 1: no load data (create), 2: load data (create/detail)
+    // check constraint
+    if (indParkDelId == '' && isEdit == 1) {
+      let parent = this.numOfIndParkDetail
+      let child = this.listIndustrialParksDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+        }
+      }
     }
-    else this._industrialParkDetailCreate.close();
+    //
+    if (!this.isShowIndParkDetailCreate) {
+      if (isEdit == 1) {
+        this._industrialParkDetailCreateComponent.isShowDetail = true;
+      }
+      else {
+        this._industrialParkDetailCreateComponent.isShowDetail = false;
+      }
+      this._industrialParkDetailCreateComponent.industrialParkCode = this.industrialParkCode;
+      this._industrialParkDetailCreateComponent.typeIndPark = this.typeIndPark;
+
+      this.indParkDetId = indParkDelId;
+      this._industrialParkDetailCreateComponent.indParkDetId = this.indParkDetId;
+      this._industrialParkDetailCreateComponent.open();
+      this.isShowIndParkDetailCreate = !this.isShowIndParkDetailCreate;
+    }
+    else {
+      this._industrialParkDetailCreateComponent.close();
+    }
   }
 
-  closeIndustrialClusterDetailCreate() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
-    this.isShowIndCltDetailCreate = false;
+  closeIndustrialParkDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndPark);
+    this.isShowIndParkDetailCreate = false;
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.indParkDetailId = id
+    this._detailComponent.indParkCode = this.industrialParkCode
+    this._detailComponent.typeIndPark = this.typeIndPark;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndPark);
+  }
 }

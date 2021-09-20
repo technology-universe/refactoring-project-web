@@ -8,6 +8,35 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class IndustrialClustersDetailService {
+    sample = {
+        id: '',
+        code: '',
+        name: '',
+        districtCode: '',
+        wardCode: '',
+        address: '',
+        area: '',
+        totalInvestment: '',
+        siteCpstCost: '',
+        infIvmCost: '',
+        managementModel: '',
+        curLandUseStt: '',
+        investmentFunds: '',
+        economicSectors: '',
+        note: '',
+        createdAt: '',
+        updatedAt: '',
+        industrialClustersCode: '',
+        type: {
+            id: '',
+            createdAt: '',
+            code: '',
+            name: '',
+            objClass: ''
+        },
+        industrialClustersDetailType: ''
+    }
+
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";

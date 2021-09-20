@@ -116,6 +116,11 @@ export class CreateComponent implements OnInit {
     }
 
     submit() {
+        let from = this.actionFormGroup.controls.fromDate.value;
+        let to = this.actionFormGroup.controls.toDate.value;
+        if (from > to) {
+            return this.toast.error(this.translate.instant('zoning-management-stage-date-invalid'))
+        }
         const form = this.actionFormGroup.value;
         let data = form as StageModel;
 
