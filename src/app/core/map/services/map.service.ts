@@ -30,7 +30,7 @@ import QueryTask from '@arcgis/core/tasks/QueryTask';
 import * as projection from '@arcgis/core/geometry/projection';
 import { Basic } from '@app/core/lib/basic';
 import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
-
+import * as watchUtils  from '@arcgis/core/core/watchUtils'
 @Injectable({
   providedIn: 'root'
 })
@@ -50,8 +50,10 @@ export class MapService {
   allImageLayers: MapImageLayer;
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
+  _maskGraphic?: Graphic;
   _dragEvent: any;
   resultOfClickData: any;
+  beginScale: any;
 
   wkt: string =
           `PROJCS["BINHDUONG_VN2000",
@@ -258,6 +260,20 @@ export class MapService {
       
       return popupTemplate;
     }
+
+    public listenZoomEnd(view: any, callback){
+      watchUtils.when(view, "interacting", function() {        
+        this.beginScale = view.get('scale');     
+       });  
+
+      watchUtils.when(view, "stationary", function() {        
+        const currentScale = view.get('scale');        
+        if (currentScale !== this.beginScale) {          
+          callback()       
+        }      
+      });
+    }
+
     //#endregion
     
     //#region Map Event
@@ -381,7 +397,7 @@ export class MapService {
         geometry = new Polygon({
           hasZ: false,
           hasM: false,
-          rings: [coord],
+          rings: coord,
           spatialReference: this.spatialReferenceVn2000BDG()
         });
       } 
@@ -772,9 +788,10 @@ export class MapService {
       return  this._drawGraphic.geometry;
     }
 
-    public dragPoint(shape, avtUrl, callback) {
-      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
-      this.removeDragGraphic();
+    public addMaskByShape(shape: ShapeModel){
+      let avtUrl;
+      if (this.map.basemap.id  === "satellite") avtUrl = "assets/icon-layer/new/mask-sat-icon.png";
+      else avtUrl = "assets/icon-layer/new/mask-icon-1.png"; 
       let coordinates = shape.coordinates;
       
       const point = {
@@ -784,7 +801,39 @@ export class MapService {
         spatialReference: this.spatialReferenceVn2000BDG()
       };
 
-      // const symb = MapDefaultConfig.draggablePointGraphic;
+      const symb = new PictureMarkerSymbol({
+        url: avtUrl,
+        height: 32,
+        width: 32
+      });
+
+      this.removeMask();
+      this._maskGraphic = new Graphic({
+        geometry: point,
+        symbol: symb
+      });
+      this.mapView.graphics.add(this._maskGraphic);
+    }
+
+    public removeMask(){
+      if (this._maskGraphic) this.mapView.graphics.remove(this._maskGraphic);
+    }
+
+
+    public dragPoint(shape, avtUrl, callback) {
+      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+      this.removeDragGraphic();
+      this.addMaskByShape(shape);
+      let coordinates = shape.coordinates;
+      
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
+
+      // const symb1 = MapDefaultConfig.draggablePointGraphic;
       const symb = new PictureMarkerSymbol({
         url: avtUrl,
         height: 30,
@@ -853,6 +902,7 @@ export class MapService {
 
     public removeDragGraphic(){
       this.mapView.graphics.remove(this._dragGraphic);
+      this.removeMask();
       if (this._dragEvent) {
         this._dragEvent.remove();
         this._dragEvent = null;

@@ -12,6 +12,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 export class UserService {
   //auth
   systemApiUrl = environment.SYSTEM_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
   token: string;
   userSample: UsersModel = {
     birthday: "",
@@ -163,7 +164,7 @@ export class UserService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = this.systemApiUrl.concat(Constant.POSITION_GET_LIST);
+    const url = this.mainApiUrl.concat(Constant.POSITION_GET_LIST);
     return this.http.get(url, {headers: headers});
   }
   getListDepartments(){
@@ -171,7 +172,7 @@ export class UserService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    const url = this.systemApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
+    const url = this.mainApiUrl.concat(Constant.DEPARTMENT_GET_LIST);
     return this.http.get(url, {headers: headers});
   }
 }

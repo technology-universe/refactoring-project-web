@@ -187,6 +187,11 @@ export class CategoryService {
       name: "Thời gian xử lí hồ sơ",
       url: "category/shared",
       category: ""
+    },{
+      id: 15,
+      name: "Ngành nghề kinh doanh",
+      url: "category/shared",
+      category: ""
     }];
 
     this.menu = [{

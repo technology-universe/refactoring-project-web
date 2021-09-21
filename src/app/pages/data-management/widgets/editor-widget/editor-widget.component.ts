@@ -315,7 +315,7 @@ export class EditorWidgetComponent implements OnInit {
     let fileName = this.selectedLayer.code + "_";
     if(this.selectedLayer.subCode) fileName += this.selectedLayer.subCode + "_";
     fileName += tmp;
-    let url = "assets/file/import_excel/"+this.selectedLayer.code+".xlsx"
+    let url = "assets/file/DOIT_ExcelImport/"+this.selectedLayer.code+"_import.xlsx"
     let link = document.createElement("a");
         link.download = fileName;
         link.href = url;

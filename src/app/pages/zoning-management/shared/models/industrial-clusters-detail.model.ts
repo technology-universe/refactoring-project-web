@@ -14,7 +14,7 @@ export class IndustrialClusterDetailModel {
     managementModel: string
     curLandUseStt: string
     investmentFunds: string
-    economicSectors: string
+    // economicSectors: string
     note: string
     createdAt: string
     updatedAt: string

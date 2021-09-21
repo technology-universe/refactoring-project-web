@@ -5,43 +5,43 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
-import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
-// import { formatDate } from '@angular/common';
-// import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/industrial-cluster-detail.component';
-import { IndustrialParkDetailComponent } from '../industrial-park-detail/industrial-park-detail.component';
+import { formatDate } from '@angular/common';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { CareerModel } from '../../shared/models/career.model';
+import { IndustrialParkDetailComponent } from '../industrial-park-detail/industrial-park-detail.component';
+import { IndustrialParkModel } from '../../shared/models/industrial-park.model';
+import { IndustrialParkService } from '../../shared/services/industrial-park.service';
 
 @Component({
-  selector: 'industrial-park-create',
-  templateUrl: './industrial-park-create.component.html',
-  styleUrls: ['./industrial-park-create.component.scss']
+    selector: 'industrial-park-create',
+    templateUrl: './industrial-park-create.component.html',
+    styleUrls: ['./industrial-park-create.component.scss']
 })
 export class IndustrialParkCreateComponent implements OnInit {
-
-  /********************************
-    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+    /********************************
+    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch khu công nghiệp**
     ********************************/
-    @ViewChild(IndustrialParkDetailComponent) _industrialParkDetail;
-    @Input() indCltCode: string;
+    @ViewChild(IndustrialParkDetailComponent) _industrialParkDetailComponent;
+    @ViewChild(FileUploadComponent) uploadFileModal;
+
+    @Input() indParkId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
     @Output() onClose = new EventEmitter<object>();
-    @Output() choseLocationIndCltCre = new EventEmitter<object>();
+    @Output() choseLocationIndParkCre = new EventEmitter<object>();
 
     //#region variable constant
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
-    indClusterDetail: IndustrialClustersModel;
+    indParkDetail: IndustrialParkModel;
     isHidden: boolean = true;
-    isShowIndCltDet: boolean = false;
-    industrialClusterCode: string = "";
-    typeIndClt: string = "";
+    isShowIndParkDet: boolean = false;
+    industrialParkCode: string = "";
+    typeIndPark: string = "";
 
     liststageCodes: StageModel[] = []
     isDisabledButton: boolean = false
@@ -51,13 +51,14 @@ export class IndustrialParkCreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
-    listEconomicNames = []
-    listEconomicCodes = []
     //#endregion
+    // career
+    careers: CareerModel[] = []
+    selectedCareer: CareerModel[] = []
 
-    constructor(public service: IndustrialClustersService, public toast: ToastrService, 
+    constructor(public service: IndustrialParkService, public toast: ToastrService, 
                 public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService, public serviceEco: EconomicSectorService) {
+                private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -81,16 +82,16 @@ export class IndustrialParkCreateComponent implements OnInit {
         return this.actionFormGroup.get('attachedFile');
     }
 
-    get numOfNewIndClt() {
-        return this.actionFormGroup.get('numOfNewIndClt');
+    get numOfNewIndPark() {
+        return this.actionFormGroup.get('numOfNewIndPark');
     }
 
-    get accOfIndClt() {
-        return this.actionFormGroup.get('accOfIndClt')
+    get accOfIndPark() {
+        return this.actionFormGroup.get('accOfIndPark')
     }
 
-    get accOfIndCltLandArea() {
-        return this.actionFormGroup.get('accOfIndCltLandArea')
+    get accOfIndParkLandArea() {
+        return this.actionFormGroup.get('accOfIndParkLandArea')
     }
 
     get fillRate() {
@@ -109,12 +110,12 @@ export class IndustrialParkCreateComponent implements OnInit {
         return this.actionFormGroup.get('maxAreaAftExp')
     }
 
-    get numOfNewIndCltExp() {
-        return this.actionFormGroup.get('numOfNewIndCltExp')
+    get numOfNewIndParkExp() {
+        return this.actionFormGroup.get('numOfNewIndParkExp')
     }
 
-    get numOfUpgIndClt() {
-        return this.actionFormGroup.get('numOfUpgIndClt')
+    get numOfUpgIndPark() {
+        return this.actionFormGroup.get('numOfUpgIndPark')
     }
 
     get siteCpstCost() {
@@ -129,20 +130,12 @@ export class IndustrialParkCreateComponent implements OnInit {
         return this.actionFormGroup.get('infIvmCostOutSide')
     }
 
-    get upgIndCltCost() {
-        return this.actionFormGroup.get('upgIndCltCost')
+    get upgIndParkCost() {
+        return this.actionFormGroup.get('upgIndParkCost')
     }
 
     get isActive() {
         return this.actionFormGroup.get('isActive')
-    }
-
-    get createdAt() {
-        return this.actionFormGroup.get('createdAt')
-    }
-
-    get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
     }
 
     get actionFormGroupControl() {
@@ -153,46 +146,30 @@ export class IndustrialParkCreateComponent implements OnInit {
     //#region load data & crud data
     loadData() {
         try {
-            this.service.getDetail(this.indCltCode).subscribe(rs => {
+            this.service.getDetail(this.indParkId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.indClusterDetail = result.data;
-
-                    let listEco = this.indClusterDetail['economicSectors']
-                    let eco = ''
-                    if (listEco.length > 0) {
-                        for (let i = 0; i < listEco.length; i++) {
-                            if (i == listEco.length - 1) {
-                                eco = eco + listEco[i]['name']
-                            }
-                            else {
-                                eco = eco + listEco[i]['name'] + ','
-                            }
-                        }
-                    }
+                    this.indParkDetail = result.data;                  
 
                     this.actionFormGroup.setValue({
-                        'id': this.indClusterDetail.id,
-                        'code': this.indClusterDetail.code,
-                        'stageCode': this.indClusterDetail.stageCode,
-                        'attachedFile': this.indClusterDetail.attachedFile,
-                        'numOfNewIndClt': this.indClusterDetail.numOfNewIndClt,
-                        'accOfIndClt': this.indClusterDetail.accOfIndClt,
-                        'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
-                        'fillRate': this.indClusterDetail.fillRate,
-                        // 'priIndustry': this.indClusterDetail.priIndustry,
-                        'maxArea': this.indClusterDetail.maxArea,
-                        'maxAreaAftExp': this.indClusterDetail.maxAreaAftExp,
-                        'numOfNewIndCltExp': this.indClusterDetail.numOfNewIndCltExp,
-                        'numOfUpgIndClt': this.indClusterDetail.numOfUpgIndClt,
-                        'siteCpstCost': this.indClusterDetail.siteCpstCost,
-                        'infIvmCost': this.indClusterDetail.infIvmCost,
-                        'infIvmCostOutSide': this.indClusterDetail.infIvmCostOutSide,
-                        'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
-                        'isActive': this.indClusterDetail.isActive == '1' ? true : false,
-                        'createdAt': this.indClusterDetail.createdAt,
-                        'updatedAt': this.indClusterDetail.updatedAt,
-                        economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
+                        'id': this.indParkDetail.id,
+                        'code': this.indParkDetail.code,
+                        'stageCode': this.indParkDetail.stageCode,
+                        'attachedFile': this.indParkDetail.attachedFile == null ? '' : this.indParkDetail.attachedFile,
+                        'numOfNewIndPark': this.indParkDetail.numOfNewIndPark,
+                        'accOfIndPark': this.indParkDetail.accOfIndPark,
+                        'accOfIndParkLandArea': this.indParkDetail.accOfIndParkLandArea,
+                        'fillRate': this.indParkDetail.fillRate,
+                        'maxArea': this.indParkDetail.maxArea,
+                        'maxAreaAftExp': this.indParkDetail.maxAreaAftExp,
+                        'numOfNewIndParkExp': this.indParkDetail.numOfNewIndParkExp,
+                        'numOfUpgIndPark': this.indParkDetail.numOfUpgIndPark,
+                        'siteCpstCost': this.indParkDetail.siteCpstCost,
+                        'infIvmCost': this.indParkDetail.infIvmCost,
+                        'infIvmCostOutSide': this.indParkDetail.infIvmCostOutSide,
+                        'upgIndParkCost': this.indParkDetail.upgIndParkCost,
+                        'isActive': this.indParkDetail.isActive == '1' ? true : false,
+                        economicSectors: this.indParkDetail['economicSectors'].length != 0 ? this.indParkDetail['economicSectors'] : null,
                     });
 
                 } else {
@@ -212,22 +189,20 @@ export class IndustrialParkCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
-            accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
+            numOfNewIndPark: new FormControl('', [Validator.IntegerValidator]),
+            accOfIndPark: new FormControl('', [Validator.IntegerValidator]),
+            accOfIndParkLandArea: new FormControl('', [Validator.FloatValidator]),
             fillRate: new FormControl('', [Validator.FloatValidator]),
             economicSectors: new FormControl(''),
             maxArea: new FormControl('', [Validator.FloatValidator]),
             maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgIndClt: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewIndParkExp: new FormControl('', [Validator.IntegerValidator]),
+            numOfUpgIndPark: new FormControl('', [Validator.IntegerValidator]),
             siteCpstCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
-            upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('', [Validators.required]),
-            createdAt: new FormControl(''),
-            updatedAt: new FormControl('')
+            upgIndParkCost: new FormControl('', [Validator.FloatValidator]),
+            isActive: new FormControl('1', [Validators.required]),
         });
     }
 
@@ -237,37 +212,28 @@ export class IndustrialParkCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let data = form as IndustrialClustersModel;
-
-        let ecoValue = []
-        this.listEconomicCodes.forEach(element => {
-            ecoValue.push({
-                'code': element
-            })
-        });
+        let data = form as IndustrialParkModel;
 
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
             'stageCode': data.stageCode,
             'attachedFile': data.attachedFile ? data.attachedFile : null,
-            'numOfNewIndClt': data.numOfNewIndClt ? data.numOfNewIndClt : null,
-            'accOfIndClt': data.accOfIndClt ? data.accOfIndClt : null,
-            'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea : null,
+            'numOfNewIndPark': data.numOfNewIndPark ? data.numOfNewIndPark : null,
+            'accOfIndPark': data.accOfIndPark ? data.accOfIndPark : null,
+            'accOfIndParkLandArea': data.accOfIndParkLandArea ? data.accOfIndParkLandArea : null,
             'fillRate': data.fillRate ? data.fillRate : null,
             'priIndustry': data.priIndustry ? data.priIndustry : null,
             'maxArea': data.maxArea ? data.maxArea : null,
             'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
-            'numOfNewIndCltExp': data.numOfNewIndCltExp ? data.numOfNewIndCltExp : null,
-            'numOfUpgIndClt': data.numOfUpgIndClt ? data.numOfUpgIndClt : null,
+            'numOfNewIndParkExp': data.numOfNewIndParkExp ? data.numOfNewIndParkExp : null,
+            'numOfUpgIndPark': data.numOfUpgIndPark ? data.numOfUpgIndPark : null,
             'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
             'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
             'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
-            'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
+            'upgIndParkCost': data.upgIndParkCost ? data.upgIndParkCost : null,
             "isActive": data.isActive ? "1" : "0",
-            'createdAt': data.createdAt ? data.createdAt : null,
-            'updatedAt': data.updatedAt ? data.updatedAt : null,
-            economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
+            economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
         }
         if (data.id.toString() === '') {
             // Tạo mới
@@ -310,12 +276,14 @@ export class IndustrialParkCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.selectedCareer = []
         this.isHidden = false;
         this.initFormGroup();
         // ngành nghề
-        this.loadNodes();
+        this.getCareers()
+        // this.loadNodes();
         this.getStage()
-        if (this.indCltCode !== "") {
+        if (this.indParkId !== "") {
             this.isCreatePage = false;
             this.loadData();
         } else {
@@ -330,7 +298,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.indClusterDetail = null
+        this.indParkDetail = null
         this.liststageCodes = []
         this.isDisabledButton = false;
         //
@@ -338,30 +306,40 @@ export class IndustrialParkCreateComponent implements OnInit {
     }
 
     choseLocation() {
-        this.choseLocationIndCltCre.emit();
+        this.choseLocationIndParkCre.emit();
         this.isHidden = true;
     }
 
     unHide() {
         this.isHidden = false;
-        this._industrialParkDetail.unHide();
+        this._industrialParkDetailComponent.unHide();
     }
     //#endregion
 
     //#region industrial cluster detail
     openIndustrialParkDetail(type: string) {
-        if (!this.isShowIndCltDet) {
-            this.industrialClusterCode = this.indClusterDetail.code;
-            this._industrialParkDetail.industrialClusterCode = this.industrialClusterCode;
-            this._industrialParkDetail.typeIndClt = type;
-            this._industrialParkDetail.open();
-            this.isShowIndCltDet = !this.isShowIndCltDet;
+        if (!this.isShowIndParkDet) {
+            if (type == 'KCN_MOI'){
+                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndPark.value
+            }
+            else if (type == 'KCN_CHINHTRANG') {
+                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfUpgIndPark.value
+            }
+            else if (type == 'KCN_MORONG') {
+                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndParkExp.value
+            }
+            else {}
+            this.industrialParkCode = this.indParkDetail.code;
+            this._industrialParkDetailComponent.industrialParkCode = this.industrialParkCode;
+            this._industrialParkDetailComponent.typeIndPark = type;
+            this._industrialParkDetailComponent.open();
+            this.isShowIndParkDet = !this.isShowIndParkDet;
         }
-        else this._industrialParkDetail.close();
+        else this._industrialParkDetailComponent.close();
     }
 
     closeIndustrialParkDetail() {
-        this.isShowIndCltDet = false;
+        this.isShowIndParkDet = false;
         // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
     }
     //#endregion
@@ -403,107 +381,42 @@ export class IndustrialParkCreateComponent implements OnInit {
     }
 
     // NGÀNH NGHỀ KINH DOANH
-    // DropDown Tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: false,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-            }
-        }
-        return newNode;
-    }
-
-    loadNodes() {
-        this.loading = true;
-        this.hideTree = true;
+    getCareers() {
         try {
-            this.serviceEco.getByParentCode("0").subscribe(rs => {
+            this.service.getCareers('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        treeNodes.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = treeNodes;
-                } else {
+                if (result.code == 0){
+                    this.careers = result.data
+                }
+                else {
                     this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
             })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-
-    onNodeExpand(event) {
-        const node = event.node;
-
-        try {
-            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        node.children.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
         } catch (error) {
             this.toast.error(error.statusText);
         }
     }
 
-    onNodeSelect(event) {
-        if (this.indClusterDetail != null) {
-            let listEco = this.indClusterDetail['economicSectors']
-            let eco = ''
-            if (listEco.length > 0) {
-                for (let i = 0; i < listEco.length; i++) {
-                    this.listEconomicNames.push(listEco[i]['name'])
-                    this.listEconomicCodes.push(listEco[i]['code'])
-                }
-            }
+    submitUploadFile($event){
+        if ($event) {
+          this.actionFormGroup.controls.attachedFile.setValue($event);
         }
+        this.uploadFileModal.close();
+      }
 
-        this.listEconomicNames.push(event.node.data.name)
-        this.actionFormGroup.patchValue({
-            "economicSectors": this.listEconomicNames
-        });
-        this.listEconomicCodes.push(event.node.data.code)
-        this.hideTree = true;
+    openUploadFileModal() {
+        this.uploadFileModal.open();
     }
 
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
+    downloadFile() {
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+            this.toast.error(this.translate.instant('file-download-invalid'))
+        }
+        else {
+            // window.location.href = this.actionFormGroup.controls.attachedFile.value
+            window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
     }
-
-    deleteNodeSelect() {
-        this.actionFormGroup.patchValue({
-            "economicSectors": null
-        });
-        this.hideTree = true;
-        this.selectedNode = null;
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
-        this.indClusterDetail = null
-    }
-
 }

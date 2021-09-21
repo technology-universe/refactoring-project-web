@@ -6,12 +6,9 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-new' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-upgrade' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG' && isShowDetail == false">{{'zoning-management-ind-clt-det-update-expand' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-new' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-upgrade' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG' && isShowDetail == true">{{'zoning-management-ind-clt-det-detail-expand' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-update-new' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-update-upgrade' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-update-expand' | translate}}</span>
                 <span *ngIf="isCreatePage && typeIndClt == 'CCN_MOI'">{{'zoning-management-ind-clt-det-create-new' | translate}}</span>
                 <span *ngIf="isCreatePage && typeIndClt == 'CCN_CHINHTRANG'">{{'zoning-management-ind-clt-det-create-upgrade' | translate}}</span>
                 <span *ngIf="isCreatePage && typeIndClt == 'CCN_MORONG'">{{'zoning-management-ind-clt-det-create-expand' | translate}}</span>
@@ -282,43 +279,11 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-economic'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <div class="dropdownTree_container">
-                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
-                                        formControlName="economicSectors" autocomplete="off"
-                                        (click)="hideTree = !hideTree"
-                                        placeholder="{{'zoning-management-ind-clt-det-economic' | translate}}" readonly>
-                                    <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
-                                            class="mdi mdi-close text-primary"></span></div>
-                                    <div class="dropdownTree_content" [hidden]="hideTree"
-                                        style="height: 300px !important">
-                                        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                                            <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
-                                                [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
-                                                [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                                selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
-                                                (onNodeSelect)="onNodeSelect($event)"
-                                                (onNodeUnselect)="onNodeUnselect($event)">
-                                                <ng-template pTemplate="header">
-                                                    <tr>
-                                                        <th style="width: 100px;">{{'category-economic-sector-code' |
-                                                            translate}}</th>
-                                                        <th>{{'category-economic-sector-name' | translate}}</th>
-                                                    </tr>
-                                                </ng-template>
-                                                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                                                    <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                        <td style="white-space: nowrap;">
-                                                            <p-treeTableToggler [rowNode]="rowNode">
-                                                            </p-treeTableToggler>
-                                                            {{rowData.code}}
-                                                        </td>
-                                                        <td>{{rowData.name}}</td>
-                                                    </tr>
-                                                </ng-template>
-                                            </p-treeTable>
-                                        </perfect-scrollbar>
-                                    </div>
-                                </div>
+                                <p-multiSelect formControlName="economicSectors" 
+                                placeholder="{{'zoning-management-ind-clt-det-economic-select' | translate}}"
+                                [options]="careers" [(ngModel)]="selectedCareer" optionLabel="name"
+                                [style]="{'width': '100%'}">
+                                </p-multiSelect>
                             </div>
                         </div>
                         <!-- Ghi chú -->
@@ -377,13 +342,6 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-type'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <!-- <select formControlName="industrialClustersDetailType"
-                                    class="form-control custom-select edit-form" name="industrialClustersDetailType"
-                                    disabled>
-                                    <option *ngFor="let type of listTypes" [value]="type.code">
-                                        {{type.name}}
-                                    </option>
-                                </select> -->
                                 <input type="text" class="form-control form-control-lg" id="industrialClustersDetailType" 
                                             formControlName="industrialClustersDetailType" readonly>
                                 <div *ngIf="actionFormGroupControl.industrialClustersDetailType.invalid && (actionFormGroupControl.industrialClustersDetailType.dirty || actionFormGroupControl.industrialClustersDetailType.touched)"
