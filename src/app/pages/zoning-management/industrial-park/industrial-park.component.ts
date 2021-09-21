@@ -16,7 +16,6 @@ import { IndustrialParkCreateComponent } from './industrial-park-create/industri
 import { StageModel } from '../shared/models/stage.model';
 import { DetailParkComponent } from './detail/detail.component';
 import { IndustrialParkModel } from '../shared/models/industrial-park.model';
-import { IndustrialParkCreateComponent } from './industrial-park-create/industrial-park-create.component';
 import { IndustrialParkService } from '../shared/services/industrial-park.service';
 
 
