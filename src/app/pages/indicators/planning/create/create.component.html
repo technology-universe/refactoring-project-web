@@ -27,7 +27,7 @@
                         <input type="hidden" formControlName="id">
 
                         <div class="row">
-                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
+                            <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="custom-select" formControlName="report" (change)="onReportChange($event.target.value)">
                                     <option *ngFor="let report of reports" [value]="report.id">{{report.name}}</option>
@@ -36,7 +36,7 @@
                         </div>
 
                         <div class="row">
-                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
+                            <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
                                 <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
@@ -47,14 +47,36 @@
                             </div>
                         </div>
 
-                        <div class="row">
-                            <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
-                            <div class="col-lg-8 col-md-7">
-                                <select class="custom-select" formControlName="year">
-                                    <option *ngFor="let year of years" [value]="year">{{year}}</option>
-                                </select>
+                        <ng-container *ngIf="actionFormGroupComtrol.report.value == '1'">
+                            <div class="row">
+                                <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
+                                <div class="col-lg-3 col-md-3">
+                                    <select class="custom-select" formControlName="year">
+                                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-1 col-md-1"></div>
+
+                                <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}</label>
+                                <div class="col-lg-3 col-md-2">
+                                    <select class="custom-select" formControlName="origin">
+                                        <option *ngFor="let origin of origins" [value]="origin">{{origin}}</option>
+                                    </select>
+                                </div>
                             </div>
-                        </div>
+                        </ng-container>
+
+                        <ng-container *ngIf="actionFormGroupComtrol.report.value != '1'">
+                            <div class="row">
+                                <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
+                                <div class="col-lg-8 col-md-7">
+                                    <select class="custom-select" formControlName="year">
+                                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </ng-container>
 
                         <div class="row" *ngIf="planId">
                             <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
