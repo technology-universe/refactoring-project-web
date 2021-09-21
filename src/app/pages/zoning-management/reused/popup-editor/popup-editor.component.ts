@@ -142,7 +142,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   saveUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
     //delete fields code when update
-    delete editResult["Code"]; 
+    //delete editResult["Code"]; 
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
       let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
       //edit coordinates

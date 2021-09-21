@@ -7,11 +7,18 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
+//import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
+import { IndustrialParksModel } from '../shared/models/industrial-parks.model';
+//import { industrialParksService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+import { IndustrialParksService } from '@app/pages/zoning-management/shared/services/industrial-parks.service';
+import { IndustrialParkCreateComponent } from './industrial-park-create/industrial-park-create.component';
+// import { IndustrialParkDetailComponent } from './industrial-park-detail/industrial-park-detail.component';
 import { StageModel } from '../shared/models/stage.model';
 import { DetailParkComponent } from './detail/detail.component';
 import { IndustrialParkModel } from '../shared/models/industrial-park.model';
 import { IndustrialParkCreateComponent } from './industrial-park-create/industrial-park-create.component';
 import { IndustrialParkService } from '../shared/services/industrial-park.service';
+
 
 @Component({
     selector: 'industrial-park',
@@ -19,9 +26,10 @@ import { IndustrialParkService } from '../shared/services/industrial-park.servic
     styleUrls: ['./industrial-park.component.scss']
 })
 export class IndustrialParkComponent implements OnInit {
-    /*****************************************
-    **Component hiển thị thông tin quy hoạch**
-    ******************************************/
+
+  /***********************************************************
+    **Component hiển thị thông tin quy hoạch khu công nghiệp**
+    **********************************************************/
     @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate;
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(DetailParkComponent) _detailComponent;
@@ -31,7 +39,7 @@ export class IndustrialParkComponent implements OnInit {
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialParks: IndustrialParkModel[] = [];
+    listIndustrialParks: IndustrialParksModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -59,7 +67,7 @@ export class IndustrialParkComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialParksService: IndustrialParkService, public activatedRoute: ActivatedRoute) {
+        private industrialParksService: IndustrialParksService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
