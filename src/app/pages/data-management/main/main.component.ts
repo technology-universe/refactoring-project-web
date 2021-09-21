@@ -54,6 +54,7 @@ export class MainComponent implements AfterViewInit {
   isShowLayerList: boolean = false;
   isShowSearchWidget: boolean = false;
   isShowEditorWidget: boolean = false;
+  isUpdatingFeature: boolean = false;
 
   listLayers: LayerListModel[] = [];
   listFeatureLayers: ListFeatureLayersModal[] = [];
@@ -108,6 +109,10 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     }.bind(this));
+
+    this.mapService.listenZoomEnd(this._view, () => {
+      if(!this.isUpdatingFeature) this.mapService.removeDragGraphic();
+    })
   }
 
   ngOnDestroy(): void {
@@ -399,6 +404,7 @@ export class MainComponent implements AfterViewInit {
   zoomToFeature($event){
     if ($event.shape) {
       let shape = $event.shape.value as ShapeModel;
+      this.getClickData({Id: $event.id.value})
       if (shape.type === "Point"){
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
@@ -501,6 +507,11 @@ export class MainComponent implements AfterViewInit {
     this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
     let data = $event.data;
     this._popupEditor.open(this.selectedLayerToUpdate, data);
+    this.isUpdatingFeature = true;
+  }
+
+  onClosePopupUpdate(){
+    this.isUpdatingFeature = false;
   }
 
   onSubmitPopupCreate($event){
@@ -550,14 +561,13 @@ export class MainComponent implements AfterViewInit {
     let obj = this.dataProcessingForActionObj(data) as any;
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
-        
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // this.mapService.removeDragGraphic();
+          this.isUpdatingFeature = false;
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
-          if (obj.shape){    
-            
+          if (obj.shape){
             // let fLayer = this.returnFeatureLayerByObjClass(layerCode, layerSubCode);
             // let query = fLayer.createQuery();          
             // query.where = "Id = '" + featureId + "'";
@@ -574,17 +584,12 @@ export class MainComponent implements AfterViewInit {
             //   fLayer.applyEdits({updateFeatures: [feature]});
             //   fLayer.refresh()
             // }.bind(this));
-
-            this._view.extent = this._view.extent;
-            this._view.center.x = this._view.center.x + 1000;
-            this._view.goTo(this._view.center);
-            setTimeout(() => {
-              this.mapImageLayers.refresh();
-              this.getClickData({Id: featureId});
-            }, 1000);
+            this.mapImageLayers.refresh();
+            this.getClickData({Id: featureId});
           } else {
             this.mapImageLayers.refresh();
             this.getClickData({Id: featureId})
+            this._popupEditor.closeAndRemoveGraphic();
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

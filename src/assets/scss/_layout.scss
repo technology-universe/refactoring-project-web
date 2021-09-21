@@ -460,6 +460,22 @@ p-treetable{
       }
     }
   }
+
+  .p-treetable-scrollable-body::-webkit-scrollbar {
+      width: -webkit-fill-available;
+      height: -webkit-fill-available;
+  }
+
+  .p-treetable-scrollable-body::-webkit-scrollbar-track {
+      background-color: transparent;
+  }
+
+  .p-treetable-scrollable-body::-webkit-scrollbar-thumb {
+      background-color: #d6dee1;
+      border-radius: 20px;
+      border: 6px solid transparent;
+      background-clip: content-box;
+  }
 }
 // Dropdown Tree PrimeNG 
 .dropdownTree_container{
@@ -527,5 +543,17 @@ p-table{
         }
       }
     }
+  }
+}
+
+p-multiSelect {
+  .p-multiselect-label-container {
+    font-family: "ubuntu-medium", sans-serif;
+    font-size: 11.7px !important;
+  }
+
+  .p-multiselect-item {
+    font-family: "ubuntu-medium", sans-serif;
+    font-size: 11.7px !important;
   }
 }

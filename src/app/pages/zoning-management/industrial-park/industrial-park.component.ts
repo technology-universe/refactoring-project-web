@@ -14,12 +14,16 @@ import { IndustrialParksService } from '@app/pages/zoning-management/shared/serv
 import { IndustrialParkCreateComponent } from './industrial-park-create/industrial-park-create.component';
 // import { IndustrialParkDetailComponent } from './industrial-park-detail/industrial-park-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+import { DetailParkComponent } from './detail/detail.component';
+import { IndustrialParkModel } from '../shared/models/industrial-park.model';
+import { IndustrialParkCreateComponent } from './industrial-park-create/industrial-park-create.component';
+import { IndustrialParkService } from '../shared/services/industrial-park.service';
 
 
 @Component({
-  selector: 'industrial-park',
-  templateUrl: './industrial-park.component.html',
-  styleUrls: ['./industrial-park.component.scss']
+    selector: 'industrial-park',
+    templateUrl: './industrial-park.component.html',
+    styleUrls: ['./industrial-park.component.scss']
 })
 export class IndustrialParkComponent implements OnInit {
 
@@ -27,8 +31,8 @@ export class IndustrialParkComponent implements OnInit {
     **Component hiển thị thông tin quy hoạch khu công nghiệp**
     **********************************************************/
     @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate;
-    //@ViewChild(IndustrialParkDetailComponent) _industrialParkDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(DetailParkComponent) _detailComponent;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
@@ -53,7 +57,7 @@ export class IndustrialParkComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    indParkId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -103,8 +107,8 @@ export class IndustrialParkComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.title = "zoning-management-ind-park-confirmdelete_title";
+        this.subTitle = "zoning-management-ind-park-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
@@ -115,7 +119,7 @@ export class IndustrialParkComponent implements OnInit {
             this.industrialParksService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+                    this.toast.success(this.translate.instant('zoning-management-ind-park-delete-success'));
                     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
@@ -132,7 +136,7 @@ export class IndustrialParkComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.getStage()
+        this.getStage();
         //
         this.stage = this.stageCodeValue
         //
@@ -165,17 +169,17 @@ export class IndustrialParkComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.indParkId = "";
                 this._industrialParkCreate.modeView = "create";
-                this._industrialParkCreate.indCltCode = this.indCltCode;
+                this._industrialParkCreate.indParkId = this.indParkId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.indParkId = id;
                 this._industrialParkCreate.modeView = "edit";
-                this._industrialParkCreate.indCltCode = this.indCltCode;
+                this._industrialParkCreate.indParkId = this.indParkId;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.indParkId = id;
                 this._industrialParkCreate.modeView = "view";
-                this._industrialParkCreate.isHidden = this.indCltCode;
+                this._industrialParkCreate.indParkId = this.indParkId;
             }
             this.passStageCode = this.stage
             this._industrialParkCreate.passStageCode = this.passStageCode
@@ -211,5 +215,22 @@ export class IndustrialParkComponent implements OnInit {
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
+
     //#endregion
+
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.indParkId = id
+            this._detailComponent.open()    
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
+
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
 }

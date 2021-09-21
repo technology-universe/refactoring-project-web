@@ -1,0 +1,297 @@
+<div class="card stretch-card industrial-clusters" [hidden]="isHidden">
+    <industrial-clusters-create [indCltId]="indCltId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></industrial-clusters-create>
+    <industrial-cluster-detail (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()"></industrial-cluster-detail>
+
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">
+                <span>{{'zoning-management-ind-cluster-detail' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="pr-5 pl-5">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <!-- Mã dự án -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-code' | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span class="font-weight-bold">{{indClusterDetail.code}}</span>
+                                </div>
+                            </div>
+                            <!-- Giai đoạn -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-stage' | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.stageCode">{{indClusterDetail.stage.name}}</span>
+                                    <span *ngIf="!indClusterDetail.stageCode"
+                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <!-- Đính kèm -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-attached-file' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.attachedFile">{{indClusterDetail.attachedFile}}</span>
+                                    <span *ngIf="!indClusterDetail.attachedFile"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+                                    <button class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                        (click)="downloadFile()">
+                                        <i class="mdi mdi-download"></i></button>
+                                </div>
+                            </div>
+                            <!-- Số CCN mới -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-number-of-new-industrial-clusters' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="indClusterDetail.numOfNewIndClt">{{indClusterDetail.numOfNewIndClt}}</span>
+                                    <span *ngIf="!indClusterDetail.numOfNewIndClt"
+                                        class="not-found-content"><i>{{'global_no-infor' |
+                                            translate}}</i></span>
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+                                    <button class="btn btn-success ml-2"
+                                        title="{{'zoning-management-detail-button' | translate}}"
+                                        (click)="openIndustrialClusterDetail('CCN_MOI')">
+                                        <i class="mdi mdi-dots-horizontal"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Số CCN chỉnh trang -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-number-of-upgraded-industrial-clusters' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="indClusterDetail.numOfUpgIndClt">{{indClusterDetail.numOfUpgIndClt}}</span>
+                                    <span *ngIf="!indClusterDetail.numOfUpgIndClt"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+                                    <button class="btn btn-success ml-2"
+                                        title="{{'zoning-management-detail-button' | translate}}"
+                                        (click)="openIndustrialClusterDetail('CCN_CHINHTRANG')"><i
+                                            class="mdi mdi-dots-horizontal"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Số CCN mở rộng -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-number-of-idustrial-clusters-expanded'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="indClusterDetail.numOfNewIndCltExp">{{indClusterDetail.numOfNewIndCltExp}}</span>
+                                    <span *ngIf="!indClusterDetail.numOfNewIndCltExp"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+                                    <button class="btn btn-success ml-2"
+                                        title="{{'zoning-management-detail-button' | translate}}"
+                                        (click)="openIndustrialClusterDetail('CCN_MORONG')"><i
+                                            class="mdi mdi-dots-horizontal"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Số CCN lũy kế -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-accumulation-of-industrial-clusters'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.accOfIndClt">{{indClusterDetail.accOfIndClt}}</span>
+                                    <span *ngIf="!indClusterDetail.accOfIndClt"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Ngành nghề ưu tiên -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-priority-industry'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="listCareer != ''">{{listCareer}}</span>
+                                    <span *ngIf="listCareer == ''" class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Diện tích -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-maximum-area'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.maxArea">{{indClusterDetail.maxArea}}</span>
+                                    <span *ngIf="!indClusterDetail.maxArea"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-12">
+
+                            <!-- Diện tích lũy kế -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="indClusterDetail.accOfIndCltLandArea">{{indClusterDetail.accOfIndCltLandArea}}</span>
+                                    <span *ngIf="!indClusterDetail.accOfIndCltLandArea"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Diện tích tối đa sau mở rộng -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-maximum-area-after-expansion'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="indClusterDetail.maxAreaAftExp">{{indClusterDetail.maxAreaAftExp}}</span>
+                                    <span *ngIf="!indClusterDetail.maxAreaAftExp"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!--  TỈ lệ lắp đầy -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-fill-rate'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.fillRate">{{indClusterDetail.fillRate}}</span>
+                                    <span *ngIf="!indClusterDetail.fillRate"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Chi phí giải phóng mặt bằng -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-site-compensation-cost'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.siteCpstCost">{{indClusterDetail.siteCpstCost}}</span>
+                                    <span *ngIf="!indClusterDetail.siteCpstCost"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Chi phí đầu tư hạ tầng -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-infrastructure-investment-costs'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.infIvmCost">{{indClusterDetail.infIvmCost}}</span>
+                                    <span *ngIf="!indClusterDetail.infIvmCost"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Chi phí đầu tư hạ tầng ngoài CNN -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-infrastructure-investment-costs-outside-the-industrial-cluster'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="indClusterDetail.infIvmCostOutSide">{{indClusterDetail.infIvmCostOutSide}}</span>
+                                    <span *ngIf="!indClusterDetail.infIvmCostOutSide"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Created At -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-create-at'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.createdAt">{{indClusterDetail.createdAt}}</span>
+                                    <span *ngIf="!indClusterDetail.createdAt"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Updated at -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-updated-at'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.updatedAt">{{indClusterDetail.updatedAt}}</span>
+                                    <span *ngIf="!indClusterDetail.updatedAt"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Quy hoạch được áp dụng -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-cluster-isActive'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="indClusterDetail.isActive == '0'"><input type="checkbox"
+                                            disabled></span>
+                                    <span *ngIf="indClusterDetail.isActive == '1'"><input type="checkbox" checked
+                                            disabled></span>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
+                        <div class="col-lg-5 col-md-4" ngbDropdown display="static">
+                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                                {{'global_edit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span
+                                    class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

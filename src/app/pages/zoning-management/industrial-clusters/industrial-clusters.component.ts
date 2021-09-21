@@ -11,6 +11,7 @@ import { IndustrialClustersModel } from '../shared/models/industrial-clusters.mo
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { IndustrialClustersCreateComponent } from './industrial-clusters-create/industrial-clusters-create.component';
 import { StageModel } from '../shared/models/stage.model';
+import { DetailClusterComponent } from './detail/detail.component';
 
 @Component({
     selector: 'industrial-clusters',
@@ -23,11 +24,12 @@ export class IndustrialClustersComponent implements OnInit {
     ******************************************/
     @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(DetailClusterComponent) _detailComponent;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationMain = new EventEmitter<object>();
-
+    @Output() choseLocationIndCltDet = new EventEmitter<object>();
     //#region variable constant
     listIndustrialClusters: IndustrialClustersModel[] = [];
     page: number = 1;
@@ -47,7 +49,7 @@ export class IndustrialClustersComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    indCltId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -159,20 +161,17 @@ export class IndustrialClustersComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.indCltId = "";
                 this._industrialClusterCreate.modeView = "create";
-                this._industrialClusterCreate.isShowDetail = false;
-                this._industrialClusterCreate.indCltCode = this.indCltCode;
+                this._industrialClusterCreate.indCltId = this.indCltId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.indCltId = id;
                 this._industrialClusterCreate.modeView = "edit";
-                this._industrialClusterCreate.isShowDetail = false;
-                this._industrialClusterCreate.indCltCode = this.indCltCode;
+                this._industrialClusterCreate.indCltId = this.indCltId;
             } else if (modeView === "view") {
-                this.indCltCode = id;
+                this.indCltId = id;
                 this._industrialClusterCreate.modeView = "view";
-                this._industrialClusterCreate.isShowDetail = true
-                this._industrialClusterCreate.indCltCode = this.indCltCode;
+                this._industrialClusterCreate.indCltId = this.indCltId;
             }
             this.passStageCode = this.stage
             this._industrialClusterCreate.passStageCode = this.passStageCode
@@ -185,8 +184,6 @@ export class IndustrialClustersComponent implements OnInit {
     closeCreateComponent() {
         this.isShowCreate = false;
         this.searchData(this.sortBy, this.sortOrder, this.searchKey);
-        this._industrialClusterCreate.isShowDetail = false;
-        this.disableAll(false);
     }
 
     getStage() {
@@ -211,16 +208,21 @@ export class IndustrialClustersComponent implements OnInit {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
 
-    disableAll(check: boolean) {
-        let inputs = document.querySelectorAll("input");
-        inputs.forEach(a => {
-            a.disabled = check;
-        })
-
-        let selects = document.querySelectorAll("select");
-        selects.forEach(s => {
-            s.disabled = check;
-        })
-    }
     //#endregion
+
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.indCltId = id
+            this._detailComponent.open()    
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
+
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
 }
