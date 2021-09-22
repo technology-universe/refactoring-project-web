@@ -746,6 +746,7 @@ export class MainComponent implements AfterViewInit {
 
   closePopupWard() {
     this.mapService.resetDraw();
+    this._industrialCluster.unHide();
   }
   onSelectLocation() {
     this.mapService.drawPoint((coord, geometry) => {

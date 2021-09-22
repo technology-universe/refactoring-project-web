@@ -72,7 +72,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log('ngonint');
         this.initFormGroup();
         // this.getAllWard();
     }
@@ -112,7 +111,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                     if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
-                    console.log('change actionFormGroup');
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
                         code: this.listDetail.code,
@@ -232,7 +230,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     //#endregion
@@ -334,7 +332,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     close() {
         this.isHidden = true;
-        console.log('change actionFormGroup');
         this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
@@ -362,12 +359,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listDetail = null
         this.industrialClustersDetailService.districtWardCoord = null;
         this.onClose.emit();
-        console.log({close: this.actionFormGroup.value});
     }
 
     unHide() {
         this.isHidden = false;
-        console.log({unHide: this.actionFormGroup.value});
+        if (this.industrialClustersDetailService.detailFormGroup) {
+            this.actionFormGroup = this.industrialClustersDetailService.detailFormGroup;
+            this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
+        }
         this.actionFormGroup.patchValue({
             "districtCode": this.industrialClustersDetailService.districtCode,
             "wardCode": this.industrialClustersDetailService.wardCode
@@ -485,5 +484,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     openChoseLocation() {
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+        this.industrialClustersDetailService.detailFormGroup = this.actionFormGroup;
+        this.industrialClustersDetailService.typeIndClt = this.typeIndClt;
     }
 }

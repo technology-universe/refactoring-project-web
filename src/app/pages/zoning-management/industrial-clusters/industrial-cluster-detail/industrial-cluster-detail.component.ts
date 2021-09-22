@@ -204,11 +204,15 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
 
   closeIndustrialClusterDetailCreate() {
+    if (this.industrialClustersDetailService.typeIndClt || this.industrialClustersDetailService.typeIndClt !== "" || this.typeIndClt !== "") {
+      this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
+    }
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
+  //#region show detail
   openDetailComponent(id: string) {
     this._detailComponent.indCltDetailId = id
     this._detailComponent.indCltCode = this.industrialClusterCode
@@ -229,4 +233,5 @@ export class IndustrialClusterDetailComponent implements OnInit {
     this._industrialClusterDetailCreateComponent.open();
     this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
   }
+  //#endregion show detail
 }

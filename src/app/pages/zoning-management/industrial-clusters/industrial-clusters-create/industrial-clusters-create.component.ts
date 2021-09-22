@@ -360,7 +360,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     //#region primary industry
     openPriIndustry() {
-        console.log('openPriIndustry open');
     }
     //#endregion
 

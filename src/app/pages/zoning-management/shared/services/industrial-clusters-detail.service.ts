@@ -37,6 +37,8 @@ export class IndustrialClustersDetailService {
         industrialClustersDetailType: ''
     }
 
+    detailFormGroup: any;
+    typeIndClt: any;
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";
