@@ -3,7 +3,7 @@
                     [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
                     (onClose)="closeIndustrialClusterDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </industrial-cluster-detail-create>
-    <app-detail-ind-cluster-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()"></app-detail-ind-cluster-detail>
+    <app-detail-ind-cluster-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()" (onAction)="openDetailCreate($event)"></app-detail-ind-cluster-detail>
 
     <div class="card-header">
         <div class="row">

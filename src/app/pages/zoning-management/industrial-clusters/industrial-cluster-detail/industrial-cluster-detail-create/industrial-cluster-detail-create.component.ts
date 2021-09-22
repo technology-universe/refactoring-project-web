@@ -72,6 +72,12 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        console.log('ngonint');
+        this.initFormGroup();
+        // this.getAllWard();
+    }
+
+    initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
@@ -93,8 +99,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             industrialClustersCode: new FormControl(''),
             industrialClustersDetailType: new FormControl(this.typeIndClt)
         });
-        
-        // this.getAllWard();
     }
 
     //#region load data & crud data
@@ -108,6 +112,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                     if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
+                    console.log('change actionFormGroup');
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
                         code: this.listDetail.code,
@@ -264,7 +269,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     get totalInvestment() {
         return this.actionFormGroup.get('totalInvestment')
     }
-
     get siteCpstCost() {
         return this.actionFormGroup.get('siteCpstCost')
     }
@@ -330,6 +334,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     close() {
         this.isHidden = true;
+        console.log('change actionFormGroup');
         this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
@@ -357,15 +362,18 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.listDetail = null
         this.industrialClustersDetailService.districtWardCoord = null;
         this.onClose.emit();
+        console.log({close: this.actionFormGroup.value});
     }
 
     unHide() {
         this.isHidden = false;
+        console.log({unHide: this.actionFormGroup.value});
         this.actionFormGroup.patchValue({
             "districtCode": this.industrialClustersDetailService.districtCode,
             "wardCode": this.industrialClustersDetailService.wardCode
         });
         this.getWard(this.industrialClustersDetailService.districtCode);
+        
     }
     //#endregion
 
