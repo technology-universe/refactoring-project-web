@@ -105,8 +105,8 @@ export class MarketDetailCreateComponent implements OnInit {
                         address: this.listDetail.address == null ? '' : this.listDetail.address,
                         area: this.listDetail.area,
                         kiot: this.listDetail.kiot,
-                        kind: this.listDetail.kind == null ? '' : this.listDetail.kind,
-                        type: this.listDetail.typeDetail == null ? '' : this.listDetail.typeDetail,
+                        kind: this.listDetail.kind == null ? '' : this.listDetail.kind.code,
+                        type: this.listDetail.typeDetail == null ? '' : this.listDetail.typeDetail.code,
                         managementRole: this.listDetail.managementRoles == null ? '' : this.listDetail.managementRoles,
                         investor: this.listDetail.investor == null ? null : this.listDetail.investor,
                         certificate: this.listDetail.certificateLand == null ? null : this.listDetail.certificateLand,
@@ -411,8 +411,8 @@ export class MarketDetailCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
-                    this.listMarketType = this.listTypes.filter(t => t.objClass == 'ITPMarket')
-                    this.listMarketKind = this.listTypes.filter(t => t.objClass == 'Kind')
+                    this.listMarketType = this.listTypes.filter(t => t.objClass == 'MarketType')
+                    this.listMarketKind = this.listTypes.filter(t => t.objClass == 'KindMarket')
                 } else {
                     this.toast.error(result.message);
                 }

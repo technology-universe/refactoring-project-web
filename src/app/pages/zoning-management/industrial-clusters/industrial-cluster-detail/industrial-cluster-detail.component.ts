@@ -158,6 +158,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
+    this._industrialClusterDetailCreateComponent.indCltDetId = this.industrialClustersDetailService.detailId
     this._industrialClusterDetailCreateComponent.unHide();
   }
   //#endregion
@@ -204,6 +205,8 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
 
   closeIndustrialClusterDetailCreate() {
+    this.typeIndClt = this._industrialClusterDetailCreateComponent.typeIndClt
+    this.industrialClusterCode = this._industrialClusterDetailCreateComponent.industrialClusterCode
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
     this.isShowIndCltDetailCreate = false;
   }

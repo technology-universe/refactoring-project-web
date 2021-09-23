@@ -44,6 +44,7 @@ export class DetailClusterComponent implements OnInit {
 
     open() {
         this.isHidden = false;
+        this.service.indCltId = this.indCltId
         this.getDetail();
     }
 
@@ -153,4 +154,10 @@ export class DetailClusterComponent implements OnInit {
         this.choseLocationIndCltDet.emit();
         this.isHidden = true;
       }
+
+      async unHide() {
+        this.isHidden = false;
+        await this._createClusters.unHide().toPromise();
+    }
+
 }

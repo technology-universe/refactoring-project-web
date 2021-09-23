@@ -290,6 +290,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.service.indCltId = this.indCltId
         this.selectedCareer = []
         this.isHidden = false;
         this.initFormGroup();
@@ -353,8 +354,12 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     closeIndustrialClusterDetail() {
+        this.isCreatePage = false
         this.isShowIndCltDet = false;
-        // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+        this.indCltId = this.service.indCltId;
+        this.getCareers()
+        this.getStage()
+        this.loadData()
     }
     //#endregion
 

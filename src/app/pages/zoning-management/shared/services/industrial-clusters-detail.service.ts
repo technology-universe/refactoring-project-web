@@ -44,7 +44,7 @@ export class IndustrialClustersDetailService {
     districtWardCoord: any;
     apiUrl = environment.MAIN_API_URL;
     token: string
-
+    detailId: string
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token");  
     }
