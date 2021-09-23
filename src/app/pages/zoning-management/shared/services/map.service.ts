@@ -927,7 +927,7 @@ export class MapService {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-
+    console.log(url);
     return this.http.put(url, updateData, { headers: headers });
   }
 

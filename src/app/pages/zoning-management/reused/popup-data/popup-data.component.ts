@@ -234,7 +234,7 @@ export class PopupDataComponent implements OnInit {
         this.loadDataIndustrialClusters(res.industrialClustersCode);
         break;
 
-      case "ITPIndustrialParksDetail":
+      case "ITPIndustrialParkDetail":
         this.loadDataIndustrialParks(res.industrialParksCode);
         break;
 
@@ -394,25 +394,25 @@ export class PopupDataComponent implements OnInit {
     }
   }
 
-  // loadDataMarket(code) {
-  //   try {
-  //     this.industrialParksService.getList("", "", "").subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       if (result.code == 0) {
-  //         let res: any;
-  //         res = result.data.filter(item => item.code === code);
-  //         this._zoningInfoData = res[0];
-  //         this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     });
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
+  loadDataMarket(code) {
+    try {
+      this.industrialParksService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 
 
 
