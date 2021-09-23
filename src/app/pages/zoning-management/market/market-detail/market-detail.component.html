@@ -10,7 +10,10 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-market-det' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_MOI'">{{'zoning-management-market-det-est' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_GIAITOA'">{{'zoning-management-market-det-dis' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_NANGCAP'">{{'zoning-management-market-det-upg' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_DUAKHOIQH'">{{'zoning-management-market-det-can' | translate}}</span>
             </h4>
         </div>
     </div>

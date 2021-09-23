@@ -6,8 +6,15 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage">{{'zoning-management-market-det-update' | translate}}</span>
-                <span *ngIf="isCreatePage">{{'zoning-management-market-det-create' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeMarket == 'CHO_MOI'">{{'zoning-management-market-det-update-est' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeMarket == 'CHO_GIAITOA'">{{'zoning-management-market-det-update-dis' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeMarket == 'CHO_NANGCAP'">{{'zoning-management-market-det-update-upg' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeMarket == 'CHO_DUAKHOIQH'">{{'zoning-management-market-det-update-can' | translate}}</span>
+                
+                <span *ngIf="isCreatePage && typeMarket == 'CHO_MOI'">{{'zoning-management-market-det-create-est' | translate}}</span>
+                <span *ngIf="isCreatePage && typeMarket == 'CHO_GIAITOA'">{{'zoning-management-market-det-create-dis' | translate}}</span>
+                <span *ngIf="isCreatePage && typeMarket == 'CHO_NANGCAP'">{{'zoning-management-market-det-create-upg' | translate}}</span>
+                <span *ngIf="isCreatePage && typeMarket == 'CHO_DUAKHOIQH'">{{'zoning-management-market-det-create-can' | translate}}</span>
             </h4>
         </div>
     </div>

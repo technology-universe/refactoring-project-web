@@ -1375,8 +1375,14 @@
     "zoning-management-market-create": "Tạo mới thông tin quy hoạch chợ",
     "zoning-management-market-update": "Cập nhật thông tin quy hoạch chợ",
 
-    "zoning-management-market-det-create": "Tạo mới phân bố quy hoạch chợ",
-    "zoning-management-market-det-update": "Cập nhật phân bố quy hoạch chợ",
+    "zoning-management-market-det-create-est": "Tạo mới phân bố quy hoạch chợ mới",
+    "zoning-management-market-det-create-dis": "Tạo mới phân bố quy hoạch chợ giải tỏa",
+    "zoning-management-market-det-create-upg": "Tạo mới phân bố quy hoạch chợ nâng cấp",
+    "zoning-management-market-det-create-can": "Tạo mới phân bố quy hoạch chợ đưa ra khỏi quy hoạch",
+    "zoning-management-market-det-update-est": "Cập nhật phân bố quy hoạch chợ mới",
+    "zoning-management-market-det-update-dis": "Cập nhật phân bố quy hoạch chợ giải tỏa",
+    "zoning-management-market-det-update-upg": "Cập nhật phân bố quy hoạch chợ nâng cấp",
+    "zoning-management-market-det-update-can": "Cập nhật phân bố quy hoạch chợ đưa ra khỏi quy hoạch",
     "zoning-management-market-det-code": "Mã chợ",
     "zoning-management-market-det-name": "Tên chợ",
     "zoning-management-market-det-district": "Huyện/Thị xã/Thành phố",
@@ -1393,11 +1399,14 @@
     "zoning-management-market-det-note": "Ghi chú",
     "zoning-management-market-det-create-at": "Thời điểm tạo",
     "zoning-management-market-det-updated-at": "Thời điểm cập nhật",
-    "zoning-management-market-det": "Phân bố quy hoạch Chợ",
     "zoning-management-market-det-code-required": "Vui lòng nhập mã Chợ",
     "zoning-management-market-det-name-required": "Vui lòng nhập tên Chợ",
     "zoning-management-market-det-type-select": "--- Chọn loại chợ ---",
     "zoning-management-market-det-kind-select": "--- Chọn hạng chợ ---",
+    "zoning-management-market-det-est": "Phân bố quy hoạch Chợ mới",
+    "zoning-management-market-det-dis": "Phân bố quy hoạch Chợ giải tỏa",
+    "zoning-management-market-det-upg": "Phân bố quy hoạch Chợ nâng cấp",
+    "zoning-management-market-det-can": "Phân bố quy hoạch Chợ đưa ra khỏi quy hoạch",
 
     "zoning-management-supermarket": "Quy hoạch Siêu thị", 
     "zoning-management-supermarket-code": "Mã dự án quy hoạch",
@@ -1747,7 +1756,8 @@
     "zoning-management-detail-button": "Chi tiết phân bố",
 
     "popup-data-title_zoning": "Thông tin Quy hoạch",
-    "zoning-management-det-type": "Loại phân bố"
+    "zoning-management-det-type": "Loại phân bố",
+    "category-error-delete": "Không thể xóa. Vui lòng kiểm tra lại!"
     
 }
 

@@ -121,11 +121,18 @@ export class MainComponent implements OnInit {
         this.routerService.navigate(['category/industry-and-trade/6/update', id], { queryParams: {} });
     }
 
-    delete(id: string) {
-        this.title = "category-ins-trade-target-confirmdelete_title";
-        this.subTitle = "category-ins-trade-target-confirmdelete_subtitle";
-        this.modalType = "delete";
-        this.deleteModal.open(id);
+    delete(node: any) {
+        let children = [];
+        this.treeService.findChildrenNode(node.node, node.node, children);
+        if (children.length > 0) {
+            return this.toast.error(this.translate.instant('category-error-delete'))
+        }
+        else {
+            this.title = "category-ins-trade-target-confirmdelete_title";
+            this.subTitle = "category-ins-trade-target-confirmdelete_subtitle";
+            this.modalType = "delete";
+            this.deleteModal.open(node.node.data.id);
+        }
     }
 
     submit($event) {

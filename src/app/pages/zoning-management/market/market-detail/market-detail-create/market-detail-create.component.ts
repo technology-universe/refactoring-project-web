@@ -106,7 +106,7 @@ export class MarketDetailCreateComponent implements OnInit {
                         area: this.listDetail.area,
                         kiot: this.listDetail.kiot,
                         kind: this.listDetail.kind == null ? '' : this.listDetail.kind.code,
-                        type: this.listDetail.typeDetail == null ? '' : this.listDetail.typeDetail.code,
+                        type: this.listDetail.type == null ? '' : this.listDetail.type.code,
                         managementRole: this.listDetail.managementRoles == null ? '' : this.listDetail.managementRoles,
                         investor: this.listDetail.investor == null ? null : this.listDetail.investor,
                         certificate: this.listDetail.certificateLand == null ? null : this.listDetail.certificateLand,
@@ -115,7 +115,7 @@ export class MarketDetailCreateComponent implements OnInit {
                         createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
                         updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
                         marketPlanningCode: this.marketCode,
-                        marketDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
+                        marketDetailType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
                     });
                 } else {
                     this.toast.error(result.message);
@@ -132,7 +132,7 @@ export class MarketDetailCreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as MarketDetailModel;
     
-        let districValue = {
+        let districtValue = {
             'code': data.districtCode
         }
 
@@ -140,8 +140,8 @@ export class MarketDetailCreateComponent implements OnInit {
             'code': data.wardCode
         }
 
-        let typeValue = {
-            'code': this.typeMarket
+        let typeDetailValue = {
+            'code': this.listDetail.typeDetail.code
         }
 
         let shape: any;
@@ -152,17 +152,23 @@ export class MarketDetailCreateComponent implements OnInit {
               }
         } else shape = null;
 
+        let kindValue = {
+            code: data.kind.code
+        }
+        let typeValue = {
+            code: data.type.code
+        }
         const reqObjectData = {
             id: data.id ? data.id : null,
             code: data.code ? data.code : null,
             name: data.name ? data.name : null,
-            district: data.districtCode ? districValue : null,
+            district: data.districtCode ? districtValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
             area: data.area ? data.area : null,
             kiot: data.kiot ? data.kiot : null,
-            kind: data.kind ? data.kind : null,
-            typeDetail: data.type ? data.type : null,
+            kind: data.kind ? kindValue : null,
+            type: data.type ? typeValue : null,
             managementRoles: form.managementRole ? form.managementRole : null,
             investor: data.investor ? data.investor : null,
             certificateLand: form.certificate ? form.certificate : null,
@@ -171,7 +177,7 @@ export class MarketDetailCreateComponent implements OnInit {
             createdAt: data.createdAt ? data.createdAt : null,
             updatedAt: data.updatedAt ? data.updatedAt : null,
             marketPlanningCode: form.marketPlanningCode ? form.marketPlanningCode : null,
-            type: form.marketDetailType ? typeValue : null,
+            typeDetail: form.marketDetailType ? typeDetailValue : null,
             shape: shape
         }
         if (data.id.toString() === '' || data.id == null) {
@@ -300,7 +306,7 @@ export class MarketDetailCreateComponent implements OnInit {
         // Loại chợ
         this.getMarketDetailType()
 
-        this.getObjTypeByObjClass("MarketType", this.typeMarket)
+        this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket)
     }
 
     close() {
