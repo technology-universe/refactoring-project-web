@@ -370,16 +370,14 @@ export const Constant = {
     ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
 
     // ITP Market
-    ITP_MARKET_LIST: 'ITPMarket',
-    ITP_MARKET_SEARCH: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_LIST: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MARKET_DETAIL: 'ITPMarket/{id}',
     ITP_MARKET_CREATE: "ITPMarket",
     ITP_MARKET_UPDATE: "ITPMarket/{id}",
     ITP_MARKET_DELETE: "ITPMarket/{id}",
 
     // ITP Mall
-    ITP_MALL_LIST: 'ITPMall',
-    ITP_MALL_SEARCH: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MALL_LIST: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MALL_DETAIL: 'ITPMall/{id}',
     ITP_MALL_CREATE: "ITPMall",
     ITP_MALL_UPDATE: "ITPMall/{id}",
@@ -477,16 +475,6 @@ export const Constant = {
     ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
     ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
 
-    // ITP INDUSTRIAL CLUSTER DETAIL
-    ITP_IND_PRK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    ITP_IND_PRK_DET_SEARCH: "ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    ITP_IND_PRK_DET_DETAIL: 'ITPIndustrialParkDetail/{id}',
-    ITP_IND_PRK_DET_CREATE: "ITPIndustrialParkDetail",
-    ITP_IND_PRK_DET_UPDATE: "ITPIndustrialParkDetail/{id}",
-    ITP_IND_PRK_DET_DELETE: "ITPIndustrialParkDetail/{id}",
-
-
-    
     // ITP PARK DETAIL
     ITP_IND_PARK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_IND_PARK_DET_SEARCH: "ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -510,4 +498,12 @@ export const Constant = {
     CAREER_UPDATE: 'Career/{id}',
     CAREER_DELETE: 'Career/{id}',
     CAREER_GET_BY_ID: 'Career/{id}',
+
+    // ITP PARK DETAIL
+    ITP_MARKET_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MARKET_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_DET_DETAIL: 'ITPMarketDetail/{id}',
+    ITP_MARKET_DET_CREATE: "ITPMarketDetail",
+    ITP_MARKET_DET_UPDATE: "ITPMarketDetail/{id}",
+    ITP_MARKET_DET_DELETE: "ITPMarketDetail/{id}",
 }

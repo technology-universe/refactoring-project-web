@@ -17,7 +17,7 @@ import { LayerListService } from '../../shared/services/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
-import { IndustrialParksService } from '@app/pages/zoning-management/shared/services/industrial-parks.service';
+import { IndustrialParkService } from '@app/pages/zoning-management/shared/services/industrial-park.service';
 
 @Component({
   selector: 'zoning-popup-data',
@@ -83,7 +83,7 @@ export class PopupDataComponent implements OnInit {
   constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService,
     private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService,
-    private industrialParksService: IndustrialParksService) {
+    private industrialParksService: IndustrialParkService) {
   }
 
   ngOnInit(): void {

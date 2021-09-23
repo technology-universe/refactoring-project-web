@@ -7,11 +7,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MarketCreateComponent } from './market-create/market-create.component';
 import { MarketDetailComponent } from './market-detail/market-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+import { MarketModel } from '../shared/models/market.model';
+import { MarketService } from '../shared/services/market.service';
 
 @Component({
   selector: 'market',
@@ -31,7 +31,7 @@ export class MarketComponent implements OnInit {
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialClusters: IndustrialClustersModel[] = [];
+    listMarket: MarketModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -49,7 +49,7 @@ export class MarketComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    marketId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -59,7 +59,7 @@ export class MarketComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
+        private marketService: MarketService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -74,12 +74,12 @@ export class MarketComponent implements OnInit {
     //#region load data & crud data
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
         try {
-            this.industrialClustersService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            this.marketService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listIndustrialClusters = result.data;
+                    this.listMarket = result.data;
                     if (this.stage != ''){
-                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                        this.listMarket = this.listMarket.filter(i => i.stageCode == this.stage)
                     }
                 } else {
                     this.toast.error(result.message);
@@ -99,8 +99,8 @@ export class MarketComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.title = "zoning-management-market-confirmdelete_title";
+        this.subTitle = "zoning-management-market-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
@@ -108,10 +108,10 @@ export class MarketComponent implements OnInit {
     submit($event) {
         this.deleteModal.close();
         try {
-            this.industrialClustersService.delete($event).subscribe(rs => {
+            this.marketService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+                    this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
                     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
@@ -161,17 +161,17 @@ export class MarketComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.marketId = "";
                 this._marketCreate.modeView = "create";
-                this._marketCreate.indCltCode = this.indCltCode;
+                this._marketCreate.marketId = this.marketId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.marketId = id;
                 this._marketCreate.modeView = "edit";
-                this._marketCreate.indCltCode = this.indCltCode;
+                this._marketCreate.marketId = this.marketId;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.marketId = "";
                 this._marketCreate.modeView = "view";
-                this._marketCreate.isHidden = this.indCltCode;
+                this._marketCreate.isHidden = this.marketId;
             }
             this.passStageCode = this.stage
             this._marketCreate.passStageCode = this.passStageCode

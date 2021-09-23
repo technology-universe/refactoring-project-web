@@ -24,10 +24,9 @@ export class DetailClusterDetailComponent implements OnInit {
     @Input() typeIndClt: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
-    @Output() onAction = new EventEmitter<object>();
 
     @ViewChild(ConfirmModalComponent) deleteModal;
-    // @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
+    @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
 
     indClusterDetail: IndustrialClusterDetailModel = this.service.sample
     isHidden: boolean = true;
@@ -89,14 +88,10 @@ export class DetailClusterDetailComponent implements OnInit {
     }
 
     edit() {
-        //this._industrialClusterDetailCreateComponent.industrialClusterCode = this.indClusterDetail.code;
-        //this._industrialClusterDetailCreateComponent.typeIndClt = this.indClusterDetail.type.code;
-        // this._industrialClusterDetailCreateComponent.indCltDetId = this.indClusterDetail.id;
-        // this._industrialClusterDetailCreateComponent.open();
-        this.onAction.emit({
-            detailId: this.indClusterDetail.id
-        });
-        this.close();
+        this._industrialClusterDetailCreateComponent.industrialClusterCode = this.indClusterDetail.code;
+        this._industrialClusterDetailCreateComponent.typeIndClt = this.indClusterDetail.type.code;
+        this._industrialClusterDetailCreateComponent.indCltDetId = this.indClusterDetail.id;
+        this._industrialClusterDetailCreateComponent.open();
     }
 
     closeIndustrialClusterDetailCreate() {
@@ -133,5 +128,5 @@ export class DetailClusterDetailComponent implements OnInit {
     choseLocation() {
         this.choseLocationIndCltDetCre.emit();
         this.isHidden = true;
-    }
+      }
 }

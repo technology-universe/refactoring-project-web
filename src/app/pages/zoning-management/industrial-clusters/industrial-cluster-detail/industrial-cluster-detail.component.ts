@@ -81,7 +81,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
         if (result.code == 0) {
           this.listIndustrialClustersDetail = result.data;
           this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type
-            && item.industrialClustersCode == this.industrialClusterCode);
+                                                                                      && item.industrialClustersCode == this.industrialClusterCode);
         } else {
           this.toast.error(result.message);
         }
@@ -217,7 +217,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
     this._detailComponent.indCltDetailId = id
     this._detailComponent.indCltCode = this.industrialClusterCode
     this._detailComponent.typeIndClt = this.typeIndClt;
-    this._detailComponent.open()
+    this._detailComponent.open()    
   }
 
   closeDetailComponent() {

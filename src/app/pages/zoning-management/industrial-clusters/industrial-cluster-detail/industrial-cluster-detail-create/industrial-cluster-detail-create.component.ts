@@ -72,11 +72,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.initFormGroup();
-        // this.getAllWard();
-    }
-
-    initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
@@ -98,6 +93,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             industrialClustersCode: new FormControl(''),
             industrialClustersDetailType: new FormControl(this.typeIndClt)
         });
+        
+        // this.getAllWard();
     }
 
     //#region load data & crud data
@@ -267,6 +264,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     get totalInvestment() {
         return this.actionFormGroup.get('totalInvestment')
     }
+
     get siteCpstCost() {
         return this.actionFormGroup.get('siteCpstCost')
     }
@@ -363,16 +361,11 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        if (this.industrialClustersDetailService.detailFormGroup) {
-            this.actionFormGroup = this.industrialClustersDetailService.detailFormGroup;
-            this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
-        }
         this.actionFormGroup.patchValue({
             "districtCode": this.industrialClustersDetailService.districtCode,
             "wardCode": this.industrialClustersDetailService.wardCode
         });
         this.getWard(this.industrialClustersDetailService.districtCode);
-        
     }
     //#endregion
 
