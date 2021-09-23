@@ -69,6 +69,10 @@ import { DetailClusterComponent } from './industrial-clusters/detail/detail.comp
 import { DetailClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/detail-detail/detail-detail.component';
 import { DetailParkComponent } from './industrial-park/detail/detail.component';
 import { DetailParkDetailComponent } from './industrial-park/industrial-park-detail/detail-detail/detail-detail.component';
+import { TargetPlanningCreateComponent } from './widgets/target-planning-create/target-planning-create.component';
+import { TargetPlanningComponent } from './widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from './widgets/diary-planning/diary-planning.component';
+import { DiaryTargetPlanningComponent } from './widgets/diary-target-planning/diary-target-planning.component';
 
 @NgModule({
   declarations: [
@@ -130,7 +134,12 @@ import { DetailParkDetailComponent } from './industrial-park/industrial-park-det
     DetailClusterComponent,
     DetailClusterDetailComponent,
     DetailParkComponent,
-    DetailParkDetailComponent
+    DetailParkDetailComponent,
+
+    TargetPlanningCreateComponent,
+    TargetPlanningComponent,
+    DiaryPlanningComponent,
+    DiaryTargetPlanningComponent
   ],
   imports: [
     CommonModule,

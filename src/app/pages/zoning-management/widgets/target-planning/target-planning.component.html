@@ -1,0 +1,31 @@
+<p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="targetTreeNodes" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Mã</th>
+            <th>Tên</th>
+            <th>Mô tả</th>
+
+            <th style="width: 10% !important;">{{'global_action' | translate}}</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+        <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+            <td>
+                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                {{rowData.code}}
+            </td>
+            <td>{{rowData.name}}</td>
+            <td>{{rowData.description}}</td>
+
+            <td style="width: 10% !important;">
+                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                    (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                    (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+            </td>
+        </tr>
+    </ng-template>
+</p-treeTable>
+
+<app-target-planning-create #targetCreateModal></app-target-planning-create>
+<confirm-modal #confirmTargetDeleteModal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
