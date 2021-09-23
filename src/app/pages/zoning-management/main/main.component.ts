@@ -698,7 +698,7 @@ export class MainComponent implements AfterViewInit {
           this.openIndustrialCluster();
           this.closeOtherWidgets("industrial-cluster");
           break;
-        case "ITPIndustrialParksDetail":
+        case "ITPIndustrialParkDetail":
           this.openIndustrialPark();
           this.closeOtherWidgets("industrial-park");
           break;

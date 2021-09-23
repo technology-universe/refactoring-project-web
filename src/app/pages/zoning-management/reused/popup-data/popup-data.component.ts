@@ -234,7 +234,7 @@ export class PopupDataComponent implements OnInit {
         this.loadDataIndustrialClusters(res.industrialClustersCode);
         break;
 
-      case "ITPIndustrialParksDetail":
+      case "ITPIndustrialParkDetail":
         this.loadDataIndustrialParks(res.industrialParksCode);
         break;
 
