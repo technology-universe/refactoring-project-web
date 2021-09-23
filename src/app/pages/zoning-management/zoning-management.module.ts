@@ -74,6 +74,7 @@ import { TargetPlanningComponent } from './widgets/target-planning/target-planni
 import { DiaryPlanningComponent } from './widgets/diary-planning/diary-planning.component';
 import { DiaryTargetPlanningComponent } from './widgets/diary-target-planning/diary-target-planning.component';
 import { DetailMarketComponent } from './market/detail-market/detail-market.component';
+import { DiaryPlanningCreateComponent } from './widgets/diary-planning-create/diary-planning-create.component';
 
 @NgModule({
   declarations: [
@@ -141,7 +142,8 @@ import { DetailMarketComponent } from './market/detail-market/detail-market.comp
     TargetPlanningComponent,
     DiaryPlanningComponent,
     DiaryTargetPlanningComponent,
-    DetailMarketComponent
+    DetailMarketComponent,
+    DiaryPlanningCreateComponent
   ],
   imports: [
     CommonModule,

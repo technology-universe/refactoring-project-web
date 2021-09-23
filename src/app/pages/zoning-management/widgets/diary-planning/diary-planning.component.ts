@@ -8,7 +8,7 @@ import { HideCategoryService } from '@app/pages/category/shared/services/hide-sh
 
 import { DiaryPlanningModel } from '../../shared/models/diary-planning.model';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
-
+import { DiaryPlanningCreateComponent } from '../../widgets/diary-planning-create/diary-planning-create.component';
 
 @Component({
   selector: 'app-diary-planning',
@@ -16,10 +16,14 @@ import { DiaryPlanningService } from '../../shared/services/diary-planning.servi
   styleUrls: ['./diary-planning.component.scss']
 })
 export class DiaryPlanningComponent implements OnInit {
+
+  @ViewChild('deleteModal') deleteModal;
+
+  planId: string;
+  classCode: string;
   diaryPlannings: DiaryPlanningModel[] = [];
 
   isHidden: boolean = true;
-  isCreatePage: boolean;
 
   page: number = 1;
   pageSize: number = 10;
@@ -28,12 +32,10 @@ export class DiaryPlanningComponent implements OnInit {
   sortBy: string = 'code';
   sortOrder: string = 'asc';
 
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild('diaryModal') private diaryModal: DiaryPlanningCreateComponent;
   title: string;
   subTitle: string;
   modalType: string;
-  objClass: string = 'BusinessAdmstrUnitTypes'
 
   constructor(private diaryPlanningService: DiaryPlanningService
     , private router: Router
@@ -41,12 +43,18 @@ export class DiaryPlanningComponent implements OnInit {
     , public translate: TranslateService, private hideCateSvc: HideCategoryService) { }
 
   ngOnInit(): void {
-    this.loadData(this.sortBy, this.sortOrder, this.searchKey);
+
+  }
+
+  ngAfterViewInit() {
+    this.diaryModal.passEntry.subscribe(() => {
+      this.closeDiaryModal();
+    });
   }
 
   open() {
     this.isHidden = false;
-    this.loadData('', '', '');
+    this.loadData();
   }
 
   back() {
@@ -55,12 +63,11 @@ export class DiaryPlanningComponent implements OnInit {
 
   close() {
     this.isHidden = true;
-    //this.onClose.emit();
   }
 
-  loadData(sortBy: string, sortOrder: string, searchKey: string) {
+  loadData() {
     try {
-      this.diaryPlanningService.getList().subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.planId, this.classCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.diaryPlannings = result.data;
@@ -75,23 +82,13 @@ export class DiaryPlanningComponent implements OnInit {
     }
   }
 
-  search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
-    this.loadData(this.sortBy, this.sortOrder, this.searchKey);
-  }
-
   create() {
-    this.routerService.navigate(['category/industry-and-trade/4/create'], { queryParams: {} });
-  }
-
-  edit(id: string) {
-    this.routerService.navigate(['category/industry-and-trade/4/update', id], { queryParams: {} });
+    this.openDiaryModal();
   }
 
   delete(id: string) {
-    this.title = "category-business-admstr-unit-type-confirmdelete_title";
-    this.subTitle = "category-business-admstr-unit-type-confirmdelete_subtitle";
+    this.title = "Xóa tiêu chí";
+    this.subTitle = "Bạn có chắc chắn muốn xóa tiêu chí";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -103,7 +100,7 @@ export class DiaryPlanningComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("delete-success"));
 
-          this.loadData(this.sortBy, this.sortOrder, this.searchKey);
+          this.loadData();
         } else {
           this.toast.error(result.message);
         }
@@ -116,30 +113,29 @@ export class DiaryPlanningComponent implements OnInit {
 
     this.deleteModal.close();
   }
-  // route to hide component
-  hide() {
-    this.routerService.navigate(['category/industry-and-trade/4/hide'], { queryParams: {} });
+
+
+
+  openDiaryModal() {
+    this.diaryModal.isCreatePage = true;
+    this.diaryModal.planningId = this.planId;
+    this.diaryModal.classCode = this.classCode;
+
+    this.diaryModal.resetForm();
+    this.diaryModal.open();
   }
 
-  toggleHide(id: any) {
-    let listHide = []
-    let reqObjectData = {
-      userId: this.hideCateSvc.userId,
-      objectId: id,
-      objClass: this.objClass
-    }
-    listHide.push(reqObjectData)
+  closeDiaryModal() {
+    this.loadData();
+  }
 
-    // tạo mới
-    this.hideCateSvc.create(listHide).subscribe(rs => {
-      let result = rs as ApiReturnModel;
-      if (result.code == 0) {
-        this.toast.success(this.translate.instant("hide-success"));
-        this.loadData(this.sortBy, this.sortOrder, this.searchKey)
-      }
-      else {
-        this.toast.error(result.message);
-      }
-    })
+  async edit(id: string) {
+    this.diaryModal.isCreatePage = false;
+    this.diaryModal.diaryId = id;
+    this.diaryModal.planningId = this.planId;
+    this.diaryModal.classCode = this.classCode;
+
+    await this.diaryModal.loadData();
+    this.diaryModal.open();
   }
 }

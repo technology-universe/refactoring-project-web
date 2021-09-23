@@ -1,13 +1,11 @@
-<div class="card stretch-card" [hidden]="isHidden">
+<div class="card stretch-card diary-planning" [hidden]="isHidden">
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
-                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                        class="mdi mdi-keyboard-backspace"></i></button>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="isCreatePage">{{'zoning-management-ind-cluster-create' | translate}}</span>
-                <span *ngIf="!isCreatePage">{{'zoning-management-ind-cluster-update' | translate}}</span>
+                <span>Danh sách nhật ký của qui hoạch</span>
             </h4>
         </div>
     </div>
@@ -16,12 +14,6 @@
             <div class="row">
                 <div class="col-12">
                     <div class="group-right-items row">
-                        <form class="app-search mr-2">
-                            <div class="position-relative">
-                                <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                            </div>
-                        </form>
-                        <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
                         <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>
                 </div>
@@ -33,18 +25,19 @@
                         <table class="table table-hover">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Content</th>
+                                    <th>Nhật ký</th>
+                                    <th>Ngày cập nhật</th>
                                     <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let diary of diaryPlannings | slice: (page-1) * pageSize : page * pageSize">
                                     <td>{{diary.content}}</td>
+                                    <td>{{diary.updateAt}}</td>
                                     <td class="text-center">
                                         <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(diary.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                         <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(diary.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                     </td>
-                                    <td class="text-center"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -62,3 +55,6 @@
         <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
     </div>
 </div>
+
+<confirm-modal #deleteModal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-diary-planning-create #diaryModal></app-diary-planning-create>

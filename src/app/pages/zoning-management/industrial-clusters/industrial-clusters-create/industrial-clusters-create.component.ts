@@ -14,6 +14,7 @@ import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { CareerModel } from '../../shared/models/career.model';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -26,6 +27,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
     @Input() indCltId: string;
     @Input() passStageCode: string;
@@ -431,5 +433,12 @@ export class IndustrialClustersCreateComponent implements OnInit {
             // window.location.href = this.actionFormGroup.controls.attachedFile.value
             window.open(this.actionFormGroup.controls.attachedFile.value)
         }
+    }
+
+    
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.indClusterDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+        this._diaryPlanningComponent.open();
     }
 }
