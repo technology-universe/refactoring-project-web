@@ -41,6 +41,8 @@ export class Report1Component implements OnInit {
   treeNodes: TreeNode[] = [];
   treeService: TreeService;
 
+  scrollHeight: string;
+
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService
@@ -65,12 +67,15 @@ export class Report1Component implements OnInit {
     this.loadData_plan();
     this.loadData_times();
   }
+
   loadData_plan() {
     try {
       this.planService.getDetail(this.planId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.planDetail = result.data;
+
+          this.scrollHeight = (window.innerHeight - 250).toString() + "px";
         } else {
           this.toast.error(result.message);
         }
@@ -82,6 +87,7 @@ export class Report1Component implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  
   async loadData_times() {
     try {
       const resultTime = <ApiReturnModel>await this.timeService.getDetail(this.timeId).toPromise();
@@ -115,6 +121,7 @@ export class Report1Component implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
   async loadData_report() {
     try {
       for (let i = 0; i < this.times.length; ++i) {

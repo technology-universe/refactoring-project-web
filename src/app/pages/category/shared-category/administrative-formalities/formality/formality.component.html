@@ -1,4 +1,5 @@
 <div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -16,7 +17,7 @@
 
     <div class="table-responsive">
         <table class="table table-hover">
-            <thead>
+            <thead class="table-light">
                 <tr>
                     <th class="text-center">{{'category-admstrproced-code' | translate}}</th>
                     <th class="text-center">{{'category-admstrproced-name' | translate}}</th>
@@ -47,4 +48,5 @@
     </div>
 </div>
 <confirm-sync-modal (onClick)="submit()" [title]="title" 
-                    [content]="subTitle"></confirm-sync-modal>
+                    [content]="subTitle"
+                    [isHide]="isHide"></confirm-sync-modal>

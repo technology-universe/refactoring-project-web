@@ -1,4 +1,5 @@
 p-treeTable {
+    
     th, td {
         width: 120px !important;
     }
@@ -8,15 +9,53 @@ p-treeTable {
         font-size: 0.8em !important;
     }
 
+    .YearHeader {
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+        height: 30px !important;
+    }
+
     input {
         padding: 12px !important;
     }
 
     .stripedRow {
-        background-color: #f0f2f4 !important;
+        background-color: #f4f5f7 !important;
     }
 }
 
-.p-treetable-scrollable-body {
-    padding-bottom: 20px !important;
+.content-wrapper {
+    .card-body {
+        padding-bottom: 0px !important;
+    }
+}
+
+.MainTable_RowData {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    width: 10% !important;
+}
+
+.MainTable_RowHeader {
+    text-align: center !important;
+    border-left: 1px solid #e9ecef !important;
+    border-bottom: 1px solid #e9ecef !important;
+    width: 10% !important;
+}
+
+:host ::ng-deep {
+    .p-treetable-scrollable-body {
+        margin-right: -8px !important;
+    }    
+
+    .p-treetable-scrollable-body::-webkit-scrollbar {
+        width: 25px !important;
+        height: 25px !important;
+    }
+}
+
+.report3 {
+    th {
+        height: 80px !important;
+    }   
 }

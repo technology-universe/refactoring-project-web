@@ -7,6 +7,8 @@ import { MailService } from '../../shared/services/mail.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { AES } from '@core/lib/crypto';
 
 @Component({
   selector: 'app-create',
@@ -22,7 +24,7 @@ export class CreateComponent implements OnInit {
   isShowPassword: boolean = false;
   listProtocols: MailSystemProtocolModel[] = [];
   
-  constructor(private routerService: Router, private activatedRoute: ActivatedRoute, private mailService: MailService, 
+  constructor(public authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, private mailService: MailService, 
     public toast: ToastrService, public translate: TranslateService) { 
     this.activatedRoute.params.subscribe(params => {
       this.mailId = params.id;
@@ -72,10 +74,9 @@ export class CreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     if (this.isCreatePage){
-      console.log("create")
       let data = {
         address: form.address,
-        password: form.password,
+        password: AES.encode(form.password),
         host: form.protocol + "." + form.host,
         port: form.port
       } as CreateMailModel;
@@ -86,7 +87,7 @@ export class CreateComponent implements OnInit {
             this.toast.success(this.translate.instant("mail-create_success"));
             this.back();
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -107,7 +108,7 @@ export class CreateComponent implements OnInit {
             this.toast.success(this.translate.instant("mail-update_success"));
             this.back();
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -138,7 +139,7 @@ export class CreateComponent implements OnInit {
             password: "not-permission"
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

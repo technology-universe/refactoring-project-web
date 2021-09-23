@@ -22,7 +22,7 @@
         <div class="col-12">
             <div class="table-responsive">
                 <table class="table table-hover">
-                    <thead>
+                    <thead class="table-light">
                         <tr>
                             <th>{{'category-prod-eqpt-it-code_label' | translate}}</th>
                             <th>{{'category-prod-eqpt-it-name_label' | translate}}</th>
@@ -34,8 +34,12 @@
                         <tr *ngFor="let it of allProdEqptIT | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{it.code}}</td>
                             <td>{{it.name}}</td>
-                            <td class="text-center" *ngIf="it.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
-                            <td class="text-center" *ngIf="it.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                        (click)="toggleHide(it.id)">
+                                    <span class="mdi mdi-eye text-success"></span>
+                                </button>
+                            </td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="edit(it.id)"><span class="mdi mdi-pencil text-primary"></span></button>

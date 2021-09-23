@@ -63,6 +63,12 @@ import { TradeSectorComponent } from './trade-sector/trade-sector.component';
 import { TradeSectorCreateComponent } from './trade-sector/trade-sector-create/trade-sector-create.component';
 import { TradeSectorDetailComponent } from './trade-sector/trade-sector-detail/trade-sector-detail.component';
 import { TradeSectorDetailCreateComponent } from './trade-sector/trade-sector-detail/trade-sector-detail-create/trade-sector-detail-create.component';
+import { SelectboxWSearchComponent } from './widgets/selectbox-w-search/selectbox-w-search.component';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { DetailClusterComponent } from './industrial-clusters/detail/detail.component';
+import { DetailClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/detail-detail/detail-detail.component';
+import { DetailParkComponent } from './industrial-park/detail/detail.component';
+import { DetailParkDetailComponent } from './industrial-park/industrial-park-detail/detail-detail/detail-detail.component';
 
 @NgModule({
   declarations: [
@@ -119,7 +125,12 @@ import { TradeSectorDetailCreateComponent } from './trade-sector/trade-sector-de
     TradeSectorComponent,
     TradeSectorCreateComponent,
     TradeSectorDetailComponent,
-    TradeSectorDetailCreateComponent
+    TradeSectorDetailCreateComponent,
+    SelectboxWSearchComponent,
+    DetailClusterComponent,
+    DetailClusterDetailComponent,
+    DetailParkComponent,
+    DetailParkDetailComponent
   ],
   imports: [
     CommonModule,
@@ -128,7 +139,8 @@ import { TradeSectorDetailCreateComponent } from './trade-sector/trade-sector-de
     SharedModule,
     ReusedModule,
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+    MultiSelectModule
   ]
 })
 export class ZoningManagementModule { }

@@ -18,7 +18,8 @@
     <br>
     <div class="row mt-4">
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" 
+                                columnResizeMode="expand" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
                         <th style="width: 100px;">{{'category-economic-sector-code' | translate}}</th>
@@ -36,8 +37,12 @@
                         </td>
                         <td>{{rowData.name}}</td>
                         <!-- <td class="text-center"></td> -->
-                        <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
-                        <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
+                        <td class="text-center">
+                            <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                    (click)="toggleHide(rowNode)">
+                                <span class="mdi mdi-eye text-success"></span>
+                            </button>
+                        </td>
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>

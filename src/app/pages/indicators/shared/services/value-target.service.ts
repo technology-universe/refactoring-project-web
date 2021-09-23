@@ -31,7 +31,7 @@ export class ValueTargetService {
         const url = this.apiUrl.concat(Constant.INDICATOR_VALUETARGET_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
-
+    
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

@@ -22,6 +22,8 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     positionDetail: PositionModel;
+    isShow: boolean;
+    showValue: string;
 
     constructor(public service: PositionService, public toast: ToastrService
         , private routerService: Router
@@ -42,13 +44,16 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),    
+            code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.positionId) {
             this.loadData();
+        }
+        else {
+            this.showValue = '1';
+            this.isShow = true;
         }
     }
 
@@ -62,10 +67,6 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
-    }
-
-    get show() {
-        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -89,9 +90,14 @@ export class CreateComponent implements OnInit {
                         "id": this.positionDetail.id,
                         "code": this.positionDetail.code,
                         "name": this.positionDetail.name,
-                        "show": this.positionDetail.show
                     });
-
+                    this.showValue = this.positionDetail.show
+                    if (this.showValue == '0') {
+                        this.isShow = false;
+                    }
+                    else {
+                        this.isShow = true
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -110,6 +116,7 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as PositionModel;
+        data.show = this.showValue
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -153,6 +160,16 @@ export class CreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
+        }
+    }
+
+    toggleShow() {
+        this.isShow = !this.isShow;
+        if (this.isShow == true) {
+            this.showValue = '1';
+        }
+        else {
+            this.showValue = '0';
         }
     }
 }

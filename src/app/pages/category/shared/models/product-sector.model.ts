@@ -7,7 +7,7 @@ export class ProductSectorModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: number
+    show: string
     parent: ProductSectorModel
     childCount: number
 }

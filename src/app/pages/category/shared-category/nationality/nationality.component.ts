@@ -36,15 +36,14 @@ export class NationalityComponent implements OnInit {
     modalType: string;
 
     lgspList: LgspNationality[] = []
-
+    isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
-
+    isLoading: boolean;
     constructor(private router: Router, private nationalityService: NationalityService,
         public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC()
     }
 
     searchData(sortOrder: string, sortBy: string, searchKey: string) {
@@ -70,14 +69,17 @@ export class NationalityComponent implements OnInit {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').subscribe(res => {
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspNationality[]
+
+            this.notify()
         })
     }
     //
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -156,6 +158,7 @@ export class NationalityComponent implements OnInit {
         }
 
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -166,6 +169,7 @@ export class NationalityComponent implements OnInit {
             if (this.allNationalitys.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -175,6 +179,7 @@ export class NationalityComponent implements OnInit {
                         if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -187,23 +192,33 @@ export class NationalityComponent implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
-    syncConfig() {
-        this.notify()
         this.title = "warning-conflict-data";
-        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
-        this.modalType = "normal";
-
+        if (this.createCount == 0 && this.updateCount == 0) {
+            this.isHide = false;
+            this.subTitle = this.translate.instant('no-data-need-sync')
+        }
+        else
+        {
+            this.isHide = true;
+            this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        }
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
 
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        this.isLoading = false
         this.notifyModal.open();
     }
 

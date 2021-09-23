@@ -13,6 +13,8 @@ export class ConfirmSyncModalComponent implements OnInit {
     @Input() centerPage: boolean;
     @Input() size: string;
     @Input() listItem: any[];
+    @Input() isHide: boolean
+    @Input() isLoading:boolean;
     @ViewChild('confirmModal') modal: any;
     
     headers: string[] = []
@@ -21,7 +23,6 @@ export class ConfirmSyncModalComponent implements OnInit {
     modalReference: NgbModalRef;
     confirmData: any;
     // hide table
-    isHide: boolean = true
     constructor(private modalService: NgbModal) { }
 
     ngOnInit(): void {
@@ -37,7 +38,6 @@ export class ConfirmSyncModalComponent implements OnInit {
     }
 
     open(data) {
-        this.isHide = true;
         this.modalReference = this.modalService.open(this.modal, {
             ariaLabelledBy: 'modal-basic-title',
             centered: this.centerPage,
@@ -71,7 +71,6 @@ export class ConfirmSyncModalComponent implements OnInit {
     }
 
     close() {
-        this.isHide = true
         this.listItem = []
         this.headers = []
         this.modalReference.close();

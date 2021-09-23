@@ -128,7 +128,7 @@ export class PopupComponent implements OnInit {
           let layerFields = result.data as LayerFieldsModel[];
           this.checkNotSharingFields(layerFields);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -180,7 +180,6 @@ export class PopupComponent implements OnInit {
         else if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0)  delete this._detailInforData[key];
       }
     }
-    console.log(this._detailInforData)
   } 
 
   checkType(value){

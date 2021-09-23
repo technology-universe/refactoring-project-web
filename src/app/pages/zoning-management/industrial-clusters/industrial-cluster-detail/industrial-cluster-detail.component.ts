@@ -11,6 +11,7 @@ import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clu
 import { IndustrialClustersCreateComponent } from '../industrial-clusters-create/industrial-clusters-create.component';
 import { IndustrialClusterDetailCreateComponent } from './industrial-cluster-detail-create/industrial-cluster-detail-create.component';
 import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { DetailClusterDetailComponent } from './detail-detail/detail-detail.component';
 
 @Component({
   selector: 'industrial-cluster-detail',
@@ -24,9 +25,11 @@ export class IndustrialClusterDetailComponent implements OnInit {
   @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
   @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(DetailClusterDetailComponent) _detailComponent
 
   @Input() industrialClusterCode: string;
   @Input() typeIndClt: string;
+  @Input() numOfIndClusterDetail: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
@@ -161,7 +164,32 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   //#region industrial cluster detail create
   openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+    // 1: no load data (create), 2: load data (create/detail)
+    // check constraint
+    if (indCltDelId == '' && isEdit == 1) {
+      let parent = this.numOfIndClusterDetail
+      let child = this.listIndustrialClustersDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+        }
+      }
+    }
+    //
     if (!this.isShowIndCltDetailCreate) {
+      if (isEdit == 1) {
+        this._industrialClusterDetailCreateComponent.isShowDetail = true;
+      }
+      else {
+        this._industrialClusterDetailCreateComponent.isShowDetail = false;
+      }
       this._industrialClusterDetailCreateComponent.industrialClusterCode = this.industrialClusterCode;
       this._industrialClusterDetailCreateComponent.typeIndClt = this.typeIndClt;
 
@@ -170,7 +198,9 @@ export class IndustrialClusterDetailComponent implements OnInit {
       this._industrialClusterDetailCreateComponent.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
-    else this._industrialClusterDetailCreateComponent.close();
+    else {
+      this._industrialClusterDetailCreateComponent.close();
+    }
   }
 
   closeIndustrialClusterDetailCreate() {
@@ -179,4 +209,14 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.indCltDetailId = id
+    this._detailComponent.indCltCode = this.industrialClusterCode
+    this._detailComponent.typeIndClt = this.typeIndClt;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+  }
 }

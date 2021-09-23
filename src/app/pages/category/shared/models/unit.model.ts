@@ -5,5 +5,5 @@ export class UnitModel {
     lgspId: string
     syncStatus: string
     syncDate: string
-    show: number
+    show: string
 }

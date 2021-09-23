@@ -46,11 +46,6 @@ export class CategoryService {
       url: "category/industry-and-trade",
       category: ""
     },{
-      id: 20,
-      name: "Sản phẩm công nghiệp",
-      url: "category/industry-and-trade",
-      category: ""
-    },{
       id: 7,
       name: "Dịch vụ xuất nhập khẩu",
       url: "category/industry-and-trade",
@@ -113,6 +108,11 @@ export class CategoryService {
     },{
       id: 19,
       name: "Chất lượng sản phẩm",
+      url: "category/industry-and-trade",
+      category: ""
+    },{
+      id: 20,
+      name: "Sản phẩm công nghiệp",
       url: "category/industry-and-trade",
       category: ""
     }];
@@ -185,6 +185,11 @@ export class CategoryService {
     },{
       id: 14,
       name: "Thời gian xử lí hồ sơ",
+      url: "category/shared",
+      category: ""
+    },{
+      id: 15,
+      name: "Ngành nghề kinh doanh",
       url: "category/shared",
       category: ""
     }];

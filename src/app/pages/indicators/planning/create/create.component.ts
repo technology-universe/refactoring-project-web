@@ -17,8 +17,6 @@ import { TargetModel } from '../../shared/models/target.model';
 import { TargetModelListTarget } from '../../shared/models/target-listtarget.model';
 import { TargetService } from '../../shared/services/target.service';
 import { TimeService } from '../../shared/services/time.service';
-import { PlanTargetModel } from '../../shared/models/plan-target.model';
-import { PlanTargetService } from '../../shared/services/plan-target.service';
 import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
 import { PlanningSelectModalComponent } from '../planning-select-modal/planning-select-modal.component';
 
@@ -39,6 +37,7 @@ export class CreateComponent implements OnInit {
 
     reports: ReportModel[] = [];
     years: string[] = [];
+    origins: string[] = []
 
     @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
@@ -50,11 +49,11 @@ export class CreateComponent implements OnInit {
     modalType: string;
 
     isLoading: boolean;
+    scrollHeight: string;
 
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
-        , public planTargetService: PlanTargetService
         , public timeService: TimeService
 
         , public toast: ToastrService
@@ -77,23 +76,42 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.reports = this.reportService.getList();
         this.years = this.timeService.getYear();
+        this.origins = this.timeService.getOrigin();
 
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
             report: new FormControl(this.reports[0].id, [Validators.required]),
-            year: new FormControl((new Date()).getFullYear(), [Validators.required])
+            year: new FormControl((new Date()).getFullYear(), [Validators.required]),
+            origin: new FormControl("2015")
         });
         if (!this.isCreatePage && this.planId) {
             this.loadData();
         }
         this.loadNodes();
+        this.actionFormGroup.patchValue({
+            "name": this.reports[0].name
+        })
     }
 
     ngAfterViewInit() {
+        this.targetCreateModal.passEntry.subscribe(() => {
+            this.closeTargetModal();
+        })
+
         this.planningSelectModal.passEntry.subscribe(() => {
             this.closePlanModal();
         })
+
+        this.scrollHeight = (window.innerHeight - 470).toString() + "px";
+    }
+
+    onReportChange(reportId: string) {
+        if(this.isCreatePage) {
+            this.actionFormGroup.patchValue({
+                "name": this.reports.find(x => x.id == reportId).name
+            });
+        }
     }
 
     get id() {
@@ -112,6 +130,10 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('year');
     }
 
+    get origin() {
+        return this.actionFormGroup.get('origin');
+    }
+
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -128,9 +150,11 @@ export class CreateComponent implements OnInit {
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
                         "report": this.planDetail.report,
-                        "year": this.planDetail.year
+                        "year": this.planDetail.year,
+                        "origin": this.planDetail.origin
                     });
-
+                    
+                    this.report.disable();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -159,7 +183,8 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "name": data.name,
                     "report": data.report,
-                    "year": data.year.toString()
+                    "year": data.year.toString(),
+                    "origin": data.report == '1'? data.origin.toString() : ''
                 }
 
                 this.isLoading = true;
@@ -167,7 +192,6 @@ export class CreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.planId = result.data.id;
-                        this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("create-success"));
                         this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
                     } else {
@@ -188,8 +212,6 @@ export class CreateComponent implements OnInit {
                 this.service.update(data).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.submit_DeletePlanTarget();
-                        this.submit_AddPlanTarget();
                         this.toast.success(this.translate.instant("update-success"));
                         this.routerService.navigate(['/indicators/planning'], {});
                     } else {
@@ -203,45 +225,6 @@ export class CreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-    submit_DeletePlanTarget() {
-        try {
-            this.planTargetService.getByPlanId(this.planId).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let planTargets: TargetModelListTarget[] = result.data;
-                    planTargets.forEach(x => {
-                        this.planTargetService.delete(x.id).subscribe(rs2 => {
-                            let result2 = rs2 as ApiReturnModel;
-                        });
-                    })
-                } else {
-                    throw new Error(result.message);
-                }
-            }, error => {
-                throw new Error(error.statusText);
-            })
-        } catch (error) {
-            throw new Error(error.statusText);
-        }
-    }
-    submit_AddPlanTarget() {
-        for (let node of this.treeService.selectedNode) {
-            let planTargetModel: PlanTargetModel = new PlanTargetModel();
-            planTargetModel.planId = this.planId;
-            planTargetModel.targetId = node.data.id;
-
-            this.planTargetService.create(planTargetModel).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-
-                } else {
-                    throw new Error(result.message);
-                }
-            }, error => {
-                throw new Error(error.statusText);
-            })
         }
     }
 
@@ -318,10 +301,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.resetForm();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
-
-        this.targetCreateModal.passEntry.subscribe(() => {
-            this.closeTargetModal();
-        })
     }
 
     closeTargetModal() {
@@ -337,10 +316,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
-
-        this.targetCreateModal.passEntry.subscribe(() => {
-            this.closeTargetModal();
-        })
     }
 
     targetDelete(id: string) {

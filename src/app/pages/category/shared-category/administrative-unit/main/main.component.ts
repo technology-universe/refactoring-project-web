@@ -28,6 +28,7 @@ export class MainComponent implements OnInit {
 
     ngAfterViewInit(): void {
         if (!this.active) this.active = "province";
+        this.location.replaceState("category/shared/1/" + this.active);
         this.tabset.select(this.active);
     }
 

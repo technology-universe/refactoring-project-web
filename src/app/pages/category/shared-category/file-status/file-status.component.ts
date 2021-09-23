@@ -37,9 +37,9 @@ export class FileStatusComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-
+    isHide: boolean
     lgspList: LgspFileStatus[] = []
-
+    isLoading: boolean;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: FileStatusService, public toast: ToastrService,
@@ -55,7 +55,6 @@ export class FileStatusComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortBy, this.sortOrder, this.searchKey);
-        this.getListFromLgspDVC()
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
@@ -84,14 +83,17 @@ export class FileStatusComponent implements OnInit {
         this.loadData(this.sortBy, this.sortOrder, this.searchKey);
     }
 
-    getListFromLgspDVC() {
-        this.lgspService.getLGSP_DVCQG('LayDanhMucTrangThaiHoSo').subscribe(res => {
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTrangThaiHoSo').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspFileStatus[]
+
+            this.notify()
         })
     }
     // 
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -170,6 +172,7 @@ export class FileStatusComponent implements OnInit {
         }
 
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
     // Thông báo
@@ -180,6 +183,7 @@ export class FileStatusComponent implements OnInit {
             if (this.listFileStatus.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -189,6 +193,7 @@ export class FileStatusComponent implements OnInit {
                         if (!(status.code == lgsp.TRANGTHAIHOSO && status.name == lgsp.TENTRANGTHAI)) {
                             this.updateCount++
                             // show list in modal
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -201,23 +206,33 @@ export class FileStatusComponent implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
-    syncConfig() {
-        this.notify()
         this.title = "warning-conflict-data";
-        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
-        this.modalType = "normal";
-
+        if (this.createCount == 0 && this.updateCount == 0) {
+            this.isHide = false;
+            this.subTitle = this.translate.instant('no-data-need-sync')
+        }
+        else
+        {
+            this.isHide = true;
+            this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        }
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
+    }
 
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        this.isLoading = false
         this.notifyModal.open();
     }
 }

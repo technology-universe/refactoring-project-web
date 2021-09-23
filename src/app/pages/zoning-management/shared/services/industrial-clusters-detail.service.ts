@@ -8,6 +8,35 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class IndustrialClustersDetailService {
+    sample = {
+        id: '',
+        code: '',
+        name: '',
+        districtCode: '',
+        wardCode: '',
+        address: '',
+        area: '',
+        totalInvestment: '',
+        siteCpstCost: '',
+        infIvmCost: '',
+        managementModel: '',
+        curLandUseStt: '',
+        investmentFunds: '',
+        economicSectors: '',
+        note: '',
+        createdAt: '',
+        updatedAt: '',
+        industrialClustersCode: '',
+        type: {
+            id: '',
+            createdAt: '',
+            code: '',
+            name: '',
+            objClass: ''
+        },
+        industrialClustersDetailType: ''
+    }
+
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";
@@ -134,6 +163,17 @@ export class IndustrialClustersDetailService {
                                                             .replace('{sortBy}', 'name')
                                                             .replace('{sortOrder}', 'asc')
                                                             .replace('{searchKey}', '')
+        return this.http.get(url, { headers: headers });
+    }
+
+    getIndClusterDetailTypeByObjClass(type: string){
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
+                                                            .replace('{objClass}', type)
         return this.http.get(url, { headers: headers });
     }
 }

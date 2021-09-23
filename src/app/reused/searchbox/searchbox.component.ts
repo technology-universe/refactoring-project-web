@@ -15,7 +15,6 @@ export class SearchboxComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.timer) this.timer = 300;
-    
   }
   ngAfterViewInit(){
     this.initSearch(this.id);
@@ -47,4 +46,9 @@ export class SearchboxComponent implements OnInit {
     };
   }
 
+  refresh(){
+    this.value = "";
+    let searchDom = document.getElementById(this.id) as HTMLInputElement;
+    searchDom.value = this.value;
+  }
 }

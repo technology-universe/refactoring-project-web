@@ -6,8 +6,9 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
-import { Validator, MustMatch } from '@core/lib/validator';
-
+import { MustMatch } from '@core/lib/validator';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { AES } from '@core/lib/crypto';
 
 @Component({
   selector: 'app-change-password',
@@ -22,7 +23,7 @@ export class ChangePasswordComponent implements OnInit {
   //form
   actionFormGroup: FormGroup;
 
-  constructor(private mailService: MailService, private routerService: Router, 
+  constructor(public authService: AuthService, private mailService: MailService, private routerService: Router, 
     public toast: ToastrService, public translate: TranslateService, private activatedRoute: ActivatedRoute, private formBuilder: FormBuilder) { 
       this.activatedRoute.params.subscribe(params => {
         this.mailId = params.id;
@@ -47,7 +48,7 @@ export class ChangePasswordComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = {
-      password: form.newPassword,
+      password: AES.encode(form.newPassword),
     } as ChangePasswordMailModel;
     
     try {
@@ -57,7 +58,7 @@ export class ChangePasswordComponent implements OnInit {
           this.toast.success(this.translate.instant("mail-change_pass_success"));
           this.back();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

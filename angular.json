@@ -35,7 +35,9 @@
               "file-saver",
               "jspdf-autotable",
               "xlsx",
-              "chart.js"
+              "chart.js",
+              "crypto-js",
+              "js-sha256"
             ],
             "assets": [
               {

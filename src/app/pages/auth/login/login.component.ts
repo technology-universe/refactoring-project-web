@@ -66,6 +66,7 @@ export class LoginComponent implements OnInit {
       "username": null,
       "phone": null,
       "email": null,
+      //"password": this.authService.encryptedPassword(form.Password),
       "password": form.Password,
       "deviceId": this.deviceId,
       "otpCode": null
@@ -73,13 +74,15 @@ export class LoginComponent implements OnInit {
     let loginType = this.authService.checkLoginType(form.Username);
     switch (loginType) {
       case 'mail':
-        this.loginData.email = form.Username;
+        this.loginData.email = form.Username as string;
+        this.loginData.email = this.loginData.email.toLowerCase();
         break;
       case 'phone':
         this.loginData.phone = form.Username;
         break;
       default:
-        this.loginData.username = form.Username;
+        this.loginData.username = form.Username as string;
+        this.loginData.username = this.loginData.username.toLowerCase();
         break;
     }
     this.isShowLoading = true;

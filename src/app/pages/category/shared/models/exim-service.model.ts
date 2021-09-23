@@ -6,7 +6,7 @@ export class ExImServiceModel {
     parentId: string
     type: number
     level: number
-    show: number
+    show: string
     lgspId: string
     syncStatus: string
     syncDate: string

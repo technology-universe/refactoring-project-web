@@ -1,4 +1,6 @@
 <div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -16,7 +18,7 @@
 
     <div class="table-responsive">
         <table class="table table-hover">
-            <thead>
+            <thead class="table-light">
                 <tr>
                     <th scope="col" style="width: 30%;">{{'category-admstrproced-sector-code' | translate}}
                     </th>
@@ -39,4 +41,5 @@
         </ngb-pagination>
     </div>
 </div>
-<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle"></confirm-sync-modal>
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle"
+                    [isHide]="isHide"></confirm-sync-modal>

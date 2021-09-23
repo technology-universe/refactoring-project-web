@@ -1,14 +1,12 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
-import { CacheAll } from '@app/core/lib/cache';
-import { TTL, CacheConst } from '@core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from './poup-data.config';
@@ -18,18 +16,41 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '../../shared/services/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+import { IndustrialParksService } from '@app/pages/zoning-management/shared/services/industrial-parks.service';
 
 @Component({
   selector: 'zoning-popup-data',
   templateUrl: './popup-data.component.html',
-  styleUrls: ['./popup-data.component.scss']
+  styleUrls: ['./popup-data.component.scss'],
+  animations: [
+    trigger('popupAnimations', [
+      transition(':enter', [
+        style({ transform: 'translateY(-100%)' }),
+        animate('200ms ease-in', style({ transform: 'translateY(0%)' }))
+      ]),
+      transition(':leave', [
+        animate('200ms ease-in', style({ transform: 'translateY(-100%)' }))
+      ])
+    ])
+  ]
 })
 export class PopupDataComponent implements OnInit {
   /********************************
    **Component hiển thị giao diện**
    **popup cho các lớp dữ liệu*****
    ********************************/
-  //#region varial contant
+  //#region variable contant
+  @Input() position: string;
+  @Output() onClose = new EventEmitter<object>();
+  @Output() onDeleteFeature = new EventEmitter<object>();
+  @Output() onUpdateFeature = new EventEmitter<object>();
+  @ViewChild(PopupExtendComponent) popupExtend;
+  //delete modal
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  title: string;
+  subTitle: string;
+  modalType: string;
   //permission
   _isAdmin: boolean = false;
   _currentRole: string = "";
@@ -48,32 +69,21 @@ export class PopupDataComponent implements OnInit {
   _notShowingFields: string[] = PopupConfig.notShowingFields;
   _basicInforData: object;
   _detailInforData: object;
-
+  _zoningInfoData: object;
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
+  _isShowZoningInfor: boolean = true;
   _isMinimizePopup: boolean = false;
-
-  @Input() position: string;
-
-  @Output() onClose = new EventEmitter<object>();
-  @Output() onDeleteFeature = new EventEmitter<object>();
-  @Output() onUpdateFeature = new EventEmitter<object>();
-
-  @ViewChild(PopupExtendComponent) popupExtend;
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
   //#endregion
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService,
+  constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService,
-    private userPermService: UserPermissionService) {
+    private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService,
+    private industrialParksService: IndustrialParksService) {
   }
 
   ngOnInit(): void {
@@ -81,9 +91,7 @@ export class PopupDataComponent implements OnInit {
     this._isAdmin = this.authService.isAdmin();
     this._currentRole = this.authService.getCurrentRole();
     this.loadData();
-
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
-    // this.initDic();
   }
 
   //#region load layer list
@@ -114,13 +122,17 @@ export class PopupDataComponent implements OnInit {
     return this.userPermService.checkPermission(objClass, type)
   }
 
-  getLayerFields(layerCode, layerSubCode) {
+  getLayerFields(layerCode, layerSubCode, getFieldZoning?) {
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel; // 11111
+        let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let layerFields = result.data as LayerFieldsModel[];
-          this.checkNotSharingFields(layerFields);
+          if (getFieldZoning) {
+            this.checkNotSharingZoningFields(layerFields);
+          } else {
+            this.checkNotSharingFields(layerFields);
+          }
         } else {
           this.toast.error(result.message);
         }
@@ -171,63 +183,31 @@ export class PopupDataComponent implements OnInit {
       }
     }
   }
+
+  checkNotSharingZoningFields(layerFields: LayerFieldsModel[]) {
+    //format data to accept null layerfields
+    for (const [key, value] of Object.entries(this._zoningInfoData)) {
+      this._zoningInfoData[key] = {
+        value: value,
+        name: key
+      }
+      for (let field of layerFields) {
+        if (key.toLowerCase() == field.code.toLowerCase()) {
+          this._zoningInfoData[key] = {
+            value: value,
+            name: field.name,
+            seqNumber: field.seqNum
+          }
+        }
+        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._zoningInfoData[key];
+      }
+    }
+  }
   //#endregion
 
   //#region Dictionary for Popup Key
-  initDic() {
-    this.fieldsDicService.initDictionary();
-    this._dic = this.fieldsDicService.dictionary;
-    if (this._dic.length === 0) {
-      try {
-        this.fieldsDicService.getDictionaryForAllFields().subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this._dic = result.data as LayerFieldsModel[];
-            CacheAll.addCache(CacheConst.DICTIONARY_FIELDS, JSON.stringify(this._dic), 3, TTL.DEVICEID);
-          } else {
-            console.error(result.message);
-          }
-        }, error => {
-          console.error(error.statusText);
-        })
-      } catch (error) {
-        console.error(error.statusText);
-      }
-    }
-  }
-
-  translateDic(key) {
-    let name = "";
-    for (let item of this._sortDic) {
-      if (item.code.toLowerCase() === key.toLowerCase()) {
-        name = item.name;
-      }
-    }
-    if (name == "") name = key;
-    return name;
-  }
-
-  sortDic() {
-    this._sortDic = [] as LayerFieldsModel[];
-    for (let item of this._dic) {
-      if (this._layerSubCode) {
-        if (item.objClassCode === this._layerCode && item.objClassSubCode === this._layerSubCode) {
-          this._sortDic.push(item);
-        }
-      } else {
-        if (item.objClassCode === this._layerCode) {
-          this._sortDic.push(item);
-        }
-      }
-    }
-  }
-
-  originalOrder() {
-    return 0;
-  }
-
   orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
+    if (old.value.seqNumber > nw.value.seqNumber) {
       return 1
     } else {
       return -1
@@ -235,20 +215,47 @@ export class PopupDataComponent implements OnInit {
   }
   //#endregion
 
-  open(title: string, data: object, code: string, subCode: string) {
+  //#region call & listen event
+  open(title: string, data: object, code: string, subCode: string, parentPlaCode?: string) {
     this.isHiddenPopup = false;
     this._title = "" + title;
     this._data = data;
     this._layerCode = code;
     this._layerSubCode = subCode;
-    // this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
-    // this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
     this._isShowBasicInfor = true;
     this._isShowDetailInfor = true;
+    this._isShowZoningInfor = true;
     this.getLayerFields(this._layerCode, this._layerSubCode);
 
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
-    // this.sortDic();
+    const res: any = this._data;
+    switch (code) {
+      case "ITPIndustrialClusterDetail":
+        this.loadDataIndustrialClusters(res.industrialClustersCode);
+        break;
+
+      case "ITPIndustrialParksDetail":
+        this.loadDataIndustrialParks(res.industrialParksCode);
+        break;
+
+      case "ITPMarketDetail":
+        break;
+
+      case "ITPSupermarketDetail":
+        break;
+
+      case "ITPMallDetail":
+        break;
+
+      case "ITPLpgDetail":
+        break;
+
+      case "ITPPetrolDetail":
+        break;
+
+      default:
+        break;
+    }
   }
 
   close() {
@@ -321,6 +328,8 @@ export class PopupDataComponent implements OnInit {
       data: this._data
     });
   }
+  //#endregion
+
   //#region change form size
   toggleBasicInfor() {
     this._isShowBasicInfor = !this._isShowBasicInfor;
@@ -328,6 +337,10 @@ export class PopupDataComponent implements OnInit {
 
   toggleDetailInfor() {
     this._isShowDetailInfor = !this._isShowDetailInfor;
+  }
+
+  toggleZoningInfor() {
+    this._isShowZoningInfor = !this._isShowZoningInfor;
   }
 
   tooglePopupSize() {
@@ -338,6 +351,74 @@ export class PopupDataComponent implements OnInit {
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
   //#endregion
+
+  //#region load planing data info
+  // get industrical cluster by stage planning
+  loadDataIndustrialClusters(code) {
+    try {
+      this.industrialClustersService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPIndustrialCluster', this._layerSubCode, 1);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadDataIndustrialParks(code) {
+    try {
+      this.industrialParksService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  // loadDataMarket(code) {
+  //   try {
+  //     this.industrialParksService.getList("", "", "").subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let res: any;
+  //         res = result.data.filter(item => item.code === code);
+  //         this._zoningInfoData = res[0];
+  //         this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+  //       } else {
+  //         this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     });
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+
+
+
+
+  //#endregion
+
 }
 
 

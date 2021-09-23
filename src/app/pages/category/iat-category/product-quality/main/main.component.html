@@ -22,7 +22,7 @@
         <div class="col-12">
             <div class="table-responsive">
                 <table class="table table-hover">
-                    <thead>
+                    <thead class="table-light">
                         <tr>
                             <th>{{'category-fresh-food-code_label' | translate}}</th>
                             <th>{{'category-fresh-food-name_label' | translate}}</th>
@@ -35,8 +35,12 @@
                             *ngFor="let quality of allProductQuality | slice: (page-1) * pageSize : page * pageSize">
                             <td>{{quality.code}}</td>
                             <td>{{quality.name}}</td>
-                            <td class="text-center" *ngIf="quality.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
-                            <td class="text-center" *ngIf="quality.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'hide' | translate}}" 
+                                        (click)="toggleHide(quality.id)">
+                                    <span class="mdi mdi-eye text-success"></span>
+                                </button>
+                            </td>
                             <td class="text-center">
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="edit(quality.id)"><span

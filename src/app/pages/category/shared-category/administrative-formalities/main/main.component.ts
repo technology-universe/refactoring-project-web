@@ -30,6 +30,7 @@ export class MainComponent implements OnInit {
 
     ngAfterViewInit(): void {
         if (!this.active) this.active = "formality";
+        this.location.replaceState("category/shared/11/" + this.active);
         this.tabset.select(this.active);
     }
 

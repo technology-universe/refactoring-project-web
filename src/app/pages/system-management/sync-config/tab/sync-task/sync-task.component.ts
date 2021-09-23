@@ -7,6 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { formatDate } from '@angular/common';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-sync-task',
@@ -30,7 +31,7 @@ export class SyncTaskComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
-    constructor(private router: Router, private service: SyncTaskService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: SyncTaskService, public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -51,7 +52,7 @@ export class SyncTaskComponent implements OnInit {
                 this.tasks = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -100,7 +101,7 @@ export class SyncTaskComponent implements OnInit {
                     this.loadData(this.sortOrder, this.sortBy, this.searchKey);
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

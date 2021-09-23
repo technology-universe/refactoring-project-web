@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { RecipientComponent } from './recipient/recipient.component';
 
 @Component({
   selector: 'app-business-process-config',
@@ -7,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class BusinessProcessConfigComponent implements OnInit {
   selectedStepId: string = "";
-
+  @ViewChild(RecipientComponent) _recipientComponent;
   constructor() { }
 
   ngOnInit(): void {
@@ -15,5 +16,9 @@ export class BusinessProcessConfigComponent implements OnInit {
 
   changeSelectData($event){
     this.selectedStepId = $event;
+  }
+
+  onDeleteStep(){
+    this._recipientComponent.subscribeOnDeleteStep();
   }
 }

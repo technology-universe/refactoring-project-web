@@ -1,4 +1,6 @@
 <div class="card">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
     <div class="row">
         <div class="col-12">
             <div class="group-right-items row">
@@ -16,7 +18,7 @@
     </div>
     <div class="row">
         <label for="se-option"
-            style="font-weight: bold; padding-right: 20px; line-height: 34px;">{{'category-province-name' |
+            style="font-weight: bold; padding-right: 20px; line-height: 34px;">{{'category-province' |
             translate}}:</label>
         <div>
             <select (change)="loadData($event.target.value)" class="custom-select" [(ngModel)]="provinceValue">
@@ -28,12 +30,9 @@
             </select>
         </div>
     </div>
-
-    <br>
-
     <div class="table-responsive">
         <table class="table table-hover">
-            <thead>
+            <thead class="table-light">
                 <tr>
                     <th scope="col" class="text-center">{{'category-district-code' | translate}}</th>
                     <th scope="col" class="text-center">{{'category-district-name' | translate}}</th>
@@ -56,4 +55,5 @@
     </div>
 </div>
 <confirm-sync-modal (onClick)="submit()" [title]="title" 
-                    [content]="subTitle"></confirm-sync-modal>
+                    [content]="subTitle"
+                    [isHide]="isHide"></confirm-sync-modal>

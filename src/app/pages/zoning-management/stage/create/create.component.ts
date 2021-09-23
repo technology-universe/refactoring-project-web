@@ -46,8 +46,8 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            fromDate: new FormControl(''),
-            toDate: new FormControl('')
+            fromDate: new FormControl('', [Validators.required]),
+            toDate: new FormControl('', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.stageId) {
@@ -116,6 +116,11 @@ export class CreateComponent implements OnInit {
     }
 
     submit() {
+        let from = this.actionFormGroup.controls.fromDate.value;
+        let to = this.actionFormGroup.controls.toDate.value;
+        if (from > to) {
+            return this.toast.error(this.translate.instant('zoning-management-stage-date-invalid'))
+        }
         const form = this.actionFormGroup.value;
         let data = form as StageModel;
 

@@ -11,6 +11,8 @@ import { CacheConst, Constant } from '@core/constant/AnyConstant';
 import { ChangeAvatarModalComponent } from '@reused/change-avatar-modal/change-avatar-modal.component';
 import { TTL } from '@app/core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
+import { UpdateUserModel } from '../shared/models/user.model';
 
 @Component({
   selector: 'app-main',
@@ -23,7 +25,7 @@ export class MainComponent implements OnInit {
   imgUrl: string;
   @ViewChild(ChangeAvatarModalComponent) changeAvtModal;
 
-  constructor(public userService: UserService, public toast: ToastrService, public translate: TranslateService,
+  constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
     private routerService: Router, public activatedRoute: ActivatedRoute, public pubSubService:PubSubService) { }
 
   ngOnInit(): void {
@@ -36,10 +38,9 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.userDetail = result.data;
-          // this.imgUrl = this.userDetail.avatarUrl ? this.userDetail.avatarUrl : Constant.UNKNOWN_IMG_URL;
           this.imgUrl = this.userDetail.avatarUrl
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -67,8 +68,21 @@ export class MainComponent implements OnInit {
 
   changeAvtUser(avtUrl: string){
     this.userDetail.avatarUrl = avtUrl;
+    let updateData = {
+      avatarUrl: avtUrl,
+      appliedFields: Constant.APPLIES_NULL_EDIT_USER_FIELDS,
+      firstName: this.userDetail.firstName,
+      lastName: this.userDetail.lastName,
+      email: this.userDetail.email,
+      phone: this.userDetail.phone,
+      address: this.userDetail.address,
+      birthday: this.userDetail.birthday,
+      gender: this.userDetail.gender,
+      secondPhone: this.userDetail.secondPhone
+    } as UpdateUserModel;
+
     try {
-      this.userService.updateUser(this.userDetail).subscribe(rs => {
+      this.userService.updateUser(updateData).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("user-change_avatar-success"));
@@ -78,7 +92,7 @@ export class MainComponent implements OnInit {
           CacheAll.setCookie(CacheConst.USER_IMAGE, this.imgUrl, TTL.TOKEN);
           this.pubSubService.onChangeAvatar();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

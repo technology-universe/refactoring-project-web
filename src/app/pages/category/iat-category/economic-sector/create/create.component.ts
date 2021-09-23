@@ -28,7 +28,11 @@ export class CreateComponent implements OnInit {
     loading: boolean;
     treeNodes: TreeNode[] = [];
     selectedNode: TreeNode;
+    isShow: boolean;
+    showValue: string;
 
+    parentId: string
+    parentCode: string
     constructor(public service: EconomicSectorService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -49,16 +53,17 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),    
+            code: new FormControl('', [Validators.required]),
             name: new FormControl('', [Validators.required]),
-            parentCode: new FormControl(''),
-            parentId: new FormControl(''),
             parentText: new FormControl(''),
-            show: new FormControl('1', [Validators.required])
         });
         this.checkUrl();
         if (!this.isCreatePage && this.economicId) {
             this.loadData();
+        }
+        else {
+            this.showValue = '1';
+            this.isShow = true;
         }
         this.loadNodes();
     }
@@ -75,20 +80,8 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('name');
     }
 
-    get parentCode() {
-        return this.actionFormGroup.get('parentCode');
-    }
-
-    get parentId() {
-        return this.actionFormGroup.get('parentId');
-    }
-
     get parentText() {
         return this.actionFormGroup.get('parentText');
-    }
-
-    get show() {
-        return this.actionFormGroup.get('show');
     }
 
     get actionFormGroupComtrol() {
@@ -112,12 +105,15 @@ export class CreateComponent implements OnInit {
                         "id": this.economicDetail.id,
                         "code": this.economicDetail.code,
                         "name": this.economicDetail.name,
-                        "parentCode": this.economicDetail.parentCode,
-                        "parentId": this.economicDetail.parentId,
                         "parentText": this.economicDetail.parent == null ? "" : (this.economicDetail.parent.code + ": " + this.economicDetail.parent.name),
-                        "show": this.economicDetail.show
                     });
-
+                    this.showValue = this.economicDetail.show
+                    if (this.showValue == '0') {
+                        this.isShow = false;
+                    }
+                    else {
+                        this.isShow = true
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -137,8 +133,9 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as EconomicSectorModel;
 
-        data.parentCode = data.parentCode == '' ? null : data.parentCode;
-        data.parentId = data.parentId == '' ? null : data.parentId;
+        data.parentCode = data.parentCode == '' ? null : this.parentCode;
+        data.parentId = data.parentId == '' ? null : this.parentId;
+        data.show = this.showValue
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -188,8 +185,8 @@ export class CreateComponent implements OnInit {
     }
 
     // DropDown Tree
-    json2TreeNode(jsonNode: any) : TreeNode {
-        let newNode : TreeNode = {
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
             leaf: false,
             data: {
                 id: jsonNode.id,
@@ -200,20 +197,20 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes(){
+    loadNodes() {
         this.loading = true;
 
         try {
             this.service.getByParentCode("0").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes : TreeNode[] = [];
-                    let ecoms : EconomicSectorModel[] = result.data;
-                    
+                    let treeNodes: TreeNode[] = [];
+                    let ecoms: EconomicSectorModel[] = result.data;
+
                     for (let ecom of ecoms) {
                         treeNodes.push(this.json2TreeNode(ecom));
                     }
-                    
+
                     this.treeNodes = treeNodes;
                 } else {
                     this.toast.error(result.message);
@@ -221,7 +218,7 @@ export class CreateComponent implements OnInit {
             }, error => {
                 this.toast.error(error.statusText);
             })
-            
+
         } catch (error) {
             this.toast.error(error.statusText);
         }
@@ -230,14 +227,14 @@ export class CreateComponent implements OnInit {
 
     onNodeExpand(event) {
         const node = event.node;
-        
+
         try {
             this.service.getByParentCode(node.data.code).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     node.children = [];
-                    let ecoms : EconomicSectorModel[] = result.data;
-                    
+                    let ecoms: EconomicSectorModel[] = result.data;
+
                     for (let ecom of ecoms) {
                         node.children.push(this.json2TreeNode(ecom));
                     }
@@ -255,28 +252,36 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    onNodeSelect(event){
+    onNodeSelect(event) {
         this.actionFormGroup.patchValue({
-            "parentCode": event.node.data.code,
-            "parentId": event.node.data.id,
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
+        this.parentId = event.node.data.id
+        this.parentCode = event.node.data.code
         this.hideTree = true;
     }
 
-    onNodeUnselect(event){
+    onNodeUnselect(event) {
         this.deleteNodeSelect();
     }
 
-    deleteNodeSelect(){
+    deleteNodeSelect() {
         this.actionFormGroup.patchValue({
-            "parentCode": "",
-            "parentId": "",
             "parentText": ""
         });
+        this.parentId = ''
+        this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
     }
 
-
+    toggleShow() {
+        this.isShow = !this.isShow;
+        if (this.isShow == true) {
+            this.showValue = '1';
+        }
+        else {
+            this.showValue = '0';
+        }
+    }
 }

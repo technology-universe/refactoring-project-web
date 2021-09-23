@@ -33,9 +33,9 @@ export class GenderComponent implements OnInit {
     //
     title: string;
     subTitle: string;
-
+    isHide: boolean
     lgspList: LgspGender[] = []
-
+    isLoading: boolean;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private genderService: GenderService, 
@@ -43,7 +43,6 @@ export class GenderComponent implements OnInit {
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC();
     }
 
     searchData(sortOrder: string, sortBy: string, searchKey: string) {
@@ -69,14 +68,17 @@ export class GenderComponent implements OnInit {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    getListFromLgspDVC(){
-        this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').subscribe(res => {
+    async getListFromLgspDVC(){
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspGender[]
+
+            this.notify()
         })
     }
     //
     async submit() {
+        this.notifyModal.isLoading = true
         if (this.createCheck == 0 && this.updateCheck == 0){
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
@@ -155,6 +157,7 @@ export class GenderComponent implements OnInit {
         }
 
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.notifyModal.isLoading = false
         this.notifyModal.close();
     }
 
@@ -165,6 +168,7 @@ export class GenderComponent implements OnInit {
             if (this.allGenders.length == 0) {
                 this.createCount++
                 // show list in modal
+                lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
@@ -174,6 +178,7 @@ export class GenderComponent implements OnInit {
                         if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
                             this.updateCount++
                             // show list in modal (update)
+                            lgsp.PHANLOAI = "Cập nhật"
                             this.notifyModal.listItem.push(lgsp)
                         }
                         break
@@ -186,22 +191,33 @@ export class GenderComponent implements OnInit {
                 if (exist == 0) {
                     this.createCount++
                     // show list in modal (create)
+                    lgsp.PHANLOAI = "Tạo mới"
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
-    }
-    
-    syncConfig() {
-        this.notify()
-        this.title = "warning-conflict-data";
-        this.subTitle = this.translate.instant('database-vs-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
+        this.title = "warning-conflict-data";
+        if (this.createCount == 0 && this.updateCount == 0) {
+            this.isHide = false;
+            this.subTitle = this.translate.instant('no-data-need-sync')
+        }
+        else
+        {
+            this.isHide = true;
+            this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
+        }
         this.createCheck = this.createCount
         this.updateCheck = this.updateCount
         this.createCount = 0
         this.updateCount = 0
-
+    }
+    
+    async syncConfig() {
+        this.isLoading = true
+        await this.getListFromLgspDVC()
+        this.isLoading = false
         this.notifyModal.open();
     }
 }

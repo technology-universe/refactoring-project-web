@@ -21,41 +21,40 @@
                             <span>{{'indicator-valuetarget' | translate}}</span>
 
                             <div class="group-right-items row">
-                                <button class="btn btn-primary"><i class="mdi mdi-printer"></i> {{"indicator-report-print" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
                         </div>
 
-                        <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <p-treeTable [scrollable]="true" [scrollHeight]="'calc(100vh - 300px)'" [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th>{{'indicator-target-name' | translate}}</th>
-                                    <th>Thực hiện tháng trước</th>
-                                    <th>Ước tính tháng báo cáo</th>
-                                    <th>Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th>Thực hiện tháng báo cáo</th>
-                                    <th>Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
-                                    <th>Ước tính tháng báo cáo so với thực hiện tháng trước</th>
-                                    <th>Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
-                                    <th>Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
+                                    <th style="text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th class="MainTable_RowHeader">Thực hiện tháng trước</th>
+                                    <th class="MainTable_RowHeader">Ước tính tháng báo cáo</th>
+                                    <th class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th class="MainTable_RowHeader">Thực hiện tháng báo cáo</th>
+                                    <th class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo</th>
+                                    <th class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng trước</th>
+                                    <th class="MainTable_RowHeader">Ước tính tháng báo cáo so với thực hiện tháng cùng kỳ năm trước</th>
+                                    <th class="MainTable_RowHeader">Cộng dồn từ đầu năm đến cuối tháng báo cáo so với cùng kỳ năm trước</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                    <td style="white-space: nowrap;">
+                                    <td>
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                         {{rowData.name}}
                                     </td>
-                                    <td>{{rowData.data1Value}}</td>
-                                    <td>{{rowData.data2Value}}</td>
-                                    <td>{{rowData.data3Value}}</td>
-                                    <td>{{rowData.data4Value}}</td>
-                                    <td>{{rowData.data5Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data1Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data2Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data3Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data4Value}}</td>
+                                    <td class="MainTable_RowData">{{rowData.data5Value}}</td>
 
-                                    <td>{{rowData.compare1}}</td>
-                                    <td>{{rowData.compare2}}</td>
-                                    <td>{{rowData.compare3}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare2}}</td>
+                                    <td class="MainTable_RowData">{{rowData.compare3}}</td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>

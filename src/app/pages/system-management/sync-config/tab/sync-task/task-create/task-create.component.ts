@@ -10,7 +10,7 @@ import { SyncTaskService } from '../../../../shared/services/sync-task.service';
 import { SyncJobModel } from '@app/pages/system-management/shared/models/sync-job.model';
 import { SyncJobService } from '@app/pages/system-management/shared/services/sync-job.service';
 import { formatDate } from '@angular/common';
-import { NullTemplateVisitor } from '@angular/compiler';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-task-create',
@@ -41,7 +41,7 @@ export class TaskCreateComponent implements OnInit {
     taskDetail: SyncTaskModel = this.taskService.sampleTask
     isShowPassword: boolean = false;
 
-    constructor(private routerService: Router, private activatedRoute: ActivatedRoute,
+    constructor(public authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
         private taskService: SyncTaskService, private jobService: SyncJobService,
         public toast: ToastrService, public translate: TranslateService) {
         this.activatedRoute.params.subscribe(params => {
@@ -86,7 +86,7 @@ export class TaskCreateComponent implements OnInit {
         
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -110,7 +110,7 @@ export class TaskCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+        // let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
         // Tạo mới
         if (this.isCreatePage) {
             let data = {
@@ -118,7 +118,7 @@ export class TaskCreateComponent implements OnInit {
                 description: form.description,
                 syncJobId: form.syncJob,
                 syncStatusId: form.syncStatus,
-                createdAt: createAt.toString(),
+                // createdAt: createAt.toString(),
                 repeatType: this.data.period,
                 execTime: this.data.time
             } as SyncTaskModel
@@ -168,7 +168,7 @@ export class TaskCreateComponent implements OnInit {
                 syncStatusId: form.syncStatus,
                 repeatType: this.data.period,
                 execTime: this.data.time,
-                createdAt: this.taskDetail.createdAt,
+                // createdAt: this.taskDetail.createdAt,
             } as SyncTaskModel
 
             if (data.repeatType == "MONTHLY") {
@@ -193,7 +193,7 @@ export class TaskCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("sync-config-task-update_success"));
                         this.back();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -254,7 +254,7 @@ export class TaskCreateComponent implements OnInit {
                         syncStatus: this.taskDetail.syncStatusId
                     })
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -304,7 +304,7 @@ export class TaskCreateComponent implements OnInit {
                 this.listSyncJob = result.data
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
