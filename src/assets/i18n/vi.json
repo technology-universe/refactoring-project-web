@@ -1746,7 +1746,8 @@
     "zoning-management-stage-date-invalid": "Ngày bắt đầu phải nhỏ hơn ngày kết thúc",
     "zoning-management-detail-button": "Chi tiết phân bố",
 
-    "popup-data-title_zoning": "Thông tin Quy hoạch"
-
+    "popup-data-title_zoning": "Thông tin Quy hoạch",
+    "zoning-management-det-type": "Loại phân bố"
+    
 }
 
