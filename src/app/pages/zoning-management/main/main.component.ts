@@ -675,7 +675,7 @@ export class MainComponent implements AfterViewInit {
             //this._view.goTo(this._view.center);
             this.getClickData({ Id: featureId });
           } else {
-            this.mapImageLayers.refresh();
+            // this.mapImageLayers.refresh();
             this.getClickData({ Id: featureId });
             // 111111
             this._popupEditor.closeAndRemoveGraphic();

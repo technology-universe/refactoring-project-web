@@ -36,6 +36,8 @@ export class DiaryPlanningService {
 
         const url = this.apiUrl.concat(Constant.ITP_DIARY_PLANNING_GETBYPLAN).replace("{planId}", planningId)
             .replace("{classCode}", classCode)
+            .replace("{sortBy}", "updateAt")
+            .replace("{sortOrder}", "desc")
         return this.http.get(url, { headers: headers });
     }
 
