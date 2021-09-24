@@ -11,6 +11,7 @@
                 <searchbox [id]='"CriteriaObjTypeSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="table-responsive">
+                <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>
                 <table class="table table-borderless table-hover">
                     <tbody *ngIf="listObjTypes.length > 0">
                         <tr *ngFor="let objType of listObjTypes | slice: (page-1) * pageSize : page * pageSize" 
