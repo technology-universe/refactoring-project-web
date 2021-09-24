@@ -4,12 +4,13 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
+import { TreeService } from '../../shared/utils/tree.service';
+import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 
 import { TargetPlanningModel } from '../../shared/models/target-planning.model';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { TargetPlanningCreateComponent } from '../../widgets/target-planning-create/target-planning-create.component';
-import { TreeService } from '../../shared/utils/tree.service';
-import { TreeNodeItem } from '../../shared/utils/tree-node-item';
+import { DiaryTargetPlanningComponent } from '../../widgets/diary-target-planning/diary-target-planning.component';
 
 @Component({
   selector: 'app-target-planning',
@@ -18,10 +19,13 @@ import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 })
 export class TargetPlanningComponent implements OnInit {
 
-  @ViewChild('targetCreateModal') private targetCreateModal: TargetPlanningCreateComponent;
+  @ViewChild(TargetPlanningCreateComponent) private targetCreateModal: TargetPlanningCreateComponent;
+  @ViewChild(DiaryTargetPlanningComponent) private diaryTargetModal: DiaryTargetPlanningComponent;
   
-  detailId: string
+  planId: string
   classCode: string
+  
+  isHidden: boolean = true;
 
   scrollHeight: string = "290px";
   targetTreeNodes: TreeNode[] = [];
@@ -46,8 +50,23 @@ export class TargetPlanningComponent implements OnInit {
     this.targetCreateModal.passEntry.subscribe(() => {
       this.closeTargetModal();
     });
+  }
 
-    //this.scrollHeight = (window.innerHeight - 470).toString() + "px";
+  open() {
+    this.isHidden = false;
+    this.loadNodes();
+  }
+
+  back() {
+    this.close();
+  }
+
+  close() {
+    this.isHidden = true;
+  }
+
+  create() {
+    this.openTargetModal();
   }
 
   // Chỉ tiêu
@@ -72,7 +91,7 @@ export class TargetPlanningComponent implements OnInit {
 
   loadNodes() {
     try {
-      this.targetPlanningService.getListByPlan(this.detailId, "ITPIndustrialClusterDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.planId, "ITPIndustrialClusterDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let targets: TargetPlanningModel[] = result.data;
@@ -101,7 +120,7 @@ export class TargetPlanningComponent implements OnInit {
   openTargetModal() {
     this.targetCreateModal.isCreatePage = true;
     this.targetCreateModal.targetId = undefined;
-    this.targetCreateModal.planningId = this.detailId;
+    this.targetCreateModal.planningId = this.planId;
     this.targetCreateModal.classCode = this.classCode;
 
     this.targetCreateModal.resetForm();
@@ -113,10 +132,10 @@ export class TargetPlanningComponent implements OnInit {
     this.loadNodes();
   }
 
-  async targetEdit(id: string) {
+  async edit(id: string) {
     this.targetCreateModal.isCreatePage = false;
     this.targetCreateModal.targetId = id;
-    this.targetCreateModal.planningId = this.detailId;
+    this.targetCreateModal.planningId = this.planId;
     this.targetCreateModal.classCode = this.classCode;
 
     await this.targetCreateModal.loadData();
@@ -124,14 +143,14 @@ export class TargetPlanningComponent implements OnInit {
     this.targetCreateModal.open();
   }
 
-  targetDelete(id: string) {
+  delete(id: string) {
     this.title = "zoning-management-target-confirmdelete_title";
     this.subTitle = "zoning-management-target-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
 
-  submitTargetDelete($event) {
+  submit($event) {
     try {
       this.targetPlanningService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -149,6 +168,11 @@ export class TargetPlanningComponent implements OnInit {
     }
 
     this.deleteModal.close();
+  }
+
+  diary(id: string) {
+    this.diaryTargetModal.targetId = id;
+    this.diaryTargetModal.open();
   }
 
 }

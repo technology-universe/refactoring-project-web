@@ -4,8 +4,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+
 import { DiaryPlanningModel } from '../models/diary-planning.model';
-import { DiaryTargetPlanningModel } from '../models/diary-target-planning.mode';
 
 @Injectable({
     providedIn: 'root'
@@ -71,7 +71,7 @@ export class DiaryPlanningService {
           return this.http.post(url, data, {headers: headers});  
     }
 
-    update(data: DiaryTargetPlanningModel) {
+    update(data: DiaryPlanningModel) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

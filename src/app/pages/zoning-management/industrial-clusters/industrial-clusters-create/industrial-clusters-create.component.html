@@ -2,6 +2,7 @@
     <industrial-cluster-detail [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
         (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()">
     </industrial-cluster-detail>
+    <app-target-planning></app-target-planning>
     <app-diary-planning></app-diary-planning>
     <div class="card-header">
         <div class="row">
@@ -214,12 +215,16 @@
                         </div>
                         
                         <!-- Tiêu chí -->
-                        <div class="row">
-                            <label for="maxArea"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="targetPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="maxArea" placeholder="(Danh sách tiêu chí)">
+                                    <input type="text" class="form-control form-control-lg" placeholder="(Danh sách tiêu chí)">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
+                                            (click)="openTargetPlanning()"
+                                            [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -380,8 +385,8 @@
                         </div>
 
                         <!-- Nhật ký qui hoạch -->
-                        <div class="row">
-                            <label for="isActive" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký qui hoạch: <span style="color:red;">*</span></label>
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký qui hoạch: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" placeholder="(Danh sách nhật ký qui hoạch)">

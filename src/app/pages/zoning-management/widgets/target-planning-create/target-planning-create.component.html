@@ -3,7 +3,7 @@
         <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     </div>
     <div class="modal-body text-center">
-        <b class="mb-2" *ngIf="isCreatePage">Tạo tiêu chí mới</b>
+        <b class="mb-2" *ngIf="isCreatePage">Tạo tiêu chí</b>
         <b class="mb-2" *ngIf="!isCreatePage">Cập nhật tiêu chí</b>
         <p class="sub-title"></p>
         <div class="mx-auto">
@@ -80,7 +80,7 @@
                 <div class="row">
                     <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'zoning-management-target-note' | translate}}</label>
                     <div class="col-lg-8 col-md-7">
-                        <textarea type="text" class="form-control form-control-lg" formControlName="note"></textarea>
+                        <textarea type="text" class="form-control form-control-lg" formControlName="note" rows="8"></textarea>
                     </div>
                 </div>
             </form>

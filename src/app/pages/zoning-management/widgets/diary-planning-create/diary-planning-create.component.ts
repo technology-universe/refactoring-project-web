@@ -5,13 +5,9 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { TreeService } from '../../shared/utils/tree.service';
-import { TreeNodeItem } from '../../shared/utils/tree-node-item';
-import { TreeNode } from 'primeng/api';
 
 import { DiaryPlanningModel } from '../../shared/models/diary-planning.model';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
-import { DiaryTargetPlanningModel } from '../../shared/models/diary-target-planning.mode';
 
 @Component({
   selector: 'app-diary-planning-create',
@@ -69,7 +65,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
   }
 
   get content() {
-    return this.actionFormGroup.get('name');
+    return this.actionFormGroup.get('content');
   }
 
   get actionFormGroupComtrol() {
@@ -100,7 +96,7 @@ export class DiaryPlanningCreateComponent implements OnInit {
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as DiaryTargetPlanningModel;
+    let data = form as DiaryPlanningModel;
 
     if (data.id.toString() === '') {
       // Tạo mới

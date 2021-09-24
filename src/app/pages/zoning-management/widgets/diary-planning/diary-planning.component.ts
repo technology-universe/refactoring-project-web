@@ -27,18 +27,13 @@ export class DiaryPlanningComponent implements OnInit {
 
   page: number = 1;
   pageSize: number = 10;
-
-  searchKey: string = "";
-  sortBy: string = 'code';
-  sortOrder: string = 'asc';
-
-  @ViewChild('diaryModal') private diaryModal: DiaryPlanningCreateComponent;
+  
+  @ViewChild(DiaryPlanningCreateComponent) private diaryModal: DiaryPlanningCreateComponent;
   title: string;
   subTitle: string;
   modalType: string;
 
   constructor(private diaryPlanningService: DiaryPlanningService
-    , private router: Router
     , public toast: ToastrService, private routerService: Router
     , public translate: TranslateService, private hideCateSvc: HideCategoryService) { }
 

@@ -3,8 +3,8 @@
         <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     </div>
     <div class="modal-body text-center">
-        <b class="mb-2" *ngIf="isCreatePage">Tạo tiêu chí mới</b>
-        <b class="mb-2" *ngIf="!isCreatePage">Cập nhật tiêu chí</b>
+        <b class="mb-2" *ngIf="isCreatePage">Nội dung nhật ký</b>
+        <b class="mb-2" *ngIf="!isCreatePage">Nội dung nhật ký</b>
         <p class="sub-title"></p>
         <div class="mx-auto">
             <form class="form" [formGroup]='actionFormGroup'>
@@ -12,10 +12,7 @@
                 <input type="hidden" formControlName="id">
                 
                 <div class="row">
-                    <label for="note" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'zoning-management-target-note' | translate}}</label>
-                    <div class="col-lg-8 col-md-7">
-                        <textarea type="text" class="form-control form-control-lg" formControlName="content" rows="10"></textarea>
-                    </div>
+                    <textarea type="text" class="form-control form-control-lg" formControlName="content" rows="10"></textarea>
                 </div>
             </form>
 

@@ -195,7 +195,7 @@ export class TargetPlanningCreateComponent implements OnInit {
 
   async loadNodes() {
     try {
-      const result = <ApiReturnModel>await this.targetPlanningService.getList().toPromise();
+      const result = <ApiReturnModel>await this.targetPlanningService.getListByPlan(this.planningId, this.classCode).toPromise();
       if (result.code == 0) {
         let targets: TargetPlanningModel[] = result.data;
 
@@ -211,7 +211,7 @@ export class TargetPlanningCreateComponent implements OnInit {
         this.treeNodes = this.treeService.treeNodes;
 
         // ParentText
-        if(this.targetDetail.parentId) {
+        if(this.targetDetail && this.targetDetail.parentId) {
           this.actionFormGroup.patchValue({
             "parentText": targets.find(x => x.id == this.targetDetail.parentId).name
           });

@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+
 import { DiaryTargetPlanningModel } from '../models/diary-target-planning.mode';
 
 @Injectable({
@@ -27,14 +28,13 @@ export class DiaryTargetPlanningService {
         return this.http.get(url, { headers: headers });
     }
 
-    getListByTarget(planningId: string, classCode: string) {
+    getListByTarget(targetId: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_DIARY_TARGET_PLANNING_GETBYTARGETID).replace("{targetId}", planningId)
-            .replace("{classCode}", classCode)
+        const url = this.apiUrl.concat(Constant.ITP_DIARY_TARGET_PLANNING_GETBYTARGETID).replace("{targetId}", targetId)
         return this.http.get(url, { headers: headers });
     }
 
