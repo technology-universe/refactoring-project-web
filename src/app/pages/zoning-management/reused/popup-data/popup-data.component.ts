@@ -106,7 +106,7 @@ export class PopupDataComponent implements OnInit {
         }
       }, error => {
         this.toast.error(error.statusText);
-      })
+      });
     } catch (error) {
       this.toast.error(error.statusText);
     }
@@ -241,7 +241,7 @@ export class PopupDataComponent implements OnInit {
       case "ITPMarketDetail":
         break;
 
-      case "ITPSupermarketDetail":
+      case "ITPSuperMarketDetail":
         break;
 
       case "ITPMallDetail":
