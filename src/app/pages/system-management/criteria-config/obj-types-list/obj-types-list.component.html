@@ -4,6 +4,7 @@
             <div class="title">
                 <span>{{'criteria_config-objtype_title' | translate}}</span>
                 <div class="group-right-items">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
                     <button [disabled]="!selectedCriteria" class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
                 </div>
             </div> 
@@ -11,6 +12,7 @@
                 <searchbox [id]='"CriteriaObjTypeSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="table-responsive">
+                <div *ngIf="isShowLoading" class="spinner-border text-primary"></div>
                 <table class="table table-borderless table-hover">
                     <tbody *ngIf="listObjTypes.length > 0">
                         <tr *ngFor="let objType of listObjTypes | slice: (page-1) * pageSize : page * pageSize" 

@@ -306,17 +306,22 @@ export class MapService {
     }
 
     /**await, async, for loop*/
-    public async queryEachLayer(evt, selectedLayer){
+    public async queryEachLayer(evt, selectedLayer, zoom: number){
       this.resultOfClickData = null;
       var query = new Query(); 
       query.geometry = evt.mapPoint; 
       query.spatialRelationship = MapDefaultConfig.queryOptions.relationship; 
-      query.distance = MapDefaultConfig.queryOptions.distance;
       query.units = MapDefaultConfig.queryOptions.units;
       query.outFields = MapDefaultConfig.queryOptions.outFields;
       query.returnGeometry = MapDefaultConfig.queryOptions.returnGeometry;
       selectedLayer = Basic.sort(selectedLayer, "mapImageId", "asc");
-
+      if (zoom <= 13) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from13;
+      if (zoom == 14) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from14;
+      if (zoom == 15) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from15;
+      if (zoom == 16) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from16;
+      if (zoom == 17) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from17;
+      if (zoom == 18) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from18;
+      if (zoom > 18) query.distance = MapDefaultConfig.queryOptions.distanceByZoom.from19toMax;
       for (let item of selectedLayer){
         var queryTask = new QueryTask({
           url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl + "/" + item.mapImageId

@@ -97,8 +97,8 @@ export class MainComponent implements AfterViewInit {
     this.addAllLayersToMap();
     this._view.on("click", function(event){ 
       let currentZoom = this._view.zoom as Number;
-      if (currentZoom >= 12){
-        this.mapService.queryEachLayer(event, this.listVisibleLayers).then( e => {
+      if (currentZoom >= 13){
+        this.mapService.queryEachLayer(event, this.listVisibleLayers, currentZoom).then( e => {
           if (e) {
             this.highlightFeatureAndShowPopup(e);
           } else {
