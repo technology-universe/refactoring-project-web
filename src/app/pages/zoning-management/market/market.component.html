@@ -1,6 +1,7 @@
-<div class="card stretch-card market" [hidden]="isHidden">
+<div class="card stretch-card zoning" [hidden]="isHidden">
     <market-create [marketId]="marketId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></market-create>
+    <app-detail-market (onClose)="closeDetailComponent()"></app-detail-market>
 
     <div class="card-header">
         <div class="row">
@@ -71,7 +72,7 @@
                                         <td class="text-center">
                                             <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
-                                                    (click)="openCreateComponent('view', item.id)">
+                                                    (click)="openDetailComponent(item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"

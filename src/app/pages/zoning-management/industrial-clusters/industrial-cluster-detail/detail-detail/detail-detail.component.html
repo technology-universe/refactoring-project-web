@@ -1,4 +1,4 @@
-<div class="card stretch-card industrial-clusters" [hidden]="isHidden">
+<div class="card stretch-card zoning" [hidden]="isHidden">
     <industrial-cluster-detail-create  [typeIndClt]="typeIndClt"
                     (onClose)="closeIndustrialClusterDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </industrial-cluster-detail-create>
@@ -92,6 +92,7 @@
                                     <span *ngIf="!indClusterDetail.area"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.area">(ha)</span>
                                 </div>
                             </div>
 
@@ -105,6 +106,7 @@
                                     <span *ngIf="!indClusterDetail.totalInvestment"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.totalInvestment">(Tỷ đồng)</span>
                                 </div>
                             </div>
 
@@ -118,6 +120,7 @@
                                     <span *ngIf="!indClusterDetail.siteCpstCost"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.siteCpstCost">(Tỷ đồng)</span>
                                 </div>
                             </div>
 
@@ -132,6 +135,7 @@
                                     <span *ngIf="!indClusterDetail.infIvmCost"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.infIvmCost">(Tỷ đồng)</span>
                                 </div>
                             </div>
                         </div>
@@ -162,6 +166,7 @@
                                     <span *ngIf="!indClusterDetail.curLandUseStt"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.curLandUseStt">(ha)</span>
                                 </div>
                             </div>
 
@@ -175,6 +180,7 @@
                                     <span *ngIf="!indClusterDetail.investmentFunds"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.investmentFunds">(Tỷ đồng)</span>
                                 </div>
                             </div>
 

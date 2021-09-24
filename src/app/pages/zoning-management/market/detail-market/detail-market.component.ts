@@ -1,15 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
-  selector: 'app-detail-market',
-  templateUrl: './detail-market.component.html',
-  styleUrls: ['./detail-market.component.scss']
+    selector: 'app-detail-market',
+    templateUrl: './detail-market.component.html',
+    styleUrls: ['./detail-market.component.scss']
 })
 export class DetailMarketComponent implements OnInit {
 
-  constructor() { }
+    @Input() marketId: string;
+    @Output() onClose = new EventEmitter<object>();
 
-  ngOnInit(): void {
-  }
+    isHidden: boolean = true;
+    constructor() { }
+
+    ngOnInit(): void {
+    }
+
+    open() {
+        this.isHidden = false;
+    }
 
 }

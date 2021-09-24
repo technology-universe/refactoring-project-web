@@ -1,4 +1,4 @@
-<div class="card stretch-card market-detail-create" [hidden]="isHidden">
+<div class="card stretch-card zoning" [hidden]="isHidden">
     <div class="card-header">
         <div class="row">
             <h3>
@@ -127,14 +127,11 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-area'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="area"
-                                            formControlName="area"
-                                            placeholder="{{'zoning-management-market-det-area' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(ha)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="area" formControlName="area"
+                                        placeholder="{{'zoning-management-market-det-area' | translate}}">
+                                    <div class="input-group-append">
+                                        <span class="btn">(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="area.value && area.invalid" class="col-lg-9 col-md-9 error-status">

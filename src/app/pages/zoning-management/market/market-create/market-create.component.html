@@ -1,4 +1,4 @@
-<div class="card stretch-card market-create" [hidden]="isHidden">
+<div class="card stretch-card zoning" [hidden]="isHidden">
     <market-detail [marketCode]="marketCode" [typeMarket]="typeMarket"
         (onClose)="closeMarketDetail()" (choseLocationIndCltDet)="choseLocation()">
     </market-detail>
@@ -59,7 +59,6 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
 
                         <!-- Đính kèm -->
@@ -73,9 +72,15 @@
                                         formControlName="attachedFile"
                                         placeholder="{{'zoning-management-market-attached-file' | translate}}">
                                     <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
                                             <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                            (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -266,3 +271,4 @@
         </div>
     </div>
 </div>
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

@@ -153,10 +153,10 @@ export class MarketDetailCreateComponent implements OnInit {
         } else shape = null;
 
         let kindValue = {
-            code: data.kind.code
+            code: data.kind
         }
         let typeValue = {
-            code: data.type.code
+            code: data.type
         }
         const reqObjectData = {
             id: data.id ? data.id : null,

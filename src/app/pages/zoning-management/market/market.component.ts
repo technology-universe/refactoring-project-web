@@ -12,6 +12,7 @@ import { MarketDetailComponent } from './market-detail/market-detail.component';
 import { StageModel } from '../shared/models/stage.model';
 import { MarketModel } from '../shared/models/market.model';
 import { MarketService } from '../shared/services/market.service';
+import { DetailMarketComponent } from './detail-market/detail-market.component';
 
 @Component({
   selector: 'market',
@@ -25,6 +26,7 @@ export class MarketComponent implements OnInit {
     @ViewChild(MarketCreateComponent) _marketCreate;
     @ViewChild(MarketDetailComponent) _marketDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(DetailMarketComponent) _detailComponent;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
@@ -207,6 +209,21 @@ export class MarketComponent implements OnInit {
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
-    //#endregion
+    
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.marketId = id
+            this._detailComponent.open() 
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
+
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
 
 }

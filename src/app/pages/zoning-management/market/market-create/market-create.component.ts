@@ -10,6 +10,7 @@ import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
 import { MarketModel } from '../../shared/models/market.model';
 import { MarketService } from '../../shared/services/market.service';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 
 @Component({
   selector: 'market-create',
@@ -22,6 +23,8 @@ export class MarketCreateComponent implements OnInit {
     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
     ********************************/
     @ViewChild(MarketDetailComponent) _marketDetailComponent;
+    @ViewChild(FileUploadComponent) uploadFileModal;
+
     @Input() marketId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
@@ -300,6 +303,27 @@ export class MarketCreateComponent implements OnInit {
             })
         } catch (error) {
             this.toast.error(error.statusText);
+        }
+    }
+
+    submitUploadFile($event){
+        if ($event) {
+          this.actionFormGroup.controls.attachedFile.setValue($event);
+        }
+        this.uploadFileModal.close();
+      }
+
+    openUploadFileModal() {
+        this.uploadFileModal.open();
+    }
+
+    downloadFile() {
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+            this.toast.error(this.translate.instant('file-download-invalid'))
+        }
+        else {
+            // window.location.href = this.actionFormGroup.controls.attachedFile.value
+            window.open(this.actionFormGroup.controls.attachedFile.value)
         }
     }
 }
