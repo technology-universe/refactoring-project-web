@@ -477,8 +477,9 @@ p-treetable{
       background-clip: content-box;
   }
 }
-// Dropdown Tree PrimeNG 
-.dropdownTree_container{
+
+// Dropdown Tree dùng PrimeNG 
+.dropdownTree_container {
   position: relative;
   z-index: 100;
   line-height: 1.4;
@@ -558,7 +559,8 @@ p-multiSelect {
   }
 }
 
-.card.zoning {
+// CSS Widget full màn hình cho Quản lý qui hoạch - zoning-management
+.zoning.card {
   position: absolute;
   left: 0;
   z-index: 1100;
@@ -578,8 +580,6 @@ p-multiSelect {
   }
   .card-body {
       padding: 0 .5rem 0 1rem!important;
-      height: calc(100% - 100px);
-      max-height: calc(100% - 100px);
       overflow: auto;
       .group-layers{
           padding: 0 .2rem;

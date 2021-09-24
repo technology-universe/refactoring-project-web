@@ -1730,8 +1730,18 @@
     "zoning-management-petrol-capital-invalid": "Tổng dung tích không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-petrol-create": "Tạo mới thông tin quy hoạch kinh doanh xăng dầu",
     "zoning-management-petrol-update": "Cập nhật thông tin quy hoạch kinh doanh xăng dầu",
-
     "zoning-management-petrol-det": "Phân bổ quy hoạch kinh doanh xăng dầu",
+
+    "zoning-management-target": "Tiêu chí",
+    "zoning-management-target-code": "Mã tiêu chí",
+    "zoning-management-target-name": "Tên tiêu chí",
+    "zoning-management-target-description": "Mô tả tiêu chí",
+    "zoning-management-target-note": "Nội dung tiêu chí",
+    "zoning-management-target-parent": "Tiêu chí cha",
+    "zoning-management-target-code_require": "Mã tiêu chí là bắt buộc",
+    "zoning-management-target-name_require": "Tên tiêu chí là bắt buộc",
+    "zoning-management-target-confirmdelete_title": "Xác nhận xóa tiêu chí",
+    "zoning-management-target-confirmdelete_subtitle": "Bạn có chắc chắn muốn xóa tiêu chí này?",
 
     "file-upload-title": "Đính kèm tệp tin",
     "file-upload-choose-file": "Chọn tệp tải lên",

@@ -77,7 +77,7 @@ export class FieldsService {
     });
     
     let url = apiUrl.replace('{MainApiURL}/', this.mainApiUrl).replace('{SystemApiURL}/', this.systemApiUrl);
-
+    console.log(url);
     return this.http.get(url, {headers: headers});
   }
 }

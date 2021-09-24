@@ -226,7 +226,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     //#endregion
@@ -489,6 +489,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     openChoseLocation() {
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+        this.industrialClustersDetailService.detailFormGroup = this.actionFormGroup;
+        this.industrialClustersDetailService.typeIndClt = this.typeIndClt;
     }
 
     async loadDataAfterPopupWard(id) {

@@ -14,6 +14,8 @@ import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { CareerModel } from '../../shared/models/career.model';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -26,6 +28,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
     @Input() indCltId: string;
     @Input() passStageCode: string;
@@ -365,7 +369,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     //#region primary industry
     openPriIndustry() {
-        console.log('openPriIndustry open');
     }
     //#endregion
 
@@ -437,5 +440,18 @@ export class IndustrialClustersCreateComponent implements OnInit {
             // window.location.href = this.actionFormGroup.controls.attachedFile.value
             window.open(this.actionFormGroup.controls.attachedFile.value)
         }
+    }
+
+
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.indClusterDetail.id;
+        this._targetPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.indClusterDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+        this._diaryPlanningComponent.open();
     }
 }

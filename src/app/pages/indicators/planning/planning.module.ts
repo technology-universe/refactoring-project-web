@@ -10,6 +10,9 @@ import { CreateComponent } from './create/create.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
+/* import { TreeNodeItem } from '@core/services/tree/tree-node-item';
+import { TreeService } from '@core/services/tree/tree.service'; */
+
 import { AddDataComponent } from './add-data/add-data.component';
 import { TargetCreateModalComponent } from './target-create-modal/target-create-modal.component';
 import { PlanningTimeComponent } from './planning-time/planning-time.component';
@@ -45,7 +48,9 @@ import { OnlyNumber } from '../shared/utils/only-number.directive';
     ReusedModule,
 
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+/*     TreeService,
+    TreeNodeItem */
   ]
 })
 export class PlanningModule { }

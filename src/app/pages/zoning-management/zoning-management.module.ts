@@ -69,7 +69,13 @@ import { DetailClusterComponent } from './industrial-clusters/detail/detail.comp
 import { DetailClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/detail-detail/detail-detail.component';
 import { DetailParkComponent } from './industrial-park/detail/detail.component';
 import { DetailParkDetailComponent } from './industrial-park/industrial-park-detail/detail-detail/detail-detail.component';
+import { TargetPlanningCreateComponent } from './widgets/target-planning-create/target-planning-create.component';
+import { TargetPlanningComponent } from './widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from './widgets/diary-planning/diary-planning.component';
+import { DiaryTargetPlanningComponent } from './widgets/diary-target-planning/diary-target-planning.component';
 import { DetailMarketComponent } from './market/detail-market/detail-market.component';
+import { DiaryPlanningCreateComponent } from './widgets/diary-planning-create/diary-planning-create.component';
+import { DiaryTargetPlanningCreateComponent } from './widgets/diary-target-planning-create/diary-target-planning-create.component';
 
 @NgModule({
   declarations: [
@@ -132,7 +138,14 @@ import { DetailMarketComponent } from './market/detail-market/detail-market.comp
     DetailClusterDetailComponent,
     DetailParkComponent,
     DetailParkDetailComponent,
-    DetailMarketComponent
+
+    TargetPlanningCreateComponent,
+    TargetPlanningComponent,
+    DiaryPlanningComponent,
+    DiaryTargetPlanningComponent,
+    DetailMarketComponent,
+    DiaryPlanningCreateComponent,
+    DiaryTargetPlanningCreateComponent
   ],
   imports: [
     CommonModule,

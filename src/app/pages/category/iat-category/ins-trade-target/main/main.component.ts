@@ -10,9 +10,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tree, TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
-import { TreeService } from '@app/pages/category/shared/utils/tree.service';
-import { TreeNodeItem } from '@app/pages/category/shared/utils/tree-node-item';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
+import { TreeService } from '@app/core/services/tree/tree.service';
+import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 
 @Component({
     selector: 'app-main',

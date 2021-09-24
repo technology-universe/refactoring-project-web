@@ -383,6 +383,33 @@ export const Constant = {
     ITP_MALL_UPDATE: "ITPMall/{id}",
     ITP_MALL_DELETE: "ITPMall/{id}",
 
+        // ITP TARGET PLANNING
+    ITP_TARGET_PLANNING_LIST: 'ITPTargetPlanning',
+    ITP_TARGET_PLANNING_GETBYPLAN: 'ITPTargetPlanning/GetByPlan?planId={planId}&classCode={classCode}',
+    ITP_TARGET_PLANNING_SEARCH: "ITPTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_TARGET_PLANNING_DETAIL: 'ITPTargetPlanning/{id}',
+    ITP_TARGET_PLANNING_CREATE: "ITPTargetPlanning",
+    ITP_TARGET_PLANNING_UPDATE: "ITPTargetPlanning/{id}",
+    ITP_TARGET_PLANNING_DELETE: "ITPTargetPlanning/{id}",
+
+    // ITP DIARY PLANNING
+    ITP_DIARY_PLANNING_LIST: 'ITPDiaryPlanning',
+    ITP_DIARY_PLANNING_GETBYPLAN: 'ITPDiaryPlanning/GetByPlan?planId={planId}&classCode={classCode}',
+    ITP_DIARY_PLANNING_SEARCH: "ITPDiaryPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_DIARY_PLANNING_DETAIL: 'ITPDiaryPlanning/{id}',
+    ITP_DIARY_PLANNING_CREATE: "ITPDiaryPlanning",
+    ITP_DIARY_PLANNING_UPDATE: "ITPDiaryPlanning/{id}",
+    ITP_DIARY_PLANNING_DELETE: "ITPDiaryPlanning/{id}",
+
+    // ITP DIARY TARGET PLANNING
+    ITP_DIARY_TARGET_PLANNING_LIST: 'ITPDiaryTargetPlanning',
+    ITP_DIARY_TARGET_PLANNING_GETBYTARGETID: 'ITPDiaryTargetPlanning/GetByTargetId?targetId={targetId}',
+    ITP_DIARY_TARGET_PLANNING_SEARCH: "ITPDiaryTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_DIARY_TARGET_PLANNING_DETAIL: 'ITPDiaryTargetPlanning/{id}',
+    ITP_DIARY_TARGET_PLANNING_CREATE: "ITPDiaryTargetPlanning",
+    ITP_DIARY_TARGET_PLANNING_UPDATE: "ITPDiaryTargetPlanning/{id}",
+    ITP_DIARY_TARGET_PLANNING_DELETE: "ITPDiaryTargetPlanning/{id}",
+
     //DEPARTMENT CATEGORY
     DEPARTMENT_LIST: 'Department',
     DEPARTMENT_DETAIL: 'Department/{id}',
