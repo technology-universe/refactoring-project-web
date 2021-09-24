@@ -100,6 +100,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     //#region load data & crud data
     loadData(id) {
         try {
+            this.industrialParksDetailService.detailId = id
             this.industrialParksDetailService.getDetail(id).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -359,12 +360,25 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.industrialParksDetailService.districtCode,
-            "wardCode": this.industrialParksDetailService.wardCode
-        });
+        if (this.industrialParksDetailService.detailId != "") {
+            this.getDistrict();
+            // Ngành nghề
+            this.getCareers();
+            
+            await this.loadDataAfterPopupWard(this.industrialParksDetailService.detailId)
+            this.isCreatePage = false;
+            this.typeIndPark = this.listDetail.type.code
+            this.industrialParkCode = this.listDetail.industrialParksCode
+        }
+        else {
+            this.isCreatePage = true
+            this.actionFormGroup.patchValue({
+                "districtCode": this.industrialParksDetailService.districtCode,
+                "wardCode": this.industrialParksDetailService.wardCode
+            });
+        }
         this.getWard(this.industrialParksDetailService.districtCode);
     }
     //#endregion
@@ -477,5 +491,44 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     openChoseLocation() {
         this.choseLocationIndParkDetCre.emit({});
         this.isHidden = true;
+    }
+
+    async loadDataAfterPopupWard(id) {
+        try {
+            await this.industrialParksDetailService.getDetail(id).toPromise().then(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.industrialParksDetailService.districtCode,
+                        wardCode: this.industrialParksDetailService.wardCode,
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
+                        area: this.listDetail.area,
+                        totalInvestment: this.listDetail.totalInvestment,
+                        siteCpstCost: this.listDetail.siteCpstCost,
+                        infIvmCost: this.listDetail.infIvmCost,
+                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
+                        curLandUseStt: this.listDetail.curLandUseStt,
+                        investmentFunds: this.listDetail.investmentFunds,
+                        economicSectors: this.listDetail['economicSectors'].length != 0 ? this.listDetail['economicSectors'] : null,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
+                        createdAt: this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt,
+                        industrialParksCode: this.listDetail.industrialParksCode,
+                        industrialParksDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
+                    });
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 }

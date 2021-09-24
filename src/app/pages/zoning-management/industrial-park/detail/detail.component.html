@@ -1,6 +1,6 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <industrial-park-create [indParkId]="indParkId" (onClose)="closeCreateComponent()"></industrial-park-create>
-    <industrial-park-detail (onClose)="closeIndustrialParkDetail()"></industrial-park-detail>
+    <industrial-park-detail (onClose)="closeIndustrialParkDetail()" (choseLocationIndParkDet)="choseLocation()"></industrial-park-detail>
 
     <div class="card-header">
         <div class="row">

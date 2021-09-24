@@ -95,8 +95,8 @@ export class DetailClusterDetailComponent implements OnInit {
     }
 
     closeIndustrialClusterDetailCreate() {
-        this.getDetail(this.service.detailId)
-        this.typeIndClt = this.indClusterDetail.industrialClustersDetailType
+        this.getDetail(this._industrialClusterDetailCreateComponent.indCltDetId)
+        this.typeIndClt = this.indClusterDetail.type.code
     }
 
     delete() {

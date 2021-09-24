@@ -366,12 +366,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             this.getDistrict();
             // Ngành nghề
             this.getCareers();
-    
+            
             await this.loadDataAfterPopupWard(this.industrialClustersDetailService.detailId)
+            this.isCreatePage = false;
             this.typeIndClt = this.listDetail.type.code
             this.industrialClusterCode = this.listDetail.industrialClustersCode
         }
         else {
+            this.isCreatePage = true
             this.actionFormGroup.patchValue({
                 "districtCode": this.industrialClustersDetailService.districtCode,
                 "wardCode": this.industrialClustersDetailService.wardCode

@@ -1,7 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <industrial-park-create [indParkId]="indParkId" [passStageCode]="passStageCode"
                         [modeView]="modeView" (onClose)="closeCreateComponent()" (choseLocationIndParkCre)="choseLocation()"></industrial-park-create>
-    <app-detail-ind-park (onClose)="closeDetailComponent()"></app-detail-ind-park>
+    <app-detail-ind-park (onClose)="closeDetailComponent()" (choseLocationIndParkDet)="choseLocation()"></app-detail-ind-park>
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
