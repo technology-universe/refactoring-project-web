@@ -53,6 +53,15 @@ export const MapDefaultConfig = {
     queryOptions: {
         relationship: SpatialRelationship.intersects,
         distance: 200,
+        distanceByZoom: {
+            from13: 250,
+            from14: 150,
+            from15: 100,
+            from16: 50,
+            from17: 30,
+            from18: 12,
+            from19toMax: 7
+        },
         units: Units.meters,
         outFields: ["*"],
         returnGeometry: true
