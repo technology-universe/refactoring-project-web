@@ -35,6 +35,7 @@ export class SelecboxSingleChoiceComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.dropdownData = result.data;
+          console.log(this.dropdownData);
         } else {
           console.error(result.message);
         }

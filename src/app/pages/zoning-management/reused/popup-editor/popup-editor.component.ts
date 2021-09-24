@@ -310,6 +310,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
+    console.log({_detailInforData: this._detailInforData});
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -320,4 +321,11 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     }
   }
   //#endregion show field
+
+  closeAndRemoveGraphic(){ 
+    this.mapService.removeDragGraphic();
+    this.isHiddenPopup = true;
+    this.resetPopup();
+    this.onClose.emit();
+  }
 }

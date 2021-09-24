@@ -37,6 +37,8 @@ export class IndustrialClustersDetailService {
         industrialClustersDetailType: ''
     }
 
+    detailFormGroup: any;
+    typeIndClt: any;
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";
@@ -44,7 +46,7 @@ export class IndustrialClustersDetailService {
     districtWardCoord: any;
     apiUrl = environment.MAIN_API_URL;
     token: string
-
+    detailId: string
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token");  
     }

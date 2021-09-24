@@ -1,6 +1,7 @@
-<div class="card stretch-card market" [hidden]="isHidden">
-    <market-create [indCltCode]="indCltCode" [passStageCode]="passStageCode" [modeView]="modeView"
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <market-create [marketId]="marketId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></market-create>
+    <app-detail-market (onClose)="closeDetailComponent()"></app-detail-market>
 
     <div class="card-header">
         <div class="row">
@@ -46,7 +47,7 @@
                 <div class="row mt-4">
                     <div class="col-12">
                         <div class="table-responsive">
-                            <table class="table table-hover fixed-width">
+                            <table class="table table-hover">
                                 <thead>
                                     <tr>
                                         <th>{{'zoning-management-market-code' |
@@ -63,15 +64,15 @@
                                 </thead>
                                 <tbody>
                                     <tr
-                                        *ngFor="let item of listIndustrialClusters | slice: (page-1) * pageSize : page * pageSize">
+                                        *ngFor="let item of listMarket | slice: (page-1) * pageSize : page * pageSize">
                                         <td>{{item.code}}</td>
-                                        <td class="text-center">{{item.numOfNewIndClt}}</td>
-                                        <td class="text-center">{{item.fillRate}}</td>
-                                        <td class="text-center">{{item.maxArea}}</td>
+                                        <td class="text-center">{{item.numOfEtlMark}}</td>
+                                        <td class="text-center">{{item.numOfDslMark}}</td>
+                                        <td class="text-center">{{item.numOfUpgMark}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
-                                                    (click)="openCreateComponent('view', item.id)">
+                                                    (click)="openDetailComponent(item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
@@ -84,11 +85,11 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-2" *ngIf="listIndustrialClusters.length == 0">
+                            <div class="mt-2" *ngIf="listMarket.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                             <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                [collectionSize]="listIndustrialClusters.length" [boundaryLinks]="true"
+                                [collectionSize]="listMarket.length" [boundaryLinks]="true"
                                 aria-label="Default pagination"
                                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                                 [ellipses]="false"></ngb-pagination>

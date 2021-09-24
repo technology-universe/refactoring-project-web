@@ -39,6 +39,7 @@ export class IndustrialClustersService {
             toDate: ''
         }
     }
+    indCltId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 

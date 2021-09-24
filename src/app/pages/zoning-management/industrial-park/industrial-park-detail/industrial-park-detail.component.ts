@@ -105,8 +105,8 @@ export class IndustrialParkDetailComponent implements OnInit {
   // }
 
   delete(id: string) {
-    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
+    this.title = "zoning-management-ind-park-det-confirmdelete_title";
+    this.subTitle = "zoning-management-ind-park-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -158,6 +158,7 @@ export class IndustrialParkDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
+    this._industrialParkDetailCreateComponent.indParkDetId = this.industrialParksDetailService.detailId
     this._industrialParkDetailCreateComponent.unHide();
   }
   //#endregion
@@ -204,6 +205,9 @@ export class IndustrialParkDetailComponent implements OnInit {
   }
 
   closeIndustrialParkDetailCreate() {
+    this.typeIndPark = this._industrialParkDetailCreateComponent.typeIndPark
+    this.industrialParkCode = this._industrialParkDetailCreateComponent.industrialParkCode
+
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndPark);
     this.isShowIndParkDetailCreate = false;
   }

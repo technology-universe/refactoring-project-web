@@ -1,6 +1,6 @@
-<div class="card stretch-card market-detail" [hidden]="isHidden">
-    <market-detail-create [indCltDetId]="indCltDetId" 
-                    [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <market-detail-create [marketId]="marketId" 
+                    [marketCode]="marketCode" [typeMarket]="typeMarket"
                     (onClose)="closeIndustrialClusterDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </market-detail-create>
     <div class="card-header">
@@ -10,7 +10,10 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-market-det' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_MOI'">{{'zoning-management-market-det-est' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_GIAITOA'">{{'zoning-management-market-det-dis' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_NANGCAP'">{{'zoning-management-market-det-upg' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_DUAKHOIQH'">{{'zoning-management-market-det-can' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -35,7 +38,7 @@
                     </div>
                 </div>
                 <div class="row mt-4">
-                    <div *ngIf="listIndustrialClustersDetail" class="col-12">
+                    <div *ngIf="listMarketDetail" class="col-12">
                         <div class="table-responsive">
                             <table class="table table-hover fixed-width">
                                 <thead>
@@ -51,7 +54,7 @@
                                 </thead>
                                 <tbody>
                                     <tr
-                                        *ngFor="let item of listIndustrialClustersDetail | slice: (page-1) * pageSize : page * pageSize">
+                                        *ngFor="let item of listMarketDetail | slice: (page-1) * pageSize : page * pageSize">
                                         <td>{{item.name}}</td>
                                         <td class="text-center">{{item.address}}</td>
                                         <td class="text-center">{{item.area}}</td>
@@ -71,11 +74,11 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-2" *ngIf="listIndustrialClustersDetail.length == 0">
+                            <div class="mt-2" *ngIf="listMarketDetail.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                             <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                [collectionSize]="listIndustrialClustersDetail.length" [boundaryLinks]="true"
+                                [collectionSize]="listMarketDetail.length" [boundaryLinks]="true"
                                 aria-label="Default pagination"
                                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                                 [ellipses]="false"></ngb-pagination>

@@ -18,6 +18,8 @@ import { IndustrialParkDetailComponent } from '../industrial-park-detail/industr
 export class DetailParkComponent implements OnInit {
     @Input() indParkId: string;
     @Output() onClose = new EventEmitter<object>();
+    @Output() choseLocationIndParkDet = new EventEmitter<object>();
+
     @ViewChild(IndustrialParkCreateComponent) _createParks
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(IndustrialParkDetailComponent) _industrialParkDetailComponent;
@@ -146,5 +148,10 @@ export class DetailParkComponent implements OnInit {
 
     closeIndustrialParkDetail() {
         this.getDetail()
+    }
+
+    choseLocation() {
+        this.choseLocationIndParkDet.emit();
+        this.isHidden = true;
     }
 }

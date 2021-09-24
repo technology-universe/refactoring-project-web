@@ -20,6 +20,8 @@ export class DetailParkDetailComponent implements OnInit {
     @Input() indParkCode: string;
     @Input() typeIndPark: string;
     @Output() onClose = new EventEmitter<object>();
+    @Output() choseLocationIndParkDetCre = new EventEmitter<object>();
+
     @ViewChild(ConfirmModalComponent) deleteModal;
     @ViewChild(IndustrialParkDetailCreateComponent) _industrialParkDetailCreateComponent;
 
@@ -119,4 +121,16 @@ export class DetailParkDetailComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    choseLocation() {
+        this.choseLocationIndParkDetCre.emit();
+        this.isHidden = true;
+    }
+
+    unHide() {
+        this.isHidden = false;
+        this._industrialParkDetailCreateComponent.indParkDetId = this.indParkDetail.id
+        this._industrialParkDetailCreateComponent.unHide();
+    }
+
 }

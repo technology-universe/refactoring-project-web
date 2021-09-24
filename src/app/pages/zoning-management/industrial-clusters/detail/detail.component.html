@@ -1,6 +1,8 @@
-<div class="card stretch-card industrial-clusters" [hidden]="isHidden">
-    <industrial-clusters-create [indCltId]="indCltId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></industrial-clusters-create>
-    <industrial-cluster-detail (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()"></industrial-cluster-detail>
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <industrial-clusters-create [indCltId]="indCltId" (onClose)="closeCreateComponent()"
+        (choseLocationIndCltCre)="choseLocation()"></industrial-clusters-create>
+    <industrial-cluster-detail (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()">
+    </industrial-cluster-detail>
 
     <div class="card-header">
         <div class="row">
@@ -150,6 +152,7 @@
                                     <span *ngIf="!indClusterDetail.maxArea"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.maxArea">(ha)</span>
                                 </div>
                             </div>
                         </div>
@@ -167,6 +170,7 @@
                                     <span *ngIf="!indClusterDetail.accOfIndCltLandArea"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.accOfIndCltLandArea">(ha)</span>
                                 </div>
                             </div>
 
@@ -181,6 +185,7 @@
                                     <span *ngIf="!indClusterDetail.maxAreaAftExp"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.maxAreaAftExp">(ha)</span>
                                 </div>
                             </div>
 
@@ -194,6 +199,7 @@
                                     <span *ngIf="!indClusterDetail.fillRate"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.fillRate">(%)</span>
                                 </div>
                             </div>
 
@@ -207,6 +213,7 @@
                                     <span *ngIf="!indClusterDetail.siteCpstCost"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.siteCpstCost">(Tỷ đồng)</span>
                                 </div>
                             </div>
 
@@ -220,6 +227,7 @@
                                     <span *ngIf="!indClusterDetail.infIvmCost"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.infIvmCost">(Tỷ đồng)</span>
                                 </div>
                             </div>
 
@@ -234,6 +242,7 @@
                                     <span *ngIf="!indClusterDetail.infIvmCostOutSide"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indClusterDetail.infIvmCostOutSide">(Tỷ đồng)</span>
                                 </div>
                             </div>
 

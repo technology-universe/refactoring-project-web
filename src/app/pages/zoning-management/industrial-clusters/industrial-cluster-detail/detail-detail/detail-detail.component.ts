@@ -49,7 +49,7 @@ export class DetailClusterDetailComponent implements OnInit {
 
     open() {
         this.isHidden = false;
-        this.getDetail();
+        this.getDetail(this.indCltDetailId);
     }
 
     close() {
@@ -57,9 +57,9 @@ export class DetailClusterDetailComponent implements OnInit {
         this.onClose.emit();
     }
 
-    getDetail() {
+    getDetail(id) {
         try {
-            this.service.getDetail(this.indCltDetailId).subscribe(rs => {
+            this.service.getDetail(id).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.indClusterDetail = result.data;
@@ -95,7 +95,8 @@ export class DetailClusterDetailComponent implements OnInit {
     }
 
     closeIndustrialClusterDetailCreate() {
-        this.getDetail()
+        this.getDetail(this._industrialClusterDetailCreateComponent.indCltDetId)
+        this.typeIndClt = this.indClusterDetail.type.code
     }
 
     delete() {
@@ -128,5 +129,12 @@ export class DetailClusterDetailComponent implements OnInit {
     choseLocation() {
         this.choseLocationIndCltDetCre.emit();
         this.isHidden = true;
-      }
+    }
+
+    unHide() {
+        this.isHidden = false;
+        this._industrialClusterDetailCreateComponent.indCltDetId = this.indClusterDetail.id
+        this._industrialClusterDetailCreateComponent.unHide();
+    }
+
 }
