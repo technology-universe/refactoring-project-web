@@ -6,8 +6,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
 
 import { TreeNode } from 'primeng/api';
-import { TreeService } from '../../../shared/utils/tree.service';
-import { TreeNodeItem } from '../../../shared/utils/tree-node-item';
+import { TreeNodeItem } from '@core/services/tree/tree-node-item';
+import { TreeService } from '@core/services/tree/tree.service';
 
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';

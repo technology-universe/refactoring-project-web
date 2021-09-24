@@ -5,9 +5,9 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { TreeService } from '../../shared/utils/tree.service';
-import { TreeNodeItem } from '../../shared/utils/tree-node-item';
 import { TreeNode } from 'primeng/api';
+import { TreeNodeItem } from '@core/services/tree/tree-node-item';
+import { TreeService } from '@core/services/tree/tree.service';
 
 import { TargetPlanningModel } from '../../shared/models/target-planning.model';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';

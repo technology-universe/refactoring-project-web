@@ -8,8 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
 import { TimeService } from '../shared/services/time.service';
-import { TimeModel } from '../shared/models/time.model';
-import { AppComponent } from '@app/app.component';
 
 @Component({
   selector: 'app-planning',
