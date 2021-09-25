@@ -174,8 +174,6 @@ export class MarketDetailCreateComponent implements OnInit {
             certificateLand: form.certificate ? form.certificate : null,
             purposeLand: form.purpose ? form.purpose : null,
             note: data.note ? data.note : null,
-            createdAt: data.createdAt ? data.createdAt : null,
-            updatedAt: data.updatedAt ? data.updatedAt : null,
             marketPlanningCode: form.marketPlanningCode ? form.marketPlanningCode : null,
             typeDetail: form.marketDetailType ? typeDetailValue : null,
             shape: shape

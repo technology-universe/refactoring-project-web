@@ -262,8 +262,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
             'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
             'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
             "isActive": data.isActive ? "1" : "0",
-            'createdAt': data.createdAt ? data.createdAt : null,
-            'updatedAt': data.updatedAt ? data.updatedAt : null,
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
         }
         if (data.id.toString() === '') {
