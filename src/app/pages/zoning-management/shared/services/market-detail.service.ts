@@ -16,7 +16,13 @@ export class MarketDetailService {
         address: '',
         area: '',
         kiot: '',
-        kind: '',
+        kind: {
+            id: '',
+            createdAt: '',
+            code: '',
+            name: '',
+            objClass: '',
+        },
         type: {
             id: '',
             createdAt: '',
@@ -24,7 +30,7 @@ export class MarketDetailService {
             name: '',
             objClass: '',
         },
-        managementRole: '',
+        managementRoles: '',
         investor: '',
         certificateLand: '',
         purposeLand: '',
@@ -39,6 +45,8 @@ export class MarketDetailService {
         },
         id: '',
         objectId: '',
+        createdAt: '',
+        updatedAt: ''
     }
 
     planningId = "";

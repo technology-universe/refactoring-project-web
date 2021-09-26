@@ -141,7 +141,7 @@ export class MarketDetailCreateComponent implements OnInit {
         }
 
         let typeDetailValue = {
-            'code': this.listDetail.typeDetail.code
+            'code': this.typeMarket
         }
 
         let shape: any;
@@ -174,9 +174,9 @@ export class MarketDetailCreateComponent implements OnInit {
             certificateLand: form.certificate ? form.certificate : null,
             purposeLand: form.purpose ? form.purpose : null,
             note: data.note ? data.note : null,
-            marketPlanningCode: form.marketPlanningCode ? form.marketPlanningCode : null,
             typeDetail: form.marketDetailType ? typeDetailValue : null,
-            shape: shape
+            shape: shape,
+            marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -309,7 +309,6 @@ export class MarketDetailCreateComponent implements OnInit {
 
     close() {
         this.isHidden = true;
-        this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
             code: '',

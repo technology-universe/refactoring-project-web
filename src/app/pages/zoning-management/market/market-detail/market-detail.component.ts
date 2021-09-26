@@ -12,6 +12,7 @@ import { MarketCreateComponent } from '../market-create/market-create.component'
 import { MarketDetailCreateComponent } from './market-detail-create/market-detail-create.component';
 import { MarketDetailService } from '../../shared/services/market-detail.service';
 import { MarketDetailModel } from '../../shared/models/market.model';
+import { MarketDetailDetailComponent } from './market-detail-detail/market-detail-detail.component';
 
 @Component({
   selector: 'market-detail',
@@ -26,6 +27,7 @@ export class MarketDetailComponent implements OnInit {
   @ViewChild(MarketCreateComponent) _marketCreate;
   @ViewChild(MarketDetailCreateComponent) _marketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(MarketDetailDetailComponent) _detailComponent
 
   @Input() marketCode: string;
   @Input() typeMarket: string;
@@ -198,4 +200,14 @@ export class MarketDetailComponent implements OnInit {
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.marketDetailId = id
+    this._detailComponent.marketCode = this.marketCode
+    this._detailComponent.typeMarket = this.typeMarket;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+  }
 }
