@@ -7,11 +7,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
-import { SupermarketCreateComponent } from './supermarket-create/supermarket-create.component';
-//import { SupermarketDetailComponent } from './supermarket-detail/supermarket-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+import { MarketModel } from '../shared/models/market.model';
+import { SupermarketCreateComponent } from './supermarket-create/supermarket-create.component';
+import { SupermarketService } from '../shared/services/supermarket.service';
+import { DetailSupermarketComponent } from './detail-supermarket/detail-supermarket.component';
 
 @Component({
   selector: 'supermarket',
@@ -24,15 +24,15 @@ export class SupermarketComponent implements OnInit {
     **Component hiển thị thông tin quy hoạch**
     ********************************/
     @ViewChild(SupermarketCreateComponent) _supermarketCreate;
-    // @ViewChild(SupermarketDetailComponent) _supermarketDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(DetailSupermarketComponent) _detailComponent;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialClusters: IndustrialClustersModel[] = [];
+    listSupermarket: MarketModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -50,7 +50,7 @@ export class SupermarketComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    supermarketId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -60,7 +60,7 @@ export class SupermarketComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
+        private supermarketService: SupermarketService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -75,12 +75,12 @@ export class SupermarketComponent implements OnInit {
     //#region load data & crud data
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
         try {
-            this.industrialClustersService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            this.supermarketService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listIndustrialClusters = result.data;
+                    this.listSupermarket = result.data;
                     if (this.stage != ''){
-                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                        this.listSupermarket = this.listSupermarket.filter(i => i.stageCode == this.stage)
                     }
                 } else {
                     this.toast.error(result.message);
@@ -100,8 +100,8 @@ export class SupermarketComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.title = "zoning-management-supermarket-confirmdelete_title";
+        this.subTitle = "zoning-management-supermarket-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
@@ -109,10 +109,10 @@ export class SupermarketComponent implements OnInit {
     submit($event) {
         this.deleteModal.close();
         try {
-            this.industrialClustersService.delete($event).subscribe(rs => {
+            this.supermarketService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+                    this.toast.success(this.translate.instant('zoning-management-supermarket-delete-success'));
                     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
@@ -147,7 +147,7 @@ export class SupermarketComponent implements OnInit {
 
     choseLocation() {
         this.choseLocationMain.emit({
-            widget: "supermarket"
+            widget: "market"
         });
         this.isHidden = true;
     }
@@ -162,17 +162,17 @@ export class SupermarketComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.supermarketId = "";
                 this._supermarketCreate.modeView = "create";
-                this._supermarketCreate.indCltCode = this.indCltCode;
+                this._supermarketCreate.supermarketId = this.supermarketId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.supermarketId = id;
                 this._supermarketCreate.modeView = "edit";
-                this._supermarketCreate.indCltCode = this.indCltCode;
+                this._supermarketCreate.supermarketId = this.supermarketId;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.supermarketId = "";
                 this._supermarketCreate.modeView = "view";
-                this._supermarketCreate.isHidden = this.indCltCode;
+                this._supermarketCreate.isHidden = this.supermarketId;
             }
             this.passStageCode = this.stage
             this._supermarketCreate.passStageCode = this.passStageCode
@@ -208,6 +208,22 @@ export class SupermarketComponent implements OnInit {
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
-    //#endregion
+    
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.supermarketId = id
+            this._detailComponent.open() 
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
+
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
+
 
 }
