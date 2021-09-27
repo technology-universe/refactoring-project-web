@@ -1,7 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <market-detail-create [marketId]="marketId" 
                     [marketCode]="marketCode" [typeMarket]="typeMarket"
-                    (onClose)="closeIndustrialClusterDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+                    (onClose)="closeMarketDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </market-detail-create>
 
     <app-market-detail-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()"></app-market-detail-detail>
@@ -34,7 +34,7 @@
                                 </div>
                             </form>
                             <button class="btn btn-primary btnHeader"
-                                (click)="openIndustrialClusterDetailCreate('', 1)"><i class="mdi mdi-plus"></i>
+                                (click)="openMarketDetailCreate('', 1)"><i class="mdi mdi-plus"></i>
                                 {{"global_create" |
                                 translate}}</button>
                         </div>
@@ -67,7 +67,7 @@
                                                 <span class="mdi mdi-eye text-primary"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                (click)="openIndustrialClusterDetailCreate(item.id, 2)"><span
+                                                (click)="openMarketDetailCreate(item.id, 2)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                                 (click)="delete(item.id)"><span

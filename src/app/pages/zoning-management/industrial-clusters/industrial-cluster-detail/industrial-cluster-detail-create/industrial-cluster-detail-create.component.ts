@@ -329,7 +329,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     close() {
         this.industrialClustersDetailService.detailId = ''
         this.isHidden = true;
-        // this.actionFormGroup.reset()
+        this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
             code: '',

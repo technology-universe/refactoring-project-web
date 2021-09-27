@@ -309,6 +309,7 @@ export class MarketDetailCreateComponent implements OnInit {
 
     close() {
         this.isHidden = true;
+        this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
             code: '',
@@ -387,23 +388,6 @@ export class MarketDetailCreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
-        try {
-            this.marketDetailService.getMarket().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
         }
     }
 
