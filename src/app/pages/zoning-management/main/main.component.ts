@@ -163,6 +163,7 @@ export class MainComponent implements AfterViewInit {
     });
     
     // this.loadDataStage();
+    this.openLayerlist();
   }
 
   ngOnDestroy(): void {
@@ -747,7 +748,7 @@ export class MainComponent implements AfterViewInit {
           this.openMarket();
           this.closeOtherWidgets("market");
           break;
-        case "ITPSupermarketDetail":
+        case "ITPSuperMarketDetail":
           this.openSuperMarket();
           this.closeOtherWidgets("supermarket");
           break;
