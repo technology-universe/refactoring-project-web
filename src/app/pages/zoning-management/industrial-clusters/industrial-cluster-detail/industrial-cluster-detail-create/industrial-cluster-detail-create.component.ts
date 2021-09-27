@@ -179,8 +179,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             investmentFunds: data.investmentFunds ? data.investmentFunds : null,
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
             note: data.note ? data.note : null,
-            createdAt: data.createdAt ? data.createdAt : null,
-            updatedAt: data.updatedAt ? data.updatedAt : null,
             industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
             type: data.industrialClustersDetailType ? typeValue : null,
             shape: shape
@@ -331,7 +329,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     close() {
         this.industrialClustersDetailService.detailId = ''
         this.isHidden = true;
-        // this.actionFormGroup.reset()
+        this.actionFormGroup.reset()
         this.actionFormGroup.setValue({
             id: '',
             code: '',

@@ -225,19 +225,19 @@
 
                         <!-- Vốn khái toán -->
                         <div class="row">
-                            <label for="costPlaning"
+                            <label for="costPlanning"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-market-cost-planning'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                        <input type="text" class="form-control form-control-lg" id="costPlaning"
-                                            formControlName="costPlaning"
+                                        <input type="text" class="form-control form-control-lg" id="costPlanning"
+                                            formControlName="costPlanning"
                                             placeholder="{{'zoning-management-market-cost-planning' | translate}}">
                                     <div class="input-group-append align-items-center ml-1" style="color: black">
                                         <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="costPlaning.value && costPlaning.invalid" class="error-status">
+                                <div *ngIf="costPlanning.value && costPlanning.invalid" class="error-status">
                                     {{'zoning-management-market-cost-planning-invalid' |
                                     translate}}
                                 </div>

@@ -92,8 +92,8 @@ export class MarketCreateComponent implements OnInit {
         return this.actionFormGroup.get('requiredArea')
     }
 
-    get costPlaning() {
-        return this.actionFormGroup.get('costPlaning')
+    get costPlanning() {
+        return this.actionFormGroup.get('costPlanning')
     }
 
     get totalMarkPln() {
@@ -127,7 +127,7 @@ export class MarketCreateComponent implements OnInit {
                         numOfUpgMark: this.marketDetail.numOfUpgMark,
                         numOfMarkCanPln: this.marketDetail.numOfMarkCanPln,
                         requiredArea: this.marketDetail.requiredArea,
-                        costPlaning: this.marketDetail.costPlanning,
+                        costPlanning: this.marketDetail.costPlanning,
                         totalMarkPln: this.marketDetail.totalMarkPln,
                         isActive: this.marketDetail.isActive == '1' ? true : false,
                     });
@@ -154,7 +154,7 @@ export class MarketCreateComponent implements OnInit {
             numOfUpgMark: new FormControl('', [Validator.IntegerValidator]),
             numOfMarkCanPln: new FormControl('', [Validator.IntegerValidator]),
             requiredArea: new FormControl('', [Validator.FloatValidator]),
-            costPlaning: new FormControl('', [Validator.FloatValidator]),
+            costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
             isActive: new FormControl('1'),
         });

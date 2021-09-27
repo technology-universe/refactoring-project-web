@@ -3,11 +3,37 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
+import { MarketModel } from '../models/market.model';
 
 @Injectable({
     providedIn: 'root'
 })
 export class MarketService {
+    sample: MarketModel = {
+        id: '',
+        code: '',
+        stageCode: '',
+        attachedFile: '',
+        numOfEtlMark: '',
+        numOfDslMark: '',
+        numOfUpgMark: '',
+        numOfMarkCanPln: '',
+        totalMarkPln: '',
+        requiredArea: '',
+        costPlanning: '',
+        isActive: '',
+        stage: {
+            id: '',
+            code: '',
+            name: '',
+            createdAt: '',
+            fromDate: '',
+            toDate: '',
+        },
+        createdAt: '',
+        updatedAt: '',
+    }
+    marketId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 

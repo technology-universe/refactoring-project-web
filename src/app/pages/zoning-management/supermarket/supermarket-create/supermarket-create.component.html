@@ -1,6 +1,6 @@
-<div class="card stretch-card supermarket-create" [hidden]="isHidden">
-    <supermarket-detail [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
-        (onClose)="closeIndustrialClusterDetail()" (choseLocationIndCltDet)="choseLocation()">
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <supermarket-detail [supermarketCode]="supermarketCode" [typeSupermarket]="typeSupermarket"
+        (onClose)="closeSupermarketDetail()" (choseLocationIndCltDet)="choseLocation()">
     </supermarket-detail>
     <div class="card-header">
         <div class="row">
@@ -59,7 +59,6 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
 
                         <!-- Đính kèm -->
@@ -73,9 +72,15 @@
                                         formControlName="attachedFile"
                                         placeholder="{{'zoning-management-supermarket-attached-file' | translate}}">
                                     <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
                                             <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                            (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -83,23 +88,23 @@
 
                         <!-- Số chợ mới -->
                         <div class="row">
-                            <label for="numEstablised"
+                            <label for="numOfEtlSupMark"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-established'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numEstablised"
-                                        formControlName="numEstablised"
+                                    <input type="text" class="form-control form-control-lg" id="numOfEtlSupMark"
+                                        formControlName="numOfEtlSupMark"
                                         placeholder="{{'zoning-management-supermarket-num-established' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openSupermarketDetail('CCN_MOI')"
+                                            (click)="openSupermarketDetail('SIEUTHI_MOI')"
                                             [hidden]="isDisabledButton">
                                             <i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numEstablised.value && numEstablised.invalid" class="error-status">
+                                <div *ngIf="numOfEtlSupMark.value && numOfEtlSupMark.invalid" class="error-status">
                                     {{'zoning-management-supermarket-num-established-invalid' |
                                     translate}}
                                 </div>
@@ -109,23 +114,23 @@
 
                         <!-- Số chợ giải tỏa -->
                         <div class="row">
-                            <label for="numDissolution"
+                            <label for="numOfDslSupMark"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-dissolution'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numDissolution"
-                                        formControlName="numDissolution"
+                                    <input type="text" class="form-control form-control-lg" id="numOfDslSupMark"
+                                        formControlName="numOfDslSupMark"
                                         placeholder="{{'zoning-management-supermarket-num-dissolution' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openSupermarketDetail('CCN_CHINHTRANG')"
+                                            (click)="openSupermarketDetail('SIEUTHI_GIAITOA')"
                                             [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
 
-                                <div *ngIf="numDissolution.value && numDissolution.invalid" class="error-status">
+                                <div *ngIf="numOfDslSupMark.value && numOfDslSupMark.invalid" class="error-status">
                                     {{'zoning-management-supermarket-num-dissolution-invalid' |
                                     translate}}
                                 </div>
@@ -134,22 +139,22 @@
 
                         <!-- Số chợ mở rộng -->
                         <div class="row">
-                            <label for="numUpgraded"
+                            <label for="numOfUpgSupMark"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-upgraded'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numUpgraded"
-                                        formControlName="numUpgraded"
+                                    <input type="text" class="form-control form-control-lg" id="numOfUpgSupMark"
+                                        formControlName="numOfUpgSupMark"
                                         placeholder="{{'zoning-management-supermarket-num-upgraded' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openSupermarketDetail('CCN_MORONG')"
+                                            (click)="openSupermarketDetail('SIEUTHI_NANGCAP')"
                                             [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numUpgraded.value && numUpgraded.invalid" class="error-status">
+                                <div *ngIf="numOfUpgSupMark.value && numOfUpgSupMark.invalid" class="error-status">
                                     {{'zoning-management-supermarket-num-upgraded-invalid' |
                                     translate}}
                                 </div>
@@ -162,14 +167,20 @@
 
                         <!-- Số chợ đưa ra khỏi quy hoạch -->
                         <div class="row">
-                            <label for="numCancel"
+                            <label for="numOfSupMarkCanPln"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-num-cancel'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="numCancel"
-                                    formControlName="numCancel"
-                                    placeholder="{{'zoning-management-supermarket-num-cancel' | translate}}">
-                                <div *ngIf="numCancel.value && numCancel.invalid" class="error-status">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numOfSupMarkCanPln" formControlName="numOfSupMarkCanPln"
+                                        placeholder="{{'zoning-management-supermarket-num-cancel' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="{{'global_view-detail' | translate}}"
+                                            (click)="openSupermarketDetail('SIEUTHI_DUAKHOIQH')" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numOfSupMarkCanPln.value && numOfSupMarkCanPln.invalid" class="error-status">
                                     {{'zoning-management-supermarket-num-cancel-invalid' |
                                     translate}}
                                 </div>
@@ -179,13 +190,13 @@
                         
                         <!-- Tổng chợ dự kiến -->
                         <div class="row">
-                            <label for="totalPlanning"
+                            <label for="totalSupMarkPln"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-total-planning'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="totalPlanning" formControlName="totalPlanning"
+                                <input type="text" class="form-control form-control-lg" id="totalSupMarkPln" formControlName="totalSupMarkPln"
                                     placeholder="{{'zoning-management-supermarket-total-planning' | translate}}">
-                                <div *ngIf="totalPlanning.value && totalPlanning.invalid" class="error-status">
+                                <div *ngIf="totalSupMarkPln.value && totalSupMarkPln.invalid" class="error-status">
                                     {{'zoning-management-supermarket-total-planning-invalid' |
                                     translate}}
                                 </div>
@@ -198,18 +209,14 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-required-area'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="requiredArea"
-                                            formControlName="requiredArea"
-                                            placeholder="{{'zoning-management-supermarket-required-area' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="requiredArea" formControlName="requiredArea"
+                                        placeholder="{{'zoning-management-supermarket-required-area' | translate}}">
+                                    <div class="input-group-append align-items-center ml-1" style="color: black">
                                         <span>(ha)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="requiredArea.value && requiredArea.invalid"
-                                    class="error-status">
+                                <div *ngIf="requiredArea.value && requiredArea.invalid" class="error-status">
                                     {{'zoning-management-supermarket-required-area-invalid' |
                                     translate}}
                                 </div>
@@ -218,21 +225,19 @@
 
                         <!-- Vốn khái toán -->
                         <div class="row">
-                            <label for="costPlaning"
+                            <label for="costPlanning"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-cost-planning'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="costPlaning"
-                                            formControlName="costPlaning"
+                                <div class="input-group">
+                                        <input type="text" class="form-control form-control-lg" id="costPlanning"
+                                            formControlName="costPlanning"
                                             placeholder="{{'zoning-management-supermarket-cost-planning' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                    <div class="input-group-append align-items-center ml-1" style="color: black">
                                         <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="costPlaning.value && costPlaning.invalid" class="error-status">
+                                <div *ngIf="costPlanning.value && costPlanning.invalid" class="error-status">
                                     {{'zoning-management-supermarket-cost-planning-invalid' |
                                     translate}}
                                 </div>
@@ -266,3 +271,4 @@
         </div>
     </div>
 </div>
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

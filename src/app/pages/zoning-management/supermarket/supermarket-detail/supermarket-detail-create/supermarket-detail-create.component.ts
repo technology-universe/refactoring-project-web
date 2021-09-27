@@ -14,6 +14,8 @@ import { TreeNode } from 'primeng/api';
 import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { SupermarketDetailModel } from '@app/pages/zoning-management/shared/models/supermarket.model';
+import { SupermarketDetailService } from '@app/pages/zoning-management/shared/services/supermarket-detail.service';
 
 @Component({
   selector: 'supermarket-detail-create',
@@ -22,15 +24,15 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 })
 export class SupermarketDetailCreateComponent implements OnInit {
  /********************************
-    **Component chỉnh sửa phân bổ quy hoạch cụm công nghiêp**
+    **Component chỉnh sửa phân bổ quy hoạch chợ**
     ********************************/
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
 
-    @Input() indCltDetId: string;
+    @Input() supermarketId: string;
     @Output() onClose = new EventEmitter<object>();
-    @Input() industrialClusterCode: string;
-    @Input() typeIndClt: string;
+    @Input() supermarketCode: string;
+    @Input() typeSupermarket: string;
   
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
@@ -40,9 +42,8 @@ export class SupermarketDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: IndustrialClusterDetailModel
+    listDetail: SupermarketDetailModel
 
-    indCluster: string = ""
     isShowCreate: boolean = false;
     isShowAllotmentDetail: boolean = false;
 
@@ -50,21 +51,18 @@ export class SupermarketDetailCreateComponent implements OnInit {
     actionFormGroup: FormGroup;
     listDistrictCodes: DistrictModel[] = [];
     listWardCodes: WardModel[] = [];
-    listClusters: IndustrialClustersModel[] = [];
+    listClusters: SupermarketDetailModel[] = [];
     listTypes: ObjTypeModel[] = [];
-    listEconomicCodes = [];
+    listSupermarketType: any
+    listSupermarketKind: any
     isCreatePage: boolean = true;
     // PrimeNG TreeTable trong combobox
     hideTree: boolean;
     loading: boolean;
-    treeNodes: TreeNode[] = [];
-    selectedNode: TreeNode;
-    listEconomicNames = [];
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public industrialClustersDetailService: IndustrialClustersDetailService,
-        public serviceEco: EconomicSectorService) {
+        public supermarketDetailService: SupermarketDetailService) {
     }
 
     ngOnInit(): void {
@@ -76,167 +74,142 @@ export class SupermarketDetailCreateComponent implements OnInit {
             wardCode: new FormControl(''),
             address: new FormControl(''),
             area: new FormControl('', [Validator.FloatValidator]),
-            kiot: new FormControl('', [Validator.IntegerValidator]),
             kind: new FormControl(''),
             type: new FormControl(''),
             managementRole: new FormControl(''),
             investor: new FormControl(''),
-            certificate: new FormControl(''),
-            purpose: new FormControl(''),
             note: new FormControl(''),
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
+            supermarketPlanningCode: new FormControl(),
+            supermarketDetailType: new FormControl('')
         });
 
     }
 
     //#region load data & crud data
     loadData(id) {
-        // try {
-        //     this.industrialClustersDetailService.getDetail(id).subscribe(rs => {
-        //         let result = rs as ApiReturnModel;
-        //         if (result.code == 0) {
-        //             this.listDetail = result.data;
+        try {
+            this.supermarketDetailService.getDetail(id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
 
-        //             let listEco = this.listDetail['economicSectors']
-        //             let eco = ''
-        //             if (listEco.length > 0) {
-        //                 for (let i = 0; i < listEco.length; i++) {
-        //                     if (i == listEco.length - 1) {
-        //                         eco = eco + listEco[i]['name']
-        //                     }
-        //                     else {
-        //                         eco = eco + listEco[i]['name'] + ','
-        //                     }
-        //                 }
-        //             }
-
-        //             if (this.listDetail['district'] != null){
-        //                 this.getWard(this.listDetail['district']['code'])
-        //             }
-        //             this.actionFormGroup.setValue({
-        //                 id: this.listDetail.id,
-        //                 code: this.listDetail.code,
-        //                 name: this.listDetail.name,
-        //                 districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
-        //                 wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
-        //                 address: this.listDetail.address,
-        //                 area: this.listDetail.area,
-        //                 totalInvestment: this.listDetail.totalInvestment,
-        //                 siteCpstCost: this.listDetail.siteCpstCost,
-        //                 infIvmCost: this.listDetail.infIvmCost,
-        //                 managementModel: this.listDetail.managementModel,
-        //                 curLandUseStt: this.listDetail.curLandUseStt,
-        //                 investmentFunds: this.listDetail.investmentFunds,
-        //                 economicSectors: this.listDetail['economicSectors'].length != 0 ? eco : null,
-        //                 note: this.listDetail.note,
-        //                 createdAt: this.listDetail.createdAt,
-        //                 updatedAt: this.listDetail.updatedAt,
-        //                 industrialClustersCode: this.listDetail.industrialClustersCode,
-        //                 industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
-        //             });
-        //             eco = ''
-        //         } else {
-        //             this.toast.error(result.message);
-        //         }
-        //     }, error => {
-        //         this.toast.error(error.statusText);
-        //     })
-        // } catch (error) {
-        //     this.toast.error(error.statusText);
-        // }
+                    if (this.listDetail['district'] != null){
+                        this.getWard(this.listDetail['district']['code'])
+                    }
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
+                        area: this.listDetail.area,
+                        kind: this.listDetail.kind == null ? '' : this.listDetail.kind.code,
+                        type: this.listDetail.type == null ? '' : this.listDetail.type.code,
+                        managementRole: this.listDetail.managementRoles == null ? '' : this.listDetail.managementRoles,
+                        investor: this.listDetail.investor == null ? null : this.listDetail.investor,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
+                        createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
+                        supermarketPlanningCode: this.supermarketCode,
+                        supermarketDetailType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
+                    });
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     submit() {
-        // const form = this.actionFormGroup.value;
-        // let data = form as IndustrialClusterDetailModel;
-        // let ecoValue = []
-        // this.listEconomicCodes.forEach(element => {
-        //     ecoValue.push({
-        //         'code': element
-        //     })
-        // });
+        const form = this.actionFormGroup.value;
+        let data = form as SupermarketDetailModel;
+    
+        let districtValue = {
+            'code': data.districtCode
+        }
 
-        // let districValue = {
-        //     'code': data.districtCode
-        // }
+        let wardValue = {
+            'code': data.wardCode
+        }
 
-        // let wardValue = {
-        //     'code': data.wardCode
-        // }
+        let typeDetailValue = {
+            'code': this.typeSupermarket
+        }
 
-        // let typeValue = {
-        //     'code': data.industrialClustersDetailType
-        // }
+        let shape: any;
+        if (this.supermarketDetailService.districtWardCoord && this.supermarketDetailService.districtWardCoord !== null) {
+            shape = {
+                coordinates: [this.supermarketDetailService.districtWardCoord[0], this.supermarketDetailService.districtWardCoord[1]],
+                type: "Point"
+              }
+        } else shape = null;
 
-        // let shape: any;
-        // if (this.industrialClustersDetailService.districtWardCoord && this.industrialClustersDetailService.districtWardCoord !== null) {
-        //     shape = {
-        //         coordinates: [this.industrialClustersDetailService.districtWardCoord[0], this.industrialClustersDetailService.districtWardCoord[1]],
-        //         type: "Point"
-        //       }
-        // } else shape = null;
+        let kindValue = {
+            code: data.kind
+        }
+        let typeValue = {
+            code: data.type
+        }
+        const reqObjectData = {
+            id: data.id ? data.id : null,
+            code: data.code ? data.code : null,
+            name: data.name ? data.name : null,
+            district: data.districtCode ? districtValue : null,
+            ward: data.wardCode ? wardValue : null,
+            address: data.address ? data.address : null,
+            area: data.area ? data.area : null,
+            kind: data.kind ? kindValue : null,
+            type: data.type ? typeValue : null,
+            managementRoles: form.managementRole ? form.managementRole : null,
+            investor: data.investor ? data.investor : null,
+            note: data.note ? data.note : null,
+            typeDetail: form.supermarketDetailType ? typeDetailValue : null,
+            shape: shape,
+            superMarketCode: form.supermarketPlanningCode ? form.supermarketPlanningCode : null,
+        }
+        if (data.id.toString() === '' || data.id == null) {
+            // Tạo mới
+            try {
+                this.supermarketDetailService.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.supermarketDetailService.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
 
-        // const reqObjectData = {
-        //     id: data.id ? data.id : null,
-        //     code: data.code ? data.code : null,
-        //     name: data.name ? data.name : null,
-        //     district: data.districtCode ? districValue : null,
-        //     ward: data.wardCode ? wardValue : null,
-        //     address: data.address ? data.address : null,
-        //     area: data.area ? data.area : null,
-        //     totalInvestment: data.totalInvestment ? data.totalInvestment : null,
-        //     siteCpstCost: data.siteCpstCost ? data.siteCpstCost : null,
-        //     infIvmCost: data.infIvmCost ? data.infIvmCost : null,
-        //     managementModel: data.managementModel ? data.managementModel : null,
-        //     curLandUseStt: data.curLandUseStt ? data.curLandUseStt : null,
-        //     investmentFunds: data.investmentFunds ? data.investmentFunds : null,
-        //     economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
-        //     note: data.note ? data.note : null,
-        //     createdAt: data.createdAt ? data.createdAt : null,
-        //     updatedAt: data.updatedAt ? data.updatedAt : null,
-        //     industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
-        //     type: data.industrialClustersDetailType ? typeValue : null,
-        //     shape: shape
-        // }
-        // if (data.id.toString() === '' || data.id == null) {
-        //     // Tạo mới
-        //     data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-        //     try {
-        //         this.industrialClustersDetailService.create(reqObjectData).subscribe(rs => {
-        //             let result = rs as ApiReturnModel;
-        //             if (result.code == 0) {
-        //                 this.toast.success(this.translate.instant("create-success"));
-        //                 this.close()
-        //             } else {
-        //                 this.toast.error(result.message);
-        //             }
-        //         }, error => {
-        //             this.toast.error(error.statusText);
-        //         })
-        //     } catch (error) {
-        //         this.toast.error(error.statusText);
-        //     }
-        // } else {
-        //     // Cập nhật
-        //     data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-        //     try {
-        //         this.industrialClustersDetailService.update(reqObjectData).subscribe(rs => {
-        //             let result = rs as ApiReturnModel;
-        //             if (result.code == 0) {
-        //                 this.toast.success(this.translate.instant("update-success"));
-
-        //                 this.close()
-        //             } else {
-        //                 this.toast.error(result.message);
-        //             }
-        //         }, error => {
-        //             this.toast.error(error.statusText);
-        //         })
-        //     } catch (error) {
-        //         this.toast.error(error.statusText);
-        //     }
-        // }
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
     }
 
     back() {
@@ -274,10 +247,6 @@ export class SupermarketDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('area')
     }
 
-    get kiot() {
-        return this.actionFormGroup.get('kiot')
-    }
-
     get kind() {
         return this.actionFormGroup.get('kind')
     }
@@ -294,20 +263,16 @@ export class SupermarketDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('investor')
     }
 
-    get certificate() {
-        return this.actionFormGroup.get('certificate')
-    }
-
-    get purpose() {
-        return this.actionFormGroup.get('purpose')
-    }
-
     get createdAt() {
         return this.actionFormGroup.get('createdAt')
     }
 
     get updatedAt() {
         return this.actionFormGroup.get('updatedAt')
+    }
+
+    get supermarketPlanningCode() {
+        return this.actionFormGroup.get('supermarketPlanningCode')
     }
 
     get actionFormGroupControl() {
@@ -320,24 +285,10 @@ export class SupermarketDetailCreateComponent implements OnInit {
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
-        // Thông tin quy hoạch
-        this.getIndCluster()
-        // Loại phân bổ
-        this.getIndClusterDetailType()
-        // Ngành nghề
-        this.loadNodes()
-        //
-        if (this.indCltDetId == "" || this.indCltDetId === undefined) {
-            this.actionFormGroup.patchValue({
-                industrialClustersCode: this.industrialClusterCode,
-                industrialClustersDetailType: this.typeIndClt
-            })
-            this.isCreatePage = true
-        }
-        else {
-            this.loadData(this.indCltDetId);
-            this.isCreatePage = false
-        }
+        // Loại chợ
+        this.getSuperMarketDetailType()
+
+        this.getObjTypeByObjClass("SuperMarketTypeDetail", this.typeSupermarket)
     }
 
     close() {
@@ -351,42 +302,37 @@ export class SupermarketDetailCreateComponent implements OnInit {
             wardCode: '',
             address: '',
             area: '',
-            totalInvestment: '',
-            siteCpstCost: '',
-            infIvmCost: '',
-            managementModel: '',
-            curLandUseStt: '',
-            investmentFunds: '',
-            economicSectors: '',
+            kind: '',
+            type: '',
+            managementRole: '',
+            investor: '',
             note: '',
             createdAt: '',
             updatedAt: '',
-            industrialClustersCode: '',
-            industrialClustersDetailType: ''
+            supermarketPlanningCode: '',
+            supermarketDetailType: ''
         })
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null
-        this.industrialClustersDetailService.districtWardCoord = null;
+        this.supermarketDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
 
     unHide() {
         this.isHidden = false;
-        this.industrialClustersDetailService.districtCode;
+        this.supermarketDetailService.districtCode;
         this.actionFormGroup.patchValue({
-            "districtCode": this.industrialClustersDetailService.districtCode
+            "districtCode": this.supermarketDetailService.districtCode
         });
-        this.getWard(this.industrialClustersDetailService.districtCode, this.industrialClustersDetailService.wardCode);
+        this.getWard(this.supermarketDetailService.districtCode, this.supermarketDetailService.wardCode);
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
     getDistrict() {
         try {
-            this.industrialClustersDetailService.getDistrict().subscribe(rs => {
+            this.supermarketDetailService.getDistrict().subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -405,16 +351,15 @@ export class SupermarketDetailCreateComponent implements OnInit {
     getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
-                this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
+                this.supermarketDetailService.getWard(districtCode).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
                         if (wardCode !== "" && wardCode) {
                             this.actionFormGroup.patchValue({
-                                "wardCode": this.industrialClustersDetailService.distWard.ward.code
+                                "wardCode": this.supermarketDetailService.wardCode
                             });
                         }
-                        console.log({getWardcode: this.wardCode.value});
                     } else {
                         this.toast.error(result.message);
                     }
@@ -426,32 +371,16 @@ export class SupermarketDetailCreateComponent implements OnInit {
             }
         }
     }
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
-        try {
-            this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
+    
     // LẤY LOAI PHÂN BỔ
-    getIndClusterDetailType() {
+    getSuperMarketDetailType() {
         try {
-            this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
+            this.supermarketDetailService.getSuperMarketDetailType().subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
+                    this.listSupermarketType = this.listTypes.filter(t => t.objClass == 'SuperMarketType')
+                    this.listSupermarketKind = this.listTypes.filter(t => t.objClass == 'KindSuperMarket')
                 } else {
                     this.toast.error(result.message);
                 }
@@ -461,114 +390,48 @@ export class SupermarketDetailCreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-    }
-
-    // NGÀNH NGHỀ KINH DOANH
-    // DropDown Tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: false,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-            }
-        }
-        return newNode;
-    }
-
-    loadNodes() {
-        this.loading = true;
-        this.hideTree = true;
-        try {
-            this.serviceEco.getByParentCode("0").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        treeNodes.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = treeNodes;
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-
-    onNodeExpand(event) {
-        const node = event.node;
-
-        try {
-            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        node.children.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    onNodeSelect(event) {
-        if (this.listDetail != null) {
-            let listEco = this.listDetail['economicSectors']
-            // let eco = ''
-            if (listEco.length > 0) {
-                for (let i = 0; i < listEco.length; i++) {
-                    this.listEconomicNames.push(listEco[i]['name'])
-                    this.listEconomicCodes.push(listEco[i]['code'])
-                }
-            }
-        }
-
-        this.listEconomicNames.push(event.node.data.name)
-        this.actionFormGroup.patchValue({
-            "economicSectors": this.listEconomicNames
-        });
-        this.listEconomicCodes.push(event.node.data.code)
-        this.hideTree = true;
-    }
-
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
     }
 
     deleteNodeSelect() {
-        this.actionFormGroup.patchValue({
-            "economicSectors": null
-        });
+        
         this.hideTree = true;
-        this.selectedNode = null;
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
         this.listDetail = null
     }
 
     openChoseLocation() {
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+    }
+
+    getObjTypeByObjClass(type: string, typeDetail: string){
+        try {
+            this.supermarketDetailService.getSuperMarketDetailTypeByObjClass(type).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listTypes = result.data
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
+                    let type1 = Object.assign({}, ...this.listTypes).name
+
+
+                    if (this.supermarketId == "" || this.supermarketId === undefined) {
+                        this.actionFormGroup.patchValue({
+                            supermarketPlanningCode: this.supermarketCode,
+                            supermarketDetailType: type1
+                        })
+                        this.isCreatePage = true
+                    }
+                    else {
+                        this.loadData(this.supermarketId);
+                        this.isCreatePage = false
+                    }
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 }

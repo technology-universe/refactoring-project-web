@@ -181,8 +181,6 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             investmentFunds: data.investmentFunds ? data.investmentFunds : null,
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
             note: data.note ? data.note : null,
-            createdAt: data.createdAt ? data.createdAt : null,
-            updatedAt: data.updatedAt ? data.updatedAt : null,
             industrialParksCode: data.industrialParksCode ? data.industrialParksCode : null,
             type: data.industrialParksDetailType ? typeValue : null,
             shape: shape

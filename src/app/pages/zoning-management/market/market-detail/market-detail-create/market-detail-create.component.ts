@@ -150,7 +150,7 @@ export class MarketDetailCreateComponent implements OnInit {
         }
 
         let typeDetailValue = {
-            'code': this.listDetail.typeDetail.code
+            'code': this.typeMarket
         }
 
         let shape: any;
@@ -180,11 +180,9 @@ export class MarketDetailCreateComponent implements OnInit {
             certificateLand: form.certificate ? form.certificate : null,
             purposeLand: form.purpose ? form.purpose : null,
             note: data.note ? data.note : null,
-            createdAt: data.createdAt ? data.createdAt : null,
-            updatedAt: data.updatedAt ? data.updatedAt : null,
-            marketPlanningCode: form.marketPlanningCode ? form.marketPlanningCode : null,
             typeDetail: form.marketDetailType ? typeDetailValue : null,
-            shape: shape
+            shape: shape,
+            marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -402,23 +400,6 @@ export class MarketDetailCreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
-        try {
-            this.marketDetailService.getMarket().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
         }
     }
 
