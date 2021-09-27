@@ -9,25 +9,26 @@ import { DistrictModel, WardModel } from '@app/pages/category/shared/models/admi
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MarketDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/market.model';
 import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
+import { AuthService } from '@core/services/auth/auth.service';
+import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
+import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
 
 @Component({
-  selector: 'market-detail-create',
-  templateUrl: './market-detail-create.component.html',
-  styleUrls: ['./market-detail-create.component.scss']
+    selector: 'market-detail-create',
+    templateUrl: './market-detail-create.component.html',
+    styleUrls: ['./market-detail-create.component.scss']
 })
 export class MarketDetailCreateComponent implements OnInit {
 
-  /********************************
-    **Component chỉnh sửa phân bổ quy hoạch chợ**
-    ********************************/
+    /**********************************************
+      **Component chỉnh sửa phân bổ quy hoạch chợ**
+      *********************************************/
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
-
     @Input() marketId: string;
-    @Output() onClose = new EventEmitter<object>();
     @Input() marketCode: string;
     @Input() typeMarket: string;
-  
+    @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -42,7 +43,6 @@ export class MarketDetailCreateComponent implements OnInit {
     isShowCreate: boolean = false;
     isShowAllotmentDetail: boolean = false;
 
-    changeCluster: boolean = false;
     actionFormGroup: FormGroup;
     listDistrictCodes: DistrictModel[] = [];
     listWardCodes: WardModel[] = [];
@@ -51,13 +51,16 @@ export class MarketDetailCreateComponent implements OnInit {
     listMarketType: any
     listMarketKind: any
     isCreatePage: boolean = true;
+    districtWardModel: any;
     // PrimeNG TreeTable trong combobox
     hideTree: boolean;
     loading: boolean;
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public marketDetailService: MarketDetailService) {
+        public marketDetailService: MarketDetailService,
+        private authService: AuthService,
+        private mapService: MapService) {
     }
 
     ngOnInit(): void {
@@ -93,7 +96,7 @@ export class MarketDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDetail = result.data;
 
-                    if (this.listDetail['district'] != null){
+                    if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
                     this.actionFormGroup.setValue({
@@ -117,8 +120,14 @@ export class MarketDetailCreateComponent implements OnInit {
                         marketPlanningCode: this.marketCode,
                         marketDetailType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
                     });
+                    if (result.data.shape && result.data.shape.type == "Point") {
+                        this.districtWardModel = new DistrictWardModel();
+                        this.districtWardModel.district = result.data.district;
+                        this.districtWardModel.ward = result.data.ward;
+                        this.districtWardModel.shape = result.data.shape;
+                    }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -131,7 +140,7 @@ export class MarketDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as MarketDetailModel;
-    
+
         let districtValue = {
             'code': data.districtCode
         }
@@ -141,15 +150,12 @@ export class MarketDetailCreateComponent implements OnInit {
         }
 
         let typeDetailValue = {
-            'code': this.listDetail.typeDetail.code
+            'code': this.typeMarket
         }
 
         let shape: any;
-        if (this.marketDetailService.districtWardCoord && this.marketDetailService.districtWardCoord !== null) {
-            shape = {
-                coordinates: [this.marketDetailService.districtWardCoord[0], this.marketDetailService.districtWardCoord[1]],
-                type: "Point"
-              }
+        if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
+            shape = this.mapService.districtWard.shape;
         } else shape = null;
 
         let kindValue = {
@@ -174,11 +180,9 @@ export class MarketDetailCreateComponent implements OnInit {
             certificateLand: form.certificate ? form.certificate : null,
             purposeLand: form.purpose ? form.purpose : null,
             note: data.note ? data.note : null,
-            createdAt: data.createdAt ? data.createdAt : null,
-            updatedAt: data.updatedAt ? data.updatedAt : null,
-            marketPlanningCode: form.marketPlanningCode ? form.marketPlanningCode : null,
             typeDetail: form.marketDetailType ? typeDetailValue : null,
-            shape: shape
+            shape: shape,
+            marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -189,7 +193,7 @@ export class MarketDetailCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("create-success"));
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -207,7 +211,7 @@ export class MarketDetailCreateComponent implements OnInit {
 
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -335,18 +339,22 @@ export class MarketDetailCreateComponent implements OnInit {
         })
         this.listWardCodes = [];
         this.listDistrictCodes = []
-        this.listDetail = null
-        this.marketDetailService.districtWardCoord = null;
+        this.listDetail = null;
+        this.mapService.districtWard.shape = null;
         this.onClose.emit();
     }
 
     unHide() {
         this.isHidden = false;
-        this.marketDetailService.districtCode;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.marketDetailService.districtCode
+        this.marketDetailService.onSelectDistricWardSubjectEvent.subscribe(data => {
+            this.mapService.districtWard.district
+            this.actionFormGroup.patchValue({
+                "districtCode": this.mapService.districtWard.district.code
+            });
+            this.getWard(this.mapService.districtWard.district.code, this.mapService.districtWard.ward.code);
+            this.marketDetailService.onSelectDistrictWardSubject.observers.length = 0;
+            //this.marketDetailService.onSelectDistrictWardSubject.complete();
         });
-        this.getWard(this.marketDetailService.districtCode, this.marketDetailService.wardCode);
     }
     //#endregion
 
@@ -358,7 +366,7 @@ export class MarketDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -377,12 +385,14 @@ export class MarketDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.listWardCodes = result.data
                         if (wardCode !== "" && wardCode) {
-                            this.actionFormGroup.patchValue({
-                                "wardCode": this.marketDetailService.wardCode
-                            });
+                            setTimeout(() => {
+                                this.actionFormGroup.patchValue({
+                                    "wardCode": this.mapService.districtWard.ward.code
+                                });
+                            }, 200);
                         }
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -390,23 +400,6 @@ export class MarketDetailCreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
-        try {
-            this.marketDetailService.getMarket().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
         }
     }
 
@@ -420,7 +413,7 @@ export class MarketDetailCreateComponent implements OnInit {
                     this.listMarketType = this.listTypes.filter(t => t.objClass == 'MarketType')
                     this.listMarketKind = this.listTypes.filter(t => t.objClass == 'KindMarket')
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -431,17 +424,18 @@ export class MarketDetailCreateComponent implements OnInit {
     }
 
     deleteNodeSelect() {
-        
+
         this.hideTree = true;
         this.listDetail = null
     }
 
     openChoseLocation() {
-        this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+        this.mapService.districtWard = this.districtWardModel;
+        this.choseLocationIndCltDetCre.emit({});
     }
 
-    getObjTypeByObjClass(type: string, typeDetail: string){
+    getObjTypeByObjClass(type: string, typeDetail: string) {
         try {
             this.marketDetailService.getMarketDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -463,7 +457,7 @@ export class MarketDetailCreateComponent implements OnInit {
                         this.isCreatePage = false
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

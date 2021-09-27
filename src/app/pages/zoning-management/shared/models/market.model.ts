@@ -15,6 +15,8 @@ export class MarketModel {
     costPlanning: string
     isActive: string
     stage: StageModel
+    createdAt: string
+    updatedAt: string
 }
 
 export class MarketDetailModel {

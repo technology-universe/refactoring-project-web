@@ -518,4 +518,19 @@ export const Constant = {
     ITP_MARKET_DET_CREATE: "ITPMarketDetail",
     ITP_MARKET_DET_UPDATE: "ITPMarketDetail/{id}",
     ITP_MARKET_DET_DELETE: "ITPMarketDetail/{id}",
+
+    // ITP Market
+    ITP_SUPERMARKET_LIST: "ITPSuperMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_SUPERMARKET_DETAIL: 'ITPSuperMarket/{id}',
+    ITP_SUPERMARKET_CREATE: "ITPSuperMarket",
+    ITP_SUPERMARKET_UPDATE: "ITPSuperMarket/{id}",
+    ITP_SUPERMARKET_DELETE: "ITPSuperMarket/{id}",
+    // ITP PARK DETAIL
+    ITP_SUPERMARKET_DET_LIST: 'ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_SUPERMARKET_DET_SEARCH: "ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_SUPERMARKET_DET_DETAIL: 'ITPSuperMarketDetail/{id}',
+    ITP_SUPERMARKET_DET_CREATE: "ITPSuperMarketDetail",
+    ITP_SUPERMARKET_DET_UPDATE: "ITPSuperMarketDetail/{id}",
+    ITP_SUPERMARKET_DET_DELETE: "ITPSuperMarketDetail/{id}"
+    
 }
