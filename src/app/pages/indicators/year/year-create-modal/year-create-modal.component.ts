@@ -16,7 +16,7 @@ import { YearService } from '../../shared/services/year.service';
 })
 export class YearCreateModalComponent implements OnInit {
 
-  @ViewChild('modal') private modalContent: TemplateRef<YearCreateModalComponent>
+  @ViewChild('modalYear') private modalContent: TemplateRef<YearCreateModalComponent>
   private modalRef: NgbModalRef
   @Output() passEntry: EventEmitter<any> = new EventEmitter();
 

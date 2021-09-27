@@ -50,9 +50,9 @@ export class YearComponent implements OnInit {
       this.closeYearModal();
     })
 
-/*     this.originCreateModalComponent.passEntry.subscribe(() => {
+    this.originCreateModalComponent.passEntry.subscribe(() => {
       this.closeOriginModal();
-    }) */
+    })
   }
 
   loadData() {
@@ -145,31 +145,43 @@ export class YearComponent implements OnInit {
     this.deleteYearModal.close();
   }
 
-
+  closeOriginModal(){
+    this.loadOrigin();
+  }
 
   createOrigin() {
+    this.openOriginModal();
+  }
 
+  openOriginModal() {
+    this.originCreateModalComponent.isCreatePage = true;
+
+    this.originCreateModalComponent.resetForm();
+    this.originCreateModalComponent.open();
   }
 
   editOrigin(id: string) {
+    this.originCreateModalComponent.isCreatePage = false;
+    this.originCreateModalComponent.originId = id;
 
+    this.originCreateModalComponent.loadData();
+    this.originCreateModalComponent.open();
   }
 
   deleteOrigin(id: string) {
-    this.title = "indicator-plan-confirmdelete_title";
-    this.subTitle = "indicator-plan-confirmdelete_subtitle";
+    this.title = "Xác nhận xóa năm gốc";
+    this.subTitle = "Bạn có chắc chắn muốn xóa năm gốc này";
     this.modalType = "delete";
-    this.deleteYearModal.open(id);
+    this.deleteOriginModal.open(id);
   }
 
   submitOriginDelete($event) {
     try {
-      this.yearService.delete($event).subscribe(rs => {
+      this.originService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("delete-success"));
-
-          this.loadData();
+          this.loadOrigin();
         } else {
           this.toast.error(result.message);
         }
@@ -180,7 +192,7 @@ export class YearComponent implements OnInit {
       this.toast.error(error.statusText);
     }
 
-    this.deleteYearModal.close();
+    this.deleteOriginModal.close();
   }
 
 
