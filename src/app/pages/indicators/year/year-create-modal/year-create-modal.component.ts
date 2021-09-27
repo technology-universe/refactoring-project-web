@@ -36,6 +36,9 @@ export class YearCreateModalComponent implements OnInit {
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.showValue = '1';
+    this.isShow = true;
+    
     this.resetForm();
   }
 

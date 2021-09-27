@@ -10,6 +10,7 @@ import { OriginModel } from '../shared/models/origin.model';
 import { YearService } from '../shared/services/year.service';
 import { OriginService } from '../shared/services/origin.service';
 import { YearCreateModalComponent } from './year-create-modal/year-create-modal.component';
+import { OriginCreateModalComponent } from './origin-create-modal/origin-create-modal.component';
 
 @Component({
   selector: 'app-year',
@@ -21,7 +22,8 @@ export class YearComponent implements OnInit {
   origins: OriginModel[] = [];
 
   //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild('confirmYearDeleteModal') deleteYearModal;
+  @ViewChild('confirmOrginDeleteModal') deleteOriginModal;
   title: string;
   subTitle: string;
   modalType: string;
@@ -29,6 +31,7 @@ export class YearComponent implements OnInit {
   isLoading: boolean;
 
   @ViewChild(YearCreateModalComponent) private yearCreateModalComponent: YearCreateModalComponent
+  @ViewChild(OriginCreateModalComponent) private originCreateModalComponent: OriginCreateModalComponent
 
   constructor(private yearService: YearService
     , private originService: OriginService
@@ -46,6 +49,10 @@ export class YearComponent implements OnInit {
     this.yearCreateModalComponent.passEntry.subscribe(() => {
       this.closeYearModal();
     })
+
+/*     this.originCreateModalComponent.passEntry.subscribe(() => {
+      this.closeOriginModal();
+    }) */
   }
 
   loadData() {
@@ -87,12 +94,6 @@ export class YearComponent implements OnInit {
     }
   }
   
-  openYearModal() {
-    this.yearCreateModalComponent.isCreatePage = true;
-
-    this.yearCreateModalComponent.resetForm();
-    this.yearCreateModalComponent.open();
-  }
 
   closeYearModal() {
     this.loadYear();
@@ -102,18 +103,66 @@ export class YearComponent implements OnInit {
     this.openYearModal();
   }
 
-  edit(id: string) {
+  openYearModal() {
+    this.yearCreateModalComponent.isCreatePage = true;
+
+    this.yearCreateModalComponent.resetForm();
+    this.yearCreateModalComponent.open();
+  }
+
+  editYear(id: string) {
+    this.yearCreateModalComponent.isCreatePage = false;
+    this.yearCreateModalComponent.yearId = id;
+
+    this.yearCreateModalComponent.loadData();
+    this.yearCreateModalComponent.open();
+  }
+
+  deleteYear(id: string) {
+    this.title = "Xác nhận xóa năm báo cáo";
+    this.subTitle = "Bạn có chắc chắn muốn xóa năm báo cáo này";
+    this.modalType = "delete";
+    this.deleteYearModal.open(id);
+  }
+
+  submitYearDelete($event) {
+    try {
+      this.yearService.delete($event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
+          this.loadYear();
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+
+    this.deleteYearModal.close();
+  }
+
+
+
+  createOrigin() {
 
   }
 
-  delete(id: string) {
+  editOrigin(id: string) {
+
+  }
+
+  deleteOrigin(id: string) {
     this.title = "indicator-plan-confirmdelete_title";
     this.subTitle = "indicator-plan-confirmdelete_subtitle";
     this.modalType = "delete";
-    this.deleteModal.open(id);
+    this.deleteYearModal.open(id);
   }
 
-  submit($event) {
+  submitOriginDelete($event) {
     try {
       this.yearService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -131,12 +180,9 @@ export class YearComponent implements OnInit {
       this.toast.error(error.statusText);
     }
 
-    this.deleteModal.close();
+    this.deleteYearModal.close();
   }
 
-  createOrigin() {
-
-  }
 
 
 }
