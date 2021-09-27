@@ -449,6 +449,18 @@ export const Constant = {
     INDICATOR_TIME_LIST: 'IndicatorTime',
     INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
     
+    INDICATOR_YEAR_LIST: 'IndicatorYear',
+    INDICATOR_YEAR_DETAIL: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_CREATE: 'IndicatorYear',
+    INDICATOR_YEAR_UPDATE: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_DELETE: "IndicatorYear/{id}",
+
+    INDICATOR_ORIGIN_LIST: 'IndicatorOrigin',
+    INDICATOR_ORTIGIN_DETAIL: 'IndicatorOrigin/{id}',
+    INDICATOR_ORIGIN_CREATE: 'IndicatorOrigin',
+    INDICATOR_ORIGIN_UPDATE: 'IndicatorOrigin/{id}',
+    INDICATOR_ORIGIN_DELETE: "IndicatorOrigin/{id}",
+    
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',

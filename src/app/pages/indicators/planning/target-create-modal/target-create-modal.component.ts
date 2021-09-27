@@ -30,7 +30,6 @@ export class TargetCreateModalComponent implements OnInit {
   planId: string;
   report: string
 
-  activeUrl: string = "";
   isCreatePage: boolean;
   actionFormGroup: FormGroup;
   targetDetail: TargetModel;
