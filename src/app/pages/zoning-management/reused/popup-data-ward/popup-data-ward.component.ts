@@ -7,9 +7,11 @@ import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
-import { LayerListModel } from '@shared/models/layerlist.model';
+//import { LayerListModel } from '@shared/models/layerlist.model';
 import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
+import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
+import { MapService } from '../../shared/services/map.service';
 
 @Component({
   selector: 'popup-data-ward',
@@ -58,7 +60,7 @@ export class PopupDataWardComponent implements OnInit {
   //#endregion
 
   constructor(public translate: TranslateService, private pubSubService: PubSubService, public industrialClustersDetailService: IndustrialClustersDetailService,
-    private toast: ToastrService, private authService: AuthService) {
+    private toast: ToastrService, private authService: AuthService, private mapService: MapService) {
   }
 
   ngOnInit(): void {
@@ -106,8 +108,11 @@ export class PopupDataWardComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listDistrictCodes = result.data;
+          if (this.mapService.districtWard && this.mapService.districtWard !== null) {
+            this.districtCode = this.mapService.districtWard.district.code;
+          }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -123,8 +128,11 @@ export class PopupDataWardComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listWardCodes = result.data;
+          if (this.mapService.districtWard && this.mapService.districtWard !== null) {
+            this.wardCode = this.mapService.districtWard.ward.code;
+          }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -142,7 +150,7 @@ export class PopupDataWardComponent implements OnInit {
           if (result.code == 0) {
             this.listWardCodes = result.data
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -179,7 +187,7 @@ export class PopupDataWardComponent implements OnInit {
       districtCode: this.districtCode,
       wardCode: this.wardCode,
       widget: this.widgetChose
-    })
+    });
   }
 
   onAddingFeature(coord, dataDistWard) {

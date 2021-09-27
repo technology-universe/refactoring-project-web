@@ -30,7 +30,7 @@ import { IndustrialParkComponent } from '../industrial-park/industrial-park.comp
 import { PetrolComponent } from '../petrol/petrol.component';
 import { LpgComponent } from '../lpg/lpg.component';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
-
+import { MarketDetailService } from '../shared/services/market-detail.service';
 
 @Component({
   selector: 'app-main',
@@ -122,7 +122,8 @@ export class MainComponent implements AfterViewInit {
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
     private stageService: StageService, private industrialClustersService: IndustrialClustersService,
     private industrialClustersDetailService: IndustrialClustersDetailService,
-    private authService: AuthService) {
+    private authService: AuthService,
+    private marketDetailService: MarketDetailService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
@@ -678,7 +679,6 @@ export class MainComponent implements AfterViewInit {
           } else {
             // this.mapImageLayers.refresh();
             this.getClickData({ Id: featureId });
-            // 111111
             this._popupEditor.closeAndRemoveGraphic();
           }
         } else {
@@ -788,7 +788,7 @@ export class MainComponent implements AfterViewInit {
 
   closePopupWard() {
     this.mapService.resetDraw();
-    this._industrialCluster.unHide();
+    // this._industrialCluster.unHide();
   }
   onSelectLocation() {
     this.mapService.drawPoint((coord, geometry) => {
@@ -805,6 +805,14 @@ export class MainComponent implements AfterViewInit {
       this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._popupDataWard.close();
+      if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+        this.mapService.districtWard.district.Code = $event.districtCode;
+        this.mapService.districtWard.ward.Code = $event.wardCode;
+      } else {
+        this.mapService.districtWard.shape.coordinates = this.addingFeatureDistWardCoord;
+        this.mapService.districtWard.district.code = this.addingFeatureDistWard.district.code;
+        this.mapService.districtWard.ward.code  = this.addingFeatureDistWard.ward.code;
+      }
       switch ($event.widget) {
         case "industrial-cluster":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -822,6 +830,7 @@ export class MainComponent implements AfterViewInit {
           this._industrialPark.unHide();
           break;
         case "market":
+          this.marketDetailService.onSelectDistrictWard(this.mapService.districtWard);
           this._market.unHide();
           break;
         case "supermarket":
