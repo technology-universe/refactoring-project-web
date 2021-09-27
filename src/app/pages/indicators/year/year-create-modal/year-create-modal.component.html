@@ -1,0 +1,44 @@
+<ng-template #modal>
+    <div class="modal-header m-auto">
+        <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+    </div>
+    <div class="modal-body text-center">
+        <b class="mb-2" *ngIf="isCreatePage">Tạo năm báo cáo</b>
+        <b class="mb-2" *ngIf="!isCreatePage">Chỉnh sửa năm báo cáo</b>
+        <p class="sub-title"></p>
+        <div class="mx-auto">
+            <form class="form" [formGroup]='actionFormGroup'>
+
+                <input type="hidden" formControlName="id">
+
+                <div class="row">
+                    <label for="year" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Năm báo cáo</label>
+                    <div class="col-lg-8 col-md-7">
+                        <input type="text" class="form-control form-control-lg" id="year" formControlName="year">
+                        <div *ngIf="actionFormGroupComtrol.year.invalid && (actionFormGroupComtrol.year.dirty || actionFormGroupComtrol.year.touched)"
+                            class="error-status">
+                            <div *ngIf="actionFormGroupComtrol.year.errors.required">
+                                Năm là bắt buộc
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
+                    <div class="col-lg-8 col-md-7 showhide-control">
+                        <button class="btn" (click)="toggleShow()" [(value)]="showValue">
+                            <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
+                            <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+
+            <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' | translate}}</button>
+            <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+        </div>
+    </div>
+</ng-template>
