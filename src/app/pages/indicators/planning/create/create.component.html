@@ -52,7 +52,7 @@
                                 <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
                                 <div class="col-lg-3 col-md-3">
                                     <select class="custom-select" formControlName="year">
-                                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                        <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
                                     </select>
                                 </div>
 
@@ -61,7 +61,7 @@
                                 <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}</label>
                                 <div class="col-lg-3 col-md-2">
                                     <select class="custom-select" formControlName="origin">
-                                        <option *ngFor="let origin of origins" [value]="origin">{{origin}}</option>
+                                        <option *ngFor="let origin of origins" [value]="origin.origin">{{origin.origin}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -72,7 +72,7 @@
                                 <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
                                 <div class="col-lg-8 col-md-7">
                                     <select class="custom-select" formControlName="year">
-                                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                        <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
                                     </select>
                                 </div>
                             </div>
