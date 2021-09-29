@@ -42,6 +42,7 @@ export class IndustrialParkDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
+    detailId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 

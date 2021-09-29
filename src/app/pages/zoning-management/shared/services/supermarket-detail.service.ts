@@ -7,7 +7,45 @@ import { CacheAll } from '@core/lib/cache';
 @Injectable({
     providedIn: 'root'
 })
-export class IndustrialParksDetailService {
+export class SupermarketDetailService {
+    sample = {
+        code: '',
+        name: '',
+        districtCode: '',
+        wardCode: '',
+        address: '',
+        area: '',
+        kind: {
+            id: '',
+            createdAt: '',
+            code: '',
+            name: '',
+            objClass: '',
+        },
+        type: {
+            id: '',
+            createdAt: '',
+            code: '',
+            name: '',
+            objClass: '',
+        },
+        managementRoles: '',
+        investor: '',
+        note: '',
+        superMarketCode: '',
+        typeDetail: {
+            id: '',
+            createdAt: '',
+            code: '',
+            name: '',
+            objClass: '',
+        },
+        id: '',
+        objectId: '',
+        createdAt: '',
+        updatedAt: ''
+    }
+
     planningId = "";
     districtCode: string = "";
     wardCode: string = "";
@@ -26,7 +64,7 @@ export class IndustrialParksDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_CLT_DET_LIST).replace("{searchKey}", searchKey)
+        const url = this.apiUrl.concat(Constant.ITP_SUPERMARKET_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
@@ -38,7 +76,7 @@ export class IndustrialParksDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl + Constant.ITP_IND_CLT_DET_CREATE;
+        const url = this.apiUrl + Constant.ITP_SUPERMARKET_DET_CREATE;
         return this.http.post(url, data, { headers: headers });
     }
 
@@ -48,7 +86,7 @@ export class IndustrialParksDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_CLT_DET_UPDATE).replace('{id}', data.id);
+        const url = this.apiUrl.concat(Constant.ITP_SUPERMARKET_DET_UPDATE).replace('{id}', data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -58,7 +96,7 @@ export class IndustrialParksDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_CLT_DET_DELETE).replace('{id}', id)
+        const url = this.apiUrl.concat(Constant.ITP_SUPERMARKET_DET_DELETE).replace('{id}', id)
         return this.http.delete(url, { headers: headers })
     }
 
@@ -68,7 +106,7 @@ export class IndustrialParksDetailService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_IND_CLT_DET_DETAIL).replace('{id}', id);
+        const url = this.apiUrl.concat(Constant.ITP_SUPERMARKET_DET_DETAIL).replace('{id}', id);
         return this.http.get(url, { headers: headers });
     }
 
@@ -111,20 +149,20 @@ export class IndustrialParksDetailService {
         return this.http.get(url, { headers: headers });
     }
 
-    getIndCluster(){
+    getSuperMarket(){
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_CLUSTER_LIST)
+        const url = this.apiUrl.concat(Constant.ITP_SUPERMARKET_LIST)
                                                             .replace('{sortBy}', 'code')
                                                             .replace('{sortOrder}', 'asc')
                                                             .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 
-    getIndClusterDetailType(){
+    getSuperMarketDetailType(){
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -137,7 +175,7 @@ export class IndustrialParksDetailService {
         return this.http.get(url, { headers: headers });
     }
 
-    getIndClusterDetailTypeByObjClass(type: string){
+    getSuperMarketDetailTypeByObjClass(type: string){
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

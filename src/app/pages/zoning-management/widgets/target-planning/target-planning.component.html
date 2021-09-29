@@ -1,0 +1,64 @@
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <app-diary-target-planning></app-diary-target-planning>
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">
+                <span>Danh sách tiêu chí của qui hoạch</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="row">
+                <div class="col-12">
+                    <div class="group-right-items row">
+                        <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="row mt-4">
+                <div class="col-12">
+                    <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="targetTreeNodes" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Mã</th>
+                                <th>Tên</th>
+                                <th>Mô tả</th>
+                    
+                                <th style="width: 10% !important;">{{'global_action' | translate}}</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                            <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                <td>
+                                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                    {{rowData.code}}
+                                </td>
+                                <td>{{rowData.name}}</td>
+                                <td>{{rowData.description}}</td>
+                    
+                                <td style="width: 10% !important;">
+                                    <button class="btn btn-action" title="Nhật ký"
+                                        (click)="diary(rowData.id)"><span class="mdi mdi-format-list-bulleted text-primary"></span></button>
+
+                                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                        (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                        (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-treeTable>
+                </div>
+            </div>
+        </div>
+        <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+    </div>
+</div>
+
+<app-target-planning-create></app-target-planning-create>
+<confirm-modal #confirmTargetDeleteModal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

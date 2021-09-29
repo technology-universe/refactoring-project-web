@@ -158,6 +158,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
+    this._industrialClusterDetailCreateComponent.indCltDetId = this.industrialClustersDetailService.detailId
     this._industrialClusterDetailCreateComponent.unHide();
   }
   //#endregion
@@ -204,11 +205,17 @@ export class IndustrialClusterDetailComponent implements OnInit {
   }
 
   closeIndustrialClusterDetailCreate() {
+    this.typeIndClt = this._industrialClusterDetailCreateComponent.typeIndClt
+    this.industrialClusterCode = this._industrialClusterDetailCreateComponent.industrialClusterCode
+    // if (this.industrialClustersDetailService.typeIndClt || this.industrialClustersDetailService.typeIndClt !== "" || this.typeIndClt !== "") {
+    //   this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
+    // }
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
+  //#region show detail
   openDetailComponent(id: string) {
     this._detailComponent.indCltDetailId = id
     this._detailComponent.indCltCode = this.industrialClusterCode
@@ -219,4 +226,15 @@ export class IndustrialClusterDetailComponent implements OnInit {
   closeDetailComponent() {
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
   }
+
+  openDetailCreate($event) {
+    this._industrialClusterDetailCreateComponent.industrialClusterCode = this.industrialClusterCode;
+    this._industrialClusterDetailCreateComponent.typeIndClt = this.typeIndClt;
+
+    this.indCltDetId = $event.detailId;
+    this._industrialClusterDetailCreateComponent.indCltDetId = this.indCltDetId;
+    this._industrialClusterDetailCreateComponent.open();
+    this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
+  }
+  //#endregion show detail
 }

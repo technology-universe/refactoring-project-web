@@ -1,6 +1,6 @@
-<div class="card stretch-card industrial-park" [hidden]="isHidden">
+<div class="card stretch-card zoning" [hidden]="isHidden">
     <industrial-park-create [indParkId]="indParkId" (onClose)="closeCreateComponent()"></industrial-park-create>
-    <industrial-park-detail (onClose)="closeIndustrialParkDetail()"></industrial-park-detail>
+    <industrial-park-detail (onClose)="closeIndustrialParkDetail()" (choseLocationIndParkDet)="choseLocation()"></industrial-park-detail>
 
     <div class="card-header">
         <div class="row">
@@ -150,6 +150,7 @@
                                     <span *ngIf="!indParkDetail.maxArea"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.maxArea">(ha)</span>
                                 </div>
                             </div>
                         </div>
@@ -167,6 +168,7 @@
                                     <span *ngIf="!indParkDetail.accOfIndParkLandArea"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.accOfIndParkLandArea">(ha)</span>
                                 </div>
                             </div>
 
@@ -181,6 +183,7 @@
                                     <span *ngIf="!indParkDetail.maxAreaAftExp"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.maxAreaAftExp">(ha)</span>
                                 </div>
                             </div>
 
@@ -194,6 +197,7 @@
                                     <span *ngIf="!indParkDetail.fillRate"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.fillRate">(%)</span>
                                 </div>
                             </div>
 
@@ -207,6 +211,7 @@
                                     <span *ngIf="!indParkDetail.siteCpstCost"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.siteCpstCost">(%)</span>
                                 </div>
                             </div>
 
@@ -220,6 +225,7 @@
                                     <span *ngIf="!indParkDetail.infIvmCost"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.infIvmCost">(Tỷ đồng)</span>
                                 </div>
                             </div>
 
@@ -234,6 +240,7 @@
                                     <span *ngIf="!indParkDetail.infIvmCostOutSide"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="indParkDetail.infIvmCostOutSide">(Tỷ đồng)</span>
                                 </div>
                             </div>
 

@@ -196,8 +196,8 @@ export class CreateComponent implements OnInit {
       let data: CreateUserModel;
       data = {
         username: form.username.toLowerCase(),
-        // password: this.authService.encryptedPassword(form.password),
-        password: form.password,
+        password: this.authService.encryptedPassword(form.password),
+        //password: form.password,
         firstName: Basic.trimAndRemoveDoubleSpace(form.firstName),
         lastName: Basic.trimAndRemoveDoubleSpace(form.lastName),
         email: form.email.toLowerCase(),

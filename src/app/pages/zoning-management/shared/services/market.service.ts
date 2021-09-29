@@ -3,11 +3,37 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
+import { MarketModel } from '../models/market.model';
 
 @Injectable({
     providedIn: 'root'
 })
-export class IndustrialParksService {
+export class MarketService {
+    sample: MarketModel = {
+        id: '',
+        code: '',
+        stageCode: '',
+        attachedFile: '',
+        numOfEtlMark: '',
+        numOfDslMark: '',
+        numOfUpgMark: '',
+        numOfMarkCanPln: '',
+        totalMarkPln: '',
+        requiredArea: '',
+        costPlanning: '',
+        isActive: '',
+        stage: {
+            id: '',
+            code: '',
+            name: '',
+            createdAt: '',
+            fromDate: '',
+            toDate: '',
+        },
+        createdAt: '',
+        updatedAt: '',
+    }
+    marketId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 
@@ -21,7 +47,7 @@ export class IndustrialParksService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_LIST).replace("{searchKey}", searchKey)
+        const url = this.apiUrl.concat(Constant.ITP_MARKET_LIST).replace("{searchKey}", searchKey)
                                                         .replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
         return this.http.get(url, { headers: headers });
@@ -33,7 +59,7 @@ export class IndustrialParksService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl + Constant.ITP_INDUSTRIAL_PARK_CREATE;
+          const url = this.apiUrl + Constant.ITP_MARKET_CREATE;
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -43,7 +69,7 @@ export class IndustrialParksService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_UPDATE).replace('{id}', data.id);
+          const url = this.apiUrl.concat(Constant.ITP_MARKET_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -53,7 +79,7 @@ export class IndustrialParksService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_DELETE).replace('{id}', id)
+        const url = this.apiUrl.concat(Constant.ITP_MARKET_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -63,7 +89,7 @@ export class IndustrialParksService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.ITP_INDUSTRIAL_PARK_DETAIL).replace('{id}', id);
+        const url = this.apiUrl.concat(Constant.ITP_MARKET_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 

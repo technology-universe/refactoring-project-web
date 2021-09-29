@@ -35,6 +35,7 @@ export class MainComponent implements OnInit {
   selectedLayerId: string = "";
   layerAttributes: LayerFieldsModel[] = [];
   numberOfSharingAttrs: number = 0;
+  isShowLoading: boolean = false;
 
   constructor(public authService: AuthService, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { 
@@ -149,7 +150,9 @@ export class MainComponent implements OnInit {
   //#region  layer attributes - la
   la_getList(layerCode: string, layerSubCode: string, searchKey: string) {
     try {
+      this.isShowLoading = true;
       this.layerListService.getLayerFieldsWithSearch(layerCode, layerSubCode, searchKey).subscribe(rs => {
+        this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerAttributes = result.data as LayerFieldsModel[];

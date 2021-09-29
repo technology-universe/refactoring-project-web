@@ -25,6 +25,8 @@ export class CriteriaSelectionComponent implements OnInit {
   //sort
   sort: string = "asc";
   sortBy: string = "name";
+
+  isShowLoading: boolean = false;
   constructor(public authService: AuthService, public toast: ToastrService, private criteriaConfigService: CriteriaConfigService) { }
 
   ngOnInit(): void {
@@ -38,7 +40,9 @@ export class CriteriaSelectionComponent implements OnInit {
 
   loadData(objClass: string, objSubClass: string, searchKey: string, sort: string, sortBy: string){
     try {
+      this.isShowLoading = true;
       this.criteriaConfigService.getListCriteriaByObjClass(objClass, objSubClass, searchKey, sort, sortBy).subscribe(rs => {
+        this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterias = result.data;

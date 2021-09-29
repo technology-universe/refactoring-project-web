@@ -11,6 +11,10 @@ import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clu
 import { SupermarketDetailCreateComponent } from './supermarket-detail-create/supermarket-detail-create.component';
 // import { SupermarketCreateComponent } from '../supermarket-create/supermarket-create.component';
 import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { SupermarketCreateComponent } from '../supermarket-create/supermarket-create.component';
+import { SupermarketDetailModel } from '../../shared/models/supermarket.model';
+import { SupermarketDetailService } from '../../shared/services/supermarket-detail.service';
+import { SupermarketDetailDetailComponent } from './supermarket-detail-detail/supermarket-detail-detail.component';
 
 @Component({
   selector: 'supermarket-detail',
@@ -20,19 +24,21 @@ import { IndustrialClustersDetailService } from '../../shared/services/industria
 export class SupermarketDetailComponent implements OnInit {
 
   /********************************
-    **Component hiển thị giao diện**
-    ********************************/
-  // @ViewChild(SupermarketCreateComponent) _supermarketCreate;
+  **Component hiển thị giao diện**
+  ********************************/
+  @ViewChild(SupermarketCreateComponent) _supermarketCreate;
   @ViewChild(SupermarketDetailCreateComponent) _supermarketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(SupermarketDetailDetailComponent) _detailComponent
 
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+  @Input() supermarketCode: string;
+  @Input() typeSupermarket: string;
+  @Input() numOfSupermarketDetail: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
+  listSupermarketDetail: SupermarketDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -52,16 +58,16 @@ export class SupermarketDetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  indCltDetId: string;
+  supermarketId: string;
   isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private supermarketDetailService: SupermarketDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.supermarketCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -74,11 +80,12 @@ export class SupermarketDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.supermarketDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listSupermarketDetail = result.data;
+          this.listSupermarketDetail = this.listSupermarketDetail.filter(item => item.type.code === type
+                                               && item.superMarketCode == this.supermarketCode);
         } else {
           this.toast.error(result.message);
         }
@@ -93,17 +100,12 @@ export class SupermarketDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeSupermarket);
   }
 
-  // edit(id: string) {
-  //   this.industrialClustersDetailService.planningId = id
-  //   this.openCreate()
-  // }
-
   delete(id: string) {
-    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
+    this.title = "zoning-management-supermarket-det-confirmdelete_title";
+    this.subTitle = "zoning-management-supermarket-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -111,11 +113,11 @@ export class SupermarketDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+      this.supermarketDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+          this.toast.success(this.translate.instant('zoning-management-supermarket-delete-success'));
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeSupermarket);
         } else {
           this.toast.error(result.message);
         }
@@ -131,9 +133,9 @@ export class SupermarketDetailComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    if (this.industrialClusterCode !== "") {
+    if (this.supermarketCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeSupermarket);
     } else {
       this.isCreatePage = true;
     }
@@ -160,23 +162,49 @@ export class SupermarketDetailComponent implements OnInit {
   //#endregion
 
   //#region industrial cluster detail create
-  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+  openSupermarketDetailCreate(supermarketDetId: string, isEdit: number) {
+    if (supermarketDetId == '' && isEdit == 1) {
+      let parent = this.numOfSupermarketDetail
+      let child = this.listSupermarketDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+        }
+      }
+    }
     if (!this.isShowIndCltDetailCreate) {
-      this._supermarketDetailCreate.industrialClusterCode = this.industrialClusterCode;
-      this._supermarketDetailCreate.typeIndClt = this.typeIndClt;
+      this._supermarketDetailCreate.supermarketCode = this.supermarketCode;
+      this._supermarketDetailCreate.typeSupermarket = this.typeSupermarket;
 
-      this.indCltDetId = indCltDelId;
-      this._supermarketDetailCreate.indCltDetId = this.indCltDetId;
+      this.supermarketId = supermarketDetId;
+      this._supermarketDetailCreate.supermarketId = this.supermarketId;
       this._supermarketDetailCreate.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
     else this._supermarketDetailCreate.close();
   }
 
-  closeIndustrialClusterDetailCreate() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+  closeSupermarketDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeSupermarket);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.supermarketDetailId = id
+    this._detailComponent.supermarketCode = this.supermarketCode
+    this._detailComponent.typeSupermarket = this.typeSupermarket;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeSupermarket);
+  }
 }

@@ -477,8 +477,9 @@ p-treetable{
       background-clip: content-box;
   }
 }
-// Dropdown Tree PrimeNG 
-.dropdownTree_container{
+
+// Dropdown Tree dùng PrimeNG 
+.dropdownTree_container {
   position: relative;
   z-index: 100;
   line-height: 1.4;
@@ -555,5 +556,62 @@ p-multiSelect {
   .p-multiselect-item {
     font-family: "ubuntu-medium", sans-serif;
     font-size: 11.7px !important;
+  }
+}
+
+// CSS Widget full màn hình cho Quản lý qui hoạch - zoning-management
+.zoning.card {
+  position: absolute;
+  left: 0;
+  z-index: 1100;
+  width: 100%!important;
+  background-color: white; 
+  height: 100%;
+  max-height: 100%;
+  .card-footer {
+      height: 50px!important;
+      padding-left: 1rem;
+      padding-right: .5rem;
+  } 
+  .card-header {
+      height: 50px!important;
+      padding-left: 1rem;
+      padding-right: .5rem;
+  }
+  .card-body {
+      padding: 0 .5rem 0 1rem!important;
+      overflow: auto;
+      .group-layers{
+          padding: 0 .2rem;
+          margin-bottom: 1rem;
+          .title {
+              font-weight: 600;
+              font-size: .85rem;
+              margin-bottom: .5rem;
+              a {
+                  text-decoration: none;
+                  color: rgb(0, 56, 112);
+              }
+          }
+      }
+      
+      .layer-list-content{
+          font-size: .8rem;
+          color: rgb(0, 56, 112);
+      }
+      .layer-list-row {
+          margin-bottom: .5rem;
+          min-height: 30px;
+      }
+      .layer-list-row:hover{
+          background-color: azure;
+      }
+
+      .nopadding{
+          padding-top: 0 !important;
+          padding-bottom: 0 !important;
+          margin-top: 0 !important;
+          margin-bottom: 0 !important;
+      }
   }
 }

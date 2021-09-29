@@ -14,6 +14,10 @@ import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { CareerModel } from '../../shared/models/career.model';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
+import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
+import { TargetPlanningService } from '../../shared/services/target-planning.service';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -26,6 +30,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     ********************************/
     @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
     @Input() indCltId: string;
     @Input() passStageCode: string;
@@ -56,9 +62,18 @@ export class IndustrialClustersCreateComponent implements OnInit {
     careers: CareerModel[] = []
     selectedCareer: CareerModel[] = []
 
-    constructor(public service: IndustrialClustersService, public toast: ToastrService, 
-                public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService) {
+    // Target && Diary
+    numberOfTarget: string;
+    numberOfPlanning: string;
+
+    constructor(public service: IndustrialClustersService
+        , public targetPlanningService: TargetPlanningService
+        , public diaryPlanningService: DiaryPlanningService
+
+        , public toast: ToastrService
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -182,6 +197,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? this.indClusterDetail['economicSectors'] : null,
                     });
 
+                    this.loadTarget();
+                    this.loadDiary();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -245,8 +262,6 @@ export class IndustrialClustersCreateComponent implements OnInit {
             'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
             'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
             "isActive": data.isActive ? "1" : "0",
-            'createdAt': data.createdAt ? data.createdAt : null,
-            'updatedAt': data.updatedAt ? data.updatedAt : null,
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
         }
         if (data.id.toString() === '') {
@@ -290,6 +305,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.service.indCltId = this.indCltId
         this.selectedCareer = []
         this.isHidden = false;
         this.initFormGroup();
@@ -353,14 +369,17 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     closeIndustrialClusterDetail() {
+        this.isCreatePage = false
         this.isShowIndCltDet = false;
-        // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+        this.indCltId = this.service.indCltId;
+        this.getCareers()
+        this.getStage()
+        this.loadData()
     }
     //#endregion
 
     //#region primary industry
     openPriIndustry() {
-        console.log('openPriIndustry open');
     }
     //#endregion
 
@@ -431,6 +450,45 @@ export class IndustrialClustersCreateComponent implements OnInit {
         else {
             // window.location.href = this.actionFormGroup.controls.attachedFile.value
             window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
+    }
+
+
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.indClusterDetail.id;
+        this._targetPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.indClusterDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+        this._diaryPlanningComponent.open();
+    }
+
+    loadTarget() {
+        try {
+            this.targetPlanningService.getListByPlan(this.indClusterDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.numberOfPlanning = result.data.length;
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadDiary() {
+        try {
+            this.diaryPlanningService.getListByPlan(this.indClusterDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.numberOfTarget = result.data.length;
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
 }
