@@ -19,6 +19,7 @@
                             autocomplete="off" (click)="hideTree = !hideTree" readonly>
                         <div class="dropdownTree_delete" *ngIf="parentText.value" (click)="deleteNodeSelect()"><span class="pi pi-times text-primary"></span></div>
                         <div class="dropdownTree_down" *ngIf="!parentText.value" (click)="hideTree = !hideTree"><span class="pi pi-chevron-down text-primary"></span></div>
+                        <div class="dropdownTree_up" *ngIf="!hideTree" (click)="hideTree = !hideTree"><span class="pi pi-chevron-up text-primary"></span></div>
                         <div class="dropdownTree_content" [hidden]="hideTree">
 
                             <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
