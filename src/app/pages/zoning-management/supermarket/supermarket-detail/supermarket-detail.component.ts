@@ -84,7 +84,7 @@ export class SupermarketDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listSupermarketDetail = result.data;
-          this.listSupermarketDetail = this.listSupermarketDetail.filter(item => item.type.code === type
+          this.listSupermarketDetail = this.listSupermarketDetail.filter(item => item.typeDetail.code === type
                                                && item.superMarketCode == this.supermarketCode);
         } else {
           this.toast.error(result.message);
@@ -175,7 +175,7 @@ export class SupermarketDetailComponent implements OnInit {
           // DO NOTHING
         }
         else {
-          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
         }
       }
     }

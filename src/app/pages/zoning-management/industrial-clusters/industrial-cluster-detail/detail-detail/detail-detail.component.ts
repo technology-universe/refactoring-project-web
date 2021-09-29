@@ -76,6 +76,7 @@ export class DetailClusterDetailComponent implements OnInit {
                             }
                         }
                     }
+                    this.typeIndClt = this.indClusterDetail.type.code
                 } else {
                     this.toast.error(result.message);
                 }
@@ -96,7 +97,6 @@ export class DetailClusterDetailComponent implements OnInit {
 
     closeIndustrialClusterDetailCreate() {
         this.getDetail(this._industrialClusterDetailCreateComponent.indCltDetId)
-        this.typeIndClt = this.indClusterDetail.type.code
     }
 
     delete() {

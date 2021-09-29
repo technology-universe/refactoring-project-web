@@ -179,7 +179,7 @@ export class IndustrialParkDetailComponent implements OnInit {
           // DO NOTHING
         }
         else {
-          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
         }
       }
     }

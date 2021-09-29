@@ -145,9 +145,9 @@ export class DetailSupermarketComponent implements OnInit {
     this.isHidden = true;
   }
 
-  async unHide() {
+  unHide() {
     this.isHidden = false;
-    await this._createSupermarket.unHide().toPromise();
+    this._createSupermarket.unHide()
   }
 
 

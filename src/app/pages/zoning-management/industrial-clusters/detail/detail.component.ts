@@ -153,11 +153,11 @@ export class DetailClusterComponent implements OnInit {
     choseLocation() {
         this.choseLocationIndCltDet.emit();
         this.isHidden = true;
-      }
+    }
 
-      async unHide() {
+    unHide() {
         this.isHidden = false;
-        await this._createClusters.unHide().toPromise();
+        this._createClusters.unHide()
     }
 
 }

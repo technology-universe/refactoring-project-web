@@ -1,8 +1,10 @@
-<div class="card stretch-card lpg-detail" [hidden]="isHidden">
-    <lpg-detail-create [indCltDetId]="indCltDetId" 
-                    [industrialClusterCode]="industrialClusterCode" [typeIndClt]="typeIndClt"
-                    (onClose)="closeIndustrialClusterDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <lpg-detail-create [lpgDetId]="lpgDetId" 
+                    [lpgCode]="lpgCode" [typeLpg]="typeLpg"
+                    (onClose)="closeLPGDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </lpg-detail-create>
+    <app-lpg-detail-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()"></app-lpg-detail-detail>
+
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -10,7 +12,12 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-lpg-det' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_KHOMOI'">{{'zoning-management-lpg-det-warehouse' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_TRAMCHIETNAPMOI'">{{'zoning-management-lpg-det-filling' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_KHOTHANHPHAMMOI'">{{'zoning-management-lpg-det-finish-product' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_TRAMDUONGONGMOI'">{{'zoning-management-lpg-det-pipeline' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_TRAMOTOMOI'">{{'zoning-management-lpg-det-car-station' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_CUAHANGMOI'">{{'zoning-management-lpg-det-gas-station' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -28,14 +35,14 @@
                                 </div>
                             </form>
                             <button class="btn btn-primary btnHeader"
-                                (click)="openIndustrialClusterDetailCreate('', 1)"><i class="mdi mdi-plus"></i>
+                                (click)="openLPGDetailCreate('', 1)"><i class="mdi mdi-plus"></i>
                                 {{"global_create" |
                                 translate}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row mt-4">
-                    <div *ngIf="listIndustrialClustersDetail" class="col-12">
+                    <div *ngIf="listLpgDetail" class="col-12">
                         <div class="table-responsive">
                             <table class="table table-hover fixed-width">
                                 <thead>
@@ -51,18 +58,17 @@
                                 </thead>
                                 <tbody>
                                     <tr
-                                        *ngFor="let item of listIndustrialClustersDetail | slice: (page-1) * pageSize : page * pageSize">
+                                        *ngFor="let item of listLpgDetail | slice: (page-1) * pageSize : page * pageSize">
                                         <td>{{item.name}}</td>
                                         <td class="text-center">{{item.address}}</td>
                                         <td class="text-center">{{item.area}}</td>
-                                        <!-- <td class="text-center">{{item.fromDate | date: 'yyyy-MM-dd'}}</td>
-                                        <td class="text-center">{{item.toDate | date: 'yyyy-MM-dd'}}</td> -->
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action" title="{{'global_view-detail' | translate}}">
-                                                <span class="mdi mdi-eye text-primary"></span>
-                                            </button> -->
+                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}">
+                                                <span class="mdi mdi-eye text-primary"
+                                                (click)="openDetailComponent(item.id)"></span>
+                                            </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                                (click)="openIndustrialClusterDetailCreate(item.id, 2)"><span
+                                                (click)="openLPGDetailCreate(item.id, 2)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>
                                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
                                                 (click)="delete(item.id)"><span
@@ -71,11 +77,11 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-2" *ngIf="listIndustrialClustersDetail.length == 0">
+                            <div class="mt-2" *ngIf="listLpgDetail.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                             <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                [collectionSize]="listIndustrialClustersDetail.length" [boundaryLinks]="true"
+                                [collectionSize]="listLpgDetail.length" [boundaryLinks]="true"
                                 aria-label="Default pagination"
                                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                                 [ellipses]="false"></ngb-pagination>

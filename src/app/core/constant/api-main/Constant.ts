@@ -519,6 +519,27 @@ export const Constant = {
     ITP_SUPERMARKET_DET_DETAIL: 'ITPSuperMarketDetail/{id}',
     ITP_SUPERMARKET_DET_CREATE: "ITPSuperMarketDetail",
     ITP_SUPERMARKET_DET_UPDATE: "ITPSuperMarketDetail/{id}",
-    ITP_SUPERMARKET_DET_DELETE: "ITPSuperMarketDetail/{id}"
+    ITP_SUPERMARKET_DET_DELETE: "ITPSuperMarketDetail/{id}",
+
+    ITP_MALL_DET_LIST: 'ITPMallDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MALL_DET_DETAIL: 'ITPMallDetail/{id}',
+    ITP_MALL_DET_CREATE: "ITPMallDetail",
+    ITP_MALL_DET_UPDATE: "ITPMallDetail/{id}",
+    ITP_MALL_DET_DELETE: "ITPMallDetail/{id}",
+
+    // ITP Market
+    ITP_BUSINESS_LPG_LIST: "ITPBusinessLPG?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_BUSINESS_LPG_DETAIL: 'ITPBusinessLPG/{id}',
+    ITP_BUSINESS_LPG_CREATE: "ITPBusinessLPG",
+    ITP_BUSINESS_LPG_UPDATE: "ITPBusinessLPG/{id}",
+    ITP_BUSINESS_LPG_DELETE: "ITPBusinessLPG/{id}",
+    // ITP PARK DETAIL
+    ITP_BUSINESS_LPG_DET_LIST: 'ITPBusinessLPGDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_BUSINESS_LPG_DET_DETAIL: 'ITPBusinessLPGDetail/{id}',
+    ITP_BUSINESS_LPG_DET_CREATE: "ITPBusinessLPGDetail",
+    ITP_BUSINESS_LPG_DET_UPDATE: "ITPBusinessLPGDetail/{id}",
+    ITP_BUSINESS_LPG_DET_DELETE: "ITPBusinessLPGDetail/{id}",
+    
+
     
 }
