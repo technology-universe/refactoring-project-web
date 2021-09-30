@@ -7,11 +7,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { PetrolCreateComponent } from './petrol-create/petrol-create.component';
-// import { PetrolDetailComponent } from './petrol-detail/petrol-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+import { PetrolModel } from '../shared/models/petrol.model';
+import { PetrolService } from '../shared/services/petrol.service';
 
 @Component({
   selector: 'petrol',
@@ -32,7 +31,7 @@ export class PetrolComponent implements OnInit {
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialClusters: IndustrialClustersModel[] = [];
+    listPetrol: PetrolModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -50,7 +49,7 @@ export class PetrolComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    petrolId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -60,7 +59,7 @@ export class PetrolComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
+        private petrolService: PetrolService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -72,15 +71,14 @@ export class PetrolComponent implements OnInit {
     ngOnInit(): void {
     }
 
-    //#region load data & crud data
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
         try {
-            this.industrialClustersService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            this.petrolService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listIndustrialClusters = result.data;
+                    this.listPetrol = result.data;
                     if (this.stage != ''){
-                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                        this.listPetrol = this.listPetrol.filter(i => i.stageCode == this.stage)
                     }
                 } else {
                     this.toast.error(result.message);
@@ -100,8 +98,8 @@ export class PetrolComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.title = "zoning-management-petrol-confirmdelete_title";
+        this.subTitle = "zoning-management-petrol-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
@@ -109,10 +107,10 @@ export class PetrolComponent implements OnInit {
     submit($event) {
         this.deleteModal.close();
         try {
-            this.industrialClustersService.delete($event).subscribe(rs => {
+            this.petrolService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+                    this.toast.success(this.translate.instant('zoning-management-petrol-delete-success'));
                     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
@@ -124,9 +122,7 @@ export class PetrolComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
-    //#endregion
 
-    //#region event emitter
     open() {
         this.isHidden = false;
         this.getStage()
@@ -162,17 +158,17 @@ export class PetrolComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.petrolId = "";
                 this._petrolCreate.modeView = "create";
-                this._petrolCreate.indCltCode = this.indCltCode;
+                this._petrolCreate.petrolId = this.petrolId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.petrolId = id;
                 this._petrolCreate.modeView = "edit";
-                this._petrolCreate.indCltCode = this.indCltCode;
+                this._petrolCreate.petrolId = this.petrolId;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.petrolId = "";
                 this._petrolCreate.modeView = "view";
-                this._petrolCreate.isHidden = this.indCltCode;
+                this._petrolCreate.isHidden = this.petrolId;
             }
             this.passStageCode = this.stage
             this._petrolCreate.passStageCode = this.passStageCode

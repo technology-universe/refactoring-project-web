@@ -95,6 +95,7 @@
                                     <span *ngIf="!lpgDetail.area"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="lpgDetail.area">(m<sup>2</sup>)</span>
                                 </div>
                             </div>
 
@@ -109,6 +110,7 @@
                                     <span *ngIf="!lpgDetail.tankCapacity"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="lpgDetail.tankCapacity">(m<sup>3</sup>)</span>
                                 </div>
                             </div>
 

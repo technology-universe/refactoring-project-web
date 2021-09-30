@@ -760,7 +760,7 @@ export class MainComponent implements AfterViewInit {
           this.openPetrol();
           this.closeOtherWidgets("petrol");
           break;
-        case "ITPLpgDetail":
+        case "ITPBusinessLPGDetail":
           this.openLpg();
           this.closeOtherWidgets("lpg");
           break;

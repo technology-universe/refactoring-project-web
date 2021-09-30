@@ -70,7 +70,8 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-mall-attached-file' | translate}}">
+                                        placeholder="{{'zoning-management-mall-attached-file' | translate}}"
+                                        disabled style="background-color: white">
                                     <div class="input-group-append">
                                         <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
                                             (click)="openUploadFileModal()">
