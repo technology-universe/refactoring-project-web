@@ -79,6 +79,7 @@ import { DiaryTargetPlanningCreateComponent } from './widgets/diary-target-plann
 import { MarketDetailDetailComponent } from './market/market-detail/market-detail-detail/market-detail-detail.component';
 import { DetailSupermarketComponent } from './supermarket/detail-supermarket/detail-supermarket.component';
 import { SupermarketDetailDetailComponent } from './supermarket/supermarket-detail/supermarket-detail-detail/supermarket-detail-detail.component';
+import { DetailTradeSectorComponent } from './trade-sector/detail-trade-sector/detail-trade-sector.component';
 
 @NgModule({
   declarations: [
@@ -151,7 +152,8 @@ import { SupermarketDetailDetailComponent } from './supermarket/supermarket-deta
     DiaryTargetPlanningCreateComponent,
     MarketDetailDetailComponent,
     DetailSupermarketComponent,
-    SupermarketDetailDetailComponent
+    SupermarketDetailDetailComponent,
+    DetailTradeSectorComponent
   ],
   imports: [
     CommonModule,

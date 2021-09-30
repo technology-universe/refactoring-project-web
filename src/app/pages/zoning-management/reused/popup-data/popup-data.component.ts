@@ -247,7 +247,7 @@ export class PopupDataComponent implements OnInit {
       case "ITPMallDetail":
         break;
 
-      case "ITPLpgDetail":
+      case "ITPBusinessLPGDetail":
         break;
 
       case "ITPPetrolDetail":

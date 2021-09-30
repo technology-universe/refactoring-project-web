@@ -31,6 +31,7 @@ import { PetrolComponent } from '../petrol/petrol.component';
 import { LpgComponent } from '../lpg/lpg.component';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MarketDetailService } from '../shared/services/market-detail.service';
+import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
 
 @Component({
   selector: 'app-main',
@@ -58,6 +59,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(MallComponent) _mall;
   @ViewChild(PetrolComponent) _petrol;
   @ViewChild(LpgComponent) _lpg;
+  @ViewChild(TradeSectorComponent) _tradeSector;
 
   @Input() data: any;
   // map
@@ -82,6 +84,7 @@ export class MainComponent implements AfterViewInit {
   isShowMall: boolean = false;
   isShowLpg: boolean = false;
   isShowPetrol: boolean = false;
+  isShowTradeSector: boolean = false;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
@@ -162,7 +165,7 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     });
-    
+
     // this.loadDataStage();
     this.openLayerlist();
   }
@@ -310,6 +313,14 @@ export class MainComponent implements AfterViewInit {
         this._popupEditor.close();
         this._popup.close();
         break;
+      case "tradesector":
+        this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+
 
       default:
         break;
@@ -349,21 +360,25 @@ export class MainComponent implements AfterViewInit {
   }
 
   toggleLayer($event, expression?) {
-    let type = $event.type;
-    let isVisible = $event.checked;
-    if (type == "single") {
-      let data = $event.data[0];
-      if (isVisible) {
-        this.setVisibleLayer(data, expression);
-      } else {
-        this.removeVisibleLayer(data)
-      }
-    } else if (type == "all") {
-      let data = $event.data;
-      this.removeAllVisibleLayer();
-      if (isVisible) {
-        for (let item of data) {
-          this.setVisibleLayer(item);
+    if ($event.type === "single" && $event.data[0].hasShape === 0) {
+      this.openTradeSector();
+    } else {
+      let type = $event.type;
+      let isVisible = $event.checked;
+      if (type == "single") {
+        let data = $event.data[0];
+        if (isVisible) {
+          this.setVisibleLayer(data, expression);
+        } else {
+          this.removeVisibleLayer(data)
+        }
+      } else if (type == "all") {
+        let data = $event.data;
+        this.removeAllVisibleLayer();
+        if (isVisible) {
+          for (let item of data) {
+            this.setVisibleLayer(item);
+          }
         }
       }
     }
@@ -718,7 +733,7 @@ export class MainComponent implements AfterViewInit {
   openPopupUpdateFeature($event) {
     this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
     let data = $event.data;
-    this._popupEditor.open(this.selectedLayerToUpdate , data);
+    this._popupEditor.open(this.selectedLayerToUpdate, data);
     this._popupEditor.inputShape = this.inputShapeEditor;
     this._popup.close();
   }
@@ -735,6 +750,7 @@ export class MainComponent implements AfterViewInit {
   //#region change type
   openZoningForm() {
     if (this._layerlist.getSelectedLayers().length === 1) {
+      console.log('openZoningForm')
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
@@ -760,11 +776,14 @@ export class MainComponent implements AfterViewInit {
           this.openPetrol();
           this.closeOtherWidgets("petrol");
           break;
-        case "ITPLpgDetail":
+        case "ITPBusinessLPGDetail":
           this.openLpg();
           this.closeOtherWidgets("lpg");
           break;
-
+        case "ITPTradeSector":
+          this.openTradeSector();
+          this.closeOtherWidgets("tradesector");
+          break;
 
         default:
           break;
@@ -783,6 +802,7 @@ export class MainComponent implements AfterViewInit {
 
   //#region popup data ward
   choseLocation($event) {
+    console.log('choseLocation');
     this._popupDataWard.open($event.widget);
   }
 
@@ -811,7 +831,7 @@ export class MainComponent implements AfterViewInit {
       } else {
         this.mapService.districtWard.shape.coordinates = this.addingFeatureDistWardCoord;
         this.mapService.districtWard.district.code = this.addingFeatureDistWard.district.code;
-        this.mapService.districtWard.ward.code  = this.addingFeatureDistWard.ward.code;
+        this.mapService.districtWard.ward.code = this.addingFeatureDistWard.ward.code;
       }
       switch ($event.widget) {
         case "industrial-cluster":
@@ -951,9 +971,7 @@ export class MainComponent implements AfterViewInit {
       switch (layer.code) {
         case "ITPIndustrialClusterDetail":
           this.loadDataIndustrialClusters(stage, layer);
-          break;
-
-          // 11111111
+          break
 
         default:
           break;
@@ -1096,7 +1114,7 @@ export class MainComponent implements AfterViewInit {
     if (!this.isShowPetrol) {
       this._petrol.open();
       this.isShowPetrol = !this.isShowPetrol;
-      this.closeOtherWidgets("_petrol");
+      this.closeOtherWidgets("petrol");
     }
     else this._petrol.close();
   }
@@ -1106,5 +1124,19 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
+  //#region trade sector
+  openTradeSector() {
+    if (!this.isShowTradeSector) {
+      this._tradeSector.open();
+      this.isShowTradeSector = !this.isShowTradeSector;
+      this.closeOtherWidgets("tradesector");
+    }
+    else this._tradeSector.close();
+  }
+
+  closeTradeSector() {
+    this.isShowTradeSector = false;
+  }
+  //#endregion
 
 }

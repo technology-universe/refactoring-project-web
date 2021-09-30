@@ -1798,7 +1798,48 @@
 
     "popup-data-title_zoning": "Thông tin Quy hoạch",
     "zoning-management-det-type": "Loại phân bố",
-    "category-error-delete": "Không thể xóa. Vui lòng kiểm tra lại!"
-    
+    "category-error-delete": "Không thể xóa. Vui lòng kiểm tra lại!",
+	
+	"zoning-management-trade-sector": "Quy hoạch ngành thương mại",
+	"zoning-management-trade-id": "Id",
+    "zoning-management-trade-code": "Mã ngành thương mại",
+	"zoning-management-trade-stage": "Giai đoạn",
+    "zoning-management-trade-stage-code": "Mã giai đoạn",
+    "zoning-management-trade-attach-file": "Đính kèm",
+    "zoning-management-trade-avg-grow-of-mrat": "Tăng trưởng bình quân bán lẻ hàng hóa và dịch vụ",
+    "zoning-management-trade-rev-of-mrat": "Doanh thu bán lẻ hàng hóa và dịch vụ",
+    "zoning-management-trade-avg-grow-of-exp": "Tăng trưởng bình quân kim ngạch xuất khẩu",
+    "zoning-management-trade-rev-of-exp": "Doanh thu kim ngạch xuất khẩu",
+    "zoning-management-trade-rev-of-imp": "Doanh thu kim ngạch nhập khẩu",
+    "zoning-management-trade-note": "Ghi chú",
+    "zoning-management-trade-is-active": "Quy hoạch được áp dụng",
+    "zoning-management-trade-create": "Thời điểm tạo",
+    "zoning-management-trade-udpate": "Thời điểm cập nhật",
+    "zoning-management-trade-dev-by-zone": "Phát triển theo vùng",
+    "zoning-management-trade-dev-by-market": "Phát triển theo không gian thị trường",
+    "zoning-management-trade-dev-by-eco": "Phát triển theo thành phần kinh tế",
+    "zoning-management-trade-dev-ecom": "Phát triển thương mại điện tử",
+    "zoning-management-trade-dev-market": "Phát triển chợ, siêu thị, tttm",
+    "zoning-management-trade-dev-petrol": "Phát triển hệ thống cửa hàng bán lẻ xăng dầu",
+    "zoning-management-trade-dev-ex-element": "Phát triển các mặt hàng chủ yếu phục vụ xuất khẩu",
+    "zoning-management-trade-dev-sup-ins": "Phát triển các ngành công nghiệp hỗ trợ",
+    "zoning-management-trade-dev-with-ins": "Phát triển thương mại gắn với các khu, cụm công nghiệp",
+    "zoning-management-trade-dev-with-planning": "Phát triển thương mại gắn với quy hoạch đô thị, dân cư",
+    "zoning-management-trade-dev-wtih-tourist": "Phát triển thương mại gắn với các khu du lịch",
+    "zoning-management-trade-dev-infratructure": "Phát triển cơ sở hạ tầng thương mại",
+    "zoning-management-trade-capictal-and-land": "Nhu cầu vốn đầu tư và sử dụng đất",
+    "zoning-management-trade-other-content": "Nội dung quy hoạch khác",
+	
+	"zoning-management-trade-sector-create": "Tạo mới thông tin quy hoạch ngành thương mại",
+    "zoning-management-trade-sector-update": "Cập nhật thông tin quy hoạch ngành thương mại",
+    "zoning-management-trade-sector--detail": "Thông tin chi tiết quy hoạch ngành thương mại",
+	"zoning-management-trade-code-required": "Vui lòng nhập mã dự án quy hoạch",
+	"zoning-management-trade-stage-required": "Vui lòng nhập mã giai đoạn",
+	"zoning-management-trade-avg-grow-of-mrat-invalid": "Tăng trưởng bình quân không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+	"zoning-management-trade-rev-of-mrat-invalid": "Doanh thu bán lẻ hàng hóa và dịch vụ không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-trade-avg-grow-of-exp-invalid": "Tăng trưởng bình quân kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-trade-rev-of-exp-invalid": "Doanh thu kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)"
+	    
 }
 

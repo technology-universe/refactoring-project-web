@@ -53,7 +53,7 @@ export class MarketDetailService {
     planningId = "";
     apiUrl = environment.MAIN_API_URL;
     token: string;
-    
+    formGroup: any;
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token");
@@ -192,6 +192,10 @@ export class MarketDetailService {
 
     onSelectDistrictWard(data: object) {
         this.onSelectDistrictWardSubject.next(data);
+    }
+
+    onSelectDistrictWardtest() {
+        this.onSelectDistrictWardSubject.next();
     }
 
 }
