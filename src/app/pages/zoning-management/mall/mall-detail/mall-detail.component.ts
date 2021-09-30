@@ -10,7 +10,9 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
 import { MallCreateComponent } from '../mall-create/mall-create.component';
 import { MallDetailCreateComponent } from './mall-detail-create/mall-detail-create.component';
-import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { MallDetailService } from '../../shared/services/mall-detail.service';
+import { MallDetailModel } from '../../shared/models/mall.model';
+import { MallDetailDetailComponent } from './mall-detail-detail/mall-detail-detail.component';
 
 @Component({
   selector: 'mall-detail',
@@ -25,14 +27,16 @@ export class MallDetailComponent implements OnInit {
   @ViewChild(MallCreateComponent) _mallCreate;
   @ViewChild(MallDetailCreateComponent) _mallDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(MallDetailDetailComponent) _detailComponent
 
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+  @Input() mallCode: string;
+  @Input() typeMall: string;
+  @Input() numOfMallDetail: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
+  listMallDetail: MallDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -52,16 +56,16 @@ export class MallDetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  indCltDetId: string;
+  mallId: string;
   isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private mallDetailService: MallDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.mallCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -74,11 +78,12 @@ export class MallDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.mallDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listMallDetail = result.data;
+          this.listMallDetail = this.listMallDetail.filter(item => item.typeDetail.code === type
+                                               && item.mallCode == this.mallCode);
         } else {
           this.toast.error(result.message);
         }
@@ -93,17 +98,12 @@ export class MallDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
   }
 
-  // edit(id: string) {
-  //   this.industrialClustersDetailService.planningId = id
-  //   this.openCreate()
-  // }
-
   delete(id: string) {
-    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
+    this.title = "zoning-management-mall-det-confirmdelete_title";
+    this.subTitle = "zoning-management-mall-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -111,11 +111,11 @@ export class MallDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+      this.mallDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+          this.toast.success(this.translate.instant('zoning-management-mall-det-delete-success'));
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
         } else {
           this.toast.error(result.message);
         }
@@ -131,9 +131,9 @@ export class MallDetailComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    if (this.industrialClusterCode !== "") {
+    if (this.mallCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
     } else {
       this.isCreatePage = true;
     }
@@ -160,23 +160,49 @@ export class MallDetailComponent implements OnInit {
   //#endregion
 
   //#region industrial cluster detail create
-  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+  openMallDetailCreate(mallDetId: string, isEdit: number) {
+    if (mallDetId == '' && isEdit == 1) {
+      let parent = this.numOfMallDetail
+      let child = this.listMallDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+        }
+      }
+    }
     if (!this.isShowIndCltDetailCreate) {
-      this._mallDetailCreate.industrialClusterCode = this.industrialClusterCode;
-      this._mallDetailCreate.typeIndClt = this.typeIndClt;
+      this._mallDetailCreate.mallCode = this.mallCode;
+      this._mallDetailCreate.typeMall = this.typeMall;
 
-      this.indCltDetId = indCltDelId;
-      this._mallDetailCreate.indCltDetId = this.indCltDetId;
+      this.mallId = mallDetId;
+      this._mallDetailCreate.mallId = this.mallId;
       this._mallDetailCreate.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
     else this._mallDetailCreate.close();
   }
 
-  closeIndustrialClusterDetailCreate() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+  closeMallDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.mallDetailId = id
+    this._detailComponent.mallCode = this.mallCode
+    this._detailComponent.typeMall = this.typeMall;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
+  }
 }

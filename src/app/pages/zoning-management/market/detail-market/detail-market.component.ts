@@ -145,9 +145,9 @@ export class DetailMarketComponent implements OnInit {
         this.isHidden = true;
       }
 
-      async unHide() {
+      unHide() {
         this.isHidden = false;
-        await this._createMarket.unHide().toPromise();
+        this._createMarket.unHide()
     }
 
 }

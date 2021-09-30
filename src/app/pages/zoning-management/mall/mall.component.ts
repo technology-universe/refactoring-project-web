@@ -12,6 +12,9 @@ import { IndustrialClustersService } from '@app/pages/zoning-management/shared/s
 import { MallCreateComponent } from './mall-create/mall-create.component';
 import { MallDetailComponent } from './mall-detail/mall-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+import { MallModel } from '../shared/models/mall.model';
+import { MallService } from '../shared/services/mall.service';
+import { DetailMallComponent } from './detail-mall/detail-mall.component';
 
 @Component({
   selector: 'mall',
@@ -25,13 +28,14 @@ export class MallComponent implements OnInit {
     @ViewChild(MallCreateComponent) _mallCreate;
     @ViewChild(MallDetailComponent) _mallDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(DetailMallComponent) _detailComponent;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialClusters: IndustrialClustersModel[] = [];
+    listMall: MallModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -49,7 +53,7 @@ export class MallComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    mallId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -59,7 +63,7 @@ export class MallComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
+        private mallService: MallService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -74,12 +78,12 @@ export class MallComponent implements OnInit {
     //#region load data & crud data
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
         try {
-            this.industrialClustersService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            this.mallService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listIndustrialClusters = result.data;
+                    this.listMall = result.data;
                     if (this.stage != ''){
-                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                        this.listMall = this.listMall.filter(i => i.stageCode == this.stage)
                     }
                 } else {
                     this.toast.error(result.message);
@@ -99,8 +103,8 @@ export class MallComponent implements OnInit {
     }
 
     delete(id: string) {
-        this.title = "zoning-management-ind-cluster-confirmdelete_title";
-        this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.title = "zoning-management-mall-confirmdelete_title";
+        this.subTitle = "zoning-management-mall-confirmdelete_subtitle";
         this.modalType = "delete";
         this.deleteModal.open(id);
     }
@@ -108,10 +112,10 @@ export class MallComponent implements OnInit {
     submit($event) {
         this.deleteModal.close();
         try {
-            this.industrialClustersService.delete($event).subscribe(rs => {
+            this.mallService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+                    this.toast.success(this.translate.instant('zoning-management-mall-delete-success'));
                     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
@@ -161,17 +165,17 @@ export class MallComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.mallId = "";
                 this._mallCreate.modeView = "create";
-                this._mallCreate.indCltCode = this.indCltCode;
+                this._mallCreate.mallId = this.mallId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.mallId = id;
                 this._mallCreate.modeView = "edit";
-                this._mallCreate.indCltCode = this.indCltCode;
+                this._mallCreate.mallId = this.mallId;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.mallId = "";
                 this._mallCreate.modeView = "view";
-                this._mallCreate.isHidden = this.indCltCode;
+                this._mallCreate.isHidden = this.mallId;
             }
             this.passStageCode = this.stage
             this._mallCreate.passStageCode = this.passStageCode
@@ -207,6 +211,20 @@ export class MallComponent implements OnInit {
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
-    //#endregion
+    
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.mallId = id
+            this._detailComponent.open() 
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
 
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
 }

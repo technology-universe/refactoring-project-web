@@ -449,6 +449,18 @@ export const Constant = {
     INDICATOR_TIME_LIST: 'IndicatorTime',
     INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
     
+    INDICATOR_YEAR_LIST: 'IndicatorYear',
+    INDICATOR_YEAR_DETAIL: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_CREATE: 'IndicatorYear',
+    INDICATOR_YEAR_UPDATE: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_DELETE: "IndicatorYear/{id}",
+
+    INDICATOR_ORIGIN_LIST: 'IndicatorOrigin',
+    INDICATOR_ORTIGIN_DETAIL: 'IndicatorOrigin/{id}',
+    INDICATOR_ORIGIN_CREATE: 'IndicatorOrigin',
+    INDICATOR_ORIGIN_UPDATE: 'IndicatorOrigin/{id}',
+    INDICATOR_ORIGIN_DELETE: "IndicatorOrigin/{id}",
+    
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
@@ -526,6 +538,27 @@ export const Constant = {
     ITP_TRADE_SECTOR_DETAIL: 'ITPTradeSector/{id}',
     ITP_TRADE_SECTOR_CREATE: "ITPTradeSector",
     ITP_TRADE_SECTOR_UPDATE: "ITPTradeSector/{id}",
-    ITP_TRADE_SECTOR_DELETE: "ITPTradeSector/{id}"
+    ITP_TRADE_SECTOR_DELETE: "ITPTradeSector/{id}",
+    
+    ITP_MALL_DET_LIST: 'ITPMallDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MALL_DET_DETAIL: 'ITPMallDetail/{id}',
+    ITP_MALL_DET_CREATE: "ITPMallDetail",
+    ITP_MALL_DET_UPDATE: "ITPMallDetail/{id}",
+    ITP_MALL_DET_DELETE: "ITPMallDetail/{id}",
+
+    // ITP Market
+    ITP_BUSINESS_LPG_LIST: "ITPBusinessLPG?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_BUSINESS_LPG_DETAIL: 'ITPBusinessLPG/{id}',
+    ITP_BUSINESS_LPG_CREATE: "ITPBusinessLPG",
+    ITP_BUSINESS_LPG_UPDATE: "ITPBusinessLPG/{id}",
+    ITP_BUSINESS_LPG_DELETE: "ITPBusinessLPG/{id}",
+    // ITP PARK DETAIL
+    ITP_BUSINESS_LPG_DET_LIST: 'ITPBusinessLPGDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_BUSINESS_LPG_DET_DETAIL: 'ITPBusinessLPGDetail/{id}',
+    ITP_BUSINESS_LPG_DET_CREATE: "ITPBusinessLPGDetail",
+    ITP_BUSINESS_LPG_DET_UPDATE: "ITPBusinessLPGDetail/{id}",
+    ITP_BUSINESS_LPG_DET_DELETE: "ITPBusinessLPGDetail/{id}",
+    
+
     
 }
