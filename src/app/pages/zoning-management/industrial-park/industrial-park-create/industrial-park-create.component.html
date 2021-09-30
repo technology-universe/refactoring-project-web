@@ -70,7 +70,9 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
-                                        formControlName="attachedFile" placeholder="{{'zoning-management-ind-park-attached-file' | translate}}">
+                                        formControlName="attachedFile"
+                                        placeholder="{{'zoning-management-ind-park-attached-file' | translate}}"
+                                        disabled style="background-color: white">
                                     <div class="input-group-append">
                                         <button *ngIf="isCreatePage" class="btn btn-success ml-2"
                                             title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
@@ -99,8 +101,7 @@
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'zoning-management-detail-button' | translate}}"
-                                            (click)="openIndustrialParkDetail('KCN_MOI')"
-                                            [hidden]="isDisabledButton">
+                                            (click)="openIndustrialParkDetail('KCN_MOI')" [hidden]="isDisabledButton">
                                             <i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
@@ -154,7 +155,8 @@
                                             [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numOfNewIndParkExp.value && numOfNewIndParkExp.invalid" class="error-status">
+                                <div *ngIf="numOfNewIndParkExp.value && numOfNewIndParkExp.invalid"
+                                    class="error-status">
                                     {{'zoning-management-ind-park-numOfNewIndParkExp-invalid' |
                                     translate}}
                                 </div>
@@ -183,13 +185,17 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-priority-industry'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <p-multiSelect formControlName="economicSectors" 
+                                <p-multiSelect formControlName="economicSectors"
                                     placeholder="{{'zoning-management-ind-park-priority-industry-select' | translate}}"
                                     [options]="careers" [(ngModel)]="selectedCareer" optionLabel="name"
                                     [style]="{'width': '100%'}">
                                 </p-multiSelect>
                             </div>
                         </div>
+
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
 
                         <!-- Diện tích tối đa -->
                         <div class="row">
@@ -198,11 +204,12 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="maxArea" formControlName="maxArea"
+                                    <input type="text" class="form-control form-control-lg" id="maxArea"
+                                        formControlName="maxArea"
                                         placeholder="{{'zoning-management-ind-park-maximum-area' | translate}}">
-                        
-                                    <div class="input-group-append" style="text-align: left;">
-                                        <span class="btn mt-1">(ha)</span>
+
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="maxArea.value && maxArea.invalid" class="error-status">
@@ -210,28 +217,21 @@
                                     translate}}
                                 </div>
                             </div>
-                        
+
                         </div>
                         
-
-                    </div>
-
-                    <div class="col-lg-6 col-md-12">
-
                         <!-- Diện tích đất KCN lũy kế -->
                         <div class="row">
                             <label for="accOfIndParkLandArea"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-accumulation-of-industrial-park-land-area'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="accOfIndParkLandArea"
-                                            formControlName="accOfIndParkLandArea"
-                                            placeholder="{{'zoning-management-ind-park-accumulation-of-industrial-park-land-area' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1" style="text-align: left;">
-                                        <span>(ha)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="accOfIndParkLandArea"
+                                        formControlName="accOfIndParkLandArea"
+                                        placeholder="{{'zoning-management-ind-park-accumulation-of-industrial-park-land-area' | translate}}">
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="accOfIndParkLandArea.value && accOfIndParkLandArea.invalid"
@@ -248,14 +248,12 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-maximum-area-after-expansion'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="maxAreaAftExp"
-                                            formControlName="maxAreaAftExp"
-                                            placeholder="{{'zoning-management-ind-park-maximum-area-after-expansion' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1" style="text-align: left;">
-                                        <span>(ha)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="maxAreaAftExp"
+                                        formControlName="maxAreaAftExp"
+                                        placeholder="{{'zoning-management-ind-park-maximum-area-after-expansion' | translate}}">
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="maxAreaAftExp.value && maxAreaAftExp.invalid" class="error-status">
@@ -271,14 +269,12 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-fill-rate'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="fillRate"
-                                            formControlName="fillRate"
-                                            placeholder="{{'zoning-management-ind-park-fill-rate' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1" style="text-align: left;">
-                                        <span>(%)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="fillRate"
+                                        formControlName="fillRate"
+                                        placeholder="{{'zoning-management-ind-park-fill-rate' | translate}}">
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(%)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="fillRate.value && fillRate.invalid" class="error-status">
@@ -294,14 +290,12 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-site-compensation-cost'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="siteCpstCost"
-                                            formControlName="siteCpstCost"
-                                            placeholder="{{'zoning-management-ind-park-site-compensation-cost' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1" style="text-align: left;">
-                                        <span>(Tỷ đồng)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="siteCpstCost"
+                                        formControlName="siteCpstCost"
+                                        placeholder="{{'zoning-management-ind-park-site-compensation-cost' | translate}}">
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(Tỷ đồng)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="siteCpstCost.value && siteCpstCost.invalid" class="error-status">
@@ -317,14 +311,12 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-infrastructure-investment-costs'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="infIvmCost"
-                                            formControlName="infIvmCost"
-                                            placeholder="{{'zoning-management-ind-park-infrastructure-investment-costs' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1" style="text-align: left;">
-                                        <span>(Tỷ đồng)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="infIvmCost"
+                                        formControlName="infIvmCost"
+                                        placeholder="{{'zoning-management-ind-park-infrastructure-investment-costs' | translate}}">
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(Tỷ đồng)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="infIvmCost.value && infIvmCost.invalid" class="error-status">
@@ -340,14 +332,12 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-park'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="infIvmCostOutSide"
-                                            formControlName="infIvmCostOutSide"
-                                            placeholder="{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-park' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1" style="text-align: left;">
-                                        <span>(Tỷ đồng)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="infIvmCostOutSide"
+                                        formControlName="infIvmCostOutSide"
+                                        placeholder="{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-park' | translate}}">
+                                    <div class="input-group-append align-items-center" style="color: black">
+                                        <span class="btn ml-1">(Tỷ đồng)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="infIvmCostOutSide.value && infIvmCostOutSide.invalid" class="error-status">

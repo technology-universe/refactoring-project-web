@@ -7,10 +7,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
-//import { PetrolCreateComponent } from '../petrol-create/petrol-create.component';
 import { PetrolDetailCreateComponent } from './petrol-detail-create/petrol-detail-create.component';
-import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { PetrolDetailModel } from '../../shared/models/petrol.model';
+import { PetrolDetailService } from '../../shared/services/petrol-detail.service';
 
 @Component({
   selector: 'petrol-detail',
@@ -26,13 +25,15 @@ export class PetrolDetailComponent implements OnInit {
   @ViewChild(PetrolDetailCreateComponent) _petrolDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
 
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+  @Input() petrolCode: string;
+  @Input() typePetrol: string;
+  @Input() numOfPetrolDetail: string;
+
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
+  listPetrolDetail: PetrolDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -52,16 +53,16 @@ export class PetrolDetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  indCltDetId: string;
+  petrolDetId: string;
   isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private petrolDetailService: PetrolDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.petrolCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -74,11 +75,12 @@ export class PetrolDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.petrolDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listPetrolDetail = result.data;
+          this.listPetrolDetail = this.listPetrolDetail.filter(item => item.typeDetail.code === type
+                                                              && item.petrolsCode == this.petrolCode);
         } else {
           this.toast.error(result.message);
         }
@@ -93,17 +95,12 @@ export class PetrolDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typePetrol);
   }
 
-  // edit(id: string) {
-  //   this.industrialClustersDetailService.planningId = id
-  //   this.openCreate()
-  // }
-
   delete(id: string) {
-    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
+    this.title = "zoning-management-petrol-det-confirmdelete_title";
+    this.subTitle = "zoning-management-petrol-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -111,11 +108,11 @@ export class PetrolDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+      this.petrolDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+          this.toast.success(this.translate.instant('zoning-management-petrol-det-delete-success'));
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typePetrol);
         } else {
           this.toast.error(result.message);
         }
@@ -131,9 +128,9 @@ export class PetrolDetailComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    if (this.industrialClusterCode !== "") {
+    if (this.petrolCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typePetrol);
     } else {
       this.isCreatePage = true;
     }
@@ -160,21 +157,37 @@ export class PetrolDetailComponent implements OnInit {
   //#endregion
 
   //#region industrial cluster detail create
-  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+  openPetrolDetailCreate(petrolDetId: string, isEdit: number) {
     if (!this.isShowIndCltDetailCreate) {
-      this._petrolDetailCreateComponent.industrialClusterCode = this.industrialClusterCode;
-      this._petrolDetailCreateComponent.typeIndClt = this.typeIndClt;
+      if (petrolDetId == '' && isEdit == 1) {
+        let parent = this.numOfPetrolDetail
+        let child = this.listPetrolDetail.length
+        if (parent == null || parent == '') {
+          // DO NOTHING
+        }
+        else {
+          let numParent = Number(parent)
+          if (child < numParent) {
+            // DO NOTHING
+          }
+          else {
+            return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+          }
+        }
+      }
+      this._petrolDetailCreateComponent.petrolCode = this.petrolCode;
+      this._petrolDetailCreateComponent.typePetrol = this.typePetrol;
 
-      this.indCltDetId = indCltDelId;
-      this._petrolDetailCreateComponent.indCltDetId = this.indCltDetId;
+      this.petrolDetId = petrolDetId;
+      this._petrolDetailCreateComponent.petrolDetId = this.petrolDetId;
       this._petrolDetailCreateComponent.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
     else this._petrolDetailCreateComponent.close();
   }
 
-  closeIndustrialClusterDetailCreate() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+  closePetrolDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typePetrol);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion

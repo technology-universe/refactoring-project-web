@@ -392,12 +392,6 @@ export class MallDetailCreateComponent implements OnInit {
         }
     }
 
-    deleteNodeSelect() {
-        
-        this.hideTree = true;
-        this.listDetail = null
-    }
-
     openChoseLocation() {
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;

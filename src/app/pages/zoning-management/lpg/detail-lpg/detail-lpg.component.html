@@ -82,6 +82,7 @@
                                 <span *ngIf="!lpgDetail.whTotalCapacity"
                                     class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
+                                <span *ngIf="lpgDetail.whTotalCapacity">(m<sup>3</sup>)</span>
 
                             </div>
                         </div>
@@ -95,6 +96,7 @@
                                 <span *ngIf="lpgDetail.whLandArea">{{lpgDetail.whLandArea}}</span>
                                 <span *ngIf="!lpgDetail.whLandArea" class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
+                                <span *ngIf="lpgDetail.whLandArea">(m<sup>2</sup>)</span>
                             </div>
                         </div>
 
@@ -107,6 +109,7 @@
                                 <span *ngIf="lpgDetail.whCapital">{{lpgDetail.whCapital}}</span>
                                 <span *ngIf="!lpgDetail.whCapital" class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
+                                <span *ngIf="lpgDetail.whCapital">(Tỷ đồng)</span>
                             </div>
                         </div>
 

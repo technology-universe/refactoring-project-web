@@ -511,7 +511,7 @@ export const Constant = {
     CAREER_DELETE: 'Career/{id}',
     CAREER_GET_BY_ID: 'Career/{id}',
 
-    // ITP PARK DETAIL
+    // ITP market DETAIL
     ITP_MARKET_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_MARKET_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MARKET_DET_DETAIL: 'ITPMarketDetail/{id}',
@@ -519,13 +519,13 @@ export const Constant = {
     ITP_MARKET_DET_UPDATE: "ITPMarketDetail/{id}",
     ITP_MARKET_DET_DELETE: "ITPMarketDetail/{id}",
 
-    // ITP Market
+    // ITP Supermarket
     ITP_SUPERMARKET_LIST: "ITPSuperMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_SUPERMARKET_DETAIL: 'ITPSuperMarket/{id}',
     ITP_SUPERMARKET_CREATE: "ITPSuperMarket",
     ITP_SUPERMARKET_UPDATE: "ITPSuperMarket/{id}",
     ITP_SUPERMARKET_DELETE: "ITPSuperMarket/{id}",
-    // ITP PARK DETAIL
+    // ITP Supermarket DETAIL
     ITP_SUPERMARKET_DET_LIST: 'ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_SUPERMARKET_DET_SEARCH: "ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_SUPERMARKET_DET_DETAIL: 'ITPSuperMarketDetail/{id}',
@@ -546,19 +546,30 @@ export const Constant = {
     ITP_MALL_DET_UPDATE: "ITPMallDetail/{id}",
     ITP_MALL_DET_DELETE: "ITPMallDetail/{id}",
 
-    // ITP Market
+    // ITP LPG
     ITP_BUSINESS_LPG_LIST: "ITPBusinessLPG?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_BUSINESS_LPG_DETAIL: 'ITPBusinessLPG/{id}',
     ITP_BUSINESS_LPG_CREATE: "ITPBusinessLPG",
     ITP_BUSINESS_LPG_UPDATE: "ITPBusinessLPG/{id}",
     ITP_BUSINESS_LPG_DELETE: "ITPBusinessLPG/{id}",
-    // ITP PARK DETAIL
+    // ITP LPG DETAIL
     ITP_BUSINESS_LPG_DET_LIST: 'ITPBusinessLPGDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     ITP_BUSINESS_LPG_DET_DETAIL: 'ITPBusinessLPGDetail/{id}',
     ITP_BUSINESS_LPG_DET_CREATE: "ITPBusinessLPGDetail",
     ITP_BUSINESS_LPG_DET_UPDATE: "ITPBusinessLPGDetail/{id}",
     ITP_BUSINESS_LPG_DET_DELETE: "ITPBusinessLPGDetail/{id}",
     
-
+    // ITP Petrol
+    ITP_PETROL_LIST: "ITPPetrol?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_PETROL_DETAIL: 'ITPPetrol/{id}',
+    ITP_PETROL_CREATE: "ITPPetrol",
+    ITP_PETROL_UPDATE: "ITPPetrol/{id}",
+    ITP_PETROL_DELETE: "ITPPetrol/{id}",
+    // ITP Petrol Detail
+    ITP_PETROL_DET_LIST: 'ITPPetrolDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_PETROL_DET_DETAIL: 'ITPPetrolDetail/{id}',
+    ITP_PETROL_DET_CREATE: "ITPPetrolDetail",
+    ITP_PETROL_DET_UPDATE: "ITPPetrolDetail/{id}",
+    ITP_PETROL_DET_DELETE: "ITPPetrolDetail/{id}",
     
 }
