@@ -79,6 +79,7 @@ export class PopupDataComponent implements OnInit {
   _isShowDetailInfor: boolean = true;
   _isShowZoningInfor: boolean = true;
   _isMinimizePopup: boolean = false;
+  layerFields: LayerFieldsModel[] = [];
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -134,11 +135,13 @@ export class PopupDataComponent implements OnInit {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let layerFields = result.data as LayerFieldsModel[];
+          this.layerFields = result.data as LayerFieldsModel[];
+          // check allow share
+          this.layerFields = result.data.filter(item => item.allowShare === 1);
           if (getFieldZoning) {
-            this.checkNotSharingZoningFields(layerFields);
+            this.checkNotSharingZoningFields(this.layerFields);
           } else {
-            this.checkNotSharingFields(layerFields);
+            this.checkNotSharingFields(this.layerFields);
           }
         } else {
           this.toast.error(result.message);
@@ -194,6 +197,7 @@ export class PopupDataComponent implements OnInit {
   checkNotSharingZoningFields(layerFields: LayerFieldsModel[]) {
     //format data to accept null layerfields
     for (const [key, value] of Object.entries(this._zoningInfoData)) {
+
       this._zoningInfoData[key] = {
         value: value,
         name: key
@@ -207,6 +211,9 @@ export class PopupDataComponent implements OnInit {
           }
         }
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._zoningInfoData[key];
+        if (!this.checkNotShowingField(field.code)) {
+          delete this._zoningInfoData[field.code.toLowerCase()];
+        } 
       }
     }
   }
@@ -285,7 +292,7 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkNotShowingField(field: string) {
-    if (this._notShowingFields.includes(field)) return false;
+    if (this._notShowingFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
@@ -414,7 +421,7 @@ export class PopupDataComponent implements OnInit {
           let res: any;
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
-          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+          this.getLayerFields('ITPMarket', this._layerSubCode, 1);
         } else {
           this.toast.error(result.message);
         }
@@ -434,7 +441,7 @@ export class PopupDataComponent implements OnInit {
           let res: any;
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
-          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+          this.getLayerFields('ITPSuperMarket', this._layerSubCode, 1);
         } else {
           this.toast.error(result.message);
         }
@@ -454,7 +461,7 @@ export class PopupDataComponent implements OnInit {
           let res: any;
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
-          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+          this.getLayerFields('ITPMall', this._layerSubCode, 1);
         } else {
           this.toast.error(result.message);
         }
@@ -474,7 +481,7 @@ export class PopupDataComponent implements OnInit {
           let res: any;
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
-          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+          this.getLayerFields('ITPLpg', this._layerSubCode, 1);
         } else {
           this.toast.error(result.message);
         }
@@ -494,7 +501,7 @@ export class PopupDataComponent implements OnInit {
           let res: any;
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
-          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+          this.getLayerFields('ITPPetrol', this._layerSubCode, 1);
         } else {
           this.toast.error(result.message);
         }
