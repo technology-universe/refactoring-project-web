@@ -306,11 +306,11 @@ export class LpgDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.getDistrict()
-        this.getWard(this.lpgDetailService.districtCode);
-        this.getLpgDetailType()
+        await this.getLpgDetailType()
+        await this.getDistrict()
+        await this.getWard(this.lpgDetailService.districtCode);
 
         let result = this.lpgDetailService.detailFormGroup.value
         this.actionFormGroup.setValue({
@@ -346,9 +346,9 @@ export class LpgDetailCreateComponent implements OnInit {
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.lpgDetailService.getDistrict().subscribe(rs => {
+            await this.lpgDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -364,19 +364,13 @@ export class LpgDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
-                this.lpgDetailService.getWard(districtCode).subscribe(rs => {
+                await this.lpgDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            this.actionFormGroup.patchValue({
-                                "wardCode": this.lpgDetailService.wardCode
-                            });
-                        }
-                        console.log({ getWardcode: this.wardCode.value });
                     } else {
                         this.toast.error(result.message);
                     }
@@ -390,9 +384,9 @@ export class LpgDetailCreateComponent implements OnInit {
     }
 
     // LẤY LOAI PHÂN BỔ
-    getLpgDetailType() {
+    async getLpgDetailType() {
         try {
-            this.lpgDetailService.getLpgDetailType().subscribe(rs => {
+            await this.lpgDetailService.getLpgDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
