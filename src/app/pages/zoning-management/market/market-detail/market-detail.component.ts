@@ -24,7 +24,6 @@ export class MarketDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(MarketCreateComponent) _marketCreate;
   @ViewChild(MarketDetailCreateComponent) _marketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(MarketDetailDetailComponent) _detailComponent
@@ -190,6 +189,8 @@ export class MarketDetailComponent implements OnInit {
   }
 
   closeMarketDetailCreate() {
+    this.typeMarket = this._marketDetailCreate.typeMarket
+    this.marketCode = this._marketDetailCreate.marketCode
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
     this.isShowIndCltDetailCreate = false;
   }

@@ -116,7 +116,7 @@ export class MallDetailDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._mallDetailCreateComponent.mallDetId = this.mallDetail.id
+    this._mallDetailCreateComponent.mallId = this.mallDetail.id
     this._mallDetailCreateComponent.unHide();
   }
 

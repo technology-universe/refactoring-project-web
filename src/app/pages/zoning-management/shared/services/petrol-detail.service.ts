@@ -46,7 +46,9 @@ export class PetrolDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
-
+    detailFormGroup: any
+    detailId: string
+    typePetrol: string
     apiUrl = environment.MAIN_API_URL;
     token: string;
     

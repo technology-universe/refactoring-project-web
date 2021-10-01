@@ -158,7 +158,7 @@ export class LpgComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._lpgCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 

@@ -3,6 +3,9 @@
                     [petrolCode]="petrolCode" [typePetrol]="typePetrol"
                     (onClose)="closePetrolDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </petrol-detail-create>
+
+    <app-petrol-detail-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()"></app-petrol-detail-detail>
+
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -57,9 +60,10 @@
                                         <td class="text-center">{{item.address}}</td>
                                         <td class="text-center">{{item.area}}</td>
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action" title="{{'global_view-detail' | translate}}">
-                                                <span class="mdi mdi-eye text-primary"></span>
-                                            </button> -->
+                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}">
+                                                <span class="mdi mdi-eye text-primary"
+                                                (click)="openDetailComponent(item.id)"></span>
+                                            </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="openPetrolDetailCreate(item.id, 2)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>

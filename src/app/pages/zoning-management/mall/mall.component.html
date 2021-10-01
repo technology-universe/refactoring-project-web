@@ -1,7 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <mall-create [mallId]="mallId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></mall-create>
-    <app-detail-mall (onClose)="closeDetailComponent()"></app-detail-mall>
+    <app-detail-mall (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()"></app-detail-mall>
 
     <div class="card-header">
         <div class="row">

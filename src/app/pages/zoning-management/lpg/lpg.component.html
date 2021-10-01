@@ -1,7 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <lpg-create [lpgId]="lpgId" [passStageCode]="passStageCode"
                         [modeView]="modeView" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></lpg-create>
-    <detail-lpg (onClose)="closeDetailComponent()"></detail-lpg>
+    <detail-lpg (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()"></detail-lpg>
 
     <div class="card-header">
         <div class="row">

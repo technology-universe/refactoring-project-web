@@ -261,6 +261,7 @@ export class PetrolDetailCreateComponent implements OnInit {
     }
 
     open() {
+        this.petrolDetailService.detailId = this.petrolDetId
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -301,15 +302,39 @@ export class PetrolDetailCreateComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this.petrolDetailService.onSelectDistricWardSubjectEvent.subscribe(data => {
-            this.mapService.districtWard.district
-            this.actionFormGroup.patchValue({
-                "districtCode": this.mapService.districtWard.district.code
-            });
-            this.getWard(this.mapService.districtWard.district.code, this.mapService.districtWard.ward.code);
-            this.petrolDetailService.onSelectDistrictWardSubject.observers.length = 0;
-            //this.petrolDetailService.onSelectDistrictWardSubject.complete();
+        this.getDistrict()
+        this.getWard(this.petrolDetailService.districtCode);
+
+        let result = this.petrolDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.petrolDetailService.districtCode,
+            wardCode: this.petrolDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            storageCapacity: result.storageCapacity,
+            kind: result.kind,
+            usingLandPurpose: result.usingLandPurpose,
+            managementRoles: result.managementRoles,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            petrolPlanningCode: result.petrolPlanningCode,
+            petrolDetailType: result.petrolDetailType,
         });
+
+        if (this.petrolDetailService.detailId != "") {
+            this.isCreatePage = false;
+            this.typePetrol = this.petrolDetailService.typePetrol
+            this.petrolCode = result.petrolPlanningCode
+            this.petrolDetId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typePetrol = this.petrolDetailService.typePetrol
+        }
     }
     //#endregion
 
@@ -379,7 +404,8 @@ export class PetrolDetailCreateComponent implements OnInit {
 
     openChoseLocation() {
         this.isHidden = true;
-        this.mapService.districtWard = this.districtWardModel;
+        this.petrolDetailService.typePetrol = this.typePetrol
+        this.petrolDetailService.detailFormGroup = this.actionFormGroup;
         this.choseLocationIndCltDetCre.emit({});
     }
 

@@ -268,6 +268,7 @@ export class LpgDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.lpgDetailService.detailId = this.lpgDetId
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -307,11 +308,40 @@ export class LpgDetailCreateComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this.lpgDetailService.districtCode;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.lpgDetailService.districtCode
+        this.getDistrict()
+        this.getWard(this.lpgDetailService.districtCode);
+        this.getLpgDetailType()
+
+        let result = this.lpgDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.lpgDetailService.districtCode,
+            wardCode: this.lpgDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            type: result.type,
+            capacity: result.capacity,
+            note: result.note,
+            managementRoles: result.managementRoles,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            planningCode: result.planningCode,
+            lpgType: result.lpgType,
         });
-        this.getWard(this.lpgDetailService.districtCode, this.lpgDetailService.wardCode);
+
+        if (this.lpgDetailService.detailId != "") {
+
+            this.isCreatePage = false;
+            this.typeLpg = this.lpgDetailService.typeLpg
+            this.lpgCode = result.planningCode
+            this.lpgDetId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typeLpg = this.lpgDetailService.typeLpg
+        }
     }
     //#endregion
 
@@ -411,6 +441,9 @@ export class LpgDetailCreateComponent implements OnInit {
     }
 
     openChoseLocation() {
+        this.lpgDetailService.detailFormGroup = this.actionFormGroup;
+        this.lpgDetailService.typeLpg = this.typeLpg;
+
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
     }

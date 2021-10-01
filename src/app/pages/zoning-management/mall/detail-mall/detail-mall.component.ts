@@ -147,6 +147,6 @@ export class DetailMallComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._createMall.unHide()
+    this._mallDetailComponent.unHide()
   }
 }

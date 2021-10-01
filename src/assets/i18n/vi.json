@@ -1814,7 +1814,7 @@
     "zoning-management-petrol-det-confirmdelete_title": "Chắc chắn xóa thông tin phân bố xăng dầu?",
     "zoning-management-petrol-det-confirmdelete_subtitle": "Sau khi xóa thành công, thông tin phân bố xăng dầu sẽ xóa vĩnh viễn và không thể khôi phục.",
     "zoning-management-petrol-det-delete-success": "Xóa thông tin phân bố xăng dầu thành công",
-
+    "zoning-management-petrol-detail": "Thông tin chi tiết quy hoạch xăng dầu",
     "zoning-management-petrol-det-store": "Phân bố cửa hàng mới",
     "zoning-management-petrol-det-storage": "Phân bố kho mới",
     "zoning-management-petrol-det-store-create": "Tạo mới phân bố cửa hàng mới",
@@ -1839,6 +1839,9 @@
     "zoning-management-petrol-det-updated-at": "Thời gian cập nhật",
     "zoning-management-petrol-det-kind": "Loại cửa hàng",
     "zoning-management-petrol-det-kind-select": "--- Chọn loại cửa hàng ---",
+    "zoning-management-petrol-det-detail-store": "Thông tin chi tiết phân bố cửa hàng mới",
+    "zoning-management-petrol-det-detail-storage": "Thông tin chi tiết phân bố kho mới",
+
     
     "zoning-management-target": "Tiêu chí",
     "zoning-management-target-code": "Mã tiêu chí",

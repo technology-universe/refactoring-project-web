@@ -55,6 +55,9 @@ export class MarketDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
+    detailId: string
+    detailFormGroup: any
+    typeMarket: string
     apiUrl = environment.MAIN_API_URL;
     token: string;
     formGroup: any;

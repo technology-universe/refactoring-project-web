@@ -22,7 +22,6 @@ export class IndustrialParkDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate;
   @ViewChild(IndustrialParkDetailCreateComponent) _industrialParkDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(DetailParkDetailComponent) _detailComponent

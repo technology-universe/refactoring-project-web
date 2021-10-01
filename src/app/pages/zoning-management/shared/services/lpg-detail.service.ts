@@ -43,6 +43,9 @@ export class LpgDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
+    detailFormGroup: any;
+    typeLpg: string;
+    detailId: string;
     apiUrl = environment.MAIN_API_URL;
     token: string
 

@@ -1,6 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <petrol-create [petrolId]="petrolId" [passStageCode]="passStageCode"
                         [modeView]="modeView" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></petrol-create>
+    <app-detail-petrol (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()"></app-detail-petrol>
 
     <div class="card-header">
         <div class="row">
@@ -65,11 +66,11 @@
                                         <td class="text-center">{{item.numOfNewStorage}}</td>
                                         <td class="text-center">{{item.totalNewStorageCap}}</td>
                                         <td class="text-center">
-                                            <!-- <button class="btn btn-action"
+                                            <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
-                                                    (click)="openCreateComponent('view', item.id)">
+                                                    (click)="openDetailComponent(item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
-                                            </button> -->
+                                            </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="openCreateComponent('edit', item.id)"><span
                                                     class="mdi mdi-pencil text-primary"></span></button>

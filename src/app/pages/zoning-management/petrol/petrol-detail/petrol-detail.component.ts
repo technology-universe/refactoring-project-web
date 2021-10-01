@@ -10,6 +10,7 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { PetrolDetailCreateComponent } from './petrol-detail-create/petrol-detail-create.component';
 import { PetrolDetailModel } from '../../shared/models/petrol.model';
 import { PetrolDetailService } from '../../shared/services/petrol-detail.service';
+import { PetrolDetailDetailComponent } from './petrol-detail-detail/petrol-detail-detail.component';
 
 @Component({
   selector: 'petrol-detail',
@@ -24,6 +25,7 @@ export class PetrolDetailComponent implements OnInit {
   // @ViewChild(PetrolCreateComponent) _petrolCreateComponent;
   @ViewChild(PetrolDetailCreateComponent) _petrolDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(PetrolDetailDetailComponent) _detailComponent
 
   @Input() petrolCode: string;
   @Input() typePetrol: string;
@@ -187,9 +189,22 @@ export class PetrolDetailComponent implements OnInit {
   }
 
   closePetrolDetailCreate() {
+    this.typePetrol = this._petrolDetailCreateComponent.typePetrol
+    this.petrolCode = this._petrolDetailCreateComponent.petrolCode
+
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typePetrol);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.petrolDetailId = id
+    this._detailComponent.petrolCode = this.petrolCode
+    this._detailComponent.typePetrol = this.typePetrol;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typePetrol);
+  }
 }

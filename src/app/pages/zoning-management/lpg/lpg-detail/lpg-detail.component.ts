@@ -23,7 +23,6 @@ export class LpgDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(LpgCreateComponent) _lpgCreate;
   @ViewChild(LpgDetailCreateComponent) _lpgDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LpgDetailDetailComponent) _detailComponent
@@ -194,6 +193,9 @@ export class LpgDetailComponent implements OnInit {
   }
 
   closeLPGDetailCreate() {
+    this.typeLpg = this._lpgDetailCreate.typeLpg
+    this.lpgCode = this._lpgDetailCreate.lpgCode
+
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
     this.isShowLpgDetailCreate = false;
   }

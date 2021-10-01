@@ -359,36 +359,37 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     unHide() {
-        console.log('1')
         this.isHidden = false;
         this.getDistrict()
         // Ngành nghề
         this.getCareers()
         this.getWard(this.industrialClustersDetailService.districtCode);
 
+        let result = this.industrialClustersDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.industrialClustersDetailService.districtCode,
+            wardCode: this.industrialClustersDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            totalInvestment: result.totalInvestment,
+            siteCpstCost: result.siteCpstCost,
+            infIvmCost: result.infIvmCost,
+            managementModel: result.managementModel,
+            curLandUseStt: result.curLandUseStt,
+            investmentFunds: result.investmentFunds,
+            economicSectors: result.economicSectors.length != 0 ? result.economicSectors : null,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            industrialClustersCode: result.industrialClustersCode,
+            industrialClustersDetailType: result.industrialClustersDetailType
+        });
+
         if (this.industrialClustersDetailService.detailId != "") {
-            let result = this.industrialClustersDetailService.detailFormGroup.value
-            this.actionFormGroup.setValue({
-                id: result.id,
-                code: result.code,
-                name: result.name,
-                districtCode: this.industrialClustersDetailService.districtCode,
-                wardCode: this.industrialClustersDetailService.wardCode,
-                address: result.address,
-                area: result.area,
-                totalInvestment: result.totalInvestment,
-                siteCpstCost: result.siteCpstCost,
-                infIvmCost: result.infIvmCost,
-                managementModel: result.managementModel,
-                curLandUseStt: result.curLandUseStt,
-                investmentFunds: result.investmentFunds,
-                economicSectors: result.economicSectors.length != 0 ? result.economicSectors : null,
-                note: result.note,
-                createdAt: result.createdAt,
-                updatedAt: result.updatedAt,
-                industrialClustersCode: result.industrialClustersCode,
-                industrialClustersDetailType: result.industrialClustersDetailType
-            });
+
             this.isCreatePage = false;
             this.typeIndClt = this.industrialClustersDetailService.typeIndClt
             this.industrialClusterCode = result.industrialClustersCode
@@ -396,10 +397,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
         else {
             this.isCreatePage = true
-            this.actionFormGroup.patchValue({
-                "districtCode": this.industrialClustersDetailService.districtCode,
-                "wardCode": this.industrialClustersDetailService.wardCode
-            });
+            this.typeIndClt = this.industrialClustersDetailService.typeIndClt
         }
     }
     //#endregion
@@ -439,23 +437,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-
-    getAllWard() {
-        try {
-            this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listWardCodes = result.data;
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
         }
     }
 

@@ -157,7 +157,7 @@ export class DetailClusterComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._createClusters.unHide()
+        this._industrialClusterDetailComponent.unHide()
     }
 
 }

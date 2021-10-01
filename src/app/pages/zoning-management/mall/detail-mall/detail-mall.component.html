@@ -1,6 +1,6 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <mall-create [mallId]="mallId" (onClose)="closeCreateComponent()"
-        (choseLocationIndCltCre)="choseLocation()"></mall-create>
+    <mall-create [mallId]="mallId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()">
+    </mall-create>
     <mall-detail (onClose)="closeMallDetail()" (choseLocationIndCltDet)="choseLocation()">
     </mall-detail>
 
@@ -15,224 +15,206 @@
             </h4>
         </div>
     </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="pr-5 pl-5">
-                    <div class="row">
-                        <div class="col-lg-6 col-md-12">
-                            <!-- Mã dự án -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-code' | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span class="font-weight-bold">{{mallDetail.code}}</span>
-                                </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="pr-5 pl-5">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Mã dự án -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-code' | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span class="font-weight-bold">{{mallDetail.code}}</span>
                             </div>
-                            <!-- Giai đoạn -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-stage-code' | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.stageCode">{{mallDetail.stage.name}}</span>
-                                    <span *ngIf="!mallDetail.stageCode"
-                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Giai đoạn -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-stage-code' | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.stageCode">{{mallDetail.stage.name}}</span>
+                                <span *ngIf="!mallDetail.stageCode" class="not-found-content"><i>{{'global_no-infor' |
+                                        translate}}</i></span>
                             </div>
-                            <!-- Đính kèm -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-attached-file' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.attachedFile">{{mallDetail.attachedFile}}</span>
-                                    <span *ngIf="!mallDetail.attachedFile"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                                <div class="col-lg-2 col-md-2">
-                                    <button class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
-                                        (click)="downloadFile()">
-                                        <i class="mdi mdi-download"></i></button>
-                                </div>
+                        </div>
+                        <!-- Đính kèm -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-attached-file' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.attachedFile">{{mallDetail.attachedFile}}</span>
+                                <span *ngIf="!mallDetail.attachedFile" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
                             </div>
-                            <!-- Số chợ mới -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-num-established' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="mallDetail.numOfEtlMalls">{{mallDetail.numOfEtlMalls}}</span>
-                                    <span *ngIf="!mallDetail.numOfEtlMalls"
-                                        class="not-found-content"><i>{{'global_no-infor' |
-                                            translate}}</i></span>
-                                </div>
-                                <div class="col-lg-2 col-md-2">
-                                    <button class="btn btn-success ml-2"
-                                        title="{{'zoning-management-detail-button' | translate}}"
-                                        (click)="openMallDetail('TTTM_MOI')">
-                                        <i class="mdi mdi-dots-horizontal"></i></button>
-                                </div>
+                            <div class="col-lg-2 col-md-2">
+                                <button class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                    (click)="downloadFile()">
+                                    <i class="mdi mdi-download"></i></button>
                             </div>
-
-                            <!-- Số chợ giải tỏa -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-num-dissolution' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="mallDetail.numOfDslMalls">{{mallDetail.numOfDslMalls}}</span>
-                                    <span *ngIf="!mallDetail.numOfDslMalls"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-
-                                </div>
-                                <div class="col-lg-2 col-md-2">
-                                    <button class="btn btn-success ml-2"
-                                        title="{{'zoning-management-detail-button' | translate}}"
-                                        (click)="openMallDetail('TTTM_GIAITOA')"><i
-                                            class="mdi mdi-dots-horizontal"></i></button>
-                                </div>
+                        </div>
+                        <!-- Số chợ mới -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-num-established' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.numOfEtlMalls">{{mallDetail.numOfEtlMalls}}</span>
+                                <span *ngIf="!mallDetail.numOfEtlMalls" class="not-found-content"><i>{{'global_no-infor'
+                                        |
+                                        translate}}</i></span>
                             </div>
-
-                            <!-- Số chợ mở rộng -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-num-upgraded'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="mallDetail.numOfUpgMalls">{{mallDetail.numOfUpgMalls}}</span>
-                                    <span *ngIf="!mallDetail.numOfUpgMalls"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                                <div class="col-lg-2 col-md-2">
-                                    <button class="btn btn-success ml-2"
-                                        title="{{'zoning-management-detail-button' | translate}}"
-                                        (click)="openMallDetail('TTTM_NANGCAP')"><i
-                                            class="mdi mdi-dots-horizontal"></i></button>
-                                </div>
-                            </div>
-
-                            <!-- Số chợ đưa ra khỏi quy hoạch -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-num-cancel'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.numOfMallsCanPln">{{mallDetail.numOfMallsCanPln}}</span>
-                                    <span *ngIf="!mallDetail.numOfMallsCanPln"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                                <div class="col-lg-2 col-md-2">
-                                    <button class="btn btn-success ml-2"
-                                        title="{{'zoning-management-detail-button' | translate}}"
-                                        (click)="openMallDetail('TTTM_DUAKHOIQH')"><i
-                                            class="mdi mdi-dots-horizontal"></i></button>
-                                </div>
+                            <div class="col-lg-2 col-md-2">
+                                <button class="btn btn-success ml-2"
+                                    title="{{'zoning-management-detail-button' | translate}}"
+                                    (click)="openMallDetail('TTTM_MOI')">
+                                    <i class="mdi mdi-dots-horizontal"></i></button>
                             </div>
                         </div>
 
-                        <div class="col-lg-6 col-12">
-                            <!-- Tổng chợ dự kiến -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-total-planning'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.totalMallsPln">{{mallDetail.totalMallsPln}}</span>
-                                    <span *ngIf="!mallDetail.totalMallsPln"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
+                        <!-- Số chợ giải tỏa -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-num-dissolution' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.numOfDslMalls">{{mallDetail.numOfDslMalls}}</span>
+                                <span *ngIf="!mallDetail.numOfDslMalls" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
 
-                            <!-- Diện tích dự kiến -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-required-area'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="mallDetail.requiredArea">{{mallDetail.requiredArea}}</span>
-                                    <span *ngIf="!mallDetail.requiredArea"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                    <span *ngIf="mallDetail.requiredArea">(ha)</span>
-                                </div>
                             </div>
-
-                            <!-- Vốn khái toán -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-cost-planning'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="mallDetail.costPlanning">{{mallDetail.costPlanning}}</span>
-                                    <span *ngIf="!mallDetail.costPlanning"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                    <span *ngIf="mallDetail.costPlanning">(Tỷ đồng)</span>
-                                </div>
+                            <div class="col-lg-2 col-md-2">
+                                <button class="btn btn-success ml-2"
+                                    title="{{'zoning-management-detail-button' | translate}}"
+                                    (click)="openMallDetail('TTTM_GIAITOA')"><i
+                                        class="mdi mdi-dots-horizontal"></i></button>
                             </div>
+                        </div>
 
-                            <!-- Created At -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-created-at'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.createdAt">{{mallDetail.createdAt}}</span>
-                                    <span *ngIf="!mallDetail.createdAt"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
+                        <!-- Số chợ mở rộng -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-num-upgraded'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.numOfUpgMalls">{{mallDetail.numOfUpgMalls}}</span>
+                                <span *ngIf="!mallDetail.numOfUpgMalls" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
                             </div>
-
-                            <!-- Updated at -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-updated-at'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.updatedAt">{{mallDetail.updatedAt}}</span>
-                                    <span *ngIf="!mallDetail.updatedAt"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
+                            <div class="col-lg-2 col-md-2">
+                                <button class="btn btn-success ml-2"
+                                    title="{{'zoning-management-detail-button' | translate}}"
+                                    (click)="openMallDetail('TTTM_NANGCAP')"><i
+                                        class="mdi mdi-dots-horizontal"></i></button>
                             </div>
+                        </div>
 
-                            <!-- Quy hoạch được áp dụng -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-mall-active'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="mallDetail.isActive == '0'"><input type="checkbox"
-                                            disabled></span>
-                                    <span *ngIf="mallDetail.isActive == '1'"><input type="checkbox" checked
-                                            disabled></span>
-                                </div>
+                        <!-- Số chợ đưa ra khỏi quy hoạch -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-num-cancel'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.numOfMallsCanPln">{{mallDetail.numOfMallsCanPln}}</span>
+                                <span *ngIf="!mallDetail.numOfMallsCanPln"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
                             </div>
-
+                            <div class="col-lg-2 col-md-2">
+                                <button class="btn btn-success ml-2"
+                                    title="{{'zoning-management-detail-button' | translate}}"
+                                    (click)="openMallDetail('TTTM_DUAKHOIQH')"><i
+                                        class="mdi mdi-dots-horizontal"></i></button>
+                            </div>
                         </div>
                     </div>
-                    <div class="row mt-1">
-                        <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
-                        <div class="col-lg-5 col-md-4" ngbDropdown display="static">
-                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
-                                {{'global_edit' | translate}}</button>
-                            <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span
-                                    class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+
+                    <div class="col-lg-6 col-12">
+                        <!-- Tổng chợ dự kiến -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-total-planning'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.totalMallsPln">{{mallDetail.totalMallsPln}}</span>
+                                <span *ngIf="!mallDetail.totalMallsPln" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
                         </div>
+
+                        <!-- Diện tích dự kiến -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-required-area'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.requiredArea">{{mallDetail.requiredArea}}</span>
+                                <span *ngIf="!mallDetail.requiredArea" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                                <span *ngIf="mallDetail.requiredArea">(ha)</span>
+                            </div>
+                        </div>
+
+                        <!-- Vốn khái toán -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-cost-planning'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.costPlanning">{{mallDetail.costPlanning}}</span>
+                                <span *ngIf="!mallDetail.costPlanning" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                                <span *ngIf="mallDetail.costPlanning">(Tỷ đồng)</span>
+                            </div>
+                        </div>
+
+                        <!-- Created At -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-created-at'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.createdAt">{{mallDetail.createdAt}}</span>
+                                <span *ngIf="!mallDetail.createdAt" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Updated at -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-updated-at'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.updatedAt">{{mallDetail.updatedAt}}</span>
+                                <span *ngIf="!mallDetail.updatedAt" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Quy hoạch được áp dụng -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-mall-active'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="mallDetail.isActive == '0'"><input type="checkbox" disabled></span>
+                                <span *ngIf="mallDetail.isActive == '1'"><input type="checkbox" checked disabled></span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
-
+                <div class="row mt-1">
+                    <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
+                    <div class="col-lg-5 col-md-4" ngbDropdown display="static">
+                        <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                            {{'global_edit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span>
+                            {{'global_delete' | translate}}</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

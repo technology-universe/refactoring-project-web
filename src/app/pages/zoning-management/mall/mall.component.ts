@@ -157,7 +157,7 @@ export class MallComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._mallCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 

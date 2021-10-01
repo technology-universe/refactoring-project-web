@@ -11,6 +11,7 @@ import { PetrolCreateComponent } from './petrol-create/petrol-create.component';
 import { StageModel } from '../shared/models/stage.model';
 import { PetrolModel } from '../shared/models/petrol.model';
 import { PetrolService } from '../shared/services/petrol.service';
+import { DetailPetrolComponent } from './detail-petrol/detail-petrol.component';
 
 @Component({
   selector: 'petrol',
@@ -23,7 +24,7 @@ export class PetrolComponent implements OnInit {
     **Component hiển thị thông tin quy hoạch**
     ********************************/
     @ViewChild(PetrolCreateComponent) _petrolCreate;
-    // @ViewChild(PetrolDetailComponent) _petrolDetail;
+    @ViewChild(DetailPetrolComponent) _detailComponent;
     @ViewChild(ConfirmModalComponent) deleteModal;
 
     @Input() stageCodeValue: string;
@@ -150,7 +151,7 @@ export class PetrolComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._petrolCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 
@@ -204,5 +205,20 @@ export class PetrolComponent implements OnInit {
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
-    //#endregion
+
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.petrolId = id
+            this._detailComponent.open() 
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
+
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
 }

@@ -147,7 +147,7 @@ export class DetailSupermarketComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._createSupermarket.unHide()
+    this._supermarketDetailComponent.unHide()
   }
 
 

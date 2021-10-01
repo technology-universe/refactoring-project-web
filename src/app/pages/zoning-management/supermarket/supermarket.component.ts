@@ -147,14 +147,14 @@ export class SupermarketComponent implements OnInit {
 
     choseLocation() {
         this.choseLocationMain.emit({
-            widget: "market"
+            widget: "supermarket"
         });
         this.isHidden = true;
     }
 
     unHide() {
         this.isHidden = false;
-        this._supermarketCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 

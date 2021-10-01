@@ -26,7 +26,6 @@ export class SupermarketDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(SupermarketCreateComponent) _supermarketCreate;
   @ViewChild(SupermarketDetailCreateComponent) _supermarketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(SupermarketDetailDetailComponent) _detailComponent
@@ -192,6 +191,9 @@ export class SupermarketDetailComponent implements OnInit {
   }
 
   closeSupermarketDetailCreate() {
+    this.typeSupermarket = this._supermarketDetailCreate.typeSupermarket
+    this.supermarketCode = this._supermarketDetailCreate.supermarketCode
+
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeSupermarket);
     this.isShowIndCltDetailCreate = false;
   }

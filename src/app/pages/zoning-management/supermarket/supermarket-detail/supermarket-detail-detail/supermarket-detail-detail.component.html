@@ -1,6 +1,6 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <supermarket-detail-create  [typeSupermarket]="typeSupermarket"
-                    (onClose)="closeSupermarketDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+    <supermarket-detail-create [typeSupermarket]="typeSupermarket" (onClose)="closeSupermarketDetailCreate()"
+        (choseLocationIndCltDetCre)="choseLocation()">
     </supermarket-detail-create>
 
     <div class="card-header">
@@ -10,230 +10,224 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="typeSupermarket == 'SIEUTHI_MOI'">{{'zoning-management-supermarket-detail-new' | translate}}</span>
-                <span *ngIf="typeSupermarket == 'SIEUTHI_GIAITOA'">{{'zoning-management-supermarket-detail-dis' | translate}}</span>
-                <span *ngIf="typeSupermarket == 'SIEUTHI_NANGCAP'">{{'zoning-management-supermarket-detail-upg' | translate}}</span>
-                <span *ngIf="typeSupermarket == 'SIEUTHI_DUAKHOIQH'">{{'zoning-management-supermarket-detail-can' | translate}}</span>
+                <span *ngIf="typeSupermarket == 'SIEUTHI_MOI'">{{'zoning-management-supermarket-detail-new' |
+                    translate}}</span>
+                <span *ngIf="typeSupermarket == 'SIEUTHI_GIAITOA'">{{'zoning-management-supermarket-detail-dis' |
+                    translate}}</span>
+                <span *ngIf="typeSupermarket == 'SIEUTHI_NANGCAP'">{{'zoning-management-supermarket-detail-upg' |
+                    translate}}</span>
+                <span *ngIf="typeSupermarket == 'SIEUTHI_DUAKHOIQH'">{{'zoning-management-supermarket-detail-can' |
+                    translate}}</span>
             </h4>
         </div>
     </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="pr-5 pl-5">
-                    <div class="row">
-                        <div class="col-lg-6 col-md-12">
-                            <!-- Mã chợ -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-code' | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span class="font-weight-bold">{{supermarketDetail.code}}</span>
-                                </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="pr-5 pl-5">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Mã chợ -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-code' | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span class="font-weight-bold">{{supermarketDetail.code}}</span>
                             </div>
-                            <!-- Tên chợ -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-name' | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.name">{{supermarketDetail.name}}</span>
-                                    <span *ngIf="!supermarketDetail.name"
-                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Tên chợ -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-name' | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.name">{{supermarketDetail.name}}</span>
+                                <span *ngIf="!supermarketDetail.name" class="not-found-content"><i>{{'global_no-infor' |
+                                        translate}}</i></span>
                             </div>
-                            <!-- Huyện/thị xã/thành phố -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-district' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail['district']">{{supermarketDetail['district']['name']}}</span>
-                                    <span *ngIf="!supermarketDetail['district']"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Huyện/thị xã/thành phố -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-district' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span
+                                    *ngIf="supermarketDetail['district']">{{supermarketDetail['district']['name']}}</span>
+                                <span *ngIf="!supermarketDetail['district']"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
                             </div>
-                            <!-- Phường/ xã/thị trấn -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-ward' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="supermarketDetail['ward']">{{supermarketDetail['ward']['name']}}</span>
-                                    <span *ngIf="!supermarketDetail['ward']"
-                                        class="not-found-content"><i>{{'global_no-infor' |
-                                            translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Phường/ xã/thị trấn -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-ward' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail['ward']">{{supermarketDetail['ward']['name']}}</span>
+                                <span *ngIf="!supermarketDetail['ward']"
+                                    class="not-found-content"><i>{{'global_no-infor' |
+                                        translate}}</i></span>
                             </div>
-
-                            <!-- địa điểm -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-address' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="supermarketDetail.address">{{supermarketDetail.address}}</span>
-                                    <span *ngIf="!supermarketDetail.address"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-
-                                </div>
-                            </div>
-
-                            <!-- điện tích -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-area'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="supermarketDetail.area">{{supermarketDetail.area}}</span>
-                                    <span *ngIf="!supermarketDetail.area"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                    <span *ngIf="supermarketDetail.area">(m<sup>2</sup>)</span>
-                                </div>
-                            </div>
-
-                            <!-- hạng chợ -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-kind'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.kind">{{supermarketDetail.kind.name}}</span>
-                                    <span *ngIf="!supermarketDetail.kind"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- Loại chợ -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-type'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.type">{{supermarketDetail.type.name}}</span>
-                                    <span *ngIf="!supermarketDetail.type"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
                         </div>
 
-                        <div class="col-lg-6 col-12">
-                            <!-- Hình thức quy hoạch -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-management-role'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="supermarketDetail.managementRoles">{{supermarketDetail.managementRoles}}</span>
-                                    <span *ngIf="!supermarketDetail.managementRoles"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
+                        <!-- địa điểm -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-address' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.address">{{supermarketDetail.address}}</span>
+                                <span *ngIf="!supermarketDetail.address"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+
                             </div>
-
-                            <!-- Chử dầu tư -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-det-investor'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="supermarketDetail.investor">{{supermarketDetail.investor}}</span>
-                                    <span *ngIf="!supermarketDetail.investor"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- ghi chú -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-ind-clt-det-note'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="supermarketDetail.note">{{supermarketDetail.note}}</span>
-                                    <span *ngIf="!supermarketDetail.note"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- Created At -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-created-at'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.createdAt">{{supermarketDetail.createdAt}}</span>
-                                    <span *ngIf="!supermarketDetail.createdAt"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- Updated at -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-updated-at'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.updatedAt">{{supermarketDetail.updatedAt}}</span>
-                                    <span *ngIf="!supermarketDetail.updatedAt"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- mã dự án -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-supermarket-code'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.superMarketCode">{{supermarketDetail.superMarketCode}}</span>
-                                    <span *ngIf="!supermarketDetail.superMarketCode"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- loại phân bố -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-det-type'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="supermarketDetail.typeDetail">{{supermarketDetail.typeDetail.name}}</span>
-                                    <span *ngIf="!supermarketDetail.typeDetail"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-
                         </div>
+
+                        <!-- điện tích -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-area'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.area">{{supermarketDetail.area}}</span>
+                                <span *ngIf="!supermarketDetail.area" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                                <span *ngIf="supermarketDetail.area">(m<sup>2</sup>)</span>
+                            </div>
+                        </div>
+
+                        <!-- hạng chợ -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-kind'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.kind">{{supermarketDetail.kind.name}}</span>
+                                <span *ngIf="!supermarketDetail.kind" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Loại chợ -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-type'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.type">{{supermarketDetail.type.name}}</span>
+                                <span *ngIf="!supermarketDetail.type" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
                     </div>
-                    <div class="row mt-1">
-                        <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
-                        <div class="col-lg-5 col-md-4" ngbDropdown display="static">
-                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
-                                {{'global_edit' | translate}}</button>
-                            <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span
-                                    class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+
+                    <div class="col-lg-6 col-12">
+                        <!-- Hình thức quy hoạch -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-management-role'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span
+                                    *ngIf="supermarketDetail.managementRoles">{{supermarketDetail.managementRoles}}</span>
+                                <span *ngIf="!supermarketDetail.managementRoles"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
                         </div>
+
+                        <!-- Chử dầu tư -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-det-investor'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.investor">{{supermarketDetail.investor}}</span>
+                                <span *ngIf="!supermarketDetail.investor"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- ghi chú -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-ind-clt-det-note'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.note">{{supermarketDetail.note}}</span>
+                                <span *ngIf="!supermarketDetail.note" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Created At -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-created-at'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.createdAt">{{supermarketDetail.createdAt}}</span>
+                                <span *ngIf="!supermarketDetail.createdAt"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Updated at -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-updated-at'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.updatedAt">{{supermarketDetail.updatedAt}}</span>
+                                <span *ngIf="!supermarketDetail.updatedAt"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- mã dự án -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-supermarket-code'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span
+                                    *ngIf="supermarketDetail.superMarketCode">{{supermarketDetail.superMarketCode}}</span>
+                                <span *ngIf="!supermarketDetail.superMarketCode"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- loại phân bố -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-det-type'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="supermarketDetail.typeDetail">{{supermarketDetail.typeDetail.name}}</span>
+                                <span *ngIf="!supermarketDetail.typeDetail"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+
                     </div>
                 </div>
-
+                <div class="row mt-1">
+                    <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
+                    <div class="col-lg-5 col-md-4" ngbDropdown display="static">
+                        <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                            {{'global_edit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span>
+                            {{'global_delete' | translate}}</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

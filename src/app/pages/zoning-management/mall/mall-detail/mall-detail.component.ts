@@ -24,7 +24,6 @@ export class MallDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(MallCreateComponent) _mallCreate;
   @ViewChild(MallDetailCreateComponent) _mallDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(MallDetailDetailComponent) _detailComponent
@@ -190,6 +189,9 @@ export class MallDetailComponent implements OnInit {
   }
 
   closeMallDetailCreate() {
+    this.typeMall = this._mallDetailCreate.typeMall
+    this.mallCode = this._mallDetailCreate.mallCode
+
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
     this.isShowIndCltDetailCreate = false;
   }

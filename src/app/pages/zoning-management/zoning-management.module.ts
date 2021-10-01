@@ -84,6 +84,8 @@ import { DetailMallComponent } from './mall/detail-mall/detail-mall.component';
 import { MallDetailDetailComponent } from './mall/mall-detail/mall-detail-detail/mall-detail-detail.component';
 import { DetailLpgComponent } from './lpg/detail-lpg/detail-lpg.component';
 import { LpgDetailDetailComponent } from './lpg/lpg-detail/lpg-detail-detail/lpg-detail-detail.component';
+import { DetailPetrolComponent } from './petrol/detail-petrol/detail-petrol.component';
+import { PetrolDetailDetailComponent } from './petrol/petrol-detail/petrol-detail-detail/petrol-detail-detail.component';
 
 @NgModule({
   declarations: [
@@ -161,7 +163,9 @@ import { LpgDetailDetailComponent } from './lpg/lpg-detail/lpg-detail-detail/lpg
     DetailMallComponent,
     MallDetailDetailComponent,
     DetailLpgComponent,
-    LpgDetailDetailComponent
+    LpgDetailDetailComponent,
+    DetailPetrolComponent,
+    PetrolDetailDetailComponent
   ],
   imports: [
     CommonModule,

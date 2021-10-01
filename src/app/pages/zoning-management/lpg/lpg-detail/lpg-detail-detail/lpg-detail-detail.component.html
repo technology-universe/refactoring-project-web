@@ -1,6 +1,6 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <lpg-detail-create  [typeLpg]="typeLpg"
-                    (onClose)="closeLpgDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+    <lpg-detail-create [typeLpg]="typeLpg" (onClose)="closeLpgDetailCreate()"
+        (choseLocationIndCltDetCre)="choseLocation()">
     </lpg-detail-create>
 
     <div class="card-header">
@@ -11,219 +11,205 @@
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
                 <span *ngIf="typeLpg == 'LPG_KHOMOI'">{{'zoning-management-lpg-detail-warehouse' | translate}}</span>
-                <span *ngIf="typeLpg == 'LPG_TRAMCHIETNAPMOI'">{{'zoning-management-lpg-detail-filling' | translate}}</span>
-                <span *ngIf="typeLpg == 'LPG_KHOTHANHPHAMMOI'">{{'zoning-management-lpg-detail-finish-product' | translate}}</span>
-                <span *ngIf="typeLpg == 'LPG_TRAMDUONGONGMOI'">{{'zoning-management-lpg-detail-pipeline' | translate}}</span>
-                <span *ngIf="typeLpg == 'LPG_TRAMOTOMOI'">{{'zoning-management-lpg-detail-car-station' | translate}}</span>
-                <span *ngIf="typeLpg == 'LPG_CUAHANGMOI'">{{'zoning-management-lpg-detail-gas-station' | translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_TRAMCHIETNAPMOI'">{{'zoning-management-lpg-detail-filling' |
+                    translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_KHOTHANHPHAMMOI'">{{'zoning-management-lpg-detail-finish-product' |
+                    translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_TRAMDUONGONGMOI'">{{'zoning-management-lpg-detail-pipeline' |
+                    translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_TRAMOTOMOI'">{{'zoning-management-lpg-detail-car-station' |
+                    translate}}</span>
+                <span *ngIf="typeLpg == 'LPG_CUAHANGMOI'">{{'zoning-management-lpg-detail-gas-station' |
+                    translate}}</span>
             </h4>
         </div>
     </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-page">
-                <div class="pr-5 pl-5">
-                    <div class="row">
-                        <div class="col-lg-6 col-md-12">
-                            <!-- Mã chợ -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-code' | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span class="font-weight-bold">{{lpgDetail.code}}</span>
-                                </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="pr-5 pl-5">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Mã chợ -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-code' | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span class="font-weight-bold">{{lpgDetail.code}}</span>
                             </div>
-                            <!-- Tên chợ -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-name' | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail.name">{{lpgDetail.name}}</span>
-                                    <span *ngIf="!lpgDetail.name"
-                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Tên chợ -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-name' | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.name">{{lpgDetail.name}}</span>
+                                <span *ngIf="!lpgDetail.name" class="not-found-content"><i>{{'global_no-infor' |
+                                        translate}}</i></span>
                             </div>
-                            <!-- Huyện/thị xã/thành phố -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-district' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail['district']">{{lpgDetail['district']['name']}}</span>
-                                    <span *ngIf="!lpgDetail['district']"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Huyện/thị xã/thành phố -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-district' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail['district']">{{lpgDetail['district']['name']}}</span>
+                                <span *ngIf="!lpgDetail['district']" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
                             </div>
-                            <!-- Phường/ xã/thị trấn -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-ward' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="lpgDetail['ward']">{{lpgDetail['ward']['name']}}</span>
-                                    <span *ngIf="!lpgDetail['ward']"
-                                        class="not-found-content"><i>{{'global_no-infor' |
-                                            translate}}</i></span>
-                                </div>
+                        </div>
+                        <!-- Phường/ xã/thị trấn -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-ward' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail['ward']">{{lpgDetail['ward']['name']}}</span>
+                                <span *ngIf="!lpgDetail['ward']" class="not-found-content"><i>{{'global_no-infor' |
+                                        translate}}</i></span>
                             </div>
-
-                            <!-- địa điểm -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-address' |
-                                    translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="lpgDetail.address">{{lpgDetail.address}}</span>
-                                    <span *ngIf="!lpgDetail.address"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-
-                                </div>
-                            </div>
-
-                            <!-- điện tích -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-area'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="lpgDetail.area">{{lpgDetail.area}}</span>
-                                    <span *ngIf="!lpgDetail.area"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                    <span *ngIf="lpgDetail.area">(m<sup>2</sup>)</span>
-                                </div>
-                            </div>
-
-                            <!-- dung tích -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-capacity'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="lpgDetail.tankCapacity">{{lpgDetail.tankCapacity}}</span>
-                                    <span *ngIf="!lpgDetail.tankCapacity"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                    <span *ngIf="lpgDetail.tankCapacity">(m<sup>3</sup>)</span>
-                                </div>
-                            </div>
-
                         </div>
 
-                        <div class="col-lg-6 col-12">
-                             <!-- Loại  -->
-                             <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-type-station'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail.type">{{lpgDetail.type.name}}</span>
-                                    <span *ngIf="!lpgDetail.type"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
+                        <!-- địa điểm -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-address' |
+                                translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.address">{{lpgDetail.address}}</span>
+                                <span *ngIf="!lpgDetail.address" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+
                             </div>
-
-                            <!-- Hình thức quy hoạch -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-management-role'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="lpgDetail.managementRoles">{{lpgDetail.managementRoles}}</span>
-                                    <span *ngIf="!lpgDetail.managementRoles"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- ghi chú -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-note'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span
-                                        *ngIf="lpgDetail.note">{{lpgDetail.note}}</span>
-                                    <span *ngIf="!lpgDetail.note"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- Created At -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-created-at'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail.createdAt">{{lpgDetail.createdAt}}</span>
-                                    <span *ngIf="!lpgDetail.createdAt"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- Updated at -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-det-updated-at'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail.updatedAt">{{lpgDetail.updatedAt}}</span>
-                                    <span *ngIf="!lpgDetail.updatedAt"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- mã dự án -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-lpg-code'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail.businessLPGCode">{{lpgDetail.businessLPGCode}}</span>
-                                    <span *ngIf="!lpgDetail.businessLPGCode"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-                            <!-- loại phân bố -->
-                            <div class="row">
-                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                    {{'zoning-management-det-type'
-                                    | translate}}:</p>
-                                <div class="col-lg-5 col-md-4">
-                                    <span *ngIf="lpgDetail.typeDetail">{{lpgDetail.typeDetail.name}}</span>
-                                    <span *ngIf="!lpgDetail.typeDetail"
-                                        class="not-found-content"><i>{{'global_no-infor'
-                                            | translate}}</i></span>
-                                </div>
-                            </div>
-
-
                         </div>
+
+                        <!-- điện tích -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-area'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.area">{{lpgDetail.area}}</span>
+                                <span *ngIf="!lpgDetail.area" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                                <span *ngIf="lpgDetail.area">(m<sup>2</sup>)</span>
+                            </div>
+                        </div>
+
+                        <!-- dung tích -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-capacity'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.tankCapacity">{{lpgDetail.tankCapacity}}</span>
+                                <span *ngIf="!lpgDetail.tankCapacity" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                                <span *ngIf="lpgDetail.tankCapacity">(m<sup>3</sup>)</span>
+                            </div>
+                        </div>
+
                     </div>
-                    <div class="row mt-1">
-                        <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
-                        <div class="col-lg-5 col-md-4" ngbDropdown display="static">
-                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
-                                {{'global_edit' | translate}}</button>
-                            <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span
-                                    class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+
+                    <div class="col-lg-6 col-12">
+                        <!-- Loại  -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-type-station'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.type">{{lpgDetail.type.name}}</span>
+                                <span *ngIf="!lpgDetail.type" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
                         </div>
+
+                        <!-- Hình thức quy hoạch -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-management-role'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.managementRoles">{{lpgDetail.managementRoles}}</span>
+                                <span *ngIf="!lpgDetail.managementRoles"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- ghi chú -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-note'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.note">{{lpgDetail.note}}</span>
+                                <span *ngIf="!lpgDetail.note" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Created At -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-created-at'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.createdAt">{{lpgDetail.createdAt}}</span>
+                                <span *ngIf="!lpgDetail.createdAt" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- Updated at -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-det-updated-at'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.updatedAt">{{lpgDetail.updatedAt}}</span>
+                                <span *ngIf="!lpgDetail.updatedAt" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- mã dự án -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-lpg-code'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.businessLPGCode">{{lpgDetail.businessLPGCode}}</span>
+                                <span *ngIf="!lpgDetail.businessLPGCode"
+                                    class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+                        <!-- loại phân bố -->
+                        <div class="row">
+                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                {{'zoning-management-det-type'
+                                | translate}}:</p>
+                            <div class="col-lg-5 col-md-4">
+                                <span *ngIf="lpgDetail.typeDetail">{{lpgDetail.typeDetail.name}}</span>
+                                <span *ngIf="!lpgDetail.typeDetail" class="not-found-content"><i>{{'global_no-infor'
+                                        | translate}}</i></span>
+                            </div>
+                        </div>
+
+
                     </div>
                 </div>
-
+                <div class="row mt-1">
+                    <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
+                    <div class="col-lg-5 col-md-4" ngbDropdown display="static">
+                        <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                            {{'global_edit' | translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span class="mdi mdi-delete"></span>
+                            {{'global_delete' | translate}}</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

@@ -46,6 +46,10 @@ export class MallDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
+    detailId: string
+    detailFormGroup: any
+    typeMall: string
+
     apiUrl = environment.MAIN_API_URL;
     token: string
 

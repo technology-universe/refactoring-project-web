@@ -152,7 +152,6 @@ export class DetailLpgComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._createLpg.unHide()
+        this._lpgDetailComponent.unHide()
     }
-
 }

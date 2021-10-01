@@ -281,6 +281,7 @@ export class MallDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.mallDetailService.detailId = this.mallId
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -319,20 +320,51 @@ export class MallDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.mallDetailService.districtCode;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.mallDetailService.districtCode
+        await this.getMallDetailType()
+        await this.getDistrict()
+        await this.getWard(this.mallDetailService.districtCode);
+
+        let result = this.mallDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.mallDetailService.districtCode,
+            wardCode: this.mallDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            kind: result.kind,
+            managementRole: result.managementRole,
+            investor: result.investor,
+            investment: result.investment,
+            planningContent: result.planningContent,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            mallPlanningCode: result.mallPlanningCode,
+            mallDetailType: result.mallDetailType,
         });
-        this.getWard(this.mallDetailService.districtCode, this.mallDetailService.wardCode);
+
+        if (this.mallDetailService.detailId != "") {
+
+            this.isCreatePage = false;
+            this.typeMall = this.mallDetailService.typeMall
+            this.mallCode = result.mallPlanningCode
+            this.mallId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typeMall = this.mallDetailService.typeMall
+        }
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.mallDetailService.getDistrict().subscribe(rs => {
+            await this.mallDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -348,18 +380,13 @@ export class MallDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
-                this.mallDetailService.getWard(districtCode).subscribe(rs => {
+                await this.mallDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            this.actionFormGroup.patchValue({
-                                "wardCode": this.mallDetailService.wardCode
-                            });
-                        }
                     } else {
                         this.toast.error(result.message);
                     }
@@ -373,9 +400,9 @@ export class MallDetailCreateComponent implements OnInit {
     }
 
     // LẤY LOAI PHÂN BỔ
-    getMallDetailType() {
+    async getMallDetailType() {
         try {
-            this.mallDetailService.getMallDetailType().subscribe(rs => {
+            await this.mallDetailService.getMallDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
@@ -393,6 +420,9 @@ export class MallDetailCreateComponent implements OnInit {
     }
 
     openChoseLocation() {
+        this.mallDetailService.detailFormGroup = this.actionFormGroup;
+        this.mallDetailService.typeMall = this.typeMall;
+
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
     }
