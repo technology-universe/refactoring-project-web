@@ -47,6 +47,34 @@
                             </div>
                         </div>
 
+                        <div class="row">
+                            <!-- Forecast -->
+                            <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-forecast' | translate}}</label>
+                            <div class="col-lg-1 col-md-2"><input type="text" class="form-control form-control-lg" id="forecast" formControlName="forecast"></div>
+                            
+                            <!-- Forecast UnitId -->
+                            <label for="year" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2 text-right" style="padding-right: 8px !important">{{'indicator-plan-unit_label' | translate}} </label>
+                            <div class="col-lg-1 col-md-2">
+                                <select class="custom-select" formControlName="forecastUnitId">
+                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                </select>
+                            </div>
+
+                            <div class="col-lg-1 col-md-1"></div>
+
+                            <!-- Forecast -->
+                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}</label>
+                            <div class="col-lg-1 col-md-2"><input type="text" class="form-control form-control-lg" id="growthRate" formControlName="growthRate"></div>
+                            
+                            <!-- Forecast UnitId -->
+                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2 text-right" style="padding-right: 8px !important">{{'indicator-plan-unit_label' | translate}} </label>
+                            <div class="col-lg-1 col-md-2">
+                                <select class="custom-select" formControlName="growthRateUnitId" disabled>
+                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <ng-container *ngIf="actionFormGroupComtrol.report.value == '1'">
                             <div class="row">
                                 <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>

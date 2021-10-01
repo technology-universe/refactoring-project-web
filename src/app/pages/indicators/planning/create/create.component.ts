@@ -23,6 +23,8 @@ import { YearModel } from '../../shared/models/year.model';
 import { YearService } from '../../shared/services/year.service';
 import { OriginModel } from '../../shared/models/origin.model';
 import { OriginService } from '../../shared/services/origin.service';
+import { UnitModel } from '../../../category/shared/models/unit.model';
+import { UnitService } from '../../../category/shared/services/unit.service';
 
 @Component({
     selector: 'app-create',
@@ -41,7 +43,8 @@ export class CreateComponent implements OnInit {
 
     reports: ReportModel[] = [];
     years: YearModel[] = [];
-    origins: OriginModel[] = []
+    origins: OriginModel[] = [];
+    units: UnitModel[] = [];
 
     @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
@@ -61,6 +64,7 @@ export class CreateComponent implements OnInit {
         , public timeService: TimeService
         , public yearService: YearService
         , public originService: OriginService
+        , public unitService: UnitService
 
         , public toast: ToastrService
         , private routerService: Router
@@ -87,7 +91,11 @@ export class CreateComponent implements OnInit {
             name: new FormControl('', [Validators.required]),
             report: new FormControl(this.reports[0].id, [Validators.required]),
             year: new FormControl('', [Validators.required]),
-            origin: new FormControl('')
+            origin: new FormControl(''),
+            forecast: new FormControl(''),
+            forecastUnitId: new FormControl(''),
+            growthRate: new FormControl(''),
+            growthRateUnitId: new FormControl('')
         });
 
         this.initData();
@@ -97,6 +105,7 @@ export class CreateComponent implements OnInit {
     async initData() {
         await this.loadYear();
         await this.loadOrigin();
+        await this.loadUnit();
 
         if (!this.isCreatePage && this.planId) {
             this.loadData();
@@ -152,6 +161,22 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('origin');
     }
 
+    get forecast() {
+        return this.actionFormGroup.get('forecast');
+    }
+
+    get forecastUnitId() {
+        return this.actionFormGroup.get('forecastUnitId');
+    }
+
+    get growthRate() {
+        return this.actionFormGroup.get('growthRate');
+    }
+
+    get growthRateUnitId() {
+        return this.actionFormGroup.get('growthRateUnitId');
+    }
+
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -182,6 +207,25 @@ export class CreateComponent implements OnInit {
         }
     }
 
+    async loadUnit() {
+        try {
+            const result = <ApiReturnModel>await this.unitService.getList().toPromise();
+            if (result.code == 0) {
+                this.units = result.data;
+                const pt = this.units.find(x => x.name == '%');
+                if(pt) {
+                    this.actionFormGroup.patchValue({
+                        "growthRateUnitId": pt.id
+                    });
+                }
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
     loadData() {
         this.isLoading = true;
         try {
@@ -195,7 +239,11 @@ export class CreateComponent implements OnInit {
                         "name": this.planDetail.name,
                         "report": this.planDetail.report,
                         "year": this.planDetail.year,
-                        "origin": this.planDetail.origin
+                        "origin": this.planDetail.origin,
+                        "forecast": this.planDetail.forecast ? this.planDetail.forecast : null,
+                        "forecastUnitId": this.planDetail.forecastUnitId ? this.planDetail.forecastUnitId : null,
+                        "growthRate": this.planDetail.growthRate ? this.planDetail.growthRate : null,
+                        "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
                     });
 
                     this.report.disable();
@@ -220,6 +268,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
+        data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
+        data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -228,7 +278,11 @@ export class CreateComponent implements OnInit {
                     "name": data.name,
                     "report": data.report,
                     "year": data.year.toString(),
-                    "origin": data.report == '1' ? data.origin.toString() : ''
+                    "origin": data.report == '1' ? data.origin.toString() : '',
+                    "forecast": data.forecast,
+                    "forecastUnitId": data.forecastUnitId,
+                    "growthRate": data.growthRate,
+                    "growthRateUnitId": data.growthRateUnitId,
                 }
 
                 this.isLoading = true;
