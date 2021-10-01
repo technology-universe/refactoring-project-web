@@ -358,12 +358,12 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.getDistrict()
+        await this.getDistrict()
         // Ngành nghề
-        this.getCareers()
-        this.getWard(this.industrialClustersDetailService.districtCode);
+        await this.getCareers()
+        await this.getWard(this.industrialClustersDetailService.districtCode);
 
         let result = this.industrialClustersDetailService.detailFormGroup.value
         this.actionFormGroup.setValue({
@@ -403,9 +403,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.industrialClustersDetailService.getDistrict().subscribe(rs => {
+            await this.industrialClustersDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -421,10 +421,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any) {
+    async getWard(districtCode: any) {
         if (districtCode) {
             try {
-                this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
+                await this.industrialClustersDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data;
@@ -472,9 +472,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
     }
 
-    getCareers() {
+    async getCareers() {
         try {
-            this.indService.getCareers('name', 'asc', '').subscribe(rs => {
+            await this.indService.getCareers('name', 'asc', '').toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0){
                     this.careers = result.data

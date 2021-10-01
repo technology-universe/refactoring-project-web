@@ -359,12 +359,13 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.getDistrict()
         // Ngành nghề
-        this.getCareers()
-        this.getWard(this.industrialParksDetailService.districtCode);
+        await this.getCareers()
+
+        await this.getDistrict()
+        await this.getWard(this.industrialParksDetailService.districtCode);
 
         let result = this.industrialParksDetailService.detailFormGroup.value
         this.actionFormGroup.setValue({
@@ -404,9 +405,9 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.industrialParksDetailService.getDistrict().subscribe(rs => {
+            await this.industrialParksDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -422,10 +423,10 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any) {
+    async getWard(districtCode: any) {
         if (districtCode) {
             try {
-                this.industrialParksDetailService.getWard(districtCode).subscribe(rs => {
+                await this.industrialParksDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data;
@@ -490,9 +491,9 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         }
     }
 
-    getCareers() {
+    async getCareers() {
         try {
-            this.indService.getCareers('name', 'asc', '').subscribe(rs => {
+            await this.indService.getCareers('name', 'asc', '').toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0){
                     this.careers = result.data
