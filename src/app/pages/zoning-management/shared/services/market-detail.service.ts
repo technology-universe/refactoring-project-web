@@ -51,6 +51,10 @@ export class MarketDetailService {
     }
 
     planningId = "";
+    districtCode: string = "";
+    wardCode: string = "";
+    distWard: any;
+    districtWardCoord: any;
     apiUrl = environment.MAIN_API_URL;
     token: string;
     formGroup: any;

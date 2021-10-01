@@ -42,6 +42,7 @@ export class PetrolDetailService {
     }
 
     planningId = "";
+    districtCode: string = "";
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
