@@ -139,10 +139,12 @@ export class MainComponent implements OnInit {
 
   openSaveStatisticModal() {
     this.saveReportModal.open();
+
   }
 
   viewListSavingStatistic() {
-    this.routerService.navigate(['statistic/data/list'])
+    this.routerService.navigate(['statistic/data/list']);
+    this.resetStatistic();
   }
 
   saveStatistic(e) {
