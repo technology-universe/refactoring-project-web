@@ -4,6 +4,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { Location } from '@angular/common';
 
 import { YearModel } from '../shared/models/year.model';
 import { OriginModel } from '../shared/models/origin.model';
@@ -28,6 +29,7 @@ export class YearComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  active: string;
   isLoading: boolean;
 
   @ViewChild(YearCreateModalComponent) private yearCreateModalComponent: YearCreateModalComponent
@@ -36,6 +38,7 @@ export class YearComponent implements OnInit {
   constructor(private yearService: YearService
     , private originService: OriginService
 
+    , private location: Location
     , private router: Router
     , public toast: ToastrService
     , private routerService: Router
@@ -53,6 +56,11 @@ export class YearComponent implements OnInit {
     this.originCreateModalComponent.passEntry.subscribe(() => {
       this.closeOriginModal();
     })
+  }
+
+  changeTab($event) {
+    this.active = $event.nextId;
+    //this.location.replaceState("indicators/year" + this.active);
   }
 
   loadData() {
