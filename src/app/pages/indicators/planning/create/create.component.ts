@@ -6,8 +6,8 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
-import { TreeService } from '../../shared/utils/tree.service';
-import { TreeNodeItem } from '../../shared/utils/tree-node-item';
+import { TreeNodeItem } from '@core/services/tree/tree-node-item';
+import { TreeService } from '@core/services/tree/tree.service';
 
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
@@ -37,6 +37,7 @@ export class CreateComponent implements OnInit {
 
     reports: ReportModel[] = [];
     years: string[] = [];
+    origins: string[] = []
 
     @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
@@ -75,12 +76,14 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.reports = this.reportService.getList();
         this.years = this.timeService.getYear();
+        this.origins = this.timeService.getOrigin();
 
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
             report: new FormControl(this.reports[0].id, [Validators.required]),
-            year: new FormControl((new Date()).getFullYear(), [Validators.required])
+            year: new FormControl((new Date()).getFullYear(), [Validators.required]),
+            origin: new FormControl("2015")
         });
         if (!this.isCreatePage && this.planId) {
             this.loadData();
@@ -127,6 +130,10 @@ export class CreateComponent implements OnInit {
         return this.actionFormGroup.get('year');
     }
 
+    get origin() {
+        return this.actionFormGroup.get('origin');
+    }
+
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
     }
@@ -143,7 +150,8 @@ export class CreateComponent implements OnInit {
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
                         "report": this.planDetail.report,
-                        "year": this.planDetail.year
+                        "year": this.planDetail.year,
+                        "origin": this.planDetail.origin
                     });
                     
                     this.report.disable();
@@ -175,7 +183,8 @@ export class CreateComponent implements OnInit {
                 const reqObjectData = {
                     "name": data.name,
                     "report": data.report,
-                    "year": data.year.toString()
+                    "year": data.year.toString(),
+                    "origin": data.report == '1'? data.origin.toString() : ''
                 }
 
                 this.isLoading = true;

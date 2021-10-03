@@ -36,6 +36,7 @@ export class ObjTypesListComponent implements OnInit {
   //update & create modal
   @ViewChild(CreateComponent) actionModal;
 
+  isShowLoading: boolean = false;
   constructor(public authService: AuthService, public toast: ToastrService, private translate: TranslateService, private criteriaConfigService: CriteriaConfigService) { }
 
   ngOnInit(): void {
@@ -54,7 +55,9 @@ export class ObjTypesListComponent implements OnInit {
 
   loadData(data: CriteriaModel, searchKey: string, sort: string, sortBy: string){
     try {
+      this.isShowLoading = true;
       this.criteriaConfigService.getListObjTypeByUrl(data.apiURL, searchKey, sort, sortBy).subscribe(rs => {
+        this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listObjTypes = result.data as ObjTypeModel[];

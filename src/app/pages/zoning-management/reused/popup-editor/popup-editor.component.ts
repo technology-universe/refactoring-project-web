@@ -17,13 +17,13 @@ import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
   templateUrl: './popup-editor.component.html',
   styleUrls: ['./popup-editor.component.scss'],
   animations: [
-    trigger('popupAnimations', [      
+    trigger('popupAnimations', [
       transition(':enter', [
-        style({transform: 'translateY(-100%)'}),
-        animate('200ms ease-in', style({transform: 'translateY(0%)'}))
+        style({ transform: 'translateY(-100%)' }),
+        animate('200ms ease-in', style({ transform: 'translateY(0%)' }))
       ]),
       transition(':leave', [
-        animate('200ms ease-in', style({transform: 'translateY(-100%)'}))
+        animate('200ms ease-in', style({ transform: 'translateY(-100%)' }))
       ])
     ])
   ]
@@ -55,7 +55,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   shapeFillInput: ShapeModel;
 
   @Input() inputShape: ShapeModel;
-  @Input() position:string;
+  @Input() position: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() onSubmit = new EventEmitter<object>();
   @Output() onSave = new EventEmitter<object>();
@@ -88,11 +88,11 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   //#endregion
 
   //#region event emitter
-  open(layerEditor: LayerEditorModel, data?: object){
+  open(layerEditor: LayerEditorModel, data?: object) {
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
     this.resetPopup();
-    
+
     if (data) this._isCreatePopup = false;
     else this._isCreatePopup = true;
 
@@ -103,27 +103,25 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     if (this._data) {
       this.editedLatitude = this._data.shape.coordinates[1];
       this.editedLongitude = this._data.shape.coordinates[0];
-      if (this._data.shape.type == "Point"){
-        this.mapService.dragPoint(this._data.shape,(e) => {
+      if (this._data.shape.type == "Point") {
+        this.mapService.dragPoint(this._data.shape, (e) => {
           this.editedLongitude = e[0];
           this.editedLatitude = e[1];
         });
       }
     }
-    
+
     this.getLayerFields(this._layerData.code, this._layerData.subCode)
   }
 
   close() {
-    this.isHiddenPopup = true;
-    this.onClose.emit();
-    this.resetPopup();
     if (this.mapService._sketchViewModel) {
       this.mapService._sketchViewModel.destroy();
+      // this.mapService.removeAllHighlightFeature();
+      // this.mapService.removeSketchToMap();
     }
-    
-    // this.mapService.removeAllHighlightFeature();
-    // this.mapService.removeSketchToMap();
+    this.mapService.resetDraw();
+    this.closeAndRemoveGraphic();
   }
 
   submitUpdate() {
@@ -135,14 +133,14 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     // this.mapService.removeSketchToMap();
   }
 
-  submitCreate(){
+  submitCreate() {
     this.onSubmit.emit(this._returnData);
   }
 
-  saveUpdate(){
-    let editResult = {...this._basicInforData, ...this._detailInforData};
+  saveUpdate() {
+    let editResult = { ...this._basicInforData, ...this._detailInforData };
     //delete fields code when update
-    delete editResult["Code"]; 
+    //delete editResult["Code"]; 
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
       let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
       //edit coordinates
@@ -153,7 +151,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
       //auto gen district & ward
       let geom = this.mapService.getGeometryFromCoordinates(coord);
       this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
-        editResult = {...editResult, ...e};
+        editResult = { ...editResult, ...e };
 
         let returnData = {
           data: editResult,
@@ -227,13 +225,13 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     else return true;
   }
 
-  checkShowingField(field: string){
+  checkShowingField(field: string) {
     if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
   filterNotInputFields() {
-    for (let field of this.layerFields){
+    for (let field of this.layerFields) {
       if (this.checkShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
@@ -247,9 +245,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
         if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
           let value;
-          if (this._isCreatePopup)  value = null
+          if (this._isCreatePopup) value = null
           else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
+
           this._returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -263,19 +261,19 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
-          if (this._isCreatePopup)  {
+          if (this._isCreatePopup) {
             value = null
           } else {
             let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue){
+            if (currentValue) {
               value = [];
-              for (let item of currentValue){
+              for (let item of currentValue) {
                 value.push(item.code)
               }
             } else {
               value = null;
             }
-          } 
+          }
           this._returnData[field.code] = {
             type: "ArrayObjType",
             name: field.name,
@@ -286,38 +284,46 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
             required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
-        
+
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value: this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
+        } as PopupEditorInputModel;
 
         if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value: this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
+        } as PopupEditorInputModel;
       }
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
+    console.log({ _detailInforData: this._detailInforData });
   }
 
   orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
+    if (old.value.seqNumber > nw.value.seqNumber) {
       return 1
     } else {
       return -1
     }
   }
   //#endregion show field
+
+  closeAndRemoveGraphic() {
+    this.mapService.removeDragGraphic();
+    this.isHiddenPopup = true;
+    this.resetPopup();
+    this.onClose.emit();
+  }
 }

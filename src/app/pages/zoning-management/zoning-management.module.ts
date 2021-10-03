@@ -64,6 +64,21 @@ import { TradeSectorCreateComponent } from './trade-sector/trade-sector-create/t
 import { TradeSectorDetailComponent } from './trade-sector/trade-sector-detail/trade-sector-detail.component';
 import { TradeSectorDetailCreateComponent } from './trade-sector/trade-sector-detail/trade-sector-detail-create/trade-sector-detail-create.component';
 import { SelectboxWSearchComponent } from './widgets/selectbox-w-search/selectbox-w-search.component';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { DetailClusterComponent } from './industrial-clusters/detail/detail.component';
+import { DetailClusterDetailComponent } from './industrial-clusters/industrial-cluster-detail/detail-detail/detail-detail.component';
+import { DetailParkComponent } from './industrial-park/detail/detail.component';
+import { DetailParkDetailComponent } from './industrial-park/industrial-park-detail/detail-detail/detail-detail.component';
+import { TargetPlanningCreateComponent } from './widgets/target-planning-create/target-planning-create.component';
+import { TargetPlanningComponent } from './widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from './widgets/diary-planning/diary-planning.component';
+import { DiaryTargetPlanningComponent } from './widgets/diary-target-planning/diary-target-planning.component';
+import { DetailMarketComponent } from './market/detail-market/detail-market.component';
+import { DiaryPlanningCreateComponent } from './widgets/diary-planning-create/diary-planning-create.component';
+import { DiaryTargetPlanningCreateComponent } from './widgets/diary-target-planning-create/diary-target-planning-create.component';
+import { MarketDetailDetailComponent } from './market/market-detail/market-detail-detail/market-detail-detail.component';
+import { DetailSupermarketComponent } from './supermarket/detail-supermarket/detail-supermarket.component';
+import { SupermarketDetailDetailComponent } from './supermarket/supermarket-detail/supermarket-detail-detail/supermarket-detail-detail.component';
 
 @NgModule({
   declarations: [
@@ -121,7 +136,22 @@ import { SelectboxWSearchComponent } from './widgets/selectbox-w-search/selectbo
     TradeSectorCreateComponent,
     TradeSectorDetailComponent,
     TradeSectorDetailCreateComponent,
-    SelectboxWSearchComponent
+    SelectboxWSearchComponent,
+    DetailClusterComponent,
+    DetailClusterDetailComponent,
+    DetailParkComponent,
+    DetailParkDetailComponent,
+
+    TargetPlanningCreateComponent,
+    TargetPlanningComponent,
+    DiaryPlanningComponent,
+    DiaryTargetPlanningComponent,
+    DetailMarketComponent,
+    DiaryPlanningCreateComponent,
+    DiaryTargetPlanningCreateComponent,
+    MarketDetailDetailComponent,
+    DetailSupermarketComponent,
+    SupermarketDetailDetailComponent
   ],
   imports: [
     CommonModule,
@@ -130,7 +160,8 @@ import { SelectboxWSearchComponent } from './widgets/selectbox-w-search/selectbo
     SharedModule,
     ReusedModule,
     TreeModule,
-    TreeTableModule
+    TreeTableModule,
+    MultiSelectModule
   ]
 })
 export class ZoningManagementModule { }

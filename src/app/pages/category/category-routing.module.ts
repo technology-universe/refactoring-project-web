@@ -32,6 +32,7 @@ const routes: Routes = [
         { path: 'shared/12', canActivate: [AuthGuard], component: DocumentTypeComponent },
         { path: 'shared/13', canActivate: [AuthGuard], component: AttachedFileTypeComponent },
         { path: 'shared/14', canActivate: [AuthGuard], component: ProcessTimeComponent },
+        { path: 'shared/15', canLoad:[AuthGuard], loadChildren: () => import('./shared-category/career/career.module').then(m => m.CareerModule) },
 
         { path: 'shared/:id', canActivate: [AuthGuard], component: SharedCategoryComponent },
 

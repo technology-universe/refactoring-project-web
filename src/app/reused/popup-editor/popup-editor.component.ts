@@ -114,6 +114,9 @@ export class PopupEditorComponent implements OnInit {
     let editResult = {...this._basicInforData, ...this._detailInforData};
     //delete fields code when update
     delete editResult["Code"]; 
+    Object.keys(editResult).map(function(key, index) {
+      editResult[key].value = editResult[key].value ? editResult[key].value : null;
+    });
     if (this._data.shape.type === "Point" && this.editedLongitude != this._data.shape.coordinates[0] && this.editedLatitude != this._data.shape.coordinates[1]) {
       let coord = [parseFloat(this.editedLongitude), parseFloat(this.editedLatitude)];
       //edit coordinates
@@ -125,7 +128,6 @@ export class PopupEditorComponent implements OnInit {
       let geom = this.mapService.getGeometryFromCoordinates(coord);
       this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
         editResult = {...editResult, ...e};
-
         let returnData = {
           data: editResult,
           id: this._data.id
@@ -271,7 +273,7 @@ export class PopupEditorComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value: this._isCreatePopup ? "" : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value: this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
@@ -323,7 +325,7 @@ export class PopupEditorComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value:  this._isCreatePopup ? 0 : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0

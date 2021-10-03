@@ -5,585 +5,528 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
-import { IndustrialClustersDetailService } from '../../../shared/services/industrial-clusters-detail.service';
-import { IndustrialClustersModel } from '../../../shared/models/industrial-clusters.model';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { IndustrialClusterDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
 import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
 import { TreeNode } from 'primeng/api';
 import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
+import { IndustrialParkDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-park-detail.model';
+import { IndustrialParkModel } from '@app/pages/zoning-management/shared/models/industrial-park.model';
+import { IndustrialParkDetailService } from '@app/pages/zoning-management/shared/services/industrial-park-detail.service';
+import { IndustrialParkService } from '@app/pages/zoning-management/shared/services/industrial-park.service';
 
 @Component({
-  selector: 'industrial-park-detail-create',
-  templateUrl: './industrial-park-detail-create.component.html',
-  styleUrls: ['./industrial-park-detail-create.component.scss']
+    selector: 'industrial-park-detail-create',
+    templateUrl: './industrial-park-detail-create.component.html',
+    styleUrls: ['./industrial-park-detail-create.component.scss']
 })
 export class IndustrialParkDetailCreateComponent implements OnInit {
-  /********************************
-      **Component chỉnh sửa phân bổ quy hoạch khu công nghiêp**
-      ********************************/
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
-  @ViewChild(ConfirmModalComponent) deleteModal;
+    /********************************************************
+    **Component chỉnh sửa phân bổ quy hoạch cụm công nghiệp**
+    *********************************************************/
+    scrollbarConfig: PerfectScrollbarConfigInterface = {};
+    @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(IndustrialParkDetailCreateComponent) _industrialParkDetailCreateComponent;
 
-  @Input() indCltDetId: string;
-  @Output() onClose = new EventEmitter<object>();
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+    @Input() indParkDetId: string;
+    @Output() onClose = new EventEmitter<object>();
+    @Input() industrialParkCode: string;
+    @Input() typeIndPark: string;
+    @Output() choseLocationIndParkDetCre = new EventEmitter<object>();
 
-  @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
+    //#region variable constant
+    title: string;
+    subTitle: string;
+    modalType: string;
 
-  //#region variable constant
-  title: string;
-  subTitle: string;
-  modalType: string;
+    isHidden: boolean = true;
+    listDetail: IndustrialParkDetailModel
 
-  isHidden: boolean = true;
-  listDetail: IndustrialClusterDetailModel
+    indPark: string = ""
+    isShowCreate: boolean = false;
+    isShowAllotmentDetail: boolean = false;
 
-  indCluster: string = ""
-  isShowCreate: boolean = false;
-  isShowAllotmentDetail: boolean = false;
+    changePark: boolean = false;
+    actionFormGroup: FormGroup;
+    listDistrictCodes: DistrictModel[] = [];
+    listWardCodes: WardModel[] = [];
+    listParks: IndustrialParkModel[] = [];
+    listTypes: ObjTypeModel[] = [];
+    isCreatePage: boolean = true;
+    // PrimeNG TreeTable trong combobox
+    hideTree: boolean;
+    loading: boolean;
+    treeNodes: TreeNode[] = [];
+    selectedNode: TreeNode;
+    careers: CareerModel[] = []
+    selectedCareer: CareerModel[] = []
 
-  changeCluster: boolean = false;
-  actionFormGroup: FormGroup;
-  listDistrictCodes: DistrictModel[] = [];
-  listWardCodes: WardModel[] = [];
-  listClusters: IndustrialClustersModel[] = [];
-  listTypes: ObjTypeModel[] = [];
-  listEconomicCodes = [];
-  isCreatePage: boolean = true;
-  // PrimeNG TreeTable trong combobox
-  hideTree: boolean;
-  loading: boolean;
-  treeNodes: TreeNode[] = [];
-  selectedNode: TreeNode;
-  listEconomicNames = [];
-  //#endregion
-  constructor(public toast: ToastrService,
-    public translate: TranslateService,
-    public industrialClustersDetailService: IndustrialClustersDetailService,
-    public serviceEco: EconomicSectorService) {
-  }
+    type: string;
+    //#endregion
+    constructor(public toast: ToastrService,
+        public translate: TranslateService,
+        public industrialParksDetailService: IndustrialParkDetailService,
+        public indService: IndustrialParkService) {
+    }
 
-  ngOnInit(): void {
-    this.actionFormGroup = new FormGroup({
-      id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
-      name: new FormControl('', [Validators.required]),
-      districtCode: new FormControl(''),
-      wardCode: new FormControl(''),
-      address: new FormControl(''),
-      area: new FormControl('', [Validator.FloatValidator]),
-      totalInvestment: new FormControl('', [Validator.FloatValidator]),
-      siteCpstCost: new FormControl('', [Validator.FloatValidator]),
-      infIvmCost: new FormControl('', [Validator.FloatValidator]),
-      managementModel: new FormControl(''),
-      curLandUseStt: new FormControl('', [Validator.FloatValidator]),
-      investmentFunds: new FormControl('', [Validator.FloatValidator]),
-      economicSectors: new FormControl(''),
-      note: new FormControl(''),
-      createdAt: new FormControl(''),
-      updatedAt: new FormControl(''),
-      industrialClustersCode: new FormControl(''),
-      industrialClustersDetailType: new FormControl('')
-    });
+    ngOnInit(): void {
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
+            name: new FormControl('', [Validators.required]),
+            districtCode: new FormControl(''),
+            wardCode: new FormControl(''),
+            address: new FormControl(''),
+            area: new FormControl('', [Validator.FloatValidator]),
+            totalInvestment: new FormControl('', [Validator.FloatValidator]),
+            siteCpstCost: new FormControl('', [Validator.FloatValidator]),
+            infIvmCost: new FormControl('', [Validator.FloatValidator]),
+            managementModel: new FormControl(''),
+            curLandUseStt: new FormControl('', [Validator.FloatValidator]),
+            investmentFunds: new FormControl('', [Validator.FloatValidator]),
+            economicSectors: new FormControl(''),
+            note: new FormControl(''),
+            createdAt: new FormControl(''),
+            updatedAt: new FormControl(''),
+            industrialParksCode: new FormControl(''),
+            industrialParksDetailType: new FormControl(this.typeIndPark)
+        });
+        
+        // this.getAllWard();
+    }
 
-  }
+    //#region load data & crud data
+    loadData(id) {
+        try {
+            this.industrialParksDetailService.detailId = id
+            this.industrialParksDetailService.getDetail(id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
 
-  //#region load data & crud data
-  loadData(id) {
-    try {
-      this.industrialClustersDetailService.getDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDetail = result.data;
+                    if (this.listDetail['district'] != null) {
+                        this.getWard(this.listDetail['district']['code'])
+                    }
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
+                        area: this.listDetail.area,
+                        totalInvestment: this.listDetail.totalInvestment,
+                        siteCpstCost: this.listDetail.siteCpstCost,
+                        infIvmCost: this.listDetail.infIvmCost,
+                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
+                        curLandUseStt: this.listDetail.curLandUseStt,
+                        investmentFunds: this.listDetail.investmentFunds,
+                        economicSectors: this.listDetail['economicSectors'].length != 0 ? this.listDetail['economicSectors'] : null,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
+                        createdAt: this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt,
+                        industrialParksCode: this.listDetail.industrialParksCode,
+                        industrialParksDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
+                    });
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 
-          let listEco = this.listDetail['economicSectors']
-          let eco = ''
-          if (listEco.length > 0) {
-            for (let i = 0; i < listEco.length; i++) {
-              if (i == listEco.length - 1) {
-                eco = eco + listEco[i]['name']
-              }
-              else {
-                eco = eco + listEco[i]['name'] + ','
-              }
+    submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as IndustrialParkDetailModel;
+        
+        let districValue = {
+            'code': data.districtCode
+        }
+
+        let wardValue = {
+            'code': data.wardCode
+        }
+
+        let typeValue = {
+            'code': this.typeIndPark
+        }
+
+        let shape: any;
+        if (this.industrialParksDetailService.districtWardCoord && this.industrialParksDetailService.districtWardCoord !== null) {
+            shape = {
+                coordinates: [this.industrialParksDetailService.districtWardCoord[0], this.industrialParksDetailService.districtWardCoord[1]],
+                type: "Point"
             }
-          }
+        } else shape = null;
 
-          if (this.listDetail['district'] != null) {
-            this.getWard(this.listDetail['district']['code'])
-          }
-          this.actionFormGroup.setValue({
-            id: this.listDetail.id,
-            code: this.listDetail.code,
-            name: this.listDetail.name,
-            districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
-            wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
-            address: this.listDetail.address,
-            area: this.listDetail.area,
-            totalInvestment: this.listDetail.totalInvestment,
-            siteCpstCost: this.listDetail.siteCpstCost,
-            infIvmCost: this.listDetail.infIvmCost,
-            managementModel: this.listDetail.managementModel,
-            curLandUseStt: this.listDetail.curLandUseStt,
-            investmentFunds: this.listDetail.investmentFunds,
-            economicSectors: this.listDetail['economicSectors'].length != 0 ? eco : null,
-            note: this.listDetail.note,
-            createdAt: this.listDetail.createdAt,
-            updatedAt: this.listDetail.updatedAt,
-            industrialClustersCode: this.listDetail.industrialClustersCode,
-            industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
-          });
-          eco = ''
-        } else {
-          this.toast.error(result.message);
+        const reqObjectData = {
+            id: data.id ? data.id : null,
+            code: data.code ? data.code : null,
+            name: data.name ? data.name : null,
+            district: data.districtCode ? districValue : null,
+            ward: data.wardCode ? wardValue : null,
+            address: data.address ? data.address : null,
+            area: data.area ? data.area : null,
+            totalInvestment: data.totalInvestment ? data.totalInvestment : null,
+            siteCpstCost: data.siteCpstCost ? data.siteCpstCost : null,
+            infIvmCost: data.infIvmCost ? data.infIvmCost : null,
+            managementModel: data.managementModel ? data.managementModel : null,
+            curLandUseStt: data.curLandUseStt ? data.curLandUseStt : null,
+            investmentFunds: data.investmentFunds ? data.investmentFunds : null,
+            economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
+            note: data.note ? data.note : null,
+            industrialParksCode: data.industrialParksCode ? data.industrialParksCode : null,
+            type: data.industrialParksDetailType ? typeValue : null,
+            shape: shape
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  submit() {
-    const form = this.actionFormGroup.value;
-    let data = form as IndustrialClusterDetailModel;
-    let ecoValue = []
-    this.listEconomicCodes.forEach(element => {
-      ecoValue.push({
-        'code': element
-      })
-    });
-
-    let districValue = {
-      'code': data.districtCode
-    }
-
-    let wardValue = {
-      'code': data.wardCode
-    }
-
-    let typeValue = {
-      'code': data.industrialClustersDetailType
-    }
-
-    let shape: any;
-    if (this.industrialClustersDetailService.districtWardCoord && this.industrialClustersDetailService.districtWardCoord !== null) {
-      shape = {
-        coordinates: [this.industrialClustersDetailService.districtWardCoord[0], this.industrialClustersDetailService.districtWardCoord[1]],
-        type: "Point"
-      }
-    } else shape = null;
-
-    const reqObjectData = {
-      id: data.id ? data.id : null,
-      code: data.code ? data.code : null,
-      name: data.name ? data.name : null,
-      district: data.districtCode ? districValue : null,
-      ward: data.wardCode ? wardValue : null,
-      address: data.address ? data.address : null,
-      area: data.area ? data.area : null,
-      totalInvestment: data.totalInvestment ? data.totalInvestment : null,
-      siteCpstCost: data.siteCpstCost ? data.siteCpstCost : null,
-      infIvmCost: data.infIvmCost ? data.infIvmCost : null,
-      managementModel: data.managementModel ? data.managementModel : null,
-      curLandUseStt: data.curLandUseStt ? data.curLandUseStt : null,
-      investmentFunds: data.investmentFunds ? data.investmentFunds : null,
-      economicSectors: this.listEconomicCodes.length > 0 ? ecoValue : null,
-      note: data.note ? data.note : null,
-      createdAt: data.createdAt ? data.createdAt : null,
-      updatedAt: data.updatedAt ? data.updatedAt : null,
-      industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
-      type: data.industrialClustersDetailType ? typeValue : null,
-      shape: shape
-    }
-    if (data.id.toString() === '' || data.id == null) {
-      // Tạo mới
-      data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-      try {
-        this.industrialClustersDetailService.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
-            this.close()
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    } else {
-      // Cập nhật
-      data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-      try {
-        this.industrialClustersDetailService.update(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
-
-            this.close()
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-  }
-
-  back() {
-    this.close()
-  }
-
-  //#endregion
-
-  //#region validate form group
-  get id() {
-    return this.actionFormGroup.get('id');
-  }
-
-  get code() {
-    return this.actionFormGroup.get('code');
-  }
-
-  get name() {
-    return this.actionFormGroup.get('name')
-  }
-
-  get districtCode() {
-    return this.actionFormGroup.get('districtCode')
-  }
-
-  get wardCode() {
-    return this.actionFormGroup.get('wardCode')
-  }
-
-  get address() {
-    return this.actionFormGroup.get('address')
-  }
-
-  get area() {
-    return this.actionFormGroup.get('area')
-  }
-
-  get totalInvestment() {
-    return this.actionFormGroup.get('totalInvestment')
-  }
-
-  get siteCpstCost() {
-    return this.actionFormGroup.get('siteCpstCost')
-  }
-
-  get infIvmCost() {
-    return this.actionFormGroup.get('infIvmCost')
-  }
-
-  get managementModel() {
-    return this.actionFormGroup.get('managementModel')
-  }
-
-  get curLandUseStt() {
-    return this.actionFormGroup.get('curLandUseStt')
-  }
-
-  get numOfUpgIndClt() {
-    return this.actionFormGroup.get('numOfUpgIndClt')
-  }
-
-  get investmentFunds() {
-    return this.actionFormGroup.get('investmentFunds')
-  }
-
-  get economicSectors() {
-    return this.actionFormGroup.get('economicSectors')
-  }
-
-  get createdAt() {
-    return this.actionFormGroup.get('createdAt')
-  }
-
-  get updatedAt() {
-    return this.actionFormGroup.get('updatedAt')
-  }
-
-  get industrialClustersCode() {
-    return this.actionFormGroup.get('industrialClustersCode')
-  }
-
-  get industrialClustersDetailType() {
-    return this.actionFormGroup.get('industrialClustersDetailType')
-  }
-
-  get actionFormGroupControl() {
-    return this.actionFormGroup.controls;
-  }
-  //#endregion
-
-  //#region event emitter
-  open() {
-    this.isHidden = false;
-    // Quận/huyện
-    this.getDistrict()
-    // Thông tin quy hoạch
-    this.getIndCluster()
-    // Loại phân bổ
-    this.getIndClusterDetailType()
-    // Ngành nghề
-    this.loadNodes()
-    //
-    if (this.indCltDetId == "" || this.indCltDetId === undefined) {
-      this.actionFormGroup.patchValue({
-        industrialClustersCode: this.industrialClusterCode,
-        industrialClustersDetailType: this.typeIndClt
-      })
-      this.isCreatePage = true
-    }
-    else {
-      this.loadData(this.indCltDetId);
-      this.isCreatePage = false
-    }
-  }
-
-  close() {
-    this.isHidden = true;
-    this.actionFormGroup.reset()
-    this.actionFormGroup.setValue({
-      id: '',
-      code: '',
-      name: '',
-      districtCode: '',
-      wardCode: '',
-      address: '',
-      area: '',
-      totalInvestment: '',
-      siteCpstCost: '',
-      infIvmCost: '',
-      managementModel: '',
-      curLandUseStt: '',
-      investmentFunds: '',
-      economicSectors: '',
-      note: '',
-      createdAt: '',
-      updatedAt: '',
-      industrialClustersCode: '',
-      industrialClustersDetailType: ''
-    })
-    this.listEconomicCodes = [];
-    this.listEconomicNames = [];
-    this.listWardCodes = [];
-    this.listDistrictCodes = []
-    this.listDetail = null
-    this.industrialClustersDetailService.districtWardCoord = null;
-    this.onClose.emit();
-  }
-
-  unHide() {
-    this.isHidden = false;
-    this.industrialClustersDetailService.districtCode;
-    this.actionFormGroup.patchValue({
-      "districtCode": this.industrialClustersDetailService.districtCode
-    });
-    this.getWard(this.industrialClustersDetailService.districtCode, this.industrialClustersDetailService.wardCode);
-  }
-  //#endregion
-
-  // LẤY QUẬN/HUYỆN
-  getDistrict() {
-    try {
-      this.industrialClustersDetailService.getDistrict().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listDistrictCodes = result.data
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  // LẤY PHƯỜNG/XÃ
-  getWard(districtCode: any, wardCode?: any) {
-    if (districtCode) {
-      try {
-        this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listWardCodes = result.data
-            if (wardCode !== "" && wardCode) {
-              this.actionFormGroup.patchValue({
-                "wardCode": this.industrialClustersDetailService.wardCode
-              });
+        if (data.id.toString() === '' || data.id == null) {
+            // Tạo mới
+            data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+            try {
+                this.industrialParksDetailService.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
             }
-            console.log({ getWardcode: this.wardCode.value });
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
+        } else {
+            // Cập nhật
+            data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+            try {
+                this.industrialParksDetailService.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
+    }
+
+    back() {
+        this.close()
+    }
+
+    //#endregion
+
+    //#region validate form group
+    get id() {
+        return this.actionFormGroup.get('id');
+    }
+
+    get code() {
+        return this.actionFormGroup.get('code');
+    }
+
+    get name() {
+        return this.actionFormGroup.get('name')
+    }
+
+    get districtCode() {
+        return this.actionFormGroup.get('districtCode')
+    }
+
+    get wardCode() {
+        return this.actionFormGroup.get('wardCode')
+    }
+
+    get address() {
+        return this.actionFormGroup.get('address')
+    }
+
+    get area() {
+        return this.actionFormGroup.get('area')
+    }
+
+    get totalInvestment() {
+        return this.actionFormGroup.get('totalInvestment')
+    }
+
+    get siteCpstCost() {
+        return this.actionFormGroup.get('siteCpstCost')
+    }
+
+    get infIvmCost() {
+        return this.actionFormGroup.get('infIvmCost')
+    }
+
+    get managementModel() {
+        return this.actionFormGroup.get('managementModel')
+    }
+
+    get curLandUseStt() {
+        return this.actionFormGroup.get('curLandUseStt')
+    }
+
+    get numOfUpgIndPark() {
+        return this.actionFormGroup.get('numOfUpgIndPark')
+    }
+
+    get investmentFunds() {
+        return this.actionFormGroup.get('investmentFunds')
+    }
+
+    get economicSectors() {
+        return this.actionFormGroup.get('economicSectors')
+    }
+
+    get createdAt() {
+        return this.actionFormGroup.get('createdAt')
+    }
+
+    get updatedAt() {
+        return this.actionFormGroup.get('updatedAt')
+    }
+
+    get industrialParksCode() {
+        return this.actionFormGroup.get('industrialParksCode')
+    }
+
+    get industrialParksDetailType() {
+        return this.actionFormGroup.get('industrialParksDetailType')
+    }
+
+    get actionFormGroupControl() {
+        return this.actionFormGroup.controls;
+    }
+    //#endregion
+
+    //#region event emitter
+    open() {
+        this.selectedCareer = []
+        this.type = this.typeIndPark
+        this.isHidden = false;
+        this.getDistrict();
+        // Thông tin quy hoạch
+        // this.getIndPark();
+        // Loại phân bổ
+        this.getObjTypeByObjClass('IndustrialParksType', this.typeIndPark);
+        // Ngành nghề
+        this.getCareers();
+    }
+
+    close() {
+        this.isHidden = true;
+        this.actionFormGroup.reset()
+        this.actionFormGroup.setValue({
+            id: '',
+            code: '',
+            name: '',
+            districtCode: '',
+            wardCode: '',
+            address: '',
+            area: '',
+            totalInvestment: '',
+            siteCpstCost: '',
+            infIvmCost: '',
+            managementModel: '',
+            curLandUseStt: '',
+            investmentFunds: '',
+            economicSectors: '',
+            note: '',
+            createdAt: '',
+            updatedAt: '',
+            industrialParksCode: '',
+            industrialParksDetailType: ''
         })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
+        this.listWardCodes = [];
+        this.listDistrictCodes = []
+        this.listDetail = null
+        this.industrialParksDetailService.districtWardCoord = null;
+        this.onClose.emit();
     }
-  }
-  // lẤY MÃ THÔNG TIN CCN
-  getIndCluster() {
-    try {
-      this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listClusters = result.data
-        } else {
-          this.toast.error(result.message);
+
+    async unHide() {
+        this.isHidden = false;
+        if (this.industrialParksDetailService.detailId != "") {
+            this.getDistrict();
+            // Ngành nghề
+            this.getCareers();
+            
+            await this.loadDataAfterPopupWard(this.industrialParksDetailService.detailId)
+            this.isCreatePage = false;
+            this.typeIndPark = this.listDetail.type.code
+            this.industrialParkCode = this.listDetail.industrialParksCode
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  // LẤY LOAI PHÂN BỔ
-  getIndClusterDetailType() {
-    try {
-      this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listTypes = result.data
-          this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
-        } else {
-          this.toast.error(result.message);
+        else {
+            this.isCreatePage = true
+            this.actionFormGroup.patchValue({
+                "districtCode": this.industrialParksDetailService.districtCode,
+                "wardCode": this.industrialParksDetailService.wardCode
+            });
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+        this.getWard(this.industrialParksDetailService.districtCode);
     }
-  }
+    //#endregion
 
-  // NGÀNH NGHỀ KINH DOANH
-  // DropDown Tree
-  json2TreeNode(jsonNode: any): TreeNode {
-    let newNode: TreeNode = {
-      leaf: false,
-      data: {
-        id: jsonNode.id,
-        code: jsonNode.code,
-        name: jsonNode.name,
-      }
-    }
-    return newNode;
-  }
-
-  loadNodes() {
-    this.loading = true;
-    this.hideTree = true;
-    try {
-      this.serviceEco.getByParentCode("0").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let treeNodes: TreeNode[] = [];
-          let ecoms: EconomicSectorModel[] = result.data;
-
-          for (let ecom of ecoms) {
-            treeNodes.push(this.json2TreeNode(ecom));
-          }
-
-          this.treeNodes = treeNodes;
-        } else {
-          this.toast.error(result.message);
+    // LẤY QUẬN/HUYỆN
+    getDistrict() {
+        try {
+            this.industrialParksDetailService.getDistrict().subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDistrictCodes = result.data
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
-    this.loading = false;
-  }
 
-  onNodeExpand(event) {
-    const node = event.node;
-
-    try {
-      this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          node.children = [];
-          let ecoms: EconomicSectorModel[] = result.data;
-
-          for (let ecom of ecoms) {
-            node.children.push(this.json2TreeNode(ecom));
-          }
-
-          this.treeNodes = [...this.treeNodes];
-        } else {
-          this.toast.error(result.message);
+    // LẤY PHƯỜNG/XÃ
+    getWard(districtCode: any) {
+        if (districtCode) {
+            try {
+                this.industrialParksDetailService.getWard(districtCode).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.listWardCodes = result.data;
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
-  }
 
-  onNodeSelect(event) {
-    if (this.listDetail != null) {
-      let listEco = this.listDetail['economicSectors']
-      // let eco = ''
-      if (listEco.length > 0) {
-        for (let i = 0; i < listEco.length; i++) {
-          this.listEconomicNames.push(listEco[i]['name'])
-          this.listEconomicCodes.push(listEco[i]['code'])
+    getAllWard() {
+        try {
+            this.industrialParksDetailService.getWardByProvice(74).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listWardCodes = result.data;
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
-      }
     }
 
-    this.listEconomicNames.push(event.node.data.name)
-    this.actionFormGroup.patchValue({
-      "economicSectors": this.listEconomicNames
-    });
-    this.listEconomicCodes.push(event.node.data.code)
-    this.hideTree = true;
-  }
+    getObjTypeByObjClass(type: string, typeDetail: string){
+        try {
+            this.industrialParksDetailService.getIndParkDetailTypeByObjClass(type).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listTypes = result.data
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
+                    this.type = Object.assign({}, ...this.listTypes).name
 
-  onNodeUnselect(event) {
-    this.deleteNodeSelect();
-  }
 
-  deleteNodeSelect() {
-    this.actionFormGroup.patchValue({
-      "economicSectors": null
-    });
-    this.hideTree = true;
-    this.selectedNode = null;
-    this.listEconomicCodes = [];
-    this.listEconomicNames = [];
-    this.listDetail = null
-  }
+                    if (this.indParkDetId == "" || this.indParkDetId === undefined) {
+                        this.actionFormGroup.patchValue({
+                            industrialParksCode: this.industrialParkCode,
+                            industrialParksDetailType: this.type
+                        })
+                        this.isCreatePage = true
+                    }
+                    else {
+                        this.loadData(this.indParkDetId);
+                        this.isCreatePage = false
+                    }
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 
-  openChoseLocation() {
-    this.choseLocationIndCltDetCre.emit({});
-    this.isHidden = true;
-  }
+    getCareers() {
+        try {
+            this.indService.getCareers('name', 'asc', '').subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0){
+                    this.careers = result.data
+                }
+                else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 
+    openChoseLocation() {
+        this.choseLocationIndParkDetCre.emit({});
+        this.isHidden = true;
+    }
+
+    async loadDataAfterPopupWard(id) {
+        try {
+            await this.industrialParksDetailService.getDetail(id).toPromise().then(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.industrialParksDetailService.districtCode,
+                        wardCode: this.industrialParksDetailService.wardCode,
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
+                        area: this.listDetail.area,
+                        totalInvestment: this.listDetail.totalInvestment,
+                        siteCpstCost: this.listDetail.siteCpstCost,
+                        infIvmCost: this.listDetail.infIvmCost,
+                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
+                        curLandUseStt: this.listDetail.curLandUseStt,
+                        investmentFunds: this.listDetail.investmentFunds,
+                        economicSectors: this.listDetail['economicSectors'].length != 0 ? this.listDetail['economicSectors'] : null,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
+                        createdAt: this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt,
+                        industrialParksCode: this.listDetail.industrialParksCode,
+                        industrialParksDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
+                    });
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 }

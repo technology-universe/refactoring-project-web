@@ -25,6 +25,7 @@ import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { District } from '@core/map/constants/district.const';
 import Circle from "@arcgis/core/geometry/Circle";
+import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 
 @Injectable({
   providedIn: 'root'
@@ -46,6 +47,7 @@ export class MapService {
   _searchSpatialGraphic?: Graphic[] = [];
   _dragGraphic?: Graphic;
   _dragEvent: any;
+  districtWard: DistrictWardModel;
 
   wkt: string =
     `PROJCS["BINHDUONG_VN2000",
@@ -927,7 +929,6 @@ export class MapService {
 
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-
     return this.http.put(url, updateData, { headers: headers });
   }
 

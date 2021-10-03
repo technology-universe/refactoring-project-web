@@ -58,7 +58,7 @@
                         <tr class="MainTable_Header">
                             <td rowspan="2">TT</td>
                             <td rowspan="2">Chỉ tiêu</td>
-                            <td [attr.colspan]="data.length">Các tháng năm {{this.year}} so với tháng bình quân năm gốc 2015</td>                          
+                            <td [attr.colspan]="data.length">Các tháng năm {{this.year}} so với tháng bình quân năm gốc {{ this.planDetail.origin }}</td>                          
                             <td rowspan="2">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</td> 
                             <td rowspan="2">Tháng {{this.month}} so với tháng cùng kỳ năm trước</td> 
                             <td rowspan="2">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</td>

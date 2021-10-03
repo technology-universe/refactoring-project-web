@@ -10,7 +10,9 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
 import { MarketCreateComponent } from '../market-create/market-create.component';
 import { MarketDetailCreateComponent } from './market-detail-create/market-detail-create.component';
-import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { MarketDetailService } from '../../shared/services/market-detail.service';
+import { MarketDetailModel } from '../../shared/models/market.model';
+import { MarketDetailDetailComponent } from './market-detail-detail/market-detail-detail.component';
 
 @Component({
   selector: 'market-detail',
@@ -25,14 +27,16 @@ export class MarketDetailComponent implements OnInit {
   @ViewChild(MarketCreateComponent) _marketCreate;
   @ViewChild(MarketDetailCreateComponent) _marketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(MarketDetailDetailComponent) _detailComponent
 
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+  @Input() marketCode: string;
+  @Input() typeMarket: string;
+  @Input() numOfMarketDetail: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
+  listMarketDetail: MarketDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -52,16 +56,16 @@ export class MarketDetailComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
-  indCltDetId: string;
+  marketId: string;
   isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private marketDetailService: MarketDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -74,11 +78,12 @@ export class MarketDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.marketDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listMarketDetail = result.data;
+          this.listMarketDetail = this.listMarketDetail.filter(item => item.type.code === type
+                                               && item.marketsCode == this.marketCode);
         } else {
           this.toast.error(result.message);
         }
@@ -93,17 +98,12 @@ export class MarketDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
   }
 
-  // edit(id: string) {
-  //   this.industrialClustersDetailService.planningId = id
-  //   this.openCreate()
-  // }
-
   delete(id: string) {
-    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
+    this.title = "zoning-management-market-det-confirmdelete_title";
+    this.subTitle = "zoning-management-market-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -111,11 +111,11 @@ export class MarketDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+      this.marketDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
         } else {
           this.toast.error(result.message);
         }
@@ -131,9 +131,9 @@ export class MarketDetailComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    if (this.industrialClusterCode !== "") {
+    if (this.marketCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
     } else {
       this.isCreatePage = true;
     }
@@ -160,23 +160,49 @@ export class MarketDetailComponent implements OnInit {
   //#endregion
 
   //#region industrial cluster detail create
-  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
+  openMarketDetailCreate(marketDetId: string, isEdit: number) {
+    if (marketDetId == '' && isEdit == 1) {
+      let parent = this.numOfMarketDetail
+      let child = this.listMarketDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+        }
+      }
+    }
     if (!this.isShowIndCltDetailCreate) {
-      this._marketDetailCreate.industrialClusterCode = this.industrialClusterCode;
-      this._marketDetailCreate.typeIndClt = this.typeIndClt;
+      this._marketDetailCreate.marketCode = this.marketCode;
+      this._marketDetailCreate.typeMarket = this.typeMarket;
 
-      this.indCltDetId = indCltDelId;
-      this._marketDetailCreate.indCltDetId = this.indCltDetId;
+      this.marketId = marketDetId;
+      this._marketDetailCreate.marketId = this.marketId;
       this._marketDetailCreate.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
     else this._marketDetailCreate.close();
   }
 
-  closeIndustrialClusterDetailCreate() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+  closeMarketDetailCreate() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
+  openDetailComponent(id: string) {
+    this._detailComponent.marketDetailId = id
+    this._detailComponent.marketCode = this.marketCode
+    this._detailComponent.typeMarket = this.typeMarket;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+  }
 }

@@ -30,7 +30,7 @@ import { IndustrialParkComponent } from '../industrial-park/industrial-park.comp
 import { PetrolComponent } from '../petrol/petrol.component';
 import { LpgComponent } from '../lpg/lpg.component';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
-
+import { MarketDetailService } from '../shared/services/market-detail.service';
 
 @Component({
   selector: 'app-main',
@@ -113,13 +113,17 @@ export class MainComponent implements AfterViewInit {
   isHiddenPopup: boolean = false;
   // popup editor
   selectedLayerToUpdate: LayerEditorModel;
+  mapImageLayers: any;
+  listLayers: LayerListModel[] = [];
+  //listFeatureLayers: ListFeatureLayersModal[] = [];
   //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
     private toast: ToastrService, private translate: TranslateService, private cdRef: ChangeDetectorRef,
     private stageService: StageService, private industrialClustersService: IndustrialClustersService,
     private industrialClustersDetailService: IndustrialClustersDetailService,
-    private authService: AuthService) {
+    private authService: AuthService,
+    private marketDetailService: MarketDetailService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
@@ -130,6 +134,7 @@ export class MainComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initMap();
+    // this.addAllLayersToMap();
     this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
       if (e.geometry) {
@@ -156,9 +161,10 @@ export class MainComponent implements AfterViewInit {
       } else {
         this._popup.close();
       }
-    })
-
+    });
+    
     // this.loadDataStage();
+    this.openLayerlist();
   }
 
   ngOnDestroy(): void {
@@ -181,6 +187,35 @@ export class MainComponent implements AfterViewInit {
     this._districtBasemapImage = this.mapService.initDistrictBasemapImage();
     this._wardFeatureLayer = this.mapService.initWardFeatureLayer();
   }
+
+  // addAllLayersToMap(){
+  //   try {
+  //     this.layerListService.getList("").subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         this.listLayers = result.data as LayerListModel[];
+  //         for (let item of this.listLayers){
+  //           if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+  //             let layer = this.mapService.initFeatureLayer(item.layerUrl);    
+  //             layer.visible = false;
+  //             this.listFeatureLayers.push({
+  //               data: item,
+  //               layer: layer
+  //             });
+  //             this.listMapServerId.push(this.returnMapServerId(item.layerUrl));
+  //           }
+  //         }
+  //         this.mapImageLayers = this.mapService.initAllImageLayers(this.listMapServerId);
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
 
   getClickData(e) {
     try {
@@ -543,8 +578,12 @@ export class MainComponent implements AfterViewInit {
         obj["shape"] = _value;
       }
       // set value "" change value null
-      if (obj[key] === '') {
-        obj[key] = null;
+      // if (obj[key] === '') {
+      //   obj[key] = null;
+      // }
+      // set toString when number
+      if (Number(obj[key])) {
+        obj[key] = obj[key].toString();
       }
     }
     return obj;
@@ -624,21 +663,23 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
+    console.log(obj);
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
-
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.mapService.removeDragGraphic();
+          this._popupEditor.close();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
           if (obj.shape) {
-            this._view.center.x = this._view.center.x + 1000;
-            this._view.goTo(this._view.center);
+            //this._view.center.x = this._view.center.x + 1000;
+            //this._view.goTo(this._view.center);
             this.getClickData({ Id: featureId });
           } else {
             // this.mapImageLayers.refresh();
-            this.getClickData({ Id: featureId })
+            this.getClickData({ Id: featureId });
+            this._popupEditor.closeAndRemoveGraphic();
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -699,7 +740,7 @@ export class MainComponent implements AfterViewInit {
           this.openIndustrialCluster();
           this.closeOtherWidgets("industrial-cluster");
           break;
-        case "ITPIndustrialParksDetail":
+        case "ITPIndustrialParkDetail":
           this.openIndustrialPark();
           this.closeOtherWidgets("industrial-park");
           break;
@@ -707,7 +748,7 @@ export class MainComponent implements AfterViewInit {
           this.openMarket();
           this.closeOtherWidgets("market");
           break;
-        case "ITPSupermarketDetail":
+        case "ITPSuperMarketDetail":
           this.openSuperMarket();
           this.closeOtherWidgets("supermarket");
           break;
@@ -747,6 +788,7 @@ export class MainComponent implements AfterViewInit {
 
   closePopupWard() {
     this.mapService.resetDraw();
+    // this._industrialCluster.unHide();
   }
   onSelectLocation() {
     this.mapService.drawPoint((coord, geometry) => {
@@ -763,6 +805,14 @@ export class MainComponent implements AfterViewInit {
       this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._popupDataWard.close();
+      if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+        this.mapService.districtWard.district.Code = $event.districtCode;
+        this.mapService.districtWard.ward.Code = $event.wardCode;
+      } else {
+        this.mapService.districtWard.shape.coordinates = this.addingFeatureDistWardCoord;
+        this.mapService.districtWard.district.code = this.addingFeatureDistWard.district.code;
+        this.mapService.districtWard.ward.code  = this.addingFeatureDistWard.ward.code;
+      }
       switch ($event.widget) {
         case "industrial-cluster":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -780,6 +830,7 @@ export class MainComponent implements AfterViewInit {
           this._industrialPark.unHide();
           break;
         case "market":
+          this.marketDetailService.onSelectDistrictWard(this.mapService.districtWard);
           this._market.unHide();
           break;
         case "supermarket":

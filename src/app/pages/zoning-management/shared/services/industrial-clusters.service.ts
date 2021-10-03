@@ -3,11 +3,43 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
+import { IndustrialClustersModel } from '../models/industrial-clusters.model';
 
 @Injectable({
     providedIn: 'root'
 })
 export class IndustrialClustersService {
+    sample: IndustrialClustersModel = {
+        id: '',
+        createdAt: '',
+        code: '',
+        stageCode: '',
+        attachedFile: '',
+        numOfNewIndClt: '',
+        accOfIndClt: '',
+        accOfIndCltLandArea: '',
+        fillRate: '',
+        priIndustry: '',
+        maxArea: '',
+        maxAreaAftExp: '',
+        numOfNewIndCltExp: '',
+        numOfUpgIndClt: '',
+        siteCpstCost: '',
+        infIvmCost: '',
+        infIvmCostOutSide: '',
+        upgIndCltCost: '',
+        updatedAt: '',
+        isActive: '',
+        stage: {
+            id: '',
+            code: '',
+            name: '',
+            createdAt: '',
+            fromDate: '',
+            toDate: ''
+        }
+    }
+    indCltId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 
@@ -67,4 +99,15 @@ export class IndustrialClustersService {
         return this.http.get(url, {headers: headers});
     }
 
+    getCareers(sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+          return this.http.get(url, {headers: headers});
+    }
 }

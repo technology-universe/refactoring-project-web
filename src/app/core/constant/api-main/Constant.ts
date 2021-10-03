@@ -370,20 +370,45 @@ export const Constant = {
     ITP_INDUSTRIAL_PARK_DELETE: "ITPIndustrialPark/{id}",
 
     // ITP Market
-    ITP_MARKET_LIST: 'ITPMarket',
-    ITP_MARKET_SEARCH: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_LIST: "ITPMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MARKET_DETAIL: 'ITPMarket/{id}',
     ITP_MARKET_CREATE: "ITPMarket",
     ITP_MARKET_UPDATE: "ITPMarket/{id}",
     ITP_MARKET_DELETE: "ITPMarket/{id}",
 
     // ITP Mall
-    ITP_MALL_LIST: 'ITPMall',
-    ITP_MALL_SEARCH: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MALL_LIST: "ITPMall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     ITP_MALL_DETAIL: 'ITPMall/{id}',
     ITP_MALL_CREATE: "ITPMall",
     ITP_MALL_UPDATE: "ITPMall/{id}",
     ITP_MALL_DELETE: "ITPMall/{id}",
+
+        // ITP TARGET PLANNING
+    ITP_TARGET_PLANNING_LIST: 'ITPTargetPlanning',
+    ITP_TARGET_PLANNING_GETBYPLAN: 'ITPTargetPlanning/GetByPlan?planId={planId}&classCode={classCode}',
+    ITP_TARGET_PLANNING_SEARCH: "ITPTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_TARGET_PLANNING_DETAIL: 'ITPTargetPlanning/{id}',
+    ITP_TARGET_PLANNING_CREATE: "ITPTargetPlanning",
+    ITP_TARGET_PLANNING_UPDATE: "ITPTargetPlanning/{id}",
+    ITP_TARGET_PLANNING_DELETE: "ITPTargetPlanning/{id}",
+
+    // ITP DIARY PLANNING
+    ITP_DIARY_PLANNING_LIST: 'ITPDiaryPlanning',
+    ITP_DIARY_PLANNING_GETBYPLAN: 'ITPDiaryPlanning/GetByPlan?planId={planId}&classCode={classCode}&sortBy={sortBy}&sortOrder={sortOrder}',
+    ITP_DIARY_PLANNING_SEARCH: "ITPDiaryPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_DIARY_PLANNING_DETAIL: 'ITPDiaryPlanning/{id}',
+    ITP_DIARY_PLANNING_CREATE: "ITPDiaryPlanning",
+    ITP_DIARY_PLANNING_UPDATE: "ITPDiaryPlanning/{id}",
+    ITP_DIARY_PLANNING_DELETE: "ITPDiaryPlanning/{id}",
+
+    // ITP DIARY TARGET PLANNING
+    ITP_DIARY_TARGET_PLANNING_LIST: 'ITPDiaryTargetPlanning',
+    ITP_DIARY_TARGET_PLANNING_GETBYTARGETID: 'ITPDiaryTargetPlanning/GetByTargetId?targetId={targetId}&sortBy={sortBy}&sortOrder={sortOrder}',
+    ITP_DIARY_TARGET_PLANNING_SEARCH: "ITPDiaryTargetPlanning?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_DIARY_TARGET_PLANNING_DETAIL: 'ITPDiaryTargetPlanning/{id}',
+    ITP_DIARY_TARGET_PLANNING_CREATE: "ITPDiaryTargetPlanning",
+    ITP_DIARY_TARGET_PLANNING_UPDATE: "ITPDiaryTargetPlanning/{id}",
+    ITP_DIARY_TARGET_PLANNING_DELETE: "ITPDiaryTargetPlanning/{id}",
 
     //DEPARTMENT CATEGORY
     DEPARTMENT_LIST: 'Department',
@@ -424,6 +449,18 @@ export const Constant = {
     INDICATOR_TIME_LIST: 'IndicatorTime',
     INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
     
+    INDICATOR_YEAR_LIST: 'IndicatorYear',
+    INDICATOR_YEAR_DETAIL: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_CREATE: 'IndicatorYear',
+    INDICATOR_YEAR_UPDATE: 'IndicatorYear/{id}',
+    INDICATOR_YEAR_DELETE: "IndicatorYear/{id}",
+
+    INDICATOR_ORIGIN_LIST: 'IndicatorOrigin',
+    INDICATOR_ORTIGIN_DETAIL: 'IndicatorOrigin/{id}',
+    INDICATOR_ORIGIN_CREATE: 'IndicatorOrigin',
+    INDICATOR_ORIGIN_UPDATE: 'IndicatorOrigin/{id}',
+    INDICATOR_ORIGIN_DELETE: "IndicatorOrigin/{id}",
+    
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
@@ -449,7 +486,15 @@ export const Constant = {
     ITP_IND_CLT_DET_CREATE: "ITPIndustrialClusterDetail",
     ITP_IND_CLT_DET_UPDATE: "ITPIndustrialClusterDetail/{id}",
     ITP_IND_CLT_DET_DELETE: "ITPIndustrialClusterDetail/{id}",
-    
+
+    // ITP PARK DETAIL
+    ITP_IND_PARK_DET_LIST: 'ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_IND_PARK_DET_SEARCH: "ITPIndustrialParkDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_IND_PARK_DET_DETAIL: 'ITPIndustrialParkDetail/{id}',
+    ITP_IND_PARK_DET_CREATE: "ITPIndustrialParkDetail",
+    ITP_IND_PARK_DET_UPDATE: "ITPIndustrialParkDetail/{id}",
+    ITP_IND_PARK_DET_DELETE: "ITPIndustrialParkDetail/{id}",
+
     //
     OBJ_TYPE_GET_LIST: 'ObjType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     OBJ_TYPE_OBJ_CLASS: 'ObjType/byObjClass/{objClass}',
@@ -458,6 +503,34 @@ export const Constant = {
     HIDE_CATEGORY_LIST: 'HideCategory?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     HIDE_CATEGORY_CREATE: 'HideCategory',
     HIDE_CATEGORY_UPDATE: 'HideCategory/{id}',
-    HIDE_CATEGORY_DELETE: 'HideCategory/{id}?objClass={objClass}'
+    HIDE_CATEGORY_DELETE: 'HideCategory/{id}?objClass={objClass}',
+
+    CAREER_LIST: 'Career?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    CAREER_CREATE: 'Career',
+    CAREER_UPDATE: 'Career/{id}',
+    CAREER_DELETE: 'Career/{id}',
+    CAREER_GET_BY_ID: 'Career/{id}',
+
+    // ITP PARK DETAIL
+    ITP_MARKET_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_MARKET_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_MARKET_DET_DETAIL: 'ITPMarketDetail/{id}',
+    ITP_MARKET_DET_CREATE: "ITPMarketDetail",
+    ITP_MARKET_DET_UPDATE: "ITPMarketDetail/{id}",
+    ITP_MARKET_DET_DELETE: "ITPMarketDetail/{id}",
+
+    // ITP Market
+    ITP_SUPERMARKET_LIST: "ITPSuperMarket?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_SUPERMARKET_DETAIL: 'ITPSuperMarket/{id}',
+    ITP_SUPERMARKET_CREATE: "ITPSuperMarket",
+    ITP_SUPERMARKET_UPDATE: "ITPSuperMarket/{id}",
+    ITP_SUPERMARKET_DELETE: "ITPSuperMarket/{id}",
+    // ITP PARK DETAIL
+    ITP_SUPERMARKET_DET_LIST: 'ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_SUPERMARKET_DET_SEARCH: "ITPSuperMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_SUPERMARKET_DET_DETAIL: 'ITPSuperMarketDetail/{id}',
+    ITP_SUPERMARKET_DET_CREATE: "ITPSuperMarketDetail",
+    ITP_SUPERMARKET_DET_UPDATE: "ITPSuperMarketDetail/{id}",
+    ITP_SUPERMARKET_DET_DELETE: "ITPSuperMarketDetail/{id}"
     
 }

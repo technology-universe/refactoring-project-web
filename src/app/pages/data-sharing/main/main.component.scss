@@ -8,6 +8,10 @@
     width: 100px;
 }
 
+.text-overflow{
+    width: 95%!important;
+}
+
 td {
     height: 55px!important;
     max-height: 60px!important;
@@ -30,4 +34,9 @@ td {
             color: #555!important;
         }
     }
+}
+
+.edit-hover {
+    width: 30px !important;; 
+    padding: 0;
 }

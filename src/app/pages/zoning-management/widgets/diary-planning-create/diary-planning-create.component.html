@@ -1,0 +1,23 @@
+<ng-template #modal>
+    <div class="modal-header m-auto">
+        <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+    </div>
+    <div class="modal-body text-center">
+        <b class="mb-2" *ngIf="isCreatePage">Nội dung nhật ký</b>
+        <b class="mb-2" *ngIf="!isCreatePage">Nội dung nhật ký</b>
+        <p class="sub-title"></p>
+        <div class="mx-auto">
+            <form class="form" [formGroup]='actionFormGroup'>
+
+                <input type="hidden" formControlName="id">
+                
+                <div class="row">
+                    <textarea type="text" class="form-control form-control-lg" formControlName="content" rows="10"></textarea>
+                </div>
+            </form>
+
+            <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' | translate}}</button>
+            <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+        </div>
+    </div>
+</ng-template>

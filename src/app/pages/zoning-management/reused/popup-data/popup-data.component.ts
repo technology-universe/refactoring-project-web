@@ -17,6 +17,7 @@ import { LayerListService } from '../../shared/services/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
+import { IndustrialParkService } from '@app/pages/zoning-management/shared/services/industrial-park.service';
 
 @Component({
   selector: 'zoning-popup-data',
@@ -81,7 +82,8 @@ export class PopupDataComponent implements OnInit {
 
   constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService,
-    private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService) {
+    private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService,
+    private industrialParksService: IndustrialParkService) {
   }
 
   ngOnInit(): void {
@@ -104,7 +106,7 @@ export class PopupDataComponent implements OnInit {
         }
       }, error => {
         this.toast.error(error.statusText);
-      })
+      });
     } catch (error) {
       this.toast.error(error.statusText);
     }
@@ -232,13 +234,14 @@ export class PopupDataComponent implements OnInit {
         this.loadDataIndustrialClusters(res.industrialClustersCode);
         break;
 
-      case "ITPIndustrialParksDetail":
+      case "ITPIndustrialParkDetail":
+        this.loadDataIndustrialParks(res.industrialParksCode);
         break;
 
       case "ITPMarketDetail":
         break;
 
-      case "ITPSupermarketDetail":
+      case "ITPSuperMarketDetail":
         break;
 
       case "ITPMallDetail":
@@ -370,6 +373,48 @@ export class PopupDataComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  loadDataIndustrialParks(code) {
+    try {
+      this.industrialParksService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadDataMarket(code) {
+    try {
+      this.industrialParksService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+
 
 
   //#endregion
