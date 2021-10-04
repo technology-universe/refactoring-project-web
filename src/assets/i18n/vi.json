@@ -1181,6 +1181,12 @@
     "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
     "indicator-plan_buttonViewReport": "Báo cáo theo mẫu",
     "indicator-plan_buttonViewData": "Xem dữ liệu",
+    "indicator-plan-forecast": "Dự báo",
+    "indicator-plan-forecastUnitId": "Đơn vị của Dự báo",
+    "indicator-plan-growthRate": "Tốc độ tăng trưởng",
+    "indicator-plan-growthRateUnitId": "Đơn vị của Tốc độ tăng trưởng",
+    "indicator-plan-unit_label": "ĐVT",
+
 
     "indicator-target": "Chỉ tiêu",
     "indicator-target-create": "Tạo chỉ tiêu",
