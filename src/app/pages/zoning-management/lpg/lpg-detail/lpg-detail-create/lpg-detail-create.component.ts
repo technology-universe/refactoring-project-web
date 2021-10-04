@@ -308,9 +308,9 @@ export class LpgDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
-        await this.getLpgDetailType()
         await this.getDistrict()
         await this.getWard(this.lpgDetailService.districtCode);
+        await this.getLpgDetailType()
 
         let result = this.lpgDetailService.detailFormGroup.value
         this.actionFormGroup.setValue({
