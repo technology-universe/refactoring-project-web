@@ -420,10 +420,9 @@ export const Constant = {
     DEPARTMENT_DELETE: "Department/{id}",
 
     //POSITION CATEGORY
-    POSITION_LIST: 'Position',
+    POSITION_LIST: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     POSITION_DETAIL: 'Position/{id}',
     POSITION_GET_BY_PARENTID: "Position/of/{id}",
-    POSITION_SEARCH: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     POSITION_CREATE: 'Position',
     POSITION_UPDATE: 'Position/{id}',
     POSITION_DELETE: "Position/{id}",

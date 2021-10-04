@@ -76,6 +76,7 @@ export class DetailMarketComponent implements OnInit {
     }
 
     closeCreateComponent() {
+        this.marketId = this.service.marketId
         this.getDetail()
     }
 
@@ -137,6 +138,7 @@ export class DetailMarketComponent implements OnInit {
     }
 
     closeMarketDetail() {
+        this.marketId = this.service.marketId;
         this.getDetail()
     }
 

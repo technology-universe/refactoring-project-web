@@ -20,8 +20,8 @@ export class MainComponent implements OnInit {
   pageSize: number = 10;
 
   searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+  sortBy: string = 'code';
+  sortOrder: string = 'asc';
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -32,29 +32,12 @@ export class MainComponent implements OnInit {
   constructor(private router: Router, private service: PositionService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.loadData();
+    this.loadData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
-  loadData() {
+  loadData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      this.service.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.positions = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.service.search(sortOrder, sortBy, searchKey).subscribe(rs => {
+      this.service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.positions = result.data;
@@ -72,7 +55,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    this.loadData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
   create() {
@@ -97,7 +80,7 @@ export class MainComponent implements OnInit {
           if (result.code == 0) {
               this.toast.success(this.translate.instant("delete-success"));
 
-              this.loadData();
+              this.loadData(this.sortBy, this.sortOrder, this.searchKey);
           } else {
               this.toast.error(result.message);
           }

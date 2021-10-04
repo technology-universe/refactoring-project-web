@@ -114,11 +114,11 @@ export class MainComponent implements OnInit {
         this.loading = false;
     }
 
-    searchData(sortOrder: string, sortBy: string, searchKey: string) {
+    searchData(sortBy: string, sortOrder: string, searchKey: string) {
         this.loading = true;
 
         try {
-          this.service.search(sortOrder, sortBy, searchKey).subscribe(rs => {
+          this.service.search(sortBy, sortOrder, searchKey).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               let treeNodes: TreeNode[] = [];

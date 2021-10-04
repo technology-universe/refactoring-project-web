@@ -147,6 +147,7 @@ export class DetailParkComponent implements OnInit {
     }
 
     closeIndustrialParkDetail() {
+        this.indParkId = this.service.indParkId
         this.getDetail()
     }
 

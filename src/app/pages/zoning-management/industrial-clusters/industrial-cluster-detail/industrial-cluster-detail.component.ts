@@ -157,7 +157,6 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-      this._industrialClusterDetailCreateComponent.indCltDetId = this.industrialClustersDetailService.detailId
       this._industrialClusterDetailCreateComponent.unHide();  
   }
   //#endregion
