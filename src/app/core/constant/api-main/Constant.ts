@@ -441,7 +441,7 @@ export const Constant = {
     INDICATOR_TARGET_DETAIL: 'IndicatorTarget/{id}',
     INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INDICATOR_TARGET_PARENTID: "IndicatorTarget/of/{id}",
-    INDICATOR_TARGET_PLANID: "IndicatorTarget/PlanId/{id}",
+    INDICATOR_TARGET_PLANID: "IndicatorTarget/PlanId/{id}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INDICATOR_TARGET_CREATE: 'IndicatorTarget',
     INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
     INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",
