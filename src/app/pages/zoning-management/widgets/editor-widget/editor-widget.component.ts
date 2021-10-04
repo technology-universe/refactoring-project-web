@@ -16,37 +16,38 @@ import { Constant } from '@core/constant/api-main/Constant';
   styleUrls: ['./editor-widget.component.scss']
 })
 export class EditorWidgetComponent implements OnInit {
-/******************************
-   **Component hiển thị đồng bộ**
-   **giao diện của layerlist*****
-   ******************************/ 
-   @Output() onSelectLayer = new EventEmitter<object>();
-   @Output() onClose = new EventEmitter<object>();
-   @Output() onAction = new EventEmitter<object>();
+  /******************************
+     **Component hiển thị đồng bộ**
+     **giao diện của layerlist*****
+     ******************************/
+  @Output() onSelectLayer = new EventEmitter<object>();
+  @Output() onClose = new EventEmitter<object>();
+  @Output() onAction = new EventEmitter<object>();
 
-   scrollbarConfig: PerfectScrollbarConfigInterface = {};
-   isHiddenEditorWidget: boolean = true;
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  isHiddenEditorWidget: boolean = true;
 
-   selectboxTitle: string = "search-widget-selectbox_title";
-   listLayers: LayerListModel[] = [];
+  selectboxTitle: string = "search-widget-selectbox_title";
+  listLayers: LayerListModel[] = [];
 
-   selectedLayer: LayerListModel;
-   selectedLayerFields: any;
+  selectedLayer: LayerListModel;
+  selectedLayerFields: any;
 
-   isAddingFeature: boolean = false;
-   addingData: any;
+  isAddingFeature: boolean = false;
+  isContinueAdding: boolean = false;
+  addingData: any;
+  coordShow: string = '';
+  apiUrl = environment.MAIN_API_URL;
 
-   apiUrl = environment.MAIN_API_URL;
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService,
+    private toast: ToastrService) {
+  }
 
-   constructor(public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
-    private toast:ToastrService) { 
-   }
- 
-   ngOnInit(): void {
-     this.loadData();
-   }
- 
-   loadData(){
+  ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData() {
     try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -62,35 +63,35 @@ export class EditorWidgetComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
- 
-   open(){
-     this.isHiddenEditorWidget = false;
-   }
- 
-   close(){
-     this.isHiddenEditorWidget = true;
-     this.onClose.emit();
-   }
 
-   onSelectLayerForEditor($event){
-    console.log($event)
+  open() {
+    this.isHiddenEditorWidget = false;
+  }
+
+  close() {
+    this.isHiddenEditorWidget = true;
+    this.onClose.emit();
+  }
+
+  onSelectLayerForEditor($event) {
     this.selectedLayer = $event.data as LayerListModel;
     this.onSelectLayer.emit(this.selectedLayer);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
 
-  onAddingFeature(data){
+  onAddingFeature(data) {
     this.isAddingFeature = true;
     this.addingData = data;
+    this.coordShow = this.addingData.coord[0] + "," + this.addingData.coord[1];
   }
 
-  submitAdd(){
+  submitAdd() {
     this.onAction.emit({
       type: "submit"
     })
   }
 
-  refreshAdd(){
+  refreshAdd() {
     this.isAddingFeature = false;
     this.addingData = null;
 
@@ -99,7 +100,7 @@ export class EditorWidgetComponent implements OnInit {
     })
   }
 
-  cancelAdd(){
+  cancelAdd() {
     this.isAddingFeature = false;
     this.addingData = null;
     this.loadData();
@@ -108,4 +109,21 @@ export class EditorWidgetComponent implements OnInit {
       type: "cancel"
     })
   }
+
+  //#region continue adding after add success
+  onAddingSuccess() {
+    this.isContinueAdding = true;
+    this.isAddingFeature = false;
+  }
+
+  continueAdding() {
+    this.isContinueAdding = false;
+    this.refreshAdd();
+  }
+
+  cancelContinueAdding() {
+    this.isContinueAdding = false;
+    this.cancelAdd();
+  }
+  //#endregion
 }
