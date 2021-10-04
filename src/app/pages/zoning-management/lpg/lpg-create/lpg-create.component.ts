@@ -12,6 +12,10 @@ import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
 import { LpgService } from '../../shared/services/lpg.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
+import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
+import { TargetPlanningService } from '../../shared/services/target-planning.service';
 
 @Component({
   selector: 'lpg-create',
@@ -24,6 +28,9 @@ export class LpgCreateComponent implements OnInit {
     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
     ********************************/
     @ViewChild(LpgDetailComponent) _lpgDetail;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
+
     @Input() lpgId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
@@ -43,9 +50,18 @@ export class LpgCreateComponent implements OnInit {
     liststageCodes: StageModel[] = []
     isDisabledButton: boolean = false
 
-    constructor(public service: LpgService, public toast: ToastrService, 
-                public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService) {
+    // Target && Diary
+    numberOfTarget: string;
+    diary: string;
+
+    constructor(public service: LpgService
+        , public targetPlanningService: TargetPlanningService
+        , public diaryPlanningService: DiaryPlanningService
+        
+        , public toast: ToastrService
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -254,6 +270,8 @@ export class LpgCreateComponent implements OnInit {
                         isActive: this.lpgDetail.isActive == '1'? true : false,
                     });
 
+                    this.loadTarget();
+                    this.loadDiary();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -516,6 +534,48 @@ export class LpgCreateComponent implements OnInit {
         }
         else {
             window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
+    }
+
+
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.lpgDetail.id;
+        this._targetPlanningComponent.classCode = "ITPLpgDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.lpgDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPLpgDetail";
+        this._diaryPlanningComponent.open();
+    }
+
+    loadTarget() {
+        try {
+            this.targetPlanningService.getListByPlan(this.lpgDetail.id, "ITPLpgDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.numberOfTarget = result.data.length;
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadDiary() {
+        try {
+            this.diaryPlanningService.getListByPlan(this.lpgDetail.id, "ITPLpgDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    //this.diary = result.data.length;
+                    if(result.data.length > 0) {
+                        this.diary = result.data[result.data.length - 1].updateAt;
+                    }
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
 }

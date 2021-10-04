@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
@@ -18,6 +18,7 @@ import { DiaryPlanningCreateComponent } from '../../widgets/diary-planning-creat
 export class DiaryPlanningComponent implements OnInit {
 
   @ViewChild('deleteModal') deleteModal;
+  @Output() passEntry: EventEmitter<any> = new EventEmitter();
 
   planId: string;
   classCode: string;
@@ -58,6 +59,7 @@ export class DiaryPlanningComponent implements OnInit {
 
   close() {
     this.isHidden = true;
+    this.passEntry.emit();
   }
 
   loadData() {
