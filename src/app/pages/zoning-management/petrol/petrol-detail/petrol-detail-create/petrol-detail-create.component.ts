@@ -300,10 +300,11 @@ export class PetrolDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.getDistrict()
-        this.getWard(this.petrolDetailService.districtCode);
+        await this.getDistrict()
+        await this.getWard(this.petrolDetailService.districtCode);
+        await this.getPetrolDetailType()
 
         let result = this.petrolDetailService.detailFormGroup.value
         this.actionFormGroup.setValue({
@@ -339,9 +340,9 @@ export class PetrolDetailCreateComponent implements OnInit {
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.petrolDetailService.getDistrict().subscribe(rs => {
+            this.petrolDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -357,20 +358,13 @@ export class PetrolDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any) {
         if (districtCode) {
             try {
-                this.petrolDetailService.getWard(districtCode).subscribe(rs => {
+                this.petrolDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            setTimeout(() => {
-                                this.actionFormGroup.patchValue({
-                                    "wardCode": this.mapService.districtWard.ward.code
-                                });
-                            }, 200);
-                        }
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -384,9 +378,9 @@ export class PetrolDetailCreateComponent implements OnInit {
     }
 
     // LẤY LOAI PHÂN BỔ
-    getPetrolDetailType() {
+    async getPetrolDetailType() {
         try {
-            this.petrolDetailService.getPetrolDetailType().subscribe(rs => {
+            await this.petrolDetailService.getPetrolDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data

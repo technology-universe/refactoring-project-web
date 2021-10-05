@@ -76,6 +76,7 @@ export class DetailSupermarketComponent implements OnInit {
   }
 
   closeCreateComponent() {
+    this.supermarketId = this.service.supermarketId
     this.getDetail()
   }
 
@@ -137,6 +138,7 @@ export class DetailSupermarketComponent implements OnInit {
   }
 
   closeSupermarketDetail() {
+    this.supermarketId = this.service.supermarketId
     this.getDetail()
   }
 

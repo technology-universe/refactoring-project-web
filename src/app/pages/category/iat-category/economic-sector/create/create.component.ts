@@ -50,7 +50,7 @@ export class CreateComponent implements OnInit {
         this.hideTree = true;
     }
 
-    ngOnInit(): void {
+    async ngOnInit(): Promise<void> {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required]),
@@ -65,7 +65,7 @@ export class CreateComponent implements OnInit {
             this.showValue = '1';
             this.isShow = true;
         }
-        this.loadNodes();
+        await this.loadNodes();
     }
 
     get id() {
@@ -107,6 +107,8 @@ export class CreateComponent implements OnInit {
                         "name": this.economicDetail.name,
                         "parentText": this.economicDetail.parent == null ? "" : (this.economicDetail.parent.code + ": " + this.economicDetail.parent.name),
                     });
+                    this.parentId = this.economicDetail.parent == null ? '' : this.economicDetail.parentId
+                    this.parentCode = this.economicDetail.parent == null ? '' : this.economicDetail.parentCode
                     this.showValue = this.economicDetail.show
                     if (this.showValue == '0') {
                         this.isShow = false;
@@ -197,11 +199,11 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes() {
+    async loadNodes() {
         this.loading = true;
 
         try {
-            this.service.getByParentCode("0").subscribe(rs => {
+            await this.service.getByParentCode("0").toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     let treeNodes: TreeNode[] = [];

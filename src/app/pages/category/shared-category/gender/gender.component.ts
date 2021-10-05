@@ -18,7 +18,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 })
 export class GenderComponent implements OnInit {
     allGenders: GenderModel[] = [];
-
+    listGenderSync: GenderModel[] = []
     page: number = 1;
     pageSize: number = 10;
 
@@ -36,6 +36,7 @@ export class GenderComponent implements OnInit {
     isHide: boolean
     lgspList: LgspGender[] = []
     isLoading: boolean;
+    isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private genderService: GenderService, 
@@ -51,6 +52,9 @@ export class GenderComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.allGenders = result.data;
+                    if (this.isSearch == false) {
+                        this.listGenderSync = this.allGenders
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -64,6 +68,7 @@ export class GenderComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true;
         this.searchKey = $event['search_string'];
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -94,7 +99,7 @@ export class GenderComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as GenderModel
-            if (this.allGenders.length == 0) {
+            if (this.listGenderSync.length == 0) {
                 await this.genderService.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -106,7 +111,7 @@ export class GenderComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let gender of this.allGenders) {
+                for (let gender of this.listGenderSync) {
                     if (gender.lgspId == lgsp.GIOITINH) {
                         exist = 1;
                         if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
@@ -165,14 +170,14 @@ export class GenderComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.allGenders.length == 0) {
+            if (this.listGenderSync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let gender of this.allGenders) {
+                for (let gender of this.listGenderSync) {
                     if (gender.lgspId == lgsp.GIOITINH) {
                         exist = 1;
                         if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {

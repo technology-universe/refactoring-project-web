@@ -179,6 +179,7 @@ export class MallComponent implements OnInit {
             }
             this.passStageCode = this.stage
             this._mallCreate.passStageCode = this.passStageCode
+            this.mallService.mallId = id
             this._mallCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
@@ -215,6 +216,7 @@ export class MallComponent implements OnInit {
     openDetailComponent(id: string) {
         if (!this.isShowDetail) {
             this._detailComponent.mallId = id
+            this.mallService.mallId = id
             this._detailComponent.open() 
             this.isShowDetail = !this.isShowDetail;
         }
