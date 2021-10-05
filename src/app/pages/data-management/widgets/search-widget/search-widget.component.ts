@@ -202,7 +202,7 @@ export class SearchWidgetComponent implements OnInit {
 
   clearAttributesSearch(){
     this.searchKey = "";
-    this._searchbox.refresh();
+    if (this._searchbox) this._searchbox.refresh();
     this.searchKeyForDownload = "";
     this.showingResults = [];
     this.allResults = [];
