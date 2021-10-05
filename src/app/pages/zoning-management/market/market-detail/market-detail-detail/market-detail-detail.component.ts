@@ -116,7 +116,7 @@ export class MarketDetailDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._marketDetailCreateComponent.marketDetId = this.marketDetail.id
+    this._marketDetailCreateComponent.marketId = this.marketDetail.id
     this._marketDetailCreateComponent.unHide();
   }
 

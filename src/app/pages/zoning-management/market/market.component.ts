@@ -155,7 +155,7 @@ export class MarketComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._marketCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 

@@ -94,7 +94,7 @@ export class DetailMarketComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
-                    
+
                     this.back()
                 } else {
                     this.toast.error(result.message);
@@ -108,7 +108,7 @@ export class DetailMarketComponent implements OnInit {
     }
 
     downloadFile() {
-        if (this.marketDetail.attachedFile == '' || this.marketDetail.attachedFile == null){
+        if (this.marketDetail.attachedFile == '' || this.marketDetail.attachedFile == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -118,22 +118,22 @@ export class DetailMarketComponent implements OnInit {
 
     //#region industrial cluster detail
     openMarketDetail(type: string) {
-            if (type == 'CHO_MOI'){
-                this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfEtlMark
-            }
-            else if (type == 'CHO_GIAITOA') {
-                this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfDslMark
-            }
-            else if (type == 'CHO_NANGCAP') {
-                this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfUpgMark
-            }
-            else if (type == 'CHO_DUAKHOIQH') {
-                this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfMarkCanPln
-            }
-            else {}
-            this._marketDetailComponent.marketCode = this.marketDetail.code;
-            this._marketDetailComponent.typeMarket = type;
-            this._marketDetailComponent.open();
+        if (type == 'CHO_MOI') {
+            this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfEtlMark
+        }
+        else if (type == 'CHO_GIAITOA') {
+            this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfDslMark
+        }
+        else if (type == 'CHO_NANGCAP') {
+            this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfUpgMark
+        }
+        else if (type == 'CHO_DUAKHOIQH') {
+            this._marketDetailComponent.numOfmarketDetail = this.marketDetail.numOfMarkCanPln
+        }
+        else { }
+        this._marketDetailComponent.marketCode = this.marketDetail.code;
+        this._marketDetailComponent.typeMarket = type;
+        this._marketDetailComponent.open();
     }
 
     closeMarketDetail() {
@@ -143,11 +143,10 @@ export class DetailMarketComponent implements OnInit {
     choseLocation() {
         this.choseLocationIndCltDet.emit();
         this.isHidden = true;
-      }
-
-      async unHide() {
-        this.isHidden = false;
-        await this._createMarket.unHide().toPromise();
     }
 
+    unHide() {
+        this.isHidden = false;
+        this._marketDetailComponent.unHide()
+    }
 }

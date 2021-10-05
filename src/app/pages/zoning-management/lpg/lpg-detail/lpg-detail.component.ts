@@ -7,12 +7,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
-//import { IndustrialClustersCreateComponent } from '../industrial-clusters-create/industrial-clusters-create.component';
-//import { IndustrialClusterDetailCreateComponent } from './industrial-cluster-detail-create/industrial-cluster-detail-create.component';
 import { LpgCreateComponent } from '../lpg-create/lpg-create.component';
 import { LpgDetailCreateComponent } from '../lpg-detail/lpg-detail-create/lpg-detail-create.component'
-import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
+import { LpgDetailModel } from '../../shared/models/lpg.model';
+import { LpgDetailService } from '../../shared/services/lpg-detail.service';
+import { LpgDetailDetailComponent } from './lpg-detail-detail/lpg-detail-detail.component';
 
 @Component({
   selector: 'lpg-detail',
@@ -24,17 +23,18 @@ export class LpgDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(LpgCreateComponent) _lpgCreate;
   @ViewChild(LpgDetailCreateComponent) _lpgDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
+  @ViewChild(LpgDetailDetailComponent) _detailComponent
 
-  @Input() industrialClusterCode: string;
-  @Input() typeIndClt: string;
+  @Input() lpgCode: string;
+  @Input() typeLpg: string;
+  @Input() numOfLpgDetail: string
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listIndustrialClustersDetail: IndustrialClusterDetailModel[] = [];
+  listLpgDetail: LpgDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -47,23 +47,23 @@ export class LpgDetailComponent implements OnInit {
   isHidden: boolean = true;
   isShowCreate: boolean = false;
   isShowDetail: boolean = false;
-  isShowIndCltDetailCreate: boolean = false;
+  isShowLpgDetailCreate: boolean = false;
   actionFormGroup: FormGroup;
 
   title: string;
   subTitle: string;
   modalType: string;
 
-  indCltDetId: string;
+  lpgDetId: string;
   isCreatePage: boolean;
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private industrialClustersDetailService: IndustrialClustersDetailService) {
+    private lpgDetailService: LpgDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.industrialClusterCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.lpgCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -76,11 +76,12 @@ export class LpgDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.lpgDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listIndustrialClustersDetail = result.data;
-          this.listIndustrialClustersDetail = this.listIndustrialClustersDetail.filter(item => item.type.code === type);
+          this.listLpgDetail = result.data;
+          this.listLpgDetail = this.listLpgDetail.filter(item => item.typeDetail.code === type
+                                                            && item.businessLPGCode == this.lpgCode);
         } else {
           this.toast.error(result.message);
         }
@@ -95,17 +96,17 @@ export class LpgDetailComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
   }
 
   // edit(id: string) {
-  //   this.industrialClustersDetailService.planningId = id
+  //   this.lpgDetailService.planningId = id
   //   this.openCreate()
   // }
 
   delete(id: string) {
-    this.title = "zoning-management-ind-clt-det-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-clt-det-confirmdelete_subtitle";
+    this.title = "zoning-management-lpg-det-confirmdelete_title";
+    this.subTitle = "zoning-management-lpg-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -113,11 +114,11 @@ export class LpgDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.industrialClustersDetailService.delete($event).subscribe(rs => {
+      this.lpgDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+          this.toast.success(this.translate.instant('zoning-management-lpg-delete-success'));
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
         } else {
           this.toast.error(result.message);
         }
@@ -133,9 +134,9 @@ export class LpgDetailComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    if (this.industrialClusterCode !== "") {
+    if (this.lpgCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
     } else {
       this.isCreatePage = true;
     }
@@ -161,24 +162,53 @@ export class LpgDetailComponent implements OnInit {
   }
   //#endregion
 
-  //#region industrial cluster detail create
-  openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
-    if (!this.isShowIndCltDetailCreate) {
-      this._lpgDetailCreate.industrialClusterCode = this.industrialClusterCode;
-      this._lpgDetailCreate.typeIndClt = this.typeIndClt;
+  openLPGDetailCreate(lpgDetId: string, isEdit: number) {
+    if (lpgDetId == '' && isEdit == 1) {
+      let parent = this.numOfLpgDetail
+      let child = this.listLpgDetail.length
+      if (parent == null || parent == '') {
+        // DO NOTHING
+      }
+      else {
+        let numParent = Number(parent)
+        if (child < numParent) {
+          // DO NOTHING
+        }
+        else {
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+        }
+      }
+    }
 
-      this.indCltDetId = indCltDelId;
-      this._lpgDetailCreate.indCltDetId = this.indCltDetId;
+    if (!this.isShowLpgDetailCreate) {
+      this._lpgDetailCreate.lpgCode = this.lpgCode;
+      this._lpgDetailCreate.typeLpg = this.typeLpg;
+
+      this.lpgDetId = lpgDetId;
+      this._lpgDetailCreate.lpgDetId = this.lpgDetId;
       this._lpgDetailCreate.open();
-      this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
+      this.isShowLpgDetailCreate = !this.isShowLpgDetailCreate;
     }
     else this._lpgDetailCreate.close();
   }
 
-  closeIndustrialClusterDetailCreate() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
-    this.isShowIndCltDetailCreate = false;
+  closeLPGDetailCreate() {
+    this.typeLpg = this._lpgDetailCreate.typeLpg
+    this.lpgCode = this._lpgDetailCreate.lpgCode
+
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
+    this.isShowLpgDetailCreate = false;
   }
-  //#endregion
+  
+  openDetailComponent(id: string) {
+    this._detailComponent.lpgDetailId = id
+    this._detailComponent.lpgCode = this.lpgCode
+    this._detailComponent.typeLpg = this.typeLpg;
+    this._detailComponent.open()    
+  }
+
+  closeDetailComponent() {
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
+  }
 
 }

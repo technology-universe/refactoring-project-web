@@ -153,7 +153,7 @@ export class IndustrialClustersComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._industrialClusterCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 

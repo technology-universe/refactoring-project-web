@@ -2,6 +2,8 @@
     <supermarket-detail [supermarketCode]="supermarketCode" [typeSupermarket]="typeSupermarket"
         (onClose)="closeSupermarketDetail()" (choseLocationIndCltDet)="choseLocation()">
     </supermarket-detail>
+    <app-target-planning></app-target-planning>
+    <app-diary-planning></app-diary-planning>
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -70,7 +72,8 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-supermarket-attached-file' | translate}}">
+                                        placeholder="{{'zoning-management-supermarket-attached-file' | translate}}"
+                                        disabled style="background-color: white">
                                     <div class="input-group-append">
                                         <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
                                             (click)="openUploadFileModal()">
@@ -244,6 +247,37 @@
                             </div>
                         </div>
 
+                        <!-- Tiêu chí -->
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="targetPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" value="{{ numberOfTarget }}" disabled>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
+                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhật ký qui hoạch -->
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg"
+                                        placeholder="(Chưa có nhật ký qui hoạch nào)" value="{{ diary }}" disabled>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký qui hoạch"
+                                            (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Quy hoạch được áp dụng -->
                         <div class="row">

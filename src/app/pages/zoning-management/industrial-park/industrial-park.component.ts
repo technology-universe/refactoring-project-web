@@ -154,7 +154,7 @@ export class IndustrialParkComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._industrialParkCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 

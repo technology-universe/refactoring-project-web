@@ -315,6 +315,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.industrialParksDetailService.detailId = this.indParkDetId
         this.selectedCareer = []
         this.type = this.typeIndPark
         this.isHidden = false;
@@ -360,31 +361,53 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
+        // Ngành nghề
+        await this.getCareers()
+
+        await this.getDistrict()
+        await this.getWard(this.industrialParksDetailService.districtCode);
+
+        let result = this.industrialParksDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.industrialParksDetailService.districtCode,
+            wardCode: this.industrialParksDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            totalInvestment: result.totalInvestment,
+            siteCpstCost: result.siteCpstCost,
+            infIvmCost: result.infIvmCost,
+            managementModel: result.managementModel,
+            curLandUseStt: result.curLandUseStt,
+            investmentFunds: result.investmentFunds,
+            economicSectors: result.economicSectors.length != 0 ? result.economicSectors : null,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            industrialParksCode: result.industrialParksCode,
+            industrialParksDetailType: result.industrialParksDetailType
+        });
+
         if (this.industrialParksDetailService.detailId != "") {
-            this.getDistrict();
-            // Ngành nghề
-            this.getCareers();
-            
-            await this.loadDataAfterPopupWard(this.industrialParksDetailService.detailId)
+
             this.isCreatePage = false;
-            this.typeIndPark = this.listDetail.type.code
-            this.industrialParkCode = this.listDetail.industrialParksCode
+            this.typeIndPark = this.industrialParksDetailService.typeIndPark
+            this.industrialParkCode = result.industrialParksCode
+            this.indParkDetId = result.id
         }
         else {
             this.isCreatePage = true
-            this.actionFormGroup.patchValue({
-                "districtCode": this.industrialParksDetailService.districtCode,
-                "wardCode": this.industrialParksDetailService.wardCode
-            });
+            this.typeIndPark = this.industrialParksDetailService.typeIndPark
         }
-        this.getWard(this.industrialParksDetailService.districtCode);
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.industrialParksDetailService.getDistrict().subscribe(rs => {
+            await this.industrialParksDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -400,10 +423,10 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any) {
+    async getWard(districtCode: any) {
         if (districtCode) {
             try {
-                this.industrialParksDetailService.getWard(districtCode).subscribe(rs => {
+                await this.industrialParksDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data;
@@ -468,9 +491,9 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         }
     }
 
-    getCareers() {
+    async getCareers() {
         try {
-            this.indService.getCareers('name', 'asc', '').subscribe(rs => {
+            await this.indService.getCareers('name', 'asc', '').toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0){
                     this.careers = result.data
@@ -487,46 +510,9 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     }
 
     openChoseLocation() {
+        this.industrialParksDetailService.detailFormGroup = this.actionFormGroup;
+        this.industrialParksDetailService.typeIndPark = this.typeIndPark;
         this.choseLocationIndParkDetCre.emit({});
         this.isHidden = true;
-    }
-
-    async loadDataAfterPopupWard(id) {
-        try {
-            await this.industrialParksDetailService.getDetail(id).toPromise().then(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listDetail = result.data;
-
-                    this.actionFormGroup.setValue({
-                        id: this.listDetail.id,
-                        code: this.listDetail.code,
-                        name: this.listDetail.name,
-                        districtCode: this.industrialParksDetailService.districtCode,
-                        wardCode: this.industrialParksDetailService.wardCode,
-                        address: this.listDetail.address == null ? '' : this.listDetail.address,
-                        area: this.listDetail.area,
-                        totalInvestment: this.listDetail.totalInvestment,
-                        siteCpstCost: this.listDetail.siteCpstCost,
-                        infIvmCost: this.listDetail.infIvmCost,
-                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
-                        curLandUseStt: this.listDetail.curLandUseStt,
-                        investmentFunds: this.listDetail.investmentFunds,
-                        economicSectors: this.listDetail['economicSectors'].length != 0 ? this.listDetail['economicSectors'] : null,
-                        note: this.listDetail.note == null ? '' : this.listDetail.note,
-                        createdAt: this.listDetail.createdAt,
-                        updatedAt: this.listDetail.updatedAt,
-                        industrialParksCode: this.listDetail.industrialParksCode,
-                        industrialParksDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
-                    });
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
     }
 }

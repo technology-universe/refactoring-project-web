@@ -360,31 +360,52 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
+        await this.getDistrict()
+        // Ngành nghề
+        await this.getCareers()
+        await this.getWard(this.industrialClustersDetailService.districtCode);
+
+        let result = this.industrialClustersDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.industrialClustersDetailService.districtCode,
+            wardCode: this.industrialClustersDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            totalInvestment: result.totalInvestment,
+            siteCpstCost: result.siteCpstCost,
+            infIvmCost: result.infIvmCost,
+            managementModel: result.managementModel,
+            curLandUseStt: result.curLandUseStt,
+            investmentFunds: result.investmentFunds,
+            economicSectors: result.economicSectors.length != 0 ? result.economicSectors : null,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            industrialClustersCode: result.industrialClustersCode,
+            industrialClustersDetailType: result.industrialClustersDetailType
+        });
+
         if (this.industrialClustersDetailService.detailId != "") {
-            this.getDistrict();
-            // Ngành nghề
-            this.getCareers();
-            
-            await this.loadDataAfterPopupWard(this.industrialClustersDetailService.detailId)
+
             this.isCreatePage = false;
-            this.typeIndClt = this.listDetail.type.code
-            this.industrialClusterCode = this.listDetail.industrialClustersCode
+            this.typeIndClt = this.industrialClustersDetailService.typeIndClt
+            this.industrialClusterCode = result.industrialClustersCode
+            this.indCltDetId = result.id
         }
         else {
             this.isCreatePage = true
-            this.actionFormGroup.patchValue({
-                "districtCode": this.industrialClustersDetailService.districtCode,
-                "wardCode": this.industrialClustersDetailService.wardCode
-            });
+            this.typeIndClt = this.industrialClustersDetailService.typeIndClt
         }
-        this.getWard(this.industrialClustersDetailService.districtCode);
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.industrialClustersDetailService.getDistrict().subscribe(rs => {
+            await this.industrialClustersDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -400,10 +421,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any) {
+    async getWard(districtCode: any) {
         if (districtCode) {
             try {
-                this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
+                await this.industrialClustersDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data;
@@ -416,23 +437,6 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             } catch (error) {
                 this.toast.error(error.statusText);
             }
-        }
-    }
-
-    getAllWard() {
-        try {
-            this.industrialClustersDetailService.getWardByProvice(74).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listWardCodes = result.data;
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
         }
     }
 
@@ -468,9 +472,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
     }
 
-    getCareers() {
+    async getCareers() {
         try {
-            this.indService.getCareers('name', 'asc', '').subscribe(rs => {
+            await this.indService.getCareers('name', 'asc', '').toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0){
                     this.careers = result.data
@@ -487,48 +491,9 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     }
 
     openChoseLocation() {
-        this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
         this.industrialClustersDetailService.detailFormGroup = this.actionFormGroup;
         this.industrialClustersDetailService.typeIndClt = this.typeIndClt;
-    }
-
-    async loadDataAfterPopupWard(id) {
-        try {
-            await this.industrialClustersDetailService.getDetail(id).toPromise().then(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listDetail = result.data;
-
-                    this.actionFormGroup.setValue({
-                        id: this.listDetail.id,
-                        code: this.listDetail.code,
-                        name: this.listDetail.name,
-                        districtCode: this.industrialClustersDetailService.districtCode,
-                        wardCode: this.industrialClustersDetailService.wardCode,
-                        address: this.listDetail.address == null ? '' : this.listDetail.address,
-                        area: this.listDetail.area,
-                        totalInvestment: this.listDetail.totalInvestment,
-                        siteCpstCost: this.listDetail.siteCpstCost,
-                        infIvmCost: this.listDetail.infIvmCost,
-                        managementModel: this.listDetail.managementModel == null ? '' : this.listDetail.managementModel,
-                        curLandUseStt: this.listDetail.curLandUseStt,
-                        investmentFunds: this.listDetail.investmentFunds,
-                        economicSectors: this.listDetail['economicSectors'].length != 0 ? this.listDetail['economicSectors'] : null,
-                        note: this.listDetail.note == null ? '' : this.listDetail.note,
-                        createdAt: this.listDetail.createdAt,
-                        updatedAt: this.listDetail.updatedAt,
-                        industrialClustersCode: this.listDetail.industrialClustersCode,
-                        industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
-                    });
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
+        this.choseLocationIndCltDetCre.emit({});
     }
 }

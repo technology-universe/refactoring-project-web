@@ -5,14 +5,17 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
-import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
 import { PetrolDetailComponent } from '../petrol-detail/petrol-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+import { PetrolService } from '../../shared/services/petrol.service';
+import { PetrolModel } from '../../shared/models/petrol.model';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
+import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
+import { TargetPlanningService } from '../../shared/services/target-planning.service';
 
 @Component({
   selector: 'petrol-create',
@@ -24,8 +27,12 @@ export class PetrolCreateComponent implements OnInit {
   /********************************
     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
     ********************************/
+    @ViewChild(FileUploadComponent) uploadFileModal;
     @ViewChild(PetrolDetailComponent) _petrolDetail;
-    @Input() indCltCode: string;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
+
+    @Input() petrolId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
     @Output() onClose = new EventEmitter<object>();
@@ -35,11 +42,11 @@ export class PetrolCreateComponent implements OnInit {
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
-    indClusterDetail: IndustrialClustersModel;
+    petrolDetail: PetrolModel;
     isHidden: boolean = true;
-    isShowIndCltDet: boolean = false;
-    industrialClusterCode: string = "";
-    typeIndClt: string = "";
+    isShowDet: boolean = false;
+    petrolCode: string = "";
+    typePetrol: string = "";
 
     liststageCodes: StageModel[] = []
     isDisabledButton: boolean = false
@@ -53,15 +60,34 @@ export class PetrolCreateComponent implements OnInit {
     listEconomicCodes = []
     //#endregion
 
-    constructor(public service: IndustrialClustersService, public toast: ToastrService, 
-                public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService, public serviceEco: EconomicSectorService) {
+    // Target && Diary
+    numberOfTarget: string;
+    diary: string;
+
+    constructor(public service: PetrolService
+        , public targetPlanningService: TargetPlanningService
+        , public diaryPlanningService: DiaryPlanningService
+        
+        , public toast: ToastrService
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , private stageService: StageService) {
     }
 
     ngOnInit(): void {
         this.initFormGroup();
     }
 
+    ngAfterViewInit() {
+        this._targetPlanningComponent.passEntry.subscribe(() => {
+            this.loadTarget();
+        })
+
+        this._diaryPlanningComponent.passEntry.subscribe(() => {
+            this.loadDiary();
+        })
+    }
+    
     //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
@@ -79,52 +105,44 @@ export class PetrolCreateComponent implements OnInit {
         return this.actionFormGroup.get('attachedFile');
     }
 
-    get OutOfRanProDis() {
-        return this.actionFormGroup.get('OutOfRanProDis');
+    get outOfRanProDis() {
+        return this.actionFormGroup.get('outOfRanProDis');
     }
 
-    get PointViewObsDis() {
-        return this.actionFormGroup.get('PointViewObsDis')
+    get pointViewObsDis() {
+        return this.actionFormGroup.get('pointViewObsDis')
     }
 
-    get CrowPlaDis() {
-        return this.actionFormGroup.get('CrowPlaDis')
+    get crowPlaDis() {
+        return this.actionFormGroup.get('crowPlaDis')
     }
 
-    get FamPlaDis() {
-        return this.actionFormGroup.get('FamPlaDis')
+    get famPlaDis() {
+        return this.actionFormGroup.get('famPlaDis')
     }
 
-    get DisBet2Store() {
-        return this.actionFormGroup.get('DisBet2Store')
+    get disBet2Store() {
+        return this.actionFormGroup.get('disBet2Store')
     }
 
-    get RoofHeight() {
-        return this.actionFormGroup.get('RoofHeight')
+    get roofHeight() {
+        return this.actionFormGroup.get('roofHeight')
     }
 
-    get NumOfNewStore() {
-        return this.actionFormGroup.get('NumOfNewStore')
+    get numOfNewStore() {
+        return this.actionFormGroup.get('numOfNewStore')
     }
 
-    get NumOfNewStorage() {
-        return this.actionFormGroup.get('NumOfNewStorage')
+    get numOfNewStorage() {
+        return this.actionFormGroup.get('numOfNewStorage')
     }
 
-    get TotalNewStorageCap() {
-        return this.actionFormGroup.get('TotalNewStorageCap')
+    get totalNewStorageCap() {
+        return this.actionFormGroup.get('totalNewStorageCap')
     }
 
     get isActive() {
         return this.actionFormGroup.get('isActive')
-    }
-
-    get createdAt() {
-        return this.actionFormGroup.get('createdAt')
-    }
-
-    get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
     }
 
     get actionFormGroupControl() {
@@ -134,7 +152,40 @@ export class PetrolCreateComponent implements OnInit {
 
     //#region load data & crud data
     loadData() {
-        
+        try {
+            this.service.getDetail(this.petrolId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.petrolDetail = result.data;
+
+                    this.actionFormGroup.setValue({
+                        id: this.petrolDetail.id,
+                        code: this.petrolDetail.code,
+                        stageCode: this.petrolDetail.stageCode,
+                        attachedFile: this.petrolDetail.attachedFile == null ? '' : this.petrolDetail.attachedFile,
+                        outOfRanProDis: this.petrolDetail.outOfRanProDis,
+                        pointViewObsDis: this.petrolDetail.pointViewObsDis,
+                        crowPlaDis: this.petrolDetail.crowPlaDis,
+                        famPlaDis: this.petrolDetail.famPlaDis,
+                        disBet2Store: this.petrolDetail.disBet2Store,
+                        roofHeight: this.petrolDetail.roofHeight,
+                        numOfNewStore: this.petrolDetail.numOfNewStore,
+                        numOfNewStorage: this.petrolDetail.numOfNewStorage,
+                        totalNewStorageCap: this.petrolDetail.totalNewStorageCap,
+                        isActive: this.petrolDetail.isActive == '1' ? true : false,
+                    });
+
+                    this.loadTarget();
+                    this.loadDiary();
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     initFormGroup() {
@@ -143,18 +194,16 @@ export class PetrolCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            OutOfRanProDis: new FormControl('', [Validator.FloatValidator]),
-            PointViewObsDis: new FormControl('', [Validator.FloatValidator]),
-            CrowPlaDis: new FormControl('', [Validator.FloatValidator]),
-            FamPlaDis: new FormControl('', [Validator.FloatValidator]),
-            DisBet2Store: new FormControl('', [Validator.FloatValidator]),
-            RoofHeight: new FormControl('', [Validator.FloatValidator]),
-            NumOfNewStore: new FormControl('', [Validator.IntegerValidator]),
-            NumOfNewStorage: new FormControl('', [Validator.IntegerValidator]),
-            TotalNewStorageCap: new FormControl('', [Validator.IntegerValidator]),
-            isActive: new FormControl('', [Validators.required]),
-            createdAt: new FormControl(''),
-            updatedAt: new FormControl('')
+            outOfRanProDis: new FormControl('', [Validator.FloatValidator]),
+            pointViewObsDis: new FormControl('', [Validator.FloatValidator]),
+            crowPlaDis: new FormControl('', [Validator.FloatValidator]),
+            famPlaDis: new FormControl('', [Validator.FloatValidator]),
+            disBet2Store: new FormControl('', [Validator.FloatValidator]),
+            roofHeight: new FormControl('', [Validator.FloatValidator]),
+            numOfNewStore: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewStorage: new FormControl('', [Validator.IntegerValidator]),
+            totalNewStorageCap: new FormControl('', [Validator.IntegerValidator]),
+            isActive: new FormControl('1'),
         });
     }
 
@@ -163,7 +212,61 @@ export class PetrolCreateComponent implements OnInit {
     }
 
     submit() {
-        
+        const form = this.actionFormGroup.value;
+        let data = form as PetrolModel;
+
+        const reqObjectData = {
+            id: data.id ? data.id : '',
+            code: data.code,
+            stageCode: data.stageCode,
+            attachedFile: data.attachedFile ? data.attachedFile : null,
+            outOfRanProDis: data.outOfRanProDis ? data.outOfRanProDis : null,
+            pointViewObsDis: data.pointViewObsDis ? data.pointViewObsDis : null,
+            crowPlaDis: data.crowPlaDis ? data.crowPlaDis : null,
+            famPlaDis: data.famPlaDis ? data.famPlaDis : null,
+            disBet2Store: data.disBet2Store ? data.disBet2Store : null,
+            roofHeight: data.roofHeight ? data.roofHeight : null,
+            numOfNewStore: data.numOfNewStore ? data.numOfNewStore : null,
+            numOfNewStorage: data.numOfNewStorage ? data.numOfNewStorage : null,
+            totalNewStorageCap: data.totalNewStorageCap ? data.totalNewStorageCap : null,
+            isActive: data.isActive ? '1': '0',
+        }
+        if (data.id.toString() === '') {
+            // Tạo mới
+            try {
+                this.service.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.service.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
     }
     //#endregion
 
@@ -172,9 +275,8 @@ export class PetrolCreateComponent implements OnInit {
         this.isHidden = false;
         this.initFormGroup();
         // ngành nghề
-        this.loadNodes();
         this.getStage()
-        if (this.indCltCode !== "") {
+        if (this.petrolId !== "") {
             this.isCreatePage = false;
             this.loadData();
         } else {
@@ -189,7 +291,7 @@ export class PetrolCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.indClusterDetail = null
+        this.petrolDetail = null
         this.liststageCodes = []
         this.isDisabledButton = false;
         //
@@ -209,28 +311,28 @@ export class PetrolCreateComponent implements OnInit {
 
     //#region industrial cluster detail
     openIndustrialClusterDetail(type: string) {
-        if (!this.isShowIndCltDet) {
-            // this.industrialClusterCode = this.indClusterDetail.code;
-            // this._petrolDetail.industrialClusterCode = this.industrialClusterCode;
-            // this._petrolDetail.typeIndClt = type;
+        if (!this.isShowDet) {
+            if (type == 'PETROL_CUAHANGMOI'){
+                this._petrolDetail.numOfPetrolDetail = this.actionFormGroup.controls.numOfNewStore.value
+            }
+            else if (type == 'PETROL_KHOMOI') {
+                this._petrolDetail.numOfPetrolDetail = this.actionFormGroup.controls.numOfNewStorage.value
+            }
+
+            this.petrolCode = this.petrolDetail.code;
+            this._petrolDetail.petrolCode = this.petrolCode;
+            this._petrolDetail.typePetrol = type;
             this._petrolDetail.open();
-            this.isShowIndCltDet = !this.isShowIndCltDet;
+            this.isShowDet = !this.isShowDet;
         }
         else this._petrolDetail.close();
     }
 
-    closeIndustrialClusterDetail() {
-        this.isShowIndCltDet = false;
-        // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+    closePetrolDetail() {
+        this.isShowDet = false;
+        this.loadData()
     }
-    //#endregion
-
-    //#region primary industry
-    openPriIndustry() {
-        console.log('openPriIndustry open');
-    }
-    //#endregion
-
+    
     changeActive() {
         if (this.actionFormGroup.get('isActive').value === 1) {
             this.actionFormGroup.patchValue({
@@ -261,108 +363,66 @@ export class PetrolCreateComponent implements OnInit {
         }
     }
 
-    // NGÀNH NGHỀ KINH DOANH
-    // DropDown Tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: false,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-            }
+    submitUploadFile($event){
+        if ($event) {
+          this.actionFormGroup.controls.attachedFile.setValue($event);
         }
-        return newNode;
+        this.uploadFileModal.close();
+      }
+
+    openUploadFileModal() {
+        this.uploadFileModal.open();
     }
 
-    loadNodes() {
-        this.loading = true;
-        this.hideTree = true;
-        try {
-            this.serviceEco.getByParentCode("0").subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        treeNodes.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = treeNodes;
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
+    downloadFile() {
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+            this.toast.error(this.translate.instant('file-download-invalid'))
         }
-        this.loading = false;
+        else {
+            // window.location.href = this.actionFormGroup.controls.attachedFile.value
+            window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
     }
 
-    onNodeExpand(event) {
-        const node = event.node;
 
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.petrolDetail.id;
+        this._targetPlanningComponent.classCode = "ITPPetrolDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.petrolDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPPetrolDetail";
+        this._diaryPlanningComponent.open();
+    }
+
+    loadTarget() {
         try {
-            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
+            this.targetPlanningService.getListByPlan(this.petrolDetail.id, "ITPPetrolDetail").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    node.children = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        node.children.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
+                    this.numberOfTarget = result.data.length;
                 }
-            }, error => {
-                this.toast.error(error.statusText);
             })
-
         } catch (error) {
             this.toast.error(error.statusText);
         }
     }
 
-    onNodeSelect(event) {
-        if (this.indClusterDetail != null) {
-            let listEco = this.indClusterDetail['economicSectors']
-            let eco = ''
-            if (listEco.length > 0) {
-                for (let i = 0; i < listEco.length; i++) {
-                    this.listEconomicNames.push(listEco[i]['name'])
-                    this.listEconomicCodes.push(listEco[i]['code'])
+    loadDiary() {
+        try {
+            this.diaryPlanningService.getListByPlan(this.petrolDetail.id, "ITPPetrolDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    //this.diary = result.data.length;
+                    if(result.data.length > 0) {
+                        this.diary = result.data[result.data.length - 1].updateAt;
+                    }
                 }
-            }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
-
-        this.listEconomicNames.push(event.node.data.name)
-        this.actionFormGroup.patchValue({
-            "economicSectors": this.listEconomicNames
-        });
-        this.listEconomicCodes.push(event.node.data.code)
-        this.hideTree = true;
     }
-
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
-    }
-
-    deleteNodeSelect() {
-        this.actionFormGroup.patchValue({
-            "economicSectors": null
-        });
-        this.hideTree = true;
-        this.selectedNode = null;
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
-        this.indClusterDetail = null
-    }
-
 }

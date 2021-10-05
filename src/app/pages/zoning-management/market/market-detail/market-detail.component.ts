@@ -24,7 +24,6 @@ export class MarketDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(MarketCreateComponent) _marketCreate;
   @ViewChild(MarketDetailCreateComponent) _marketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(MarketDetailDetailComponent) _detailComponent
@@ -82,7 +81,7 @@ export class MarketDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
-          this.listMarketDetail = this.listMarketDetail.filter(item => item.type.code === type
+          this.listMarketDetail = this.listMarketDetail.filter(item => item.typeDetail.code === type
                                                && item.marketsCode == this.marketCode);
         } else {
           this.toast.error(result.message);
@@ -114,7 +113,7 @@ export class MarketDetailComponent implements OnInit {
       this.marketDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
         } else {
           this.toast.error(result.message);
@@ -173,7 +172,7 @@ export class MarketDetailComponent implements OnInit {
           // DO NOTHING
         }
         else {
-          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
         }
       }
     }
@@ -190,6 +189,8 @@ export class MarketDetailComponent implements OnInit {
   }
 
   closeMarketDetailCreate() {
+    this.typeMarket = this._marketDetailCreate.typeMarket
+    this.marketCode = this._marketDetailCreate.marketCode
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
     this.isShowIndCltDetailCreate = false;
   }
