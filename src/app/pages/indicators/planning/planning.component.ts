@@ -8,6 +8,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
 import { TimeService } from '../shared/services/time.service';
+import { YearService } from '../shared/services/year.service';
+import { YearModel } from '../shared/models/year.model';
 
 @Component({
   selector: 'app-planning',
@@ -23,9 +25,9 @@ export class PlanningComponent implements OnInit {
   searchKey: string = "";
   sortBy: string = '';
   sortOrder: string = '';
-  year: string;
 
-  years: string[] = [];
+  year: string;
+  years: YearModel[] = [];
 
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -37,15 +39,25 @@ export class PlanningComponent implements OnInit {
 
   constructor(private service: PlanService
     , private timeService: TimeService
+    , private yearService: YearService
 
     , private router: Router
     , public toast: ToastrService
     , private routerService: Router
     , public translate: TranslateService) { }
 
-  ngOnInit(): void {
+  async ngOnInit() {
     this.year = (new Date()).getFullYear().toString();
-    this.years = this.timeService.getYear();
+
+    const result = <ApiReturnModel>await this.yearService.getList().toPromise();
+    if (result.code == 0) {
+      this.years = result.data.filter(x => x.show == '1');
+      const currentYearString = (new Date()).getFullYear().toString();
+      let currentYear : YearModel = this.years.find(x => x.year == currentYearString)
+      this.year = currentYear ? currentYear.year : '0'
+    } else {
+      this.toast.error(result.message);
+    }
 
     this.sortBy = "name";
     this.sortOrder = "asc";
