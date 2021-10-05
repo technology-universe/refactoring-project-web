@@ -9,7 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '../../shared/services/map.service';
 import { ShapeModel } from '@shared/models/global.model';
-import { PopupConfig } from '@reused/shared/config/popup.config';
+import { PopupConfig } from '../../reused/popup-data/poup-data.config';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 
 @Component({
@@ -308,7 +308,6 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
-    console.log({ _detailInforData: this._detailInforData });
   }
 
   orderBySeqNumber = (old, nw) => {

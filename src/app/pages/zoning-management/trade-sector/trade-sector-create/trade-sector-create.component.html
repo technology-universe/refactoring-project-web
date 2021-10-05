@@ -1,1 +1,452 @@
-<p>trade-sector-create works!</p>
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <app-target-planning></app-target-planning>
+    <app-diary-planning></app-diary-planning>
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">
+                <span *ngIf="isCreatePage">{{'zoning-management-trade-sector-create' | translate}}</span>
+                <span *ngIf="!isCreatePage">{{'zoning-management-trade-sector-update' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <br>
+            <form *ngIf="actionFormGroupControl" class="form" [formGroup]='actionFormGroup'>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Mã thông tin ngành thương mại -->
+                        <input type="hidden" formControlName="id">
+                        <div class="row">
+                            <label for="code"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-code'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
+                                    placeholder="{{'zoning-management-trade-code' | translate}}">
+                                <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.code.errors.required">
+                                        {{'zoning-management-trade-code-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mã giai đoạn -->
+                        <div class="row">
+                            <label for="stageCode"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-stage'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-6 col-md-6">
+                                <select formControlName="stageCode" class="form-control custom-select edit-form"
+                                    name="stageCode">
+                                    <option value="">{{'zoning-management-ind-cluster-stage-select' | translate}}
+                                    </option>
+                                    <option *ngFor="let stage of liststageCodes" [value]="stage.code">
+                                        {{stage.name}}
+                                    </option>
+                                </select>
+                                <div *ngIf="actionFormGroupControl.stageCode.invalid && (actionFormGroupControl.stageCode.dirty || actionFormGroupControl.stageCode.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.stageCode.errors.required">
+                                        {{'zoning-management-trade-stage-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Đính kèm -->
+                        <div class="row">
+                            <label for="attachedFile"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-attach-file'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="attachedFile"
+                                        formControlName="attachedFile"
+                                        placeholder="{{'zoning-management-trade-attach-file' | translate}}">
+                                    <div class="input-group-append">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2"
+                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2"
+                                            title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2"
+                                            title="{{'file-download-title' | translate}}" (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tăng trưởng bình quân bán lẻ hàng hóa và dịch vụ -->
+                        <div class="row">
+                            <label for="avgGrowOfMRAT"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-avg-grow-of-mrat'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="avgGrowOfMRAT"
+                                        formControlName="avgGrowOfMRAT"
+                                        placeholder="{{'zoning-management-trade-avg-grow-of-mrat' | translate}}">
+                                </div>
+                                <div *ngIf="avgGrowOfMRAT.value && avgGrowOfMRAT.invalid" class="error-status">
+                                    {{'zoning-management-trade-avg-grow-of-mrat-invalid' |
+                                    translate}}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Doanh thu bán lẻ hàng hóa và dịch vụ -->
+                        <div class="row">
+                            <label for="revOfMRAT"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-rev-of-mrat'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="revOfMRAT"
+                                        formControlName="revOfMRAT"
+                                        placeholder="{{'zoning-management-trade-rev-of-mrat' | translate}}">
+                                </div>
+
+                                <div *ngIf="revOfMRAT.value && revOfMRAT.invalid" class="error-status">
+                                    {{'zoning-management-trade-rev-of-mrat-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tăng trưởng bình quân kim ngạch xuất khẩu -->
+                        <div class="row">
+                            <label for="avgGrowOfExp"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-avg-grow-of-exp'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="avgGrowOfExp"
+                                        formControlName="avgGrowOfExp"
+                                        placeholder="{{'zoning-management-trade-avg-grow-of-exp' | translate}}">
+                                </div>
+                                <div *ngIf="avgGrowOfExp.value && avgGrowOfExp.invalid" class="error-status">
+                                    {{'zoning-management-trade-avg-grow-of-exp-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doanh thu kim ngạch xuất khẩu -->
+                        <div class="row">
+                            <label for="revOfExp"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-rev-of-exp'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="revOfExp"
+                                    formControlName="revOfExp"
+                                    placeholder="{{'zoning-management-trade-rev-of-exp' | translate}}">
+                                <div *ngIf="revOfExp.value && revOfExp.invalid" class="error-status">
+                                    {{'zoning-management-trade-rev-of-exp-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doanh thu kim ngạch nhập khẩu -->
+                        <div class="row">
+                            <label for="revOfImp"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-rev-of-imp'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control form-control-lg" id="revOfImp"
+                                    formControlName="revOfImp"
+                                    placeholder="{{'zoning-management-trade-rev-of-imp' | translate}}">
+                                <div *ngIf="revOfImp.value && revOfImp.invalid" class="error-status">
+                                    {{'zoning-management-trade-rev-of-imp-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú -->
+                        <div class="row">
+                            <label for="note"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-note'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="note"
+                                        formControlName="note"
+                                        placeholder="{{'zoning-management-trade-note' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển theo vùng -->
+                        <div class="row">
+                            <label for="devByZone"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-by-zone'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devByZone"
+                                        formControlName="devByZone"
+                                        placeholder="{{'zoning-management-trade-dev-by-zone' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển theo không gian thị trường -->
+                        <div class="row">
+                            <label for="devByMarket"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-by-market'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devByMarket"
+                                        formControlName="devByMarket"
+                                        placeholder="{{'zoning-management-trade-dev-by-market' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu chí -->
+                        <!-- <div class="row" *ngIf="!isCreatePage">
+                            <label for="targetPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Số tiêu chí: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg"
+                                        placeholder="(Danh sách tiêu chí)" value="{{ numberOfTarget }}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
+                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+
+                        <!-- Phát triển theo thành phần kinh tế -->
+                        <div class="row">
+                            <label for="devByEco"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-by-eco'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devByEco"
+                                        formControlName="devByEco"
+                                        placeholder="{{'zoning-management-trade-dev-by-eco' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển thương mại điện tử -->
+                        <div class="row">
+                            <label for="devEcom"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-ecom'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devEcom"
+                                        formControlName="devEcom"
+                                        placeholder="{{'zoning-management-trade-dev-ecom' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển chợ, siêu thị, TTTM -->
+                        <div class="row">
+                            <label for="devMarket"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-market'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devMarket"
+                                        formControlName="devMarket"
+                                        placeholder="{{'zoning-management-trade-dev-market' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển hệ thống cửa hàng bán lẻ xăng dầu -->
+                        <div class="row">
+                            <label for="devPetrol"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-petrol'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devPetrol"
+                                        formControlName="devPetrol"
+                                        placeholder="{{'zoning-management-trade-dev-petrol' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển các mặt hàng chủ yếu phục vụ xuất khẩu -->
+                        <div class="row">
+                            <label for="devExElement"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-ex-element'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devExElement"
+                                        formControlName="devExElement"
+                                        placeholder="{{'zoning-management-trade-dev-ex-element' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển các ngành công nghiệp hỗ trợ -->
+                        <div class="row">
+                            <label for="devSupportIns"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-sup-ins'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devSupportIns"
+                                        formControlName="devSupportIns"
+                                        placeholder="{{'zoning-management-trade-dev-sup-ins' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển thương mại gắn với các khu, cụm công nghiệp -->
+                        <div class="row">
+                            <label for="devWithIns"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-with-ins'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devWithIns"
+                                        formControlName="devWithIns"
+                                        placeholder="{{'zoning-management-trade-dev-with-ins' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển thương mại gắn với quy hoạch đô thị, dân cư-->
+                        <div class="row">
+                            <label for="devWithPlainning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-with-planning'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devWithPlainning"
+                                        formControlName="devWithPlainning"
+                                        placeholder="{{'zoning-management-trade-dev-with-planning' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển thương mại gắn với các khu du lịch -->
+                        <div class="row">
+                            <label for="devWithTourist"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-wtih-tourist'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devWithTourist"
+                                        formControlName="devWithTourist"
+                                        placeholder="{{'zoning-management-trade-dev-wtih-tourist' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phát triển cơ sở hạ tầng thương mại -->
+                        <div class="row">
+                            <label for="devInfrastructure"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-infratructure'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="devInfrastructure"
+                                        formControlName="devInfrastructure"
+                                        placeholder="{{'zoning-management-trade-dev-infratructure' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nhu cầu vốn đầu tư và sử dụng đất -->
+                        <div class="row">
+                            <label for="capitalAndLand"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-capictal-and-land'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="capitalAndLand"
+                                        formControlName="capitalAndLand"
+                                        placeholder="{{'zoning-management-trade-capictal-and-land' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nội dung quy hoạch khác -->
+                        <div class="row">
+                            <label for="otherContent"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-other-content'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="otherContent"
+                                        formControlName="otherContent"
+                                        placeholder="{{'zoning-management-trade-other-content' | translate}}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quy hoạch được áp dụng -->
+                        <div class="row">
+                            <label for="isActive"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-cluster-isActive'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-6 col-md-6">
+                                <input type="checkbox" class="form-check-input my-auto" id="isActive"
+                                    formControlName="isActive">
+
+                            </div>
+                        </div>
+
+                        <!-- Nhật ký qui hoạch -->
+                        <!-- <div class="row" *ngIf="!isCreatePage">
+                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Số
+                                nhật ký qui hoạch: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg"
+                                        placeholder="(Danh sách nhật ký qui hoạch)" value="{{ numberOfPlanning }}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký qui hoạch"
+                                            (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+
+                    <div class="col-12 text-right" style="padding-right: 50px">
+                        <button class="btn btn-primary p-2" (click)="submit()"><span
+                                class="mdi mdi-content-save"></span> {{'global_submit' |
+                            translate}}</button>
+                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                            {{'global_cancel' | translate}}</button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

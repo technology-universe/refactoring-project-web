@@ -11,6 +11,10 @@ import { StageService } from '../../shared/services/stage.service';
 import { SupermarketModel } from '../../shared/models/supermarket.model';
 import { SupermarketService } from '../../shared/services/supermarket.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
+import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
+import { TargetPlanningService } from '../../shared/services/target-planning.service';
 
 @Component({
   selector: 'supermarket-create',
@@ -24,6 +28,8 @@ export class SupermarketCreateComponent implements OnInit {
     ********************************/
     @ViewChild(SupermarketDetailComponent) _supermarketDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
     @Input() supermarketId: string;
     @Input() passStageCode: string;
@@ -46,13 +52,32 @@ export class SupermarketCreateComponent implements OnInit {
 
     //#endregion
 
-    constructor(public service: SupermarketService, public toast: ToastrService, 
-                public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService) {
+    // Target && Diary
+    numberOfTarget: string;
+    diary: string;
+
+    constructor(public service: SupermarketService
+        , public targetPlanningService: TargetPlanningService
+        , public diaryPlanningService: DiaryPlanningService
+        
+        , public toast: ToastrService
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , private stageService: StageService) {
     }
 
     ngOnInit(): void {
         this.initFormGroup();
+    }
+
+    ngAfterViewInit() {
+        this._targetPlanningComponent.passEntry.subscribe(() => {
+            this.loadTarget();
+        })
+
+        this._diaryPlanningComponent.passEntry.subscribe(() => {
+            this.loadDiary();
+        })
     }
 
     //#region validate form group
@@ -132,6 +157,8 @@ export class SupermarketCreateComponent implements OnInit {
                         isActive: this.supermarketDetail.isActive == '1' ? true : false,
                     });
 
+                    this.loadTarget();
+                    this.loadDiary();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -324,6 +351,47 @@ export class SupermarketCreateComponent implements OnInit {
         else {
             // window.location.href = this.actionFormGroup.controls.attachedFile.value
             window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
+    }
+
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.supermarketDetail.id;
+        this._targetPlanningComponent.classCode = "ITPSupermarketDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.supermarketDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPSupermarketDetail";
+        this._diaryPlanningComponent.open();
+    }
+
+    loadTarget() {
+        try {
+            this.targetPlanningService.getListByPlan(this.supermarketDetail.id, "ITPSupermarketDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.numberOfTarget = result.data.length;
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadDiary() {
+        try {
+            this.diaryPlanningService.getListByPlan(this.supermarketDetail.id, "ITPSupermarketDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    //this.diary = result.data.length;
+                    if(result.data.length > 0) {
+                        this.diary = result.data[result.data.length - 1].updateAt;
+                    }
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
 }

@@ -1,7 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <supermarket-create [supermarketId]="supermarketId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></supermarket-create>
-    <app-detail-supermarket (onClose)="closeDetailComponent()"></app-detail-supermarket>
+    <app-detail-supermarket (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()"></app-detail-supermarket>
 
     <div class="card-header">
         <div class="row">

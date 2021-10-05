@@ -17,7 +17,6 @@
             </h4>
         </div>
     </div>
-    <div class="card">
         <div class="card-body">
             <div class="detail-page">
                 <div class="pr-5 pl-5">
@@ -93,6 +92,7 @@
                                     <span *ngIf="!marketDetail.area"
                                         class="not-found-content"><i>{{'global_no-infor'
                                             | translate}}</i></span>
+                                    <span *ngIf="marketDetail.area">(m<sup>2</sup>)</span>
                                 </div>
                             </div>
 
@@ -274,8 +274,6 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
         </div>
     </div>
 </div>

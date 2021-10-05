@@ -1,7 +1,9 @@
-<div class="card stretch-card mall-create" [hidden]="isHidden">
-    <mall-detail [industrialClusterCode]="mallCode" [typeIndClt]="typeIndClt"
-        (onClose)="closemallDetail()" (choseLocationIndCltDet)="choseLocation()">
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <mall-detail [mallCode]="mallCode" [typeMall]="typeMall"
+        (onClose)="closeMallDetail()" (choseLocationIndCltDet)="choseLocation()">
     </mall-detail>
+    <app-target-planning></app-target-planning>
+    <app-diary-planning></app-diary-planning>
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -59,7 +61,6 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
 
                         <!-- Đính kèm -->
@@ -71,11 +72,18 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-mall-attached-file' | translate}}">
+                                        placeholder="{{'zoning-management-mall-attached-file' | translate}}"
+                                        disabled style="background-color: white">
                                     <div class="input-group-append">
-                                        <button class="btn btn-success ml-2"
-                                            title="{{'upload-file-title' | translate}}">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
                                             <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                            (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -83,23 +91,23 @@
 
                         <!-- Số chợ mới -->
                         <div class="row">
-                            <label for="numEstablised"
+                            <label for="numOfEtlMalls"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-num-established'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numEstablised"
-                                        formControlName="numEstablised"
+                                    <input type="text" class="form-control form-control-lg" id="numOfEtlMalls"
+                                        formControlName="numOfEtlMalls"
                                         placeholder="{{'zoning-management-mall-num-established' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openmallDetail('CCN_MOI')"
+                                            (click)="openMallDetail('TTTM_MOI')"
                                             [hidden]="isDisabledButton">
                                             <i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numEstablised.value && numEstablised.invalid" class="error-status">
+                                <div *ngIf="numOfEtlMalls.value && numOfEtlMalls.invalid" class="error-status">
                                     {{'zoning-management-mall-num-established-invalid' |
                                     translate}}
                                 </div>
@@ -109,23 +117,23 @@
 
                         <!-- Số chợ giải tỏa -->
                         <div class="row">
-                            <label for="numDissolution"
+                            <label for="numOfDslMalls"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-num-dissolution'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numDissolution"
-                                        formControlName="numDissolution"
+                                    <input type="text" class="form-control form-control-lg" id="numOfDslMalls"
+                                        formControlName="numOfDslMalls"
                                         placeholder="{{'zoning-management-mall-num-dissolution' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openmallDetail('CCN_CHINHTRANG')"
+                                            (click)="openMallDetail('TTTM_GIAITOA')"
                                             [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
 
-                                <div *ngIf="numDissolution.value && numDissolution.invalid" class="error-status">
+                                <div *ngIf="numOfDslMalls.value && numOfDslMalls.invalid" class="error-status">
                                     {{'zoning-management-mall-num-dissolution-invalid' |
                                     translate}}
                                 </div>
@@ -134,22 +142,22 @@
 
                         <!-- Số chợ mở rộng -->
                         <div class="row">
-                            <label for="numUpgraded"
+                            <label for="numOfUpgMalls"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-num-upgraded'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="numUpgraded"
-                                        formControlName="numUpgraded"
+                                    <input type="text" class="form-control form-control-lg" id="numOfUpgMalls"
+                                        formControlName="numOfUpgMalls"
                                         placeholder="{{'zoning-management-mall-num-upgraded' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
-                                            (click)="openmallDetail('CCN_MORONG')"
+                                            (click)="openMallDetail('TTTM_NANGCAP')"
                                             [hidden]="isDisabledButton"><i class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
                                 </div>
-                                <div *ngIf="numUpgraded.value && numUpgraded.invalid" class="error-status">
+                                <div *ngIf="numOfUpgMalls.value && numOfUpgMalls.invalid" class="error-status">
                                     {{'zoning-management-mall-num-upgraded-invalid' |
                                     translate}}
                                 </div>
@@ -162,14 +170,20 @@
 
                         <!-- Số chợ đưa ra khỏi quy hoạch -->
                         <div class="row">
-                            <label for="numCancel"
+                            <label for="numOfMallsCanPln"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-num-cancel'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="numCancel"
-                                    formControlName="numCancel"
-                                    placeholder="{{'zoning-management-mall-num-cancel' | translate}}">
-                                <div *ngIf="numCancel.value && numCancel.invalid" class="error-status">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numOfMallsCanPln" formControlName="numOfMallsCanPln"
+                                        placeholder="{{'zoning-management-mall-num-cancel' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="{{'global_view-detail' | translate}}"
+                                            (click)="openMallDetail('TTTM_DUAKHOIQH')" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numOfMallsCanPln.value && numOfMallsCanPln.invalid" class="error-status">
                                     {{'zoning-management-mall-num-cancel-invalid' |
                                     translate}}
                                 </div>
@@ -179,13 +193,13 @@
                         
                         <!-- Tổng chợ dự kiến -->
                         <div class="row">
-                            <label for="totalPlanning"
+                            <label for="totalMallsPln"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-total-planning'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="totalPlanning" formControlName="totalPlanning"
+                                <input type="text" class="form-control form-control-lg" id="totalMallsPln" formControlName="totalMallsPln"
                                     placeholder="{{'zoning-management-mall-total-planning' | translate}}">
-                                <div *ngIf="totalPlanning.value && totalPlanning.invalid" class="error-status">
+                                <div *ngIf="totalMallsPln.value && totalMallsPln.invalid" class="error-status">
                                     {{'zoning-management-mall-total-planning-invalid' |
                                     translate}}
                                 </div>
@@ -198,18 +212,14 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-required-area'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="requiredArea"
-                                            formControlName="requiredArea"
-                                            placeholder="{{'zoning-management-mall-required-area' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="requiredArea" formControlName="requiredArea"
+                                        placeholder="{{'zoning-management-mall-required-area' | translate}}">
+                                    <div class="input-group-append align-items-center ml-1" style="color: black">
                                         <span>(ha)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="requiredArea.value && requiredArea.invalid"
-                                    class="error-status">
+                                <div *ngIf="requiredArea.value && requiredArea.invalid" class="error-status">
                                     {{'zoning-management-mall-required-area-invalid' |
                                     translate}}
                                 </div>
@@ -218,28 +228,57 @@
 
                         <!-- Vốn khái toán -->
                         <div class="row">
-                            <label for="costPlaning"
+                            <label for="costPlanning"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mall-cost-planning'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="costPlaning"
-                                            formControlName="costPlaning"
+                                <div class="input-group">
+                                        <input type="text" class="form-control form-control-lg" id="costPlanning"
+                                            formControlName="costPlanning"
                                             placeholder="{{'zoning-management-mall-cost-planning' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
+                                    <div class="input-group-append align-items-center ml-1" style="color: black">
                                         <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="costPlaning.value && costPlaning.invalid" class="error-status">
+                                <div *ngIf="costPlanning.value && costPlanning.invalid" class="error-status">
                                     {{'zoning-management-mall-cost-planning-invalid' |
                                     translate}}
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Tiêu chí -->
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="targetPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" value="{{ numberOfTarget }}" disabled>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
+                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
+                        <!-- Nhật ký qui hoạch -->
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg"
+                                        placeholder="(Chưa có nhật ký qui hoạch nào)" value="{{ diary }}" disabled>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký qui hoạch"
+                                            (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <!-- Quy hoạch được áp dụng -->
                         <div class="row">
                             <label for="isActive"
@@ -266,3 +305,4 @@
         </div>
     </div>
 </div>
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

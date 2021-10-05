@@ -484,17 +484,18 @@ p-treetable{
   z-index: 100;
   line-height: 1.4;
 
-  .dropdownTree_placeholder{
-      position: initial; 
+  .dropdownTree_placeholder {
+      position: initial;
+      background-color: white;
   }
-  .dropdownTree_content{
+  .dropdownTree_content {
       position: absolute;
-      width: 100%;
+      min-width: 100%;
       .p-treetable{
         border: 1px solid #e9ecef;
       }
   }
-  .dropdownTree_delete{
+  .dropdownTree_delete, .dropdownTree_down, .dropdownTree_up {
       position: absolute;
       top: 9px;
       right: 9px;

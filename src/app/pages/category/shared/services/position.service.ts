@@ -18,13 +18,15 @@ export class PositionService {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.POSITION_LIST)
+        const url = this.apiUrl.concat(Constant.POSITION_LIST).replace("{sortBy}", sortBy)
+        .replace("{sortOrder}", sortOrder)
+        .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
 
@@ -46,18 +48,6 @@ export class PositionService {
         
         const url = this.apiUrl.concat(Constant.POSITION_GET_BY_PARENTID).replace('{id}', parentId);
         return this.http.get(url, {headers: headers});
-    }
-    
-    search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.POSITION_SEARCH).replace("{sortBy}", sortBy)
-                                                        .replace("{sortOrder}", sortOrder)
-                                                        .replace("{searchKey}", searchKey)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-    
-        return this.http.get(url, {headers: headers})
     }
 
     create(data: any) {

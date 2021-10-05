@@ -20,8 +20,19 @@
                     <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
                     <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
-                </div>  
                 
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <form class="app-search mr-2">
+                                <div class="position-relative">
+                                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                                </div>
+                            </form>
+                        </form>
+                    </div>
+                </div>
+
+
                 <form class="form" [formGroup]='actionFormGroup'>
                     <div class="pr-5 pl-5">
                         <input type="hidden" formControlName="id">
@@ -47,12 +58,40 @@
                             </div>
                         </div>
 
+                        <div class="row">
+                            <!-- Forecast -->
+                            <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-forecast' | translate}}</label>
+                            <div class="col-lg-1 col-md-2"><input type="text" class="form-control form-control-lg" id="forecast" formControlName="forecast"></div>
+                            
+                            <!-- Forecast UnitId -->
+                            <label for="year" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2 text-right" style="padding-right: 8px !important">{{'indicator-plan-unit_label' | translate}} </label>
+                            <div class="col-lg-1 col-md-2">
+                                <select class="custom-select" formControlName="forecastUnitId">
+                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                </select>
+                            </div>
+
+                            <div class="col-lg-1 col-md-1"></div>
+
+                            <!-- Forecast -->
+                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}</label>
+                            <div class="col-lg-1 col-md-2"><input type="text" class="form-control form-control-lg" id="growthRate" formControlName="growthRate"></div>
+                            
+                            <!-- Forecast UnitId -->
+                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2 text-right" style="padding-right: 8px !important">{{'indicator-plan-unit_label' | translate}} </label>
+                            <div class="col-lg-1 col-md-2">
+                                <select class="custom-select" formControlName="growthRateUnitId" disabled>
+                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <ng-container *ngIf="actionFormGroupComtrol.report.value == '1'">
                             <div class="row">
                                 <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
                                 <div class="col-lg-3 col-md-3">
                                     <select class="custom-select" formControlName="year">
-                                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                        <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
                                     </select>
                                 </div>
 
@@ -61,7 +100,7 @@
                                 <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}</label>
                                 <div class="col-lg-3 col-md-2">
                                     <select class="custom-select" formControlName="origin">
-                                        <option *ngFor="let origin of origins" [value]="origin">{{origin}}</option>
+                                        <option *ngFor="let origin of origins" [value]="origin.origin">{{origin.origin}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -72,7 +111,7 @@
                                 <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
                                 <div class="col-lg-8 col-md-7">
                                     <select class="custom-select" formControlName="year">
-                                        <option *ngFor="let year of years" [value]="year">{{year}}</option>
+                                        <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -153,7 +192,7 @@
                     </div>
                     </div>
                 </form>
-                <div class="row mb-3">
+                <div class="row mb-3" style="margin: 0px !important;">
                     <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                     <div class="col-lg-8 col-md-7">
                         <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>

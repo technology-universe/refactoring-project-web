@@ -282,13 +282,12 @@ export class SupermarketDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.supermarketDetailService.detailId = this.supermarketId
         this.isHidden = false;
-        // Quận/huyện
+        this.getObjTypeByObjClass("SuperMarketTypeDetail", this.typeSupermarket)
         this.getDistrict()
         // Loại chợ
         this.getSuperMarketDetailType()
-
-        this.getObjTypeByObjClass("SuperMarketTypeDetail", this.typeSupermarket)
     }
 
     close() {
@@ -319,20 +318,50 @@ export class SupermarketDetailCreateComponent implements OnInit {
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.supermarketDetailService.districtCode;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.supermarketDetailService.districtCode
+        await this.getSuperMarketDetailType()
+        await this.getDistrict()
+        await this.getWard(this.supermarketDetailService.districtCode);
+
+        let result = this.supermarketDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.supermarketDetailService.districtCode,
+            wardCode: this.supermarketDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            kind: result.kind,
+            type: result.type,
+            managementRole: result.managementRole,
+            investor: result.investor,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            supermarketPlanningCode: result.supermarketPlanningCode,
+            supermarketDetailType: result.supermarketDetailType,
         });
-        this.getWard(this.supermarketDetailService.districtCode, this.supermarketDetailService.wardCode);
+
+        if (this.supermarketDetailService.detailId != "") {
+
+            this.isCreatePage = false;
+            this.typeSupermarket = this.supermarketDetailService.typeSupermarket
+            this.supermarketCode = result.supermarketPlanningCode
+            this.supermarketId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typeSupermarket = this.supermarketDetailService.typeSupermarket
+        }
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.supermarketDetailService.getDistrict().subscribe(rs => {
+            await this.supermarketDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -348,18 +377,13 @@ export class SupermarketDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any) {
         if (districtCode) {
             try {
-                this.supermarketDetailService.getWard(districtCode).subscribe(rs => {
+                await this.supermarketDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            this.actionFormGroup.patchValue({
-                                "wardCode": this.supermarketDetailService.wardCode
-                            });
-                        }
                     } else {
                         this.toast.error(result.message);
                     }
@@ -373,9 +397,9 @@ export class SupermarketDetailCreateComponent implements OnInit {
     }
     
     // LẤY LOAI PHÂN BỔ
-    getSuperMarketDetailType() {
+    async getSuperMarketDetailType() {
         try {
-            this.supermarketDetailService.getSuperMarketDetailType().subscribe(rs => {
+            await this.supermarketDetailService.getSuperMarketDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
@@ -392,13 +416,10 @@ export class SupermarketDetailCreateComponent implements OnInit {
         }
     }
 
-    deleteNodeSelect() {
-        
-        this.hideTree = true;
-        this.listDetail = null
-    }
-
     openChoseLocation() {
+        this.supermarketDetailService.detailFormGroup = this.actionFormGroup;
+        this.supermarketDetailService.typeSupermarket = this.typeSupermarket;
+
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
     }

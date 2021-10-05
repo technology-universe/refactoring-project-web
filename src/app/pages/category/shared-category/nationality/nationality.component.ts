@@ -17,7 +17,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 })
 export class NationalityComponent implements OnInit {
     allNationalitys: NationalityModel[] = [];
-
+    listNationalitySync: NationalityModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -39,6 +39,7 @@ export class NationalityComponent implements OnInit {
     isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     isLoading: boolean;
+    isSearch: boolean = false;
     constructor(private router: Router, private nationalityService: NationalityService,
         public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
 
@@ -52,6 +53,9 @@ export class NationalityComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.allNationalitys = result.data;
+                    if (this.isSearch == false) {
+                        this.listNationalitySync = this.allNationalitys
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
@@ -65,6 +69,7 @@ export class NationalityComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string']
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -95,7 +100,7 @@ export class NationalityComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as NationalityModel
-            if (this.allNationalitys.length == 0) {
+            if (this.listNationalitySync.length == 0) {
                 await this.nationalityService.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -107,7 +112,7 @@ export class NationalityComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let nation of this.allNationalitys) {
+                for (let nation of this.listNationalitySync) {
                     if (nation.lgspId == lgsp.MAQUOCGIA) {
                         exist = 1;
                         if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
@@ -166,14 +171,14 @@ export class NationalityComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.allNationalitys.length == 0) {
+            if (this.listNationalitySync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let nation of this.allNationalitys) {
+                for (let nation of this.listNationalitySync) {
                     if (nation.lgspId == lgsp.MAQUOCGIA) {
                         exist = 1;
                         if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {

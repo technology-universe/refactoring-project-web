@@ -64,7 +64,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     // Target && Diary
     numberOfTarget: string;
-    numberOfPlanning: string;
+    diary: string;
 
     constructor(public service: IndustrialClustersService
         , public targetPlanningService: TargetPlanningService
@@ -78,6 +78,16 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     ngOnInit(): void {
         this.initFormGroup();
+    }
+
+    ngAfterViewInit() {
+        this._targetPlanningComponent.passEntry.subscribe(() => {
+            this.loadTarget();
+        })
+
+        this._diaryPlanningComponent.passEntry.subscribe(() => {
+            this.loadDiary();
+        })
     }
 
     //#region validate form group
@@ -370,11 +380,11 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     closeIndustrialClusterDetail() {
         this.isCreatePage = false
-        this.isShowIndCltDet = false;
-        this.indCltId = this.service.indCltId;
-        this.getCareers()
-        this.getStage()
-        this.loadData()
+        // this.isShowIndCltDet = false;
+        // this.indCltId = this.service.indCltId;
+        // this.getCareers()
+        // this.getStage()
+        // this.loadData()
     }
     //#endregion
 
@@ -471,7 +481,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             this.targetPlanningService.getListByPlan(this.indClusterDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.numberOfPlanning = result.data.length;
+                    this.numberOfTarget = result.data.length;
                 }
             })
         } catch (error) {
@@ -484,7 +494,10 @@ export class IndustrialClustersCreateComponent implements OnInit {
             this.diaryPlanningService.getListByPlan(this.indClusterDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.numberOfTarget = result.data.length;
+                    //this.diary = result.data.length;
+                    if(result.data.length > 0) {
+                        this.diary = result.data[result.data.length - 1].updateAt;
+                    }
                 }
             })
         } catch (error) {

@@ -115,7 +115,7 @@ export class SupermarketDetailDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._supermarketDetailCreateComponent.supermarketDetId = this.supermarketDetail.id
+    this._supermarketDetailCreateComponent.supermarketId = this.supermarketDetail.id
     this._supermarketDetailCreateComponent.unHide();
   }
 

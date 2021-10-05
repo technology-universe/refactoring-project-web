@@ -21,7 +21,8 @@ export class TargetPlanningComponent implements OnInit {
 
   @ViewChild(TargetPlanningCreateComponent) private targetCreateModal: TargetPlanningCreateComponent;
   @ViewChild(DiaryTargetPlanningComponent) private diaryTargetModal: DiaryTargetPlanningComponent;
-  
+  @Output() passEntry: EventEmitter<any> = new EventEmitter();
+
   planId: string
   classCode: string
   
@@ -63,6 +64,7 @@ export class TargetPlanningComponent implements OnInit {
 
   close() {
     this.isHidden = true;
+    this.passEntry.emit();
   }
 
   create() {
@@ -91,7 +93,7 @@ export class TargetPlanningComponent implements OnInit {
 
   loadNodes() {
     try {
-      this.targetPlanningService.getListByPlan(this.planId, "ITPIndustrialClusterDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.planId, this.classCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let targets: TargetPlanningModel[] = result.data;

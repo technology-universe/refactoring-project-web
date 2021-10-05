@@ -12,6 +12,9 @@ import { IndustrialClustersService } from '@app/pages/zoning-management/shared/s
 import { LpgCreateComponent } from './lpg-create/lpg-create.component';
 //import { LpgDetailComponent } from './lpg-detail/lpg-detail.component';
 import { StageModel } from '../shared/models/stage.model';
+import { LpgModel } from '../shared/models/lpg.model';
+import { LpgService } from '../shared/services/lpg.service';
+import { DetailLpgComponent } from './detail-lpg/detail-lpg.component';
 
 @Component({
   selector: 'lpg',
@@ -26,13 +29,14 @@ export class LpgComponent implements OnInit {
     @ViewChild(LpgCreateComponent) _lpgCreate;
     // @ViewChild(LpgDetailComponent) _lpgDetail;
     @ViewChild(ConfirmModalComponent) deleteModal;
+    @ViewChild(DetailLpgComponent) _detailComponent;
 
     @Input() stageCodeValue: string;
     @Output() onClose = new EventEmitter<object>();
     @Output() choseLocationMain = new EventEmitter<object>();
 
     //#region variable constant
-    listIndustrialClusters: IndustrialClustersModel[] = [];
+    listLpg: LpgModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -50,7 +54,7 @@ export class LpgComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
-    indCltCode: string;
+    lpgId: string;
     modeView: string;
 
     liststageCodes: StageModel[] = []
@@ -60,7 +64,7 @@ export class LpgComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public translate: TranslateService, public stageService: StageService,
-        private industrialClustersService: IndustrialClustersService, public activatedRoute: ActivatedRoute) {
+        private lpgService: LpgService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : '';
@@ -75,12 +79,12 @@ export class LpgComponent implements OnInit {
     //#region load data & crud data
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
         try {
-            this.industrialClustersService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+            this.lpgService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listIndustrialClusters = result.data;
+                    this.listLpg = result.data;
                     if (this.stage != ''){
-                        this.listIndustrialClusters = this.listIndustrialClusters.filter(i => i.stageCode == this.stage)
+                        this.listLpg = this.listLpg.filter(i => i.stageCode == this.stage)
                     }
                 } else {
                     this.toast.error(result.message);
@@ -109,10 +113,10 @@ export class LpgComponent implements OnInit {
     submit($event) {
         this.deleteModal.close();
         try {
-            this.industrialClustersService.delete($event).subscribe(rs => {
+            this.lpgService.delete($event).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+                    this.toast.success(this.translate.instant('zoning-management-lpg-delete-success'));
                     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     this.toast.error(result.message);
@@ -154,7 +158,7 @@ export class LpgComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._lpgCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 
@@ -162,17 +166,17 @@ export class LpgComponent implements OnInit {
     openCreateComponent(modeView: string, id?: string) {
         if (!this.isShowCreate) {
             if (modeView === "create") {
-                this.indCltCode = "";
+                this.lpgId = "";
                 this._lpgCreate.modeView = "create";
-                this._lpgCreate.indCltCode = this.indCltCode;
+                this._lpgCreate.lpgId = this.lpgId;
             } else if (modeView === "edit") {
-                this.indCltCode = id;
+                this.lpgId = id;
                 this._lpgCreate.modeView = "edit";
-                this._lpgCreate.indCltCode = this.indCltCode;
+                this._lpgCreate.lpgId = this.lpgId;
             } else if (modeView === "view") {
-                this.indCltCode = "";
+                this.lpgId = "";
                 this._lpgCreate.modeView = "view";
-                this._lpgCreate.isHidden = this.indCltCode;
+                this._lpgCreate.isHidden = this.lpgId;
             }
             this.passStageCode = this.stage
             this._lpgCreate.passStageCode = this.passStageCode
@@ -208,6 +212,21 @@ export class LpgComponent implements OnInit {
     stageChange() {
         this.searchData(this.sortBy, this.sortOrder, this.searchKey)
     }
-    //#endregion
+    
+    openDetailComponent(id: string) {
+        if (!this.isShowDetail) {
+            this._detailComponent.lpgId = id
+            this._detailComponent.open() 
+            this.isShowDetail = !this.isShowDetail;
+        }
+        else {
+            this._detailComponent.close()
+        }
+    }
+
+    closeDetailComponent() {
+        this.isShowDetail = false
+        this.searchData(this.sortBy, this.sortOrder, this.searchKey);
+    }
 
 }

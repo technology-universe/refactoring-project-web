@@ -22,7 +22,6 @@ export class IndustrialClusterDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(IndustrialClustersCreateComponent) _industrialClusterCreate;
   @ViewChild(IndustrialClusterDetailCreateComponent) _industrialClusterDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(DetailClusterDetailComponent) _detailComponent
@@ -158,8 +157,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._industrialClusterDetailCreateComponent.indCltDetId = this.industrialClustersDetailService.detailId
-    this._industrialClusterDetailCreateComponent.unHide();
+      this._industrialClusterDetailCreateComponent.unHide();  
   }
   //#endregion
 
@@ -179,7 +177,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
           // DO NOTHING
         }
         else {
-          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
         }
       }
     }
@@ -207,9 +205,6 @@ export class IndustrialClusterDetailComponent implements OnInit {
   closeIndustrialClusterDetailCreate() {
     this.typeIndClt = this._industrialClusterDetailCreateComponent.typeIndClt
     this.industrialClusterCode = this._industrialClusterDetailCreateComponent.industrialClusterCode
-    // if (this.industrialClustersDetailService.typeIndClt || this.industrialClustersDetailService.typeIndClt !== "" || this.typeIndClt !== "") {
-    //   this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
-    // }
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
     this.isShowIndCltDetailCreate = false;
   }
@@ -226,15 +221,4 @@ export class IndustrialClusterDetailComponent implements OnInit {
   closeDetailComponent() {
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeIndClt);
   }
-
-  openDetailCreate($event) {
-    this._industrialClusterDetailCreateComponent.industrialClusterCode = this.industrialClusterCode;
-    this._industrialClusterDetailCreateComponent.typeIndClt = this.typeIndClt;
-
-    this.indCltDetId = $event.detailId;
-    this._industrialClusterDetailCreateComponent.indCltDetId = this.indCltDetId;
-    this._industrialClusterDetailCreateComponent.open();
-    this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
-  }
-  //#endregion show detail
 }

@@ -15,8 +15,7 @@
                     <label for="origin" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Năm gốc báo cáo</label>
                     <div class="col-lg-8 col-md-7">
                         <input type="text" class="form-control form-control-lg" id="origin" formControlName="origin">
-                        <div *ngIf="actionFormGroupComtrol.origin.invalid && (actionFormGroupComtrol.origin.dirty || actionFormGroupComtrol.origin.touched)"
-                            class="error-status">
+                        <div *ngIf="actionFormGroupComtrol.origin.invalid && (actionFormGroupComtrol.origin.dirty || actionFormGroupComtrol.origin.touched)" class="error-status">
                             <div *ngIf="actionFormGroupComtrol.origin.errors.required">
                                 Năm là bắt buộc
                             </div>
@@ -26,7 +25,7 @@
 
                 <div class="row mb-3">
                     <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
-                    <div class="col-lg-8 col-md-7 showhide-control">
+                    <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left;">
                         <button class="btn" (click)="toggleShow()" [(value)]="showValue">
                             <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
                             <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>

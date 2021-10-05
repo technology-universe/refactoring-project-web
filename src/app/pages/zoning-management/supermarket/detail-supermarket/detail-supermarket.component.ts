@@ -76,6 +76,7 @@ export class DetailSupermarketComponent implements OnInit {
   }
 
   closeCreateComponent() {
+    this.supermarketId = this.service.supermarketId
     this.getDetail()
   }
 
@@ -137,6 +138,7 @@ export class DetailSupermarketComponent implements OnInit {
   }
 
   closeSupermarketDetail() {
+    this.supermarketId = this.service.supermarketId
     this.getDetail()
   }
 
@@ -145,9 +147,9 @@ export class DetailSupermarketComponent implements OnInit {
     this.isHidden = true;
   }
 
-  async unHide() {
+  unHide() {
     this.isHidden = false;
-    await this._createSupermarket.unHide().toPromise();
+    this._supermarketDetailComponent.unHide()
   }
 
 
