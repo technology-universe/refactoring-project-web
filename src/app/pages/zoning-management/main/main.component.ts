@@ -31,6 +31,12 @@ import { PetrolComponent } from '../petrol/petrol.component';
 import { LpgComponent } from '../lpg/lpg.component';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MarketDetailService } from '../shared/services/market-detail.service';
+import { IndustrialParkDetailService } from '../shared/services/industrial-park-detail.service';
+import { SupermarketDetailService } from '../shared/services/supermarket-detail.service';
+import { MallDetailService } from '../shared/services/mall-detail.service';
+import { LpgDetailService } from '../shared/services/lpg-detail.service';
+import { PetrolDetailService } from '../shared/services/petrol-detail.service';
+import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
 
 @Component({
   selector: 'app-main',
@@ -58,6 +64,7 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(MallComponent) _mall;
   @ViewChild(PetrolComponent) _petrol;
   @ViewChild(LpgComponent) _lpg;
+  @ViewChild(TradeSectorComponent) _tradeSector;
 
   @Input() data: any;
   // map
@@ -82,6 +89,7 @@ export class MainComponent implements AfterViewInit {
   isShowMall: boolean = false;
   isShowLpg: boolean = false;
   isShowPetrol: boolean = false;
+  isShowTradeSector: boolean = false;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
@@ -123,7 +131,10 @@ export class MainComponent implements AfterViewInit {
     private stageService: StageService, private industrialClustersService: IndustrialClustersService,
     private industrialClustersDetailService: IndustrialClustersDetailService,
     private authService: AuthService,
-    private marketDetailService: MarketDetailService) {
+    private marketDetailService: MarketDetailService, private industrialParkDetailService: IndustrialParkDetailService,
+    private supermarketDetailService: SupermarketDetailService, private mallDetailService: MallDetailService,
+    private lpgDetailService: LpgDetailService, private petrolDetailService: PetrolDetailService
+  ) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
@@ -162,7 +173,7 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     });
-    
+
     // this.loadDataStage();
     this.openLayerlist();
   }
@@ -262,54 +273,62 @@ export class MainComponent implements AfterViewInit {
         this._editorWidget.close();
         break;
       case "industrial-cluster":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "industrial-park":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "market":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "supermarket":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "mall":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "lpg":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "petrol":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
+      case "tradesector":
+        // this._layerlist.close();
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+
 
       default:
         break;
@@ -349,21 +368,26 @@ export class MainComponent implements AfterViewInit {
   }
 
   toggleLayer($event, expression?) {
-    let type = $event.type;
-    let isVisible = $event.checked;
-    if (type == "single") {
-      let data = $event.data[0];
-      if (isVisible) {
-        this.setVisibleLayer(data, expression);
-      } else {
-        this.removeVisibleLayer(data)
-      }
-    } else if (type == "all") {
-      let data = $event.data;
-      this.removeAllVisibleLayer();
-      if (isVisible) {
-        for (let item of data) {
-          this.setVisibleLayer(item);
+    if ($event.data[0].hasShape === 0) {
+      this.openTradeSector();
+    } else {
+      let type = $event.type;
+      let isVisible = $event.checked;
+      if (type == "single") {
+        let data = $event.data[0];
+        if (isVisible) {
+          this.setVisibleLayer(data, expression);
+        } else {
+          this.removeVisibleLayer(data)
+        }
+      } else if (type == "all") {
+        let data = $event.data;
+        this.removeAllVisibleLayer();
+        if (isVisible) {
+          for (let item of data) {
+            if (item.hasShape === 0) this.openTradeSector();
+            else this.setVisibleLayer(item);
+          }
         }
       }
     }
@@ -582,14 +606,20 @@ export class MainComponent implements AfterViewInit {
       //   obj[key] = null;
       // }
       // set toString when number
-      if (Number(obj[key])) {
+      if (Number(obj[key]) || Number(obj[key]) === 0) {
         obj[key] = obj[key].toString();
       }
     }
     return obj;
   }
 
-  publishAddingSuccess() {
+  publishAddingSuccess(){
+    // reload layer
+    //this.mapImageLayers.refresh();
+    // remove draw obj
+    this._popupEditor.close();
+    this.mapService.resetDraw();
+    //publish to editor widget
     this._editorWidget.onAddingSuccess();
   }
 
@@ -627,8 +657,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   addFeature(data: object) {
-    let obj = this.dataProcessingForActionObj(data);
-    // let obj = data;
+    let obj = this.dataProcessingForActionObj(data) as any;
     //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
@@ -644,12 +673,12 @@ export class MainComponent implements AfterViewInit {
       }
     }
     try {
-      this.industrialClustersDetailService.create(obj).subscribe(rs => {
+      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
           // publish add success to Editor Widget
-          this.publishAddingSuccess();
+          this.publishAddingSuccess(); 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -663,7 +692,6 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log(obj);
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -718,7 +746,7 @@ export class MainComponent implements AfterViewInit {
   openPopupUpdateFeature($event) {
     this.selectedLayerToUpdate = $event.layer as LayerEditorModel;
     let data = $event.data;
-    this._popupEditor.open(this.selectedLayerToUpdate , data);
+    this._popupEditor.open(this.selectedLayerToUpdate, data);
     this._popupEditor.inputShape = this.inputShapeEditor;
     this._popup.close();
   }
@@ -760,11 +788,14 @@ export class MainComponent implements AfterViewInit {
           this.openPetrol();
           this.closeOtherWidgets("petrol");
           break;
-        case "ITPLpgDetail":
+        case "ITPBusinessLPGDetail":
           this.openLpg();
           this.closeOtherWidgets("lpg");
           break;
-
+        case "ITPTradeSector":
+          this.openTradeSector();
+          this.closeOtherWidgets("tradesector");
+          break;
 
         default:
           break;
@@ -802,17 +833,9 @@ export class MainComponent implements AfterViewInit {
 
   onActionDataWard($event) {
     if ($event.type === "submit") {
-      this.removeAllVisibleLayer();
+      // this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._popupDataWard.close();
-      if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
-        this.mapService.districtWard.district.Code = $event.districtCode;
-        this.mapService.districtWard.ward.Code = $event.wardCode;
-      } else {
-        this.mapService.districtWard.shape.coordinates = this.addingFeatureDistWardCoord;
-        this.mapService.districtWard.district.code = this.addingFeatureDistWard.district.code;
-        this.mapService.districtWard.ward.code  = this.addingFeatureDistWard.ward.code;
-      }
       switch ($event.widget) {
         case "industrial-cluster":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -827,22 +850,84 @@ export class MainComponent implements AfterViewInit {
           this._industrialCluster.unHide();
           break;
         case "industrial-park":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.industrialParkDetailService.districtCode = $event.districtCode;
+            this.industrialParkDetailService.wardCode = $event.wardCode;
+          } else {
+            this.industrialParkDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.industrialParkDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.industrialParkDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.industrialParkDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._industrialPark.unHide();
           break;
         case "market":
-          this.marketDetailService.onSelectDistrictWard(this.mapService.districtWard);
+          // if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+          //   this.mapService.districtWard.district.Code = $event.districtCode;
+          //   this.mapService.districtWard.ward.Code = $event.wardCode;
+          // } else {
+          //   this.mapService.districtWard.shape.coordinates = this.addingFeatureDistWardCoord;
+          //   this.mapService.districtWard.district.code = this.addingFeatureDistWard.district.code;
+          //   this.mapService.districtWard.ward.code = this.addingFeatureDistWard.ward.code;
+          // }
+          // this.marketDetailService.onSelectDistrictWard(this.mapService.districtWard);
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.marketDetailService.districtCode = $event.districtCode;
+            this.marketDetailService.wardCode = $event.wardCode;
+          } else {
+            this.marketDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.marketDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.marketDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.marketDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._market.unHide();
           break;
         case "supermarket":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.supermarketDetailService.districtCode = $event.districtCode;
+            this.supermarketDetailService.wardCode = $event.wardCode;
+          } else {
+            this.supermarketDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.supermarketDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.supermarketDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.supermarketDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._supermarket.unHide();
           break;
         case "mall":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.mallDetailService.districtCode = $event.districtCode;
+            this.mallDetailService.wardCode = $event.wardCode;
+          } else {
+            this.mallDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.mallDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.mallDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.mallDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._mall.unHide();
           break;
         case "lpg":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.lpgDetailService.districtCode = $event.districtCode;
+            this.lpgDetailService.wardCode = $event.wardCode;
+          } else {
+            this.lpgDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.lpgDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.lpgDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.lpgDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._lpg.unHide();
           break;
         case "petrol":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.petrolDetailService.districtCode = $event.districtCode;
+            this.petrolDetailService.wardCode = $event.wardCode;
+          } else {
+            this.petrolDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.petrolDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.petrolDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.petrolDetailService.distWard = this.addingFeatureDistWard;
+          }
           this._petrol.unHide();
           break;
         default:
@@ -951,9 +1036,7 @@ export class MainComponent implements AfterViewInit {
       switch (layer.code) {
         case "ITPIndustrialClusterDetail":
           this.loadDataIndustrialClusters(stage, layer);
-          break;
-
-          // 11111111
+          break
 
         default:
           break;
@@ -1096,7 +1179,7 @@ export class MainComponent implements AfterViewInit {
     if (!this.isShowPetrol) {
       this._petrol.open();
       this.isShowPetrol = !this.isShowPetrol;
-      this.closeOtherWidgets("_petrol");
+      this.closeOtherWidgets("petrol");
     }
     else this._petrol.close();
   }
@@ -1106,5 +1189,19 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion
 
+  //#region trade sector
+  openTradeSector() {
+    if (!this.isShowTradeSector) {
+      this._tradeSector.open();
+      this.isShowTradeSector = !this.isShowTradeSector;
+      this.closeOtherWidgets("tradesector");
+    }
+    else this._tradeSector.close();
+  }
+
+  closeTradeSector() {
+    this.isShowTradeSector = false;
+  }
+  //#endregion
 
 }

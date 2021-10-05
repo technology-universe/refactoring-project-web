@@ -5,12 +5,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
-import { IndustrialClustersDetailService } from '../../../shared/services/industrial-clusters-detail.service';
-import { IndustrialClustersModel } from '../../../shared/models/industrial-clusters.model';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { IndustrialClusterDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
-import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { MallDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/mall.model';
+import { MallDetailService } from '@app/pages/zoning-management/shared/services/mall-detail.service';
 
 @Component({
   selector: 'mall-detail-create',
@@ -25,10 +23,10 @@ export class MallDetailCreateComponent implements OnInit {
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
 
-    @Input() indCltDetId: string;
+    @Input() mallId: string;
     @Output() onClose = new EventEmitter<object>();
-    @Input() industrialClusterCode: string;
-    @Input() typeIndClt: string;
+    @Input() mallCode: string;
+    @Input() typeMall: string;
   
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
@@ -38,7 +36,7 @@ export class MallDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: IndustrialClusterDetailModel
+    listDetail: MallDetailModel
 
     indCluster: string = ""
     isShowCreate: boolean = false;
@@ -48,8 +46,10 @@ export class MallDetailCreateComponent implements OnInit {
     actionFormGroup: FormGroup;
     listDistrictCodes: DistrictModel[] = [];
     listWardCodes: WardModel[] = [];
-    listClusters: IndustrialClustersModel[] = [];
+    listClusters: MallDetailModel[] = [];
     listTypes: ObjTypeModel[] = [];
+    listMallType: any
+    listMallKind: any
     isCreatePage: boolean = true;
     // PrimeNG TreeTable trong combobox
     hideTree: boolean;
@@ -57,7 +57,7 @@ export class MallDetailCreateComponent implements OnInit {
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public industrialClustersDetailService: IndustrialClustersDetailService) {
+        public mallDetailService: MallDetailService) {
     }
 
     ngOnInit(): void {
@@ -69,169 +69,142 @@ export class MallDetailCreateComponent implements OnInit {
             wardCode: new FormControl(''),
             address: new FormControl(''),
             area: new FormControl('', [Validator.FloatValidator]),
-            kiot: new FormControl('', [Validator.IntegerValidator]),
             kind: new FormControl(''),
-            type: new FormControl(''),
             managementRole: new FormControl(''),
             investor: new FormControl(''),
-            certificate: new FormControl(''),
-            purpose: new FormControl(''),
+            investment: new FormControl('', [Validator.FloatValidator]),
+            planningContent: new FormControl(''),
             note: new FormControl(''),
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
-            // industrialClustersCode: new FormControl(''),
-            // industrialClustersDetailType: new FormControl('')
+            mallPlanningCode: new FormControl(),
+            mallDetailType: new FormControl('')
         });
 
     }
 
     //#region load data & crud data
     loadData(id) {
-        // try {
-        //     this.industrialClustersDetailService.getDetail(id).subscribe(rs => {
-        //         let result = rs as ApiReturnModel;
-        //         if (result.code == 0) {
-        //             this.listDetail = result.data;
+        try {
+            this.mallDetailService.getDetail(id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
 
-        //             let listEco = this.listDetail['economicSectors']
-        //             let eco = ''
-        //             if (listEco.length > 0) {
-        //                 for (let i = 0; i < listEco.length; i++) {
-        //                     if (i == listEco.length - 1) {
-        //                         eco = eco + listEco[i]['name']
-        //                     }
-        //                     else {
-        //                         eco = eco + listEco[i]['name'] + ','
-        //                     }
-        //                 }
-        //             }
-
-        //             if (this.listDetail['district'] != null){
-        //                 this.getWard(this.listDetail['district']['code'])
-        //             }
-        //             this.actionFormGroup.setValue({
-        //                 id: this.listDetail.id,
-        //                 code: this.listDetail.code,
-        //                 name: this.listDetail.name,
-        //                 districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
-        //                 wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
-        //                 address: this.listDetail.address,
-        //                 area: this.listDetail.area,
-        //                 kiot: this.listDetail.kiot,
-        //                 kind: this.listDetail.kind,
-        //                 type: this.listDetail.type,
-        //                 managementRole: this.listDetail.managementRole,
-        //                 investor: this.listDetail.investor,
-        //                 certificate: this.listDetail.certificate,
-        //                 purpose: this.listDetail['economicSectors'].length != 0 ? eco : null,
-        //                 note: this.listDetail.note,
-        //                 createdAt: this.listDetail.createdAt,
-        //                 updatedAt: this.listDetail.updatedAt,
-        //                 industrialClustersCode: this.listDetail.industrialClustersCode,
-        //                 industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.code : null
-        //             });
-        //             eco = ''
-        //         } else {
-        //             this.toast.error(result.message);
-        //         }
-        //     }, error => {
-        //         this.toast.error(error.statusText);
-        //     })
-        // } catch (error) {
-        //     this.toast.error(error.statusText);
-        // }
+                    if (this.listDetail['district'] != null){
+                        this.getWard(this.listDetail['district']['code'])
+                    }
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
+                        area: this.listDetail.area,
+                        kind: this.listDetail.kind == null ? '' : this.listDetail.kind.code,
+                        managementRole: this.listDetail.managementRoles == null ? '' : this.listDetail.managementRoles,
+                        investor: this.listDetail.investor == null ? null : this.listDetail.investor,
+                        investment: this.listDetail.investment == null ? null : this.listDetail.investment,
+                        planningContent: this.listDetail.planningContent == null ? null : this.listDetail.planningContent,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
+                        createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
+                        mallPlanningCode: this.mallCode,
+                        mallDetailType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
+                    });
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     submit() {
-        // const form = this.actionFormGroup.value;
-        // let data = form as IndustrialClusterDetailModel;
-        // let ecoValue = []
-        // this.listEconomicCodes.forEach(element => {
-        //     ecoValue.push({
-        //         'code': element
-        //     })
-        // });
+        const form = this.actionFormGroup.value;
+        let data = form as MallDetailModel;
+    
+        let districtValue = {
+            'code': data.districtCode
+        }
 
-        // let districValue = {
-        //     'code': data.districtCode
-        // }
+        let wardValue = {
+            'code': data.wardCode
+        }
 
-        // let wardValue = {
-        //     'code': data.wardCode
-        // }
+        let typeDetailValue = {
+            'code': this.typeMall
+        }
 
-        // let typeValue = {
-        //     'code': data.industrialClustersDetailType
-        // }
+        let shape: any;
+        if (this.mallDetailService.districtWardCoord && this.mallDetailService.districtWardCoord !== null) {
+            shape = {
+                coordinates: [this.mallDetailService.districtWardCoord[0], this.mallDetailService.districtWardCoord[1]],
+                type: "Point"
+              }
+        } else shape = null;
 
-        // let shape: any;
-        // if (this.industrialClustersDetailService.districtWardCoord && this.industrialClustersDetailService.districtWardCoord !== null) {
-        //     shape = {
-        //         coordinates: [this.industrialClustersDetailService.districtWardCoord[0], this.industrialClustersDetailService.districtWardCoord[1]],
-        //         type: "Point"
-        //       }
-        // } else shape = null;
+        let kindValue = {
+            code: data.kind
+        }
+        const reqObjectData = {
+            id: data.id ? data.id : null,
+            code: data.code ? data.code : null,
+            name: data.name ? data.name : null,
+            district: data.districtCode ? districtValue : null,
+            ward: data.wardCode ? wardValue : null,
+            address: data.address ? data.address : null,
+            area: data.area ? data.area : null,
+            kind: data.kind ? kindValue : null,
+            managementRoles: form.managementRole ? form.managementRole : null,
+            investor: data.investor ? data.investor : null,
+            investment: data.investment ? data.investment : null,
+            planningContent: data.planningContent ? data.planningContent : null,
+            note: data.note ? data.note : null,
+            typeDetail: form.mallDetailType ? typeDetailValue : null,
+            shape: shape,
+            mallCode: form.mallPlanningCode ? form.mallPlanningCode : null,
+        }
+        if (data.id.toString() === '' || data.id == null) {
+            // Tạo mới
+            try {
+                this.mallDetailService.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.mallDetailService.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
 
-        // const reqObjectData = {
-        //     id: data.id ? data.id : null,
-        //     code: data.code ? data.code : null,
-        //     name: data.name ? data.name : null,
-        //     district: data.districtCode ? districValue : null,
-        //     ward: data.wardCode ? wardValue : null,
-        //     address: data.address ? data.address : null,
-        //     area: data.area ? data.area : null,
-        //     kiot: data.kiot ? data.kiot : null,
-        //     kind: data.kind ? data.kind : null,
-        //     type: data.type ? data.type : null,
-        //     managementRole: data.managementRole ? data.managementRole : null,
-        //     investor: data.investor ? data.investor : null,
-        //     certificate: data.certificate ? data.certificate : null,
-        //     purpose: this.listEconomicCodes.length > 0 ? ecoValue : null,
-        //     note: data.note ? data.note : null,
-        //     createdAt: data.createdAt ? data.createdAt : null,
-        //     updatedAt: data.updatedAt ? data.updatedAt : null,
-        //     industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
-        //     type: data.industrialClustersDetailType ? typeValue : null,
-        //     shape: shape
-        // }
-        // if (data.id.toString() === '' || data.id == null) {
-        //     // Tạo mới
-        //     data.createdAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-        //     try {
-        //         this.industrialClustersDetailService.create(reqObjectData).subscribe(rs => {
-        //             let result = rs as ApiReturnModel;
-        //             if (result.code == 0) {
-        //                 this.toast.success(this.translate.instant("create-success"));
-        //                 this.close()
-        //             } else {
-        //                 this.toast.error(result.message);
-        //             }
-        //         }, error => {
-        //             this.toast.error(error.statusText);
-        //         })
-        //     } catch (error) {
-        //         this.toast.error(error.statusText);
-        //     }
-        // } else {
-        //     // Cập nhật
-        //     data.updatedAt = formatDate(new Date().toISOString(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
-        //     try {
-        //         this.industrialClustersDetailService.update(reqObjectData).subscribe(rs => {
-        //             let result = rs as ApiReturnModel;
-        //             if (result.code == 0) {
-        //                 this.toast.success(this.translate.instant("update-success"));
-
-        //                 this.close()
-        //             } else {
-        //                 this.toast.error(result.message);
-        //             }
-        //         }, error => {
-        //             this.toast.error(error.statusText);
-        //         })
-        //     } catch (error) {
-        //         this.toast.error(error.statusText);
-        //     }
-        // }
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
     }
 
     back() {
@@ -269,16 +242,8 @@ export class MallDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('area')
     }
 
-    get kiot() {
-        return this.actionFormGroup.get('kiot')
-    }
-
     get kind() {
         return this.actionFormGroup.get('kind')
-    }
-
-    get type() {
-        return this.actionFormGroup.get('type')
     }
 
     get managementRole() {
@@ -289,12 +254,12 @@ export class MallDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('investor')
     }
 
-    get certificate() {
-        return this.actionFormGroup.get('certificate')
+    get investment() {
+        return this.actionFormGroup.get('investment')
     }
 
-    get purpose() {
-        return this.actionFormGroup.get('purpose')
+    get planningContent() {
+        return this.actionFormGroup.get('planningContent')
     }
 
     get createdAt() {
@@ -305,6 +270,10 @@ export class MallDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('updatedAt')
     }
 
+    get mallPlanningCode() {
+        return this.actionFormGroup.get('mallPlanningCode')
+    }
+
     get actionFormGroupControl() {
         return this.actionFormGroup.controls;
     }
@@ -312,26 +281,14 @@ export class MallDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.mallDetailService.detailId = this.mallId
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
-        // Thông tin quy hoạch
-        // this.getIndCluster()
-        // Loại phân bổ
-        // this.getIndClusterDetailType()
+        // Loại chợ
+        this.getMallDetailType()
 
-        //
-        if (this.indCltDetId == "" || this.indCltDetId === undefined) {
-            this.actionFormGroup.patchValue({
-                industrialClustersCode: this.industrialClusterCode,
-                industrialClustersDetailType: this.typeIndClt
-            })
-            this.isCreatePage = true
-        }
-        else {
-            this.loadData(this.indCltDetId);
-            this.isCreatePage = false
-        }
+        this.getObjTypeByObjClass("MallType", this.typeMall)
     }
 
     close() {
@@ -345,38 +302,69 @@ export class MallDetailCreateComponent implements OnInit {
             wardCode: '',
             address: '',
             area: '',
-            kiot: '',
             kind: '',
-            type: '',
             managementRole: '',
             investor: '',
-            certificate: '',
-            purpose: '',
+            investment: '',
+            planningContent: '',
             note: '',
             createdAt: '',
             updatedAt: '',
+            mallPlanningCode: '',
+            mallDetailType: ''
         })
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null
-        this.industrialClustersDetailService.districtWardCoord = null;
+        this.mallDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.industrialClustersDetailService.districtCode;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.industrialClustersDetailService.districtCode
+        await this.getMallDetailType()
+        await this.getDistrict()
+        await this.getWard(this.mallDetailService.districtCode);
+
+        let result = this.mallDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.mallDetailService.districtCode,
+            wardCode: this.mallDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            kind: result.kind,
+            managementRole: result.managementRole,
+            investor: result.investor,
+            investment: result.investment,
+            planningContent: result.planningContent,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            mallPlanningCode: result.mallPlanningCode,
+            mallDetailType: result.mallDetailType,
         });
-        this.getWard(this.industrialClustersDetailService.districtCode, this.industrialClustersDetailService.wardCode);
+
+        if (this.mallDetailService.detailId != "") {
+
+            this.isCreatePage = false;
+            this.typeMall = this.mallDetailService.typeMall
+            this.mallCode = result.mallPlanningCode
+            this.mallId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typeMall = this.mallDetailService.typeMall
+        }
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.industrialClustersDetailService.getDistrict().subscribe(rs => {
+            await this.mallDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -392,19 +380,13 @@ export class MallDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
-                this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
+                await this.mallDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            this.actionFormGroup.patchValue({
-                                "wardCode": this.industrialClustersDetailService.wardCode
-                            });
-                        }
-                        console.log({getWardcode: this.wardCode.value});
                     } else {
                         this.toast.error(result.message);
                     }
@@ -416,32 +398,16 @@ export class MallDetailCreateComponent implements OnInit {
             }
         }
     }
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
-        try {
-            this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
 
     // LẤY LOAI PHÂN BỔ
-    getIndClusterDetailType() {
+    async getMallDetailType() {
         try {
-            this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
+            await this.mallDetailService.getMallDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
+                    this.listMallType = this.listTypes.filter(t => t.objClass == 'MallType')
+                    this.listMallKind = this.listTypes.filter(t => t.objClass == 'KindMall')
                 } else {
                     this.toast.error(result.message);
                 }
@@ -453,15 +419,43 @@ export class MallDetailCreateComponent implements OnInit {
         }
     }
 
-    deleteNodeSelect() {
-        
-        this.hideTree = true;
-        this.listDetail = null
-    }
-
     openChoseLocation() {
+        this.mallDetailService.detailFormGroup = this.actionFormGroup;
+        this.mallDetailService.typeMall = this.typeMall;
+
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
     }
 
+    getObjTypeByObjClass(type: string, typeDetail: string){
+        try {
+            this.mallDetailService.getMallDetailTypeByObjClass(type).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listTypes = result.data
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
+                    let type1 = Object.assign({}, ...this.listTypes).name
+
+
+                    if (this.mallId == "" || this.mallId === undefined) {
+                        this.actionFormGroup.patchValue({
+                            mallPlanningCode: this.mallCode,
+                            mallDetailType: type1
+                        })
+                        this.isCreatePage = true
+                    }
+                    else {
+                        this.loadData(this.mallId);
+                        this.isCreatePage = false
+                    }
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
 }

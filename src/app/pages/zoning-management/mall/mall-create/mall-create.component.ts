@@ -5,12 +5,16 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
-import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
-//import { formatDate } from '@angular/common';
 import { MallDetailComponent } from '../mall-detail/mall-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
+import { MallModel } from '../../shared/models/mall.model';
+import { MallService } from '../../shared/services/mall.service';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
+import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
+import { TargetPlanningService } from '../../shared/services/target-planning.service';
 
 @Component({
   selector: 'mall-create',
@@ -23,7 +27,11 @@ export class MallCreateComponent implements OnInit {
     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
     ********************************/
     @ViewChild(MallDetailComponent) _mallDetailComponent;
-    @Input() indCltCode: string;
+    @ViewChild(FileUploadComponent) uploadFileModal;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
+
+    @Input() mallId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
     @Output() onClose = new EventEmitter<object>();
@@ -33,31 +41,45 @@ export class MallCreateComponent implements OnInit {
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
-    indClusterDetail: IndustrialClustersModel;
+    mallDetail: MallModel;
     isHidden: boolean = true;
-    isShowIndCltDet: boolean = false;
+    isShowMallDetail: boolean = false;
     mallCode: string = "";
-    typeIndClt: string = "";
+    typeMall: string = "";
 
     liststageCodes: StageModel[] = []
     isDisabledButton: boolean = false
 
-    // PrimeNG TreeTable trong combobox
-    hideTree: boolean;
-    loading: boolean;
-    listEconomicNames = []
-    listEconomicCodes = []
     //#endregion
 
-    constructor(public service: IndustrialClustersService, public toast: ToastrService, 
-                public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService) {
+    // Target && Diary
+    numberOfTarget: string;
+    diary: string;
+
+    constructor(public service: MallService
+        , public targetPlanningService: TargetPlanningService
+        , public diaryPlanningService: DiaryPlanningService
+
+        , public toast: ToastrService
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , private stageService: StageService) {
     }
 
     ngOnInit(): void {
         this.initFormGroup();
     }
 
+    ngAfterViewInit() {
+        this._targetPlanningComponent.passEntry.subscribe(() => {
+            this.loadTarget();
+        })
+
+        this._diaryPlanningComponent.passEntry.subscribe(() => {
+            this.loadDiary();
+        })
+    }
+    
     //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
@@ -75,32 +97,32 @@ export class MallCreateComponent implements OnInit {
         return this.actionFormGroup.get('attachedFile');
     }
 
-    get numEstablised() {
-        return this.actionFormGroup.get('numEstablised');
+    get numOfEtlMalls() {
+        return this.actionFormGroup.get('numOfEtlMalls');
     }
     
-    get numCancel() {
-        return this.actionFormGroup.get('numCancel')
+    get numOfMallsCanPln() {
+        return this.actionFormGroup.get('numOfMallsCanPln')
     }
 
-    get numUpgraded() {
-        return this.actionFormGroup.get('numUpgraded')
+    get numOfUpgMalls() {
+        return this.actionFormGroup.get('numOfUpgMalls')
     }
 
-    get numDissolution() {
-        return this.actionFormGroup.get('numDissolution')
+    get numOfDslMalls() {
+        return this.actionFormGroup.get('numOfDslMalls')
     }
 
     get requiredArea() {
         return this.actionFormGroup.get('requiredArea')
     }
 
-    get costPlaning() {
-        return this.actionFormGroup.get('costPlaning')
+    get costPlanning() {
+        return this.actionFormGroup.get('costPlanning')
     }
 
-    get totalPlanning() {
-        return this.actionFormGroup.get('totalPlanning')
+    get totalMallsPln() {
+        return this.actionFormGroup.get('totalMallsPln')
     }
 
     get isActive() {
@@ -114,58 +136,38 @@ export class MallCreateComponent implements OnInit {
 
     //#region load data & crud data
     loadData() {
-        // try {
-        //     this.service.getDetail(this.indCltCode).subscribe(rs => {
-        //         let result = rs as ApiReturnModel;
-        //         if (result.code == 0) {
-        //             this.indClusterDetail = result.data;
+        try {
+            this.service.getDetail(this.mallId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.mallDetail = result.data;
 
-        //             let listEco = this.indClusterDetail['economicSectors']
-        //             let eco = ''
-        //             if (listEco.length > 0) {
-        //                 for (let i = 0; i < listEco.length; i++) {
-        //                     if (i == listEco.length - 1) {
-        //                         eco = eco + listEco[i]['name']
-        //                     }
-        //                     else {
-        //                         eco = eco + listEco[i]['name'] + ','
-        //                     }
-        //                 }
-        //             }
+                    this.actionFormGroup.setValue({
+                        id: this.mallDetail.id,
+                        code: this.mallDetail.code,
+                        stageCode: this.mallDetail.stageCode,
+                        attachedFile: this.mallDetail.attachedFile == null ? '' : this.mallDetail.attachedFile,
+                        numOfEtlMalls: this.mallDetail.numOfEtlMalls,
+                        numOfDslMalls: this.mallDetail.numOfDslMalls,
+                        numOfUpgMalls: this.mallDetail.numOfUpgMalls,
+                        numOfMallsCanPln: this.mallDetail.numOfMallsCanPln,
+                        requiredArea: this.mallDetail.requiredArea,
+                        costPlanning: this.mallDetail.costPlanning,
+                        totalMallsPln: this.mallDetail.totalMallsPln,
+                        isActive: this.mallDetail.isActive == '1' ? true : false,
+                    });
 
-        //             this.actionFormGroup.setValue({
-        //                 'id': this.indClusterDetail.id,
-        //                 'code': this.indClusterDetail.code,
-        //                 'stageCode': this.indClusterDetail.stageCode,
-        //                 'attachedFile': this.indClusterDetail.attachedFile,
-        //                 'numEstablised': this.indClusterDetail.numEstablised,
-        //                 'accOfIndClt': this.indClusterDetail.accOfIndClt,
-        //                 'accOfIndCltLandArea': this.indClusterDetail.accOfIndCltLandArea,
-        //                 'fillRate': this.indClusterDetail.fillRate,
-        //                 // 'priIndustry': this.indClusterDetail.priIndustry,
-        //                 'requiredArea': this.indClusterDetail.requiredArea,
-        //                 'numCancel': this.indClusterDetail.numCancel,
-        //                 'numUpgraded': this.indClusterDetail.numUpgraded,
-        //                 'numDissolution': this.indClusterDetail.numDissolution,
-        //                 'siteCpstCost': this.indClusterDetail.siteCpstCost,
-        //                 'costPlaning': this.indClusterDetail.costPlaning,
-        //                 'totalPlanning': this.indClusterDetail.totalPlanning,
-        //                 'upgIndCltCost': this.indClusterDetail.upgIndCltCost,
-        //                 'isActive': this.indClusterDetail.isActive == '1' ? true : false,
-        //                 'createdAt': this.indClusterDetail.createdAt,
-        //                 'updatedAt': this.indClusterDetail.updatedAt,
-        //                 economicSectors: this.indClusterDetail['economicSectors'].length != 0 ? eco : null,
-        //             });
-
-        //         } else {
-        //             this.toast.error(result.message);
-        //         }
-        //     }, error => {
-        //         this.toast.error(error.statusText);
-        //     })
-        // } catch (error) {
-        //     this.toast.error(error.statusText);
-        // }
+                    this.loadTarget();
+                    this.loadDiary();
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     initFormGroup() {
@@ -174,14 +176,14 @@ export class MallCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numEstablised: new FormControl('', [Validator.IntegerValidator]),
-            numDissolution: new FormControl('', [Validator.IntegerValidator]),
-            numUpgraded: new FormControl('', [Validator.IntegerValidator]),
-            numCancel: new FormControl('', [Validator.IntegerValidator]),
+            numOfEtlMalls: new FormControl('', [Validator.IntegerValidator]),
+            numOfDslMalls: new FormControl('', [Validator.IntegerValidator]),
+            numOfUpgMalls: new FormControl('', [Validator.IntegerValidator]),
+            numOfMallsCanPln: new FormControl('', [Validator.IntegerValidator]),
             requiredArea: new FormControl('', [Validator.FloatValidator]),
-            costPlaning: new FormControl('', [Validator.FloatValidator]),
-            totalPlanning: new FormControl('', [Validator.IntegerValidator]),
-            isActive: new FormControl('', [Validators.required]),
+            costPlanning: new FormControl('', [Validator.FloatValidator]),
+            totalMallsPln: new FormControl('', [Validator.IntegerValidator]),
+            isActive: new FormControl('1'),
         });
     }
 
@@ -190,74 +192,59 @@ export class MallCreateComponent implements OnInit {
     }
 
     submit() {
-        // const form = this.actionFormGroup.value;
-        // let data = form as IndustrialClustersModel;
+        const form = this.actionFormGroup.value;
+        let data = form as MallModel;
 
-        // let ecoValue = []
-        // this.listEconomicCodes.forEach(element => {
-        //     ecoValue.push({
-        //         'code': element
-        //     })
-        // });
+        const reqObjectData = {
+            'id': data.id ? data.id : null,
+            'code': data.code,
+            'stageCode': data.stageCode,
+            'attachedFile': data.attachedFile ? data.attachedFile : null,
+            'numOfEtlMalls': data.numOfEtlMalls ? data.numOfEtlMalls : null,
+            'numOfDslMalls': data.numOfDslMalls ? data.numOfDslMalls : null,
+            'numOfUpgMalls': data.numOfUpgMalls ? data.numOfUpgMalls : null,
+            'numOfMallsCanPln': data.numOfMallsCanPln ? data.numOfMallsCanPln : null,
+            'totalMallsPln': data.totalMallsPln ? data.totalMallsPln : null,
+            'requiredArea': data.requiredArea ? data.requiredArea : null,
+            'costPlanning': data.costPlanning ? data.costPlanning : null,
+            'isActive': data.isActive ? '1' : '0',
+        }
+        if (data.id.toString() === '') {
+            // Tạo mới
+            try {
+                this.service.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.service.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
 
-        // const reqObjectData = {
-        //     'id': data.id ? data.id : null,
-        //     'code': data.code,
-        //     'stageCode': data.stageCode,
-        //     'attachedFile': data.attachedFile ? data.attachedFile : null,
-        //     'numEstablised': data.numEstablised ? data.numEstablised : null,
-        //     'accOfIndClt': data.accOfIndClt ? data.accOfIndClt : null,
-        //     'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea : null,
-        //     'fillRate': data.fillRate ? data.fillRate : null,
-        //     'priIndustry': data.priIndustry ? data.priIndustry : null,
-        //     'requiredArea': data.requiredArea ? data.requiredArea : null,
-        //     'numCancel': data.numCancel ? data.numCancel : null,
-        //     'numUpgraded': data.numUpgraded ? data.numUpgraded : null,
-        //     'numDissolution': data.numDissolution ? data.numDissolution : null,
-        //     'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
-        //     'costPlaning': data.costPlaning ? data.costPlaning : null,
-        //     'totalPlanning': data.totalPlanning ? data.totalPlanning : null,
-        //     'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
-        //     "isActive": data.isActive ? "1" : "0",
-        //     'createdAt': data.createdAt ? data.createdAt : null,
-        //     'updatedAt': data.updatedAt ? data.updatedAt : null,
-        // }
-        // if (data.id.toString() === '') {
-        //     // Tạo mới
-        //     try {
-        //         this.service.create(reqObjectData).subscribe(rs => {
-        //             let result = rs as ApiReturnModel;
-        //             if (result.code == 0) {
-        //                 this.toast.success(this.translate.instant("create-success"));
-        //                 this.close()
-        //             } else {
-        //                 this.toast.error(result.message);
-        //             }
-        //         }, error => {
-        //             this.toast.error(error.statusText);
-        //         })
-        //     } catch (error) {
-        //         this.toast.error(error.statusText);
-        //     }
-        // } else {
-        //     // Cập nhật
-        //     try {
-        //         this.service.update(reqObjectData).subscribe(rs => {
-        //             let result = rs as ApiReturnModel;
-        //             if (result.code == 0) {
-        //                 this.toast.success(this.translate.instant("update-success"));
-
-        //                 this.close()
-        //             } else {
-        //                 this.toast.error(result.message);
-        //             }
-        //         }, error => {
-        //             this.toast.error(error.statusText);
-        //         })
-        //     } catch (error) {
-        //         this.toast.error(error.statusText);
-        //     }
-        // }
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
     }
     //#endregion
 
@@ -266,7 +253,7 @@ export class MallCreateComponent implements OnInit {
         this.isHidden = false;
         this.initFormGroup();
         this.getStage()
-        if (this.indCltCode !== "") {
+        if (this.mallId !== "") {
             this.isCreatePage = false;
             this.loadData();
         } else {
@@ -281,7 +268,7 @@ export class MallCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.indClusterDetail = null
+        this.mallDetail = null
         this.liststageCodes = []
         this.isDisabledButton = false;
         //
@@ -300,33 +287,33 @@ export class MallCreateComponent implements OnInit {
     //#endregion
 
     //#region mall detail
-    openmallDetail(type: string) {
-        if (!this.isShowIndCltDet) {
-            // this.mallCode = this.indClusterDetail.code;
-            // this._mallDetailComponent.mallCode = this.mallCode;
-            // this._mallDetailComponent.typeIndClt = type;
+    openMallDetail(type: string) {
+        if (!this.isShowMallDetail) {
+            if (type == 'TTTM_MOI'){
+                this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfEtlMalls.value
+            }
+            else if (type == 'TTTM_GIAITOA') {
+                this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfDslMalls.value
+            }
+            else if (type == 'TTTM_NANGCAP') {
+                this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfUpgMalls.value
+            }
+            else if (type == 'TTTM_DUAKHOIQH') {
+                this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfMallsCanPln.value
+            }
+            this.mallCode = this.mallDetail.code;
+            this._mallDetailComponent.mallCode = this.mallCode;
+            this._mallDetailComponent.typeMall = type;
             this._mallDetailComponent.open();
-            this.isShowIndCltDet = !this.isShowIndCltDet;
+            this.isShowMallDetail = !this.isShowMallDetail;
         }
         else this._mallDetailComponent.close();
     }
 
-    closemallDetail() {
-        this.isShowIndCltDet = false;
+    closeMallDetail() {
+        this.isShowMallDetail = false;
     }
     //#endregion
-
-    changeActive() {
-        if (this.actionFormGroup.get('isActive').value === 1) {
-            this.actionFormGroup.patchValue({
-                isActive: 1,
-            });
-        } else {
-            this.actionFormGroup.patchValue({
-                isActive: 0,
-            });
-        }
-    }
 
     getStage() {
         try {
@@ -340,6 +327,68 @@ export class MallCreateComponent implements OnInit {
                 }
             }, error => {
                 this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    submitUploadFile($event){
+        if ($event) {
+          this.actionFormGroup.controls.attachedFile.setValue($event);
+        }
+        this.uploadFileModal.close();
+      }
+
+    openUploadFileModal() {
+        this.uploadFileModal.open();
+    }
+
+    downloadFile() {
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+            this.toast.error(this.translate.instant('file-download-invalid'))
+        }
+        else {
+            // window.location.href = this.actionFormGroup.controls.attachedFile.value
+            window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
+    }
+
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.mallDetail.id;
+        this._targetPlanningComponent.classCode = "ITPMallDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.mallDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPMallDetail";
+        this._diaryPlanningComponent.open();
+    }
+
+    loadTarget() {
+        try {
+            this.targetPlanningService.getListByPlan(this.mallDetail.id, "ITPMallDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.numberOfTarget = result.data.length;
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadDiary() {
+        try {
+            this.diaryPlanningService.getListByPlan(this.mallDetail.id, "ITPMallDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    //this.diary = result.data.length;
+                    if(result.data.length > 0) {
+                        this.diary = result.data[result.data.length - 1].updateAt;
+                    }
+                }
             })
         } catch (error) {
             this.toast.error(error.statusText);

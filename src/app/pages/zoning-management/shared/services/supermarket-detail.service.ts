@@ -51,6 +51,10 @@ export class SupermarketDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
+    detailId: string
+    detailFormGroup: any
+    typeSupermarket: string
+
     apiUrl = environment.MAIN_API_URL;
     token: string
 

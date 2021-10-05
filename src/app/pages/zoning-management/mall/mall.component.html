@@ -1,6 +1,7 @@
-<div class="card stretch-card mall" [hidden]="isHidden">
-    <mall-create [indCltCode]="indCltCode" [passStageCode]="passStageCode" [modeView]="modeView"
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <mall-create [mallId]="mallId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></mall-create>
+    <app-detail-mall (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()"></app-detail-mall>
 
     <div class="card-header">
         <div class="row">
@@ -32,7 +33,7 @@
                         <div class="group-right-items row">
                             <form class="app-search mr-2">
                                 <div class="position-relative">
-                                    <searchbox [id]='"searchmall"' [value]="searchKey" (onSearch)="search($event)">
+                                    <searchbox [id]='"searchMall"' [value]="searchKey" (onSearch)="search($event)">
                                     </searchbox>
                                 </div>
                             </form>
@@ -46,9 +47,9 @@
                 <div class="row mt-4">
                     <div class="col-12">
                         <div class="table-responsive">
-                            <table class="table table-hover fixed-width">
-                                <thead>
-                                    <tr>
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr class="table-light">
                                         <th>{{'zoning-management-mall-code' |
                                             translate}}</th>
                                         <th class="text-center">
@@ -63,15 +64,15 @@
                                 </thead>
                                 <tbody>
                                     <tr
-                                        *ngFor="let item of listIndustrialClusters | slice: (page-1) * pageSize : page * pageSize">
+                                        *ngFor="let item of listMall | slice: (page-1) * pageSize : page * pageSize">
                                         <td>{{item.code}}</td>
-                                        <td class="text-center">{{item.numOfNewIndClt}}</td>
-                                        <td class="text-center">{{item.fillRate}}</td>
-                                        <td class="text-center">{{item.maxArea}}</td>
+                                        <td class="text-center">{{item.numOfEtlMalls}}</td>
+                                        <td class="text-center">{{item.numOfDslMalls}}</td>
+                                        <td class="text-center">{{item.numOfUpgMalls}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action"
                                                     title="{{'global_view-detail' | translate}}"
-                                                    (click)="openCreateComponent('view', item.id)">
+                                                    (click)="openDetailComponent(item.id)">
                                                 <span class="mdi mdi-eye text-primary"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
@@ -84,11 +85,11 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-2" *ngIf="listIndustrialClusters.length == 0">
+                            <div class="mt-2" *ngIf="listMall.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
                             <ngb-pagination [(page)]="page" [pageSize]="pageSize"
-                                [collectionSize]="listIndustrialClusters.length" [boundaryLinks]="true"
+                                [collectionSize]="listMall.length" [boundaryLinks]="true"
                                 aria-label="Default pagination"
                                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                                 [ellipses]="false"></ngb-pagination>

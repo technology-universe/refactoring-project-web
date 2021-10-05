@@ -22,7 +22,6 @@ export class IndustrialParkDetailComponent implements OnInit {
   /********************************
   **Component hiển thị giao diện**
   ********************************/
-  @ViewChild(IndustrialParkCreateComponent) _industrialParkCreate;
   @ViewChild(IndustrialParkDetailCreateComponent) _industrialParkDetailCreateComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(DetailParkDetailComponent) _detailComponent
@@ -179,7 +178,7 @@ export class IndustrialParkDetailComponent implements OnInit {
           // DO NOTHING
         }
         else {
-          return this.toast.error(this.translate.instant('zoning-management-ind-clt-det-create-invalid'))
+          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
         }
       }
     }

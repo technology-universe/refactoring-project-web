@@ -5,34 +5,30 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
-import { IndustrialClustersDetailService } from '../../../shared/services/industrial-clusters-detail.service';
-import { IndustrialClustersModel } from '../../../shared/models/industrial-clusters.model';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { IndustrialClusterDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
-import { TreeNode } from 'primeng/api';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
-import { formatDate } from '@angular/common';
+import { ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { LpgDetailModel, LpgModel } from '@app/pages/zoning-management/shared/models/lpg.model';
+import { LpgDetailService } from '@app/pages/zoning-management/shared/services/lpg-detail.service';
 
 @Component({
-  selector: 'lpg-detail-create',
-  templateUrl: './lpg-detail-create.component.html',
-  styleUrls: ['./lpg-detail-create.component.scss']
+    selector: 'lpg-detail-create',
+    templateUrl: './lpg-detail-create.component.html',
+    styleUrls: ['./lpg-detail-create.component.scss']
 })
 export class LpgDetailCreateComponent implements OnInit {
 
-  /********************************
-    **Component chỉnh sửa phân bổ quy hoạch lpg*
-    ********************************/
+    /********************************
+      **Component chỉnh sửa phân bổ quy hoạch lpg*
+      ********************************/
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
 
-    @Input() indCltDetId: string;
+    @Input() lpgDetId: string;
     @Output() onClose = new EventEmitter<object>();
-    @Input() industrialClusterCode: string;
-    @Input() typeIndClt: string;
-  
+    @Input() lpgCode: string;
+    @Input() typeLpg: string;
+
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -41,31 +37,21 @@ export class LpgDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: IndustrialClusterDetailModel
+    listDetail: LpgDetailModel
 
     indCluster: string = ""
     isShowCreate: boolean = false;
-    isShowAllotmentDetail: boolean = false;
 
-    changeCluster: boolean = false;
     actionFormGroup: FormGroup;
     listDistrictCodes: DistrictModel[] = [];
     listWardCodes: WardModel[] = [];
-    listClusters: IndustrialClustersModel[] = [];
+    listClusters: LpgModel[] = [];
     listTypes: ObjTypeModel[] = [];
     listEconomicCodes = [];
     isCreatePage: boolean = true;
-    // PrimeNG TreeTable trong combobox
-    hideTree: boolean;
-    loading: boolean;
-    treeNodes: TreeNode[] = [];
-    selectedNode: TreeNode;
-    listEconomicNames = [];
-    //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public industrialClustersDetailService: IndustrialClustersDetailService,
-        public serviceEco: EconomicSectorService) {
+        public lpgDetailService: LpgDetailService) {
     }
 
     ngOnInit(): void {
@@ -77,24 +63,136 @@ export class LpgDetailCreateComponent implements OnInit {
             wardCode: new FormControl(''),
             address: new FormControl(''),
             area: new FormControl('', [Validator.FloatValidator]),
-            stationType: new FormControl(''),
+            type: new FormControl(''),
             capacity: new FormControl('', [Validator.FloatValidator]),
             note: new FormControl(''),
+            managementRoles: new FormControl(''),
             createdAt: new FormControl(''),
             updatedAt: new FormControl(''),
-            industrialClustersCode: new FormControl(''),
-            industrialClustersDetailType: new FormControl('')
+            planningCode: new FormControl(''),
+            lpgType: new FormControl('')
         });
 
     }
 
-    //#region load data & crud data
     loadData(id) {
-      
+        try {
+            this.lpgDetailService.getDetail(id).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listDetail = result.data;
+
+                    if (this.listDetail['district'] != null){
+                        this.getWard(this.listDetail['district']['code'])
+                    }
+                    this.actionFormGroup.setValue({
+                        id: this.listDetail.id,
+                        code: this.listDetail.code,
+                        name: this.listDetail.name,
+                        districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+                        wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
+                        address: this.listDetail.address == null ? '' : this.listDetail.address,
+                        area: this.listDetail.area,
+                        type: this.listDetail.type == null ? '' : this.listDetail.type.code,
+                        capacity: this.listDetail.tankCapacity == null ? '' : this.listDetail.tankCapacity,
+                        managementRoles: this.listDetail.managementRoles == null ? '' : this.listDetail.managementRoles,
+                        note: this.listDetail.note == null ? '' : this.listDetail.note,
+                        createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
+                        updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
+                        planningCode: this.lpgCode,
+                        lpgType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
+                    });
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     submit() {
-        
+        const form = this.actionFormGroup.value;
+        let data = form as LpgDetailModel;
+    
+        let districtValue = {
+            'code': data.districtCode
+        }
+
+        let wardValue = {
+            'code': data.wardCode
+        }
+
+        let typeDetailValue = {
+            'code': this.typeLpg
+        }
+
+        let typeValue = {
+            'code': data.type
+        }
+
+        let shape: any;
+        if (this.lpgDetailService.districtWardCoord && this.lpgDetailService.districtWardCoord !== null) {
+            shape = {
+                coordinates: [this.lpgDetailService.districtWardCoord[0], this.lpgDetailService.districtWardCoord[1]],
+                type: "Point"
+              }
+        } else shape = null;
+
+        const reqObjectData = {
+            id: data.id ? data.id : null,
+            code: data.code ? data.code : null,
+            name: data.name ? data.name : null,
+            district: data.districtCode ? districtValue : null,
+            ward: data.wardCode ? wardValue : null,
+            address: data.address ? data.address : null,
+            area: data.area ? data.area : null,
+            tankCapacity: data.tankCapacity ? data.tankCapacity : null,
+            type: data.type ? typeValue : null,
+            managementRoles: data.managementRoles ? data.managementRoles : null,
+            note: data.note ? data.note : null,
+            typeDetail: typeDetailValue,
+            shape: shape,
+            businessLPGCode: form.planningCode ? form.planningCode : null,
+        }
+        if (data.id.toString() === '' || data.id == null) {
+            // Tạo mới
+            try {
+                this.lpgDetailService.create(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("create-success"));
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        } else {
+            // Cập nhật
+            try {
+                this.lpgDetailService.update(reqObjectData).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("update-success"));
+
+                        this.close()
+                    } else {
+                        this.toast.error(result.message);
+                    }
+                }, error => {
+                    this.toast.error(error.statusText);
+                })
+            } catch (error) {
+                this.toast.error(error.statusText);
+            }
+        }
     }
 
     back() {
@@ -103,7 +201,6 @@ export class LpgDetailCreateComponent implements OnInit {
 
     //#endregion
 
-    //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
     }
@@ -132,12 +229,20 @@ export class LpgDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('area')
     }
 
-    get stationType() {
-        return this.actionFormGroup.get('stationType')
+    get type() {
+        return this.actionFormGroup.get('type')
     }
 
     get capacity() {
         return this.actionFormGroup.get('capacity')
+    }
+
+    get note() {
+        return this.actionFormGroup.get('note')
+    }
+
+    get managementRoles() {
+        return this.actionFormGroup.get('managementRoles')
     }
 
     get createdAt() {
@@ -148,12 +253,12 @@ export class LpgDetailCreateComponent implements OnInit {
         return this.actionFormGroup.get('updatedAt')
     }
 
-    get industrialClustersCode() {
-        return this.actionFormGroup.get('industrialClustersCode')
+    get planningCode() {
+        return this.actionFormGroup.get('planningCode')
     }
 
-    get industrialClustersDetailType() {
-        return this.actionFormGroup.get('industrialClustersDetailType')
+    get lpgType() {
+        return this.actionFormGroup.get('lpgType')
     }
 
     get actionFormGroupControl() {
@@ -163,27 +268,15 @@ export class LpgDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.lpgDetailService.detailId = this.lpgDetId
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
         // Thông tin quy hoạch
-        this.getIndCluster()
         // Loại phân bổ
-        this.getIndClusterDetailType()
-        // Ngành nghề
-        this.loadNodes()
-        //
-        if (this.indCltDetId == "" || this.indCltDetId === undefined) {
-            this.actionFormGroup.patchValue({
-                industrialClustersCode: this.industrialClusterCode,
-                industrialClustersDetailType: this.typeIndClt
-            })
-            this.isCreatePage = true
-        }
-        else {
-            this.loadData(this.indCltDetId);
-            this.isCreatePage = false
-        }
+        this.getLpgDetailType()
+
+        this.getObjTypeByObjClass("LpgTypeDetail", this.typeLpg)
     }
 
     close() {
@@ -197,42 +290,65 @@ export class LpgDetailCreateComponent implements OnInit {
             wardCode: '',
             address: '',
             area: '',
-            totalInvestment: '',
-            siteCpstCost: '',
-            infIvmCost: '',
-            managementModel: '',
-            curLandUseStt: '',
+            type: '',
             capacity: '',
-            economicSectors: '',
             note: '',
+            managementRoles: '',
             createdAt: '',
             updatedAt: '',
-            industrialClustersCode: '',
-            industrialClustersDetailType: ''
+            planningCode: '',
+            lpgType: '',
         })
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null
-        this.industrialClustersDetailService.districtWardCoord = null;
+        this.lpgDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.industrialClustersDetailService.districtCode;
-        this.actionFormGroup.patchValue({
-            "districtCode": this.industrialClustersDetailService.districtCode
+        await this.getDistrict()
+        await this.getWard(this.lpgDetailService.districtCode);
+        await this.getLpgDetailType()
+
+        let result = this.lpgDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.lpgDetailService.districtCode,
+            wardCode: this.lpgDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            type: result.type,
+            capacity: result.capacity,
+            note: result.note,
+            managementRoles: result.managementRoles,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            planningCode: result.planningCode,
+            lpgType: result.lpgType,
         });
-        this.getWard(this.industrialClustersDetailService.districtCode, this.industrialClustersDetailService.wardCode);
+
+        if (this.lpgDetailService.detailId != "") {
+
+            this.isCreatePage = false;
+            this.typeLpg = this.lpgDetailService.typeLpg
+            this.lpgCode = result.planningCode
+            this.lpgDetId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typeLpg = this.lpgDetailService.typeLpg
+        }
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.industrialClustersDetailService.getDistrict().subscribe(rs => {
+            await this.lpgDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -248,19 +364,13 @@ export class LpgDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
-                this.industrialClustersDetailService.getWard(districtCode).subscribe(rs => {
+                await this.lpgDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            this.actionFormGroup.patchValue({
-                                "wardCode": this.industrialClustersDetailService.wardCode
-                            });
-                        }
-                        console.log({getWardcode: this.wardCode.value});
                     } else {
                         this.toast.error(result.message);
                     }
@@ -272,32 +382,15 @@ export class LpgDetailCreateComponent implements OnInit {
             }
         }
     }
-    // lẤY MÃ THÔNG TIN CCN
-    getIndCluster() {
-        try {
-            this.industrialClustersDetailService.getIndCluster().subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.listClusters = result.data
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
 
     // LẤY LOAI PHÂN BỔ
-    getIndClusterDetailType() {
+    async getLpgDetailType() {
         try {
-            this.industrialClustersDetailService.getIndClusterDetailType().subscribe(rs => {
+            await this.lpgDetailService.getLpgDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.objClass == 'IndustrialClustersType')
+                    this.listTypes = this.listTypes.filter(t => t.objClass == 'LpgType')
                 } else {
                     this.toast.error(result.message);
                 }
@@ -309,113 +402,44 @@ export class LpgDetailCreateComponent implements OnInit {
         }
     }
 
-    // NGÀNH NGHỀ KINH DOANH
-    // DropDown Tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: false,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-            }
-        }
-        return newNode;
-    }
-
-    loadNodes() {
-        this.loading = true;
-        this.hideTree = true;
+    getObjTypeByObjClass(type: string, typeDetail: string) {
         try {
-            this.serviceEco.getByParentCode("0").subscribe(rs => {
+            this.lpgDetailService.getLpgDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
+                    let listType = result.data
+                    let type1 = listType.filter(t => t.code == typeDetail)
+                    let type2 = Object.assign({}, ...type1).name
 
-                    for (let ecom of ecoms) {
-                        treeNodes.push(this.json2TreeNode(ecom));
+
+                    if (this.lpgDetId == "" || this.lpgDetId === undefined) {
+                        this.actionFormGroup.patchValue({
+                            planningCode: this.lpgCode,
+                            lpgType: type2
+                        })
+                        this.isCreatePage = true
                     }
-
-                    this.treeNodes = treeNodes;
+                    else {
+                        this.loadData(this.lpgDetId);
+                        this.isCreatePage = false
+                    }
                 } else {
                     this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
             })
-
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;
-    }
-
-    onNodeExpand(event) {
-        const node = event.node;
-
-        try {
-            this.serviceEco.getByParentCode(node.data.code).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let ecoms: EconomicSectorModel[] = result.data;
-
-                    for (let ecom of ecoms) {
-                        node.children.push(this.json2TreeNode(ecom));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-    }
-
-    onNodeSelect(event) {
-        if (this.listDetail != null) {
-            let listEco = this.listDetail['economicSectors']
-            // let eco = ''
-            if (listEco.length > 0) {
-                for (let i = 0; i < listEco.length; i++) {
-                    this.listEconomicNames.push(listEco[i]['name'])
-                    this.listEconomicCodes.push(listEco[i]['code'])
-                }
-            }
-        }
-
-        this.listEconomicNames.push(event.node.data.name)
-        this.actionFormGroup.patchValue({
-            "economicSectors": this.listEconomicNames
-        });
-        this.listEconomicCodes.push(event.node.data.code)
-        this.hideTree = true;
-    }
-
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
-    }
-
-    deleteNodeSelect() {
-        this.actionFormGroup.patchValue({
-            "economicSectors": null
-        });
-        this.hideTree = true;
-        this.selectedNode = null;
-        this.listEconomicCodes = [];
-        this.listEconomicNames = [];
-        this.listDetail = null
     }
 
     openChoseLocation() {
+        this.lpgDetailService.detailFormGroup = this.actionFormGroup;
+        this.lpgDetailService.typeLpg = this.typeLpg;
+
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
     }
-
 }
+
