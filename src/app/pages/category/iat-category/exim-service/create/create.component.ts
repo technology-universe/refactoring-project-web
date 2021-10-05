@@ -107,6 +107,9 @@ export class CreateComponent implements OnInit {
                         "name": this.eximServiceDetail.name,
                         "parentText": this.eximServiceDetail.parent == null ? "" : (this.eximServiceDetail.parent.code + ": " + this.eximServiceDetail.parent.name),
                     });
+                    this.parentId = this.eximServiceDetail.parent == null ? '' : this.eximServiceDetail.parentId
+                    this.parentCode = this.eximServiceDetail.parent == null ? '' : this.eximServiceDetail.parentCode
+
                     this.showValue = this.eximServiceDetail.show
                     if (this.showValue == '0') {
                         this.isShow = false;
@@ -132,6 +135,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as ExImServiceModel;
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;

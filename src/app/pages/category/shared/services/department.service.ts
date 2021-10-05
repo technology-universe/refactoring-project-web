@@ -13,9 +13,11 @@ import { DepartmentModel } from '../models/department.model';
 export class DepartmentService {
     apiUrl = environment.MAIN_API_URL;
     token: string
+    userId: string
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
+        this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
     getList() {
@@ -88,5 +90,31 @@ export class DepartmentService {
   
         const url = this.apiUrl.concat(Constant.DEPARTMENT_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
+    }
+
+    getListHide(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.DEPARTMENT_GET_HIDE).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getListShow(userId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.DEPARTMENT_GET_SHOW).replace("{userId}", userId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
     }
 }

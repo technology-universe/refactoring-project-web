@@ -117,6 +117,8 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ProdEqptGasModel;
         data.show = this.showValue
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         if (data.id.toString() === '') {
             // Tạo mới

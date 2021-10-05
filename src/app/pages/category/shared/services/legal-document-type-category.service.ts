@@ -20,26 +20,16 @@ export class LegalDocumentTypeService {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
   }
 
-  getAllLegalDocumentTypes() {
+  getAllLegalDocumentTypes(sortBy: string, sortOrder: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.LEGALDOCTYPE_LIST);
+    const url = this.systemApiUrl.concat(Constant.LEGALDOCTYPE_LIST).replace("{sortBy}", sortBy)
+    .replace("{sortOrder}", sortOrder)
+    .replace("{searchKey}", searchKey)
     return this.http.get(url, {headers: headers});
-  }
-
-  searchAllLegalDocumentTypes(sortBy: string, sortOrder: string, searchKey: string) {
-    const url = this.systemApiUrl.concat(Constant.LEGALDOCTYPE_SEARCH).replace("{sortBy}", sortBy)
-                                                    .replace("{sortOrder}", sortOrder)
-                                                    .replace("{searchKey}", searchKey)
-    const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-    });
-
-    return this.http.get(url, {headers: headers})
   }
 
   getLegalDocumentTypeDetail(id: string) {

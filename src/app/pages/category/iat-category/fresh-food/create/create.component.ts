@@ -115,6 +115,9 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as FreshFoodModel;
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
+
         data.show = this.showValue
 
         if (data.id.toString() === '') {

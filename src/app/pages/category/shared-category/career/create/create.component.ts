@@ -41,8 +41,8 @@ export class CreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required, Validators.maxLength(5), Validator.TextValidator]),
-            name: new FormControl('', [Validators.required, Validators.maxLength(255), Validator.TextValidator]),
+            code: new FormControl('', [Validators.required]),
+            name: new FormControl('', [Validators.required]),
         });
         this.checkUrl();
         if (!this.isCreatePage && this._id) {
@@ -104,8 +104,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as CareerModel;
-        data.code = data.code.trim();
-        data.name = data.name.trim();
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
         if (data.id.toString() === '') {
             // Tạo mới
             try {

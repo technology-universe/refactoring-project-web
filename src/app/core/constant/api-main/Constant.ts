@@ -75,8 +75,7 @@ export const Constant = {
     AS_UPDATE: 'AdmstrProcedSector/{id}',
     
     //LEGALDOCTYPE CATEGORY
-    LEGALDOCTYPE_LIST: 'LegalDocType',
-    LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
 
     //ADMSTRDOCTYPE CATEGORY
@@ -418,7 +417,8 @@ export const Constant = {
     DEPARTMENT_CREATE: 'Department',
     DEPARTMENT_UPDATE: 'Department/{id}',
     DEPARTMENT_DELETE: "Department/{id}",
-
+    DEPARTMENT_GET_HIDE: "Department/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_GET_SHOW: "Department/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     //POSITION CATEGORY
     POSITION_LIST: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     POSITION_DETAIL: 'Position/{id}',

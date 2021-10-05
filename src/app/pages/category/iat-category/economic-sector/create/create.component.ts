@@ -134,6 +134,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as EconomicSectorModel;
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;

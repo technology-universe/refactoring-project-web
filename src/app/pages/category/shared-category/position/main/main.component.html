@@ -4,7 +4,7 @@
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">
-                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <searchbox [id]='"searchPosition"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
                 <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>

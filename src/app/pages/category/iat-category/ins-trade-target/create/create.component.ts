@@ -106,6 +106,9 @@ export class CreateComponent implements OnInit {
                         "name": this.insTradeTargetDetail.name,
                         "parentText": this.insTradeTargetDetail.parent == null ? "" : (this.insTradeTargetDetail.parent.code + ": " + this.insTradeTargetDetail.parent.name),
                     });
+                    this.parentId = this.insTradeTargetDetail.parent == null ? '' : this.insTradeTargetDetail.parentId
+                    this.parentCode = this.insTradeTargetDetail.parent == null ? '' : this.insTradeTargetDetail.parentCode
+
                     this.showValue = this.insTradeTargetDetail.show
                     if (this.showValue == '0') {
                         this.isShow = false;
@@ -131,6 +134,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as InsTradeTargetModel;
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;

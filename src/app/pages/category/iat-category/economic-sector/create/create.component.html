@@ -21,7 +21,7 @@
                         <div class="row mb-3">
                             <label for="code"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-economic-sector-code'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
                                     placeholder="{{'category-economic-sector-code' | translate}}">
@@ -37,7 +37,7 @@
                         <div class="row mb-3">
                             <label for="name"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-economic-sector-name'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'category-economic-sector-name' | translate}}">
@@ -91,19 +91,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- <div class="row mb-3">
-                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' |
-                                translate}}:</label>
-                            <div class="col-lg-8 col-md-7 showhide-control">
-                                <button class="btn" (click)="toggleShow()" [(value)]="showValue">
-                                    <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' |
-                                        translate}}</label>
-                                    <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' |
-                                        translate}}</label>
-                                </button>
-                            </div>
-                        </div> -->
 
                     </form>
                     <div class="row mb-3">

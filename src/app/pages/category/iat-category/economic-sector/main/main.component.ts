@@ -89,7 +89,7 @@ export class MainComponent implements OnInit {
                     // this.treeNodes = this.treeService.treeNodes;
                     this.trees = this.treeService.treeNodes
                     
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
+                    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
                     this.treeService.nodeArray = []
 
                 } else {
@@ -143,7 +143,6 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
 
-                    this.page = 1
                     this.loadTreeTable();
                 } else {
                     this.toast.error(result.message);

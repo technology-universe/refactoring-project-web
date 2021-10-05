@@ -4,7 +4,7 @@
             <div class="group-right-items row">
                 <form class="app-search mr-2">
                     <div class="position-relative">
-                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        <searchbox [id]='"searchDepartment"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
                 <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
@@ -14,7 +14,7 @@
 
     <div class="row">
         <div class="col-12">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                 <ng-template pTemplate="header">
                     <tr>
                         <th>{{'category-department-code' | translate}}</th>
@@ -36,11 +36,14 @@
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                (click)="delete(rowNode)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
                     </tr>
                 </ng-template>
             </p-treeTable>
+            <div class="mt-2" *ngIf="trees.length == 0">
+                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+            </div>
             <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
             [boundaryLinks]="true" aria-label="Default pagination"
             class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"

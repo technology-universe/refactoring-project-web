@@ -31,8 +31,8 @@ export class CreateComponent implements OnInit {
   loading: boolean;
   treeNodes: TreeNode[] = [];
   selectedNode: TreeNode;
-  isShow: boolean;
   showValue: string;
+  parentId: string
 
   constructor(public service: DepartmentService, public toast: ToastrService
     , private routerService: Router
@@ -64,7 +64,6 @@ export class CreateComponent implements OnInit {
     }
     else {
       this.showValue = '1';
-      this.isShow = true;
     }
     this.loadNodes();
   }
@@ -108,13 +107,7 @@ export class CreateComponent implements OnInit {
             "name": this._detail.name,
             "parentText": this._detail.parent == null ? "" : (this._detail.parent.code + ": " + this._detail.parent.name),
           });
-          this.showValue = this._detail.show
-          if (this.showValue == '0'){
-            this.isShow = false;
-          }
-          else {
-            this.isShow = true
-          }
+          this.parentId = this._detail.parent == null ? '' : this._detail.parentId
 
         } else {
           this.toast.error(result.message);
@@ -134,7 +127,10 @@ export class CreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as DepartmentModel;
-    data.parentId = data.parentId == '' ? null : data.parentId;
+    data.code = data.code.trim().replace(/ +/g, ' ');
+    data.name = data.name.trim().replace(/ +/g, ' ');
+
+    data.parentId = data.parentId == '' ? null : this.parentId;
     data.show = this.showValue
     if (data.id.toString() === '') {
       // Tạo mới
@@ -252,10 +248,10 @@ export class CreateComponent implements OnInit {
 
   onNodeSelect(event) {
     this.actionFormGroup.patchValue({
-      "parentCode": event.node.data.code,
-      "parentId": event.node.data.id,
       "parentText": event.node.data.code + ": " + event.node.data.name
     });
+    this.parentId = event.node.data.id
+
     this.hideTree = true;
   }
 
@@ -265,21 +261,10 @@ export class CreateComponent implements OnInit {
 
   deleteNodeSelect() {
     this.actionFormGroup.patchValue({
-      "parentCode": "",
-      "parentId": "",
       "parentText": ""
     });
     this.hideTree = true;
+    this.parentId = ''
     this.selectedNode = null;
-  }
-
-  toggleShow(){
-    this.isShow = !this.isShow;
-    if (this.isShow == true){
-      this.showValue = '1';
-    }
-    else {
-      this.showValue = '0';
-    }
   }
 }

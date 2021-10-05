@@ -8,6 +8,8 @@ import { TreeNode } from 'primeng/api';
 
 import { DepartmentModel } from '../../../shared/models/department.model';
 import { DepartmentService } from '../../../shared/services/department.service';
+import { TreeService } from '@app/core/services/tree/tree.service';
+import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 
 
 @Component({
@@ -19,7 +21,7 @@ export class MainComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    
+    listDepartment: DepartmentModel[] = [];
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -27,47 +29,62 @@ export class MainComponent implements OnInit {
     modalType: string;
 
     searchKey: string = "";
-    sortBy: string = '';
-    sortOrder: string = '';
+    sortBy: string = 'code';
+    sortOrder: string = 'asc';
     
     trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
   
-    constructor(public service: DepartmentService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+    constructor(public service: DepartmentService, public toast: ToastrService, private routerService: Router, 
+        public translate: TranslateService, private treeService: TreeService) { }
 
     ngOnInit(): void {
-        this.loadNodes();
+        this.loadTreeTable();
     }
 
-    json2TreeNode(jsonNode: any) : TreeNode {
-        let newNode : TreeNode = {
-            leaf: jsonNode.childCount == 0,
+    // json => tree
+    json2TreeNode(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                show: jsonNode.show
-            }
+                parentCode: jsonNode.parentCode,
+                show: jsonNode.show,
+                syncDate: jsonNode.syncDate,
+            },
+            children: []
         }
         return newNode;
     }
 
-    loadNodes(){
+    // tạo TreeTable (PrimeNG)
+    loadTreeTable() {
         this.loading = true;
-
+        this.listDepartment = []
         try {
-            this.service.getByParentId('0').subscribe(rs => {
+            this.service.getListShow(this.service.userId, this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes : TreeNode[] = [];
-                    let departments : DepartmentModel[] = result.data;
-                    
-                    for (let department of departments) {
-                        treeNodes.push(this.json2TreeNode(department));
+                    this.listDepartment = result.data;
+                    this.treeService.nodeArray = []
+                    this.treeService.treeNodes = []
+                    for (let i = 0; i < this.listDepartment.length; i++) {
+                        const departmentValue = this.listDepartment[i];
+                        let treeNode = this.json2TreeNode(departmentValue);
+                        let treeNodeItem = new TreeNodeItem(departmentValue.id, departmentValue.parentId, treeNode);
+                        this.treeService.nodeArray.push(treeNodeItem);
                     }
-                    this.trees = treeNodes
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
+
+                    this.treeService.buildTree();
+                    // this.treeNodes = this.treeService.treeNodes;
+                    this.trees = this.treeService.treeNodes
+                    
+                    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+                    this.treeService.nodeArray = []
+
                 } else {
                     this.toast.error(result.message);
                 }
@@ -83,35 +100,6 @@ export class MainComponent implements OnInit {
 
     onPageChange(){
         this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-    }
-
-    onNodeExpand(event) {
-        this.loading = true;
-        const node = event.node;
-        
-        try {
-            this.service.getByParentId(node.data.id).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let departments : DepartmentModel[] = result.data;
-                    
-                    for (let department of departments) {
-                        node.children.push(this.json2TreeNode(department));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
-        this.loading = false;
     }
 
     searchData(sortBy: string, sortOrder: string, searchKey: string) {
@@ -143,10 +131,7 @@ export class MainComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        if(this.searchKey == "")
-            this.loadNodes();
-        else
-            this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+        this.loadTreeTable();
     }
 
     create() {
@@ -157,11 +142,18 @@ export class MainComponent implements OnInit {
         this.routerService.navigate(['category/shared/7/update', id], { queryParams: {} });
     }
 
-    delete(id: string) {
-        this.title = "category-department-confirmdelete_title";
-        this.subTitle = "category-department-confirmdelete_subtitle";
-        this.modalType = "delete";
-        this.deleteModal.open(id);
+    delete(node: any) {
+        let children = [];
+        this.treeService.findChildrenNode(node.node, node.node, children);
+        if (children.length > 0) {
+            return this.toast.error(this.translate.instant('category-error-delete'))
+        }
+        else {
+            this.title = "category-department-confirmdelete_title";
+            this.subTitle = "category-department-confirmdelete_subtitle";
+            this.modalType = "delete";
+            this.deleteModal.open(node.node.data.id);
+        }
     }
 
     submit($event) {
@@ -171,7 +163,7 @@ export class MainComponent implements OnInit {
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
 
-                    this.loadNodes();
+                    this.loadTreeTable();
                 } else {
                     this.toast.error(result.message);
                 }

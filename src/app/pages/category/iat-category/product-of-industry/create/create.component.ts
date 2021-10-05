@@ -114,6 +114,9 @@ export class CreateComponent implements OnInit {
                         "unit": this.detail.unit == null ? "" : this.detail.unit,
                         "parentText": this.detail.parent == null ? "" : (this.detail.parent.code + ": " + this.detail.parent.name),
                     });
+                    this.parentId = this.detail.parent == null ? '' : this.detail.parentId
+                    this.parentCode = this.detail.parent == null ? '' : this.detail.parentCode
+
                     this.showValue = this.detail.show
                     if (this.showValue == '0') {
                         this.isShow = false;
@@ -141,6 +144,8 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ProductOfIndustryModel;
         data.show = this.showValue
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;

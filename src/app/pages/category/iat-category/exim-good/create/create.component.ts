@@ -119,6 +119,9 @@ export class CreateComponent implements OnInit {
                         "unit": this.eximGoodDetail.unit == null ? "" : this.eximGoodDetail.unit,
                         "parentText": this.eximGoodDetail.parent == null ? "" : (this.eximGoodDetail.parent.code + ": " + this.eximGoodDetail.parent.name),
                     });
+                    this.parentId = this.eximGoodDetail.parent == null ? '' : this.eximGoodDetail.parentId
+                    this.parentCode = this.eximGoodDetail.parent == null ? '' : this.eximGoodDetail.parentCode
+
                     this.showValue = this.eximGoodDetail.show
                     if (this.showValue == '0') {
                         this.isShow = false;
@@ -144,6 +147,8 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as ExImGoodModel;
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         data.parentCode = data.parentCode == '' ? null : this.parentCode;
         data.parentId = data.parentId == '' ? null : this.parentId;
