@@ -474,6 +474,10 @@
     "statistic-layer" : "Dữ liệu",
     "statistic-range":"Phạm vi thống kê",
     "statistic-name":"Tên báo cáo",
+    "statistic-year":"Năm báo cáo",
+
+    "statistic-name-sample":"Tên mẫu báo cáo",
+
     "statistic-range_by_time": "Theo thời gian",
     "statistic-range_by_time-selectbox_title": "--- Chọn mốc thời gian ---",
     "statistic-range_by_time-d2d": "Từ ngày đến ngày",
@@ -496,6 +500,8 @@
     "statistic-reset":"Làm mới",
     "statistic-report": "BÁO CÁO THỐNG KÊ",
     "statistic-save":"Lưu báo cáo",
+    "statistic-save-sample":"Lưu báo cáo theo mẫu",
+
     "statistic-list_saving_data":"Danh sách báo cáo",
     "statistic-list_saving_data-title":"Xem danh sách báo cáo đã lưu",
     "statistic-chart":"Biểu đồ",
