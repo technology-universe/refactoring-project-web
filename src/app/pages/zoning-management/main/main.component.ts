@@ -134,7 +134,7 @@ export class MainComponent implements AfterViewInit {
     private marketDetailService: MarketDetailService, private industrialParkDetailService: IndustrialParkDetailService,
     private supermarketDetailService: SupermarketDetailService, private mallDetailService: MallDetailService,
     private lpgDetailService: LpgDetailService, private petrolDetailService: PetrolDetailService
-    ) {
+  ) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
 
@@ -273,56 +273,56 @@ export class MainComponent implements AfterViewInit {
         this._editorWidget.close();
         break;
       case "industrial-cluster":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "industrial-park":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "market":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "supermarket":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "mall":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "lpg":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "petrol":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
         this._popup.close();
         break;
       case "tradesector":
-        this._layerlist.close();
+        // this._layerlist.close();
         this._searchWidget.close();
         this._editorWidget.close();
         this._popupEditor.close();
@@ -368,7 +368,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   toggleLayer($event, expression?) {
-    if ($event.type === "single" && $event.data[0].hasShape === 0) {
+    if ($event.data[0].hasShape === 0) {
       this.openTradeSector();
     } else {
       let type = $event.type;
@@ -385,7 +385,8 @@ export class MainComponent implements AfterViewInit {
         this.removeAllVisibleLayer();
         if (isVisible) {
           for (let item of data) {
-            this.setVisibleLayer(item);
+            if (item.hasShape === 0) this.openTradeSector();
+            else this.setVisibleLayer(item);
           }
         }
       }
@@ -605,14 +606,20 @@ export class MainComponent implements AfterViewInit {
       //   obj[key] = null;
       // }
       // set toString when number
-      if (Number(obj[key])) {
+      if (Number(obj[key]) || Number(obj[key]) === 0) {
         obj[key] = obj[key].toString();
       }
     }
     return obj;
   }
 
-  publishAddingSuccess() {
+  publishAddingSuccess(){
+    // reload layer
+    //this.mapImageLayers.refresh();
+    // remove draw obj
+    this._popupEditor.close();
+    this.mapService.resetDraw();
+    //publish to editor widget
     this._editorWidget.onAddingSuccess();
   }
 
@@ -650,8 +657,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   addFeature(data: object) {
-    let obj = this.dataProcessingForActionObj(data);
-    // let obj = data;
+    let obj = this.dataProcessingForActionObj(data) as any;
     //create shape
     obj['shape'] = {
       type: this.selectedLayerToEditor.shapeType,
@@ -667,12 +673,12 @@ export class MainComponent implements AfterViewInit {
       }
     }
     try {
-      this.industrialClustersDetailService.create(obj).subscribe(rs => {
+      this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
           // publish add success to Editor Widget
-          this.publishAddingSuccess();
+          this.publishAddingSuccess(); 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -686,7 +692,6 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log(obj);
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -758,7 +763,6 @@ export class MainComponent implements AfterViewInit {
   //#region change type
   openZoningForm() {
     if (this._layerlist.getSelectedLayers().length === 1) {
-      console.log('openZoningForm')
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
           this.openIndustrialCluster();
@@ -810,7 +814,6 @@ export class MainComponent implements AfterViewInit {
 
   //#region popup data ward
   choseLocation($event) {
-    console.log('choseLocation');
     this._popupDataWard.open($event.widget);
   }
 
@@ -830,7 +833,7 @@ export class MainComponent implements AfterViewInit {
 
   onActionDataWard($event) {
     if ($event.type === "submit") {
-      this.removeAllVisibleLayer();
+      // this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._popupDataWard.close();
       switch ($event.widget) {

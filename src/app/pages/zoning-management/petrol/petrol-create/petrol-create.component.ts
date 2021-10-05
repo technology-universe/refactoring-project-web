@@ -12,6 +12,10 @@ import { TreeNode } from 'primeng/api';
 import { PetrolService } from '../../shared/services/petrol.service';
 import { PetrolModel } from '../../shared/models/petrol.model';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
+import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
+import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
+import { TargetPlanningService } from '../../shared/services/target-planning.service';
 
 @Component({
   selector: 'petrol-create',
@@ -25,6 +29,9 @@ export class PetrolCreateComponent implements OnInit {
     ********************************/
     @ViewChild(FileUploadComponent) uploadFileModal;
     @ViewChild(PetrolDetailComponent) _petrolDetail;
+    @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
+    @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
+
     @Input() petrolId: string;
     @Input() passStageCode: string;
     @Input() modeView: string;
@@ -53,15 +60,34 @@ export class PetrolCreateComponent implements OnInit {
     listEconomicCodes = []
     //#endregion
 
-    constructor(public service: PetrolService, public toast: ToastrService, 
-                public activatedRoute: ActivatedRoute, public translate: TranslateService,
-                private stageService: StageService) {
+    // Target && Diary
+    numberOfTarget: string;
+    diary: string;
+
+    constructor(public service: PetrolService
+        , public targetPlanningService: TargetPlanningService
+        , public diaryPlanningService: DiaryPlanningService
+        
+        , public toast: ToastrService
+        , public activatedRoute: ActivatedRoute
+        , public translate: TranslateService
+        , private stageService: StageService) {
     }
 
     ngOnInit(): void {
         this.initFormGroup();
     }
 
+    ngAfterViewInit() {
+        this._targetPlanningComponent.passEntry.subscribe(() => {
+            this.loadTarget();
+        })
+
+        this._diaryPlanningComponent.passEntry.subscribe(() => {
+            this.loadDiary();
+        })
+    }
+    
     //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
@@ -149,6 +175,8 @@ export class PetrolCreateComponent implements OnInit {
                         isActive: this.petrolDetail.isActive == '1' ? true : false,
                     });
 
+                    this.loadTarget();
+                    this.loadDiary();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -353,6 +381,48 @@ export class PetrolCreateComponent implements OnInit {
         else {
             // window.location.href = this.actionFormGroup.controls.attachedFile.value
             window.open(this.actionFormGroup.controls.attachedFile.value)
+        }
+    }
+
+
+    openTargetPlanning() {
+        this._targetPlanningComponent.planId = this.petrolDetail.id;
+        this._targetPlanningComponent.classCode = "ITPPetrolDetail";
+        this._targetPlanningComponent.open();
+    }
+
+    openDiaryPlanning() {
+        this._diaryPlanningComponent.planId = this.petrolDetail.id;
+        this._diaryPlanningComponent.classCode = "ITPPetrolDetail";
+        this._diaryPlanningComponent.open();
+    }
+
+    loadTarget() {
+        try {
+            this.targetPlanningService.getListByPlan(this.petrolDetail.id, "ITPPetrolDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.numberOfTarget = result.data.length;
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
+    loadDiary() {
+        try {
+            this.diaryPlanningService.getListByPlan(this.petrolDetail.id, "ITPPetrolDetail").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    //this.diary = result.data.length;
+                    if(result.data.length > 0) {
+                        this.diary = result.data[result.data.length - 1].updateAt;
+                    }
+                }
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
     }
 }

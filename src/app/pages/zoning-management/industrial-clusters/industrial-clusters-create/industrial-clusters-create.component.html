@@ -221,23 +221,6 @@
 
                     <div class="col-lg-6 col-md-12">
 
-                        <!-- Tiêu chí -->
-                        <div class="row" *ngIf="!isCreatePage">
-                            <label for="targetPlanning"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Số tiêu chí: </label>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg"
-                                        placeholder="(Danh sách tiêu chí)" value="{{ numberOfTarget }}">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
-                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
-                                                class="mdi mdi-dots-horizontal"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
                         <!-- Diện tích đất CCN lũy kế -->
                         <div class="row">
                             <label for="accOfIndCltLandArea"
@@ -365,14 +348,29 @@
                             </div>
                         </div>
 
+                        <!-- Tiêu chí -->
+                        <div class="row" *ngIf="!isCreatePage">
+                            <label for="targetPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" value="{{ numberOfTarget }}" disabled>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
+                                            (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Nhật ký qui hoạch -->
                         <div class="row" *ngIf="!isCreatePage">
-                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Số
-                                nhật ký qui hoạch: </label>
+                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg"
-                                        placeholder="(Danh sách nhật ký qui hoạch)" value="{{ numberOfPlanning }}">
+                                        placeholder="(Chưa có nhật ký qui hoạch nào)" value="{{ diary }}" disabled>
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2" title="Danh sách nhật ký qui hoạch"
                                             (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i

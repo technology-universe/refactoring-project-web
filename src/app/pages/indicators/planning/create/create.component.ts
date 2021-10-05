@@ -58,6 +58,8 @@ export class CreateComponent implements OnInit {
     isLoading: boolean;
     scrollHeight: string;
 
+    searchKey: string = "";
+
     constructor(public service: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
@@ -130,7 +132,7 @@ export class CreateComponent implements OnInit {
             this.closePlanModal();
         })
 
-        this.scrollHeight = (window.innerHeight - 470).toString() + "px";
+        this.scrollHeight = (window.innerHeight - 515).toString() + "px";
     }
 
     onReportChange(reportId: string) {
@@ -139,6 +141,11 @@ export class CreateComponent implements OnInit {
                 "name": this.reports.find(x => x.id == reportId).name
             });
         }
+    }
+
+    search($event) {
+        this.searchKey = $event['search_string'];
+        this.loadNodes();
     }
 
     get id() {
@@ -361,7 +368,7 @@ export class CreateComponent implements OnInit {
         try {
             this.isLoading = true;
 
-            this.targetService.getByPlanId(this.planId).subscribe(rs => {
+            this.targetService.getByPlanId(this.planId, this.searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     let targets: TargetModelListTarget[] = result.data;
@@ -462,7 +469,7 @@ export class CreateComponent implements OnInit {
 
     async submitPlanSelect($event) {
         try {
-            const result = <ApiReturnModel>await this.targetService.getByPlanId($event).toPromise();
+            const result = <ApiReturnModel>await this.targetService.getByPlanId($event, '').toPromise();
             if (result.code == 0) {
                 let targets: TargetModel[] = result.data;
 

@@ -258,7 +258,7 @@ export class TargetCreateModalComponent implements OnInit {
 
   loadNodes() {
     try {
-      this.service.getByPlanId(this.planId).subscribe(rs => {
+      this.service.getByPlanId(this.planId, '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let targets: TargetModel[] = result.data;

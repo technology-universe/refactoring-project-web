@@ -20,8 +20,19 @@
                     <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
                     <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
-                </div>  
                 
+                    <div class="group-right-items row">
+                        <form class="app-search mr-2">
+                            <form class="app-search mr-2">
+                                <div class="position-relative">
+                                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                                </div>
+                            </form>
+                        </form>
+                    </div>
+                </div>
+
+
                 <form class="form" [formGroup]='actionFormGroup'>
                     <div class="pr-5 pl-5">
                         <input type="hidden" formControlName="id">
@@ -181,7 +192,7 @@
                     </div>
                     </div>
                 </form>
-                <div class="row mb-3">
+                <div class="row mb-3" style="margin: 0px !important;">
                     <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                     <div class="col-lg-8 col-md-7">
                         <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
