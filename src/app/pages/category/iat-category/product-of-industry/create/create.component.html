@@ -77,9 +77,10 @@
                                         <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
                                             [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                            selectionMode="single" (onNodeExpand)="onNodeExpand($event)"
+                                            selectionMode="single"
                                             (onNodeSelect)="onNodeSelect($event)"
-                                            (onNodeUnselect)="onNodeUnselect($event)">
+                                            (onNodeUnselect)="onNodeUnselect($event)"
+                                            [scrollable]="true" scrollHeight="calc(40vh)">
                                             <ng-template pTemplate="header">
                                                 <tr>
                                                     <th style="width: 180px;">{{'category-exim-good-code' | translate}}

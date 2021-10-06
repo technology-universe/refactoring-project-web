@@ -240,7 +240,11 @@ export class EthnicComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã dân tộc': item.MADANTOC,
+            'Tên dân tộc': item.TENGOI,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

@@ -10,6 +10,7 @@ import { DepartmentModel } from '../../../shared/models/department.model';
 import { DepartmentService } from '../../../shared/services/department.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 
 
 @Component({
@@ -35,9 +36,11 @@ export class MainComponent implements OnInit {
     trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
-  
+    objClass: string = 'Department'
+    selectedNodes: any = []
+
     constructor(public service: DepartmentService, public toast: ToastrService, private routerService: Router, 
-        public translate: TranslateService, private treeService: TreeService) { }
+        public translate: TranslateService, private treeService: TreeService, private hideCateSvc: HideCategoryService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
@@ -102,33 +105,6 @@ export class MainComponent implements OnInit {
         this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
-    searchData(sortBy: string, sortOrder: string, searchKey: string) {
-        this.loading = true;
-
-        try {
-          this.service.search(sortBy, sortOrder, searchKey).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              let treeNodes: TreeNode[] = [];
-              let departments : DepartmentModel[] = result.data;
-                    
-              for (let department of departments) {
-                  treeNodes.push(this.json2TreeNode(department));
-              }
-
-              this.treeNodes = treeNodes;
-            } else {
-              this.toast.error(result.message);
-            }
-          }, error => {
-            this.toast.error(error.statusText);
-          })
-        } catch (error) {
-          this.toast.error(error.statusText);
-        }
-        this.loading = false;
-    }
-
     search($event) {
         this.searchKey = $event['search_string'];
         this.loadTreeTable();
@@ -177,4 +153,36 @@ export class MainComponent implements OnInit {
         this.deleteModal.close();
     }
 
+    // route to hide component
+    hide() {
+        this.routerService.navigate(['category/shared/7/hide'], { queryParams: {} });
+    }
+
+    toggleHide(node: any) {
+        this.selectedNodes = []
+        this.selectedNodes.push(node.node);
+        this.treeService.findChildrenNode(node.node, node.node, this.selectedNodes)
+        
+        let listHide = []
+        this.selectedNodes.forEach(node => {
+            let reqObjectData = {
+                userId: this.hideCateSvc.userId,
+                objectId: node.data.id,
+                objClass: this.objClass
+            }
+            listHide.push(reqObjectData)
+        })
+        
+        // tạo mới
+        this.hideCateSvc.create(listHide).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                this.toast.success(this.translate.instant("hide-success"));
+                this.loadTreeTable()
+            }
+            else {
+                this.toast.error(result.message);
+            }
+        })
+    }
 }

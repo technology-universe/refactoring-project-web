@@ -11,6 +11,8 @@ import { TreeNode } from 'primeng/api';
 import { DepartmentModel } from '../../../shared/models/department.model';
 import { DepartmentService } from '../../../shared/services/department.service';
 import { DepartmentModule } from '../department.module';
+import { TreeService } from '@app/core/services/tree/tree.service';
+import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 
 
 @Component({
@@ -32,12 +34,12 @@ export class CreateComponent implements OnInit {
   treeNodes: TreeNode[] = [];
   selectedNode: TreeNode;
   showValue: string;
-  parentId: string
+  parentId: string = ''
 
   constructor(public service: DepartmentService, public toast: ToastrService
     , private routerService: Router
     , public activatedRoute: ActivatedRoute
-    , public translate: TranslateService) {
+    , public translate: TranslateService, private treeService: TreeService) {
     this.activatedRoute.params.subscribe(params => {
       this._id = params.id;
     })
@@ -65,7 +67,7 @@ export class CreateComponent implements OnInit {
     else {
       this.showValue = '1';
     }
-    this.loadNodes();
+    this.loadTreeTable();
   }
 
   get id() {
@@ -130,7 +132,7 @@ export class CreateComponent implements OnInit {
     data.code = data.code.trim().replace(/ +/g, ' ');
     data.name = data.name.trim().replace(/ +/g, ' ');
 
-    data.parentId = data.parentId == '' ? null : this.parentId;
+    data.parentId = this.parentId == '' ? null : this.parentId
     data.show = this.showValue
     if (data.id.toString() === '') {
       // Tạo mới
@@ -178,34 +180,46 @@ export class CreateComponent implements OnInit {
     }
   }
 
-  // DropDown Tree
+  // json => tree
   json2TreeNode(jsonNode: any): TreeNode {
     let newNode: TreeNode = {
-      leaf: false,
+      leaf: jsonNode.childCount,
       data: {
         id: jsonNode.id,
         code: jsonNode.code,
         name: jsonNode.name,
-      }
+        parentCode: jsonNode.parentCode,
+        show: jsonNode.show,
+        syncDate: jsonNode.syncDate,
+      },
+      children: []
     }
     return newNode;
   }
 
-  loadNodes() {
+  // tạo TreeTable (PrimeNG)
+  loadTreeTable() {
     this.loading = true;
-
+    let listDepartment = []
     try {
-      this.service.getByParentId('0').subscribe(rs => {
+      this.service.getList('code', 'asc', '').subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          let treeNodes: TreeNode[] = [];
-          let departments: DepartmentModel[] = result.data;
-
-          for (let department of departments) {
-            treeNodes.push(this.json2TreeNode(department));
+          listDepartment = result.data;
+          listDepartment = listDepartment.filter(s => s.id != this._id)
+          this.treeService.nodeArray = []
+          this.treeService.treeNodes = []
+          for (let i = 0; i < listDepartment.length; i++) {
+            const departmentValue = listDepartment[i];
+            let treeNode = this.json2TreeNode(departmentValue);
+            let treeNodeItem = new TreeNodeItem(departmentValue.id, departmentValue.parentId, treeNode);
+            this.treeService.nodeArray.push(treeNodeItem);
           }
 
-          this.treeNodes = treeNodes;
+          this.treeService.buildTree();
+          this.treeNodes = this.treeService.treeNodes
+          this.treeService.nodeArray = []
+
         } else {
           this.toast.error(result.message);
         }
@@ -219,32 +233,6 @@ export class CreateComponent implements OnInit {
     this.loading = false;
   }
 
-  onNodeExpand(event) {
-    const node = event.node;
-
-    try {
-      this.service.getByParentId(node.data.code).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          node.children = [];
-          let departments: DepartmentModel[] = result.data;
-
-          for (let department of departments) {
-            node.children.push(this.json2TreeNode(department));
-          }
-
-          this.treeNodes = [...this.treeNodes];
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
 
   onNodeSelect(event) {
     this.actionFormGroup.patchValue({

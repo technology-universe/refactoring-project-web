@@ -277,6 +277,12 @@ export class Level2Component implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã quận huyện': item.MAQUANHUYEN,
+            'Tên quận huyện': item.TENQUANHUYEN,
+            'Mã tỉnh thành': item.MATINHTHANH,
+            'Phân loại': item.PHANLOAI
+        }));
 
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {

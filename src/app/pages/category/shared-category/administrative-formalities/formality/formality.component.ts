@@ -257,7 +257,13 @@ export class FormalityComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã thủ tục': item.ThuTucID,
+            'Tên thủ tục': item.TenThuTuc,
+            'ID lĩnh vực': item.LinhVucID,
+            'Só ngày giải quyết': item.SoNgayGiaiQuyet,
+            'Phân loại': item.PhanLoai
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

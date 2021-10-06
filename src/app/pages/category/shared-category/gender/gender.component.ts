@@ -202,6 +202,11 @@ export class GenderComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã giới tính': item.GIOITINH,
+            'Tên giới tính': item.TENGIOITINH,
+            'Phân loại': item.PHANLOAI
+        }));
 
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {

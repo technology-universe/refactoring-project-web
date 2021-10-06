@@ -248,7 +248,12 @@ export class SectorComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'ID lĩnh vực': item.LinhVucID,
+            'Mã lĩnh vực': item.MaLinhVuc,
+            'Tên lĩnh vực': item.TenLinhVuc,
+            'Phân loại': item.PhanLoai
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

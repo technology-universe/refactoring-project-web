@@ -20,13 +20,15 @@ export class DepartmentService {
         this.userId = CacheAll.getCookie(CacheConst.USER_ID)
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.DEPARTMENT_LIST)
+        const url = this.apiUrl.concat(Constant.DEPARTMENT_LIST).replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
 
@@ -48,18 +50,6 @@ export class DepartmentService {
         
         const url = this.apiUrl.concat(Constant.DEPARTMENT_GET_BY_PARENTID).replace('{id}', parentId);
         return this.http.get(url, {headers: headers});
-    }
-    
-    search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.DEPARTMENT_SEARCH).replace("{sortBy}", sortBy)
-                                                        .replace("{sortOrder}", sortOrder)
-                                                        .replace("{searchKey}", searchKey)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-    
-        return this.http.get(url, {headers: headers})
     }
 
     create(data: any) {
