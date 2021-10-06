@@ -10,15 +10,15 @@
             <div class="row mb-1 pt-0 pb-0">
                 <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'statistic-name' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control form-control-lg" id="name" formControlName="name" placeholder="{{'statistic-name' | translate}}">
-                    <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
+                    <input type="text" class="form-control form-control-lg" id="name" formControlName="name" [(ngModel)]="nameReport" placeholder="{{'statistic-name' | translate}}">
+                    <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                         <div *ngIf="name.errors.required">
                             {{'validate-name_require' | translate}}
                         </div>
                         <div *ngIf="!name.errors.required && name.invalid">
                             {{'validate-name_invalid' | translate}}
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </form>

@@ -522,7 +522,6 @@ export class TabsCountComponent implements OnInit {
     try {
       this.reported.callExcel(this.dataStatistic).subscribe(res => {
 
-
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
         // window.open(url);
