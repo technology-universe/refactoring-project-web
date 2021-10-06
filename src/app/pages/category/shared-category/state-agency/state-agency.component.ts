@@ -10,6 +10,7 @@ import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-state-agency',
@@ -30,7 +31,7 @@ export class StateAgencyComponent implements OnInit {
     page: number = 1;
     pageSize: number = 10;
 
-    constructor(private router: Router, private stateAgencyService: StateAgencyService, 
+    constructor(public authService: AuthService, private router: Router, private stateAgencyService: StateAgencyService,
         public toast: ToastrService, private treeService: TreeService) { }
 
     ngOnInit(): void {
@@ -76,12 +77,12 @@ export class StateAgencyComponent implements OnInit {
                     this.treeService.buildTree();
                     // this.treeNodes = this.treeService.treeNodes;
                     this.trees = this.treeService.treeNodes
-                    
+
                     this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
                     this.treeService.nodeArray = []
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -93,7 +94,7 @@ export class StateAgencyComponent implements OnInit {
         this.loading = false;
     }
 
-    onPageChange(){
+    onPageChange() {
         this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 

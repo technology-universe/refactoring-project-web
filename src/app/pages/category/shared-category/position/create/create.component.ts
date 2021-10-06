@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PositionService } from '../../../shared/services/position.service';
 import { PositionModel } from '../../../shared/models/position.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-create',
@@ -24,7 +25,7 @@ export class CreateComponent implements OnInit {
     positionDetail: PositionModel;
     isShow: boolean;
 
-    constructor(public service: PositionService, public toast: ToastrService
+    constructor(public authService: AuthService, public service: PositionService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -90,7 +91,7 @@ export class CreateComponent implements OnInit {
                         "name": this.positionDetail.name,
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -109,7 +110,7 @@ export class CreateComponent implements OnInit {
         let data = form as PositionModel;
         data.code = data.code.trim().replace(/ +/g, ' ');
         data.name = data.name.trim().replace(/ +/g, ' ');
-    
+
         if (data.id.toString() === '') {
             // Tạo mới
             try {

@@ -7,6 +7,7 @@
                         <searchbox [id]='"searchDepartment"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
+                <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
                 <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>

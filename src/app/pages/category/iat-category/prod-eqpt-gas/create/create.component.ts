@@ -8,11 +8,12 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
-  selector: 'app-create',
-  templateUrl: './create.component.html',
-  styleUrls: ['./create.component.scss']
+    selector: 'app-create',
+    templateUrl: './create.component.html',
+    styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
 
@@ -23,8 +24,8 @@ export class CreateComponent implements OnInit {
     prodEqptGasDetail: ProdEqptGasModel;
     isShow: boolean;
     showValue: string;
-  
-    constructor(public service: ProdEqptGasService, public toast: ToastrService
+
+    constructor(public authService: AuthService, public service: ProdEqptGasService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -53,15 +54,15 @@ export class CreateComponent implements OnInit {
         else {
             this.showValue = '1';
             this.isShow = true;
-          }
-      
+        }
+
     }
 
     get id() {
         return this.actionFormGroup.get('id');
     }
 
-    get code(){
+    get code() {
         return this.actionFormGroup.get('code');
     }
     get name() {
@@ -91,15 +92,15 @@ export class CreateComponent implements OnInit {
                         "name": this.prodEqptGasDetail.name,
                     });
                     this.showValue = this.prodEqptGasDetail.show
-                    if (this.showValue == '0'){
-                      this.isShow = false;
+                    if (this.showValue == '0') {
+                        this.isShow = false;
                     }
                     else {
-                      this.isShow = true
+                        this.isShow = true
                     }
-          
+
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -165,13 +166,13 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    toggleShow(){
+    toggleShow() {
         this.isShow = !this.isShow;
-        if (this.isShow == true){
-          this.showValue = '1';
+        if (this.isShow == true) {
+            this.showValue = '1';
         }
         else {
-          this.showValue = '0';
+            this.showValue = '0';
         }
-      }    
+    }
 }

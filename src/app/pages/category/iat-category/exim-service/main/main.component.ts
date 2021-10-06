@@ -13,6 +13,7 @@ import { TreeNode } from 'primeng/api';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-main',
@@ -23,7 +24,7 @@ export class MainComponent implements OnInit {
 
     loading: boolean;
     treeNodes: TreeNode[] = [];
-    
+
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -33,7 +34,7 @@ export class MainComponent implements OnInit {
     searchKey: string = "";
     sortBy: string = '';
     sortOrder: string = '';
-    
+
     trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
@@ -41,9 +42,9 @@ export class MainComponent implements OnInit {
     listExImService: ExImServiceModel[] = []
     objClass: string = 'ExImServices'
     selectedNodes: any = []
-    constructor(public ExImServiceService: ExImServiceService, public toast: ToastrService, 
-            private routerService: Router, public translate: TranslateService, 
-            private treeService: TreeService, private hideCateSvc: HideCategoryService) { }
+    constructor(public authService: AuthService, public ExImServiceService: ExImServiceService, public toast: ToastrService,
+        private routerService: Router, public translate: TranslateService,
+        private treeService: TreeService, private hideCateSvc: HideCategoryService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
@@ -88,12 +89,12 @@ export class MainComponent implements OnInit {
                     this.treeService.buildTree();
                     // this.treeNodes = this.treeService.treeNodes;
                     this.trees = this.treeService.treeNodes
-                    
+
                     this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
                     this.treeService.nodeArray = []
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -105,7 +106,7 @@ export class MainComponent implements OnInit {
         this.loading = false;
     }
 
-    onPageChange(){
+    onPageChange() {
         this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
     }
 
@@ -144,7 +145,7 @@ export class MainComponent implements OnInit {
                     this.toast.success(this.translate.instant("delete-success"));
                     this.loadTreeTable();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -165,7 +166,7 @@ export class MainComponent implements OnInit {
         this.selectedNodes = []
         this.selectedNodes.push(node.node);
         this.treeService.findChildrenNode(node.node, node.node, this.selectedNodes)
-        
+
         let listHide = []
         this.selectedNodes.forEach(node => {
             let reqObjectData = {
@@ -175,7 +176,7 @@ export class MainComponent implements OnInit {
             }
             listHide.push(reqObjectData)
         })
-        
+
         // tạo mới
         this.hideCateSvc.create(listHide).subscribe(rs => {
             let result = rs as ApiReturnModel;

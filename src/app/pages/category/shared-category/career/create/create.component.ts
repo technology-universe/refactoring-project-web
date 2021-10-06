@@ -8,6 +8,7 @@ import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { CareerService } from '@app/pages/category/shared/services/career.service';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-create',
@@ -22,7 +23,7 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
 
-    constructor(public service: CareerService, public toast: ToastrService
+    constructor(public authService: AuthService, public service: CareerService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -87,7 +88,7 @@ export class CreateComponent implements OnInit {
                         "name": this._detail.name,
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

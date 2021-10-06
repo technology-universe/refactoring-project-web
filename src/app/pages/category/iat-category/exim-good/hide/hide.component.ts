@@ -11,6 +11,7 @@ import { ExImGoodModel } from '@app/pages/category/shared/models/exim-good.model
 import { ExImGoodService } from '@app/pages/category/shared/services/exim-good.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
     selector: 'app-hide',
     templateUrl: './hide.component.html',
@@ -33,7 +34,7 @@ export class HideComponent implements OnInit {
     objClass: string = 'ExImGoods'
     listHide = []
 
-    constructor(public exImGoodService: ExImGoodService, public toast: ToastrService,
+    constructor(public authService: AuthService, public exImGoodService: ExImGoodService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
         private treeService: TreeService,
         private hideCateSvc: HideCategoryService) { }
@@ -85,7 +86,7 @@ export class HideComponent implements OnInit {
                     this.loadCheckbox()
                     this.treeService.nodeArray = []
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

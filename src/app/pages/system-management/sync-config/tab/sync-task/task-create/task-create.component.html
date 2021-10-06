@@ -31,7 +31,7 @@
                         <div class="row mb-3">
                             <label for="name"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-name-detail'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'sync-config-task-name-detail' | translate}}">
@@ -62,9 +62,9 @@
                         <div class="row mb-3">
                             <label for="syncJob"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-jobName'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
-                                <select class="form-control custom-select" formControlName="syncJob">
+                                <select class="form-control custom-select edit-form" formControlName="syncJob">
                                     <option value="" disabled selected>{{'sync-config-task-select-jobname' | translate}}</option>
                                     <option *ngFor="let job of listSyncJob" [value]="job.id">
                                         {{job.name}}
@@ -77,9 +77,9 @@
                         <div class="row mb-3">
                             <label for="syncStatus"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-status'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
-                                <select class="form-control custom-select" formControlName="syncStatus">
+                                <select class="form-control custom-select edit-form" formControlName="syncStatus">
                                     <option value="" disabled selected>{{'sync-config-task-select-repeat-type' | translate}}</option>
                                     <option *ngFor="let status of listStatus" [value]="status.id">
                                         {{status.name}}
@@ -92,7 +92,7 @@
                         <div class="row mb-3">
                             <label for="s"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-task-sync-date'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <div class="col-lg-9 col-md-8 col-12">
                                     <div class="row">

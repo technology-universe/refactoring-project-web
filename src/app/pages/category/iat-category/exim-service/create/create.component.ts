@@ -12,6 +12,7 @@ import { TreeNode } from 'primeng/api';
 import { ExImServiceModule } from '../exim-service.module';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-create',
@@ -35,7 +36,7 @@ export class CreateComponent implements OnInit {
     showValue: string;
     parentId: string = ''
     parentCode: string = ''
-    constructor(public service: ExImServiceService, public toast: ToastrService
+    constructor(public authService: AuthService, public service: ExImServiceService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService, private treeService: TreeService) {
@@ -120,7 +121,7 @@ export class CreateComponent implements OnInit {
                         this.isShow = true
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -232,7 +233,7 @@ export class CreateComponent implements OnInit {
                     this.treeService.nodeArray = []
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
