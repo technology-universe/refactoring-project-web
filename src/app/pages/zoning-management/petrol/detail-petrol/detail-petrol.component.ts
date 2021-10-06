@@ -131,6 +131,7 @@ export class DetailPetrolComponent implements OnInit {
   }
 
   closePetrolDetail() {
+    this.petrolId = this.service.petrolId
     this.getDetail()
   }
 

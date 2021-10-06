@@ -11,6 +11,7 @@ import { LgspWard } from '@app/pages/category/shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { isTemplateTail } from 'typescript';
 
 
 @Component({
@@ -159,7 +160,7 @@ export class Level3Component implements OnInit {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspWard[]
 
-        this.notify()
+            this.notify()
 
         })
     }
@@ -254,6 +255,7 @@ export class Level3Component implements OnInit {
 
     notify() {
         let exist = 0
+
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
             if (this.allWards.length == 0) {
@@ -283,19 +285,26 @@ export class Level3Component implements OnInit {
                     this.createCount++
                     // show list in modal
                     lgsp.PHANLOAI = "Tạo mới"
+
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã phường xã': item.MAPHUONGXA,
+            'Tên phường xã': item.TENPHUONGXA,
+            'Mã quận huyện': item.MAQUANHUYEN,
+            'Phân loại': item.PHANLOAI
+        }));
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
@@ -309,6 +318,6 @@ export class Level3Component implements OnInit {
         await this.getAllWard()
         await this.getListFromLgspDVC()
         this.isLoading = false
-        await this.notifyModal.open().toPromise();
+        this.notifyModal.open()
     }
 }

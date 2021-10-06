@@ -142,6 +142,7 @@ export class DetailLpgComponent implements OnInit {
     }
 
     closeLpgDetail() {
+        this.lpgId = this.service.lpgId;
         this.getDetail()
     }
 

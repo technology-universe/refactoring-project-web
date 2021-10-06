@@ -62,7 +62,7 @@ export class TargetService {
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.DEPARTMENT_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.apiUrl.concat(Constant.DEPARTMENT_LIST).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
