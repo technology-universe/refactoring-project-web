@@ -154,21 +154,34 @@ export class ReportService {
 
         return this.http.delete(url, { headers: headers });
     }
+    getListSample() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE);
+        return this.http.get(url, { headers: headers });
+    }
 
-    // getListPagingStaticList(page: number, sort: string, sortBy: string, searchKey: string) {
-    //     const headers = new HttpHeaders({
-    //         'Content-Type': 'application/json',
-    //         'Authorization': 'Bearer ' + this.token
-    //     });
+    getReportSample(data) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
 
-    //     const url = this.systemApiUrl.concat(Constant.SM_MAIL_LIST_PAGING)
-    //         .replace("{page}", "" + page)
-    //         .replace("{sort}", sort)
-    //         .replace("{sortBy}", sortBy)
-    //         .replace("{searchKey}", searchKey);
-    //     return this.http.get(url, { headers: headers });
-    // }
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
+        return this.http.post(url, data, { headers: headers ,responseType:'blob' });
+    }
 
+    getSampleByID(id) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
+        return this.http.get(url,{ headers: headers  });
+    }
     ////////////////////////////////
 
 
