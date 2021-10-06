@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -7,6 +8,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { SampleSaveModalComponent } from '../sample-save-modal/sample-save-modal.component';
+import { ViewSampleComponent } from '../view-sample/view-sample.component';
 
 @Component({
   selector: 'sample-detail',
@@ -25,7 +27,8 @@ export class SampleDetailComponent implements OnInit {
   page: number = 1;
   pageSize: number = 7;
   collectionSize: number;
-
+  size = 'lg';
+  src: any;
   // search
   searchKey: string = "";
   // sort
@@ -35,13 +38,15 @@ export class SampleDetailComponent implements OnInit {
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   @ViewChild(SampleSaveModalComponent) saveModal;
+  @ViewChild(ViewSampleComponent) ViewSampleModal;
+
 
   constructor(
     private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService,
     private authService: AuthService,
-
+    private sanitizer: DomSanitizer
   ) { }
 
   public ngOnInit() {
@@ -75,62 +80,35 @@ export class SampleDetailComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-
+  viewModalSample(id) {
+    // this.ViewSampleModal.open(id);
+  }
   saveModalSample(e) {
-    console.log(e)
     try {
       this.reported.getReportSample(e).subscribe(res => {
-        console.log(res)
-        // var file = new File([res], 'excel.xlsx', { type: res.type });
-        // const url = window.URL.createObjectURL(file);
-        // // window.open(url);
+        var file = new File([res], e.fileName, { type: res.type });
+        const url = window.URL.createObjectURL(file);
+        // window.open(url);
 
-        // var link = document.createElement('a');
-        // link.href = url;
-        // link.download = "ankhin";
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = e.fileName;
 
-        // link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
 
 
-        // setTimeout(() => {
-        //   // debugger
-        //   window.URL.revokeObjectURL(url);
-        //   link.remove();
-
-        // }, 100
-        // )
+        setTimeout(() => {
+          window.URL.revokeObjectURL(url);
+          link.remove();
+        }, 100
+        )
       });
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
-  detailSample(e) {
-    try {
-      this.reported.getSampleByID(e).subscribe(res => {
-
-        console.log(res)
-        // var file = new File([res], { type: res.type });
-        // const url = window.URL.createObjectURL(file);
-        // // window.open(url);
-
-        // var link = document.createElement('a');
-        // link.href = url;
-        // link.download = 'an';
-
-        // link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-
-        // setTimeout(() => {
-        //   // debugger
-        //   window.URL.revokeObjectURL(url);
-        //   link.remove();
-
-        // }, 100
-        // )
-      });
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+  detailSample(id,name) {
+    this.ViewSampleModal.open(id,name);
   }
   changePage() {
     this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))

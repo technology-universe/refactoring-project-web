@@ -178,9 +178,10 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-
+//bug
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
-        return this.http.get(url,{ headers: headers  });
+        let a = url;
+        return a;
     }
     ////////////////////////////////
 

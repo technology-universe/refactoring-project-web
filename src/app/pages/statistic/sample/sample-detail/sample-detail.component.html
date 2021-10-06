@@ -31,8 +31,8 @@
                             <tr *ngIf="dataTable.length > 0">
                                 <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-name-sample'
                                     | translate}}</th>
-                                <!-- <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-name-sample'
-                                        | translate}}</th> -->
+                                <th class="text-center" style="min-width: 150px;" scope="col">{{'statistic-decription'
+                                    | translate}}</th>
                                 <th class="text-center" style="min-width: 150px;" scope="col">{{'global_action'
                                     | translate}}</th>
                             </tr>
@@ -41,10 +41,10 @@
                             <tr *ngFor="let row of dataTable">
                                 <!-- class="text-center" -->
                                 <td style="min-width: 150px;" height="30">{{row.name}}</td>
-                                <!-- <td class="text-center" style="min-width: 150px;" height="30">{{row.name}}</td> -->
+                                <td class="text-center" style="min-width: 150px;" height="30">{{row.decription}}</td>
                                 <td class="text-center" style="max-width: 100px;" height="30">
                                     <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                        (click)="detailSample(row.id)"><span
+                                        (click)="detailSample(row.id,row.name)"><span
                                             class="mdi mdi-eye text-success"></span></button>
                                     <button class="btn btn-action" title="{{'statistic-export' | translate}}"
                                         (click)="openModal(row.code,row.name)"><span
@@ -58,14 +58,20 @@
                     </div>
                 </div>
             </perfect-scrollbar>
-            <div *ngIf="dataTable.length">
-                <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
-                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false" aria-label="Default pagination"
-                    class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-            </div>
+           
         </div>
     </div>
 </div>
+<div class="card-footer border-top text-center">
+    <div *ngIf="dataTable.length">
+        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+            [ellipses]="false" aria-label="Default pagination"
+            class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination>
+    </div>
+</div>
 <sample-save-modal (onClick)="saveModalSample($event)"></sample-save-modal>
+
+<view-sample [size]="size" (onClick)="viewModalSample($event)"></view-sample>
+
