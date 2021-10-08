@@ -232,6 +232,10 @@ export class SidebarComponent implements OnInit {
           {
             name: "Cấu hình năm báo cáo",
             routerLink: "/indicators/year",
+          },
+          {
+            name: "Cấu hình biểu tượng",
+            routerLink: "/indicators/icon",
           }
         ]
       }, {

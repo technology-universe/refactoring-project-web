@@ -459,6 +459,12 @@ export const Constant = {
     INDICATOR_ORIGIN_CREATE: 'IndicatorOrigin',
     INDICATOR_ORIGIN_UPDATE: 'IndicatorOrigin/{id}',
     INDICATOR_ORIGIN_DELETE: "IndicatorOrigin/{id}",
+
+    INDICATOR_ICON_LIST: 'IndicatorIcon',
+    INDICATOR_ICON_DETAIL: 'IndicatorIcon/{id}',
+    INDICATOR_ICON_CREATE: 'IndicatorIcon',
+    INDICATOR_ICON_UPDATE: 'IndicatorIcon/{id}',
+    INDICATOR_ICON_DELETE: "IndicatorIcon/{id}",
     
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',

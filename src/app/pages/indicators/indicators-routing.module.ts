@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '@core/guard/auth.guard';
 
 import { YearComponent } from './year/year.component';
+import { IconComponent } from './icon/icon.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'planning', pathMatch: 'full' },
@@ -11,6 +12,7 @@ const routes: Routes = [
   { path: 'value-target', canLoad:[AuthGuard], loadChildren: () => import('./value-target/value-target.module').then(m => m.ValueTargetModule) },
   { path: 'report', canLoad:[AuthGuard], loadChildren: () => import('./report/report.module').then(m => m.ReportModule) },
   { path: 'year', canActivate: [AuthGuard], component: YearComponent },
+  { path: 'icon', canActivate: [AuthGuard], component: IconComponent },
 ];
 
 @NgModule({

@@ -7,9 +7,11 @@ import { IndicatorsRoutingModule } from './indicators-routing.module';
 import { YearComponent } from './year/year.component';
 import { YearCreateModalComponent } from './year/year-create-modal/year-create-modal.component';
 import { OriginCreateModalComponent } from './year/origin-create-modal/origin-create-modal.component';
+import { IconComponent } from './icon/icon.component';
+import { IconCreateModalComponent } from './icon/icon-create-modal/icon-create-modal.component';
 
 @NgModule({
-  declarations: [YearComponent, YearCreateModalComponent, OriginCreateModalComponent],
+  declarations: [YearComponent, YearCreateModalComponent, OriginCreateModalComponent, IconComponent, IconCreateModalComponent],
   imports: [
     CommonModule,
     SharedModule,
