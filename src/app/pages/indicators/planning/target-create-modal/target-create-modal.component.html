@@ -64,6 +64,15 @@
             </div>
 
             <div class="row">
+                <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-icon' | translate}}</label>
+                <div class="col-lg-8 col-md-7">
+                    <select class="custom-select" formControlName="iconId">
+                        <option *ngFor="let icon of icons" style="background-image:url('{{icon.path}}');" [value]="icon.id">{{icon.description}}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
                 <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
                 <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
                     <hr style="border-top: 1px solid #8c8b8b">
@@ -72,7 +81,7 @@
             </div>
 
             <div class="row">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
+                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
                 <div class="col-lg-8 col-md-7">
                     <select class="custom-select" formControlName="valueUnitId" (change)="onValueUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
@@ -113,7 +122,7 @@
             </div>
 
             <div class="row">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
+                <label for="amountUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
                 <div class="col-lg-8 col-md-7">
                     <select class="custom-select" formControlName="amountUnitId" (change)="onAmountUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>

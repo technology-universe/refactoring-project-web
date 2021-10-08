@@ -13,7 +13,8 @@ import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
-
+import { IconModel } from '../../shared/models/icon.model';
+import { IconService } from '../../shared/services/icon.service';
 
 @Component({
   selector: 'app-target-create-modal',
@@ -44,11 +45,13 @@ export class TargetCreateModalComponent implements OnInit {
   pageSize: number = 10;
 
   units: UnitModel[] = [];
+  icons: IconModel[] = [];
   valueUnitName: string;
   amountUnitName: string;
 
   constructor(private modalService: NgbModal
     , private unitService: UnitService
+    , private iconService: IconService
 
     , public toast: ToastrService
     , public service: TargetService
@@ -56,6 +59,7 @@ export class TargetCreateModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadUnit();
+    this.loadIcon();
     this.resetForm();
     this.hideTree = true;
   }
@@ -65,6 +69,7 @@ export class TargetCreateModalComponent implements OnInit {
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
+      iconId: new FormControl(''),
       
       valueUnitId: new FormControl('', [Validators.required]),
       valueTarget: new FormControl(''),
@@ -131,6 +136,19 @@ export class TargetCreateModalComponent implements OnInit {
     }
   }
 
+  async loadIcon() {
+    try {
+      const result = <ApiReturnModel>await this.iconService.getList().toPromise();
+      if (result.code == 0) {
+        this.icons = result.data;
+      } else {
+        this.toast.error(result.message);
+      }
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   async loadData() {
     try {
       const result = <ApiReturnModel>await this.service.getDetail(this.targetId).toPromise();
@@ -141,6 +159,7 @@ export class TargetCreateModalComponent implements OnInit {
           "id": this.targetDetail.id,
           "name": this.targetDetail.name,
           "description": this.targetDetail.description,
+          "iconId": this.targetDetail.iconId,
           
           "valueUnitId": this.targetDetail.valueUnitId, 
           "valueTarget": this.targetDetail.valueTarget,

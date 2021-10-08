@@ -479,9 +479,10 @@ export class CreateComponent implements OnInit {
                     if (!target.parentId) {
 
                         const oldId = target.id;
+                        target.sourceId = target.id;
                         target.id = undefined;
                         target.planId = this.planId;
-
+                        
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
                         map[oldId] = result2.data.id;
                     }
@@ -492,10 +493,11 @@ export class CreateComponent implements OnInit {
                     if (target.parentId) {
 
                         const oldId = target.id;
+                        target.sourceId = target.id
                         target.id = undefined;
                         target.planId = this.planId;
                         target.parentId = map[target.parentId];
-
+                        
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
                         map[oldId] = result2.data.id;
                     }

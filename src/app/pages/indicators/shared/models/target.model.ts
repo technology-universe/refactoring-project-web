@@ -8,6 +8,8 @@ export class TargetModel {
     show: string
     parentId: string
     planId: string
+    sourceId: string
+    iconId: string
 
     valueUnitId: string
     valueTarget: string

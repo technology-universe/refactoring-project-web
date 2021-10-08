@@ -1200,6 +1200,7 @@
     "indicator-target-name": "Tên chỉ tiêu",
     "indicator-target-name_require": "Tên chỉ tiêu là bắt buộc",
     "indicator-target-description": "Mô tả",
+    "indicator-target-icon": "Biểu tượng",
     "indicator-target-targetValue": "Trị giá",
     "indicator-target-targetValueUnit": "Đơn vị tính của trị giá",
     "indicator-target-forecast": "Dự báo",
