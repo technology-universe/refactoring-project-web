@@ -159,7 +159,7 @@ export class TargetCreateModalComponent implements OnInit {
           "id": this.targetDetail.id,
           "name": this.targetDetail.name,
           "description": this.targetDetail.description,
-          "iconId": this.targetDetail.iconId,
+          "iconId": this.targetDetail.iconId ? this.targetDetail.iconId : null,
           
           "valueUnitId": this.targetDetail.valueUnitId, 
           "valueTarget": this.targetDetail.valueTarget,
