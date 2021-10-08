@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { formatDate } from '@angular/common';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 @Component({
@@ -44,7 +45,7 @@ export class FileStatusComponent implements OnInit {
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private service: FileStatusService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: FileStatusService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -69,7 +70,7 @@ export class FileStatusComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

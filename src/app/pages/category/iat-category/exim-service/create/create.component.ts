@@ -163,7 +163,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/7'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -181,7 +181,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/7'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);

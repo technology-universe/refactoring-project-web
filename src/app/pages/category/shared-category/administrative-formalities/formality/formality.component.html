@@ -25,6 +25,7 @@
                     </th>
                     <th class="text-center" style="width: 10%;">{{'category-admstrproced-resolved' | translate}}
                     </th>
+                    <th style="width: 5%" class="text-center">{{'global_action' | translate}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +36,11 @@
                     <td *ngIf="!formality.sectorName" class="text-center not-found-content">{{'global_no-infor' |
                         translate}}</td>
                     <td class="text-center">{{formality.resolvedDate}}</td>
+                    <td class="text-center">
+                        <button class="btn btn-action" title="{{'category-attached-file-type-detail' | translate}}"
+                            (click)="detail(formality.id)"><span class="mdi mdi-eye text-success"></span></button>
+                    </td>
+
                 </tr>
             </tbody>
         </table>
@@ -47,6 +53,5 @@
         </ngb-pagination>
     </div>
 </div>
-<confirm-sync-modal (onClick)="submit()" [title]="title" 
-                    [content]="subTitle"
-                    [isHide]="isHide"></confirm-sync-modal>
+<confirm-sync-modal (onClick)="submit()" [title]="title" [content]="subTitle" [isHide]="isHide"></confirm-sync-modal>
+<attached-file-modal></attached-file-modal>

@@ -13,6 +13,7 @@ import { DepartmentService } from '../../../shared/services/department.service';
 import { DepartmentModule } from '../department.module';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 @Component({
@@ -36,7 +37,7 @@ export class CreateComponent implements OnInit {
   showValue: string;
   parentId: string = ''
 
-  constructor(public service: DepartmentService, public toast: ToastrService
+  constructor(public authService: AuthService, public service: DepartmentService, public toast: ToastrService
     , private routerService: Router
     , public activatedRoute: ActivatedRoute
     , public translate: TranslateService, private treeService: TreeService) {
@@ -112,7 +113,7 @@ export class CreateComponent implements OnInit {
           this.parentId = this._detail.parent == null ? '' : this._detail.parentId
 
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -151,7 +152,7 @@ export class CreateComponent implements OnInit {
 
             this.routerService.navigate(['/category/shared/7'], {});
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -169,7 +170,7 @@ export class CreateComponent implements OnInit {
 
             this.routerService.navigate(['/category/shared/7'], {});
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -221,7 +222,7 @@ export class CreateComponent implements OnInit {
           this.treeService.nodeArray = []
 
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

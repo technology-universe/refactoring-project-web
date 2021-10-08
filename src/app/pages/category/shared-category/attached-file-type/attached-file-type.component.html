@@ -19,7 +19,7 @@
             <p-treeTable #tt [value]="treeNodes" [lazy]="false" [loading]="loading" styleClass="p-treetable-sm" [globalFilterFields]="['code', 'name', 'description']">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th>{{'category-attached-file-type-code' | translate}}</th>
+                        <th style="width: 15%">{{'category-attached-file-type-code' | translate}}</th>
                         <th>{{'category-attached-file-type-name' | translate}}</th>
                         <th>{{'category-attached-file-type-description' | translate}}</th>
                     </tr>

@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-businessAdmstrUnitType',
@@ -30,7 +31,7 @@ export class MainComponent implements OnInit {
   modalType: string;
   objClass: string = 'BusinessAdmstrUnitTypes'
   selectedNodes: any = []
-  constructor(private router: Router, private businessAdmstrUnitTypeService: BusinessAdmstrUnitTypeService, 
+  constructor(public authService: AuthService, private router: Router, private businessAdmstrUnitTypeService: BusinessAdmstrUnitTypeService, 
     public toast: ToastrService, private routerService: Router, 
     public translate: TranslateService, private hideCateSvc: HideCategoryService) { }
 
@@ -45,7 +46,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.allBusinessAdmstrUnitTypes = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -85,7 +86,7 @@ export class MainComponent implements OnInit {
 
           this.loadData(this.sortBy, this.sortOrder, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -118,7 +119,7 @@ export class MainComponent implements OnInit {
         this.loadData(this.sortBy, this.sortOrder, this.searchKey)
       }
       else {
-        this.toast.error(result.message);
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     })
   }
