@@ -458,6 +458,7 @@ export class MainComponent implements AfterViewInit {
       this._searchWidget.open();
       this.isShowSearchWidget = !this.isShowSearchWidget;
       this.closeOtherWidgets("search-widget");
+      console.log({mapView: this.mapService.mapView});
     }
     else this._searchWidget.close();
   }
@@ -607,7 +608,9 @@ export class MainComponent implements AfterViewInit {
       // }
       // set toString when number
       if (Number(obj[key]) || Number(obj[key]) === 0) {
-        obj[key] = obj[key].toString();
+        if (obj[key] !== null) {
+          obj[key] = obj[key].toString();
+        }
       }
     }
     return obj;
