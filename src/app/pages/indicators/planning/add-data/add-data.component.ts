@@ -50,6 +50,7 @@ export class AddDataComponent implements OnInit {
 
     isLoading: boolean;
     scrollHeight: string;
+    isCreateData: boolean = false;
     
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -383,5 +384,20 @@ export class AddDataComponent implements OnInit {
         } catch (error) {
             this.toast.error(error);
         } 
+    }
+
+    async onTimeIdChange(id: string) {
+        this.isCreateData = true;
+
+        let selTime = this.times.find(x => x.id == id);
+        if(selTime && selTime.type == 3) {
+            this.isCreateData = true;
+        } else {
+            this.isCreateData = false;
+        }
+    }
+
+    createData() {
+
     }
 }
