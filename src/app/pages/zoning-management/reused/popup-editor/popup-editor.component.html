@@ -65,7 +65,6 @@
                                         (onSelect)="item.value.value = $event">
                                     </selecbox-multi-choice>
                                 </div>
-                                <!-- <input *ngIf="!defaultTypes.includes(item.value.type)" [(ngModel)]="item.value.value" type="text" class="form-control mb-2"> -->
                             </div>
                         </div>
                     </div>
@@ -109,8 +108,8 @@
                                     *</span>:
                             </div>
                             <div class="col-7 p-1">
-                                <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value"
-                                    class="form-control mb-2">
+                                <input *ngIf="item.value.type == 'string' && item.value.componentUi !== 'PopupExtend'"
+                                    type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'double' || item.value.type == 'int'"
                                     [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
                                 <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
@@ -130,6 +129,19 @@
                                         (onSelect)="item.value.value = $event">
                                     </selecbox-multi-choice>
                                 </div>
+                                <!-- gắn popup-extend ở đây -->
+                                <div *ngIf="item.value.componentUi == 'PopupExtend'" class="row w-100">
+                                    <div class="col-9">
+                                        <input disabled="true" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
+                                    </div>
+                                    <div class="col-2 pr-3 text-right">
+                                        <button class="btn btn-success p-2 ml-1"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openInfoModal(item.value.name, item.value.value, item.value.apiUrl, item)"><i
+                                                class="mdi mdi-dots-vertical"></i></button>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -148,3 +160,4 @@
         </div>
     </div>
 </div>
+<zoning-popup-extend [position]="position" (onAction)=actionPopupExtend($event)></zoning-popup-extend>
