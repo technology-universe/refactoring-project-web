@@ -16,8 +16,8 @@ export class LegalDocumentTypeComponent implements OnInit {
   page: number = 1;
   pageSize: number = 10;
 
-  sortBy: string = '';
-  sortOrder: string = '';
+  sortBy: string = 'code';
+  sortOrder: string = 'asc';
   searchKey: string = "";
 
   constructor(private router: Router, private legalDocumentTypeService: LegalDocumentTypeService, public toast: ToastrService) { }
@@ -27,29 +27,12 @@ export class LegalDocumentTypeComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChange) {
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    this.loadData();
   }
 
   loadData() {
     try {
-      this.legalDocumentTypeService.getAllLegalDocumentTypes().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allLegalDocumentTypes = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
-    try {
-      this.legalDocumentTypeService.searchAllLegalDocumentTypes(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.legalDocumentTypeService.getAllLegalDocumentTypes(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allLegalDocumentTypes = result.data;
@@ -66,6 +49,6 @@ export class LegalDocumentTypeComponent implements OnInit {
 
   search($event: any){
     this.searchKey = $event.search_string
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey)
+    this.loadData()
   }
 }

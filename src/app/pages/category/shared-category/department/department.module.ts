@@ -7,9 +7,10 @@ import { DepartmentRoutingModule } from './department-routing.module';
 
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
+import { HideComponent } from './hide/hide.component';
 
 @NgModule({
-  declarations: [MainComponent, CreateComponent],
+  declarations: [MainComponent, CreateComponent, HideComponent],
   imports: [
     CommonModule,
     SharedModule,

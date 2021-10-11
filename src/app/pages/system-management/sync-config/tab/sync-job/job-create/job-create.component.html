@@ -29,7 +29,7 @@
                         <div class="row mb-3">
                             <label for="name"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-name-detail'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
                                     placeholder="{{'sync-config-job-name-detail' | translate}}">
@@ -60,10 +60,10 @@
                         <div class="row mb-3">
                             <label for="objClass"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-obj-class'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
 
                             <div class="col-lg-8 col-md-7">
-                                <select class="form-control custom-select" formControlName="objClass">
+                                <select class="form-control custom-select edit-form" formControlName="objClass">
                                     <option value="" disabled selected>{{'sync-config-job-select-objclass' | translate}}</option>
                                     <option *ngFor="let class of listObjClass" [value]="class.code">
                                         {{class.code}}
@@ -74,7 +74,7 @@
                         <div class="row mb-3">
                             <label for="syncURL"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-URL' |
-                                translate}}:</label>
+                                translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="syncURL"
                                     formControlName="syncURL" placeholder="{{'sync-config-job-URL' | translate}}">
@@ -91,7 +91,7 @@
                         <div class="row mb-3">
                             <label for="apiMain"
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'sync-config-job-api-main'
-                                | translate}}:</label>
+                                | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="apiMain"
                                     formControlName="apiMain" placeholder="{{'sync-config-job-api-main' | translate}}">

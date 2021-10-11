@@ -24,5 +24,6 @@ export const LayerConstant = {
     LAYER_ONCLICK_GET_DATA: "indTradeData/search",
     LAYER_SEARCH_SPATIAL: "indTradeData/getByIds",
     LAYER_SEARCH_SPATIAL_EXPORT_DATA: "indTradeData/exportExcelByIds",
-    LAYER_ONCLICK_GET_DATA_ZONING: "indTradePlan/search"
+    LAYER_ONCLICK_GET_DATA_ZONING: "indTradePlan/search",
+    LAYER_SEARCH_SPATIAL_ZONING: "indTradePlan/getByIds",
 }

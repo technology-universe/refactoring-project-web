@@ -11,6 +11,7 @@ import { ProductSectorService } from '@app/pages/category/shared/services/produc
 import { ProductSectorModel } from '@app/pages/category/shared/models/product-sector.model';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-hide',
@@ -34,7 +35,7 @@ export class HideComponent implements OnInit {
     objClass: string = 'ProductSector'
     listHide = []
 
-    constructor(public productSectorService: ProductSectorService, public toast: ToastrService,
+    constructor(public authService: AuthService, public productSectorService: ProductSectorService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
         private treeService: TreeService,
         private hideCateSvc: HideCategoryService) { }
@@ -86,7 +87,7 @@ export class HideComponent implements OnInit {
                     this.loadCheckbox()
                     this.treeService.nodeArray = []
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

@@ -75,8 +75,7 @@ export const Constant = {
     AS_UPDATE: 'AdmstrProcedSector/{id}',
     
     //LEGALDOCTYPE CATEGORY
-    LEGALDOCTYPE_LIST: 'LegalDocType',
-    LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
 
     //ADMSTRDOCTYPE CATEGORY
@@ -85,8 +84,7 @@ export const Constant = {
     ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
 
     //STATEAGENCY CATEGORY
-    STATEAGENCY_LIST: 'StateAgency',
-    STATEAGENCY_SEARCH: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
     STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
 
@@ -411,14 +409,14 @@ export const Constant = {
     ITP_DIARY_TARGET_PLANNING_DELETE: "ITPDiaryTargetPlanning/{id}",
 
     //DEPARTMENT CATEGORY
-    DEPARTMENT_LIST: 'Department',
+    DEPARTMENT_LIST: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     DEPARTMENT_DETAIL: 'Department/{id}',
     DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
-    DEPARTMENT_SEARCH: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     DEPARTMENT_CREATE: 'Department',
     DEPARTMENT_UPDATE: 'Department/{id}',
     DEPARTMENT_DELETE: "Department/{id}",
-
+    DEPARTMENT_GET_HIDE: "Department/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_GET_SHOW: "Department/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     //POSITION CATEGORY
     POSITION_LIST: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     POSITION_DETAIL: 'Position/{id}',
@@ -426,6 +424,8 @@ export const Constant = {
     POSITION_CREATE: 'Position',
     POSITION_UPDATE: 'Position/{id}',
     POSITION_DELETE: "Position/{id}",
+    POSITION_GET_HIDE: "Position/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    POSITION_GET_SHOW: "Position/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     //INDICATOR
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
