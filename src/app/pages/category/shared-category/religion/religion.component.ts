@@ -23,6 +23,7 @@ export class ReligionComponent implements OnInit {
     pageSize: number = 10;
 
     listReligion: ReligionModel[] = []
+    listReligionSync: ReligionModel[] = []
     searchKey: string = ""
     sortBy: string = 'code'
     sortOrder: string = 'asc'
@@ -40,6 +41,7 @@ export class ReligionComponent implements OnInit {
     isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     isLoading: boolean;
+    isSearch: boolean = false;
     constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
@@ -60,6 +62,9 @@ export class ReligionComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listReligion = result['data']
+                if (this.isSearch == false) {
+                    this.listReligionSync = this.listReligion
+                }
             }
             else {
                 this.toast.error(result.message);
@@ -69,6 +74,7 @@ export class ReligionComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event.search_string
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -132,7 +138,7 @@ export class ReligionComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as ReligionModel
-            if (this.listReligion.length == 0) {
+            if (this.listReligionSync.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -144,7 +150,7 @@ export class ReligionComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let religion of this.listReligion) {
+                for (let religion of this.listReligionSync) {
                     if (religion.lgspId == lgsp.TONGIAO) {
                         exist = 1;
                         if (!(religion.code == lgsp.TONGIAO && religion.name == lgsp.TENTONGIAO)) {
@@ -203,14 +209,14 @@ export class ReligionComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.listReligion.length == 0) {
+            if (this.listReligionSync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let gender of this.listReligion) {
+                for (let gender of this.listReligionSync) {
                     if (gender.lgspId == lgsp.TONGIAO) {
                         exist = 1;
                         if (!(gender.code == lgsp.TONGIAO && gender.name == lgsp.TENTONGIAO)) {
@@ -235,7 +241,11 @@ export class ReligionComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã tôn giáo': item.TONGIAO,
+            'Tên tôn giáo': item.TENTONGIAO,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

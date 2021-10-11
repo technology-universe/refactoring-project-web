@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-attached-file-type',
@@ -29,8 +30,8 @@ export class AttachedFileTypeComponent implements OnInit {
     pageSize: number = 10;
 
     listFiles: AttachedFileTypeModel[] = []
-    constructor(public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService, 
-        private routerService: Router, public translate: TranslateService, 
+    constructor(public authService: AuthService, public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService,
+        private routerService: Router, public translate: TranslateService,
         private treeService: TreeService) { }
 
     ngOnInit(): void {
@@ -75,12 +76,12 @@ export class AttachedFileTypeComponent implements OnInit {
                     this.treeService.buildTree();
                     // this.treeNodes = this.treeService.treeNodes;
                     this.trees = this.treeService.treeNodes
-                    
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
+
+                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
                     this.treeService.nodeArray = []
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

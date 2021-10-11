@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 @Component({
@@ -25,7 +26,7 @@ export class CreateComponent implements OnInit {
     isShow: boolean;
     showValue: string;
 
-    constructor(public service: PriceStabilizedGoodService, public toast: ToastrService
+    constructor(public authService: AuthService, public service: PriceStabilizedGoodService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -100,7 +101,7 @@ export class CreateComponent implements OnInit {
                     }
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -118,6 +119,8 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as PriceStabilizedGoodModel;
         data.show = this.showValue
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
 
         if (data.id.toString() === '') {
             // Tạo mới

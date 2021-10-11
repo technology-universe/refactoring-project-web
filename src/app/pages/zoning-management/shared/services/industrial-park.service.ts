@@ -39,6 +39,7 @@ export class IndustrialParkService {
             toDate: ''
         }
     }
+    indParkId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 

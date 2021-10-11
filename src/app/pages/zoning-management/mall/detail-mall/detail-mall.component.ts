@@ -137,6 +137,7 @@ export class DetailMallComponent implements OnInit {
   }
 
   closeMallDetail() {
+    this.mallId = this.service.mallId
     this.getDetail()
   }
 

@@ -177,6 +177,7 @@ export class MarketComponent implements OnInit {
             }
             this.passStageCode = this.stage
             this._marketCreate.passStageCode = this.passStageCode
+            this.marketService.marketId = id
             this._marketCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
@@ -213,6 +214,7 @@ export class MarketComponent implements OnInit {
     openDetailComponent(id: string) {
         if (!this.isShowDetail) {
             this._detailComponent.marketId = id
+            this.marketService.marketId = id
             this._detailComponent.open() 
             this.isShowDetail = !this.isShowDetail;
         }

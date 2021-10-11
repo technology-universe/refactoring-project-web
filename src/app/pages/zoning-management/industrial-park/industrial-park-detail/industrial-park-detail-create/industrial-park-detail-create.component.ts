@@ -382,7 +382,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             managementModel: result.managementModel,
             curLandUseStt: result.curLandUseStt,
             investmentFunds: result.investmentFunds,
-            economicSectors: result.economicSectors.length != 0 ? result.economicSectors : null,
+            economicSectors: result.economicSectors,
             note: result.note,
             createdAt: result.createdAt,
             updatedAt: result.updatedAt,

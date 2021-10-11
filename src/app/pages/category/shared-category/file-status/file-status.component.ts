@@ -23,6 +23,7 @@ export class FileStatusComponent implements OnInit {
     page: number
     pageSize: number = 10;
     listFileStatus: FileStatusModel[] = []
+    listFileStatusSync: FileStatusModel[] = []
     searchKey: string = ""
     sortBy: string = 'code'
     sortOrder: string = 'asc'
@@ -40,6 +41,7 @@ export class FileStatusComponent implements OnInit {
     isHide: boolean
     lgspList: LgspFileStatus[] = []
     isLoading: boolean;
+    isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: FileStatusService, public toast: ToastrService,
@@ -62,6 +64,9 @@ export class FileStatusComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listFileStatus = result['data']
+                if (this.isSearch == false) {
+                    this.listFileStatusSync = this.listFileStatus
+                }
             }
             else {
                 this.toast.error(result.message);
@@ -79,6 +84,7 @@ export class FileStatusComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string']
         this.loadData(this.sortBy, this.sortOrder, this.searchKey);
     }
@@ -109,7 +115,7 @@ export class FileStatusComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as FileStatusModel
-            if (this.listFileStatus.length == 0) {
+            if (this.listFileStatusSync.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -121,7 +127,7 @@ export class FileStatusComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let status of this.listFileStatus) {
+                for (let status of this.listFileStatusSync) {
                     if (status.lgspId == lgsp.TRANGTHAIHOSO) {
                         exist = 1;
                         if (!(status.code == lgsp.TRANGTHAIHOSO && status.name == lgsp.TENTRANGTHAI)) {
@@ -180,14 +186,14 @@ export class FileStatusComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.listFileStatus.length == 0) {
+            if (this.listFileStatusSync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let status of this.listFileStatus) {
+                for (let status of this.listFileStatusSync) {
                     if (status.lgspId == lgsp.TRANGTHAIHOSO) {
                         exist = 1;
                         if (!(status.code == lgsp.TRANGTHAIHOSO && status.name == lgsp.TENTRANGTHAI)) {
@@ -212,7 +218,11 @@ export class FileStatusComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã trạng thái': item.TRANGTHAIHOSO,
+            'Tên trạng thái': item.TENTRANGTHAI,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

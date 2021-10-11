@@ -1,12 +1,9 @@
 import { Component, ElementRef, OnInit, ViewChild, } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
-import { jsPDF } from 'jspdf';
+
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import autoTable from 'jspdf-autotable'
-import { jsPdfTable } from '../../shared/sharemodles/font';
-import * as XLSX from 'xlsx';
+
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 @Component({

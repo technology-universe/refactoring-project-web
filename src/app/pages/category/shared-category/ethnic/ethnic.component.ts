@@ -22,6 +22,7 @@ export class EthnicComponent implements OnInit {
     page: number
     pageSize: number = 10;
     listEthnic: EthnicModel[] = []
+    listEthnicSync: EthnicModel[] = []
     searchKey: string = ""
     sortBy: string = 'code'
     sortOrder: string = 'asc'
@@ -38,6 +39,7 @@ export class EthnicComponent implements OnInit {
     lgspList: LgspEthnic[] = []
     isHide: boolean
     isLoading: boolean;
+    isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: EthnicService, public toast: ToastrService,
@@ -60,6 +62,9 @@ export class EthnicComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listEthnic = result['data']
+                if (this.isSearch == false) {
+                    this.listEthnicSync = this.listEthnic
+                }
             }
             else {
                 this.toast.error(result.message);
@@ -78,6 +83,7 @@ export class EthnicComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string']
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -131,7 +137,7 @@ export class EthnicComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as EthnicModel
-            if (this.listEthnic.length == 0) {
+            if (this.listEthnicSync.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -143,7 +149,7 @@ export class EthnicComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let ethnic of this.listEthnic) {
+                for (let ethnic of this.listEthnicSync) {
                     if (ethnic.lgspId == lgsp.MADANTOC) {
                         exist = 1;
                         if (!(ethnic.code == lgsp.MADANTOC && ethnic.name == lgsp.TENGOI)) {
@@ -202,14 +208,14 @@ export class EthnicComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.listEthnic.length == 0) {
+            if (this.listEthnicSync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let ethnic of this.listEthnic) {
+                for (let ethnic of this.listEthnicSync) {
                     if (ethnic.lgspId == lgsp.MADANTOC) {
                         exist = 1;
                         if (!(ethnic.code == lgsp.MADANTOC && ethnic.name == lgsp.TENGOI)) {
@@ -234,7 +240,11 @@ export class EthnicComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã dân tộc': item.MADANTOC,
+            'Tên dân tộc': item.TENGOI,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

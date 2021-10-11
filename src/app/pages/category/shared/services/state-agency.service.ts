@@ -20,26 +20,16 @@ export class StateAgencyService {
     this.userId = CacheAll.getCookie(CacheConst.USER_ID);
   }
 
-  getAllStateAgencies() {
+  getAllStateAgencies(sortBy: string, sortOrder: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.ApiUrl.concat(Constant.STATEAGENCY_LIST);
+    const url = this.ApiUrl.concat(Constant.STATEAGENCY_LIST).replace("{sortBy}", sortBy)
+                                                              .replace("{sortOrder}", sortOrder)
+                                                              .replace("{searchKey}", searchKey)
     return this.http.get(url, {headers: headers});
-  }
-
-  searchStateAgencies(sortBy: string, sortOrder: string, searchKey: string) {
-    const url = this.ApiUrl.concat(Constant.STATEAGENCY_SEARCH).replace("{sortBy}", sortBy)
-                                                    .replace("{sortOrder}", sortOrder)
-                                                    .replace("{searchKey}", searchKey)
-    const headers = new HttpHeaders({
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + this.token
-    });
-
-    return this.http.get(url, {headers: headers})
   }
 
   getByParentCode(parentCode: string) {
@@ -50,22 +40,6 @@ export class StateAgencyService {
     
     const url = this.ApiUrl.concat(Constant.STATEAGENCY_GET_BY_PARENTCODE).replace('{id}', parentCode);
     return this.http.get(url, {headers: headers});
-  }
-
-  getStateAgencyDetail(id: string) {
-
-  }
-
-  updateStateAgency(data: StateAgencyModel){
-
-  }
-
-  createStateAgency(data: any){
-
-  }
-
-  delete(id: string){
-
   }
 
 }

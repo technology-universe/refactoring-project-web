@@ -9,6 +9,7 @@ import { LgspNationality } from '../../shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-nationality',
@@ -17,7 +18,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 })
 export class NationalityComponent implements OnInit {
     allNationalitys: NationalityModel[] = [];
-
+    listNationalitySync: NationalityModel[] = [];
     page: number = 1;
     pageSize: number = 10;
 
@@ -39,7 +40,8 @@ export class NationalityComponent implements OnInit {
     isHide: boolean
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     isLoading: boolean;
-    constructor(private router: Router, private nationalityService: NationalityService,
+    isSearch: boolean = false;
+    constructor(public authService: AuthService, private router: Router, private nationalityService: NationalityService,
         public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
 
     ngOnInit(): void {
@@ -52,8 +54,11 @@ export class NationalityComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.allNationalitys = result.data;
+                    if (this.isSearch == false) {
+                        this.listNationalitySync = this.allNationalitys
+                    }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -65,6 +70,7 @@ export class NationalityComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string']
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -95,7 +101,7 @@ export class NationalityComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as NationalityModel
-            if (this.allNationalitys.length == 0) {
+            if (this.listNationalitySync.length == 0) {
                 await this.nationalityService.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -107,7 +113,7 @@ export class NationalityComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let nation of this.allNationalitys) {
+                for (let nation of this.listNationalitySync) {
                     if (nation.lgspId == lgsp.MAQUOCGIA) {
                         exist = 1;
                         if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
@@ -166,14 +172,14 @@ export class NationalityComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.allNationalitys.length == 0) {
+            if (this.listNationalitySync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let nation of this.allNationalitys) {
+                for (let nation of this.listNationalitySync) {
                     if (nation.lgspId == lgsp.MAQUOCGIA) {
                         exist = 1;
                         if (!(nation.code2 == lgsp.MAQUOCGIA && nation.name == lgsp.TEN)) {
@@ -198,14 +204,17 @@ export class NationalityComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã quốc gia, quốc tịch': item.MAQUOCGIA,
+            'Tên quốc gia, quốc tịch': item.TEN,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
