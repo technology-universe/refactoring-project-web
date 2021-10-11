@@ -224,12 +224,10 @@ export class Basic {
         let date = new Date().getTime();
         let fileName = "ExportData_" + title + "_" + date + ".xlsx";
         var newBlob = new Blob([data], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64" });
-            
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-            window.navigator.msSaveOrOpenBlob(newBlob, fileName);
-            return;
-        }
-        
+        // if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+        //     window.navigator.msSaveOrOpenBlob(newBlob, fileName);
+        //     return;
+        // }
         const exportData = window.URL.createObjectURL(newBlob);
         
         var link = document.createElement('a');

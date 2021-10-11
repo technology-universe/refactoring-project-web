@@ -144,4 +144,10 @@ export class CreateUserPermissionComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.loadData(this.searchKey, this.groupPermissionId);
   }
+
+  checkBox(user: UsersModel){
+    return this.selectionUsers.some(function(el) {
+      return el.id === user.id;
+    }); 
+  }
 }
