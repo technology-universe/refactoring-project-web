@@ -458,7 +458,6 @@ export class MainComponent implements AfterViewInit {
       this._searchWidget.open();
       this.isShowSearchWidget = !this.isShowSearchWidget;
       this.closeOtherWidgets("search-widget");
-      console.log({mapView: this.mapService.mapView});
     }
     else this._searchWidget.close();
   }
@@ -477,13 +476,22 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  zoomToFeature($event) {
-    let shape = $event.shape as ShapeModel;
-    if (shape.type === "Point") {
-      this.mapService.zoomToPoint(shape, 17);
-    } else if (shape.type === "Polygon") {
-      this.mapService.zoomToPolygon(shape, 15);
+  zoomToFeature($event){
+    // console.log($event)
+    if ($event.data.shape) {
+      this.clickObjClass = $event.layer;
+      let shape = $event.data.shape.value as ShapeModel;
+      this._objectId = $event.data.objectId.value;
+      this.getClickData({Id: $event.data.id.value})
+      if (shape.type === "Point"){
+        this.mapService.zoomToPoint(shape, 17);
+      } else if (shape.type === "Polygon") {
+        this.mapService.zoomToPolygon(shape, 15);
+      }
+    } else {
+      this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
+    
   }
   //#endregion
 
@@ -608,15 +616,14 @@ export class MainComponent implements AfterViewInit {
       // }
       // set toString when number
       if (Number(obj[key]) || Number(obj[key]) === 0) {
-        if (obj[key] !== null) {
+        if (obj[key] != null)
           obj[key] = obj[key].toString();
-        }
       }
     }
     return obj;
   }
 
-  publishAddingSuccess(){
+  publishAddingSuccess() {
     // reload layer
     //this.mapImageLayers.refresh();
     // remove draw obj
@@ -681,7 +688,7 @@ export class MainComponent implements AfterViewInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
           // publish add success to Editor Widget
-          this.publishAddingSuccess(); 
+          this.publishAddingSuccess();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
