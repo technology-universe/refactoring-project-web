@@ -86,6 +86,7 @@ export class SampleDetailComponent implements OnInit {
   saveModalSample(e) {
     try {
       this.reported.getReportSample(e).subscribe(res => {
+        console.log(res)
         var file = new File([res], e.fileName, { type: res.type });
         const url = window.URL.createObjectURL(file);
         // window.open(url);

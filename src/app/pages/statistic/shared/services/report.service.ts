@@ -4,7 +4,7 @@ import { environment } from '@env/environment';
 import { BehaviorSubject } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { ConstantReport } from '@core/constant/api-report/Constant';
-import {Constant } from '@core/constant/api-map/Constant';
+import { Constant } from '@core/constant/api-map/Constant';
 
 import { DatePipe } from '@angular/common';
 import { Workbook } from 'exceljs';
@@ -92,7 +92,7 @@ export class ReportService {
 
         return this.http.get<any>(url, { headers: headers })
     }
-    getListWardOfDistrictCode(districtCode:string='districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -105,16 +105,16 @@ export class ReportService {
 
         return this.http.get<any>(url, { headers: headers })
     }
-    callExcel(data:any) {
+    callExcel(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
 
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL);
-        return this.http.post(url, data, { headers: headers ,responseType:'blob' });
+        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
     }
-    createReportCtrol(data:any) {
+    createReportCtrol(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -124,7 +124,7 @@ export class ReportService {
         return this.http.post(url, data, { headers: headers });
     }
 
-    saveReportCtrol(data:any) {
+    saveReportCtrol(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -170,7 +170,7 @@ export class ReportService {
         });
 
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
-        return this.http.post(url, data, { headers: headers ,responseType:'blob' });
+        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
     }
 
     getSampleByID(id) {
@@ -178,13 +178,19 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-//bug
-        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
-        let a = url;
-        return a;
+        let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
+        return a
     }
-    ////////////////////////////////
 
+    // getSampleByID(id) {
+    //     const headers = new HttpHeaders({
+    //         'Content-Type': 'application/json',
+    //         'Authorization': 'Bearer ' + this.token,
+    //     });
+    //     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
+    //     return this.http.get(url, { headers: headers, responseType:'blob'});
+    // }
+    ////////////////////////////////
 
     generatePdf(table) {
         jsPdfTable.openSanFont();

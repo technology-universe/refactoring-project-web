@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -14,6 +14,7 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { ToastrService } from 'ngx-toastr';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { ReferenceAst } from '@angular/compiler';
 
 
 const moment = _moment;
@@ -59,6 +60,7 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
+  valid: boolean = false;
 
 
   isHiddenEditorWidget: boolean = true;
@@ -88,9 +90,13 @@ export class MainComponent implements OnInit {
     this.years = this.getyear();
     this.loadListLayer();
     this.loadListDistrict();
+    this.statistictService.shreData('change');
   }
-
-
+  ngDoCheck() {
+    if (this.selectionFromDate != null) {
+      this.valid = false;
+    }
+  }
   loadListLayer() {
     try {
       this.LayerListService.getList("").subscribe(rs => {
@@ -116,7 +122,6 @@ export class MainComponent implements OnInit {
           this.districtName = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -186,6 +191,17 @@ export class MainComponent implements OnInit {
       districtCode: this.selectionDistrict,
       wardCode: this.selectionWard,
       criteriaCode: this.selectionCriterionId
+    }
+    if (this.statisticByTimeId == 'Date2Date') {
+      if (this.selectionFromDate == null) {
+        this.toast.error('Vui lòng chọn ngày !');
+        this.valid = true;
+        return
+      }
+      if (this.selectionToDate == null) {
+        this.toast.error('Vui lòng chọn ngày !');
+        return
+      }
     }
     this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
@@ -294,7 +310,6 @@ export class MainComponent implements OnInit {
           this.listCriterion = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -364,7 +379,18 @@ export class MainComponent implements OnInit {
       this.selectionWard = null;
     }
   }
-
+  isDisabledTime() {
+    if (this.selectionDataId != null) {
+      return false
+    }
+    return true
+  }
+  isDisabledZone() {
+    if (this.selectionDataId != null) {
+      return false
+    }
+    return true
+  }
   isDisabledStatisticBtn() {
     if (this.selectionDataId == "") {
       return true
