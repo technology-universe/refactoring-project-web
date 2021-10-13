@@ -122,17 +122,26 @@ export class FormalityComponent implements OnInit {
 
     async getListFromLgspDVC() {
         await this.lgspService.loginDVC_MC().toPromise().then(res => {
-            let body = {
-                key: "MOTCUA",
-                secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
-                DonViID: "3"
+            let result = res as ApiReturnModel
+            if (result.code == 0) {
+                let body = {
+                    key: "MOTCUA",
+                    secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+                    DonViID: "3"
+                }
+                this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', result.data, body).subscribe(data => {
+                    var result = data["resultObject"]
+                    this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
+    
+                    this.notify()
+                    this.notifyModal.open();
+                    this.isLoading = false;   
+                })
             }
-            this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res.toString(), body).subscribe(data => {
-                var result = data["resultObject"]
-                this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
-
-                this.notify()
-            })
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
 
@@ -171,7 +180,7 @@ export class FormalityComponent implements OnInit {
                     if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
                         if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
-                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet)) {
+                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet.toString())) {
                             await this.service.update(data, sector.id).then(rs => {
                                 if (rs['code'] == 0) {
                                     updateMes = 0
@@ -261,7 +270,7 @@ export class FormalityComponent implements OnInit {
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
         this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
-            'Mã thủ tục': item.ThuTucID,
+            'Mã': item.ThuTucID,
             'Tên thủ tục': item.TenThuTuc,
             'ID lĩnh vực': item.LinhVucID,
             'Só ngày giải quyết': item.SoNgayGiaiQuyet,
@@ -286,8 +295,6 @@ export class FormalityComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        await this.notifyModal.open().toPromise();
     }
 
     detail(id: string) {

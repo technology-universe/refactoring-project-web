@@ -114,11 +114,20 @@ export class ReligionComponent implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspReligion[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspReligion[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
     //
@@ -266,7 +275,5 @@ export class ReligionComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 }

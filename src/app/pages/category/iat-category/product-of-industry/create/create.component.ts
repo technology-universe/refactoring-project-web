@@ -149,7 +149,8 @@ export class CreateComponent implements OnInit {
         data.show = this.showValue
         data.code = data.code.trim().replace(/ +/g, ' ');
         data.name = data.name.trim().replace(/ +/g, ' ');
-
+        data.unit = data.unit.trim().replace(/ +/g, ' ');
+        
         data.parentCode = this.parentCode == '' ? null : this.parentCode;
         data.parentId = this.parentId == '' ? null : this.parentId;
 
@@ -224,7 +225,7 @@ export class CreateComponent implements OnInit {
         this.loading = true;
         let listDepartment = []
         try {
-            this.service.getList('code', 'asc', '').subscribe(async rs => {
+            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     listDepartment = result.data;

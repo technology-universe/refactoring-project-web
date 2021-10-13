@@ -145,13 +145,21 @@ export class Level2Component implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspDistrict[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspDistrict[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
-
     }
 
     //
@@ -306,8 +314,6 @@ export class Level2Component implements OnInit {
         this.isLoading = true
         await this.getAllDistrict()
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 
 }

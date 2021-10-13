@@ -59,7 +59,6 @@ export class SectorComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -116,19 +115,28 @@ export class SectorComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC(){
+    async getListFromLgspDVC() {
         await this.lgspService.loginDVC_MC().toPromise().then(res => {
-            let body = {
-                key: "MOTCUA",
-                secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
-                DonViID: "3"
-            }
-            this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', res.toString(), body).subscribe(data => {
-                var result = data["resultObject"]
-                this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
+            let result = res as ApiReturnModel
+            if (result.code == 0) {
+                let body = {
+                    key: "MOTCUA",
+                    secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+                    DonViID: "3"
+                }
+                this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', result.data, body).subscribe(data => {
+                    let result = data["resultObject"]
+                    this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
 
-                this.notify()
-            })
+                    this.notify()
+                    this.notifyModal.open();
+                    this.isLoading = false;   
+                })
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
 
@@ -274,7 +282,5 @@ export class SectorComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 }

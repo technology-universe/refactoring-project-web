@@ -215,7 +215,7 @@ export class CreateComponent implements OnInit {
         this.loading = true;
         let listEco = []
         try {
-            this.service.get_list('code', 'asc', '').subscribe(async rs => {
+            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     listEco = result.data;

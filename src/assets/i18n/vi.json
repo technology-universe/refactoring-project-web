@@ -1092,7 +1092,7 @@
     "category-file-status-update-success": "Cập nhật tình trạng hồ sơ thành công",
     "category-file-status-update-failed": "Cập nhật tình trạng hồ sơ thất bại",
 
-    "category-department_category_title": "Phòng quan",
+    "category-department_category_title": "Phòng ban",
     "category-department-title": "Phòng ban",
     "category-department-name": "Tên phòng ban",
     "category-department-code": "Mã phòng ban",
@@ -1934,7 +1934,9 @@
 	"zoning-management-trade-rev-of-mrat-invalid": "Doanh thu bán lẻ hàng hóa và dịch vụ không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-trade-avg-grow-of-exp-invalid": "Tăng trưởng bình quân kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-trade-rev-of-exp-invalid": "Doanh thu kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
-    "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)"
-	    
+    "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+
+    "category-sync-error": "Đồng bộ thất bại. Vui lòng thử lại."
+
 }
 
