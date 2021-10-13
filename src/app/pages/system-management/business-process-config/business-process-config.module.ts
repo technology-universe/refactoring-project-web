@@ -9,11 +9,12 @@ import { StepComponent } from './step/step.component';
 import { RecipientComponent } from './recipient/recipient.component';
 import { CreateStepComponent } from './create-step/create-step.component';
 import { CreateRecipientComponent } from './create-recipient/create-recipient.component';
-
-
+import { SelectionHeaderComponent } from './selection-header/selection-header.component';
+import { SelectionModalComponent } from './selection-header/selection-modal/selection-modal.component';
+import { SelectboxApsComponent } from './selection-header/selection-modal/selectbox-aps/selectbox-aps.component';
 
 @NgModule({
-  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent, CreateRecipientComponent],
+  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent, CreateRecipientComponent, SelectionHeaderComponent, SelectionModalComponent, SelectboxApsComponent],
   imports: [
     CommonModule,
     BusinessProcessConfigRoutingModule,

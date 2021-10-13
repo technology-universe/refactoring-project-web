@@ -162,6 +162,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/criteria-config"
           },
           {
+            name: "Cấu hình lịch làm việc",
+            routerLink: "/system-management/schedule"
+          },
+          {
             name: "Nhật ký",
             routerLink: "/system-management/log/system"
           }

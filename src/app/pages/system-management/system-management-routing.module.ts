@@ -12,6 +12,7 @@ const routes: Routes = [
   { path: 'business-process-config', canLoad:[AuthGuard], loadChildren: () => import('./business-process-config/business-process-config.module').then(m => m.BusinessProcessConfigModule) },
   { path: 'sync-config', canLoad:[AuthGuard], loadChildren: () => import('./sync-config/sync-config.module').then(m => m.SyncConfigModule) },
   { path: 'criteria-config', canLoad:[AuthGuard], loadChildren: () => import('./criteria-config/criteria-config.module').then(m => m.CriteriaConfigModule) },
+  { path: 'schedule', canLoad:[AuthGuard], loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule) },
 ];
 
 @NgModule({
