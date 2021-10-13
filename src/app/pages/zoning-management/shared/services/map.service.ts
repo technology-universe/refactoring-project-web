@@ -25,6 +25,7 @@ import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { District } from '@core/map/constants/district.const';
 import Circle from "@arcgis/core/geometry/Circle";
+import Extent  from "@arcgis/core/geometry/Extent";
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 
 @Injectable({
@@ -41,10 +42,11 @@ export class MapService {
   _drawTool?: Draw;
   _drawGraphic?: Graphic;
   highlightLayer?: Graphic;
-  listHighlightLayer: Graphic [] = [];
+  listHighlightLayer: Graphic[] = [];
   _sketchViewModel?: SketchViewModel;
   _graphicLayerSketchView?: GraphicsLayer;
   _searchSpatialGraphic?: Graphic[] = [];
+  _searchByRadiusGraphic?: Graphic;
   _dragGraphic?: Graphic;
   _dragEvent: any;
   districtWard: DistrictWardModel;
@@ -104,6 +106,21 @@ export class MapService {
         components: ['attribution'],
       }
     });
+
+    // this.mapView.constraints = {
+    //   minZoom: 10,
+    //   maxZoom: 19
+    // };
+    ////11111
+    // let ext = new Extent({
+    //   xmin: 11803344.725071557,
+    //   ymin: 1191316.9441585736,
+    //   xmax: 11922586.48919648,
+    //   ymax: 1306583.9828126635,
+    //   spatialReference: new SpatialReference({ wkt: this.wkt })
+    // });
+    // this.mapView.extent = ext;
+    // console.log({extent: this.mapView.extent})
   }
 
   public addAllMapWidgets(): void {
@@ -142,7 +159,7 @@ export class MapService {
     })
   }
 
-  public locate(callback){
+  public locate(callback) {
     this._locate = new Locate({
       viewModel: { // autocasts as new LocateViewModel()
         view: this.mapView
@@ -392,14 +409,14 @@ export class MapService {
     return graphic.geometry;
   }
 
-  public drawPoint(callback){
+  public drawPoint(callback) {
     if (!this._drawTool) {
       this._drawTool = new Draw({
         view: this.mapView
       });
     }
 
-    let action = this._drawTool.create("point", {mode: "click"});
+    let action = this._drawTool.create("point", { mode: "click" });
 
     action.on('cursor-update', (evt) => {
       this.createPointGraphic(evt.coordinates);
@@ -407,11 +424,11 @@ export class MapService {
 
     action.on("draw-complete", function (evt) {
       let spatialRef = this.spatialReferenceVn2000BDG();
-      
+
       let lnglatArr = webMercatorUtils.xyToLngLat(evt.vertices[0][0], evt.vertices[0][1]);
 
       let geometry = this.createPointGraphic(evt.coordinates);
-      
+
       this.transformProjectionPoint(lnglatArr, SpatialReference.WGS84, spatialRef, (coord) => {
         callback(coord, geometry)
       })
@@ -767,7 +784,7 @@ export class MapService {
     if (this.highlightLayer) {
       this._sketchViewModel.layer.remove(this.highlightLayer);
     }
-    
+
   }
 
   //#endregion
@@ -992,7 +1009,7 @@ export class MapService {
       ids: ids,
       objClass: layerData
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL);
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING);
     return this.http.post(url, data, { headers: headers });
   }
 
@@ -1010,5 +1027,34 @@ export class MapService {
     return this.http.post(url, data, { headers: headers, responseType: 'blob' });
   }
   //#endregion
+
+  public drawCircleByCenterAndRadius(geometry, radius: number, callback) {
+    if (this._searchByRadiusGraphic) this.clearSearchByRadiusGraphic();
+
+    const simpleMarkerSymbol = MapDefaultConfig.drawGraphic.polygon;
+
+    const circleGeometry = new Circle({
+      center: geometry,
+      geodesic: true,
+      numberOfPoints: 100,
+      radius: radius,
+      radiusUnit: "meters"
+    });
+
+    this._searchByRadiusGraphic = new Graphic({
+      geometry: circleGeometry,
+      symbol: simpleMarkerSymbol
+    })
+
+    this.mapView.graphics.add(this._searchByRadiusGraphic);
+
+    callback(circleGeometry);
+  }
+
+  public clearSearchByRadiusGraphic() {
+    this.mapView.graphics.remove(this._searchByRadiusGraphic);
+  }
+
+
 
 }
