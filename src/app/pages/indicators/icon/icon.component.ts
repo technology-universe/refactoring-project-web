@@ -5,10 +5,15 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { Location } from '@angular/common';
+import { environment } from '@env/environment';
 
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { IconModel } from '../shared/models/icon.model';
 import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
+import { ReportModel } from '../shared/models/report.model';
+import { ReportService } from '../shared/services/report.service';
+import { data } from 'jquery';
 
 @Component({
   selector: 'app-icon',
@@ -16,8 +21,14 @@ import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.
   styleUrls: ['./icon.component.scss']
 })
 export class IconComponent implements OnInit {
-  icons: IconModel[] = [];
+  apiUrl = environment.SYSTEM_API_URL.slice(0, -1);
 
+  icons: IconModel[] = [];
+  reports: ReportModel[] = [];
+
+  selectReportId: string;
+
+  @ViewChild(FileUploadComponent) uploadFileModal;
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteIconModal;
   title: string;
@@ -29,7 +40,8 @@ export class IconComponent implements OnInit {
 
   @ViewChild(IconCreateModalComponent) private iconCreateModalComponent: IconCreateModalComponent
 
-  constructor(private iconService: IconService
+  constructor(private iconService: IconService,
+    private reportService: ReportService
 
     , private location: Location
     , private router: Router
@@ -54,6 +66,7 @@ export class IconComponent implements OnInit {
 
   loadData() {
     this.loadIcon();
+    this.loadReport();
   }
 
   loadIcon() {
@@ -62,6 +75,23 @@ export class IconComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.icons = result.data;
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadReport() {
+    try {
+      this.reportService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.reports = result.data;
         } else {
           this.toast.error(result.message);
         }
@@ -123,4 +153,48 @@ export class IconComponent implements OnInit {
     this.deleteIconModal.close();
   }
 
+
+  editReport(id: string) {
+    this.selectReportId = id;
+    this.uploadFileModal.open();
+  }
+
+  submitUploadFile($event) {
+    if ($event) {
+      let a = document.createElement('a');
+      a.href = $event;
+      let uploadPath = a.href.replace(a.origin, "");
+
+      let selReport: ReportModel = this.reports.find(x => x.id == this.selectReportId);
+
+      const reqObjectData = {
+        "description": selReport.name,
+        "path": uploadPath,
+        "show": "1",
+      }
+
+      this.iconService.create(reqObjectData).subscribe(async rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("create-success"));
+
+          // Update Icon cho report
+          selReport.iconId = result.data.id
+          const result2 = <ApiReturnModel>await this.reportService.update(selReport).toPromise();
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("create-success"));
+          }
+
+          this.loadData();
+
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    }
+
+    this.uploadFileModal.close();
+  }
 }

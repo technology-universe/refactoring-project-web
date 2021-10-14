@@ -85,13 +85,11 @@ export class CreateComponent implements OnInit {
         this.treeService.expandAll = true;
     }
 
-    ngOnInit() {
-        this.reports = this.reportService.getList();
-
+    ngOnInit() {        
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
-            report: new FormControl(this.reports[0].id, [Validators.required]),
+            report: new FormControl('', [Validators.required]),
             year: new FormControl('', [Validators.required]),
             origin: new FormControl(''),
             forecast: new FormControl(''),
@@ -104,25 +102,6 @@ export class CreateComponent implements OnInit {
         this.loadNodes();
     }
 
-    async initData() {
-        await this.loadYear();
-        await this.loadOrigin();
-        await this.loadUnit();
-
-        if (!this.isCreatePage && this.planId) {
-            this.loadData();
-        } else {        
-            const currentYearString: String = (new Date()).getFullYear().toString();
-            let currentYear : YearModel = this.years.find(x => x.year == currentYearString)
-            
-            this.actionFormGroup.patchValue({
-                name: this.reports[0].name,
-                year: (currentYear ? currentYear.year : ''),
-                origin: (this.origins ? this.origins[this.origins.length - 1].origin : '')
-            })
-        }
-    }
-
     ngAfterViewInit() {
         this.targetCreateModal.passEntry.subscribe(() => {
             this.closeTargetModal();
@@ -133,6 +112,26 @@ export class CreateComponent implements OnInit {
         })
 
         this.scrollHeight = (window.innerHeight - 515).toString() + "px";
+    }
+
+    async initData() {
+        await this.loadReport();
+        await this.loadYear();
+        await this.loadOrigin();
+        await this.loadUnit();
+
+        if (!this.isCreatePage && this.planId) {
+            this.loadData();
+        } else {
+            const currentYearString: String = (new Date()).getFullYear().toString();
+            let currentYear : YearModel = this.years.find(x => x.year == currentYearString)
+            
+            this.actionFormGroup.patchValue({
+                name: this.reports[0].name,
+                year: (currentYear ? currentYear.year : ''),
+                origin: (this.origins ? this.origins[this.origins.length - 1].origin : '')
+            })
+        }
     }
 
     onReportChange(reportId: string) {
@@ -186,6 +185,22 @@ export class CreateComponent implements OnInit {
 
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
+    }
+
+    async loadReport() {
+        try {
+            const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+            if (result.code == 0) {
+                this.reports = result.data;
+                this.actionFormGroup.patchValue({
+                    "report": this.reports[0].type
+                });
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     async loadYear() {
@@ -404,6 +419,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.resetForm();
+        this.targetCreateModal.resetView();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
     }
@@ -418,6 +434,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.planId = this.planId;
         this.targetCreateModal.report = this.planDetail.report;
 
+        this.targetCreateModal.resetView();
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();

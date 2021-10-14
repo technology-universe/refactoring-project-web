@@ -8,6 +8,10 @@ export class TargetModelListTarget {
     show: string
     parentId: string
     planId: string
+    sourceId: string
+    iconId: string
+    iconPath: string
+    iconDescription: string
     
     valueUnitId: string
     valueUnitName: string

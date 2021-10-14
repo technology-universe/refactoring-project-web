@@ -17,9 +17,9 @@
                     <div class="dropdownTree_container">
                         <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="parentText"
                             autocomplete="off" (click)="hideTree = !hideTree" readonly>
-                        <div class="dropdownTree_delete" *ngIf="parentText.value" (click)="deleteNodeSelect()"><span class="pi pi-times text-primary"></span></div>
-                        <div class="dropdownTree_down" *ngIf="!parentText.value" (click)="hideTree = !hideTree"><span class="pi pi-chevron-down text-primary"></span></div>
-                        <div class="dropdownTree_up" *ngIf="!hideTree" (click)="hideTree = !hideTree"><span class="pi pi-chevron-up text-primary"></span></div>
+                        <div class="dropdownTree_delete" *ngIf="parentText.value" (click)="deleteNodeSelect()"><span class="pi pi-times"></span></div>
+                        <div class="dropdownTree_down" *ngIf="!parentText.value" (click)="hideTree = !hideTree"><span class="pi pi-chevron-down"></span></div>
+                        <div class="dropdownTree_up" *ngIf="!hideTree" (click)="hideTree = !hideTree"><span class="pi pi-chevron-up"></span></div>
                         <div class="dropdownTree_content" [hidden]="hideTree">
 
                             <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes" [(selection)]="selectedNode" [lazy]="true" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" selectionMode="single"
@@ -62,13 +62,29 @@
                     <input type="text" class="form-control form-control-lg" id="description" formControlName="description">
                 </div>
             </div>
-
+            
             <div class="row">
                 <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-icon' | translate}}</label>
-                <div class="col-lg-8 col-md-7">
-                    <select class="custom-select" formControlName="iconId">
-                        <option *ngFor="let icon of icons" style="background-image:url('{{icon.path}}');" [value]="icon.id">{{icon.description}}</option>
-                    </select>
+                <div class="col-lg-6 col-md-6">
+
+                    <div class="dropdownTree_container dropdownTree_icon">
+                        <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="iconImage"
+                            autocomplete="off" (click)="hideIcon = !hideIcon" readonly>
+                        <div class="dropdownTree_delete" *ngIf="parentText.value" (click)="deleteIconSelect()"><span class="pi pi-times"></span></div>
+                        <div class="dropdownTree_down" *ngIf="!parentText.value" (click)="hideIcon = !hideIcon"><span class="pi pi-chevron-down"></span></div>
+                        <div class="dropdownTree_up" *ngIf="!hideIcon" (click)="hideIcon = !hideIcon"><span class="pi pi-chevron-up"></span></div>
+                        <div class="dropdownTree_content" [hidden]="hideIcon">
+
+                            <div *ngFor="let icon of icons" class="dropdownTree_item" (click)="onIconSelect(icon.id)" >
+                                <div class="dropdownTree_img"><img src="{{apiUrl + icon.path}}"></div> {{icon.description}}
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-2 col-md-1" style="text-align: right;">
+                    <button type="button" class="btn btn-success mr-2 p-2" (click)="openUploadFileModal()"><i class="mdi mdi-upload"></i></button>
                 </div>
             </div>
 
@@ -161,3 +177,5 @@
     </div>
   </div>
 </ng-template>
+
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

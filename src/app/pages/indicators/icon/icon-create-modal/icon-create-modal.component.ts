@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
@@ -16,7 +17,8 @@ import { IconService } from '../../shared/services/icon.service';
 })
 export class IconCreateModalComponent implements OnInit {
 
-  @ViewChild('modalIcon') private modalContent: TemplateRef<IconCreateModalComponent>
+  @ViewChild('modalIcon') private modalContent: TemplateRef<IconCreateModalComponent>;
+  @ViewChild(FileUploadComponent) uploadFileModal;
   private modalRef: NgbModalRef
   @Output() passEntry: EventEmitter<any> = new EventEmitter();
 
@@ -28,7 +30,7 @@ export class IconCreateModalComponent implements OnInit {
 
   isShow: boolean;
   showValue: string;
-  
+
   constructor(private modalService: NgbModal
     , private iconService: IconService
 
@@ -38,11 +40,11 @@ export class IconCreateModalComponent implements OnInit {
   ngOnInit(): void {
     this.showValue = '1';
     this.isShow = true;
-    
+
     this.resetForm();
   }
 
-  resetForm(){
+  resetForm() {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       description: new FormControl(''),
@@ -69,7 +71,7 @@ export class IconCreateModalComponent implements OnInit {
   get icon() {
     return this.actionFormGroup.get('icon');
   }
-  
+
   get actionFormGroupComtrol() {
     return this.actionFormGroup.controls;
   }
@@ -89,12 +91,12 @@ export class IconCreateModalComponent implements OnInit {
 
         this.showValue = this.iconDetail.show
         if (this.showValue == '0') {
-            this.isShow = false;
+          this.isShow = false;
         }
         else {
-            this.isShow = true
+          this.isShow = true
         }
-        
+
       } else {
         this.toast.error(result.message);
       }
@@ -106,10 +108,10 @@ export class IconCreateModalComponent implements OnInit {
   toggleShow() {
     this.isShow = !this.isShow;
     if (this.isShow == true) {
-        this.showValue = '1';
+      this.showValue = '1';
     }
     else {
-        this.showValue = '0';
+      this.showValue = '0';
     }
   }
 
@@ -117,7 +119,7 @@ export class IconCreateModalComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as IconModel;
     data.show = this.showValue;
-    
+
     if (data.id.toString() === '') {
       // Tạo mới
       try {
@@ -162,5 +164,20 @@ export class IconCreateModalComponent implements OnInit {
       }
     }
   }
+
+  openUploadFileModal() {
+    this.uploadFileModal.open();
+  }
   
+  submitUploadFile($event) {
+    if($event) {
+      let a = document.createElement('a');
+      a.href = $event;
+      let uploadPath = a.href.replace(a.origin, ""); 
+
+      this.actionFormGroup.controls.path.setValue(uploadPath);
+    }
+
+    this.uploadFileModal.close();
+  }
 }

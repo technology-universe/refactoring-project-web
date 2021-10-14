@@ -428,6 +428,9 @@ export const Constant = {
     POSITION_DELETE: "Position/{id}",
 
     //INDICATOR
+    INDICATOR_REPORT_LIST: 'IndicatorReport',
+    INDICATOR_REPORT_UPDATE: 'IndicatorReport/{id}',
+
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
