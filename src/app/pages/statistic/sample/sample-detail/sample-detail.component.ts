@@ -23,7 +23,7 @@ export class SampleDetailComponent implements OnInit {
   // dataExample = dataExample3;
 
   boolen = false;
-  objectData = [];
+  objectData = ["name","decription"];
   page: number = 1;
   pageSize: number = 7;
   collectionSize: number;
@@ -65,7 +65,7 @@ export class SampleDetailComponent implements OnInit {
         if (res.code == 0) {
           this.allDataTable = res.data;
           this.dataTableFilter = res.data;
-          this.collectionSize = this.allDataTable.length;
+          // this.collectionSize = this.allDataTable.length;
           this.changePage();
           console.log(this.allDataTable);
         }
@@ -112,6 +112,7 @@ export class SampleDetailComponent implements OnInit {
     this.ViewSampleModal.open(id,name);
   }
   changePage() {
+    this.collectionSize = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
@@ -125,10 +126,20 @@ export class SampleDetailComponent implements OnInit {
     }
     else {
       this.filterData = this.allDataTable.filter(x => {
-        let nameLower = x.name.toLowerCase();
-        if (nameLower.includes(sear)) {
-          return x
+        let row = x;
+        for (let key of this.objectData) {
+          let cell = row[key];
+          if (cell != null) {
+            let cell = row[key].toString().toLowerCase()
+            if (cell.includes(sear)) {
+              return row
+            }
+          }
         }
+        // let nameLower = x.name.toLowerCase();
+        // if (nameLower.includes(sear)) {
+        //   return x
+        // }
       });
       this.dataTableFilter = this.filterData;
     }

@@ -52,6 +52,8 @@ export class MainComponent implements OnInit {
   selectionYear: number = null;
   selectionDistrict: string = null;
   selectionWard: string = null;
+  selectionWards: string = null;
+
   serkey: string = "";
   timeSatistic: any;
   areaSatistic: any;
@@ -91,6 +93,8 @@ export class MainComponent implements OnInit {
     this.loadListLayer();
     this.loadListDistrict();
     this.statistictService.shreData('change');
+    this.statistictService.shreStatistic('');
+
   }
   ngDoCheck() {
     if (this.selectionFromDate != null) {
@@ -189,7 +193,7 @@ export class MainComponent implements OnInit {
       fromDate: this.selectionFromDate,
       toDate: this.selectionToDate,
       districtCode: this.selectionDistrict,
-      wardCode: this.selectionWard,
+      wardCode: this.selectionWards,
       criteriaCode: this.selectionCriterionId
     }
     if (this.statisticByTimeId == 'Date2Date') {
@@ -203,18 +207,25 @@ export class MainComponent implements OnInit {
         return
       }
     }
-    this.statistictService.shreStatistic(this.data);
     this.callApi(this.data);
-  }
 
+    // this.test(this.data);
+    // console.log(this.data)
+  }
+  // test(data) {
+  //   var a = this.statistictService.checkDataCallApiRecord(data);
+  //   this.statistictService.getDataTable(this.data.objClassCode,"code","asc","", a).subscribe(res=>{console.log(res)})
+  // }
   callApi(data) {
     try {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          console.log(result);
           this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;
+          this.statistictService.shreStatistic(this.data);
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -263,8 +274,9 @@ export class MainComponent implements OnInit {
   // }
   checkArea() {
     if (this.selectionWard == null && this.selectionDistrict != 'all' && this.selectionDistrict != null) {
-      this.selectionWard = 'all';
+      this.selectionWards = 'all';
     }
+    else this.selectionWards = this.selectionWard;
     // if (this.selectionWard == null && this.selectionDistrict == null) {
     //   this.areaSatistic = null;
     // }
@@ -375,7 +387,8 @@ export class MainComponent implements OnInit {
 
   onChangeWard(event) {
     this.selectionWard = event.target.value;
-    if (this.selectionWard == '') {
+    console.log(this.selectionWard)
+    if (this.selectionWard == 'null') {
       this.selectionWard = null;
     }
   }
@@ -440,6 +453,7 @@ export class MainComponent implements OnInit {
     this._selectbox.refresh();
     this.selectionDataId = null;
     this.statistictService.shreData('change');
+    this.statistictService.shreStatistic('');
   }
 
 }

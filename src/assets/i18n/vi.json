@@ -478,7 +478,7 @@
     "statistic-decription" : "Mô tả",
 
     "statistic-name-sample":"Tên mẫu báo cáo",
-
+    "statistic-data-statusName": "Trạng thái",
     "statistic-range_by_time": "Theo thời gian",
     "statistic-range_by_time-selectbox_title": "--- Chọn mốc thời gian ---",
     "statistic-range_by_time-d2d": "Từ ngày đến ngày",
@@ -552,7 +552,7 @@
     "statistic-data-note":"Ghi chú",
     "statistic-data-createdAt":"Thời điểm tạo",
     "statistic-data-updatedAt":"Thời điểm cập nhật",
-    "statistic-data-status":"Trạng thái",
+
     "statistic-data-statusUpdAt":"Thời điểm trạng thái",
     "statistic-data-economicSectors":"Đăng ký kinh doanh",
     "statistic-data-legalRep":"Người đại diện pháp luật",

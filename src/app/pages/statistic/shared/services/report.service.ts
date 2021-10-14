@@ -181,7 +181,33 @@ export class ReportService {
         let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
         return a
     }
-
+    getDataTable(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
+            .replace('{layer}', layer)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        console.log(url)
+        return this.http.get<any>(url, { headers: headers })
+    }
+    getDataExcel(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
+            .replace('{layer}', layer)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        console.log(url)
+        // const url = this.mainApiUrl.concat(Constant.GET_EXCELL_BY_LAYER);
+        return this.http.get(url, { headers: headers, responseType: 'blob' });
+    }
     // getSampleByID(id) {
     //     const headers = new HttpHeaders({
     //         'Content-Type': 'application/json',
@@ -286,6 +312,30 @@ export class ReportService {
             fs.saveAs(blob, 'sheet.xlsx');
         })
     }
-
+    checkDataCallApiRecord(data) {
+        var url="";
+        if (data.wardCode != null && data.wardCode != 'all') {
+            url = `wardCode=${data.wardCode}`;
+        }
+        if (data.districtCode != null && data.districtCode != 'all') {
+            url = url+`&districtCode=${data.districtCode}`;
+        }
+        if (data.year != null) {
+            url = url+`&year=${data.year}`;
+        }
+        if (data.month != null) {
+            url = url+`&month=${data.month}`;
+        }
+        if (data.quarter != null) {
+            url = url+`&quarter=${data.quarter}`;
+        }
+        if (data.fromDate != null) {
+            url = url+`&fromDate=${data.fromDate}`;
+        }
+        if (data.toDate != null) {
+            url = url+`&toDate=${data.toDate}`;
+        }
+        return url
+    }
 
 }
