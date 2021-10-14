@@ -43,7 +43,7 @@
                                 <select class="custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
                                     <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
                                 </select>
-                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()"> Tạo dữ liệu </button>
+                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu </button>
                             </div>
                         </div>
                     </div>
@@ -226,3 +226,5 @@
         </div>
     </div>
 </div>
+
+<confirm-modal #confirmCreateDataModal (onClick)="submitCreateData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
