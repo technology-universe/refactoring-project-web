@@ -1,9 +1,12 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <h3 class="page-title text-uppercase">
+        <!-- <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-calendar-remove mdi-18px"></i></span> 
             {{'schedule-day_off_title' | translate}}
-        </h3>
+        </h3> -->
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><i class="mdi mdi-keyboard-backspace"></i></button>
+       </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
@@ -15,7 +18,10 @@
     <div class="card full-height">
         <div class="card-body">
             <div class="row">
-                <div class="col-12">
+                <div class="col-md-6 col-12 title">
+                    <span>{{"schedule-day_off_list" | translate}}</span>
+                </div>
+                <div class="col-md-6 col-12">
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
                         <form class="app-search mr-2">
@@ -39,9 +45,9 @@
                                     <th class="row-w-150 text-center">{{'global_action' | translate}}</th>
                                 </tr>
                             </thead>
-                            <tbody *ngIf="listDayOffSchedule.length > 0">
-                                <tr *ngFor="let dayOff of listDayOffSchedule; let i = index">
-                                    <td class="text-center">{{i+1}}</td>
+                            <tbody *ngIf="showingDayOffSchedule.length > 0">
+                                <tr *ngFor="let dayOff of showingDayOffSchedule; let i = index">
+                                    <td class="text-center">{{formatIndex(i)}}</td>
                                     <td>
                                         <p class="font-weight-bold mb-0">{{dayOff.name}}</p>
                                     </td>
@@ -66,11 +72,20 @@
                                 </tr>
                             </tbody> 
                         </table>
-                        <div class="mt-2" *ngIf="listDayOffSchedule.length == 0">
+                        <div class="mt-2" *ngIf="showingDayOffSchedule.length == 0">
                             <i class="not-found-content">{{'schedule-day_off_not_found' | translate}}</i>
                         </div>  
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div *ngIf="listDayOffSchedule.length">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="listDayOffSchedule.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination>
             </div>
         </div>
     </div>
