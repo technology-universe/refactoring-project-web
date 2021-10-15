@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
 import { CareerService } from '@app/pages/category/shared/services/career.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-main',
@@ -28,7 +29,7 @@ export class MainComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
-    constructor(private router: Router, private service: CareerService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: CareerService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -50,7 +51,7 @@ export class MainComponent implements OnInit {
                 this.listCareer = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -97,7 +98,7 @@ export class MainComponent implements OnInit {
 
                     this.loadData(this.sortOrder, this.sortBy, this.searchKey)
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

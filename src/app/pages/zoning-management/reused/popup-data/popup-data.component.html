@@ -181,6 +181,6 @@
             translate}}</button>
     </div>
 </div>
-<zoning-popup-extend [position]="position"></zoning-popup-extend>
+<zoning-popup-extend [position]="position" (onAction)=actionPopupExtend($event)></zoning-popup-extend>
 <confirm-modal (onClick)="deleteFeature($event)" [title]="title" [content]="subTitle" [type]="modalType">
 </confirm-modal>

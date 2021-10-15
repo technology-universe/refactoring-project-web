@@ -6,15 +6,18 @@ import { SampleRoutingModule } from './sample-routing.module';
 import { MainComponent } from './main/main.component';
 import { SampleDetailComponent } from './sample-detail/sample-detail.component';
 import { SampleSaveModalComponent } from './sample-save-modal/sample-save-modal.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { ViewSampleComponent } from './view-sample/view-sample.component';
 
 
 @NgModule({
-  declarations: [MainComponent, SampleDetailComponent, SampleSaveModalComponent],
+  declarations: [MainComponent, SampleDetailComponent, SampleSaveModalComponent, ViewSampleComponent],
   imports: [
     CommonModule,
     SampleRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    NgxDocViewerModule
   ]
 })
 export class SampleModule { }

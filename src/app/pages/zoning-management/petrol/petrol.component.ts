@@ -172,6 +172,7 @@ export class PetrolComponent implements OnInit {
                 this._petrolCreate.isHidden = this.petrolId;
             }
             this.passStageCode = this.stage
+            this.petrolService.petrolId = id
             this._petrolCreate.passStageCode = this.passStageCode
             this._petrolCreate.open();
             this.isShowCreate = !this.isShowCreate;
@@ -209,6 +210,7 @@ export class PetrolComponent implements OnInit {
     openDetailComponent(id: string) {
         if (!this.isShowDetail) {
             this._detailComponent.petrolId = id
+            this.petrolService.petrolId = id
             this._detailComponent.open() 
             this.isShowDetail = !this.isShowDetail;
         }

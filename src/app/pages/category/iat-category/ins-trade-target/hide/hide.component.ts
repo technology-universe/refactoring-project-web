@@ -10,6 +10,7 @@ import { InsTradeTargetModel } from '@app/pages/category/shared/models/ins-trade
 import { InsTradeTargetService } from '@app/pages/category/shared/services/ins-trade-target.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
     selector: 'app-hide',
     templateUrl: './hide.component.html',
@@ -31,7 +32,7 @@ export class HideComponent implements OnInit {
     objClass: string = 'InsTradeTargets'
     listHide = []
 
-    constructor(public insTradeTargetService: InsTradeTargetService, public toast: ToastrService,
+    constructor(public authService: AuthService, public insTradeTargetService: InsTradeTargetService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
         private treeService: TreeService,
         private hideCateSvc: HideCategoryService) { }
@@ -83,7 +84,7 @@ export class HideComponent implements OnInit {
                     this.loadCheckbox()
                     this.treeService.nodeArray = []
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -111,7 +112,7 @@ export class HideComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -147,13 +148,13 @@ export class HideComponent implements OnInit {
                         this.toast.success(this.translate.instant("hide-success"));
                     }
                     else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                     this.routerService.navigate(['category/industry-and-trade/6'], { queryParams: {} });
                 })
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

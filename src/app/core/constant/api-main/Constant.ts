@@ -60,6 +60,7 @@ export const Constant = {
     EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
     EC_GET_HIDE: 'EconomicSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EC_GET_SHOW: 'EconomicSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EC_GET_CHILDREN: 'EconomicSector/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -75,8 +76,7 @@ export const Constant = {
     AS_UPDATE: 'AdmstrProcedSector/{id}',
     
     //LEGALDOCTYPE CATEGORY
-    LEGALDOCTYPE_LIST: 'LegalDocType',
-    LEGALDOCTYPE_SEARCH: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    LEGALDOCTYPE_LIST: "LegalDocType?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOCTYPE_DETAIL: 'LegalDocType/{id}',
 
     //ADMSTRDOCTYPE CATEGORY
@@ -85,8 +85,7 @@ export const Constant = {
     ADMSTRDOCTYPE_DETAIL: 'AdmstrDocType/{id}',
 
     //STATEAGENCY CATEGORY
-    STATEAGENCY_LIST: 'StateAgency',
-    STATEAGENCY_SEARCH: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    STATEAGENCY_LIST: "StateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     STATEAGENCY_DETAIL: 'StateAgency/{id}',
     STATEAGENCY_GET_BY_PARENTCODE: "StateAgency/of/{id}",
 
@@ -101,6 +100,7 @@ export const Constant = {
     PRODUCTSECTOR_GET_BY_PARENTCODE: "ProductSector/of/{id}",
     PRODUCTSECTOR_GET_HIDE: 'ProductSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTSECTOR_GET_SHOW: 'ProductSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTSECTOR_GET_CHILDREN: 'ProductSector/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // ADMSTRPROCEDLEVEL
@@ -117,6 +117,7 @@ export const Constant = {
     EXIMGOOD_GET_BY_PARENTCODE: "ExImGood/of/{id}",
     EXIMGOOD_GET_HIDE: 'ExImGood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMGOOD_GET_SHOW: 'ExImGood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMGOOD_GET_CHILDREN: 'ExImGood/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // BUSINESS ADMS UNIT TYPE
@@ -149,6 +150,7 @@ export const Constant = {
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
     INSTRADETARGET_GET_HIDE: 'InsTradeTarget/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     INSTRADETARGET_GET_SHOW: 'InsTradeTarget/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    INSTRADETARGET_GET_CHILDREN: 'InsTradeTarget/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCT OF INDUSTRY
     PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -160,6 +162,7 @@ export const Constant = {
     PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
     PRODUCTOFINDUSTRY_GET_HIDE: 'ProductOfIndustry/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTOFINDUSTRY_GET_SHOW: 'ProductOfIndustry/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTOFINDUSTRY_GET_CHILDREN: 'ProductOfIndustry/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // EXIMSERVICE
     EXIMSERVICE_LIST: 'ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -171,6 +174,7 @@ export const Constant = {
     EXIMSERVICE_GET_BY_PARENTCODE: "ExImService/of/{id}",
     EXIMSERVICE_GET_HIDE: 'ExImService/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMSERVICE_GET_SHOW: 'ExImService/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMSERVICE_GET_CHILDREN: 'ExImService/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRICESTABILIZEDGOOD
     PRICESTABILIZEDGOOD_LIST: 'PriceStabilizedGood',
@@ -411,14 +415,14 @@ export const Constant = {
     ITP_DIARY_TARGET_PLANNING_DELETE: "ITPDiaryTargetPlanning/{id}",
 
     //DEPARTMENT CATEGORY
-    DEPARTMENT_LIST: 'Department',
+    DEPARTMENT_LIST: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     DEPARTMENT_DETAIL: 'Department/{id}',
     DEPARTMENT_GET_BY_PARENTID: "Department/of/{id}",
-    DEPARTMENT_SEARCH: "Department?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     DEPARTMENT_CREATE: 'Department',
     DEPARTMENT_UPDATE: 'Department/{id}',
     DEPARTMENT_DELETE: "Department/{id}",
-
+    DEPARTMENT_GET_HIDE: "Department/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    DEPARTMENT_GET_SHOW: "Department/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     //POSITION CATEGORY
     POSITION_LIST: "Position?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     POSITION_DETAIL: 'Position/{id}',
@@ -426,6 +430,8 @@ export const Constant = {
     POSITION_CREATE: 'Position',
     POSITION_UPDATE: 'Position/{id}',
     POSITION_DELETE: "Position/{id}",
+    POSITION_GET_HIDE: "Position/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    POSITION_GET_SHOW: "Position/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     //INDICATOR
     INDICATOR_REPORT_LIST: 'IndicatorReport',
@@ -579,5 +585,27 @@ export const Constant = {
     ITP_PETROL_DET_CREATE: "ITPPetrolDetail",
     ITP_PETROL_DET_UPDATE: "ITPPetrolDetail/{id}",
     ITP_PETROL_DET_DELETE: "ITPPetrolDetail/{id}",
+
+    // ITP Layer Form
+    ITP_LAYER_FORM_LIST: "{layer_code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_LAYER_FORM_DETAIL: '{layer_code}/{id}',
+    ITP_LAYER_FORM_CREATE: "{layer_code}",
+    ITP_LAYER_FORM_UPDATE: "{layer_code}/{id}",
+    ITP_LAYER_FORM_DELETE: "{layer_code}/{id}",
+
+    // ITP Electricity Energy
+    ITP_ELECTRICITY_ENERGY_LIST: "ITPElectricityEnergy?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DETAIL: 'ITPElectricityEnergy/{id}',
+    ITP_ELECTRICITY_ENERGY_CREATE: "ITPElectricityEnergy",
+    ITP_ELECTRICITY_ENERGY_UPDATE: "ITPElectricityEnergy/{id}",
+    ITP_ELECTRICITY_ENERGY_DELETE: "ITPElectricityEnergy/{id}",
+
+    // ITP Electricity Energy Detail
+    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPMarketDetail/{id}',
+    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPMarketDetail",
+    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPMarketDetail/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPMarketDetail/{id}",
     
 }

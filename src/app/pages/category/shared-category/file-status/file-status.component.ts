@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { formatDate } from '@angular/common';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 @Component({
@@ -44,7 +45,7 @@ export class FileStatusComponent implements OnInit {
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private service: FileStatusService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: FileStatusService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -69,7 +70,7 @@ export class FileStatusComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -90,11 +91,20 @@ export class FileStatusComponent implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucTrangThaiHoSo').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspFileStatus[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTrangThaiHoSo').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspFileStatus[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
     // 
@@ -218,7 +228,11 @@ export class FileStatusComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã trạng thái': item.TRANGTHAIHOSO,
+            'Tên trạng thái': item.TENTRANGTHAI,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -238,7 +252,5 @@ export class FileStatusComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 }

@@ -10,6 +10,9 @@ import { TreeNode } from 'primeng/api';
 
 import { ProductOfIndustryService } from '../../../shared/services/product-of-industry.service';
 import { ProductOfIndustryModel } from '../../../shared/models/product-of-industry.model';
+import { TreeService } from '@app/core/services/tree/tree.service';
+import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-create',
@@ -31,12 +34,12 @@ export class CreateComponent implements OnInit {
     selectedNode: TreeNode;
     isShow: boolean;
     showValue: string;
-    parentId: string
-    parentCode: string
-    constructor(public service: ProductOfIndustryService, public toast: ToastrService
+    parentId: string = ''
+    parentCode: string = ''
+    constructor(public authService: AuthService, public service: ProductOfIndustryService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService) {
+        , public translate: TranslateService, private treeService: TreeService) {
         this.activatedRoute.params.subscribe(params => {
             this.productOfIndustryId = params.id;
         })
@@ -67,7 +70,7 @@ export class CreateComponent implements OnInit {
             this.isShow = true;
         }
 
-        this.loadNodes();
+        this.loadTreeTable();
     }
 
     get id() {
@@ -114,6 +117,9 @@ export class CreateComponent implements OnInit {
                         "unit": this.detail.unit == null ? "" : this.detail.unit,
                         "parentText": this.detail.parent == null ? "" : (this.detail.parent.code + ": " + this.detail.parent.name),
                     });
+                    this.parentId = this.detail.parent == null ? '' : this.detail.parentId
+                    this.parentCode = this.detail.parent == null ? '' : this.detail.parentCode
+
                     this.showValue = this.detail.show
                     if (this.showValue == '0') {
                         this.isShow = false;
@@ -123,7 +129,7 @@ export class CreateComponent implements OnInit {
                     }
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -141,9 +147,12 @@ export class CreateComponent implements OnInit {
         const form = this.actionFormGroup.value;
         let data = form as ProductOfIndustryModel;
         data.show = this.showValue
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
+        data.unit = data.unit.trim().replace(/ +/g, ' ');
 
-        data.parentCode = data.parentCode == '' ? null : this.parentCode;
-        data.parentId = data.parentId == '' ? null : this.parentId;
+        data.parentCode = this.parentCode == '' ? null : this.parentCode;
+        data.parentId = this.parentId == '' ? null : this.parentId;
 
         if (data.id.toString() === '') {
             // Tạo mới
@@ -164,7 +173,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/20'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -182,7 +191,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/20'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -194,37 +203,82 @@ export class CreateComponent implements OnInit {
     }
 
 
-    // DropDown Tree
+    // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
-            leaf: false,
+            leaf: jsonNode.childCount,
             data: {
                 id: jsonNode.id,
                 code: jsonNode.code,
                 name: jsonNode.name,
-                unit: jsonNode.unit
-            }
+                parentCode: jsonNode.parentCode,
+                parentId: jsonNode.parentId,
+                show: jsonNode.show,
+                syncDate: jsonNode.syncDate,
+            },
+            children: []
         }
         return newNode;
     }
 
-    loadNodes() {
+    // tạo TreeTable (PrimeNG)
+    loadTreeTable() {
         this.loading = true;
-
+        let listProductInd = []
         try {
-            this.service.getByParentId("0").subscribe(rs => {
+            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let treeNodes: TreeNode[] = [];
-                    let productOfIndustrys: ProductOfIndustryModel[] = result.data;
+                    listProductInd = result.data;
+                    listProductInd = listProductInd.filter(s => s.id != this.productOfIndustryId)
 
-                    for (let productOfIndustry of productOfIndustrys) {
-                        treeNodes.push(this.json2TreeNode(productOfIndustry));
+                    if (this.productOfIndustryId) {
+                        this.service.getChildren(this.productOfIndustryId, 'code', 'asc', '').subscribe(rs => {
+                            let result = rs as ApiReturnModel;
+                            if (result.code == 0) {
+                                let listChildren = result.data
+
+                                listChildren.forEach(child => {
+                                    listProductInd = listProductInd.filter(s => s.code != child.code)
+                                })
+
+                                this.treeService.nodeArray = []
+                                this.treeService.treeNodes = []
+                                for (let i = 0; i < listProductInd.length; i++) {
+                                    const prodIns = listProductInd[i];
+                                    let treeNode = this.json2TreeNode(prodIns);
+                                    let treeNodeItem = new TreeNodeItem(prodIns.id, prodIns.parentId, treeNode);
+                                    this.treeService.nodeArray.push(treeNodeItem);
+                                }
+
+                                this.treeService.buildTree();
+                                this.treeNodes = this.treeService.treeNodes
+                                this.treeService.nodeArray = []
+                            } else {
+                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                            }
+                        }, error => {
+                            this.toast.error(error.statusText);
+                        })
+                    }
+                    else {
+                        this.treeService.nodeArray = []
+                        this.treeService.treeNodes = []
+                        for (let i = 0; i < listProductInd.length; i++) {
+                            const prodIns = listProductInd[i];
+                            let treeNode = this.json2TreeNode(prodIns);
+                            let treeNodeItem = new TreeNodeItem(prodIns.id, prodIns.parentId, treeNode);
+                            this.treeService.nodeArray.push(treeNodeItem);
+                        }
+
+                        this.treeService.buildTree();
+                        this.treeNodes = this.treeService.treeNodes
+                        this.treeService.nodeArray = []
                     }
 
-                    this.treeNodes = treeNodes;
+
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -234,33 +288,6 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.loading = false;
-    }
-
-    onNodeExpand(event) {
-        const node = event.node;
-
-        try {
-            this.service.getByParentId(node.data.id).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    node.children = [];
-                    let productOfIndustrys: ProductOfIndustryModel[] = result.data;
-
-                    for (let productOfIndustry of productOfIndustrys) {
-                        node.children.push(this.json2TreeNode(productOfIndustry));
-                    }
-
-                    this.treeNodes = [...this.treeNodes];
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
     }
 
     onNodeSelect(event) {

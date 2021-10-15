@@ -60,7 +60,7 @@ export class TaskCreateComponent implements OnInit {
         this.getListJob()
         this.actionFormGroup = new FormGroup({
             name: new FormControl('', [Validators.required]),
-            description: new FormControl('', [Validators.required]),
+            description: new FormControl(''),
             syncJob: new FormControl(''),
             syncStatus: new FormControl(''),
         })
@@ -110,7 +110,8 @@ export class TaskCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
-        // let createAt = formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss', 'en-US')
+        form.name = form.name.trim().replace(/ +/g, ' ');
+        form.description = form.description.trim().replace(/ +/g, ' ');
         // Tạo mới
         if (this.isCreatePage) {
             let data = {
@@ -147,6 +148,7 @@ export class TaskCreateComponent implements OnInit {
                         if (!this.actionFormGroup.get("syncStatus") || this.actionFormGroup.get('syncStatus').value == "") {
                             this.toast.error(this.translate.instant("sync-config-task_statusName_require"))
                         }
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);

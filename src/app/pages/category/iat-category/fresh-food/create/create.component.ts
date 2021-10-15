@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-create',
@@ -24,7 +25,7 @@ export class CreateComponent implements OnInit {
     isShow: boolean;
     showValue: string;
 
-    constructor(public service: FreshFoodService, public toast: ToastrService
+    constructor(public authService: AuthService, public service: FreshFoodService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService) {
@@ -98,7 +99,7 @@ export class CreateComponent implements OnInit {
                         this.isShow = true
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -115,6 +116,9 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as FreshFoodModel;
+        data.code = data.code.trim().replace(/ +/g, ' ');
+        data.name = data.name.trim().replace(/ +/g, ' ');
+
         data.show = this.showValue
 
         if (data.id.toString() === '') {
@@ -133,7 +137,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/18'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -151,7 +155,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/18'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);

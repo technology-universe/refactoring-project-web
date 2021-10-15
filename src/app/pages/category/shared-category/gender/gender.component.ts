@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LgspGender } from '../../shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-gender',
@@ -39,8 +40,8 @@ export class GenderComponent implements OnInit {
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private genderService: GenderService, 
-            public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
+    constructor(public authService: AuthService, private genderService: GenderService,
+        public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
@@ -56,7 +57,7 @@ export class GenderComponent implements OnInit {
                         this.listGenderSync = this.allGenders
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -73,18 +74,27 @@ export class GenderComponent implements OnInit {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC(){
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspGender[]
+    async getListFromLgspDVC() {
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspGender[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
     //
     async submit() {
         this.notifyModal.isLoading = true
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
@@ -202,14 +212,18 @@ export class GenderComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã giới tính': item.GIOITINH,
+            'Tên giới tính': item.TENGIOITINH,
+            'Phân loại': item.PHANLOAI
+        }));
 
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
@@ -218,11 +232,9 @@ export class GenderComponent implements OnInit {
         this.createCount = 0
         this.updateCount = 0
     }
-    
+
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 }

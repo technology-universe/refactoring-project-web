@@ -11,6 +11,7 @@ import { LgspAdmstrProcedSectorModel } from '../../../shared/models/lgsp.model'
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-sector',
@@ -45,7 +46,7 @@ export class SectorComponent implements OnInit {
     isHide: boolean
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(private router: Router, private service: SectorService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: SectorService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         private lgspService: LgspService, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -58,7 +59,6 @@ export class SectorComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
-        this.getListFromLgspDVC()
     }
 
     ngOnChanges(changes: SimpleChange) {
@@ -75,7 +75,7 @@ export class SectorComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -115,19 +115,28 @@ export class SectorComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC(){
+    async getListFromLgspDVC() {
         await this.lgspService.loginDVC_MC().toPromise().then(res => {
-            let body = {
-                key: "MOTCUA",
-                secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
-                DonViID: "3"
-            }
-            this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', res.toString(), body).subscribe(data => {
-                var result = data["resultObject"]
-                this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
+            let result = res as ApiReturnModel
+            if (result.code == 0) {
+                let body = {
+                    key: "MOTCUA",
+                    secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+                    DonViID: "3"
+                }
+                this.lgspService.getListFromDVC_MC('WSDanhSachLinhVuc', result.data, body).subscribe(data => {
+                    let result = data["resultObject"]
+                    this.lgspList = JSON.parse(result) as LgspAdmstrProcedSectorModel[]
 
-                this.notify()
-            })
+                    this.notify()
+                    this.notifyModal.open();
+                    this.isLoading = false;   
+                })
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
 
@@ -248,7 +257,12 @@ export class SectorComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'ID lĩnh vực': item.LinhVucID,
+            'Mã lĩnh vực': item.MaLinhVuc,
+            'Tên lĩnh vực': item.TenLinhVuc,
+            'Phân loại': item.PhanLoai
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -268,7 +282,5 @@ export class SectorComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 }

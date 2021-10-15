@@ -6,15 +6,16 @@ import { TranslateService } from '@ngx-translate/core';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 import { ProdEqptElectricModel } from '@app/pages/category/shared/models/pro-eqpt-electric.model';
 import { ProdEqptElectricService } from '@app/pages/category/shared/services/prod-eqpt-electric.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
-  selector: 'app-hide',
-  templateUrl: './hide.component.html',
-  styleUrls: ['./hide.component.scss']
+    selector: 'app-hide',
+    templateUrl: './hide.component.html',
+    styleUrls: ['./hide.component.scss']
 })
 export class HideComponent implements OnInit {
 
-  products: ProdEqptElectricModel[] = [];
+    products: ProdEqptElectricModel[] = [];
 
     page: number = 1;
     pageSize: number = 10;
@@ -28,7 +29,7 @@ export class HideComponent implements OnInit {
     objClass: string = 'ProdEqptElectric'
     listHide = []
 
-    constructor(private router: Router, private prodEqptElectricService: ProdEqptElectricService,
+    constructor(public authService: AuthService, private router: Router, private prodEqptElectricService: ProdEqptElectricService,
         public toast: ToastrService, private routerService: Router, public translate: TranslateService,
         private hideCateSvc: HideCategoryService) { }
 
@@ -45,7 +46,7 @@ export class HideComponent implements OnInit {
 
                     this.loadCheckbox()
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -62,7 +63,7 @@ export class HideComponent implements OnInit {
                 if (result.code == 0) {
                     this.selectedNodes = result.data;
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -101,13 +102,13 @@ export class HideComponent implements OnInit {
                         this.toast.success(this.translate.instant("hide-success"));
                     }
                     else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                     this.routerService.navigate(['category/industry-and-trade/13'], { queryParams: {} });
                 })
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

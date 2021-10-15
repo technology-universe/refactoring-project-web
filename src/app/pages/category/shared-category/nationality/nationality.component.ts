@@ -9,6 +9,7 @@ import { LgspNationality } from '../../shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-nationality',
@@ -40,7 +41,7 @@ export class NationalityComponent implements OnInit {
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(private router: Router, private nationalityService: NationalityService,
+    constructor(public authService: AuthService, private router: Router, private nationalityService: NationalityService,
         public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
 
     ngOnInit(): void {
@@ -57,7 +58,7 @@ export class NationalityComponent implements OnInit {
                         this.listNationalitySync = this.allNationalitys
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -75,11 +76,20 @@ export class NationalityComponent implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspNationality[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspNationality[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
     //
@@ -203,14 +213,17 @@ export class NationalityComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã quốc gia, quốc tịch': item.MAQUOCGIA,
+            'Tên quốc gia, quốc tịch': item.TEN,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
@@ -223,8 +236,5 @@ export class NationalityComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
-
 }

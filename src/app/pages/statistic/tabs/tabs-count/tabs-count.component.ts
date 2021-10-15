@@ -68,6 +68,7 @@ export class TabsCountComponent implements OnInit {
         this.objectData = [];
         this.show = false;
         this.dataTableGenerateAll = [];
+        return;
       }
       if (res != '' && res != 'change') {
         this.titleStatictis = [];

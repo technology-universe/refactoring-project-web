@@ -7,12 +7,13 @@ import { FormalityModel } from '../../../shared/models/formality.model';
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
 import { SectorService } from '../../../shared/services/sector.service'
-import { SectorModel } from '../../../shared/models/sector.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { LgspAdmstrProcedModel } from '@app/pages/category/shared/models/lgsp.model';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { AttachedFileModalComponent } from '@app/reused/attached-file-modal/attached-file-modal.component';
 
 @Component({
     selector: 'app-formality',
@@ -29,6 +30,7 @@ export class FormalityComponent implements OnInit {
 
     listFormality: FormalityModel[] = []
     listFormalitySync: FormalityModel[] = []
+    
     sortBy: string = 'code'
     sortOrder: string = 'asc'
 
@@ -39,7 +41,8 @@ export class FormalityComponent implements OnInit {
     updateCheck: number
     //
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
-
+    @ViewChild(AttachedFileModalComponent) tableModal;
+    
     title: string;
     subTitle: string;
     modalType: string;
@@ -48,7 +51,7 @@ export class FormalityComponent implements OnInit {
     isHide: boolean
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(private router: Router, private service: FormalityService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: FormalityService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: SectorService,
         private lgspService: LgspService, public translate: TranslateService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -77,7 +80,7 @@ export class FormalityComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -119,17 +122,26 @@ export class FormalityComponent implements OnInit {
 
     async getListFromLgspDVC() {
         await this.lgspService.loginDVC_MC().toPromise().then(res => {
-            let body = {
-                key: "MOTCUA",
-                secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
-                DonViID: "3"
+            let result = res as ApiReturnModel
+            if (result.code == 0) {
+                let body = {
+                    key: "MOTCUA",
+                    secretkey: "AxKENhdZRI/GkWzxmxlOAmGrZdysLUlgyh9p7Y8x5",
+                    DonViID: "3"
+                }
+                this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', result.data, body).subscribe(data => {
+                    var result = data["resultObject"]
+                    this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
+    
+                    this.notify()
+                    this.notifyModal.open();
+                    this.isLoading = false;   
+                })
             }
-            this.lgspService.getListFromDVC_MC('WSDanhSachThuTuc', res.toString(), body).subscribe(data => {
-                var result = data["resultObject"]
-                this.lgspList = JSON.parse(result) as LgspAdmstrProcedModel[]
-
-                this.notify()
-            })
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
 
@@ -168,7 +180,7 @@ export class FormalityComponent implements OnInit {
                     if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
                         if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
-                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet)) {
+                            && sector.resolvedDate === lgsp.SoNgayGiaiQuyet.toString())) {
                             await this.service.update(data, sector.id).then(rs => {
                                 if (rs['code'] == 0) {
                                     updateMes = 0
@@ -257,7 +269,13 @@ export class FormalityComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã': item.ThuTucID,
+            'Tên thủ tục': item.TenThuTuc,
+            'ID lĩnh vực': item.LinhVucID,
+            'Só ngày giải quyết': item.SoNgayGiaiQuyet,
+            'Phân loại': item.PhanLoai
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
@@ -277,8 +295,25 @@ export class FormalityComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        await this.notifyModal.open().toPromise();
     }
 
+    detail(id: string) {
+        this.service.detail(id).subscribe(data => {
+            let result = data as ApiReturnModel
+            if (result.code === 0) {
+                let listAdmProced = result.data
+                let listAttachedFile = listAdmProced.attachedFile
+                if (listAttachedFile) {
+                    this.tableModal.listItem = listAttachedFile
+                }
+                else {
+                    this.tableModal.listItem = []
+                }
+                this.tableModal.open(listAttachedFile)
+            }
+            else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        })
+    }
 }

@@ -179,6 +179,7 @@ export class LpgComponent implements OnInit {
                 this._lpgCreate.isHidden = this.lpgId;
             }
             this.passStageCode = this.stage
+            this.lpgService.lpgId = id
             this._lpgCreate.passStageCode = this.passStageCode
             this._lpgCreate.open();
             this.isShowCreate = !this.isShowCreate;
@@ -216,6 +217,7 @@ export class LpgComponent implements OnInit {
     openDetailComponent(id: string) {
         if (!this.isShowDetail) {
             this._detailComponent.lpgId = id
+            this.lpgService.lpgId = id
             this._detailComponent.open() 
             this.isShowDetail = !this.isShowDetail;
         }

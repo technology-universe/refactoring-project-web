@@ -7,6 +7,8 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PositionService } from '../../../shared/services/position.service';
 import { PositionModel } from '../../../shared/models/position.model';
+import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-main',
@@ -22,14 +24,15 @@ export class MainComponent implements OnInit {
   searchKey: string = "";
   sortBy: string = 'code';
   sortOrder: string = 'asc';
-
+  objClass: string = 'Position'
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
   subTitle: string;
   modalType: string;
   
-  constructor(private router: Router, private service: PositionService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+  constructor(public authService: AuthService, private router: Router, private service: PositionService, public toast: ToastrService, 
+    private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService) { }
 
   ngOnInit(): void {
     this.loadData(this.sortBy, this.sortOrder, this.searchKey);
@@ -37,12 +40,12 @@ export class MainComponent implements OnInit {
 
   loadData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      this.service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.service.getListShow(this.service.userId, sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.positions = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -82,7 +85,7 @@ export class MainComponent implements OnInit {
 
               this.loadData(this.sortBy, this.sortOrder, this.searchKey);
           } else {
-              this.toast.error(result.message);
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
       }, error => {
           this.toast.error(error.statusText);
@@ -94,4 +97,29 @@ export class MainComponent implements OnInit {
   this.deleteModal.close();
   }
   
+  hide() {
+    this.routerService.navigate(['category/shared/8/hide'], { queryParams: {} });
+  }
+
+  toggleHide(id: any) {
+    let listHide = []
+    let reqObjectData = {
+      userId: this.hideCateSvc.userId,
+      objectId: id,
+      objClass: this.objClass
+    }
+    listHide.push(reqObjectData)
+
+    // tạo mới
+    this.hideCateSvc.create(listHide).subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.toast.success(this.translate.instant("hide-success"));
+        this.loadData(this.sortBy, this.sortOrder, this.searchKey)
+      }
+      else {
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+      }
+    })
+  }
 }

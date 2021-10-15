@@ -196,26 +196,29 @@ export class PopupDataComponent implements OnInit {
 
   checkNotSharingZoningFields(layerFields: LayerFieldsModel[]) {
     //format data to accept null layerfields
-    for (const [key, value] of Object.entries(this._zoningInfoData)) {
+    if (this._zoningInfoData) {
+      for (const [key, value] of Object.entries(this._zoningInfoData)) {
 
-      this._zoningInfoData[key] = {
-        value: value,
-        name: key
-      }
-      for (let field of layerFields) {
-        if (key.toLowerCase() == field.code.toLowerCase()) {
-          this._zoningInfoData[key] = {
-            value: value,
-            name: field.name,
-            seqNumber: field.seqNum
-          }
+        this._zoningInfoData[key] = {
+          value: value,
+          name: key
         }
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._zoningInfoData[key];
-        if (!this.checkNotShowingField(field.code)) {
-          delete this._zoningInfoData[field.code.toLowerCase()];
-        } 
+        for (let field of layerFields) {
+          if (key.toLowerCase() == field.code.toLowerCase()) {
+            this._zoningInfoData[key] = {
+              value: value,
+              name: field.name,
+              seqNumber: field.seqNum
+            }
+          }
+          if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._zoningInfoData[key];
+          if (!this.checkNotShowingField(field.code)) {
+            delete this._zoningInfoData[field.code.toLowerCase()];
+          } 
+        }
       }
     }
+    
   }
   //#endregion
 
@@ -240,7 +243,7 @@ export class PopupDataComponent implements OnInit {
     this._isShowDetailInfor = true;
     this._isShowZoningInfor = true;
     this.getLayerFields(this._layerCode, this._layerSubCode);
-
+    
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
     const res: any = this._data;
     switch (code) {
@@ -514,6 +517,10 @@ export class PopupDataComponent implements OnInit {
   }
 
   //#endregion
+
+  actionPopupExtend($event) {
+    // console.log({actionPopupExtend: $event});
+  }
 
 }
 

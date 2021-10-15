@@ -11,6 +11,8 @@ import { LgspWard } from '@app/pages/category/shared/models/lgsp.model';
 import { formatDate } from '@angular/common';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { isTemplateTail } from 'typescript';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 
 @Component({
@@ -53,7 +55,7 @@ export class Level3Component implements OnInit {
     provinceValue: string
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -86,7 +88,7 @@ export class Level3Component implements OnInit {
                 this.listProvince = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -100,7 +102,7 @@ export class Level3Component implements OnInit {
                 this.listWard = [] // Clear table khi chọn mới Tỉnh/thành phố
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -113,7 +115,7 @@ export class Level3Component implements OnInit {
                 this.listWard = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -149,18 +151,26 @@ export class Level3Component implements OnInit {
                 this.allWards = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspWard[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspWard[]
+                this.notify()
 
-        this.notify()
-
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
 
@@ -254,6 +264,7 @@ export class Level3Component implements OnInit {
 
     notify() {
         let exist = 0
+
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
             if (this.allWards.length == 0) {
@@ -283,19 +294,26 @@ export class Level3Component implements OnInit {
                     this.createCount++
                     // show list in modal
                     lgsp.PHANLOAI = "Tạo mới"
+
                     this.notifyModal.listItem.push(lgsp)
                 }
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
 
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã phường xã': item.MAPHUONGXA,
+            'Tên phường xã': item.TENPHUONGXA,
+            'Mã quận huyện': item.MAQUANHUYEN,
+            'Phân loại': item.PHANLOAI
+        }));
+
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
@@ -308,7 +326,5 @@ export class Level3Component implements OnInit {
         this.isLoading = true
         await this.getAllWard()
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        await this.notifyModal.open().toPromise();
     }
 }

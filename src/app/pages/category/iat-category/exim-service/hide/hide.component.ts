@@ -11,6 +11,7 @@ import { ExImServiceModel } from '@app/pages/category/shared/models/exim-service
 import { ExImServiceService } from '@app/pages/category/shared/services/exim-service.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-hide',
@@ -34,7 +35,7 @@ export class HideComponent implements OnInit {
     objClass: string = 'ExImServices'
     listHide = []
 
-    constructor(public exImSvcService: ExImServiceService, public toast: ToastrService,
+    constructor(public authService: AuthService, public exImSvcService: ExImServiceService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
         private treeService: TreeService,
         private hideCateSvc: HideCategoryService) { }
@@ -43,7 +44,7 @@ export class HideComponent implements OnInit {
         this.treeNodes = []
         this.loadTreeTable();
         this.listHide = []
-        
+
     }
 
     // json => tree
@@ -86,7 +87,7 @@ export class HideComponent implements OnInit {
                     this.loadCheckbox()
                     this.treeService.nodeArray = []
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -114,7 +115,7 @@ export class HideComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -139,26 +140,26 @@ export class HideComponent implements OnInit {
         }
         else { }
 
-            // 1. Xóa
-            this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    // tạo mới
-                    this.hideCateSvc.create(this.listHide).subscribe(rs => {
-                        let result = rs as ApiReturnModel;
-                        if (result.code == 0) {
-                            this.toast.success(this.translate.instant("hide-success"));
-                        }
-                        else {
-                            this.toast.error(result.message);
-                        }
-                        this.routerService.navigate(['category/industry-and-trade/7'], { queryParams: {} });
-                    })
-                }
-                else {
-                    this.toast.error(result.message);
-                }
-            })
+        // 1. Xóa
+        this.hideCateSvc.delete(this.hideCateSvc.userId, this.objClass).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+                // tạo mới
+                this.hideCateSvc.create(this.listHide).subscribe(rs => {
+                    let result = rs as ApiReturnModel;
+                    if (result.code == 0) {
+                        this.toast.success(this.translate.instant("hide-success"));
+                    }
+                    else {
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                    }
+                    this.routerService.navigate(['category/industry-and-trade/7'], { queryParams: {} });
+                })
+            }
+            else {
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+        })
     }
 
 }
