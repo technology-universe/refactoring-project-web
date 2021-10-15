@@ -371,6 +371,7 @@
     "schedule-work_save_success": "Lưu lịch làm việc thành công",
     "schedule-work_save_invalid": "Tồn tại thời gian làm việc theo ca không hợp lệ, vui lòng kiểm tra lại trước khi Lưu thay đổi!",
     "schedule-day_off": "Lịch nghỉ",
+    "schedule-day_off_list": "Danh sách lịch nghỉ",
     "schedule-day_off_not_found": "Không có thông tin lịch nghỉ",
     "schedule-day_off_name": "Nội dung lịch nghỉ",
     "schedule-day_off_start": "Ngày bắt đầu",
