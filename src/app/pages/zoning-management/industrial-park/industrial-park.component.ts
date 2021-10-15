@@ -154,7 +154,7 @@ export class IndustrialParkComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._industrialParkCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 
@@ -176,6 +176,7 @@ export class IndustrialParkComponent implements OnInit {
             }
             this.passStageCode = this.stage
             this._industrialParkCreate.passStageCode = this.passStageCode
+            this.industrialParksService.indParkId = id
             this._industrialParkCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
@@ -214,6 +215,7 @@ export class IndustrialParkComponent implements OnInit {
     openDetailComponent(id: string) {
         if (!this.isShowDetail) {
             this._detailComponent.indParkId = id
+            this.industrialParksService.indParkId = id
             this._detailComponent.open()    
             this.isShowDetail = !this.isShowDetail;
         }

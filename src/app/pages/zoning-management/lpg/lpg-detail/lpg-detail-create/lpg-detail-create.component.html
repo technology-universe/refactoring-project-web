@@ -1,4 +1,4 @@
-<div class="card stretch-card lpg-detail-create" [hidden]="isHidden">
+<div class="card stretch-card zoning" [hidden]="isHidden">
     <div class="card-header">
         <div class="row">
             <h3>
@@ -34,7 +34,7 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Tên cụm công nghiệp -->
+                        <!-- Tên -->
                         <div class="row">
                             <label for="name"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-det-name'
@@ -109,14 +109,11 @@
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-det-area'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="area"
-                                            formControlName="area"
-                                            placeholder="{{'zoning-management-lpg-det-area' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(ha)</span>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="area" formControlName="area"
+                                        placeholder="{{'zoning-management-lpg-det-area' | translate}}">
+                                    <div class="input-group-append">
+                                        <span class="btn">(ha)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="area.value && area.invalid" class="col-lg-9 col-md-9 error-status">
@@ -125,23 +122,19 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    
-                    <div class="col-lg-6 col-md-12">
+
                         <!-- Dung tích -->
                         <div class="row">
                             <label for="capacity"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-det-capacity'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
+                                <div class="input-group">
                                         <input type="text" class="form-control form-control-lg" id="capacity"
                                             formControlName="capacity"
                                             placeholder="{{'zoning-management-lpg-det-capacity' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3" style="text-align: right;">
-                                        <span>(m<sup>3</sup>)</span>
+                                    <div class="input-group-append">
+                                        <span class="btn">(m<sup>3</sup>)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="capacity.value && capacity.invalid" class="col-lg-9 col-md-9 error-status">
@@ -151,33 +144,49 @@
                             </div>
                         </div>
 
+                    </div>
+                    
+                    <div class="col-lg-6 col-md-12">
+                        
                         <!-- Loại trạm -->
                         <div class="row">
-                            <label for="stationType"
+                            <label for="type"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-det-type-station'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="stationType" class="form-control custom-select edit-form"
-                                    name="stationType">
+                                <select formControlName="type" class="form-control custom-select edit-form"
+                                    name="type">
                                     <option value="">{{'zoning-management-lpg-det-type-station-select' | translate}}
                                     </option>
-                                    <option *ngFor="let type of listWardCodes" [value]="type.code">
+                                    <option *ngFor="let type of listTypes" [value]="type.code">
                                         {{type.name}}
                                     </option>
                                 </select>
                             </div>
                         </div>
 
+                        <!-- hình thức quy hoạch -->
+                        <div class="row">
+                            <label for="managementRoles"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-det-management-role'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="managementRoles" formControlName="managementRoles"
+                                    placeholder="{{'zoning-management-lpg-det-management-role' | translate}}">
+                            </div>
+                        </div>
+
                         <!-- Ghi chú -->
                         <div class="row">
                             <label for="note"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-note'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-det-note'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="note" formControlName="note"
-                                    placeholder="{{'zoning-management-ind-clt-det-note' | translate}}">
+                                    placeholder="{{'zoning-management-lpg-det-note' | translate}}">
                             </div>
                         </div>
+
                         <!-- Thời điểm tạo -->
                         <div class="row">
                             <label for="createdAt"
@@ -189,6 +198,7 @@
                                     placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}" readonly>
                             </div>
                         </div>
+
                         <!-- Thời điểm cập nhật -->
                         <div class="row">
                             <label for="updatedAt"
@@ -198,6 +208,30 @@
                                 <input type="text" class="form-control form-control-lg" id="updatedAt"
                                     formControlName="updatedAt"
                                     placeholder="{{'zoning-management-ind-clt-det-updated-at' | translate}}" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Mã dự án -->
+                        <div class="row">
+                            <label for="planningCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-lpg-code'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="planningCode"
+                                    formControlName="planningCode"
+                                    placeholder="{{'zoning-management-lpg-code' | translate}}" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Loại phân bổ -->
+                        <div class="row">
+                            <label for="lpgType"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-det-type'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="lpgType"
+                                    formControlName="lpgType"
+                                    placeholder="{{'zoning-management-det-type' | translate}}" readonly>
                             </div>
                         </div>
                     </div>

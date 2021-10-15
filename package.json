@@ -45,6 +45,7 @@
     "ng2-charts": "^2.2.3",
     "ngx-clipboard": "^12.3.1",
     "ngx-daterangepicker-material": "^4.0.1",
+    "ngx-doc-viewer": "^2.0.4",
     "ngx-perfect-scrollbar": "^10.1.0",
     "ngx-toastr": "^11.3.3",
     "node-sass": "^4.13.1",

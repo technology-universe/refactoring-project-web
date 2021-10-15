@@ -4,4 +4,8 @@ export class PlanModel {
     report: string
     year: string
     origin: string
+    forecast: string
+    forecastUnitId: string
+    growthRate: string
+    growthRateUnitId: string  
 }

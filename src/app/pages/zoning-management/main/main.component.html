@@ -14,6 +14,7 @@
         <mall [stageCodeValue]="stageCodeValue" (onClose)="closeMall()" (choseLocationMain)="choseLocation($event)"></mall>
         <lpg [stageCodeValue]="stageCodeValue" (onClose)="closeLpg()" (choseLocationMain)="choseLocation($event)"></lpg>
         <petrol [stageCodeValue]="stageCodeValue" (onClose)="closePetrol()" (choseLocationMain)="choseLocation($event)"></petrol>
+        <trade-sector [stageCodeValue]="stageCodeValue" (onClose)="closeTradeSector()"></trade-sector>
         
         <popup-data-ward (onClose)="closePopupWard()" (onSelectLocation)="onSelectLocation()" (onAction)="onActionDataWard($event)"></popup-data-ward>
         

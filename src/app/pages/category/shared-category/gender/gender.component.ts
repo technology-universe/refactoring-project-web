@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LgspGender } from '../../shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-gender',
@@ -18,7 +19,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 })
 export class GenderComponent implements OnInit {
     allGenders: GenderModel[] = [];
-
+    listGenderSync: GenderModel[] = []
     page: number = 1;
     pageSize: number = 10;
 
@@ -36,10 +37,11 @@ export class GenderComponent implements OnInit {
     isHide: boolean
     lgspList: LgspGender[] = []
     isLoading: boolean;
+    isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private genderService: GenderService, 
-            public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
+    constructor(public authService: AuthService, private genderService: GenderService,
+        public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
@@ -51,8 +53,11 @@ export class GenderComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.allGenders = result.data;
+                    if (this.isSearch == false) {
+                        this.listGenderSync = this.allGenders
+                    }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -64,11 +69,12 @@ export class GenderComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true;
         this.searchKey = $event['search_string'];
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC(){
+    async getListFromLgspDVC() {
         await this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').toPromise().then(res => {
             var result = JSON.parse(res.toString())
             this.lgspList = result as LgspGender[]
@@ -79,7 +85,7 @@ export class GenderComponent implements OnInit {
     //
     async submit() {
         this.notifyModal.isLoading = true
-        if (this.createCheck == 0 && this.updateCheck == 0){
+        if (this.createCheck == 0 && this.updateCheck == 0) {
             this.notifyModal.close();
             return this.toast.info(this.translate.instant("no-data-need-sync"));
         }
@@ -94,7 +100,7 @@ export class GenderComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as GenderModel
-            if (this.allGenders.length == 0) {
+            if (this.listGenderSync.length == 0) {
                 await this.genderService.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -106,7 +112,7 @@ export class GenderComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let gender of this.allGenders) {
+                for (let gender of this.listGenderSync) {
                     if (gender.lgspId == lgsp.GIOITINH) {
                         exist = 1;
                         if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
@@ -165,14 +171,14 @@ export class GenderComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.allGenders.length == 0) {
+            if (this.listGenderSync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let gender of this.allGenders) {
+                for (let gender of this.listGenderSync) {
                     if (gender.lgspId == lgsp.GIOITINH) {
                         exist = 1;
                         if (!(gender.code == lgsp.GIOITINH && gender.name == lgsp.TENGIOITINH)) {
@@ -197,14 +203,18 @@ export class GenderComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã giới tính': item.GIOITINH,
+            'Tên giới tính': item.TENGIOITINH,
+            'Phân loại': item.PHANLOAI
+        }));
 
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
             this.subTitle = this.translate.instant('no-data-need-sync')
         }
-        else
-        {
+        else {
             this.isHide = true;
             this.subTitle = this.translate.instant('sync-data-from-lgsp').replace("{0}", this.createCount).replace("{1}", this.updateCount)
         }
@@ -213,7 +223,7 @@ export class GenderComponent implements OnInit {
         this.createCount = 0
         this.updateCount = 0
     }
-    
+
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()

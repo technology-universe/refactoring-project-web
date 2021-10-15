@@ -147,14 +147,14 @@ export class SupermarketComponent implements OnInit {
 
     choseLocation() {
         this.choseLocationMain.emit({
-            widget: "market"
+            widget: "supermarket"
         });
         this.isHidden = true;
     }
 
     unHide() {
         this.isHidden = false;
-        this._supermarketCreate.unHide();
+        this._detailComponent.unHide();
     }
     //#endregion
 
@@ -176,6 +176,7 @@ export class SupermarketComponent implements OnInit {
             }
             this.passStageCode = this.stage
             this._supermarketCreate.passStageCode = this.passStageCode
+            this.supermarketService.supermarketId = id
             this._supermarketCreate.open();
             this.isShowCreate = !this.isShowCreate;
         }
@@ -212,6 +213,7 @@ export class SupermarketComponent implements OnInit {
     openDetailComponent(id: string) {
         if (!this.isShowDetail) {
             this._detailComponent.supermarketId = id
+            this.supermarketService.supermarketId = id
             this._detailComponent.open() 
             this.isShowDetail = !this.isShowDetail;
         }

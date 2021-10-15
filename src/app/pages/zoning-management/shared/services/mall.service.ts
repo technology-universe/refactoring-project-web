@@ -3,50 +3,54 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
-import { ITPIndustrialClusterModel } from '../models/itp-industrial-cluster.model';
-import { CacheConst } from '@app/core/constant/AnyConstant';
+import { MallModel } from '../models/mall.model';
 
 @Injectable({
     providedIn: 'root'
 })
-export class ITPIndustrialClusterService {
+export class MallService {
+    sample: MallModel = {
+        id: '',
+        code: '',
+        stageCode: '',
+        attachedFile: '',
+        numOfEtlMalls: '',
+        numOfDslMalls: '',
+        numOfUpgMalls: '',
+        numOfMallsCanPln: '',
+        totalMallsPln: '',
+        requiredArea: '',
+        costPlanning: '',
+        isActive: '',
+        stage: {
+            id: '',
+            code: '',
+            name: '',
+            createdAt: '',
+            fromDate: '',
+            toDate: '',
+        },
+        createdAt: '',
+        updatedAt: '',
+    }
+    mallId: string
     apiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
+        this.token = CacheAll.getCookie("token")
     }
 
-    getList() {
+    getList(sortBy: string, sortOrder: string, searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.ITP_MALL_LIST)
-        return this.http.get(url, { headers: headers });
-    }
-
-    getDetail(id: string) {
-        const headers = new HttpHeaders({
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.token
-        });
-        
-        const url = this.apiUrl.concat(Constant.ITP_MALL_DETAIL).replace('{id}', id);
-        return this.http.get(url, {headers: headers});
-    }
-
-    search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.ITP_MALL_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.apiUrl.concat(Constant.ITP_MALL_LIST).replace("{searchKey}", searchKey)
+                                                        .replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
-                                                        .replace("{searchKey}", searchKey)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-    
-        return this.http.get(url, {headers: headers})
+        return this.http.get(url, { headers: headers });
     }
 
     create(data: any) {
@@ -55,11 +59,11 @@ export class ITPIndustrialClusterService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.ITP_MALL_CREATE);
+          const url = this.apiUrl + Constant.ITP_MALL_CREATE;
           return this.http.post(url, data, {headers: headers});  
     }
 
-    update(data: ITPIndustrialClusterModel) {
+    update(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -78,4 +82,15 @@ export class ITPIndustrialClusterService {
         const url = this.apiUrl.concat(Constant.ITP_MALL_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
+
+    getDetail(id: string) {
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.apiUrl.concat(Constant.ITP_MALL_DETAIL).replace('{id}', id);
+        return this.http.get(url, {headers: headers});
+    }
+
 }

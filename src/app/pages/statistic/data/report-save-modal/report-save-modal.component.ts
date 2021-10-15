@@ -22,13 +22,15 @@ export class ReportSaveModalComponent implements OnInit {
   isCreateModal: boolean = true;
   actionType: string;
 
+  nameReport: string;
   permissionObjId: string;
 
   constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
+
     this.actionFormGroup = new FormGroup({
-      name: new FormControl('', [Validators.required, Validator.TextValidator]),
+      name: new FormControl(this.nameReport, [Validators.required, Validator.TextValidator]),
     })
   }
 
@@ -42,6 +44,8 @@ export class ReportSaveModalComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     this.onClick.emit(form.name);
+    this.nameReport = "";
+
     this.modalReference.close();
   }
 

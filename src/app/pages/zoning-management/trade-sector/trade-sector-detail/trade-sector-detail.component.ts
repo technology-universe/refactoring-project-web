@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-trade-sector-detail',
+  selector: 'trade-sector-detail',
   templateUrl: './trade-sector-detail.component.html',
   styleUrls: ['./trade-sector-detail.component.scss']
 })

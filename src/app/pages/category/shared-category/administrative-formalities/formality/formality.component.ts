@@ -28,7 +28,7 @@ export class FormalityComponent implements OnInit {
     searchKey: string = "";
 
     listFormality: FormalityModel[] = []
-
+    listFormalitySync: FormalityModel[] = []
     sortBy: string = 'code'
     sortOrder: string = 'asc'
 
@@ -47,6 +47,7 @@ export class FormalityComponent implements OnInit {
     lgspList: LgspAdmstrProcedModel[] = []
     isHide: boolean
     isLoading: boolean;
+    isSearch: boolean = false;
     constructor(private router: Router, private service: FormalityService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: SectorService,
         private lgspService: LgspService, public translate: TranslateService) {
@@ -71,6 +72,9 @@ export class FormalityComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listFormality = result['data']
+                if (this.isSearch == false) {
+                    this.listFormalitySync = this.listFormality
+                }
             }
             else {
                 this.toast.error(result.message);
@@ -108,6 +112,7 @@ export class FormalityComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string'];
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -147,7 +152,7 @@ export class FormalityComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as FormalityModel
-            if (this.listFormality.length == 0) {
+            if (this.listFormalitySync.length == 0) {
                 await this.service.create(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -159,7 +164,7 @@ export class FormalityComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let sector of this.listFormality) {
+                for (let sector of this.listFormalitySync) {
                     if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
                         if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
@@ -219,14 +224,14 @@ export class FormalityComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.listFormality.length == 0) {
+            if (this.listFormalitySync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PhanLoai = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let sector of this.listFormality) {
+                for (let sector of this.listFormalitySync) {
                     if (sector.lgspId == lgsp.ThuTucID) {
                         exist = 1;
                         if (!(sector.code == lgsp.ThuTucID && sector.name == lgsp.TenThuTuc
@@ -252,7 +257,13 @@ export class FormalityComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã thủ tục': item.ThuTucID,
+            'Tên thủ tục': item.TenThuTuc,
+            'ID lĩnh vực': item.LinhVucID,
+            'Só ngày giải quyết': item.SoNgayGiaiQuyet,
+            'Phân loại': item.PhanLoai
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

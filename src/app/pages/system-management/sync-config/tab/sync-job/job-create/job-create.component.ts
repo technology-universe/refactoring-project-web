@@ -73,6 +73,11 @@ export class JobCreateComponent implements OnInit {
 
     submit() {
         const form = this.actionFormGroup.value;
+        form.name = form.name.trim().replace(/ +/g, ' ');
+        form.description = form.description.trim().replace(/ +/g, ' ');
+        form.syncURL = form.syncURL.trim().replace(/ +/g, ' ');
+        form.apiMain = form.apiMain.trim().replace(/ +/g, ' ');
+
         if (this.isCreatePage) {
             let data = {
                 name: form.name,

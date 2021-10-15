@@ -147,11 +147,17 @@ export class DetailParkComponent implements OnInit {
     }
 
     closeIndustrialParkDetail() {
+        this.indParkId = this.service.indParkId
         this.getDetail()
     }
 
     choseLocation() {
         this.choseLocationIndParkDet.emit();
         this.isHidden = true;
+    }
+
+    unHide() {
+        this.isHidden = false;
+        this._industrialParkDetailComponent.unHide()
     }
 }

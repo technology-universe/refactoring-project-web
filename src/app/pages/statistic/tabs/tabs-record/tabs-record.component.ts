@@ -1,13 +1,13 @@
 import { Component, ElementRef, OnInit, ViewChild, } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
-import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
-import { jsPDF } from 'jspdf';
+
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import autoTable from 'jspdf-autotable'
-import { jsPdfTable } from '../../shared/sharemodles/font';
-import * as XLSX from 'xlsx';
+
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { getAllJSDocTags } from 'typescript';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -20,14 +20,17 @@ export class TabsRecordComponent implements OnInit {
   allDataTable = [];
   dataTableFilter = [];
   filterData = [];
+  objectData = [];
+
   // dataExample = dataExample3;
 
   boolen = false;
-  objectData = [];
   page: number = 1;
   pageSize: number = 5;
   collectionSize = 0;
-
+  ///
+  objClassCode: string;
+  url: string;
   // search
   searchKey: string = "";
   // sort
@@ -39,52 +42,115 @@ export class TabsRecordComponent implements OnInit {
 
   constructor(private reported: ReportService,
     public toast: ToastrService,
-    public basicService: BasicService
+    public basicService: BasicService,
+    public authService: AuthService
   ) {
 
   }
 
 
   public ngOnInit() {
-    this.reported.dataTableOb.subscribe((res: any) => {
-      if (res != '') {
-        console.log(res);
-        
+    this.reported.dataTableOb.subscribe((result:any) => {
+      if (result == 'change') {
+        this.dataTable = [];
         this.allDataTable = [];
-        // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
-        this.allDataTable = res.data.list;
-        this.dataTableFilter = res.data.list;
-        if (this.allDataTable.length > 0) {
-          this.collectionSize = this.allDataTable.length;
-          this.objectData = Object.keys(this.allDataTable[0]);
-          const valueToRemove = ["shape", "objectId"];
-
-          for (let a = 0; a < valueToRemove.length; a++) {
-            this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
-            // console.log(this.objectData)
-          }
-          for (let i = 0; i < this.allDataTable.length; i++) {
-            for (let key of this.objectData) {
-              const obj = this.allDataTable[i][key];
-              // console.log(obj);
-              if (obj instanceof Object) {
-                this.allDataTable[i][key] = obj.name;
-                // console.log(this.allDataTable[i][key]);
-              }
-            }
-          }
-        }
-
-        // }
-        this.changePage();
-
+        this.dataTableFilter = [];
+        this.filterData = [];
+        this.objectData = [];
       }
+    })
+    this.reported.statisticOb.subscribe((res: any) => {
+      if (res != '') {
+        this.url = this.reported.checkDataCallApiRecord(res);
+        this.objClassCode = res.objClassCode;
+        try {
+          this.reported.getDataTable(res.objClassCode, "code", "asc", "", this.url).subscribe(rs => {
+            let result = rs as ApiReturnModel;
+            if (result.code == 0) {
+              this.getData(result.data);
+            } else {
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+            }
+          }, error => {
+            this.toast.error(error.statusText);
+          })
+        } catch (error) {
+          this.toast.error(error.statusText);
+        }
+      }
+    })
 
-    });
+
+    // this.reported.dataTableOb.subscribe((res: any) => {
+    //   if (res != '') {
+    //     console.log(res);
+
+    //     this.allDataTable = [];
+    //     // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
+    //     this.allDataTable = res.data.list;
+    //     this.dataTableFilter = res.data.list;
+    //     if (this.allDataTable.length > 0) {
+    //       this.collectionSize = this.allDataTable.length;
+    //       this.objectData = Object.keys(this.allDataTable[0]);
+    //       const valueToRemove = ["shape", "objectId"];
+
+    //       for (let a = 0; a < valueToRemove.length; a++) {
+    //         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+    //         // console.log(this.objectData)
+    //       }
+    //       for (let i = 0; i < this.allDataTable.length; i++) {
+    //         for (let key of this.objectData) {
+    //           const obj = this.allDataTable[i][key];
+    //           // console.log(obj);
+    //           if (obj instanceof Object) {
+    //             this.allDataTable[i][key] = obj.name;
+    //             // console.log(this.allDataTable[i][key]);
+    //           }
+    //         }
+    //       }
+    //     }
+
+    //     // }
+    //     this.changePage();
+
+    //   }
+
+    // });
 
   }
+  getData(data) {
+    console.log(data)
+    this.allDataTable = [];
+    // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
+    this.allDataTable = data;
+    this.dataTableFilter = data;
+    if (this.allDataTable.length > 0) {
+      // this.collectionSize = this.allDataTable.length;
+      this.objectData = Object.keys(this.allDataTable[0]);
+      const valueToRemove = ["shape", "objectId", "status", "id"];
 
+      for (let a = 0; a < valueToRemove.length; a++) {
+        this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+        // console.log(this.objectData)
+      }
+      for (let i = 0; i < this.allDataTable.length; i++) {
+        for (let key of this.objectData) {
+          const obj = this.allDataTable[i][key];
+          // console.log(obj);
+          if (obj instanceof Object) {
+            this.allDataTable[i][key] = obj.name;
+            // console.log(this.allDataTable[i][key]);
+          }
+        }
+      }
+    }
+
+    // }
+    this.changePage();
+
+  }
   changePage() {
+    this.collectionSize = this.dataTableFilter.length;
     this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
@@ -95,7 +161,6 @@ export class TabsRecordComponent implements OnInit {
     console.log(a);
     if (a == '') {
       this.dataTableFilter = this.allDataTable;
-
     }
     else {
       this.filterData = this.allDataTable.filter(x => {
@@ -120,7 +185,31 @@ export class TabsRecordComponent implements OnInit {
     this.reported.generatePdf("exportTable")
   }
   SaveExcel() {
-    this.reported.generateExcel(this.dataTable);
+    try {
+      this.reported.getDataExcel(this.objClassCode, "code", "asc", "", this.url).subscribe(res => {
+        console.log(res)
+        var file = new File([res], 'excel.xlsx', { type: res.type });
+        const url = window.URL.createObjectURL(file);
+        // window.open(url);
+
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = this.objClassCode;
+
+        link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+
+
+        setTimeout(() => {
+          // debugger
+          window.URL.revokeObjectURL(url);
+          link.remove();
+
+        }, 100
+        )
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 }
 

@@ -13,6 +13,7 @@ import { TreeNode } from 'primeng/api';
 import { HideCategoryService } from '@app/pages/category/shared/services/hide-show.service';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-main',
@@ -41,8 +42,8 @@ export class MainComponent implements OnInit {
     listProductOfInd: ProductOfIndustryModel[] = []
     objClass: string = 'ProductOfIndustry'
     selectedNodes: any = []
-    constructor(public productOfIndService: ProductOfIndustryService, public toast: ToastrService, 
-        private routerService: Router, public translate: TranslateService, 
+    constructor(public authService: AuthService, public productOfIndService: ProductOfIndustryService, public toast: ToastrService,
+        private routerService: Router, public translate: TranslateService,
         private treeService: TreeService, private hideCateSvc: HideCategoryService) { }
 
     ngOnInit(): void {
@@ -88,12 +89,12 @@ export class MainComponent implements OnInit {
                     this.treeService.buildTree();
                     // this.treeNodes = this.treeService.treeNodes;
                     this.trees = this.treeService.treeNodes
-                    
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize )
+
+                    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
                     this.treeService.nodeArray = []
 
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -142,10 +143,9 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
-                    this.page = 1
                     this.loadTreeTable();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -166,7 +166,7 @@ export class MainComponent implements OnInit {
         this.selectedNodes = []
         this.selectedNodes.push(node.node);
         this.treeService.findChildrenNode(node.node, node.node, this.selectedNodes)
-        
+
         let listHide = []
         this.selectedNodes.forEach(node => {
             let reqObjectData = {
@@ -176,7 +176,7 @@ export class MainComponent implements OnInit {
             }
             listHide.push(reqObjectData)
         })
-        
+
         // tạo mới
         this.hideCateSvc.create(listHide).subscribe(rs => {
             let result = rs as ApiReturnModel;

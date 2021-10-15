@@ -304,6 +304,7 @@ export class MarketDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
+        this.marketDetailService.detailId = this.marketId
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
@@ -340,28 +341,56 @@ export class MarketDetailCreateComponent implements OnInit {
         this.listWardCodes = [];
         this.listDistrictCodes = []
         this.listDetail = null;
-        this.mapService.districtWard.shape = null;
         this.onClose.emit();
     }
 
-    unHide() {
+    async unHide() {
         this.isHidden = false;
-        this.marketDetailService.onSelectDistricWardSubjectEvent.subscribe(data => {
-            this.mapService.districtWard.district
-            this.actionFormGroup.patchValue({
-                "districtCode": this.mapService.districtWard.district.code
-            });
-            this.getWard(this.mapService.districtWard.district.code, this.mapService.districtWard.ward.code);
-            this.marketDetailService.onSelectDistrictWardSubject.observers.length = 0;
-            //this.marketDetailService.onSelectDistrictWardSubject.complete();
+        await this.getMarketDetailType()
+        await this.getDistrict()
+        await this.getWard(this.marketDetailService.districtCode);
+
+        let result = this.marketDetailService.detailFormGroup.value
+        this.actionFormGroup.setValue({
+            id: result.id,
+            code: result.code,
+            name: result.name,
+            districtCode: this.marketDetailService.districtCode,
+            wardCode: this.marketDetailService.wardCode,
+            address: result.address,
+            area: result.area,
+            kiot: result.kiot,
+            kind: result.kind,
+            type: result.type,
+            managementRole: result.managementRole,
+            investor: result.investor,
+            certificate: result.certificate,
+            purpose: result.purpose,
+            note: result.note,
+            createdAt: result.createdAt,
+            updatedAt: result.updatedAt,
+            marketPlanningCode: result.marketPlanningCode,
+            marketDetailType: result.marketDetailType,
         });
+
+        if (this.marketDetailService.detailId != "") {
+
+            this.isCreatePage = false;
+            this.typeMarket = this.marketDetailService.typeMarket
+            this.marketCode = result.marketPlanningCode
+            this.marketId = result.id
+        }
+        else {
+            this.isCreatePage = true
+            this.typeMarket = this.marketDetailService.typeMarket
+        }
     }
     //#endregion
 
     // LẤY QUẬN/HUYỆN
-    getDistrict() {
+    async getDistrict() {
         try {
-            this.marketDetailService.getDistrict().subscribe(rs => {
+            await this.marketDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
@@ -377,20 +406,13 @@ export class MarketDetailCreateComponent implements OnInit {
     }
 
     // LẤY PHƯỜNG/XÃ
-    getWard(districtCode: any, wardCode?: any) {
+    async getWard(districtCode: any, wardCode?: any) {
         if (districtCode) {
             try {
-                this.marketDetailService.getWard(districtCode).subscribe(rs => {
+                await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.listWardCodes = result.data
-                        if (wardCode !== "" && wardCode) {
-                            setTimeout(() => {
-                                this.actionFormGroup.patchValue({
-                                    "wardCode": this.mapService.districtWard.ward.code
-                                });
-                            }, 200);
-                        }
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -404,9 +426,9 @@ export class MarketDetailCreateComponent implements OnInit {
     }
 
     // LẤY LOAI PHÂN BỔ
-    getMarketDetailType() {
+    async getMarketDetailType() {
         try {
-            this.marketDetailService.getMarketDetailType().subscribe(rs => {
+            await this.marketDetailService.getMarketDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listTypes = result.data
@@ -423,15 +445,11 @@ export class MarketDetailCreateComponent implements OnInit {
         }
     }
 
-    deleteNodeSelect() {
-
-        this.hideTree = true;
-        this.listDetail = null
-    }
-
     openChoseLocation() {
         this.isHidden = true;
-        this.mapService.districtWard = this.districtWardModel;
+        this.marketDetailService.detailFormGroup = this.actionFormGroup;
+        this.marketDetailService.typeMarket = this.typeMarket;
+
         this.choseLocationIndCltDetCre.emit({});
     }
 

@@ -1,1 +1,109 @@
-<p>trade-sector works!</p>
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <trade-sector-create [indCltId]="indCltId" [passStageCode]="passStageCode" [modeView]="modeView"
+        (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></trade-sector-create>
+    <detail-trade-sector (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()" (onAction)="actionDetail($event)">
+    </detail-trade-sector>
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">{{'zoning-management-trade-sector' | translate}}</h4>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+            <div class="detail-page">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="col" style="display: flex">
+                            <label
+                                style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px; font-weight: bold">{{'zoning-management-stage-stage'
+                                | translate}}: </label>
+                            <select style="width: 40%;" class="form-control custom-select edit-form" [(ngModel)]="stage"
+                                (ngModelChange)="stageChange()">
+                                <option value="">{{'global_all' | translate}}</option>
+                                <option *ngFor="let item of liststageCodes" [ngValue]="item.code">{{item.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="group-right-items row">
+                            <form class="app-search mr-2">
+                                <div class="position-relative">
+                                    <searchbox [id]='"searchPetrol"' [value]="searchKey" (onSearch)="search($event)">
+                                    </searchbox>
+                                </div>
+                            </form>
+                            <button class="btn btn-primary btnHeader" (click)="openCreateComponent('create')"><i
+                                    class="mdi mdi-plus"></i>
+                                {{"global_create" |
+                                translate}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>{{'zoning-management-trade-code' |
+                                            translate}}</th>
+                                        <th class="text-center">
+                                            {{'zoning-management-trade-avg-grow-of-mrat' | translate}}</th>
+                                        <th class="text-center">{{'zoning-management-trade-rev-of-mrat'
+                                            | translate}} <span></span></th>
+                                        <th class="text-center">{{'zoning-management-trade-avg-grow-of-exp' |
+                                            translate}}
+                                            <span></span>
+                                        </th>
+                                        <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        *ngFor="let item of listTradeSector | slice: (page-1) * pageSize : page * pageSize">
+                                        <td>{{item.code}}</td>
+                                        <td class="text-center">{{item.avgGrowOfMRAT}}</td>
+                                        <td class="text-center">{{item.revOfMRAT}}</td>
+                                        <td class="text-center">{{item.avgGrowOfExp}}</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
+                                                (click)="openDetailComponent(item.id)">
+                                                <span class="mdi mdi-eye text-primary"></span>
+                                            </button>
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                (click)="openCreateComponent('edit', item.id)"><span
+                                                    class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                (click)="delete(item.id)"><span
+                                                    class="mdi mdi-delete text-danger"></span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-2" *ngIf="listTradeSector.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                            </div>
+                            <ngb-pagination [(page)]="page" [pageSize]="pageSize"
+                                [collectionSize]="listTradeSector.length" [boundaryLinks]="true"
+                                aria-label="Default pagination"
+                                class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
+                                [ellipses]="false"></ngb-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType">
+            </confirm-modal>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer text-right">
+        <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' |
+            translate}}</button>
+    </div>
+    <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+</div>

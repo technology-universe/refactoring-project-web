@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, Input, EventEmitter, OnChanges, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, Output, Input, ViewChild, EventEmitter, OnChanges, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
@@ -9,8 +9,9 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { MapService } from '../../shared/services/map.service';
 import { ShapeModel } from '@shared/models/global.model';
-import { PopupConfig } from '@reused/shared/config/popup.config';
+import { PopupConfig } from '../../reused/popup-data/poup-data.config';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { PopupExtendComponent } from '../popup-data/popup-extend/popup-extend.component';
 
 @Component({
   selector: 'zoning-popup-editor',
@@ -34,6 +35,13 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
    **chỉnh sửa + thêm mới các lớp dữ liệu**
    ****************************************/
   //#region variable golbal
+  @Input() inputShape: ShapeModel;
+  @Input() position: string;
+  @Output() onClose = new EventEmitter<object>();
+  @Output() onSubmit = new EventEmitter<object>();
+  @Output() onSave = new EventEmitter<object>();
+  @ViewChild(PopupExtendComponent) popupExtend;
+
   _data: any;
   _title: string = "";
   _layerData: LayerEditorModel;
@@ -54,16 +62,10 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   coordinates: number[] = [];
   shapeFillInput: ShapeModel;
 
-  @Input() inputShape: ShapeModel;
-  @Input() position: string;
-  @Output() onClose = new EventEmitter<object>();
-  @Output() onSubmit = new EventEmitter<object>();
-  @Output() onSave = new EventEmitter<object>();
-
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
-  defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
+  // defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
   editedLongitude: string = "";
   editedLatitude: string = "";
   //#endregion
@@ -94,7 +96,10 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     this.resetPopup();
 
     if (data) this._isCreatePopup = false;
-    else this._isCreatePopup = true;
+    else {
+      this._isCreatePopup = true;
+      this._notShowingEditorFields = PopupConfig.notShowingEditorCreateFields;
+    }
 
     this._layerData = layerEditor;
     this._title = this._layerData.name;
@@ -134,7 +139,12 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   submitCreate() {
-    this.onSubmit.emit(this._returnData);
+  // console.log(this._returnData)
+    if (this.validate()) {
+      this.onSubmit.emit(this._returnData);
+    } else {
+      console.log('validate not allow');
+    }
   }
 
   saveUpdate() {
@@ -209,6 +219,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
           // check allow share
           this.layerFields = result.data.filter(item => item.allowShare === 1);
           this.filterNotInputFields();
+          // console.log({layerFields: this.layerFields});
         } else {
           this.toast.error(result.message);
         }
@@ -231,6 +242,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   filterNotInputFields() {
+    // console.log({layerFields: this.layerFields});
     for (let field of this.layerFields) {
       if (this.checkShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
@@ -308,7 +320,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     }
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
-    console.log({ _detailInforData: this._detailInforData });
+    // console.log({_detailInforData: this._detailInforData});
   }
 
   orderBySeqNumber = (old, nw) => {
@@ -324,6 +336,36 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this.resetPopup();
+    this.popupExtend.close();
     this.onClose.emit();
+  }
+
+  openInfoModal(title: string, data: any, apiURL: any, item: any) {
+    this.popupExtend.open(title, data, apiURL, item);
+    // this.getLayerFields('ITPMall', '');
+
+  }
+
+  actionPopupExtend($event) {
+    // console.log({ actionPopupExtend: $event });
+    if ($event && $event.type == "get") {
+      for (const [key] of Object.entries(this._returnData)) {
+        if (key === $event.key) {
+          this._returnData[key].value = $event.data.code;
+        }
+      }
+    }
+  }
+
+  validate() {
+    // check require
+    let checkValid = true;
+    for (const [key] of Object.entries(this._returnData)) {
+      if (this._returnData[key].required === 1 && (this._returnData[key].value === '' || !this._returnData[key].value || this._returnData[key].value === null)) {
+        this.toast.warning('Vui lòng nhập ' + this._returnData[key].name + '.');
+        return false
+      }
+    }
+    return checkValid;
   }
 }

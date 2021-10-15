@@ -4,7 +4,7 @@ import { environment } from '@env/environment';
 import { BehaviorSubject } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { ConstantReport } from '@core/constant/api-report/Constant';
-import {Constant } from '@core/constant/api-map/Constant';
+import { Constant } from '@core/constant/api-map/Constant';
 
 import { DatePipe } from '@angular/common';
 import { Workbook } from 'exceljs';
@@ -92,7 +92,7 @@ export class ReportService {
 
         return this.http.get<any>(url, { headers: headers })
     }
-    getListWardOfDistrictCode(districtCode:string='districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
+    getListWardOfDistrictCode(districtCode: string = 'districtCode', sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -105,16 +105,16 @@ export class ReportService {
 
         return this.http.get<any>(url, { headers: headers })
     }
-    callExcel(data:any) {
+    callExcel(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
 
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEEXCEL);
-        return this.http.post(url, data, { headers: headers ,responseType:'blob' });
+        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
     }
-    createReportCtrol(data:any) {
+    createReportCtrol(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -124,7 +124,7 @@ export class ReportService {
         return this.http.post(url, data, { headers: headers });
     }
 
-    saveReportCtrol(data:any) {
+    saveReportCtrol(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -154,23 +154,69 @@ export class ReportService {
 
         return this.http.delete(url, { headers: headers });
     }
+    getListSample() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_LIST_SAMPLE);
+        return this.http.get(url, { headers: headers });
+    }
 
-    // getListPagingStaticList(page: number, sort: string, sortBy: string, searchKey: string) {
+    getReportSample(data) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_SAMPLE_REPORT);
+        return this.http.post(url, data, { headers: headers, responseType: 'blob' });
+    }
+
+    getSampleByID(id) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
+        return a
+    }
+    getDataTable(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
+            .replace('{layer}', layer)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        console.log(url)
+        return this.http.get<any>(url, { headers: headers })
+    }
+    getDataExcel(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
+            .replace('{layer}', layer)
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        console.log(url)
+        // const url = this.mainApiUrl.concat(Constant.GET_EXCELL_BY_LAYER);
+        return this.http.get(url, { headers: headers, responseType: 'blob' });
+    }
+    // getSampleByID(id) {
     //     const headers = new HttpHeaders({
     //         'Content-Type': 'application/json',
-    //         'Authorization': 'Bearer ' + this.token
+    //         'Authorization': 'Bearer ' + this.token,
     //     });
-
-    //     const url = this.systemApiUrl.concat(Constant.SM_MAIL_LIST_PAGING)
-    //         .replace("{page}", "" + page)
-    //         .replace("{sort}", sort)
-    //         .replace("{sortBy}", sortBy)
-    //         .replace("{searchKey}", searchKey);
-    //     return this.http.get(url, { headers: headers });
+    //     const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{id}", id);
+    //     return this.http.get(url, { headers: headers, responseType:'blob'});
     // }
-
     ////////////////////////////////
-
 
     generatePdf(table) {
         jsPdfTable.openSanFont();
@@ -266,6 +312,30 @@ export class ReportService {
             fs.saveAs(blob, 'sheet.xlsx');
         })
     }
-
+    checkDataCallApiRecord(data) {
+        var url="";
+        if (data.wardCode != null && data.wardCode != 'all') {
+            url = `wardCode=${data.wardCode}`;
+        }
+        if (data.districtCode != null && data.districtCode != 'all') {
+            url = url+`&districtCode=${data.districtCode}`;
+        }
+        if (data.year != null) {
+            url = url+`&year=${data.year}`;
+        }
+        if (data.month != null) {
+            url = url+`&month=${data.month}`;
+        }
+        if (data.quarter != null) {
+            url = url+`&quarter=${data.quarter}`;
+        }
+        if (data.fromDate != null) {
+            url = url+`&fromDate=${data.fromDate}`;
+        }
+        if (data.toDate != null) {
+            url = url+`&toDate=${data.toDate}`;
+        }
+        return url
+    }
 
 }

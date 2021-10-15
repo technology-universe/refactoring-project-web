@@ -18,7 +18,7 @@ import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confir
 })
 export class Level1Component implements OnInit {
     listProvince: ProvinceModel[] = []
-
+    listProvinceSync : ProvinceModel[] = []
     //pagination
     page: number = 1;
     pageSize: number = 10;
@@ -41,6 +41,7 @@ export class Level1Component implements OnInit {
     // ẩn nút chi tiết modal
     isHide: boolean
     isLoading: boolean;
+    isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
@@ -68,6 +69,9 @@ export class Level1Component implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listProvince = result['data']
+                if (this.isSearch == false) {
+                    this.listProvinceSync = this.listProvince
+                }
             }
             else {
                 this.toast.error(result.message);
@@ -105,6 +109,7 @@ export class Level1Component implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string'];
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -136,7 +141,7 @@ export class Level1Component implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as ProvinceModel
-            if (this.listProvince.length == 0) {
+            if (this.listProvinceSync.length == 0) {
                 await this.service.createProvince(data).then(rs => {
                     if (rs['code'] == 0) {
                         createMes = 0
@@ -148,7 +153,7 @@ export class Level1Component implements OnInit {
             }
             else {
                 let exist = 0
-                for (let province of this.listProvince) {
+                for (let province of this.listProvinceSync) {
                     if (province.lgspId == lgsp.MATINHTHANH) {
                         exist = 1;
                         if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)) {
@@ -206,14 +211,14 @@ export class Level1Component implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList) {
-            if (this.listProvince.length == 0) {
+            if (this.listProvinceSync.length == 0) {
                 this.createCount++
                 // show list in modal
                 lgsp.PHANLOAI = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let province of this.listProvince) {
+                for (let province of this.listProvinceSync) {
                     if (province.lgspId == lgsp.MATINHTHANH) {
                         exist = 1;
                         if (!(province.code == lgsp.MATINHTHANH && province.name == lgsp.TENTINHTHANH)) {
@@ -238,7 +243,11 @@ export class Level1Component implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PHANLOAI < b.PHANLOAI ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'Mã tỉnh thành': item.MATINHTHANH,
+            'Tên tỉnh thành': item.TENTINHTHANH,
+            'Phân loại': item.PHANLOAI
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;

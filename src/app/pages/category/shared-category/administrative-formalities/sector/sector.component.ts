@@ -37,13 +37,14 @@ export class SectorComponent implements OnInit {
 
     lgspList: LgspAdmstrProcedSectorModel[] = []
     listSector: SectorModel[] = []
+    listSectorSync: SectorModel[] = []
     searchKey: string = "";
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
     isHide: boolean
     isLoading: boolean;
-    
+    isSearch: boolean = false;
     constructor(private router: Router, private service: SectorService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         private lgspService: LgspService, public translate: TranslateService) {
@@ -69,6 +70,9 @@ export class SectorComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listSector = result['data']
+                if (this.isSearch == false) {
+                    this.listSectorSync  = this.listSector
+                }
             }
             else {
                 this.toast.error(result.message);
@@ -106,6 +110,7 @@ export class SectorComponent implements OnInit {
 
     search($event) {
         this.page = 1
+        this.isSearch = true
         this.searchKey = $event['search_string'];
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
@@ -143,7 +148,7 @@ export class SectorComponent implements OnInit {
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
             } as SectorModel
-            if (this.listSector.length == 0){
+            if (this.listSectorSync.length == 0){
                 await this.service.create(data).then(rs =>{
                     if (rs['code'] == 0){
                         createMes = 0
@@ -155,7 +160,7 @@ export class SectorComponent implements OnInit {
             }
             else {
                 let exist = 0
-                for (let sector of this.listSector){
+                for (let sector of this.listSectorSync){
                     if (sector.lgspId == lgsp.LinhVucID){
                         exist = 1;
                         if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
@@ -214,13 +219,13 @@ export class SectorComponent implements OnInit {
         let exist = 0
         this.notifyModal.listItem = []
         for (let lgsp of this.lgspList){
-            if (this.listSector.length == 0){
+            if (this.listSectorSync.length == 0){
                 this.createCount++
                 lgsp.PhanLoai = "Tạo mới"
                 this.notifyModal.listItem = this.lgspList
             }
             else {
-                for (let sector of this.listSector){
+                for (let sector of this.listSectorSync){
                     if (sector.lgspId == lgsp.LinhVucID){
                         exist = 1;
                         if (!(sector.code == lgsp.MaLinhVuc && sector.name == lgsp.TenLinhVuc)){
@@ -243,7 +248,12 @@ export class SectorComponent implements OnInit {
             }
         }
         this.notifyModal.listItem.sort((a: any, b: any) => (a.PhanLoai < b.PhanLoai ? -1 : 1))
-
+        this.notifyModal.listItem = this.notifyModal.listItem.map(item => ({
+            'ID lĩnh vực': item.LinhVucID,
+            'Mã lĩnh vực': item.MaLinhVuc,
+            'Tên lĩnh vực': item.TenLinhVuc,
+            'Phân loại': item.PhanLoai
+        }));
         this.title = "warning-conflict-data";
         if (this.createCount == 0 && this.updateCount == 0) {
             this.isHide = false;
