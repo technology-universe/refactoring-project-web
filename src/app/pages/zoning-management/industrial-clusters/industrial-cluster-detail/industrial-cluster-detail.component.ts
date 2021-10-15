@@ -165,22 +165,22 @@ export class IndustrialClusterDetailComponent implements OnInit {
   openIndustrialClusterDetailCreate(indCltDelId: string, isEdit: number) {
     // 1: no load data (create), 2: load data (create/detail)
     // check constraint
-    if (indCltDelId == '' && isEdit == 1) {
-      let parent = this.numOfIndClusterDetail
-      let child = this.listIndustrialClustersDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (indCltDelId == '' && isEdit == 1) {
+    //   let parent = this.numOfIndClusterDetail
+    //   let child = this.listIndustrialClustersDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
     //
     if (!this.isShowIndCltDetailCreate) {
       if (isEdit == 1) {

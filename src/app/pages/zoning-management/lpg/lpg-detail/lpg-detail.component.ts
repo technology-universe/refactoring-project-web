@@ -163,22 +163,22 @@ export class LpgDetailComponent implements OnInit {
   //#endregion
 
   openLPGDetailCreate(lpgDetId: string, isEdit: number) {
-    if (lpgDetId == '' && isEdit == 1) {
-      let parent = this.numOfLpgDetail
-      let child = this.listLpgDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (lpgDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfLpgDetail
+    //   let child = this.listLpgDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
 
     if (!this.isShowLpgDetailCreate) {
       this._lpgDetailCreate.lpgCode = this.lpgCode;
