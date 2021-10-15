@@ -122,6 +122,11 @@ table.table {
     height: 100%!important;
   }
 
+  &.full-height-tabs {
+    min-height: calc(100vh - 15rem);
+    height: 100%!important;
+  }
+
   .card-body{
     padding: 1rem!important;
 
