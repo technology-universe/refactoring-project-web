@@ -3,6 +3,9 @@ export const Constant = {
     GET_MALL: 'Mall/{id}',
     GET_MARKET: 'Market/{id}',
 
+    GET_RECORD_BY_LAYER: '{layer}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
+    GET_EXCELL_BY_LAYER: '{layer}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
+
     GET_ALL_INDUSTRIAL_CLUSTER: 'IndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_ALL_MALL: 'Mall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_ALL_MARKET: 'Market?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
