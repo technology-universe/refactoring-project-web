@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LgspReligion } from '../../shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-religion',
@@ -42,7 +43,7 @@ export class ReligionComponent implements OnInit {
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(private router: Router, private service: ReligionService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: ReligionService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -67,7 +68,7 @@ export class ReligionComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -113,11 +114,20 @@ export class ReligionComponent implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspReligion[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTonGiao').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspReligion[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
     }
     //
@@ -265,7 +275,5 @@ export class ReligionComponent implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        this.isLoading = false
-        this.notifyModal.open();
     }
 }

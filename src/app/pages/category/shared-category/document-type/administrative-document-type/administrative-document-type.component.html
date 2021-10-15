@@ -17,15 +17,13 @@
                 <table class="table table-hover">
                     <thead class="table-light">
                         <tr>
-                            <th></th>
-                            <th>{{'category-administrative-document-type-code' | translate}}</th>
+                            <th style="width: 30%;">{{'category-administrative-document-type-code' | translate}}</th>
                             <th>{{'category-administrative-document-type-name' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let administrativeDocumentType of allAdministrativeDocumentTypes | slice: (page-1) * pageSize : page * pageSize">
-                            <td style="height: 45px;"></td>
-                            <td>{{administrativeDocumentType.code}}</td>
+                            <td style="height: 45px;">{{administrativeDocumentType.code}}</td>
                             <td>{{administrativeDocumentType.name}}</td>
                         </tr>
                     </tbody>

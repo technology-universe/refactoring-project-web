@@ -114,7 +114,7 @@ export class HideComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -150,13 +150,13 @@ export class HideComponent implements OnInit {
                         this.toast.success(this.translate.instant("hide-success"));
                     }
                     else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                     this.routerService.navigate(['category/industry-and-trade/20'], { queryParams: {} });
                 })
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

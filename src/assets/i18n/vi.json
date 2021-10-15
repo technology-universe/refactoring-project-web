@@ -840,7 +840,7 @@
     "show": "Hiện",
     "hide": "Ẩn",
 
-    "category-nationality_category_title": "Quốc tịch",
+    "category-nationality_category_title": "Quốc gia, quốc tịch",
     "category-nationality-id" : "Id quốc tịch",
     "category-nationality-code2" : "Mã quốc gia, quốc tịch",
     "category-nationality-code3" : "Mã 3 ký tự",
@@ -873,10 +873,10 @@
     "category-administrative-document-type-code" : "Mã",
     "category-administrative-document-type-name" : "Tên",
 
-    "category-state-agency_category_title": "Cơ quan",
+    "category-state-agency_category_title": "Cơ quan, tổ chức",
     "category-state-agency-id" : "Id cơ quan",
-    "category-state-agency-code" : "Mã cơ quan",
-    "category-state-agency-name" : "Tên cơ quan",
+    "category-state-agency-code" : "Mã cơ quan, tổ chức",
+    "category-state-agency-name" : "Tên cơ quan, tổ chức",
 
     "category-product-sector_category_title": "Ngành sản phẩm",
     "category-product-sector-name": "Tên ngành",
@@ -1125,15 +1125,16 @@
     "category-product-quality_code_require": "Vui lòng nhập mã chất lượng sản phẩm hàng hóa thuộc ngành công thương",
     "category-product-quality-hide-title": "Ẩn danh mục Chất lượng sản phẩm hàng hóa thuộc ngành công thương",
 
-    "category-process-time_title": "Dữ liệu thời gian xử lý hồ sơ",
+    "category-process-time_title": "Thời gian xử lý hồ sơ",
     "category-process-time-name": "Tên",
     "category-process-time-code": "Mã",
     "category-process-time-description": "Mô tả",
 
-    "category-attached-file-type_title": "Dữ liệu thành phần hồ sơ đính kèm của thủ tục hành chính",
+    "category-attached-file-type_title": "Hồ sơ đính kèm TTHC",
     "category-attached-file-type-name": "Tên",
     "category-attached-file-type-code": "Mã",
     "category-attached-file-type-description": "Mô tả",
+    "category-attached-file-type-detail": "Xem chi tiết hồ sơ đính kèm",
 
     "category-file-status_category_title": "Tình trạng hồ sơ",
     "category-file-status-name": "Tên",
@@ -1143,7 +1144,7 @@
     "category-file-status-update-success": "Cập nhật tình trạng hồ sơ thành công",
     "category-file-status-update-failed": "Cập nhật tình trạng hồ sơ thất bại",
 
-    "category-department_category_title": "Phòng quan",
+    "category-department_category_title": "Phòng ban",
     "category-department-title": "Phòng ban",
     "category-department-name": "Tên phòng ban",
     "category-department-code": "Mã phòng ban",
@@ -1207,7 +1208,7 @@
     "sync-config-task-status-upd": "Cập nhật trạng thái lần cuối",
     "sync-config-task-create-at": "Ngày tạo",
     "sync-config-task-jobName": "Tên công việc",
-    "sync-config-task-sync-date": "Thời gian động bộ định kỳ",
+    "sync-config-task-sync-date": "Thời gian đồng bộ định kỳ",
     "sync-config-task-confirmdelete_title": "Chắc chắn xóa tác vụ này?",
     "sync-config-task-confirmdelete_subtitle": "Sau khi xóa thành công, tác vụ này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "sync-config-task_name_require": "Vui lòng nhập tên tác vụ",
@@ -1985,7 +1986,9 @@
 	"zoning-management-trade-rev-of-mrat-invalid": "Doanh thu bán lẻ hàng hóa và dịch vụ không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-trade-avg-grow-of-exp-invalid": "Tăng trưởng bình quân kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-trade-rev-of-exp-invalid": "Doanh thu kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
-    "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)"
-	    
+    "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+
+    "category-sync-error": "Đồng bộ thất bại. Vui lòng thử lại."
+
 }
 

@@ -4,7 +4,6 @@ import { SharedModule } from '@shared/shared.module';
 import { ReusedModule } from '@reused/reused.module';
 import { TreeTableModule } from 'primeng/treetable';
 import { DepartmentRoutingModule } from './department-routing.module';
-
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
 import { HideComponent } from './hide/hide.component';
@@ -16,7 +15,7 @@ import { HideComponent } from './hide/hide.component';
     SharedModule,
     ReusedModule,
     TreeTableModule,
-    DepartmentRoutingModule
+    DepartmentRoutingModule,
   ]
 })
 export class DepartmentModule { }
