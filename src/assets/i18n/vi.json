@@ -383,6 +383,7 @@
     "schedule-day_off_delete_title": "Chắc chắn xóa lịch nghỉ?",
     "schedule-day_off_delete_subtitle": "Sau khi xóa thành công, lịch nghỉ sẽ không còn được áp dụng và không thể phục hồi lại được.",
     "schedule-day_off_delete_success": "Xóa lịch nghỉ thành công",
+    "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",

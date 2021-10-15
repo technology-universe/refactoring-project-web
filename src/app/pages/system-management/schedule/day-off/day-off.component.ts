@@ -86,7 +86,6 @@ export class DayOffComponent implements OnInit {
   }
 
   submitAction(data: DayOffModalReturnModel){
-    console.log(123)
     if (data.action == "create"){
       this.submitCreate(data.data);
     }
@@ -97,41 +96,46 @@ export class DayOffComponent implements OnInit {
   }
   //check ngày bắt đầu ngày < kết thúc
   submitCreate(data: ActionDayOffModel){
-    try {
-      this.scheduleService.createDayOffSchedule(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._actionModal.close();
-          this.toast.success(this.translate.instant("schedule-day_off_create_success"));
-          this.loadData(this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
+    if (this.checkValidStartEndDay(data)){ 
+      try {
+        this.scheduleService.createDayOffSchedule(data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this._actionModal.close();
+            this.toast.success(this.translate.instant("schedule-day_off_create_success"));
+            this.loadData(this.searchKey);
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
         this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+      }
     }
   }
 
   submitUpdate(id: string, data: ActionDayOffModel){
-    try {
-      this.scheduleService.updateDayOffSchedule(id, data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this._actionModal.close();
-          this.toast.success(this.translate.instant("schedule-day_off_update_success"));
-          this.loadData(this.searchKey);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
+    if (this.checkValidStartEndDay(data)){
+      try {
+        this.scheduleService.updateDayOffSchedule(id, data).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this._actionModal.close();
+            this.toast.success(this.translate.instant("schedule-day_off_update_success"));
+            this.loadData(this.searchKey);
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
         this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+      }
     }
+    
   }
 
   submitDelete(id: string){
@@ -155,6 +159,14 @@ export class DayOffComponent implements OnInit {
 
   formatDate(date: string){
     return Basic.formatDate(date);
+  }
+
+  checkValidStartEndDay(data: ActionDayOffModel) :boolean{
+    if (data.endDate < data.startDate) {
+      this.toast.error(this.translate.instant("schedule-day_off_invalid_input_start_stop"));
+      return false;
+    }
+    else return true;
   }
 
 }
