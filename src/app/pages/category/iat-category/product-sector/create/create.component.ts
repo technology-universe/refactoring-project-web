@@ -203,6 +203,7 @@ export class CreateComponent implements OnInit {
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
+                parentId: jsonNode.parentId,
                 show: jsonNode.show,
                 syncDate: jsonNode.syncDate,
             },
@@ -214,25 +215,60 @@ export class CreateComponent implements OnInit {
     // tạo TreeTable (PrimeNG)
     loadTreeTable() {
         this.loading = true;
-        let listDepartment = []
+        let listProductSector = []
         try {
             this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    listDepartment = result.data;
-                    listDepartment = listDepartment.filter(s => s.id != this.productId)
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < listDepartment.length; i++) {
-                        const product = listDepartment[i];
-                        let treeNode = this.json2TreeNode(product);
-                        let treeNodeItem = new TreeNodeItem(product.id, product.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
+                    listProductSector = result.data;
+                    listProductSector = listProductSector.filter(s => s.id != this.productId)
+
+                    if (this.productId) {
+                        this.service.getChildren(this.productId, 'code', 'asc', '').subscribe(rs => {
+                            let result = rs as ApiReturnModel;
+                            if (result.code == 0) {
+                                let listChildren = result.data
+
+                                listChildren.forEach(child => {
+                                    listProductSector = listProductSector.filter(s => s.code != child.code)
+                                })
+
+                                this.treeService.nodeArray = []
+                                this.treeService.treeNodes = []
+                                for (let i = 0; i < listProductSector.length; i++) {
+                                    const economic = listProductSector[i];
+                                    let treeNode = this.json2TreeNode(economic);
+                                    let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                                    this.treeService.nodeArray.push(treeNodeItem);
+                                }
+
+                                this.treeService.buildTree();
+                                this.treeNodes = this.treeService.treeNodes
+                                this.treeService.nodeArray = []
+
+                                this.loading = false;
+                            } else {
+                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                            }
+                        }, error => {
+                            this.toast.error(error.statusText);
+                        })
+                    }
+                    else {
+                        this.treeService.nodeArray = []
+                        this.treeService.treeNodes = []
+                        for (let i = 0; i < listProductSector.length; i++) {
+                            const economic = listProductSector[i];
+                            let treeNode = this.json2TreeNode(economic);
+                            let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                            this.treeService.nodeArray.push(treeNodeItem);
+                        }
+
+                        this.treeService.buildTree();
+                        this.treeNodes = this.treeService.treeNodes
+                        this.treeService.nodeArray = []
                     }
 
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes
-                    this.treeService.nodeArray = []
 
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -244,7 +280,7 @@ export class CreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;
+        
     }
 
     onNodeSelect(event) {

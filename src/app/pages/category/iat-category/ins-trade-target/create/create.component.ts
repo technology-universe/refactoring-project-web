@@ -201,6 +201,7 @@ export class CreateComponent implements OnInit {
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
+                parentId: jsonNode.parentId,
                 show: jsonNode.show,
                 syncDate: jsonNode.syncDate,
             },
@@ -212,25 +213,57 @@ export class CreateComponent implements OnInit {
     // tạo TreeTable (PrimeNG)
     loadTreeTable() {
         this.loading = true;
-        let listDepartment = []
+        let listInsTarget = []
         try {
             this.service.getListShow(this.service.apiUrl, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    listDepartment = result.data;
-                    listDepartment = listDepartment.filter(s => s.id != this.insTradeTargetId)
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < listDepartment.length; i++) {
-                        const target = listDepartment[i];
-                        let treeNode = this.json2TreeNode(target);
-                        let treeNodeItem = new TreeNodeItem(target.id, target.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
+                    listInsTarget = result.data;
+                    listInsTarget = listInsTarget.filter(s => s.id != this.insTradeTargetId)
 
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes
-                    this.treeService.nodeArray = []
+                    if (this.insTradeTargetId) {
+                        this.service.getChildren(this.insTradeTargetId, 'code', 'asc', '').subscribe(rs => {
+                            let result = rs as ApiReturnModel;
+                            if (result.code == 0) {
+                                let listChildren = result.data
+
+                                listChildren.forEach(child => {
+                                    listInsTarget = listInsTarget.filter(s => s.code != child.code)
+                                })
+
+                                this.treeService.nodeArray = []
+                                this.treeService.treeNodes = []
+                                for (let i = 0; i < listInsTarget.length; i++) {
+                                    const target = listInsTarget[i];
+                                    let treeNode = this.json2TreeNode(target);
+                                    let treeNodeItem = new TreeNodeItem(target.id, target.parentId, treeNode);
+                                    this.treeService.nodeArray.push(treeNodeItem);
+                                }
+
+                                this.treeService.buildTree();
+                                this.treeNodes = this.treeService.treeNodes
+                                this.treeService.nodeArray = []
+                            } else {
+                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                            }
+                        }, error => {
+                            this.toast.error(error.statusText);
+                        })
+                    }
+                    else {
+                        this.treeService.nodeArray = []
+                        this.treeService.treeNodes = []
+                        for (let i = 0; i < listInsTarget.length; i++) {
+                            const target = listInsTarget[i];
+                            let treeNode = this.json2TreeNode(target);
+                            let treeNodeItem = new TreeNodeItem(target.id, target.parentId, treeNode);
+                            this.treeService.nodeArray.push(treeNodeItem);
+                        }
+
+                        this.treeService.buildTree();
+                        this.treeNodes = this.treeService.treeNodes
+                        this.treeService.nodeArray = []
+                    }
 
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

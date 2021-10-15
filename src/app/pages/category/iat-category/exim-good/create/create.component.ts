@@ -153,7 +153,7 @@ export class CreateComponent implements OnInit {
         data.code = data.code.trim().replace(/ +/g, ' ');
         data.name = data.name.trim().replace(/ +/g, ' ');
         data.unit = data.unit.trim().replace(/ +/g, ' ');
-        
+
         data.parentCode = this.parentCode == '' ? null : this.parentCode;
         data.parentId = this.parentId == '' ? null : this.parentId;
         data.show = this.showValue
@@ -217,6 +217,7 @@ export class CreateComponent implements OnInit {
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
+                parentId: jsonNode.parentId,
                 show: jsonNode.show,
                 syncDate: jsonNode.syncDate,
             },
@@ -235,18 +236,50 @@ export class CreateComponent implements OnInit {
                 if (result.code == 0) {
                     listExim = result.data;
                     listExim = listExim.filter(s => s.id != this.eximGoodId)
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < listExim.length; i++) {
-                        const eximGood = listExim[i];
-                        let treeNode = this.json2TreeNode(eximGood);
-                        let treeNodeItem = new TreeNodeItem(eximGood.id, eximGood.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
 
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes
-                    this.treeService.nodeArray = []
+                    if (this.eximGoodId) {
+                        this.service.getChildren(this.eximGoodId, 'code', 'asc', '').subscribe(rs => {
+                            let result = rs as ApiReturnModel;
+                            if (result.code == 0) {
+                                let listChildren = result.data
+
+                                listChildren.forEach(child => {
+                                    listExim = listExim.filter(s => s.code != child.code)
+                                })
+
+                                this.treeService.nodeArray = []
+                                this.treeService.treeNodes = []
+                                for (let i = 0; i < listExim.length; i++) {
+                                    const exim = listExim[i];
+                                    let treeNode = this.json2TreeNode(exim);
+                                    let treeNodeItem = new TreeNodeItem(exim.id, exim.parentId, treeNode);
+                                    this.treeService.nodeArray.push(treeNodeItem);
+                                }
+
+                                this.treeService.buildTree();
+                                this.treeNodes = this.treeService.treeNodes
+                                this.treeService.nodeArray = []
+                            } else {
+                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                            }
+                        }, error => {
+                            this.toast.error(error.statusText);
+                        })
+                    }
+                    else {
+                        this.treeService.nodeArray = []
+                        this.treeService.treeNodes = []
+                        for (let i = 0; i < listExim.length; i++) {
+                            const exim = listExim[i];
+                            let treeNode = this.json2TreeNode(exim);
+                            let treeNodeItem = new TreeNodeItem(exim.id, exim.parentId, treeNode);
+                            this.treeService.nodeArray.push(treeNodeItem);
+                        }
+
+                        this.treeService.buildTree();
+                        this.treeNodes = this.treeService.treeNodes
+                        this.treeService.nodeArray = []
+                    }
 
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
