@@ -830,6 +830,7 @@
     "category-admstrproced-level-name": "Tên",
     "category-admstrproced-level-name-1": "Cấp độ",
     "category-admstrproced-resolved": "Số ngày giải quyết",
+    "category-sync-error": "Đồng bộ thất bại. Vui lòng thử lại.",
 
     "create-success": "Tạo mới thành công",
     "update-success": "Cập nhật thành công",
