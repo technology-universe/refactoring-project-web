@@ -37,6 +37,10 @@
                         <i class="mdi mdi-shield-key-outline mr-2 text-warning"></i>
                         {{'auth_user-change_pass' | translate}}
                     </a>
+                    <a class="dropdown-item" [routerLink]="['/user/schedule/work']">
+                        <i class="mdi mdi mdi-calendar-month mr-2 text-info"></i>
+                        {{'auth_user-schedule' | translate}}
+                    </a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" (click)="submitLogout()">
                       <i class="mdi mdi-logout mr-2 text-danger"></i>
