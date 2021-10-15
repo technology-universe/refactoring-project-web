@@ -6,6 +6,7 @@ import { ProcessTimeService } from '../../shared/services/process-time.service';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-process-time',
@@ -23,7 +24,7 @@ export class ProcessTimeComponent implements OnInit {
   sortOrder: string = 'asc'
   differ: any
 
-  constructor(private router: Router, private service: ProcessTimeService, public toast: ToastrService,
+  constructor(public authService: AuthService, private router: Router, private service: ProcessTimeService, public toast: ToastrService,
     private basicService: BasicService, public activatedRoute: ActivatedRoute) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -44,7 +45,7 @@ export class ProcessTimeComponent implements OnInit {
         this.listProcessTime = result['data']
       }
       else {
-        this.toast.error(result.message);
+        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
     })
   }

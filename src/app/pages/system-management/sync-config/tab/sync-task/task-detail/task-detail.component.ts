@@ -43,6 +43,7 @@ export class TaskDetailComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.taskDetail = result.data;
+                    this.taskDetail.execDate = formatDate(this.taskDetail.execDate, 'dd/MM/yyyy', 'en-US')
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }

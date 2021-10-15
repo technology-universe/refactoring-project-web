@@ -1,0 +1,120 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <!-- <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-calendar-text mdi-18px"></i></span> 
+            {{'schedule-work_title' | translate}}
+        </h3> -->
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" routerLink="/system-management/schedule"><i class="mdi mdi-keyboard-backspace"></i></button>
+       </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-system_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a routerLink="/system-management/schedule">{{"sidebar-menu-system_management_schedule" | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"schedule-work_title" | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-header text-center mt-2">
+            <h3 class="page-title text-uppercase">
+                {{'schedule-work_by_shift' | translate}}
+            </h3>
+        </div>
+        <div class="card-body mt-2">
+            <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
+            <div class="row">
+                <div class="col-12">
+                    <perfect-scrollbar [config]="scrollbarConfig" style="width: 100%;">
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <th colspan="2">{{'schedule-shift' | translate}}</th> 
+                                    <th colspan="2" *ngFor="let date of dates" class="text-center">
+                                        {{date | translate}}
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2">
+                                        <b class="pl-2">{{'global-morning' | translate}}</b>
+                                    </td>
+                                    <td>
+                                        <span>{{'global-from' | translate}}</span>
+                                    </td>
+                                    <ng-container *ngFor="let data of allData">
+                                        <td rowspan="2" class="text-center">
+                                            <input type="checkbox" class="form-group form-check-input" (change)="updatingEvent()" [(ngModel)]="data.shiftM.active" title="{{'schedule-on_off_shift' | translate}}">
+                                        </td>
+                                        <td class="center-row">
+                                            <input type="time" [disabled]="data.shiftM.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftM.startTime"/>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span>{{'global-to' | translate}}</span>
+                                    </td>
+                                    <td *ngFor="let data of allData" class="center-row">
+                                        <input type="time" [disabled]="data.shiftM.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftM.endTime"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2">
+                                        <b class="pl-2">{{'global-afternoon' | translate}}</b>
+                                    </td>
+                                    <td>
+                                        <span>{{'global-from' | translate}}</span>
+                                    </td>
+                                    <ng-container *ngFor="let data of allData">
+                                        <td rowspan="2" class="text-center">
+                                            <input type="checkbox" title="{{'schedule-on_off_shift' | translate}}" class="form-group form-check-input" (change)="updatingEvent()" [(ngModel)]="data.shiftA.active">
+                                        </td>
+                                        <td class="center-row">
+                                            <input type="time" [disabled]="data.shiftA.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftA.startTime"/>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span>{{'global-to' | translate}}</span>
+                                    </td>
+                                    <td *ngFor="let data of allData" class="center-row">
+                                        <input type="time" [disabled]="data.shiftA.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftA.endTime"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2">
+                                        <b class="pl-2">{{'global-evening' | translate}}</b>
+                                    </td>
+                                    <td>
+                                        <span>{{'global-from' | translate}}</span>
+                                    </td>
+                                    <ng-container *ngFor="let data of allData">
+                                        <td rowspan="2" class="text-center">
+                                            <input type="checkbox" title="{{'schedule-on_off_shift' | translate}}" class="form-group form-check-input" (change)="updatingEvent()" [(ngModel)]="data.shiftE.active">
+                                        </td>
+                                        <td class="center-row">
+                                            <input type="time" [disabled]="data.shiftE.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftE.startTime"/>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span>{{'global-to' | translate}}</span>
+                                    </td>
+                                    <td *ngFor="let data of allData" class="center-row">
+                                        <input type="time" [disabled]="data.shiftE.active == 0" (change)="updatingEvent()" [(ngModel)]="data.shiftE.endTime"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </perfect-scrollbar>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right" *ngIf="isUpdating">
+            <button class="btn btn-secondary" (click)="discardAllChanges()"><i class="mdi mdi-refresh"></i> {{'global_discard-all-changes' | translate}}</button>
+            <button class="btn btn-success" (click)="saveChanges()"><i class="mdi mdi-content-save"></i> {{'global_submit-changes' | translate}}</button>
+        </div>
+    </div>
+</div>

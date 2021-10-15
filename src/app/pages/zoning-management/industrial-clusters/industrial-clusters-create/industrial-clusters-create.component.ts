@@ -379,12 +379,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     closeIndustrialClusterDetail() {
-        this.isCreatePage = false
-        // this.isShowIndCltDet = false;
-        // this.indCltId = this.service.indCltId;
-        // this.getCareers()
-        // this.getStage()
-        // this.loadData()
+        this.isShowIndCltDet = false
     }
     //#endregion
 
