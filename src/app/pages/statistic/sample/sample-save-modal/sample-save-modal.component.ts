@@ -19,7 +19,7 @@ export class SampleSaveModalComponent implements OnInit {
   fileName: string;
   yearReport: number;
 
-  @ViewChild('saveStatsModal') modal: any;
+  @ViewChild('saveSampleModal') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 

@@ -19,7 +19,8 @@
     flex-wrap: nowrap;
     flex-direction: column;
     &:not(.sub-menu) {
-      padding-bottom: 10px;
+      // padding-bottom: 10px;
+      padding-bottom: 0;
     }
 
     .nav-item {
@@ -605,5 +606,49 @@
 }
 
 .scrollbar-config {
-  max-height: calc(100vh - 155px);
+  height: calc(100vh - 165px);
+}
+
+.introduced-title {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  p {
+    font-size: .7rem !important;
+    margin-bottom: 0;
+    &.copyright {
+      font-size: .55rem !important;
+      font-weight: 600;
+    }
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .scrollbar-config {
+    height: calc(100vh - 150px)!important;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .scrollbar-config {
+    height: calc(100vh - 150px)!important;
+  }
+}
+
+@media screen and (min-width: 1366px) {
+  .scrollbar-config {
+    height: calc(100vh - 150px)!important;
+  }
+}
+
+// @media screen and (min-width: 1440px) {
+//   .scrollbar-config {
+//     height: calc(100vh - 150px)!important;
+//   }
+// }
+
+@media screen and (min-width: 1600px) {
+  .scrollbar-config {
+    height: calc(100vh - 165px)!important;
+  }
 }

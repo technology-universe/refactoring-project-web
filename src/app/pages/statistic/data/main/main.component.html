@@ -17,10 +17,10 @@
             <div class="card full-height">
                 <perfect-scrollbar style="max-height: calc(100vh - 150px);" [config]="scrollbarConfig">
                     <div class="card-body">
-                        <h4>{{"statistic-infor" | translate }}</h4>
+                        <h4>{{"statistic-infor" | translate }} </h4>
                         <div class="line mt-3"></div>
                         <div class="ml-2 mt-3">
-                            <h5>{{"statistic-data" | translate }}</h5>
+                            <h5>{{"statistic-data" | translate }}<span class="valid"> *</span></h5>
                             <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="layer" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
                         </div>
                         <div class="ml-2 mt-3">
@@ -37,7 +37,7 @@
                             <!-- Range By Time -->
                             <div class="pl-2" style="margin-bottom: 0.5rem !important;" >
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
-                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)" [(ngModel)]="statisticByTimeId">
+                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)" [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime()">
                                     <option class="title" value= "null">{{'statistic-range_by_time-selectbox_title'| translate}}</option>
                                     <option value="Date2Date">{{'statistic-range_by_time-d2d' | translate}}</option>
                                     <option value="Month">{{'statistic-range_by_time-month' | translate}}</option>
@@ -46,25 +46,25 @@
                                 </select>
                                 <!-- date to date -->
                                 <div *ngIf="statisticByTimeId === 'Date2Date'" class="row">
-                                    <div class="col-md-6 col-12 pr-1">
-                                        <label for="from-date">{{'statistic-range_by_time-d2d_from' |
+                                    <div class="col-md-12 col-12 d-flex justify-content-end align-items-center pr-0">
+                                        <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
-                                        <div class="input-group">
+                                        <div class="input-group col-md-8 col-8">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
                                             <input type="date" [(ngModel)]="selectionFromDate"
-                                                class="form-control custom-date-select" id="from-date" placeholder="">
+                                                class="form-control custom-date-select padInput" id="from-date" placeholder="" [ngClass]="valid ? 'red' : ''">
                                         </div>
                                     </div>
-                                    <div class="col-md-6 col-12 pl-1">
-                                        <label for="to-date">{{'statistic-range_by_time-d2d_to' | translate}}</label>
-                                        <div class="input-group">
+                                    <div class="col-md-12 col-12 d-flex justify-content-end align-items-center pr-0">
+                                        <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' | translate}}</label>
+                                        <div class="input-group col-md-8 col-8">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
                                             <input type="date" [(ngModel)]="selectionToDate"
-                                                class="form-control custom-date-select" id="to-date" placeholder="">
+                                                class="form-control custom-date-select padInput" id="to-date" placeholder="" [ngClass]="valid ? 'red' : ''">
                                         </div>
                                     </div>
                                 </div>
@@ -140,7 +140,7 @@
                             <!-- Range By Zone -->
                             <div class="pl-2" style="margin-bottom: 0.63rem !important;" >
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
-                                <select style="margin-bottom: 0.63rem;" class="form-control custom-select" (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict">
+                                <select style="margin-bottom: 0.63rem;" class="form-control custom-select" (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict" [disabled]="isDisabledZone()">
                                     <option class="title" value=null>{{'statistic-range_by_zone-district' | translate}}</option>
                                     <option value="all">{{'statistic-range-all' | translate}}</option>
                                     <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
@@ -180,11 +180,15 @@
                 <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
             </div>
             <div class="card report-detail">
-                <div class="card-body">
-                    <perfect-scrollbar [config]="scrollbarConfig">
-                        <report-detail></report-detail>
-                    </perfect-scrollbar>
+                <div class="bodycard">
+                    <report-detail></report-detail>
+
                 </div>
+                <!-- <div class="card-body"> -->
+                    <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->
+                        <!-- <report-detail></report-detail> -->
+                    <!-- </perfect-scrollbar> -->
+                <!-- </div> -->
             </div>
         </div>
     </div>
