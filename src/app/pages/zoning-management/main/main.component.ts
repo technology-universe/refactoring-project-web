@@ -37,6 +37,8 @@ import { MallDetailService } from '../shared/services/mall-detail.service';
 import { LpgDetailService } from '../shared/services/lpg-detail.service';
 import { PetrolDetailService } from '../shared/services/petrol-detail.service';
 import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
+import { LayerFormComponent } from '../layer-form/layer-form.component';
+import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
 
 @Component({
   selector: 'app-main',
@@ -65,6 +67,8 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(PetrolComponent) _petrol;
   @ViewChild(LpgComponent) _lpg;
   @ViewChild(TradeSectorComponent) _tradeSector;
+  @ViewChild(LayerFormComponent) _layerForm;
+  @ViewChild(ElectricityEnergyComponent) _electricityEnergy;
 
   @Input() data: any;
   // map
@@ -90,6 +94,8 @@ export class MainComponent implements AfterViewInit {
   isShowLpg: boolean = false;
   isShowPetrol: boolean = false;
   isShowTradeSector: boolean = false;
+  isShowLayerForm: boolean = false;
+  isShowElectricityEnergy: boolean = false;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
@@ -328,6 +334,18 @@ export class MainComponent implements AfterViewInit {
         this._popupEditor.close();
         this._popup.close();
         break;
+      case "layerform":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+      case "electricityenergy":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
 
 
       default:
@@ -476,14 +494,14 @@ export class MainComponent implements AfterViewInit {
     })
   }
 
-  zoomToFeature($event){
+  zoomToFeature($event) {
     // console.log($event)
     if ($event.data.shape) {
       this.clickObjClass = $event.layer;
       let shape = $event.data.shape.value as ShapeModel;
       this._objectId = $event.data.objectId.value;
-      this.getClickData({Id: $event.data.id.value})
-      if (shape.type === "Point"){
+      this.getClickData({ Id: $event.data.id.value })
+      if (shape.type === "Point") {
         this.mapService.zoomToPoint(shape, 17);
       } else if (shape.type === "Polygon") {
         this.mapService.zoomToPolygon(shape, 15);
@@ -491,7 +509,7 @@ export class MainComponent implements AfterViewInit {
     } else {
       this.toast.warning(this.translate.instant("search-widget-coordinates_not_sharing"));
     }
-    
+
   }
   //#endregion
 
@@ -683,6 +701,7 @@ export class MainComponent implements AfterViewInit {
       }
     }
     try {
+      console.log({objAdd: obj});
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -805,6 +824,11 @@ export class MainComponent implements AfterViewInit {
         case "ITPTradeSector":
           this.openTradeSector();
           this.closeOtherWidgets("tradesector");
+          break;
+        case "ITPElectricityAndEnergyDetail":
+          // this.openLayerForm('ITPElectricityAndEnergyDetail');
+          this.openElectricityEnergy();
+          this.closeOtherWidgets("electricityenergy");
           break;
 
         default:
@@ -1213,5 +1237,35 @@ export class MainComponent implements AfterViewInit {
     this.isShowTradeSector = false;
   }
   //#endregion
+
+  //#region layer form
+  openLayerForm(layerCode: string) {
+    if (!this.isShowTradeSector) {
+      this._layerForm.open(layerCode);
+      this.isShowLayerForm = !this.isShowLayerForm;
+      this.closeOtherWidgets("layerform");
+    }
+    else this._layerForm.close();
+  }
+
+  closeLayerForm() {
+    this.isShowLayerForm = false;
+  }
+  //#endregion
+
+  //#region electricity-energy
+  openElectricityEnergy() {
+    if (!this.isShowElectricityEnergy) {
+      this._electricityEnergy.open();
+      this.isShowElectricityEnergy = !this.isShowElectricityEnergy;
+      this.closeOtherWidgets("electricityenergy");
+    }
+    else this._electricityEnergy.close();
+  }
+
+  closeElectricityEnergy() {
+    this.isShowElectricityEnergy = false;
+  }
+  //#endregion electricity-energy
 
 }

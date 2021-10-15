@@ -570,5 +570,27 @@ export const Constant = {
     ITP_PETROL_DET_CREATE: "ITPPetrolDetail",
     ITP_PETROL_DET_UPDATE: "ITPPetrolDetail/{id}",
     ITP_PETROL_DET_DELETE: "ITPPetrolDetail/{id}",
+
+    // ITP Layer Form
+    ITP_LAYER_FORM_LIST: "{layer_code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_LAYER_FORM_DETAIL: '{layer_code}/{id}',
+    ITP_LAYER_FORM_CREATE: "{layer_code}",
+    ITP_LAYER_FORM_UPDATE: "{layer_code}/{id}",
+    ITP_LAYER_FORM_DELETE: "{layer_code}/{id}",
+
+    // ITP Electricity Energy
+    ITP_ELECTRICITY_ENERGY_LIST: "ITPElectricityEnergy?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DETAIL: 'ITPElectricityEnergy/{id}',
+    ITP_ELECTRICITY_ENERGY_CREATE: "ITPElectricityEnergy",
+    ITP_ELECTRICITY_ENERGY_UPDATE: "ITPElectricityEnergy/{id}",
+    ITP_ELECTRICITY_ENERGY_DELETE: "ITPElectricityEnergy/{id}",
+
+    // ITP Electricity Energy Detail
+    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPMarketDetail/{id}',
+    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPMarketDetail",
+    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPMarketDetail/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPMarketDetail/{id}",
     
 }

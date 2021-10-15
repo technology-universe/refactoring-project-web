@@ -161,22 +161,22 @@ export class PetrolDetailComponent implements OnInit {
   //#region industrial cluster detail create
   openPetrolDetailCreate(petrolDetId: string, isEdit: number) {
     if (!this.isShowIndCltDetailCreate) {
-      if (petrolDetId == '' && isEdit == 1) {
-        let parent = this.numOfPetrolDetail
-        let child = this.listPetrolDetail.length
-        if (parent == null || parent == '') {
-          // DO NOTHING
-        }
-        else {
-          let numParent = Number(parent)
-          if (child < numParent) {
-            // DO NOTHING
-          }
-          else {
-            return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-          }
-        }
-      }
+      // if (petrolDetId == '' && isEdit == 1) {
+      //   let parent = this.numOfPetrolDetail
+      //   let child = this.listPetrolDetail.length
+      //   if (parent == null || parent == '') {
+      //     // DO NOTHING
+      //   }
+      //   else {
+      //     let numParent = Number(parent)
+      //     if (child < numParent) {
+      //       // DO NOTHING
+      //     }
+      //     else {
+      //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+      //     }
+      //   }
+      // }
       this._petrolDetailCreateComponent.petrolCode = this.petrolCode;
       this._petrolDetailCreateComponent.typePetrol = this.typePetrol;
 

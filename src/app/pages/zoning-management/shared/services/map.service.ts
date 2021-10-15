@@ -25,7 +25,7 @@ import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { District } from '@core/map/constants/district.const';
 import Circle from "@arcgis/core/geometry/Circle";
-import Extent  from "@arcgis/core/geometry/Extent";
+import Extent from "@arcgis/core/geometry/Extent";
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 
 @Injectable({
