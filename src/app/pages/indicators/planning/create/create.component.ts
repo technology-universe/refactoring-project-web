@@ -37,6 +37,7 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
+    targets: TargetModelListTarget[];
 
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
@@ -50,6 +51,7 @@ export class CreateComponent implements OnInit {
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
 
     @ViewChild('confirmTargetDeleteModal') deleteModal;
+    @ViewChild('confirmTargetDeleteAllModal') deleteAllModal;
     @ViewChild('confirmPlanSelectModal') confirmPlanSelectModal;
     title: string;
     subTitle: string;
@@ -292,7 +294,7 @@ export class CreateComponent implements OnInit {
         let data = form as PlanModel;
         data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
-
+        
         if (data.id.toString() === '') {
             // Tạo mới
             try {
@@ -386,11 +388,11 @@ export class CreateComponent implements OnInit {
             this.targetService.getByPlanId(this.planId, this.searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let targets: TargetModelListTarget[] = result.data;
+                    this.targets = result.data;
 
                     this.treeService = new TreeService();
                     this.treeService.expandAll = true;
-                    targets.forEach(x => {
+                    this.targets.forEach(x => {
                         let treeNode = this.json2TreeNode(x);
                         let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
                         this.treeService.nodeArray.push(treeNodeItem);
@@ -529,5 +531,38 @@ export class CreateComponent implements OnInit {
 
         this.confirmPlanSelectModal.close();
         this.loadNodes();
+    }
+
+    targetDeleteAll() {
+        this.title = "indicator-target-confirmdelete_title";
+        this.subTitle = "Bạn có chắc chắn muốn xóa toàn bộ chỉ tiêu?";
+        this.modalType = "delete";
+        this.deleteAllModal.open();
+    }
+
+    async submitTargetDeleteAll() {
+        try {
+            let hasError: boolean = false;
+            for(let i = 0 ;i < this.targets.length; ++i) {
+                if(this.targets[i].type == "2") {
+                    const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();
+                    if (result.code == 0) {
+                        
+                    } else {
+                        hasError = true;
+                        this.toast.error(result.message);
+                    }
+                }
+            }
+
+            if(!hasError) {
+                this.toast.success(this.translate.instant("delete-success"));
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+
+        this.deleteAllModal.close();
+        this.loadNodes();  
     }
 }

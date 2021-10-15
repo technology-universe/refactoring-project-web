@@ -173,7 +173,7 @@ export class IconCreateModalComponent implements OnInit {
     if($event) {
       let a = document.createElement('a');
       a.href = $event;
-      let uploadPath = a.href.replace(a.origin, ""); 
+      let uploadPath = a.href.replace(a.origin, "");
 
       this.actionFormGroup.controls.path.setValue(uploadPath);
     }

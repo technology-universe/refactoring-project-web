@@ -206,9 +206,11 @@ export class TargetCreateModalComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as TargetModel;
 
-    data.parentId = data.parentId == '' ? null : data.parentId;
+    data.parentId = (data.parentId == '' ? null : data.parentId);
+    data.iconId = (data.iconId == '' ? null : data.iconId);
     data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
     data.planId = this.planId;
+    data.type = "1";
 
     if (!data.valueUnitId) {
       this.toast.error("Bạn chưa chọn đơn vị tính của trị giá");
@@ -219,6 +221,7 @@ export class TargetCreateModalComponent implements OnInit {
       // Tạo mới
       try {
         const reqObjectData = {
+          "type": data.type,
           "name": data.name,
           "description": data.description,
           "show": "1",
@@ -233,7 +236,7 @@ export class TargetCreateModalComponent implements OnInit {
 
           "iconId": data.iconId,
           "parentId": data.parentId,
-          "planid": this.planId
+          "planId": this.planId
         }
 
         this.service.create(reqObjectData).subscribe(rs => {

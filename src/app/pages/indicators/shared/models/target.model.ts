@@ -3,6 +3,7 @@ import { PlanModel } from "./plan.model"
 
 export class TargetModel {
     id: string
+    type: string
     name: string
     description: string
     show: string
