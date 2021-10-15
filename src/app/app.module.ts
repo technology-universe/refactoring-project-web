@@ -36,7 +36,6 @@ import { AuthService } from '@core/services/auth/auth.service';
     ReactiveFormsModule,
     ClipboardModule,
     HighchartsChartModule,
-    
     ToastrModule.forRoot({
       positionClass :'toast-bottom-right',
       preventDuplicates: true
