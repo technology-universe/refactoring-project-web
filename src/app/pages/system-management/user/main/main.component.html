@@ -49,7 +49,7 @@
                                         <p *ngIf="!user.position" class="position text-muted font-italic mb-1">{{'user-position_unknow' | translate}}</p>
                                     </td>
                                     <td>
-                                        <p class="mb-1 position"><i class="mdi mdi-email text-warning"></i> {{user.email}}</p>
+                                        <p class="mb-1 position"><i class="mdi mdi-email-outline text-warning"></i> {{user.email}}</p>
                                         <p *ngIf="user.phone" class="mb-1 position"><i class="mdi mdi-phone text-success"></i> {{user.phone}}</p>
                                     </td>
                                     <td *ngIf="user.role.code === 'ADMIN'"><label class="badge badge-pill badge-bg-warning">{{user.role.code}}</label></td>

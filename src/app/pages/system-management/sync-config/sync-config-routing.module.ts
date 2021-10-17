@@ -9,7 +9,7 @@ import { TaskCreateComponent } from './tab/sync-task/task-create/task-create.com
 import { TaskDetailComponent } from './tab/sync-task/task-detail/task-detail.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'task', pathMatch: 'full' },
+  { path: '', redirectTo: 'job', pathMatch: 'full' },
   { path: ':id', canActivate: [AuthGuard], component: SyncConfigComponent },
   { path: 'job/create', canActivate: [AuthGuard], component: JobCreateComponent },
   { path: 'job/detail/:id', canActivate: [AuthGuard], component: JobDetailComponent },

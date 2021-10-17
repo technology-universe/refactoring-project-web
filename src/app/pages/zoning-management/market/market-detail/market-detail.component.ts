@@ -160,22 +160,22 @@ export class MarketDetailComponent implements OnInit {
 
   //#region industrial cluster detail create
   openMarketDetailCreate(marketDetId: string, isEdit: number) {
-    if (marketDetId == '' && isEdit == 1) {
-      let parent = this.numOfMarketDetail
-      let child = this.listMarketDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (marketDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfMarketDetail
+    //   let child = this.listMarketDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
     if (!this.isShowIndCltDetailCreate) {
       this._marketDetailCreate.marketCode = this.marketCode;
       this._marketDetailCreate.typeMarket = this.typeMarket;

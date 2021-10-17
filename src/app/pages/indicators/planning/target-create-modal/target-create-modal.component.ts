@@ -8,12 +8,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
+import { environment } from '@env/environment';
 
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
-
+import { IconModel } from '../../shared/models/icon.model';
+import { IconService } from '../../shared/services/icon.service';
 
 @Component({
   selector: 'app-target-create-modal',
@@ -21,7 +24,9 @@ import { UnitService } from '../../../category/shared/services/unit.service';
   styleUrls: ['./target-create-modal.component.scss']
 })
 export class TargetCreateModalComponent implements OnInit {
+  apiUrl = environment.SYSTEM_API_URL.slice(0, -1);
 
+  @ViewChild(FileUploadComponent) uploadFileModal;
   @ViewChild('modal') private modalContent: TemplateRef<TargetCreateModalComponent>
   private modalRef: NgbModalRef
   @Output() passEntry: EventEmitter<any> = new EventEmitter();
@@ -44,11 +49,14 @@ export class TargetCreateModalComponent implements OnInit {
   pageSize: number = 10;
 
   units: UnitModel[] = [];
+  icons: IconModel[] = [];
+  hideIcon: boolean;
   valueUnitName: string;
   amountUnitName: string;
 
   constructor(private modalService: NgbModal
     , private unitService: UnitService
+    , private iconService: IconService
 
     , public toast: ToastrService
     , public service: TargetService
@@ -56,31 +64,40 @@ export class TargetCreateModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadUnit();
+    this.loadIcon();
     this.resetForm();
     this.hideTree = true;
+    this.hideIcon = true;
   }
 
-  resetForm(){
+  resetForm() {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
-      
+
       valueUnitId: new FormControl('', [Validators.required]),
       valueTarget: new FormControl(''),
       valueForecast: new FormControl(''),
-      
+
       amountUnitId: new FormControl(''),
       amountTarget: new FormControl(''),
       amountForecast: new FormControl(''),
 
+      iconId: new FormControl(''),
+      iconImage: new FormControl(''),
       parentId: new FormControl(''),
       parentText: new FormControl(''),
       planId: new FormControl(''),
     });
+  }
 
+  resetView() {
     this.valueUnitName = "";
     this.amountUnitName = "";
+
+    this.hideTree = true;
+    this.hideIcon = true;
   }
 
   open() {
@@ -131,6 +148,19 @@ export class TargetCreateModalComponent implements OnInit {
     }
   }
 
+  async loadIcon() {
+    try {
+      const result = <ApiReturnModel>await this.iconService.getList().toPromise();
+      if (result.code == 0) {
+        this.icons = result.data.filter(x => x.show == "1");
+      } else {
+        this.toast.error(result.message);
+      }
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   async loadData() {
     try {
       const result = <ApiReturnModel>await this.service.getDetail(this.targetId).toPromise();
@@ -141,25 +171,27 @@ export class TargetCreateModalComponent implements OnInit {
           "id": this.targetDetail.id,
           "name": this.targetDetail.name,
           "description": this.targetDetail.description,
-          
-          "valueUnitId": this.targetDetail.valueUnitId, 
+
+          "valueUnitId": this.targetDetail.valueUnitId,
           "valueTarget": this.targetDetail.valueTarget,
           "valueForecast": this.targetDetail.valueForecast,
 
           "amountUnitId": this.targetDetail.amountUnitId ? this.targetDetail.amountUnitId : null,
           "amountTarget": this.targetDetail.amountTarget,
           "amountForecast": this.targetDetail.amountForecast,
-          
+
+          "iconId": this.targetDetail.iconId ? this.targetDetail.iconId : null,
+          "iconImage": this.targetDetail.iconId ? this.targetDetail.iconDescription : null,
           "parentId": this.targetDetail.parentId ? this.targetDetail.parentId : null,
           "parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
           "planId": this.targetDetail.planId
         });
 
         this.valueUnitName = this.units.find(x => x.id == this.targetDetail.valueUnitId).name;
-        if(this.targetDetail.amountUnitId) {
+        if (this.targetDetail.amountUnitId) {
           this.amountUnitName = this.units.find(x => x.id == this.targetDetail.amountUnitId).name;
         }
-        
+
       } else {
         this.toast.error(result.message);
       }
@@ -174,11 +206,13 @@ export class TargetCreateModalComponent implements OnInit {
     const form = this.actionFormGroup.value;
     let data = form as TargetModel;
 
-    data.parentId = data.parentId == '' ? null : data.parentId;
+    data.parentId = (data.parentId == '' ? null : data.parentId);
+    data.iconId = (data.iconId == '' ? null : data.iconId);
     data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
     data.planId = this.planId;
+    data.type = "1";
 
-    if(!data.valueUnitId) {
+    if (!data.valueUnitId) {
       this.toast.error("Bạn chưa chọn đơn vị tính của trị giá");
       return;
     }
@@ -187,6 +221,7 @@ export class TargetCreateModalComponent implements OnInit {
       // Tạo mới
       try {
         const reqObjectData = {
+          "type": data.type,
           "name": data.name,
           "description": data.description,
           "show": "1",
@@ -198,9 +233,10 @@ export class TargetCreateModalComponent implements OnInit {
           "amountUnitId": data.amountUnitId,
           "amountTarget": data.amountTarget,
           "amountForecast": data.amountForecast,
-          
+
+          "iconId": data.iconId,
           "parentId": data.parentId,
-          "planid": this.planId
+          "planId": this.planId
         }
 
         this.service.create(reqObjectData).subscribe(rs => {
@@ -266,9 +302,9 @@ export class TargetCreateModalComponent implements OnInit {
           this.treeService = new TreeService();
           this.treeService.expandAll = false;
           targets.forEach(x => {
-              let treeNode = this.json2TreeNode(x);
-              let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-              this.treeService.nodeArray.push(treeNodeItem);
+            let treeNode = this.json2TreeNode(x);
+            let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+            this.treeService.nodeArray.push(treeNodeItem);
           });
           this.treeService.buildTree();
 
@@ -282,16 +318,17 @@ export class TargetCreateModalComponent implements OnInit {
 
     } catch (error) {
       this.toast.error(error.statusText);
-    }   
+    }
   }
 
+  // Dropdown ParentText
   onNodeSelect(event) {
     this.actionFormGroup.patchValue({
       "parentId": event.node.data.id,
       "parentText": event.node.data.name
     });
-    
-    if(event.node.data.valueUnitId) {
+
+    if (event.node.data.valueUnitId) {
       this.actionFormGroup.patchValue({
         "valueUnitId": event.node.data.valueUnitId,
       });
@@ -299,7 +336,7 @@ export class TargetCreateModalComponent implements OnInit {
       this.onValueUnitChange(event.node.data.valueUnitId);
     }
 
-    if(event.node.data.amountUnitId) {
+    if (event.node.data.amountUnitId) {
       this.actionFormGroup.patchValue({
         "amountUnitId": event.node.data.amountUnitId,
       });
@@ -324,6 +361,7 @@ export class TargetCreateModalComponent implements OnInit {
     this.selectedNode = null;
   }
 
+  // Unit SelectBox
   onValueUnitChange(unitId: string) {
     this.valueUnitName = this.units.find(x => x.id == unitId).name;
   }
@@ -332,4 +370,50 @@ export class TargetCreateModalComponent implements OnInit {
     this.amountUnitName = this.units.find(x => x.id == unitId).name;
   }
 
+  // Icon
+  onIconSelect(id: string) {
+    this.actionFormGroup.patchValue({
+      "iconId": id,
+      "iconImage": this.icons.find(x => x.id == id).description
+    });
+
+    this.hideIcon = true;
+  }
+
+  deleteIconSelect() {
+    this.actionFormGroup.patchValue({
+      "iconId": "",
+      "iconImage": ""
+    });
+    this.hideIcon = true;
+  }
+
+  openUploadFileModal() {
+    this.uploadFileModal.open();
+  }
+
+  async submitUploadFile($event) {
+    if ($event) {
+      let a = document.createElement('a');
+      a.href = $event;
+      let uploadPath = a.href.replace(a.origin, "");
+
+      // Tạo IconModel
+      const reqObjectData = {
+        "description": uploadPath,
+        "path": uploadPath,
+        "show": "1",
+      }
+
+      const result = <ApiReturnModel>await this.iconService.create(reqObjectData).toPromise();
+      if (result.code == 0) {
+        let icon: IconModel = result.data;
+
+        this.actionFormGroup.patchValue({
+          "iconId": icon.id,
+          "iconImage": icon.description
+        });
+      }
+    }
+  }
 }

@@ -1,0 +1,43 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-calendar-month mdi-18px"></i></span> 
+            {{'auth_user-schedule' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"auth_user-schedule" | translate}}</a></li>
+            <li *ngIf="active == 'work'" class="breadcrumb-item active" aria-current="page">{{"schedule-work" | translate}}</li>
+            <li *ngIf="active == 'day-off'" class="breadcrumb-item active" aria-current="page">{{"schedule-day_off" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                        <ngb-tab id="work">
+                            <ng-template ngbTabTitle>
+                                {{"schedule-work" | translate}}
+                                <i class="mdi mdi-calendar-text text-success ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <tab-work></tab-work>
+                            </ng-template>
+                        </ngb-tab>
+                        <ngb-tab id="day-off">
+                            <ng-template ngbTabTitle>
+                                {{"schedule-day_off" | translate}}
+                                <i class="mdi mdi-calendar-remove text-danger ml-2"></i>
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <tab-day-off></tab-day-off>
+                            </ng-template>
+                        </ngb-tab>
+                    </ngb-tabset>
+                </div>   
+            </div>
+        </div>
+    </div>
+</div>

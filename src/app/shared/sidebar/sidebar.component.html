@@ -37,6 +37,10 @@
                         <i class="mdi mdi-shield-key-outline mr-2 text-warning"></i>
                         {{'auth_user-change_pass' | translate}}
                     </a>
+                    <a class="dropdown-item" [routerLink]="['/user/schedule/work']">
+                        <i class="mdi mdi mdi-calendar-month mr-2 text-info"></i>
+                        {{'auth_user-schedule' | translate}}
+                    </a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" (click)="submitLogout()">
                       <i class="mdi mdi-logout mr-2 text-danger"></i>
@@ -44,7 +48,7 @@
                     </a>
                 </div>   
             </li>
-            <perfect-scrollbar [hidden]="isCollapsedSidebar" style="height: calc(100vh - 155px);" [config]="scrollbarConfigSidebar">
+            <perfect-scrollbar [hidden]="isCollapsedSidebar" class="scrollbar-config" [config]="scrollbarConfigSidebar">
                 <div *ngFor="let data of showMenuData">
                     <div *ngIf="data.child.length == 0">
                         <li class="nav-item" *ngIf="isAdmin || (!isAdmin && !data.isAdmin)" [ngClass]="{'active': activeUrl.includes(data.routerLink)}">
@@ -101,4 +105,12 @@
                 </div>
             </div>
         </ul>
+        <div class="row introduced-title">
+            <!-- <div class="col-10 pt-0 pb-0 pl-2">
+                <p class="copyright">Bản quyền bởi Sở Công Thương Bình Dương</p>
+            </div> -->
+            <div class="col-12 pt-0 pb-0 pr-2 text-right">
+                <p>{{appVersion}}</p>
+            </div>
+        </div>
 </nav>

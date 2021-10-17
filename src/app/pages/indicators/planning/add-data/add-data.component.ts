@@ -50,6 +50,12 @@ export class AddDataComponent implements OnInit {
 
     isLoading: boolean;
     scrollHeight: string;
+    isCreateData: boolean = false;
+
+    @ViewChild('confirmCreateDataModal') creaetDataModal;
+    title: string;
+    subTitle: string;
+    modalType: string;
     
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -383,5 +389,142 @@ export class AddDataComponent implements OnInit {
         } catch (error) {
             this.toast.error(error);
         } 
+    }
+
+    async onTimeIdChange(id: string) {
+        this.isCreateData = true;
+
+        let selTime = this.times.find(x => x.id == id);
+        if(selTime && selTime.type == 3) {
+            this.isCreateData = true;
+        } else {
+            this.isCreateData = false;
+        }
+    }
+
+    createData() {
+        this.title = "Tổng hợp dữ liệu năm";
+        this.subTitle = "Bạn có chắc chắn muốn tạo dữ liệu bằng các tổng hợp các tháng trong năm? Dữ liệu đã nhập bên dưới sẽ được ghi đè.";
+        this.modalType = "insert";
+        this.creaetDataModal.open();
+    }
+
+    string2Number(src: string) {
+        src = src.replace(",", "");
+        src = src.replace(" ", "");
+        //src = src.replace(".", ",");
+        return Number(src);
+    }
+
+    async submitCreateData($event) {
+        this.creaetDataModal.close();
+
+        const resultTimeList = <ApiReturnModel>await this.valueTargetService.getTimeList(this.planId).toPromise();
+        if (resultTimeList.code == 0) {
+            let timeList: TimeModel[] = resultTimeList.data;
+            let valueTargetByTimeList = [];
+            for (let i = 0; i < timeList.length; ++i) {
+                if(timeList[i].type == 1) {
+                    const resultValueTarget = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, timeList[i].id).toPromise();
+                    if(resultValueTarget.code == 0) {
+                        let valueTarget: ValueTargetModel[] = resultValueTarget.data;
+                        valueTargetByTimeList.push(valueTarget);
+                    }
+                }
+            }
+
+            if(valueTargetByTimeList.length > 0) {
+                this.valueTargetListTargets.forEach(valueTargetListTarget => {
+                    let amount: number = 0
+                    , value: number = 0
+                    , compare1: number = 0
+                    , compare1Amount: number = 0
+                    , compare2: number = 0
+                    , compare2Amount: number = 0
+                    , compare3: number = 0
+                    , compare3Amount: number = 0
+                    , data1Amount: number = 0
+                    , data1Value: number = 0
+                    , data2Amount: number = 0
+                    , data2Value: number = 0
+                    , data3Amount: number = 0
+                    , data3Value: number = 0
+                    , data4Amount: number = 0
+                    , data4Value: number = 0
+                    , data5Amount: number = 0
+                    , data5Value: number = 0;
+
+                    for(let i = 0; i < valueTargetByTimeList.length; ++i) {
+                        const vlList = valueTargetByTimeList[i];
+                        const vl = vlList.find(x => x.id == valueTargetListTarget.id);
+
+                        amount += vl.amount ? this.string2Number(vl.amount) : 0;
+                        value += vl.value ? this.string2Number(vl.value) : 0;
+                        compare1 += vl.compare1 ? this.string2Number(vl.compare1) : 0;
+                        compare1Amount += vl.compare1Amount ? this.string2Number(vl.compare1Amount) : 0;
+                        compare2 += vl.compare2 ? this.string2Number(vl.compare2): 0;
+                        compare2Amount += vl.compare2Amount ? this.string2Number(vl.compare2Amount) : 0;
+                        compare3 += vl.compare3 ? this.string2Number(vl.compare3) : 0;
+                        compare3Amount += vl.compare3Amoun ? this.string2Number(vl.compare3Amount) : 0;
+                        data1Value += vl.data1Value ? this.string2Number(vl.data1Value) : 0;
+                        data1Amount += vl.data1Amount ? this.string2Number(vl.data1Amount) : 0;
+                        data2Value += vl.data2Value ? this.string2Number(vl.data2Value) : 0;
+                        data2Amount += vl.data2Amount ? this.string2Number(vl.data2Amount) : 0;
+                        data3Value += vl.data3Value ? this.string2Number(vl.data3Value) : 0;
+                        data3Amount += vl.data3Amount ? this.string2Number(vl.data3Amount) : 0;
+                        data4Value += vl.data4Value ? this.string2Number(vl.data4Value) : 0;
+                        data4Amount += vl.data4Amount ? this.string2Number(vl.data4Amount) : 0;
+                        data5Value += vl.data5Value ? this.string2Number(vl.data5Value) : 0;
+                        data5Amount += vl.data5Amount ? this.string2Number(vl.data5Amount) : 0;
+                    }
+
+                    valueTargetListTarget.amount = amount ? amount.toString(): "";
+                    valueTargetListTarget.value = value ? value.toString(): "";
+                    valueTargetListTarget.compare1 = compare1 ? compare1.toString() : "";
+                    valueTargetListTarget.compare1Amount = compare1Amount.toString();
+                    valueTargetListTarget.compare2 = compare2 ? compare2.toString() : "";
+                    valueTargetListTarget.compare2Amount = compare2Amount ? compare2Amount.toString(): "";
+                    valueTargetListTarget.compare3 = compare3 ? compare3.toString(): "";
+                    valueTargetListTarget.compare3Amount = compare3Amount ? compare3Amount.toString(): "";
+                    valueTargetListTarget.data1Value = data1Value ? data1Value.toString(): "";
+                    valueTargetListTarget.data1Amount = data1Amount ? data1Amount.toString(): "";
+                    valueTargetListTarget.data2Value = data2Value ? data2Value.toString(): "";
+                    valueTargetListTarget.data2Amount = data2Amount ? data2Amount.toString(): "";
+                    valueTargetListTarget.data3Value = data3Value ? data3Value.toString(): "";
+                    valueTargetListTarget.data3Amount = data3Amount ? data3Amount.toString(): "";
+                    valueTargetListTarget.data4Value = data4Value ? data4Value.toString(): "";
+                    valueTargetListTarget.data4Amount = data4Amount ? data4Amount.toString(): "";
+                    valueTargetListTarget.data5Value = data5Value ? data5Value.toString(): "";
+                    valueTargetListTarget.data5Amount = data5Amount ? data5Amount.toString(): "";
+                });
+
+                for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
+                    const node = this.valueTargetListTargets[i];
+                    
+                    this.actionFormGroup.controls["valueTarget-amount-" + node.id].setValue(node.amount);
+                    this.actionFormGroup.controls["valueTarget-value-" + node.id].setValue(node.value);
+
+                    this.actionFormGroup.controls["valueTarget-compare1-" + node.id].setValue(node.compare1);
+                    this.actionFormGroup.controls["valueTarget-compare1Amount-" + node.id].setValue(node.compare1Amount);
+                    this.actionFormGroup.controls["valueTarget-compare2-" + node.id].setValue(node.compare2);
+                    this.actionFormGroup.controls["valueTarget-compare2Amount-" + node.id].setValue(node.compare2Amount);
+                    this.actionFormGroup.controls["valueTarget-compare3-" + node.id].setValue(node.compare3);
+                    this.actionFormGroup.controls["valueTarget-compare3Amount-" + node.id].setValue(node.compare3Amount);
+                    this.actionFormGroup.controls["valueTarget-data1Value-" + node.id].setValue(node.data1Value);
+                    this.actionFormGroup.controls["valueTarget-data1Amount-" + node.id].setValue(node.data1Amount);
+                    this.actionFormGroup.controls["valueTarget-data2Value-" + node.id].setValue(node.data2Value);
+                    this.actionFormGroup.controls["valueTarget-data2Amount-" + node.id].setValue(node.data2Amount);
+                    this.actionFormGroup.controls["valueTarget-data3Value-" + node.id].setValue(node.data3Value);
+                    this.actionFormGroup.controls["valueTarget-data3Amount-" + node.id].setValue(node.data3Amount);
+                    this.actionFormGroup.controls["valueTarget-data4Value-" + node.id].setValue(node.data4Value);
+                    this.actionFormGroup.controls["valueTarget-data4Amount-" + node.id].setValue(node.data4Amount);
+                    this.actionFormGroup.controls["valueTarget-data5Value-" + node.id].setValue(node.data5Value);
+                    this.actionFormGroup.controls["valueTarget-data5Amount-" + node.id].setValue(node.data5Amount);
+                }
+            }
+        } else {
+            this.toast.error(resultTimeList.message);
+        }
+
     }
 }

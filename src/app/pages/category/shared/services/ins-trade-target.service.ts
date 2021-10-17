@@ -118,4 +118,17 @@ export class InsTradeTargetService {
                                                             .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
     }
+
+    getChildren(parentId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INSTRADETARGET_GET_CHILDREN).replace("{parentId}", parentId)
+                                                            .replace("{sortBy}", sortBy)
+                                                            .replace("{sortOrder}", sortOrder)
+                                                            .replace("{searchKey}", searchKey)
+        return this.http.get(url, { headers: headers });
+    }
 }

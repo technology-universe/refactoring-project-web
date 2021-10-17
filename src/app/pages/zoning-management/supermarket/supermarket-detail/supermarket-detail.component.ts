@@ -162,22 +162,22 @@ export class SupermarketDetailComponent implements OnInit {
 
   //#region industrial cluster detail create
   openSupermarketDetailCreate(supermarketDetId: string, isEdit: number) {
-    if (supermarketDetId == '' && isEdit == 1) {
-      let parent = this.numOfSupermarketDetail
-      let child = this.listSupermarketDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (supermarketDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfSupermarketDetail
+    //   let child = this.listSupermarketDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
     if (!this.isShowIndCltDetailCreate) {
       this._supermarketDetailCreate.supermarketCode = this.supermarketCode;
       this._supermarketDetailCreate.typeSupermarket = this.typeSupermarket;
