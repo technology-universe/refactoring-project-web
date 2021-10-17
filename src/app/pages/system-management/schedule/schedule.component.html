@@ -11,16 +11,20 @@
             </ol>
         </nav>
     </div>
-    <div class="card full-height">
+    <div class="card full-height" style="background-color: transparent!important;">
         <div class="card-body">
-            <div class="row">
-                <div class="col-12">
-                    <div>
-                        <a routerLink="/system-management/schedule/work">Lịch làm việc</a>
-                    </div>
-                    <div>
-                        <a routerLink="/system-management/schedule/day-off">Lịch nghỉ</a>
-                    </div>
+            <div class="row verticle-middle">
+                <div class="col-md-6 col-12 text-center my-auto">
+                    <a routerLink="/system-management/schedule/work">
+                        <img src="assets/images/schedule/work-schedule.png" alt="" width="400" height="400">
+                    </a>
+                    <p><a class="router-link" routerLink="/system-management/schedule/work">{{'schedule-work_title' | translate}}</a></p>
+                </div>
+                <div class="col-md-6 col-12 text-center my-auto">
+                    <a routerLink="/system-management/schedule/day-off">
+                        <img src="assets/images/schedule/day-off-schedule.png" alt="" width="400" height="400">
+                    </a>
+                    <p><a class="router-link" routerLink="/system-management/schedule/day-off">{{'schedule-day_off_title' | translate}}</a></p>
                 </div>
             </div>
         </div>

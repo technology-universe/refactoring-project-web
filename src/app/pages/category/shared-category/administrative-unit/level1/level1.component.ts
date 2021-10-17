@@ -10,6 +10,7 @@ import { formatDate } from '@angular/common';
 import { LgspProvince } from '@app/pages/category/shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-level1',
@@ -44,7 +45,7 @@ export class Level1Component implements OnInit {
     isSearch: boolean = false;
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
-    constructor(private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         public translate: TranslateService, private lgspService: LgspService) {
         this.activatedRoute.queryParams.subscribe(data => {
@@ -74,7 +75,7 @@ export class Level1Component implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -115,11 +116,20 @@ export class Level1Component implements OnInit {
     }
 
     async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').toPromise().then(res => {
-            var result = JSON.parse(res.toString())
-            this.lgspList = result as LgspProvince[]
+        await this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').toPromise().then(data => {
+            let result = data as ApiReturnModel
+            if (result.code == 0) {
+                var rs = JSON.parse(result.data.toString())
+                this.lgspList = rs as LgspProvince[]
+                this.notify()
 
-            this.notify()
+                this.notifyModal.open();
+                this.isLoading = false;    
+            }
+            else {
+                this.isLoading = false;
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
+            }
         })
 
     }
@@ -268,10 +278,5 @@ export class Level1Component implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getListFromLgspDVC()
-        
-
-        this.isLoading = false;
-        this.notifyModal.open();
-        
     }
 }

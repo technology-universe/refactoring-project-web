@@ -1,0 +1,105 @@
+<div class="card full-height-tabs">
+    <div class="card-header text-center mt-2">
+        <h3 class="page-title text-uppercase">
+            {{'schedule-work_by_shift' | translate}}
+        </h3>
+    </div>
+    <div class="card-body mt-2">
+        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
+        <div class="row">
+            <div class="col-12">
+                <perfect-scrollbar [config]="scrollbarConfig" style="width: 100%;">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th colspan="2">{{'schedule-shift' | translate}}</th> 
+                                <th *ngFor="let date of dates" class="text-center">
+                                    {{date | translate}}
+                                </th>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">
+                                    <b class="pl-2">{{'global-morning' | translate}}</b>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{'global-from' | translate}}</span>
+                                </td>
+                                <ng-container *ngFor="let data of allData">
+                                    <td class="center-row" [ngClass]="{'inactive-work': data.shiftM.active === 0, 'active-work': data.shiftM.active === 1}">
+                                        <p>{{data.shiftM.startTime}}</p>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <span>{{'global-to' | translate}}</span>
+                                </td>
+                                <td *ngFor="let data of allData" class="center-row" [ngClass]="{'inactive-work': data.shiftM.active === 0, 'active-work': data.shiftM.active === 1}">
+                                    <p>{{data.shiftM.endTime}}</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">
+                                    <b class="pl-2">{{'global-afternoon' | translate}}</b>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{'global-from' | translate}}</span>
+                                </td>
+                                <ng-container *ngFor="let data of allData">
+                                    <td class="center-row" [ngClass]="{'inactive-work': data.shiftA.active === 0, 'active-work': data.shiftA.active === 1}">
+                                        <p>{{data.shiftA.startTime}}</p>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <span>{{'global-to' | translate}}</span>
+                                </td>
+                                <td *ngFor="let data of allData" class="center-row" [ngClass]="{'inactive-work': data.shiftA.active === 0, 'active-work': data.shiftA.active === 1}">
+                                    <p>{{data.shiftA.endTime}}</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">
+                                    <b class="pl-2">{{'global-evening' | translate}}</b>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{'global-from' | translate}}</span>
+                                </td>
+                                <ng-container *ngFor="let data of allData">
+                                    <td class="center-row" [ngClass]="{'inactive-work': data.shiftE.active === 0, 'active-work': data.shiftE.active === 1}">
+                                        <p>{{data.shiftE.startTime}}</p>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <span>{{'global-to' | translate}}</span>
+                                </td>
+                                <td *ngFor="let data of allData" class="center-row" [ngClass]="{'inactive-work': data.shiftE.active === 0, 'active-work': data.shiftE.active === 1}">
+                                    <p>{{data.shiftE.endTime}}</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </perfect-scrollbar>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-1 col-xs-2 col-3">
+                <div class="rectangle-active"></div>
+            </div>
+            <div class="col-md-11 col-xs-10 col-9">
+                <b class="shift-label">{{'schedule-shift_on' | translate}}</b>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-1 col-xs-2 col-3">
+                <div class="rectangle-inactive"></div>
+            </div>
+            <div class="col-md-11 col-xs-10 col-9">
+                <b class="shift-label">{{'schedule-shift_off' | translate}}</b>
+            </div>
+        </div>
+    </div>
+</div>
