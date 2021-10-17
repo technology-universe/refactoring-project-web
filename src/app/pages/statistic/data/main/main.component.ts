@@ -309,6 +309,9 @@ export class MainComponent implements OnInit {
 
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
+    this.statisticByTimeId = null;
+    this.selectionDistrict = null;
+    this.selectionWard = null;
     this.statistictService.shreData('change');
     this.showOrHiden = false
     this.getListCriterion(this.selectionDataId);
@@ -408,10 +411,10 @@ export class MainComponent implements OnInit {
     if (this.selectionDataId == "") {
       return true
     }
-    else if (this.selectionDataId != '' && this.selectionCriterionId) {
+    else if (this.selectionDataId != '' && this.selectionCriterionId != null) {
       return false
     }
-    else if (this.selectionDataId != '' && this.selectionDistrict) {
+    else if (this.selectionDataId != '' && this.selectionDistrict != null) {
       return false
     }
 
