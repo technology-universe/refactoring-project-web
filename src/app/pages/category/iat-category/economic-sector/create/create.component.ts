@@ -215,7 +215,6 @@ export class CreateComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         let listEco = []
-        console.log(this.economicId)
 
         try {
             this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
