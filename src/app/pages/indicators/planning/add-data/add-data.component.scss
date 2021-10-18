@@ -52,6 +52,9 @@ p-treeTable {
         width: 25px !important;
         height: 25px !important;
     }
+    .p-treetable-frozen-view .p-treetable-scrollable-body {
+        overflow-x: scroll;
+    }
 }
 
 .report3 {

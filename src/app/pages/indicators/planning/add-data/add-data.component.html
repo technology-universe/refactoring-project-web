@@ -79,7 +79,7 @@
                         <p-treeTable *ngIf="planDetail && planDetail.report == '2'" class="report2" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
                                 <colgroup>
-                                    <col style="width:300px">
+                                    <col style="width:900px">
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="colgroup" let-columns>
@@ -89,7 +89,7 @@
                             </ng-template>
                             <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
-                                    <th style="height: 126px !important; width: 300px !important; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th style="height: 126px !important; width: 300px !important; text-align: left; padding-left: 20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="header">
@@ -130,7 +130,7 @@
                             </ng-template>
                             <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
                                 <tr>
-                                    <td style="width: 300px !important">
+                                    <td style="width: 900px !important">
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
                                     </td>
                                 </tr>
@@ -162,7 +162,7 @@
                         <p-treeTable *ngIf="planDetail && planDetail.report == '3'" class="report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
                                 <colgroup>
-                                    <col style="width:300px">
+                                    <col style="width: 900px !important; ">
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="colgroup" let-columns>
@@ -172,7 +172,7 @@
                             </ng-template>
                             <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
-                                    <th style="width: 300px !important; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th style="width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="header">
@@ -192,7 +192,7 @@
                             </ng-template>
                             <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
                                 <tr>
-                                    <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+                                    <td style="width: 900px !important;"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
