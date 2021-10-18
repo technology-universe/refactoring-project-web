@@ -184,7 +184,7 @@ export class CategoryService {
       category: ""
     },{
       id: 14,
-      name: "Thời gian xử lí hồ sơ",
+      name: "Thời gian xử lý hồ sơ",
       url: "category/shared",
       category: ""
     },{
