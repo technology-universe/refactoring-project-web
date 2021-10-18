@@ -416,6 +416,10 @@ export class AddDataComponent implements OnInit {
         return Number(src);
     }
 
+    fixNumber(src: number) {
+        return Number(src.toFixed(10));
+    }
+
     async submitCreateData($event) {
         this.creaetDataModal.close();
 
@@ -458,24 +462,24 @@ export class AddDataComponent implements OnInit {
                         const vlList = valueTargetByTimeList[i];
                         const vl = vlList.find(x => x.id == valueTargetListTarget.id);
 
-                        amount += vl.amount ? this.string2Number(vl.amount) : 0;
-                        value += vl.value ? this.string2Number(vl.value) : 0;
-                        compare1 += vl.compare1 ? this.string2Number(vl.compare1) : 0;
-                        compare1Amount += vl.compare1Amount ? this.string2Number(vl.compare1Amount) : 0;
-                        compare2 += vl.compare2 ? this.string2Number(vl.compare2): 0;
-                        compare2Amount += vl.compare2Amount ? this.string2Number(vl.compare2Amount) : 0;
-                        compare3 += vl.compare3 ? this.string2Number(vl.compare3) : 0;
-                        compare3Amount += vl.compare3Amoun ? this.string2Number(vl.compare3Amount) : 0;
-                        data1Value += vl.data1Value ? this.string2Number(vl.data1Value) : 0;
-                        data1Amount += vl.data1Amount ? this.string2Number(vl.data1Amount) : 0;
-                        data2Value += vl.data2Value ? this.string2Number(vl.data2Value) : 0;
-                        data2Amount += vl.data2Amount ? this.string2Number(vl.data2Amount) : 0;
-                        data3Value += vl.data3Value ? this.string2Number(vl.data3Value) : 0;
-                        data3Amount += vl.data3Amount ? this.string2Number(vl.data3Amount) : 0;
-                        data4Value += vl.data4Value ? this.string2Number(vl.data4Value) : 0;
-                        data4Amount += vl.data4Amount ? this.string2Number(vl.data4Amount) : 0;
-                        data5Value += vl.data5Value ? this.string2Number(vl.data5Value) : 0;
-                        data5Amount += vl.data5Amount ? this.string2Number(vl.data5Amount) : 0;
+                        amount = this.fixNumber(amount + (vl.amount ? this.string2Number(vl.amount) : 0));
+                        value = this.fixNumber(value + (vl.value ? this.string2Number(vl.value) : 0));
+                        compare1 = this.fixNumber(compare1 + (vl.compare1 ? this.string2Number(vl.compare1) : 0));
+                        compare1Amount = this.fixNumber(compare1Amount + (vl.compare1Amount ? this.string2Number(vl.compare1Amount) : 0));
+                        compare2 = this.fixNumber(compare2 + (vl.compare2 ? this.string2Number(vl.compare2): 0));
+                        compare2Amount = this.fixNumber(compare2Amount + (vl.compare2Amount ? this.string2Number(vl.compare2Amount) : 0));
+                        compare3 = this.fixNumber(compare3 + (vl.compare3 ? this.string2Number(vl.compare3) : 0));
+                        compare3Amount = this.fixNumber(compare3Amount + (vl.compare3Amoun ? this.string2Number(vl.compare3Amount) : 0));
+                        data1Value = this.fixNumber(data1Value + (vl.data1Value ? this.string2Number(vl.data1Value) : 0));
+                        data1Amount = this.fixNumber(data1Amount + (vl.data1Amount ? this.string2Number(vl.data1Amount) : 0));
+                        data2Value = this.fixNumber(data2Value + (vl.data2Value ? this.string2Number(vl.data2Value) : 0));
+                        data2Amount = this.fixNumber(data2Amount + (vl.data2Amount ? this.string2Number(vl.data2Amount) : 0));
+                        data3Value = this.fixNumber(data3Value + (vl.data3Value ? this.string2Number(vl.data3Value) : 0));
+                        data3Amount = this.fixNumber(data3Amount + (vl.data3Amount ? this.string2Number(vl.data3Amount) : 0));
+                        data4Value = this.fixNumber(data4Value + (vl.data4Value ? this.string2Number(vl.data4Value) : 0));
+                        data4Amount = this.fixNumber(data4Amount + (vl.data4Amount ? this.string2Number(vl.data4Amount) : 0));
+                        data5Value = this.fixNumber(data5Value + (vl.data5Value ? this.string2Number(vl.data5Value) : 0));
+                        data5Amount = this.fixNumber(data5Amount + (vl.data5Amount ? this.string2Number(vl.data5Amount) : 0));
                     }
 
                     valueTargetListTarget.amount = amount ? amount.toString(): "";
