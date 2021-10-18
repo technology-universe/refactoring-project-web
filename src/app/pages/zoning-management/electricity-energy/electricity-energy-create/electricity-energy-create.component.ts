@@ -254,7 +254,6 @@ export class ElectricityEnergyCreateComponent implements OnInit {
       // else if (type == 'CHO_DUAKHOIQH') {
       //   this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
       // }
-      console.log(this._marketDetailComponent.numOfMarketDetail)
       this.marketCode = this.marketDetail.code;
       this._marketDetailComponent.marketCode = this.marketCode;
       //this._marketDetailComponent.typeMarket = type;

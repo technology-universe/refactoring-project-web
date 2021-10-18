@@ -586,11 +586,11 @@ export const Constant = {
     ITP_ELECTRICITY_ENERGY_DELETE: "ITPElectricityEnergy/{id}",
 
     // ITP Electricity Energy Detail
-    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
-    ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPMarketDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPMarketDetail/{id}',
-    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPMarketDetail",
-    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPMarketDetail/{id}",
-    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPMarketDetail/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPElectricityEnergyDetail/{id}',
+    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPElectricityEnergyDetail",
+    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPElectricityEnergyDetail/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPElectricityEnergyDetail/{id}",
     
 }

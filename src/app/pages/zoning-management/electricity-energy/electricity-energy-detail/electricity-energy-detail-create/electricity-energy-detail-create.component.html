@@ -114,38 +114,6 @@
                             </div>
                         </div>
                         
-                        <!-- Hạng chợ -->
-                        <div class="row">
-                            <label for="kind"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-kind'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <select formControlName="kind" class="form-control custom-select edit-form"
-                                    name="kind">
-                                    <option value="">{{'zoning-management-market-det-kind-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let kind of listMarketKind" [value]="kind.code">
-                                        {{kind.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-                        <!-- Loại chợ -->
-                        <div class="row">
-                            <label for="type"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-type'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <select formControlName="type" class="form-control custom-select edit-form"
-                                    name="type">
-                                    <option value="">{{'zoning-management-market-det-type-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let type of listMarketType" [value]="type.code">
-                                        {{type.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="col-lg-6 col-md-12">
