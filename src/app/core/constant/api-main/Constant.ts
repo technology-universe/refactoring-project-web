@@ -60,6 +60,7 @@ export const Constant = {
     EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
     EC_GET_HIDE: 'EconomicSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EC_GET_SHOW: 'EconomicSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EC_GET_CHILDREN: 'EconomicSector/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -99,6 +100,7 @@ export const Constant = {
     PRODUCTSECTOR_GET_BY_PARENTCODE: "ProductSector/of/{id}",
     PRODUCTSECTOR_GET_HIDE: 'ProductSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTSECTOR_GET_SHOW: 'ProductSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTSECTOR_GET_CHILDREN: 'ProductSector/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // ADMSTRPROCEDLEVEL
@@ -115,6 +117,7 @@ export const Constant = {
     EXIMGOOD_GET_BY_PARENTCODE: "ExImGood/of/{id}",
     EXIMGOOD_GET_HIDE: 'ExImGood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMGOOD_GET_SHOW: 'ExImGood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMGOOD_GET_CHILDREN: 'ExImGood/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // BUSINESS ADMS UNIT TYPE
@@ -147,6 +150,7 @@ export const Constant = {
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
     INSTRADETARGET_GET_HIDE: 'InsTradeTarget/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     INSTRADETARGET_GET_SHOW: 'InsTradeTarget/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    INSTRADETARGET_GET_CHILDREN: 'InsTradeTarget/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCT OF INDUSTRY
     PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -158,6 +162,7 @@ export const Constant = {
     PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
     PRODUCTOFINDUSTRY_GET_HIDE: 'ProductOfIndustry/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTOFINDUSTRY_GET_SHOW: 'ProductOfIndustry/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTOFINDUSTRY_GET_CHILDREN: 'ProductOfIndustry/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // EXIMSERVICE
     EXIMSERVICE_LIST: 'ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -169,6 +174,7 @@ export const Constant = {
     EXIMSERVICE_GET_BY_PARENTCODE: "ExImService/of/{id}",
     EXIMSERVICE_GET_HIDE: 'ExImService/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMSERVICE_GET_SHOW: 'ExImService/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMSERVICE_GET_CHILDREN: 'ExImService/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRICESTABILIZEDGOOD
     PRICESTABILIZEDGOOD_LIST: 'PriceStabilizedGood',

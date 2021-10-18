@@ -1,0 +1,47 @@
+export const BusiProcConstant = {
+    // Lĩnh vực
+    LIST_ADMSTR_PROCED_SECTOR: 'AdmstrProcedSector?searchKey={searchKey}',
+    LIST_PAGING_ADMSTR_PROCED_SECTOR: 'AdmstrProcedSector/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_ADMSTR_PROCED_SECTOR: 'AdmstrProcedSector/{id}',
+    // Thủ tục hành chính
+    LIST_ADMSTR_PROCED: 'AdmstrProced?searchKey={searchKey}',
+    LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID: 'AdmstrProced?admstrProcedSectorId={admstrProcedSectorId}',
+    LIST_PAGING_ADMSTR_PROCED: 'AdmstrProced/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_ADMSTR_PROCED: 'AdmstrProced/{id}',
+    // Quy trình nghiệp vụ
+    LIST_PROC: 'PBProcess?searchKey={searchKey}',
+    LIST_PAGING_PROC: 'PBProcess/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC: 'PBProcess/{id}',
+    // Bước cơ bản trong quy trình nghiệp vụ
+    LIST_BASE_STEP: 'PBBaseStep?searchKey={searchKey}',
+    LIST_PAGING_BASE_STEP: '​PBBaseStep​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_BASE_STEP: 'PBBaseStep/{id}',
+    // Bước tổng hợp trong quy trình nghiệp vụ
+    LIST_PROC_STEP: 'PBProcStep?searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP: 'PBProcStep/{id}',
+    // Cấu hình nhóm quyền nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
+    LIST_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup?searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup/{id}',
+    // Cấu hình người nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
+    LIST_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser?searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/{id}',
+    // Tiêu chí thẩm định
+    LIST_CRITERIA: 'PBCriteria?searchKey={searchKey}',
+    LIST_PAGING_CRITERIA: 'PBCriteria​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_CRITERIA: 'PBCriteria/{id}',
+    // Loại tiêu chí thẩm định
+    LIST_CRITERIA_TYPE: 'PBCriteriaType?searchKey={searchKey}',
+    LIST_PAGING_CRITERIA_TYPE: 'PBCriteriaType/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_CRITERIA_TYPE: 'PBCriteriaType/{id}',
+    // Kết quả thẩm định theo tiêu chí
+    LIST_DOC_CRITERIA: 'PBDocCriteria?searchKey={searchKey}',
+    LIST_PAGING_DOC_CRITERIA: 'PBDocCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_DOC_CRITERIA: 'PBDocCriteria/{id}',
+    // Hồ sơ
+    LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
+    LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    CRUD_DOCUMENT: 'PBDocument/{id}'
+}

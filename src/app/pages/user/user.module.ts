@@ -8,9 +8,12 @@ import { ReusedModule } from '../../reused/reused.module';
 import { MainComponent } from './main/main.component';
 import { UpdateInforComponent } from './update-infor/update-infor.component';
 import { UpdatePwdComponent } from './update-pwd/update-pwd.component';
+import { ScheduleComponent } from './schedule/schedule.component';
+import { TabWorkComponent } from './schedule/tab-work/tab-work.component';
+import { TabDayOffComponent } from './schedule/tab-day-off/tab-day-off.component';
 
 @NgModule({
-  declarations: [MainComponent, UpdateInforComponent, UpdatePwdComponent],
+  declarations: [MainComponent, UpdateInforComponent, UpdatePwdComponent, ScheduleComponent, TabWorkComponent, TabDayOffComponent],
   imports: [
     CommonModule,
     UserRoutingModule,

@@ -59,8 +59,6 @@ export class ListComponent implements OnInit {
           this.showingData = result.data;
           this.collectionSize = this.allData.length;
           this.changePage();
-          this.toast.success(result.message);
-
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -115,6 +113,9 @@ export class ListComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.statistictService.shreData(result);
+          this.reportService.shreStatistic(stats.data);
+          // console.log(stats.data);
+          // console.log(result)
           // this.toast.success(result.message);
           // this.showOrHiden = true;
         } else {
@@ -152,5 +153,10 @@ export class ListComponent implements OnInit {
     }
     this.changePage();
   }
+  back() {
+    this.routerService.navigate(['statistic/data'], { queryParams: {} });
+    this.reportService.shreData('change');
+    this.reportService.shreStatistic('');
 
+  }
 }

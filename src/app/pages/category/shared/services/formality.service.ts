@@ -60,4 +60,15 @@ export class FormalityService {
         let url = this.systemApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
+
+    detail(id: string) {
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        let url = this.systemApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id);
+        return this.http.get(url, {headers: headers})
+
+    }
 }

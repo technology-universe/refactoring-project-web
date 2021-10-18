@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-sidebar',
@@ -19,6 +20,7 @@ import { Base64 } from '@core/lib/encode';
 export class SidebarComponent implements OnInit {
   public uiBasicCollapsed = false;
   public samplePagesCollapsed = false;
+  appVersion: string = environment.VERSION;
   activeUrl: string = "";
   sidebarData: SidebarParent[];
   showMenuData: SidebarParent[];
@@ -160,6 +162,10 @@ export class SidebarComponent implements OnInit {
           {
             name: "Cấu hình tiêu chí",
             routerLink: "/system-management/criteria-config"
+          },
+          {
+            name: "Cấu hình lịch công tác",
+            routerLink: "/system-management/schedule"
           },
           {
             name: "Nhật ký",

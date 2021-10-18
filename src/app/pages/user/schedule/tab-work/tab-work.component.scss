@@ -1,0 +1,28 @@
+.center-row {
+    text-align: center;
+    height: 60px;
+}
+
+.active-work {
+    background-color: rgb(122, 241, 162);
+}
+
+.inactive-work {
+    background-color: rgb(230, 161, 161);
+}
+
+.rectangle-inactive {
+    height: 20px;
+    width: 50px;
+    background-color: rgb(230, 161, 161);
+}
+
+.rectangle-active {
+    height: 20px;
+    width: 50px;
+    background-color: rgb(122, 241, 162);
+}
+
+.shift-label {
+    font-size: .8rem;
+}
