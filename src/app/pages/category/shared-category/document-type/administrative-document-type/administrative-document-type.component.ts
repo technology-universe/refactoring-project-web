@@ -4,6 +4,7 @@ import { AdministrativeDocumentTypeService } from '../../../shared/services/admi
 import { AdministrativeDocumentTypeModel } from '../../../shared/models/administrative-document-type';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-administrative-document-type',
@@ -16,35 +17,18 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
   page: number = 1;
   pageSize: number = 10;
 
-  sortBy: string = '';
-  sortOrder: string = '';
+  sortBy: string = 'code';
+  sortOrder: string = 'asc';
   searchKey: string = "";
 
-  constructor(private router: Router, private administrativeDocumentTypeService: AdministrativeDocumentTypeService, public toast: ToastrService) { }
+  constructor(public authService: AuthService, private router: Router, private administrativeDocumentTypeService: AdministrativeDocumentTypeService, public toast: ToastrService) { }
 
   ngOnInit(): void {
-    this.loadData();
+    this.searchData(this.sortOrder, this.sortBy, this.searchKey)
   }
 
   ngOnChanges(changes: SimpleChange) {
     this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
-
-  loadData() {
-    try {
-      this.administrativeDocumentTypeService.getAllAdministrativeDocumentTypes().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allAdministrativeDocumentTypes = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
 
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
@@ -54,7 +38,7 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
         if (result.code == 0) {
           this.allAdministrativeDocumentTypes = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

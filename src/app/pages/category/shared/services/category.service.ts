@@ -139,12 +139,12 @@ export class CategoryService {
       category: ""
     },{
       id: 5,
-      name: "Quốc gia",
+      name: "Quốc gia, quốc tịch",
       url: "category/shared",
       category: ""
     },{
       id: 6,
-      name: "Tổ chức",
+      name: "Cơ quan, tổ chức",
       url: "category/shared",
       category: ""
     },{
@@ -179,12 +179,12 @@ export class CategoryService {
       category: ""
     },{
       id: 13,
-      name: "Hồ sơ đính kèm",
+      name: "Hồ sơ đính kèm TTHC",
       url: "category/shared",
       category: ""
     },{
       id: 14,
-      name: "Thời gian xử lí hồ sơ",
+      name: "Thời gian xử lý hồ sơ",
       url: "category/shared",
       category: ""
     },{

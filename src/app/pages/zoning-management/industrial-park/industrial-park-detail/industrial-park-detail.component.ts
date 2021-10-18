@@ -166,22 +166,22 @@ export class IndustrialParkDetailComponent implements OnInit {
   openIndustrialParkDetailCreate(indParkDelId: string, isEdit: number) {
     // 1: no load data (create), 2: load data (create/detail)
     // check constraint
-    if (indParkDelId == '' && isEdit == 1) {
-      let parent = this.numOfIndParkDetail
-      let child = this.listIndustrialParksDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (indParkDelId == '' && isEdit == 1) {
+    //   let parent = this.numOfIndParkDetail
+    //   let child = this.listIndustrialParksDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
     //
     if (!this.isShowIndParkDetailCreate) {
       if (isEdit == 1) {

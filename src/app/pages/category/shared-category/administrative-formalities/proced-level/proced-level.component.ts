@@ -6,6 +6,7 @@ import { AdmstrProcedLevelService } from '../../../shared/services/admstr-proced
 import { AdmstrProcedLevelModel } from '../../../shared/models/admstr-proced-level.model'
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
     selector: 'app-proced-level',
@@ -23,7 +24,7 @@ export class ProcedLevelComponent implements OnInit {
 
     sortBy: string = 'code'
     sortOrder: string = 'asc'
-    constructor(private router: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: AdmstrProcedLevelService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
@@ -48,7 +49,7 @@ export class ProcedLevelComponent implements OnInit {
                 this.listLevel = result['data']
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

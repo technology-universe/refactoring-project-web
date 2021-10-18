@@ -40,9 +40,10 @@
                         <div class="row">
                             <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <select class="custom-select" style="width: 25%;" formControlName="timeId">
+                                <select class="custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
                                     <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
                                 </select>
+                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu </button>
                             </div>
                         </div>
                     </div>
@@ -97,7 +98,7 @@
                                     <th colspan="4" style="width: 480px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
                                     <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
                                 </tr>
-                                <tr>                                       
+                                <tr>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data1' | translate}}</th>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-data3' | translate}}</th>
@@ -225,3 +226,5 @@
         </div>
     </div>
 </div>
+
+<confirm-modal #confirmCreateDataModal (onClick)="submitCreateData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
