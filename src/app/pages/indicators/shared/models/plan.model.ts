@@ -7,5 +7,5 @@ export class PlanModel {
     forecast: string
     forecastUnitId: string
     growthRate: string
-    growthRateUnitId: string  
+    growthRateUnitId: string
 }

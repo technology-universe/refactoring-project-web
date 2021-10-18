@@ -41,7 +41,7 @@
                             <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="custom-select" formControlName="report" (change)="onReportChange($event.target.value)">
-                                    <option *ngFor="let report of reports" [value]="report.id">{{report.name}}</option>
+                                    <option *ngFor="let report of reports" [value]="report.type">{{report.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -124,6 +124,8 @@
                                 <button class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
                                 <button class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
 
+                                <button class="btn btn-danger p-2" (click)="targetDeleteAll()"><span class="mdi mdi-delete"></span> Xóa tất cả chỉ tiêu</button>
+
                             </div>
                         </div>
                     </div>
@@ -192,11 +194,13 @@
                     </div>
                     </div>
                 </form>
-                <div class="row mb-3" style="margin: 0px !important;">
-                    <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
-                    <div class="col-lg-8 col-md-7">
-                        <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                <div class="pl-5 pr-5">
+                    <div class="row mb-3" style="margin-top: 0px !important; margin-bottom: 0px !important;">
+                        <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
+                        <div class="col-lg-8 col-md-7">
+                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -205,6 +209,7 @@
 </div>
 
 <confirm-modal #confirmTargetDeleteModal (onClick)="submitTargetDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #confirmTargetDeleteAllModal (onClick)="submitTargetDeleteAll()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <confirm-modal #confirmPlanSelectModal (onClick)="submitPlanSelect($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 
 <app-target-create-modal #targetCreateModal></app-target-create-modal>

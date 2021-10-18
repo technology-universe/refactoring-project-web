@@ -434,6 +434,9 @@ export const Constant = {
     POSITION_GET_SHOW: "Position/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     //INDICATOR
+    INDICATOR_REPORT_LIST: 'IndicatorReport',
+    INDICATOR_REPORT_UPDATE: 'IndicatorReport/{id}',
+
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -465,6 +468,12 @@ export const Constant = {
     INDICATOR_ORIGIN_CREATE: 'IndicatorOrigin',
     INDICATOR_ORIGIN_UPDATE: 'IndicatorOrigin/{id}',
     INDICATOR_ORIGIN_DELETE: "IndicatorOrigin/{id}",
+
+    INDICATOR_ICON_LIST: 'IndicatorIcon',
+    INDICATOR_ICON_DETAIL: 'IndicatorIcon/{id}',
+    INDICATOR_ICON_CREATE: 'IndicatorIcon',
+    INDICATOR_ICON_UPDATE: 'IndicatorIcon/{id}',
+    INDICATOR_ICON_DELETE: "IndicatorIcon/{id}",
     
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',

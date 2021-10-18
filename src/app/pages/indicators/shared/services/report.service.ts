@@ -3,8 +3,9 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
 import { CacheAll } from '@core/lib/cache';
-import { ReportModel } from '../models/report.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+
+import { ReportModel } from '../models/report.model';
 
 @Injectable({
     providedIn: 'root'
@@ -18,26 +19,16 @@ export class ReportService {
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
-
-        // Tạo dữ liệu mẫu
-        let report1: ReportModel = new ReportModel();
-        report1.id = '1';
-        report1.name = 'Báo cáo chỉ số công nghiệp';
-        this.reports.push(report1);
-
-        let report2: ReportModel = new ReportModel();
-        report2.id = '2';
-        report2.name = 'Báo cáo kim ngạch xuất nhập khẩu';
-        this.reports.push(report2);
-
-        let report3: ReportModel = new ReportModel();
-        report3.id = '3';
-        report3.name = 'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ';
-        this.reports.push(report3);
     }
 
     getList() {
-        return this.reports;
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_REPORT_LIST)
+        return this.http.get(url, { headers: headers });
     }
 
     getDetail(id: string) {
@@ -53,7 +44,13 @@ export class ReportService {
     }
 
     update(data: ReportModel) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
 
+        const url = this.apiUrl.concat(Constant.INDICATOR_REPORT_UPDATE).replace('{id}', data.id);
+        return this.http.put(url, data, { headers: headers });
     }
 
     delete(id: string) {
