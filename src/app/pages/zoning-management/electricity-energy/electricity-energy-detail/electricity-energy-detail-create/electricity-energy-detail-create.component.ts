@@ -21,7 +21,7 @@ import { MapService } from '@app/pages/zoning-management/shared/services/map.ser
   styleUrls: ['./electricity-energy-detail-create.component.scss']
 })
 export class ElectricityEnergyDetailCreateComponent implements OnInit {
-  /**********************************************
+  /*************************************************
        **Component chỉnh sửa phân bổ quy hoạch chợ**
        *********************************************/
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -38,9 +38,9 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   modalType: string;
 
   isHidden: boolean = true;
-  listDetail: ElecEnergyDetailModel
+  listDetail: ElecEnergyDetailModel;
 
-  indCluster: string = ""
+  indCluster: string = "";
   isShowCreate: boolean = false;
   isShowAllotmentDetail: boolean = false;
 
@@ -49,8 +49,6 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   listWardCodes: WardModel[] = [];
   listClusters: ElecEnergyDetailModel[] = [];
   listTypes: ObjTypeModel[] = [];
-  listMarketType: any
-  listMarketKind: any
   isCreatePage: boolean = true;
   districtWardModel: any;
   // PrimeNG TreeTable trong combobox
@@ -72,19 +70,11 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
       address: new FormControl(''),
-      area: new FormControl('', [Validator.FloatValidator]),
-      kiot: new FormControl('', [Validator.IntegerValidator]),
-      kind: new FormControl(''),
-      type: new FormControl(''),
-      managementRole: new FormControl(''),
-      investor: new FormControl(''),
-      certificate: new FormControl(''),
-      purpose: new FormControl(''),
-      note: new FormControl(''),
+      typeOfStation: new FormControl(''),
+      typeOfEnegry: new FormControl(''),
       createdAt: new FormControl(''),
       updatedAt: new FormControl(''),
-      marketPlanningCode: new FormControl(),
-      marketDetailType: new FormControl('')
+      electricityAndEnergyCode: new FormControl(),
     });
 
   }
@@ -140,10 +130,6 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       'code': data.wardCode
     }
 
-    let typeDetailValue = {
-      'code': this.typeMarket
-    }
-
     let shape: any;
     if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
       shape = this.mapService.districtWard.shape;
@@ -156,12 +142,11 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      managementRoles: form.managementRole ? form.managementRole : null,
-      certificateLand: form.certificate ? form.certificate : null,
-      purposeLand: form.purpose ? form.purpose : null,
-      typeDetail: form.marketDetailType ? typeDetailValue : null,
+      power: data.power ? data.power : null,
+      typeOfStation: data.typeOfStation ? data.typeOfStation : null,
+      typeOfEnegry: data.typeOfEnegry ? data.typeOfEnegry : null,
       shape: shape,
-      marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
+      electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -266,11 +251,9 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
     this.marketDetailService.detailId = this.marketId
     this.isHidden = false;
     // Quận/huyện
-    this.getDistrict()
-    // Loại chợ
-    this.getMarketDetailType()
+    this.getDistrict();
 
-    this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket)
+    this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket);
   }
 
   close() {
@@ -283,19 +266,12 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       districtCode: '',
       wardCode: '',
       address: '',
-      area: '',
-      kiot: '',
-      kind: '',
-      type: '',
-      managementRole: '',
-      investor: '',
-      certificate: '',
-      purpose: '',
-      note: '',
+      power: '',
+      typeOfStation: '',
+      typeOfEnegry: '',
       createdAt: '',
       updatedAt: '',
-      marketPlanningCode: '',
-      marketDetailType: ''
+      electricityAndEnergyCode: '',
     })
     this.listWardCodes = [];
     this.listDistrictCodes = []
@@ -305,7 +281,6 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
 
   async unHide() {
     this.isHidden = false;
-    await this.getMarketDetailType()
     await this.getDistrict()
     // await this.getWard(this.marketDetailService.districtCode);
 
@@ -317,19 +292,12 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       districtCode: this.marketDetailService.districtCode,
       wardCode: this.marketDetailService.wardCode,
       address: result.address,
-      area: result.area,
-      kiot: result.kiot,
-      kind: result.kind,
-      type: result.type,
-      managementRole: result.managementRole,
-      investor: result.investor,
-      certificate: result.certificate,
-      purpose: result.purpose,
-      note: result.note,
+      power: result.power,
+      typeOfStation: result.typeOfStation,
+      typeOfEnegry: result.typeOfEnegry,
       createdAt: result.createdAt,
       updatedAt: result.updatedAt,
-      marketPlanningCode: result.marketPlanningCode,
-      marketDetailType: result.marketDetailType,
+      electricityAndEnergyCode: result.marketPlanningCode
     });
 
     if (this.marketDetailService.detailId != "") {
@@ -381,26 +349,6 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       } catch (error) {
         this.toast.error(error.statusText);
       }
-    }
-  }
-
-  // LẤY LOAI PHÂN BỔ
-  async getMarketDetailType() {
-    try {
-      await this.marketDetailService.getElectricityEnergyDetailType().toPromise().then(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listTypes = result.data
-          this.listMarketType = this.listTypes.filter(t => t.objClass == 'MarketType')
-          this.listMarketKind = this.listTypes.filter(t => t.objClass == 'KindMarket')
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
   }
 
