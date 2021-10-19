@@ -11,15 +11,16 @@
           </ol>
         </nav>
     </div>
-    <!-- <div class="row">
-        <div class="col-lg-9 col-12 p-1 stretch-card">
-            <bpc-step (onSelect)="changeSelectData($event)" (onDeleteStep)="onDeleteStep()" style="width:100%"></bpc-step>
-        </div>
-        <div class="col-lg-3 col-12 p-1 stretch-card">
-            <bpc-recipient [stepId]="selectedStepId" style="width:100%"></bpc-recipient>
-        </div>
-    </div> -->
     <selection-header (onSelection)="onSelectionDataToConfig($event)"></selection-header>
+    <div class="row">
+        <!-- <div class="col-lg-3 col-12 p-1 stretch-card">
+        </div> -->
+        <div class="col-lg-12 col-12 p-1 stretch-card">
+            <config-proc-step class="w-100"></config-proc-step>
+        </div>
+        <!-- <div class="col-lg-3 col-12 p-1 stretch-card">
+        </div> -->
+    </div>
 </div>
 
 
