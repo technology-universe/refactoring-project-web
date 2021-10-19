@@ -15,7 +15,7 @@ pipeline {
                         echo '##### Start SonarQube Scan'
                         withSonarQubeEnv('SonarQube_master') {
                         sh '''
-                            /opt/sonar-scanner/bin/sonar-scanner -Dsonar.projectKey=${PROJECT_NAME} -Dsonar.projectVersion="${BRANCH_NAME}" \
+                            /opt/sonar-scanner/bin/sonar-scanner -Dsonar.projectKey=${project} -Dsonar.projectVersion="${BRANCH_NAME}" \
                                 -Dsonar.sources="./" -Dsonar.language=js -Dsonar.exclusions="**/node_modules/**, src/assets/**, dist/**"
                         '''
                         }
