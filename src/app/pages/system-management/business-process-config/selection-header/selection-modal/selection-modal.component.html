@@ -8,7 +8,7 @@
     <div class="modal-body bg-white">
         <div class="row">
             <div class="col-3">
-                <p>{{'busi-proc-config-admstr_proced_sector' | translate}}</p>
+                <p>{{'busi-proc-config-admstr_proced_sector' | translate}}<required-notify></required-notify>:</p>
             </div>
             <div class="col-9">
                 <selectbox-w-search [searchId]="'searchAdmstrProcedSectorId'" [data]="_totalAdmstrProcedSectors" [title]="titleSelectedAdmstrProcedSector" (onSelect)="onSelectAdmstrProcedSector($event)"></selectbox-w-search>
@@ -16,7 +16,7 @@
         </div>
         <div class="row">
             <div class="col-3">
-                <p>{{'busi-proc-config-admstr_proced' | translate}}</p>
+                <p>{{'busi-proc-config-admstr_proced' | translate}}:</p>
             </div>
             <div class="col-9">
                 <selectbox-aps [searchId]="'searchAdmstrProcedId'" [disabled]="isDisabledDropdownSelectAdmstrProced()" [selectedData]="selectedAdmstrProced" [data]="availableAdmstrProceds" [title]="titleSelectedAdmstrProced" (onSelect)="onSelectAdmstrProced($event)"></selectbox-aps>

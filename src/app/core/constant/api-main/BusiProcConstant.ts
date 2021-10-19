@@ -9,7 +9,7 @@ export const BusiProcConstant = {
     LIST_PAGING_ADMSTR_PROCED: 'AdmstrProced/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_ADMSTR_PROCED: 'AdmstrProced/{id}',
     // Quy trình nghiệp vụ
-    LIST_PROC: 'PBProcess?searchKey={searchKey}',
+    LIST_PROC: 'PBProcess?searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}',
     LIST_PAGING_PROC: 'PBProcess/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC: 'PBProcess/{id}',
     // Bước cơ bản trong quy trình nghiệp vụ
@@ -17,8 +17,8 @@ export const BusiProcConstant = {
     LIST_PAGING_BASE_STEP: '​PBBaseStep​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_BASE_STEP: 'PBBaseStep/{id}',
     // Bước tổng hợp trong quy trình nghiệp vụ
-    LIST_PROC_STEP: 'PBProcStep?searchKey={searchKey}',
-    LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_PROC_STEP: 'PBProcStep?processId={processId}&searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?processId={processId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP: 'PBProcStep/{id}',
     // Cấu hình nhóm quyền nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
     LIST_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup?searchKey={searchKey}',
