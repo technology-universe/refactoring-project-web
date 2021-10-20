@@ -8,8 +8,10 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { ElectricityEnergyDetailCreateComponent } from './electricity-energy-detail-create/electricity-energy-detail-create.component';
+// import { MarketDetailService } from '../../shared/services/market-detail.service';
+// import { MarketDetailModel } from '../../shared/models/market.model';
 import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
 import { ElectricityEnergyDetailDetailComponent } from './electricity-energy-detail-detail/electricity-energy-detail-detail.component';
 
 @Component({
@@ -58,7 +60,7 @@ export class ElectricityEnergyDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private marketDetailService: ElecEnergyService) {
+    private marketDetailService: ElecEnergyDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
@@ -78,6 +80,7 @@ export class ElectricityEnergyDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
+          console.log({listMarketDetail: this.listMarketDetail})
           this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
         } else {
           this.toast.error(result.message);
