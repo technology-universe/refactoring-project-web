@@ -25,6 +25,7 @@ import { OriginModel } from '../../shared/models/origin.model';
 import { OriginService } from '../../shared/services/origin.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
+import { PlanForecastService } from '../../shared/services/plan-forecast.service';
 
 @Component({
     selector: 'app-create',
@@ -69,6 +70,7 @@ export class CreateComponent implements OnInit {
         , public yearService: YearService
         , public originService: OriginService
         , public unitService: UnitService
+        , public planForecastService: PlanForecastService
 
         , public toast: ToastrService
         , private routerService: Router
@@ -289,9 +291,11 @@ export class CreateComponent implements OnInit {
         this.routerService.navigate(['indicators/planning'], { queryParams: {} });
     }
 
-    submit() {
+    async submit() {
+        let hasError = false;
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
+        data.forecast = (data.forecast == "") ? null : data.forecast;
         data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
         
@@ -310,20 +314,34 @@ export class CreateComponent implements OnInit {
                 }
 
                 this.isLoading = true;
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.planId = result.data.id;
-                        this.toast.success(this.translate.instant("create-success"));
-                        this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
-                    } else {
-                        this.toast.error(result.message);
+
+                const result1 = <ApiReturnModel>await this.service.create(reqObjectData).toPromise();
+                if (result1.code == 0) {
+                    this.planId = result1.data.id;
+
+                    const reqObjectData2 = {
+                        "planId": this.planId,
+                        "forecast": data.forecast,
+                        "forecastUnitId": data.forecastUnitId,
                     }
-                    this.isLoading = false;
-                }, error => {
-                    this.toast.error(error.statusText);
-                    this.isLoading = false;
-                })
+                    const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
+                    if (result2.code == 0) {
+
+                    } else {
+                        hasError = true;
+                        this.toast.error(result2.message);
+                    }
+                } else {
+                    hasError = true;
+                    this.toast.error(result1.message);
+                }
+
+                if(!hasError) {
+                    this.toast.success(this.translate.instant("create-success"));
+                    this.routerService.navigate(['indicators/planning/update', this.planId], { queryParams: {} });
+                }
+
+                this.isLoading = false;
             } catch (error) {
                 this.toast.error(error.statusText);
             }
@@ -331,19 +349,34 @@ export class CreateComponent implements OnInit {
             // Cập nhật
             try {
                 this.isLoading = true;
-                this.service.update(data).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-                        this.routerService.navigate(['/indicators/planning'], {});
-                    } else {
-                        this.toast.error(result.message);
+
+                const result1 = <ApiReturnModel>await this.service.update(data).toPromise();
+                if (result1.code == 0) {
+                    if(data.forecast != this.planDetail.forecast || data.forecastUnitId != this.planDetail.forecastUnitId) {
+                        const reqObjectData2 = {
+                            "planId": this.planId,
+                            "forecast": data.forecast,
+                            "forecastUnitId": data.forecastUnitId,
+                        }
+                        const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
+                        if (result2.code == 0) {
+
+                        } else {
+                            hasError = true;
+                            this.toast.error(result2.message);
+                        }
                     }
-                    this.isLoading = false;
-                }, error => {
-                    this.toast.error(error.statusText);
-                    this.isLoading = false;
-                })
+                } else {
+                    hasError = true;
+                    this.toast.error(result1.message);
+                }
+                
+                if(!hasError) {
+                    this.toast.success(this.translate.instant("update-success"));
+                    this.routerService.navigate(['/indicators/planning'], {});
+                }
+
+                this.isLoading = false;
             } catch (error) {
                 this.toast.error(error.statusText);
             }
