@@ -7,6 +7,7 @@ import { KeyObject } from 'crypto';
 import { keys } from 'highcharts';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
@@ -46,7 +47,8 @@ export class TabsCountComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService

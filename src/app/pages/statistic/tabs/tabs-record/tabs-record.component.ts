@@ -23,8 +23,9 @@ export class TabsRecordComponent implements OnInit {
   objectData = [];
 
   // dataExample = dataExample3;
+  show: boolean = false;
 
-  boolen = false;
+
   page: number = 1;
   pageSize: number = 5;
   collectionSize = 0;
@@ -57,6 +58,7 @@ export class TabsRecordComponent implements OnInit {
         this.dataTableFilter = [];
         this.filterData = [];
         this.objectData = [];
+        this.show=false;
       }
     })
     this.reported.statisticOb.subscribe((res: any) => {
@@ -68,6 +70,7 @@ export class TabsRecordComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               this.getData(result.data);
+              this.show = true;
             } else {
               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
@@ -184,7 +187,7 @@ export class TabsRecordComponent implements OnInit {
   SavePDF() {
     this.reported.generatePdf("exportTable")
   }
-  SaveExcel() {
+  saveExcel() {
     try {
       this.reported.getDataExcel(this.objClassCode, "code", "asc", "", this.url).subscribe(res => {
         console.log(res)

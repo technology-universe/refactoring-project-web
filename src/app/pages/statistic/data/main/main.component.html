@@ -45,8 +45,8 @@
                                     <option value="Year">{{'statistic-range_by_time-year' | translate}}</option>
                                 </select>
                                 <!-- date to date -->
-                                <div *ngIf="statisticByTimeId === 'Date2Date'" class="row">
-                                    <div class="col-md-12 col-12 d-flex justify-content-end align-items-center pr-0">
+                                <div *ngIf="statisticByTimeId === 'Date2Date'" class="row mt-2">
+                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
@@ -57,7 +57,7 @@
                                                 class="form-control custom-date-select padInput" id="from-date" placeholder="" [ngClass]="valid ? 'red' : ''">
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-12 d-flex justify-content-end align-items-center pr-0">
+                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
                                         <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' | translate}}</label>
                                         <div class="input-group col-md-8 col-8">
                                             <div class="input-group-prepend">
@@ -67,6 +67,7 @@
                                                 class="form-control custom-date-select padInput" id="to-date" placeholder="" [ngClass]="valid ? 'red' : ''">
                                         </div>
                                     </div>
+                                    <div *ngIf="valid" class="valid">Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !</div>
                                 </div>
                                 <!-- monnth -->
                                 <div class="row" *ngIf="statisticByTimeId === 'Month'">
@@ -182,7 +183,6 @@
             <div class="card report-detail">
                 <div class="bodycard">
                     <report-detail></report-detail>
-
                 </div>
                 <!-- <div class="card-body"> -->
                     <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->
