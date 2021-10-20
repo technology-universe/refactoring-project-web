@@ -546,4 +546,8 @@ export class AddDataComponent implements OnInit {
         }
 
     }
+
+    createMonthData() {
+        
+    }
 }
