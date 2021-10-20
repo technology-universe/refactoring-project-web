@@ -100,8 +100,8 @@ export class ElectricityEnergyDetailComponent implements OnInit {
   }
 
   delete(id: string) {
-    this.title = "zoning-management-market-det-confirmdelete_title";
-    this.subTitle = "zoning-management-market-det-confirmdelete_subtitle";
+    this.title = "zoning-management-electricity-energy-confirm-delete_title";
+    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -112,7 +112,7 @@ export class ElectricityEnergyDetailComponent implements OnInit {
       this.marketDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-electricity-energy-det-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
         } else {
           this.toast.error(result.message);

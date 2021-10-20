@@ -54,6 +54,8 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   // PrimeNG TreeTable trong combobox
   hideTree: boolean;
   loading: boolean;
+  listTypeOfStation: any;
+  listTypeOfEnergy: any;
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
@@ -71,7 +73,8 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       wardCode: new FormControl(''),
       address: new FormControl(''),
       typeOfStation: new FormControl(''),
-      typeOfEnegry: new FormControl(''),
+      typeOfEnergy: new FormControl(''),
+      power: new FormControl(''),
       createdAt: new FormControl(''),
       updatedAt: new FormControl(''),
       electricityAndEnergyCode: new FormControl(),
@@ -97,9 +100,12 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
             districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
             wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
             address: this.listDetail.address == null ? '' : this.listDetail.address,
+            typeOfStation: this.listDetail.typeOfStation == null ? '' : this.listDetail.typeOfStation.code,
+            typeOfEnergy: this.listDetail.typeOfEnergy == null ? '' : this.listDetail.typeOfEnergy.code,
+            power: this.listDetail.power == null ? '' : this.listDetail.power,
             createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
             updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
-            marketPlanningCode: this.marketCode,
+            electricityAndEnergyCode: this.marketCode,
           });
           if (result.data.shape && result.data.shape.type == "Point") {
             this.districtWardModel = new DistrictWardModel();
@@ -135,6 +141,13 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       shape = this.mapService.districtWard.shape;
     } else shape = null;
 
+    let typeOfEnergyValue = {
+      code: data.typeOfEnergy
+    }
+    let typeOfStationValue = {
+      code: data.typeOfStation
+    }
+
     const reqObjectData = {
       id: data.id ? data.id : null,
       code: data.code ? data.code : null,
@@ -143,8 +156,8 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
       power: data.power ? data.power : null,
-      typeOfStation: data.typeOfStation ? data.typeOfStation : null,
-      typeOfEnegry: data.typeOfEnegry ? data.typeOfEnegry : null,
+      typeOfStation: data.typeOfStation ? typeOfStationValue : null,
+      typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
       shape: shape,
       electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
     }
@@ -155,7 +168,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
-            this.close()
+            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -172,8 +185,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));
-
-            this.close()
+            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -187,7 +199,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   //#endregion
@@ -237,7 +249,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('updatedAt');
   }
 
-  get marketPlanningCode() {
+  get electricityAndEnergyCode() {
     return this.actionFormGroup.get('electricityAndEnergyCode')
   }
 
@@ -248,11 +260,11 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
 
   //#region event emitter
   open() {
-    this.marketDetailService.detailId = this.marketId
+    this.marketDetailService.detailId = this.marketId;
     this.isHidden = false;
     // Quận/huyện
     this.getDistrict();
-
+    this.getMarketDetailType();
     this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket);
   }
 
@@ -268,7 +280,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       address: '',
       power: '',
       typeOfStation: '',
-      typeOfEnegry: '',
+      typeOfEnergy: '',
       createdAt: '',
       updatedAt: '',
       electricityAndEnergyCode: '',
@@ -284,7 +296,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
     await this.getDistrict()
     // await this.getWard(this.marketDetailService.districtCode);
 
-    let result = this.marketDetailService.detailFormGroup.value
+    let result = this.marketDetailService.detailFormGroup.value;
     this.actionFormGroup.setValue({
       id: result.id,
       code: result.code,
@@ -294,22 +306,21 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       address: result.address,
       power: result.power,
       typeOfStation: result.typeOfStation,
-      typeOfEnegry: result.typeOfEnegry,
+      typeOfEnergy: result.typeOfEnergy,
       createdAt: result.createdAt,
       updatedAt: result.updatedAt,
-      electricityAndEnergyCode: result.marketPlanningCode
+      electricityAndEnergyCode: result.electricityAndEnergyCode
     });
 
     if (this.marketDetailService.detailId != "") {
-
       this.isCreatePage = false;
-      this.typeMarket = this.marketDetailService.typeElectricityEnergy
-      this.marketCode = result.marketPlanningCode
-      this.marketId = result.id
+      this.typeMarket = this.marketDetailService.typeElectricityEnergy;
+      this.marketCode = result.electricityAndEnergyCode;
+      this.marketId = result.id;
     }
     else {
-      this.isCreatePage = true
-      this.typeMarket = this.marketDetailService.typeElectricityEnergy
+      this.isCreatePage = true;
+      this.typeMarket = this.marketDetailService.typeElectricityEnergy;
     }
   }
   //#endregion
@@ -320,7 +331,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       await this.marketDetailService.getDistrict().toPromise().then(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listDistrictCodes = result.data
+          this.listDistrictCodes = result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -339,7 +350,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
         await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.listWardCodes = result.data
+            this.listWardCodes = result.data;
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -349,6 +360,26 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       } catch (error) {
         this.toast.error(error.statusText);
       }
+    }
+  }
+
+  // LẤY LOAI PHÂN BỔ
+  async getMarketDetailType() {
+    try {
+      await this.marketDetailService.getObjType().toPromise().then(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listTypes = result.data;
+          this.listTypeOfStation = this.listTypes.filter(t => t.objClass == 'TypeOfStation');
+          this.listTypeOfEnergy = this.listTypes.filter(t => t.objClass == 'TypeOfEnergy');
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
   }
 
@@ -368,7 +399,6 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
           this.listTypes = result.data
           this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
           let type1 = Object.assign({}, ...this.listTypes).name
-
 
           if (this.marketId == "" || this.marketId === undefined) {
             this.actionFormGroup.patchValue({
