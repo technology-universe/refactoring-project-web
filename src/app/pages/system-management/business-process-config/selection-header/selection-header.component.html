@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-6 col-12">
+                    <div class="col-md-7 col-12">
                         <div class="d-flex">
                             <div class="flex-shrink-0 mr-3 my-auto">
                                 <img src="assets/images/icons/config.png" alt="" class="avatar-md rounded-circle img-thumbnail">
@@ -13,22 +13,35 @@
                                     <p class="mb-0"><i class="text-recommend">{{'busi-proc-config-selection_recommend' | translate}}</i></p>
                                 </div>
                                 <div *ngIf="selectedAdmstrProcedSector.name">
-                                    <p class="mb-2" *ngIf="!selectedAdmstrProced.name"><span class="text-recommend">{{'busi-proc-config-selection_admstr_proced_sector' | translate}}</span></p>
-                                    <p class="mb-2" *ngIf="selectedAdmstrProced.name"><span class="text-recommend">{{'busi-proc-config-selection_admstr_proced' | translate}}</span></p>
-                                    <p class="mb-0" title="Lĩnh vực"><span class="title">
-                                        {{'busi-proc-config-admstr_proced_sector' | translate}} 
-                                        {{selectedAdmstrProcedSector.name}}
-                                    </span></p>
-                                    <p class="mb-0" *ngIf="!selectedAdmstrProced.name"><span class="sub-title">
-                                        {{'busi-proc-config-admstr_proced_sector' | translate}} 
-                                        {{"busi-proc-config-admstr_proced_unselect" | translate}}
-                                    </span></p>
-                                    <p class="mb-0" *ngIf="selectedAdmstrProced.name" title="Thủ tục"><span class="sub-title">Thủ tục {{selectedAdmstrProced.name}}</span></p>
+                                    <!-- <p class="mb-2" *ngIf="!selectedAdmstrProced.name"><span class="text-recommend">{{'busi-proc-config-selection_admstr_proced_sector' | translate}}</span></p>
+                                    <p class="mb-2" *ngIf="selectedAdmstrProced.name"><span class="text-recommend">{{'busi-proc-config-selection_admstr_proced' | translate}}</span></p> -->
+                                    <p class="mb-0">
+                                        <span class="title">
+                                            {{'busi-proc-config-admstr_proced_sector' | translate}} 
+                                            {{selectedAdmstrProcedSector.name}}
+                                        </span>
+                                    </p>
+                                    <p class="mb-0" *ngIf="!selectedAdmstrProced.name">
+                                        <span class="not-found-title">
+                                            {{"busi-proc-config-admstr_proced_unselect" | translate}}
+                                        </span>
+                                    </p>
+                                    <p class="mb-0" *ngIf="selectedAdmstrProced.name"><span class="sub-title">{{'busi-proc-config-admstr_proced' | translate}} {{selectedAdmstrProced.name}}</span></p>
+                                    <p class="mb-0" *ngIf="!selectedProcess.id">
+                                        <span class="not-found-title">
+                                            {{"busi-proc-config-process_not_found" | translate}}
+                                        </span>
+                                        <button (click)="openCreateProcessModal()" class="btn btn-primary btn-sm">{{'global_create' | translate}}</button>
+                                    </p>
+                                    <p class="mb-0" *ngIf="selectedProcess.id">
+                                        <span class="sub-title">{{'busi-proc-config-process' | translate}} {{selectedProcess.name}}</span>
+                                        <button class="btn btn-action p-0" title="{{'global_edit' | translate}}" (click)="openUpdateProcessModal(selectedProcess.name)"><span class="mdi mdi-pencil text-warning"></span></button>
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4 col-8 align-self-center">
+                    <div class="col-md-3 col-8 align-self-center">
                         <div class="text-lg-center mt-4 mt-lg-0" *ngIf="!selectedAdmstrProcedSector.name">
                             <div class="row">
                                 <div class="col-6">
@@ -55,3 +68,4 @@
     </div>
 </div>
 <selection-modal [size]="'md'" (onClick)="submitSelection($event)"></selection-modal>
+<create-process-modal [size]="'md'" (onClick)="submitActionProcess($event)"></create-process-modal>
