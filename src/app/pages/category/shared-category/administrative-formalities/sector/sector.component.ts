@@ -115,8 +115,8 @@ export class SectorComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.loginDVC_MC().toPromise().then(res => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.loginDVC_MC().subscribe(res => {
             let result = res as ApiReturnModel
             if (result.code == 0) {
                 let body = {
@@ -138,6 +138,14 @@ export class SectorComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
 
     async submit() {

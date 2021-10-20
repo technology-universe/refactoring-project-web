@@ -74,8 +74,8 @@ export class GenderComponent implements OnInit {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').toPromise().then(data => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucGioiTinh').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -90,6 +90,14 @@ export class GenderComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
     //
     async submit() {

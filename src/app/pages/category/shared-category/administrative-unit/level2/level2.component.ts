@@ -144,8 +144,8 @@ export class Level2Component implements OnInit {
         })
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').toPromise().then(data => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucQuanHuyen').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -160,6 +160,14 @@ export class Level2Component implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
 
     //
