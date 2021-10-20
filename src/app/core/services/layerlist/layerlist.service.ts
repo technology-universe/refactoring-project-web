@@ -5,6 +5,7 @@ import { CacheAll } from '@core/lib/cache';
 import { CacheConst } from '@core/constant/AnyConstant';
 import { UpdateObjFieldModel, LayerFieldsModel } from '@shared/models/layerlist.model';
 import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
+import { Constant } from '@core/constant/api-system/Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -32,6 +33,16 @@ export class LayerListService {
 
   constructor(private http: HttpClient) { 
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+  }
+
+  getListByFuncCode(funcCode: string, searchKey:string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", funcCode);
+    return this.http.get(url, {headers: headers});
   }
 
   getList(searchKey:string){
@@ -109,6 +120,24 @@ export class LayerListService {
     });
     
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_UPDATE_FIELDS).replace("{field_id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  getListFuncModule(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_GET_LIST);    
+    return this.http.get(url, {headers: headers});
+  }
+
+  updateFuncModule(id, data) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_CRUD).replace("{id}", id);    
     return this.http.put(url, data, {headers: headers});
   }
 }
