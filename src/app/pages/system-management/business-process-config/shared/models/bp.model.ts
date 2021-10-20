@@ -1,3 +1,4 @@
+//#region Lĩnh vực + Thủ tục
 export class AdmstrProcedSectorModel {
   code: string;
   name: string;
@@ -31,5 +32,65 @@ export class OpenSelectionModalModel {
 export class SelectionModel {
   admstrProcedSector: AdmstrProcedSectorModel;
   admstrProced: AdmstrProcedModel;
+  process: ProcessModel;
 }
+//#endregion
+
+//#region Quy trình nghiệp vụ
+export class ProcessModel {
+  id: string;
+  createdAt: string;
+  name: string;
+  admstrProcedSector: AdmstrProcedSectorModel;
+  admstrProced: AdmstrProcedModel;
+}
+
+export class ActionProcessModel {
+  name: string;
+  admstrProcedSector: {
+    id: string;
+  };
+  admstrProced: {
+    id: string;
+  };
+}
+
+
+
+export class BaseStepModel {
+  id: string;
+  createdAt: string;
+  code: string;
+  name: string;
+  resultDataType: string;
+  resultValueRange: string;
+}
+
+export class ProcStepModel {
+  id: string;
+  createdAt: string;
+  name: string;
+  process: ProcessModel;
+  baseStep: BaseStepModel;
+  handlingTime: number;
+  upcExpWarningTime: number;
+  prevProcStep: ProcStepModel;
+  prevProcStepResultValue: string;
+}
+
+export class ActionProcStepModel {
+  appliedFields: string[];
+  name: string;
+  process: {
+    id: string;
+  };
+  baseStep: {
+    id: string;
+  };
+  handlingTime: number;
+  upcExpWarningTime: number;
+}
+//#endregion
+
+
 

@@ -117,7 +117,7 @@ export class HideComponent implements OnInit {
                 }
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }
@@ -153,13 +153,13 @@ export class HideComponent implements OnInit {
                         this.toast.success(this.translate.instant("hide-success"));
                     }
                     else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                     this.routerService.navigate(['category/shared/7'], { queryParams: {} });
                 })
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

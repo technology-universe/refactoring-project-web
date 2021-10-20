@@ -37,6 +37,7 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
+    targets: TargetModelListTarget[];
 
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
@@ -50,6 +51,7 @@ export class CreateComponent implements OnInit {
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
 
     @ViewChild('confirmTargetDeleteModal') deleteModal;
+    @ViewChild('confirmTargetDeleteAllModal') deleteAllModal;
     @ViewChild('confirmPlanSelectModal') confirmPlanSelectModal;
     title: string;
     subTitle: string;
@@ -85,13 +87,11 @@ export class CreateComponent implements OnInit {
         this.treeService.expandAll = true;
     }
 
-    ngOnInit() {
-        this.reports = this.reportService.getList();
-
+    ngOnInit() {        
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
-            report: new FormControl(this.reports[0].id, [Validators.required]),
+            report: new FormControl('', [Validators.required]),
             year: new FormControl('', [Validators.required]),
             origin: new FormControl(''),
             forecast: new FormControl(''),
@@ -104,25 +104,6 @@ export class CreateComponent implements OnInit {
         this.loadNodes();
     }
 
-    async initData() {
-        await this.loadYear();
-        await this.loadOrigin();
-        await this.loadUnit();
-
-        if (!this.isCreatePage && this.planId) {
-            this.loadData();
-        } else {        
-            const currentYearString: String = (new Date()).getFullYear().toString();
-            let currentYear : YearModel = this.years.find(x => x.year == currentYearString)
-            
-            this.actionFormGroup.patchValue({
-                name: this.reports[0].name,
-                year: (currentYear ? currentYear.year : ''),
-                origin: (this.origins ? this.origins[this.origins.length - 1].origin : '')
-            })
-        }
-    }
-
     ngAfterViewInit() {
         this.targetCreateModal.passEntry.subscribe(() => {
             this.closeTargetModal();
@@ -133,6 +114,26 @@ export class CreateComponent implements OnInit {
         })
 
         this.scrollHeight = (window.innerHeight - 515).toString() + "px";
+    }
+
+    async initData() {
+        await this.loadReport();
+        await this.loadYear();
+        await this.loadOrigin();
+        await this.loadUnit();
+
+        if (!this.isCreatePage && this.planId) {
+            this.loadData();
+        } else {
+            const currentYearString: String = (new Date()).getFullYear().toString();
+            let currentYear : YearModel = this.years.find(x => x.year == currentYearString)
+            
+            this.actionFormGroup.patchValue({
+                name: this.reports[0].name,
+                year: (currentYear ? currentYear.year : ''),
+                origin: (this.origins ? this.origins[this.origins.length - 1].origin : '')
+            })
+        }
     }
 
     onReportChange(reportId: string) {
@@ -186,6 +187,22 @@ export class CreateComponent implements OnInit {
 
     get actionFormGroupComtrol() {
         return this.actionFormGroup.controls;
+    }
+
+    async loadReport() {
+        try {
+            const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+            if (result.code == 0) {
+                this.reports = result.data;
+                this.actionFormGroup.patchValue({
+                    "report": this.reports[0].type
+                });
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     async loadYear() {
@@ -277,7 +294,7 @@ export class CreateComponent implements OnInit {
         let data = form as PlanModel;
         data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
-
+        
         if (data.id.toString() === '') {
             // Tạo mới
             try {
@@ -371,11 +388,11 @@ export class CreateComponent implements OnInit {
             this.targetService.getByPlanId(this.planId, this.searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let targets: TargetModelListTarget[] = result.data;
+                    this.targets = result.data;
 
                     this.treeService = new TreeService();
                     this.treeService.expandAll = true;
-                    targets.forEach(x => {
+                    this.targets.forEach(x => {
                         let treeNode = this.json2TreeNode(x);
                         let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
                         this.treeService.nodeArray.push(treeNodeItem);
@@ -404,6 +421,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.resetForm();
+        this.targetCreateModal.resetView();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
     }
@@ -418,6 +436,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.planId = this.planId;
         this.targetCreateModal.report = this.planDetail.report;
 
+        this.targetCreateModal.resetView();
         this.targetCreateModal.loadData();
         this.targetCreateModal.loadNodes();
         this.targetCreateModal.open();
@@ -479,9 +498,10 @@ export class CreateComponent implements OnInit {
                     if (!target.parentId) {
 
                         const oldId = target.id;
+                        target.sourceId = target.id;
                         target.id = undefined;
                         target.planId = this.planId;
-
+                        
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
                         map[oldId] = result2.data.id;
                     }
@@ -492,10 +512,11 @@ export class CreateComponent implements OnInit {
                     if (target.parentId) {
 
                         const oldId = target.id;
+                        target.sourceId = target.id
                         target.id = undefined;
                         target.planId = this.planId;
                         target.parentId = map[target.parentId];
-
+                        
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
                         map[oldId] = result2.data.id;
                     }
@@ -510,5 +531,38 @@ export class CreateComponent implements OnInit {
 
         this.confirmPlanSelectModal.close();
         this.loadNodes();
+    }
+
+    targetDeleteAll() {
+        this.title = "indicator-target-confirmdelete_title";
+        this.subTitle = "Bạn có chắc chắn muốn xóa toàn bộ chỉ tiêu?";
+        this.modalType = "delete";
+        this.deleteAllModal.open();
+    }
+
+    async submitTargetDeleteAll() {
+        try {
+            let hasError: boolean = false;
+            for(let i = 0 ;i < this.targets.length; ++i) {
+                if(this.targets[i].type == "2") {
+                    const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();
+                    if (result.code == 0) {
+                        
+                    } else {
+                        hasError = true;
+                        this.toast.error(result.message);
+                    }
+                }
+            }
+
+            if(!hasError) {
+                this.toast.success(this.translate.instant("delete-success"));
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+
+        this.deleteAllModal.close();
+        this.loadNodes();  
     }
 }

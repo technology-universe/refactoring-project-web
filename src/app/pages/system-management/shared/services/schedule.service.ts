@@ -48,6 +48,20 @@ export class ScheduleService {
         return this.http.get(url, {headers: headers});
     }
 
+    getListPagingDayOffSchedule(page: number, sort: string, sortBy:string, searchKey: string){
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      
+      const url = this.mainApiUrl.concat(ScheduleConstant.LIST_PAGING_HOLIDAY_SCHEDULE)
+                                  .replace("{page}", "" + page)
+                                  .replace("{sort}", sort)
+                                  .replace("{sortBy}", sortBy)
+                                  .replace("{searchKey}", searchKey);
+      return this.http.get(url, {headers: headers});
+    }
+
     createDayOffSchedule(data: ActionDayOffModel) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

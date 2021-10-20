@@ -1,0 +1,19 @@
+.row {
+    min-height: calc(100vh - 7rem);
+    height: 100%!important;
+}
+
+.router-link {
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #3E3A3F;
+    &:hover {
+        color: #0091FE;
+    }
+}
+
+img {
+    height: 20rem;
+    width: 20rem;
+}

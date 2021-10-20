@@ -4,6 +4,7 @@ import { LegalDocumentTypeService } from '../../../shared/services/legal-documen
 import { LegalDocumentTypeModel } from '../../../shared/models/legal-document-type';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '@app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-legal-document-type',
@@ -20,7 +21,7 @@ export class LegalDocumentTypeComponent implements OnInit {
   sortOrder: string = 'asc';
   searchKey: string = "";
 
-  constructor(private router: Router, private legalDocumentTypeService: LegalDocumentTypeService, public toast: ToastrService) { }
+  constructor(public authService: AuthService, private router: Router, private legalDocumentTypeService: LegalDocumentTypeService, public toast: ToastrService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -37,7 +38,7 @@ export class LegalDocumentTypeComponent implements OnInit {
         if (result.code == 0) {
           this.allLegalDocumentTypes = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

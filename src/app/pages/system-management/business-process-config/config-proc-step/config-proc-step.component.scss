@@ -1,0 +1,19 @@
+.page-title {
+    margin-bottom: 1rem;
+    span {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+}
+
+.card.full-height {
+  min-height: calc(100vh - 7rem - 170px);
+  height: 100%!important;
+}
+
+.row-w-50 {
+  width: 50% !important;
+}
+.row-w-150 {
+  width: 150px !important;
+}

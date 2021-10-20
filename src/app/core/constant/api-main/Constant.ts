@@ -60,6 +60,7 @@ export const Constant = {
     EC_GET_BY_PARENTCODE: "EconomicSector/of/{id}",
     EC_GET_HIDE: 'EconomicSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EC_GET_SHOW: 'EconomicSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EC_GET_CHILDREN: 'EconomicSector/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ADMSTRPROCED
     AF_GET_LIST: "AdmstrProced?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -99,6 +100,7 @@ export const Constant = {
     PRODUCTSECTOR_GET_BY_PARENTCODE: "ProductSector/of/{id}",
     PRODUCTSECTOR_GET_HIDE: 'ProductSector/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTSECTOR_GET_SHOW: 'ProductSector/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTSECTOR_GET_CHILDREN: 'ProductSector/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // ADMSTRPROCEDLEVEL
@@ -115,6 +117,7 @@ export const Constant = {
     EXIMGOOD_GET_BY_PARENTCODE: "ExImGood/of/{id}",
     EXIMGOOD_GET_HIDE: 'ExImGood/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMGOOD_GET_SHOW: 'ExImGood/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMGOOD_GET_CHILDREN: 'ExImGood/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
 
     // BUSINESS ADMS UNIT TYPE
@@ -147,6 +150,7 @@ export const Constant = {
     INSTRADETARGET_GET_BY_PARENTCODE: "InsTradeTarget/of/{id}",
     INSTRADETARGET_GET_HIDE: 'InsTradeTarget/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     INSTRADETARGET_GET_SHOW: 'InsTradeTarget/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    INSTRADETARGET_GET_CHILDREN: 'InsTradeTarget/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRODUCT OF INDUSTRY
     PRODUCTOFINDUSTRY_LIST: 'ProductOfIndustry?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -158,6 +162,7 @@ export const Constant = {
     PRODUCTOFINDUSTRY_GET_BY_PARENTID: "ProductOfIndustry/of/{id}",
     PRODUCTOFINDUSTRY_GET_HIDE: 'ProductOfIndustry/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODUCTOFINDUSTRY_GET_SHOW: 'ProductOfIndustry/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    PRODUCTOFINDUSTRY_GET_CHILDREN: 'ProductOfIndustry/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // EXIMSERVICE
     EXIMSERVICE_LIST: 'ExImService?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
@@ -169,6 +174,7 @@ export const Constant = {
     EXIMSERVICE_GET_BY_PARENTCODE: "ExImService/of/{id}",
     EXIMSERVICE_GET_HIDE: 'ExImService/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     EXIMSERVICE_GET_SHOW: 'ExImService/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    EXIMSERVICE_GET_CHILDREN: 'ExImService/children/{parentId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // PRICESTABILIZEDGOOD
     PRICESTABILIZEDGOOD_LIST: 'PriceStabilizedGood',
@@ -428,6 +434,9 @@ export const Constant = {
     POSITION_GET_SHOW: "Position/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     //INDICATOR
+    INDICATOR_REPORT_LIST: 'IndicatorReport',
+    INDICATOR_REPORT_UPDATE: 'IndicatorReport/{id}',
+
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -459,6 +468,12 @@ export const Constant = {
     INDICATOR_ORIGIN_CREATE: 'IndicatorOrigin',
     INDICATOR_ORIGIN_UPDATE: 'IndicatorOrigin/{id}',
     INDICATOR_ORIGIN_DELETE: "IndicatorOrigin/{id}",
+
+    INDICATOR_ICON_LIST: 'IndicatorIcon',
+    INDICATOR_ICON_DETAIL: 'IndicatorIcon/{id}',
+    INDICATOR_ICON_CREATE: 'IndicatorIcon',
+    INDICATOR_ICON_UPDATE: 'IndicatorIcon/{id}',
+    INDICATOR_ICON_DELETE: "IndicatorIcon/{id}",
     
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
@@ -570,5 +585,27 @@ export const Constant = {
     ITP_PETROL_DET_CREATE: "ITPPetrolDetail",
     ITP_PETROL_DET_UPDATE: "ITPPetrolDetail/{id}",
     ITP_PETROL_DET_DELETE: "ITPPetrolDetail/{id}",
+
+    // ITP Layer Form
+    ITP_LAYER_FORM_LIST: "{layer_code}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_LAYER_FORM_DETAIL: '{layer_code}/{id}',
+    ITP_LAYER_FORM_CREATE: "{layer_code}",
+    ITP_LAYER_FORM_UPDATE: "{layer_code}/{id}",
+    ITP_LAYER_FORM_DELETE: "{layer_code}/{id}",
+
+    // ITP Electricity Energy
+    ITP_ELECTRICITY_ENERGY_LIST: "ITPElectricityEnergy?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DETAIL: 'ITPElectricityEnergy/{id}',
+    ITP_ELECTRICITY_ENERGY_CREATE: "ITPElectricityEnergy",
+    ITP_ELECTRICITY_ENERGY_UPDATE: "ITPElectricityEnergy/{id}",
+    ITP_ELECTRICITY_ENERGY_DELETE: "ITPElectricityEnergy/{id}",
+
+    // ITP Electricity Energy Detail
+    ITP_ELECTRICITY_ENERGY_DET_LIST: 'ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ITP_ELECTRICITY_ENERGY_DET_SEARCH: "ITPElectricityEnergyDetail?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    ITP_ELECTRICITY_ENERGY_DET_DETAIL: 'ITPElectricityEnergyDetail/{id}',
+    ITP_ELECTRICITY_ENERGY_DET_CREATE: "ITPElectricityEnergyDetail",
+    ITP_ELECTRICITY_ENERGY_DET_UPDATE: "ITPElectricityEnergyDetail/{id}",
+    ITP_ELECTRICITY_ENERGY_DET_DELETE: "ITPElectricityEnergyDetail/{id}",
     
 }

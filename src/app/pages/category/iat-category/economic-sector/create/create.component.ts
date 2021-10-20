@@ -162,7 +162,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/1'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -180,7 +180,7 @@ export class CreateComponent implements OnInit {
 
                         this.routerService.navigate(['/category/industry-and-trade/1'], {});
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -202,6 +202,7 @@ export class CreateComponent implements OnInit {
                 code: jsonNode.code,
                 name: jsonNode.name,
                 parentCode: jsonNode.parentCode,
+                parentId: jsonNode.parentId,
                 show: jsonNode.show,
                 syncDate: jsonNode.syncDate,
             },
@@ -214,25 +215,57 @@ export class CreateComponent implements OnInit {
     loadTreeTable() {
         this.loading = true;
         let listEco = []
+
         try {
-            this.service.get_list('code', 'asc', '').subscribe(async rs => {
+            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     listEco = result.data;
                     listEco = listEco.filter(s => s.id != this.economicId)
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < listEco.length; i++) {
-                        const economic = listEco[i];
-                        let treeNode = this.json2TreeNode(economic);
-                        let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
+                    //
+                    if (this.economicId) {
+                        this.service.getChildren(this.economicId, 'code', 'asc', '').subscribe(rs => {
+                            let result = rs as ApiReturnModel;
+                            if (result.code == 0) {
+                                let listChildren = result.data
+
+                                listChildren.forEach(child => {
+                                    listEco = listEco.filter(s => s.code != child.code)
+                                })
+
+                                this.treeService.nodeArray = []
+                                this.treeService.treeNodes = []
+                                for (let i = 0; i < listEco.length; i++) {
+                                    const economic = listEco[i];
+                                    let treeNode = this.json2TreeNode(economic);
+                                    let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                                    this.treeService.nodeArray.push(treeNodeItem);
+                                }
+
+                                this.treeService.buildTree();
+                                this.treeNodes = this.treeService.treeNodes
+                                this.treeService.nodeArray = []
+                            } else {
+                                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                            }
+                        }, error => {
+                            this.toast.error(error.statusText);
+                        })
                     }
+                    else {
+                        this.treeService.nodeArray = []
+                        this.treeService.treeNodes = []
+                        for (let i = 0; i < listEco.length; i++) {
+                            const economic = listEco[i];
+                            let treeNode = this.json2TreeNode(economic);
+                            let treeNodeItem = new TreeNodeItem(economic.id, economic.parentId, treeNode);
+                            this.treeService.nodeArray.push(treeNodeItem);
+                        }
 
-                    this.treeService.buildTree();
-                    this.treeNodes = this.treeService.treeNodes
-                    this.treeService.nodeArray = []
-
+                        this.treeService.buildTree();
+                        this.treeNodes = this.treeService.treeNodes
+                        this.treeService.nodeArray = []
+                    }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -267,5 +300,22 @@ export class CreateComponent implements OnInit {
         this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
+    }
+
+    getChildren() {
+        try {
+            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 }

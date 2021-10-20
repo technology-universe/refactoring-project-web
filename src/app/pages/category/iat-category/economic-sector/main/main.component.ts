@@ -186,7 +186,7 @@ export class MainComponent implements OnInit {
                 this.loadTreeTable()
             }
             else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
         })
     }

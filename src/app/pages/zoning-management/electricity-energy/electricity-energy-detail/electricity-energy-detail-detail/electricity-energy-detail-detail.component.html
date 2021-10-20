@@ -1,0 +1,280 @@
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <electricity-energy-detail-create  [typeMarket]="typeMarket"
+                    (onClose)="closeMarketDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+    </electricity-energy-detail-create>
+
+    <div class="card-header">
+        <div class="row">
+            <h3 class="page-title text-uppercase">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">
+                <span *ngIf="typeMarket == 'CHO_MOI'">{{'zoning-management-market-detail-new' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_GIAITOA'">{{'zoning-management-market-detail-dis' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_NANGCAP'">{{'zoning-management-market-detail-upg' | translate}}</span>
+                <span *ngIf="typeMarket == 'CHO_DUAKHOIQH'">{{'zoning-management-market-detail-can' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="pr-5 pl-5">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <!-- Mã chợ -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-code' | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span class="font-weight-bold">{{marketDetail.code}}</span>
+                                </div>
+                            </div>
+                            <!-- Tên chợ -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-name' | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.name">{{marketDetail.name}}</span>
+                                    <span *ngIf="!marketDetail.name"
+                                        class="not-found-content"><i>{{'global_no-infor' | translate}}</i></span>
+                                </div>
+                            </div>
+                            <!-- Huyện/thị xã/thành phố -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-district' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail['district']">{{marketDetail['district']['name']}}</span>
+                                    <span *ngIf="!marketDetail['district']"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+                            <!-- Phường/ xã/thị trấn -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-ward' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail['ward']">{{marketDetail['ward']['name']}}</span>
+                                    <span *ngIf="!marketDetail['ward']"
+                                        class="not-found-content"><i>{{'global_no-infor' |
+                                            translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- địa điểm -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-address' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.address">{{marketDetail.address}}</span>
+                                    <span *ngIf="!marketDetail.address"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+
+                                </div>
+                            </div>
+
+                            <!-- điện tích -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-area'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.area">{{marketDetail.area}}</span>
+                                    <span *ngIf="!marketDetail.area"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                    <span *ngIf="marketDetail.area">(m<sup>2</sup>)</span>
+                                </div>
+                            </div>
+
+                            <!-- hạng chợ -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-kind'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.kind">{{marketDetail.kind.name}}</span>
+                                    <span *ngIf="!marketDetail.kind"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Loại chợ -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-type'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.type">{{marketDetail.type.name}}</span>
+                                    <span *ngIf="!marketDetail.type"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!--Kiot -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-kiot'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.kiot">{{marketDetail.kiot}}</span>
+                                    <span *ngIf="!marketDetail.kiot"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-6 col-12">
+                            <!-- Hình thức quy hoạch -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-management-role'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.managementRoles">{{marketDetail.managementRoles}}</span>
+                                    <span *ngIf="!marketDetail.managementRoles"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Chử dầu tư -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-investor'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.investor">{{marketDetail.investor}}</span>
+                                    <span *ngIf="!marketDetail.investor"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Số giấy tờ -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-certificate'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.certificateLand">{{marketDetail.certificateLand}}</span>
+                                    <span *ngIf="!marketDetail.certificateLand"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Mục dích sử dụng đất -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-det-purpose'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.purposeLand">{{marketDetail.purposeLand}}</span>
+                                    <span *ngIf="!marketDetail.purposeLand"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- ghi chú -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-ind-clt-det-note'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span
+                                        *ngIf="marketDetail.note">{{marketDetail.note}}</span>
+                                    <span *ngIf="!marketDetail.note"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Created At -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-created-at'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.createdAt">{{marketDetail.createdAt}}</span>
+                                    <span *ngIf="!marketDetail.createdAt"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- Updated at -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-updated-at'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.updatedAt">{{marketDetail.updatedAt}}</span>
+                                    <span *ngIf="!marketDetail.updatedAt"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- mã dự án -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-market-code'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.marketsCode">{{marketDetail.marketsCode}}</span>
+                                    <span *ngIf="!marketDetail.marketsCode"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+                            <!-- loại phân bố -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-det-type'
+                                    | translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="marketDetail.typeDetail">{{marketDetail.typeDetail.name}}</span>
+                                    <span *ngIf="!marketDetail.typeDetail"
+                                        class="not-found-content"><i>{{'global_no-infor'
+                                            | translate}}</i></span>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <p class="col-form-p col-lg-5 col-md-6 font-weight-bold"></p>
+                        <div class="col-lg-5 col-md-4" ngbDropdown display="static">
+                            <button class="btn btn-primary p-2" (click)="edit()"><span class="mdi mdi-pencil"></span>
+                                {{'global_edit' | translate}}</button>
+                            <button class="btn btn-danger p-2 ml-2" (click)="delete()"><span
+                                    class="mdi mdi-delete"></span> {{'global_delete' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submit()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

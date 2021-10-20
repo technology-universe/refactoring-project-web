@@ -86,6 +86,24 @@ import { DetailLpgComponent } from './lpg/detail-lpg/detail-lpg.component';
 import { LpgDetailDetailComponent } from './lpg/lpg-detail/lpg-detail-detail/lpg-detail-detail.component';
 import { DetailPetrolComponent } from './petrol/detail-petrol/detail-petrol.component';
 import { PetrolDetailDetailComponent } from './petrol/petrol-detail/petrol-detail-detail/petrol-detail-detail.component';
+import { LayerFormComponent } from './layer-form/layer-form.component';
+import { LayerFormCreateComponent } from './layer-form/layer-form-create/layer-form-create.component';
+import { LayerFormDetailComponent } from './layer-form/layer-form-detail/layer-form-detail.component';
+import { LayerFormDetailCreateComponent } from './layer-form/layer-form-detail/layer-form-detail-create/layer-form-detail-create.component';
+import { LayerFormDetailDetailComponent } from './layer-form/layer-form-detail/layer-form-detail-detail/layer-form-detail-detail.component';
+import { DetailLayerFormComponent } from './layer-form/detail-layer-form/detail-layer-form.component';
+import { ElectricityEnergyComponent } from './electricity-energy/electricity-energy.component';
+import { ElectricityEnergyCreateComponent } from './electricity-energy/electricity-energy-create/electricity-energy-create.component';
+import { ElectricityEnergyDetailComponent } from './electricity-energy/electricity-energy-detail/electricity-energy-detail.component';
+import { ElectricityEnergyDetailCreateComponent } from './electricity-energy/electricity-energy-detail/electricity-energy-detail-create/electricity-energy-detail-create.component';
+import { ElectricityEnergyDetailDetailComponent } from './electricity-energy/electricity-energy-detail/electricity-energy-detail-detail/electricity-energy-detail-detail.component';
+import { DetailElectricityEnergyComponent } from './electricity-energy/detail-electricity-energy/detail-electricity-energy.component';
+import { LogisticsServiceComponent } from './logistics-service/logistics-service.component';
+import { LogisticsServiceCreateComponent } from './logistics-service/logistics-service-create/logistics-service-create.component';
+import { LogisticsServiceDetailComponent } from './logistics-service/logistics-service-detail/logistics-service-detail.component';
+import { LogisticsServiceDetailCreateComponent } from './logistics-service/logistics-service-detail/logistics-service-detail-create/logistics-service-detail-create.component';
+import { LogisticsServiceDetailDetailComponent } from './logistics-service/logistics-service-detail/logistics-service-detail-detail/logistics-service-detail-detail.component';
+import { DetailLogisticsServiceComponent } from './logistics-service/detail-logistics-service/detail-logistics-service.component';
 
 @NgModule({
   declarations: [
@@ -165,7 +183,25 @@ import { PetrolDetailDetailComponent } from './petrol/petrol-detail/petrol-detai
     DetailLpgComponent,
     LpgDetailDetailComponent,
     DetailPetrolComponent,
-    PetrolDetailDetailComponent
+    PetrolDetailDetailComponent,
+    LayerFormComponent,
+    LayerFormCreateComponent,
+    LayerFormDetailComponent,
+    LayerFormDetailCreateComponent,
+    LayerFormDetailDetailComponent,
+    DetailLayerFormComponent,
+    ElectricityEnergyComponent,
+    ElectricityEnergyCreateComponent,
+    ElectricityEnergyDetailComponent,
+    ElectricityEnergyDetailCreateComponent,
+    ElectricityEnergyDetailDetailComponent,
+    DetailElectricityEnergyComponent,
+    LogisticsServiceComponent,
+    LogisticsServiceCreateComponent,
+    LogisticsServiceDetailComponent,
+    LogisticsServiceDetailCreateComponent,
+    LogisticsServiceDetailDetailComponent,
+    DetailLogisticsServiceComponent
   ],
   imports: [
     CommonModule,

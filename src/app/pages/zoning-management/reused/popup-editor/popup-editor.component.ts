@@ -139,8 +139,13 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   }
 
   submitCreate() {
-  // console.log(this._returnData)
+    // console.log(this._returnData)
     if (this.validate()) {
+      for (const [key, value] of Object.entries(this._returnData)) {
+        if (this._returnData[key].type === 'ArrayObjType' && this._returnData[key].value && this._returnData[key].value.length == 0) {
+          this._returnData[key].value = null;
+        }
+      }
       this.onSubmit.emit(this._returnData);
     } else {
       console.log('validate not allow');
@@ -162,7 +167,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
       let geom = this.mapService.getGeometryFromCoordinates(coord);
       this.mapService.spatialQueryGetWardDistrict(geom, (e) => {
         editResult = { ...editResult, ...e };
-
+        console.log({editResult: editResult});
         let returnData = {
           data: editResult,
           id: this._data.id
@@ -361,7 +366,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
     // check require
     let checkValid = true;
     for (const [key] of Object.entries(this._returnData)) {
-      if (this._returnData[key].required === 1 && (this._returnData[key].value === '' || !this._returnData[key].value || this._returnData[key].value === null)) {
+      if ((this._returnData[key].required === 1 || this._returnData[key].required === 3) && (this._returnData[key].value === '' || !this._returnData[key].value || this._returnData[key].value === null)) {
         this.toast.warning('Vui lòng nhập ' + this._returnData[key].name + '.');
         return false
       }
