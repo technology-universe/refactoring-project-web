@@ -172,13 +172,18 @@
                             </ng-template>
                             <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
-                                    <th style="width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th style="height: 111px !important; width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th class="MainTable_RowHeader">{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                    <th rowspan="2" class="MainTable_RowHeader">{{'indicator-valuetarget-valueUnit' | translate}}</th>
 
+                                    <th colspan="3" style="width: 360px !important;" class="MainTable_RowHeader YearHeader">Năm báo cáo</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
+                                    <th colspan="3" style="width: 360px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
+                                </tr>
+                                <tr>
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-data1' | translate}}</th>
                                     <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-data3' | translate}}</th>

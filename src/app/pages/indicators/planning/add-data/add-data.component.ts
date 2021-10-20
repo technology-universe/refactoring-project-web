@@ -499,12 +499,12 @@ export class AddDataComponent implements OnInit {
 
                     valueTargetListTarget.amount = amount ? this.number2String(amount): "";
                     valueTargetListTarget.value = value ? this.number2String(value): "";
-                    valueTargetListTarget.compare1 = compare1 ? this.number2String(compare1) : "";
-                    valueTargetListTarget.compare1Amount = this.number2String(compare1Amount);
-                    valueTargetListTarget.compare2 = compare2 ? this.number2String(compare2) : "";
-                    valueTargetListTarget.compare2Amount = compare2Amount ? this.number2String(compare2Amount): "";
-                    valueTargetListTarget.compare3 = compare3 ? this.number2String(compare3): "";
-                    valueTargetListTarget.compare3Amount = compare3Amount ? this.number2String(compare3Amount): "";
+                    //valueTargetListTarget.compare1 = compare1 ? this.number2String(compare1) : "";
+                    //valueTargetListTarget.compare1Amount = this.number2String(compare1Amount);
+                    //valueTargetListTarget.compare2 = compare2 ? this.number2String(compare2) : "";
+                    //valueTargetListTarget.compare2Amount = compare2Amount ? this.number2String(compare2Amount): "";
+                    //valueTargetListTarget.compare3 = compare3 ? this.number2String(compare3): "";
+                    //valueTargetListTarget.compare3Amount = compare3Amount ? this.number2String(compare3Amount): "";
                     valueTargetListTarget.data1Value = data1Value ? this.number2String(data1Value): "";
                     valueTargetListTarget.data1Amount = data1Amount ? this.number2String(data1Amount): "";
                     valueTargetListTarget.data2Value = data2Value ? this.number2String(data2Value): "";
