@@ -58,133 +58,33 @@ export class CategoryComponent implements OnInit {
   }
 
   breadcrumb() {
-    if (this.activeUrl.includes("/category/shared/7/update/")) {
-      this.categoryTitle = "category-department_category_title";
-      this.categorySubTitle = "category-department-update";
-      this.activeUrl = "/category/shared/7"
-    }
-    else if (this.activeUrl.includes("/category/shared/8/update/")) {
-      this.categoryTitle = "category-position_category_title";
-      this.categorySubTitle = "category-position-update"
-      this.activeUrl = "/category/shared/8"
-    }
-    else if (this.activeUrl.includes("/category/shared/15/update/")) {
-      this.categoryTitle = "category-career_title";
-      this.categorySubTitle = "category-career-update"
-      this.activeUrl = "/category/shared/8"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/1/update/")) {
-      this.categoryTitle = "category-economic-sector_category_title";
-      this.categorySubTitle = "category-economic-sector-update"
-      this.activeUrl = "/category/industry-and-trade/1"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/2/update/")) {
-      this.categoryTitle = "category-product-sector_category_title";
-      this.categorySubTitle = "category-product-sector-update"
-      this.activeUrl = "/category/industry-and-trade/2"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/3/update/")) {
-      this.categoryTitle = "category-exim-good_category_title";
-      this.categorySubTitle = "category-exim-good0-update"
-      this.activeUrl = "/category/industry-and-trade/3"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/4/update/")) {
-      this.categoryTitle = "category-business-admstr-unit-type_category_title";
-      this.categorySubTitle = "category-business-admstr-unit-type-update"
-      this.activeUrl = "/category/industry-and-trade/4"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/5/update/")) {
-      this.categoryTitle = "category-ins-trade-sector_category_title";
-      this.categorySubTitle = "category-ins-trade-sector-update"
-      this.activeUrl = "/category/industry-and-trade/5"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/6/update/")) {
-      this.categoryTitle = "category-ins-trade-target_category_title";
-      this.categorySubTitle = "category-ins-trade-target-update"
-      this.activeUrl = "/category/industry-and-trade/6"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/7/update/")) {
-      this.categoryTitle = "category-exim-service_category_title";
-      this.categorySubTitle = "category-exim-service-update"
-      this.activeUrl = "/category/industry-and-trade/7"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/8/update/")) {
-      this.categoryTitle = "category-price-stabilized-good_category_title";
-      this.categorySubTitle = "category-price-stabilized-good-update"
-      this.activeUrl = "/category/industry-and-trade/8"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/9/update/")) {
-      this.categoryTitle = "category-unit_category_title";
-      this.categorySubTitle = "category-unit-update"
-      this.activeUrl = "/category/industry-and-trade/9"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/10/update/")) {
-      this.categoryTitle = "category-prod-eqpt-gas-title";
-      this.categorySubTitle = "category-prod-eqpt-gas-update"
-      this.activeUrl = "/category/industry-and-trade/10"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/11/update/")) {
-      this.categoryTitle = "category-prod-eqpt-chemical-title";
-      this.categorySubTitle = "category-prod-eqpt-chemical-update"
-      this.activeUrl = "/category/industry-and-trade/11"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/12/update/")) {
-      this.categoryTitle = "category-prod-eqpt-wine-title";
-      this.categorySubTitle = "category-prod-eqpt-wine-update"
-      this.activeUrl = "/category/industry-and-trade/12"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/13/update/")) {
-      this.categoryTitle = "category-prod-eqpt-electric-title";
-      this.categorySubTitle = "category-prod-eqpt-electric-update"
-      this.activeUrl = "/category/industry-and-trade/13"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/14/update/")) {
-      this.categoryTitle = "category-prod-eqpt-food-title";
-      this.categorySubTitle = "category-prod-eqpt-food-update"
-      this.activeUrl = "/category/industry-and-trade/14"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/15/update/")) {
-      this.categoryTitle = "category-prod-eqpt-petrol-title";
-      this.categorySubTitle = "category-prod-eqpt-petrol-update"
-      this.activeUrl = "/category/industry-and-trade/15"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/16/update/")) {
-      this.categoryTitle = "category-prod-eqpt-tobacco-title";
-      this.categorySubTitle = "category-prod-eqpt-tobacco-update"
-      this.activeUrl = "/category/industry-and-trade/16"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/17/update/")) {
-      this.categoryTitle = "category-prod-eqpt-it-title";
-      this.categorySubTitle = "category-prod-eqpt-it-update"
-      this.activeUrl = "/category/industry-and-trade/17"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/18/update/")) {
-      this.categoryTitle = "category-fresh-food-title";
-      this.categorySubTitle = "category-fresh-food-update"
-      this.activeUrl = "/category/industry-and-trade/18"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/19/update/")) {
-      this.categoryTitle = "category-product-quality-title";
-      this.categorySubTitle = "category-product-quality-update"
-      this.activeUrl = "/category/industry-and-trade/19"
-    }
-    else if (this.activeUrl.includes("/category/industry-and-trade/20/update/")) {
-      this.categoryTitle = "category-product-of-industry_category_title";
-      this.categorySubTitle = "category-product-of-industry-update"
-      this.activeUrl = "/category/industry-and-trade/20"
-    }
-
     switch (this.activeUrl) {
       case "/category/shared/1": 
       case "/category/shared/1/province": 
       case "/category/shared/1/district":
       case "/category/shared/1/ward":
+        this.categorySubTitle = "";
         this.categoryTitle = "category-administrative-unit"; break;
-      case "/category/shared/2": this.categoryTitle = "category-ethnic_category_title"; break;
-      case "/category/shared/3": this.categoryTitle = "category-religion_category_title"; break;
-      case "/category/shared/4": this.categoryTitle = "category-gender_category_title"; break;
-      case "/category/shared/5": this.categoryTitle = "category-nationality_category_title"; break;
-      case "/category/shared/6": this.categoryTitle = "category-state-agency_category_title"; break;
+      case "/category/shared/2": 
+        this.categoryTitle = "category-ethnic_category_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/3": 
+        this.categoryTitle = "category-religion_category_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/4": 
+        this.categoryTitle = "category-gender_category_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/5": 
+        this.categoryTitle = "category-nationality_category_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/6": 
+        this.categoryTitle = "category-state-agency_category_title"; 
+        this.categorySubTitle = "";
+        break;
       case "/category/shared/7":
         this.categoryTitle = "category-department_category_title";
         this.categorySubTitle = "";
@@ -192,6 +92,11 @@ export class CategoryComponent implements OnInit {
       case "/category/shared/7/create":
         this.categoryTitle = "category-department_category_title";
         this.categorySubTitle = "category-department-create"
+        this.activeUrl = "/category/shared/7"
+        break;
+      case "/category/shared/7/hide":
+        this.categoryTitle = "category-department_category_title";
+        this.categorySubTitle = "category-department-hide-title"
         this.activeUrl = "/category/shared/7"
         break;
       case "/category/shared/8":
@@ -203,17 +108,39 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-position-create"
         this.activeUrl = "/category/shared/8"
         break;
+      case "/category/shared/8/hide":
+        this.categoryTitle = "category-position_category_title";
+        this.categorySubTitle = "category-position-hide-title"
+        this.activeUrl = "/category/shared/8"
+        break;
       case "/category/shared/9": this.categoryTitle = ""; break;
-      case "/category/shared/10": this.categoryTitle = "category-file-status_category_title"; break;
+      case "/category/shared/10":
+        this.categoryTitle = "category-file-status_category_title";
+        this.categorySubTitle = "";
+        break;
       case "/category/shared/11":
       case "/category/shared/11/formality":
       case "/category/shared/11/sector": 
       case "/category/shared/11/level": 
-        this.categoryTitle = "category-admstrproced_category_title"; break;
-      case "/category/shared/12": this.categoryTitle = "category-document-type_category_title"; break;
-      case "/category/shared/13": this.categoryTitle = "category-attached-file-type_title"; break;
-      case "/category/shared/14": this.categoryTitle = "category-process-time_title"; break;
-      case "/category/shared/15": this.categoryTitle = "category-career_title"; break;
+        this.categoryTitle = "category-admstrproced_category_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/12": 
+        this.categoryTitle = "category-document-type_category_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/13": 
+        this.categoryTitle = "category-attached-file-type_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/14": 
+        this.categoryTitle = "category-process-time_title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/15": 
+        this.categoryTitle = "category-career_title"; 
+        this.categorySubTitle = "";
+        break;
       case "/category/shared/15/create":
         this.categoryTitle = "category-career_title";
         this.categorySubTitle = "category-career-create"
@@ -509,6 +436,122 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-product-of-industry-hide-title"
         this.activeUrl = "/category/industry-and-trade/20"
         break;
+    }
+
+    if (this.activeUrl.includes("/category/shared/7/update/")) {
+      this.categoryTitle = "category-department_category_title";
+      this.categorySubTitle = "category-department-update";
+      this.activeUrl = "/category/shared/7"
+    }
+    else if (this.activeUrl.includes("/category/shared/8/update/")) {
+      this.categoryTitle = "category-position_category_title";
+      this.categorySubTitle = "category-position-update"
+      this.activeUrl = "/category/shared/8"
+    }
+    else if (this.activeUrl.includes("/category/shared/15/update/")) {
+      this.categoryTitle = "category-career_title";
+      this.categorySubTitle = "category-career-update"
+      this.activeUrl = "/category/shared/8"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/1/update/")) {
+      this.categoryTitle = "category-economic-sector_category_title";
+      this.categorySubTitle = "category-economic-sector-update"
+      this.activeUrl = "/category/industry-and-trade/1"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/2/update/")) {
+      this.categoryTitle = "category-product-sector_category_title";
+      this.categorySubTitle = "category-product-sector-update"
+      this.activeUrl = "/category/industry-and-trade/2"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/3/update/")) {
+      this.categoryTitle = "category-exim-good_category_title";
+      this.categorySubTitle = "category-exim-good-update"
+      this.activeUrl = "/category/industry-and-trade/3"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/4/update/")) {
+      this.categoryTitle = "category-business-admstr-unit-type_category_title";
+      this.categorySubTitle = "category-business-admstr-unit-type-update"
+      this.activeUrl = "/category/industry-and-trade/4"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/5/update/")) {
+      this.categoryTitle = "category-ins-trade-sector_category_title";
+      this.categorySubTitle = "category-ins-trade-sector-update"
+      this.activeUrl = "/category/industry-and-trade/5"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/6/update/")) {
+      this.categoryTitle = "category-ins-trade-target_category_title";
+      this.categorySubTitle = "category-ins-trade-target-update"
+      this.activeUrl = "/category/industry-and-trade/6"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/7/update/")) {
+      this.categoryTitle = "category-exim-service_category_title";
+      this.categorySubTitle = "category-exim-service-update"
+      this.activeUrl = "/category/industry-and-trade/7"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/8/update/")) {
+      this.categoryTitle = "category-price-stabilized-good_category_title";
+      this.categorySubTitle = "category-price-stabilized-good-update"
+      this.activeUrl = "/category/industry-and-trade/8"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/9/update/")) {
+      this.categoryTitle = "category-unit_category_title";
+      this.categorySubTitle = "category-unit-update"
+      this.activeUrl = "/category/industry-and-trade/9"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/10/update/")) {
+      this.categoryTitle = "category-prod-eqpt-gas-title";
+      this.categorySubTitle = "category-prod-eqpt-gas-update"
+      this.activeUrl = "/category/industry-and-trade/10"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/11/update/")) {
+      this.categoryTitle = "category-prod-eqpt-chemical-title";
+      this.categorySubTitle = "category-prod-eqpt-chemical-update"
+      this.activeUrl = "/category/industry-and-trade/11"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/12/update/")) {
+      this.categoryTitle = "category-prod-eqpt-wine-title";
+      this.categorySubTitle = "category-prod-eqpt-wine-update"
+      this.activeUrl = "/category/industry-and-trade/12"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/13/update/")) {
+      this.categoryTitle = "category-prod-eqpt-electric-title";
+      this.categorySubTitle = "category-prod-eqpt-electric-update"
+      this.activeUrl = "/category/industry-and-trade/13"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/14/update/")) {
+      this.categoryTitle = "category-prod-eqpt-food-title";
+      this.categorySubTitle = "category-prod-eqpt-food-update"
+      this.activeUrl = "/category/industry-and-trade/14"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/15/update/")) {
+      this.categoryTitle = "category-prod-eqpt-petrol-title";
+      this.categorySubTitle = "category-prod-eqpt-petrol-update"
+      this.activeUrl = "/category/industry-and-trade/15"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/16/update/")) {
+      this.categoryTitle = "category-prod-eqpt-tobacco-title";
+      this.categorySubTitle = "category-prod-eqpt-tobacco-update"
+      this.activeUrl = "/category/industry-and-trade/16"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/17/update/")) {
+      this.categoryTitle = "category-prod-eqpt-it-title";
+      this.categorySubTitle = "category-prod-eqpt-it-update"
+      this.activeUrl = "/category/industry-and-trade/17"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/18/update/")) {
+      this.categoryTitle = "category-fresh-food-title";
+      this.categorySubTitle = "category-fresh-food-update"
+      this.activeUrl = "/category/industry-and-trade/18"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/19/update/")) {
+      this.categoryTitle = "category-product-quality-title";
+      this.categorySubTitle = "category-product-quality-update"
+      this.activeUrl = "/category/industry-and-trade/19"
+    }
+    else if (this.activeUrl.includes("/category/industry-and-trade/20/update/")) {
+      this.categoryTitle = "category-product-of-industry_category_title";
+      this.categorySubTitle = "category-product-of-industry-update"
+      this.activeUrl = "/category/industry-and-trade/20"
     }
   }
 }
