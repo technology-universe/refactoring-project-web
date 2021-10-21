@@ -35,13 +35,17 @@ export class LayerListService {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
 
-  getListByFuncCode(funcCode: string, searchKey:string){
+  getListByFuncCode(funcCode: string, sort: string, sortBy: string, searchKey:string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", funcCode);
+    const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST)
+                                  .replace("{searchKey}", searchKey)
+                                  .replace("{sort}", sort)
+                                  .replace("{sortBy}", sortBy)
+                                  .replace("{funcCode}", funcCode);
     return this.http.get(url, {headers: headers});
   }
 

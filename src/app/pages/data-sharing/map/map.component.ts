@@ -106,7 +106,6 @@ export class MapComponent implements AfterViewInit {
         });       
       }.bind(this));
     }
-    
   }
 
   subscribe(data: LayerListModel){

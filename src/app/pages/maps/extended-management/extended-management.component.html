@@ -12,18 +12,16 @@
         </nav>
     </div>
     <div class="row">
-        <div class="col-md-3 col-12 p-1 stretch-card">
-            <extended-management-selection></extended-management-selection>
-            <!-- <div class="card full-height">
-                <
-            </div> -->
+        <div class="col-md-3 pr-1 pl-1 pt-0 pb-0 col-12 stretch-card">
+            <extended-management-selection 
+                (onSelectionLayer)="onSubscribeSelectionLayer($event)" 
+                (onSelectionEnterprise)="onSubscribeSelectionEnterpriseFromSelection($event)" class="w-100">
+            </extended-management-selection>
         </div>
-        <div class="col-md-3 col-12 p-1 stretch-card">
-            <!--<div class="card full-height w-100">
-                <div class="card-body" style="padding: 0!important;">
-                     <data-sharing-maps [data]="selectedLayer"></data-sharing-maps>
-                </div>
-            </div> -->
+        <div class="col-md-9 pr-1 pl-1 pt-0 pb-0 col-12 stretch-card">
+            <extended-management-maps
+                (onSelectionEnterprise)="onSubscribeSelectionEnterpriseFromMaps($event)" class="w-100">
+            </extended-management-maps>
         </div>
     </div>
 </div>

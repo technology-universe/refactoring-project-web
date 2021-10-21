@@ -64,4 +64,42 @@ export class ExtendedManagementService {
     return this.http.get(url, {headers: headers});
   }
   //#endregion
+
+  //#region Enterprises
+  
+  getListPagingEnterprises(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
+                                        .replace("{layer_code}", layerCode)
+                                        .replace("{page}", "" + page)
+                                        .replace("{sort}", sort)
+                                        .replace("{sortBy}", sortBy)
+                                        .replace("{searchKey}", searchKey);    
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, {headers: headers});
+  }
+
+  getListEnterprises(layerCode: string, layerSubCode: string, searchKey: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{searchKey}", searchKey);
+                              
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+    
+    return this.http.get(url, {headers: headers});
+  }
+
+  //#endregion
 }

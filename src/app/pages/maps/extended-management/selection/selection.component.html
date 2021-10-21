@@ -16,36 +16,42 @@
             <div class="title mt-3">
                 <span>{{'extended-management-enterprise-title' | translate}}</span>
             </div> 
-            <!-- <div class="table-responsive">
-                <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
+            <div class="mb-2"  *ngIf="!isValidSelection">
+                <i class="not-found-content">{{'extended-management-selection_recommend' | translate}}</i>
+            </div>
+            <div class="table-responsive" *ngIf="showingEnterprises.length > 0">
+                <div class="group-right-items row mb-2">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2 ml-2"></span>
+                    <searchbox [id]='"EnterpriseSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                </div>
                 <table class="table table-borderless table-hover">
-                    <tbody *ngIf="showingData.length > 0">
-                        <tr *ngFor="let groupPerm of showingData" 
-                            [ngClass]="{ 'active-row' : selectedGroupPermissionId === groupPerm.id}" 
+                    <tbody>
+                        <tr *ngFor="let enterprise of showingEnterprises" 
+                            [ngClass]="{ 'active-row' : selectionEnterprise.id === enterprise.id}" 
                             style="cursor: pointer;" 
-                            (click)="onSelect(groupPerm)">
-                            
-                            <td style="height: 45px;">{{groupPerm.name}}</td>                                     
-                            <td class="middle-right" style="width: 70px;">
-                                <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 1" title="{{'global_lock' | translate}}" (click)="changeStatus(groupPerm.id, false)"><span class="mdi mdi-lock text-warning"></span></button>
-                                <button class="btn btn-action hover-show" *ngIf="groupPerm.status == 0" title="{{'global_unlock' | translate}}" (click)="changeStatus(groupPerm.id, true)"><span class="mdi mdi-lock-open text-info"></span></button>
-                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(groupPerm.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(groupPerm.id)" ><span class="mdi mdi-delete text-danger"></span></button>
-                            </td>
+                            (click)="onSelectEnterprise(enterprise)">
+                            <td class="row">
+                                <div class="col-2">
+                                    <img src="{{selectionDataLayer.iconUrl}}" class="img-fluid" height="20" width="20" alt="">
+                                </div>
+                                <div class="col-10 my-auto">
+                                    <p class="mb-0 text-overflow" title="{{enterprise.name}}">{{enterprise.name}}</p>
+                                </div>
+                            </td>                                    
                         </tr>
                     </tbody> 
                 </table>
-                <div class="mt-2" *ngIf="showingData.length == 0">
+                <div class="mt-2" *ngIf="showingEnterprises.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-            </div> -->
+            </div>
         </div>
     </div>
-    <!-- <div class="card-footer" *ngIf="allData.length">
+    <div class="card-footer" *ngIf="listEnterprises.length">
         <ngb-pagination 
             [(page)]="page" (pageChange)="changePage($event)"
-            [pageSize]="pageSize" [collectionSize]="allData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            [pageSize]="pageSize" [collectionSize]="listEnterprises.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination> 
-    </div> -->
+    </div>
 </div>
