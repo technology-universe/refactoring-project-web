@@ -280,7 +280,7 @@ export class CreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        
+        this.loading = false;
     }
 
     onNodeSelect(event) {

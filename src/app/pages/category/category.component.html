@@ -9,10 +9,15 @@
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-category" |
                         translate}}</a></li>
                 <li *ngIf="isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">
-                    {{"category-shared_category_title" | translate}}</li>
+                    <a href="javascript:;" class="cursor-disabled">{{"category-shared_category_title" | translate}}</a></li>
                 <li *ngIf="!isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">
-                    {{"category-iat_category_title" | translate}}</li>
-                <li class="breadcrumb-item active" aria-current="page">{{categoryTitle | translate}}</li>
+                    <a href="javascript:;" class="cursor-disabled">{{"category-iat_category_title" | translate}}</a></li>
+                <li *ngIf="categorySubTitle != ''" class="breadcrumb-item active" aria-current="page">
+                    <a routerLink="{{activeUrl}}">{{categoryTitle | translate}}</a></li>
+                <li *ngIf="categorySubTitle == ''" class="breadcrumb-item active" aria-current="page">
+                    {{categoryTitle | translate}}</li>
+                <li *ngIf="categorySubTitle != ''" class="breadcrumb-item active" aria-current="page">
+                    {{categorySubTitle | translate}}</li>
             </ol>
         </nav>
     </div>
