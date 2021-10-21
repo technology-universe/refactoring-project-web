@@ -72,14 +72,14 @@
                                             [scrollable]="true" scrollHeight="calc(40vh)">
                                             <ng-template pTemplate="header">
                                                 <tr>
-                                                    <th style="width: 100px;">{{'category-product-sector-code' |
+                                                    <th style="width: 40%;">{{'category-product-sector-code' |
                                                         translate}}</th>
                                                     <th>{{'category-product-sector-name' | translate}}</th>
                                                 </tr>
                                             </ng-template>
                                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                                 <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                    <td style="white-space: nowrap;">
+                                                    <td style="white-space: nowrap; width: 40%;">
                                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                         {{rowData.code}}
                                                     </td>
