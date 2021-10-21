@@ -1,27 +1,8 @@
-<div class="btn-group location d-flex justify-content-end" role="group">
-    <div class="col-lg-6 col-md-4 col-sm-2 p-0">
-        <div class="">
-            <form class="app-search mr-2">
-                <div>
-                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
-                    </searchbox>
-                </div>
-            </form>
-        </div>
-    </div>
-    <!-- <input class="col-lg-6 col-md-4 col-sm-2 p-0 mr-2" type="text" (keyup)='search($event.target.value)'> -->
-    <div ngbDropdown>
-        <button class="btn btn-primary" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
-            {{"statistic-export" | translate}}
-        </button>
-        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2">
-            <a class="dropdown-item" (click)="SaveExcel()">{{"statistic-export-excel" | translate}}</a>
-            <!-- <a class="dropdown-item" (click)="SavePDF()">{{"statistic-export-pdf"| translate}}</a> -->
-        </div>
-    </div>
-</div>
-<div class="card">
 
+<div class="card">
+    <div class="mt-2" *ngIf="dataTable.length == 0">
+        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+    </div>
     <div class="row mt-1 tableStyle" style="overflow-x:auto; ">
         <div class="col-12">
             <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -35,14 +16,11 @@
                         </thead>
                         <tbody *ngIf="dataTable.length > 0">
                             <tr *ngFor="let row of dataTable">
-                                <td *ngFor="let col of objectData" class="text-center" style="min-width: 150px;"
-                                    height="30">{{row[col]}}</td>
+                                <td *ngFor="let col of objectData" class="text-center" style="min-width: 150px;min-height: 30px;"
+                                    >{{row[col]}}</td>
                             </tr>
                         </tbody>
                     </table>
-                    <div class="mt-2" *ngIf="dataTable.length == 0">
-                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                    </div>
                 </div>
             </perfect-scrollbar>
             <div *ngIf="dataTable.length">
@@ -52,6 +30,32 @@
                     class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
+        </div>
+    </div>
+</div>
+<div class="btn-group locationSearch d-flex justify-content-end" role="group">
+    <div class="col-lg-12 col-md-6 col-sm-6 p-0">
+        <div class="">
+            <form class="app-search mr-2">
+                <div>
+                    <searchbox [id]='"searchPermissionId"' [value]="searchKey" (onSearch)="search($event)">
+                    </searchbox>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="btn-group location d-flex justify-content-end" role="group" *ngIf="show">
+    <div ngbDropdown>
+        <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
+            <i class="mdi mdi-export-variant mr-2 colorDown"></i>
+            
+            {{"statistic-export" | translate}}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton2" >
+            <a class="dropdown-item fontDrop" (click)="saveExcel()">
+            <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
+            {{"statistic-export-excel" | translate}}</a>
         </div>
     </div>
 </div>
