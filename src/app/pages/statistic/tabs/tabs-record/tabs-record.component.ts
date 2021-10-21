@@ -70,6 +70,7 @@ export class TabsRecordComponent implements OnInit {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               this.getData(result.data);
+              console.log(result.data)
               this.show = true;
             } else {
               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

@@ -15,9 +15,42 @@ import { ToastrService } from 'ngx-toastr';
 
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
-
+import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { Injectable } from '@angular/core';
 
 const moment = _moment;
+function padNumber(value: number | null) {
+  if (!isNaN(value) && value !== null) {
+    return `${value}`.slice(-4);
+  } else {
+    return '';
+  }
+}
+
+@Injectable()
+export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
+  parse(value: string): NgbDateStruct | null {
+    if (value) {
+      const dateParts = value.trim().split('-');
+
+      let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
+      const dateLabels = Object.keys(dateObj);
+
+      dateParts.forEach((datePart, idx) => {
+        dateObj[dateLabels[idx]] = parseInt(datePart, 10) || <any>null;
+      });
+      return dateObj;
+    }
+    return null;
+  }
+
+  format(date: NgbDateStruct | null): string {
+    return date ?
+      `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` :
+      '';
+  }
+}
+
 
 @Component({
   selector: 'app-main',
@@ -35,10 +68,11 @@ export class MainComponent implements OnInit {
   layer: layer[];
   data: dataCreateApi;
   years: any[] = [];
+  ////date
+  selected: any;
 
   /////////////
   @ViewChild(ReportSaveModalComponent) saveReportModal;
-
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
   listCriterion: [];
@@ -100,6 +134,7 @@ export class MainComponent implements OnInit {
     this.statistictService.shreStatistic('');
 
   }
+  
   ngDoCheck() {
     if (this.selectionFromDate != null && this.selectionFromDate != '') {
       this.validFrom = false;
@@ -107,10 +142,12 @@ export class MainComponent implements OnInit {
     if (this.selectionToDate != null && this.selectionToDate != '') {
       this.validTo = false;
     }
-    debugger
     if (this.selectionFromDate < this.selectionToDate) {
       this.validAll = false;
     }
+  }
+  onDateSelection(event) {
+    
   }
   loadListLayer() {
     try {

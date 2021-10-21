@@ -54,7 +54,9 @@ div.tab-content{
     height: 400px;
 }
 .card{
-    height: 360px;
+    // height: 360px;
+    height: calc(85vh - 12rem);
+
 }
 perfect-scrollbar{
     height: 90%;
