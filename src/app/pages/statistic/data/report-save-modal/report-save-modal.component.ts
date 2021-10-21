@@ -25,31 +25,44 @@ export class ReportSaveModalComponent implements OnInit {
   nameReport: string;
   permissionObjId: string;
 
+  valid: boolean = false;
+
+
   constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
 
     this.actionFormGroup = new FormGroup({
-      name: new FormControl(this.nameReport, [Validators.required, Validator.TextValidator]),
+      name: new FormControl(this.nameReport, [Validators.required, Validator.TextValidator, this.validSpace]),
     })
   }
 
   ngOnInit(): void {
   }
+  ngDoCheck() {
+  }
 
   get name() {
     return this.actionFormGroup.get('name');
   }
-
+  validSpace(control: FormControl) {
+    let name :string = control.value;
+    if(name!= null && name.trim()==''){
+      return {
+        'invalidText': { value: 'Invalid text' }
+      }
+    }
+    return null;
+  }
   clickLink(){
     let form = this.actionFormGroup.value;
     this.onClick.emit(form.name);
-    this.nameReport = "";
-
-    this.modalReference.close();
+    // this.actionFormGroup.reset();
+    // this.modalReference.close();
   }
 
   open(data) {
+
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: false,
@@ -73,6 +86,7 @@ export class ReportSaveModalComponent implements OnInit {
   }
 
   close(){
+    this.actionFormGroup.reset();
     this.modalReference.close();
   }
 

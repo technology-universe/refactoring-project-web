@@ -13,7 +13,6 @@ import { ReportService } from './shared/services/report.service';
 
 @NgModule({
   declarations: [ 
-
   ],
   imports: [
     CommonModule,

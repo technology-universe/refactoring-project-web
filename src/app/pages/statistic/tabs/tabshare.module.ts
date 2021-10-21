@@ -16,7 +16,7 @@ import { ChartsModule } from 'ng2-charts';
     TabsChartComponent, 
     TabsRecordComponent, 
     TabsCountComponent,
-
+    
    ],
   imports: [
     CommonModule,
