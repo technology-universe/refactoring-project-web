@@ -160,22 +160,22 @@ export class MallDetailComponent implements OnInit {
 
   //#region industrial cluster detail create
   openMallDetailCreate(mallDetId: string, isEdit: number) {
-    if (mallDetId == '' && isEdit == 1) {
-      let parent = this.numOfMallDetail
-      let child = this.listMallDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (mallDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfMallDetail
+    //   let child = this.listMallDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
     if (!this.isShowIndCltDetailCreate) {
       this._mallDetailCreate.mallCode = this.mallCode;
       this._mallDetailCreate.typeMall = this.typeMall;

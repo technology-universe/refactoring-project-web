@@ -18,6 +18,8 @@ import { ValueTargetListTargetModel } from '../../shared/models/value-target-lis
 import { ValueTargetService } from '../../shared/services/value-target.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
+import { PlanForecastModel } from '../../shared/models/plan-forecast.model';
+import { PlanForecastService } from '../../shared/services/plan-forecast.service';
 
 @Component({
     selector: 'app-create',
@@ -28,6 +30,7 @@ export class AddDataComponent implements OnInit {
 
     planId: string;
     timeId: string;
+    planForecastId: string;
 
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
@@ -60,6 +63,7 @@ export class AddDataComponent implements OnInit {
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private unitService: UnitService
+        , private planForecastService: PlanForecastService
 
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -165,6 +169,15 @@ export class AddDataComponent implements OnInit {
                     "timeId": this.isCreatePage ? (this.currentTimeId ? this.currentTimeId : this.times[0].id) : this.timeId
                 });
                 this.planDetail = result.data;
+
+                // PlanForecast
+                const result2 = <ApiReturnModel>await this.planForecastService.getByPlanId(this.planId).toPromise();
+                if(result2.code == 0) {
+                    let planForecastModels: PlanForecastModel[] = result2.data;
+                    if(planForecastModels.length > 0) {
+                        this.planForecastId = planForecastModels[planForecastModels.length - 1].id;
+                    }
+                }
 
                 if(this.planDetail.report == "1") {
                     this.scrollHeight = (window.innerHeight - 360).toString() + "px";
@@ -333,6 +346,7 @@ export class AddDataComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
+                "planForecastId": this.planForecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,
@@ -545,5 +559,9 @@ export class AddDataComponent implements OnInit {
             this.toast.error(result1.message);
         }
 
+    }
+
+    createMonthData() {
+        
     }
 }
