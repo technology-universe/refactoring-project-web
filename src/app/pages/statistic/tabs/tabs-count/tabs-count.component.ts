@@ -181,16 +181,16 @@ export class TabsCountComponent implements OnInit {
 
       }
       else {
-        if (time.includes('Năm')) {
+        if (time != null && time.includes('Năm')) {
           this.title = this.title + ' tất cả các năm.';
         }
-        if (time.includes('Tháng')) {
+        if (time != null && time.includes('Tháng')) {
           let index = time.indexOf("/");
           let length = time.length;
           let year = time.slice(index + 1, length)
           this.title = this.title + ' tất cả các tháng năm ' + year;
         }
-        if (time.includes('Quý')) {
+        if (time != null && time.includes('Quý')) {
           let index = time.indexOf("/");
           let length = time.length;
           let year = time.slice(index + 1, length)

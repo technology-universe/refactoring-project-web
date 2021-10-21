@@ -12,8 +12,9 @@ import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
 import { ReportSaveModalComponent } from '../report-save-modal/report-save-modal.component';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
-import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 
 const moment = _moment;
@@ -175,6 +176,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
 
           this.toast.success(result.message);
+          this.saveReportModal.close();
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -236,7 +238,7 @@ export class MainComponent implements OnInit {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;

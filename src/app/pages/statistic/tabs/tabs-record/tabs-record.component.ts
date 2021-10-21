@@ -27,7 +27,7 @@ export class TabsRecordComponent implements OnInit {
 
 
   page: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 6;
   collectionSize = 0;
   ///
   objClassCode: string;
