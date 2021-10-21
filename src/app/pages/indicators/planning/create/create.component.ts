@@ -319,15 +319,14 @@ export class CreateComponent implements OnInit {
                 if (result1.code == 0) {
                     this.planId = result1.data.id;
 
+                    // Forecast
                     const reqObjectData2 = {
                         "planId": this.planId,
                         "forecast": data.forecast,
                         "forecastUnitId": data.forecastUnitId,
                     }
                     const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
-                    if (result2.code == 0) {
-
-                    } else {
+                    if (result2.code == 0) { } else {
                         hasError = true;
                         this.toast.error(result2.message);
                     }
@@ -358,10 +357,10 @@ export class CreateComponent implements OnInit {
                             "forecast": data.forecast,
                             "forecastUnitId": data.forecastUnitId,
                         }
-                        const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
-                        if (result2.code == 0) {
 
-                        } else {
+                        // Forecast
+                        const result2 = <ApiReturnModel>await this.planForecastService.create(reqObjectData2).toPromise();
+                        if (result2.code == 0) { } else {
                             hasError = true;
                             this.toast.error(result2.message);
                         }
