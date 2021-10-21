@@ -1,6 +1,10 @@
 .center-row {
     text-align: center;
-    height: 60px;
+    vertical-align: middle;
+    height: 3.5rem;
+    p {
+        margin-bottom: 0;
+    }
 }
 
 .active-work {

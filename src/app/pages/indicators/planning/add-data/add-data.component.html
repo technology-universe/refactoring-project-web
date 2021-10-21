@@ -43,7 +43,8 @@
                                 <select class="custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
                                     <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
                                 </select>
-                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu </button>
+                                <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu 6T/năm </button>
+                                <button class="btn btn-primary p-2" (click)="createMonthData()" style="margin-left: 8px; height: 36px"> Tính toán dữ liệu tháng </button>
                             </div>
                         </div>
                     </div>
@@ -79,21 +80,23 @@
                         <p-treeTable *ngIf="planDetail && planDetail.report == '2'" class="report2" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
                                 <colgroup>
-                                    <col style="width:300px">
+                                    <col style="width:900px">
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="colgroup" let-columns>
                                 <colgroup>
-                                    <col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col>
+                                    <col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col>
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
-                                    <th style="height: 126px !important; width: 300px !important; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th style="height: 126px !important; width: 300px !important; text-align: left; padding-left: 20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="header">
                                 <tr>
+                                    <th rowspan="2" colspan="2" style="width: 240px !important;" class="MainTable_RowHeader">{{'indicator-valuetarget-value' | translate}}</th>
+                                    
                                     <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Năm báo cáo</th>
                                     <th colspan="4" style="width: 480px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
                                     <th colspan="6" style="width: 720px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
@@ -110,6 +113,9 @@
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
                                 </tr>
                                 <tr class="SubHeader">
+                                    <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
+
                                     <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
                                     <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
                                     <th class="MainTable_RowHeader stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
@@ -130,7 +136,7 @@
                             </ng-template>
                             <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
                                 <tr>
-                                    <td style="width: 300px !important">
+                                    <td style="width: 900px !important">
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}
                                     </td>
                                 </tr>
@@ -162,7 +168,7 @@
                         <p-treeTable *ngIf="planDetail && planDetail.report == '3'" class="report3" frozenWidth="300px" [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" styleClass="p-treetable-sm">
                             <ng-template pTemplate="frozencolgroup" let-columns>
                                 <colgroup>
-                                    <col style="width:300px">
+                                    <col style="width: 900px !important; ">
                                 </colgroup>
                             </ng-template>
                             <ng-template pTemplate="colgroup" let-columns>
@@ -172,13 +178,19 @@
                             </ng-template>
                             <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
-                                    <th style="width: 300px !important; text-align: center; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th style="height: 111px !important; width: 300px !important; text-align: left; padding-left:20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="header">
                                 <tr>
-                                    <th class="MainTable_RowHeader">{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                    <th rowspan="2" class="MainTable_RowHeader">{{'indicator-valuetarget-valueUnit' | translate}}</th>
+                                    <th rowspan="2" class="MainTable_RowHeader">{{'indicator-valuetarget-value' | translate}}</th>
 
+                                    <th colspan="3" style="width: 360px !important;" class="MainTable_RowHeader YearHeader">Năm báo cáo</th>
+                                    <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader YearHeader">Năm trước</th>
+                                    <th colspan="3" style="width: 360px !important;" class="MainTable_RowHeader YearHeader">Tỷ lệ (%)</th>
+                                </tr>
+                                <tr>
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-data1' | translate}}</th>
                                     <th class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-data2' | translate}}</th>
                                     <th class="MainTable_RowHeader">{{'indicator-valuetarget-data3' | translate}}</th>
@@ -192,12 +204,13 @@
                             </ng-template>
                             <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
                                 <tr>
-                                    <td style="width: 300px !important"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
+                                    <td style="width: 900px !important;"><p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>{{rowData.name}}</td>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td class="text-center">{{ rowData.valueUnitName }}</td>
+                                    <td><input OnlyNumber="true" [formControlName]="'valueTarget-value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
 
                                     <td><input OnlyNumber="true" [formControlName]="'valueTarget-data1Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>
                                     <td class="stripedRow"><input OnlyNumber="true" [formControlName]="'valueTarget-data2Value-' + rowData.id" type="text" class="form-control form-control-lg"></td>

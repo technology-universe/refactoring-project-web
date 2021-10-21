@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BusiProcConstant } from '@core/constant/api-main/BusiProcConstant';
 import { CacheAll } from '@core/lib/cache';
-import { ActionStepModel, StepModel } from '../models/step.model';
+import { ActionProcessModel, ActionProcStepModel } from '../models/bp.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
@@ -140,13 +140,20 @@ export class BPService {
   //#endregion
 
   //#region Quy trình nghiệp vụ
-  listProcs(searchKey: string){
+  listProcs(admstrProcedSectorId: string, admstrProcedId: string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC).replace("{searchKey}", searchKey);
+    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC).replace("{searchKey}", searchKey);
+
+    if (admstrProcedSectorId) url = url.replace("{admstrProcedSectorId}", admstrProcedSectorId)
+    else url = url.replace("&admstrProcedSectorId={admstrProcedSectorId}", "");
+    
+    if (admstrProcedId) url = url.replace("{admstrProcedId}", admstrProcedId)
+    else url = url.replace("&admstrProcedId={admstrProcedId}", "");
+    
     return this.http.get(url, {headers: headers});
   }
 
@@ -164,7 +171,7 @@ export class BPService {
     return this.http.get(url, {headers: headers});
   }
 
-  createProc(data: any){
+  createProc(data: ActionProcessModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -184,7 +191,7 @@ export class BPService {
     return this.http.get(url, {headers: headers});
   }
 
-  updateProc(id: string, data: any){
+  updateProc(id: string, data: ActionProcessModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -206,23 +213,24 @@ export class BPService {
   //#endregion
 
   //#region Bước tổng hợp trong quy trình nghiệp vụ
-  listProcSteps(searchKey: string){
+  listProcSteps(processId: string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP).replace("{searchKey}", searchKey);
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP).replace("{processId}", processId).replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 
-  listPagingProcSteps(page: number, sort: string, sortBy:string, searchKey: string){
+  listPagingProcSteps(processId: string, page: number, sort: string, sortBy:string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
     const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
+                                .replace("{processId}", processId)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
@@ -230,7 +238,7 @@ export class BPService {
     return this.http.get(url, {headers: headers});
   }
 
-  createProcStep(data: any){
+  createProcStep(data: ActionProcStepModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -250,7 +258,7 @@ export class BPService {
     return this.http.get(url, {headers: headers});
   }
 
-  updateProcStep(id: string, data: any){
+  updateProcStep(id: string, data: ActionProcStepModel){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token

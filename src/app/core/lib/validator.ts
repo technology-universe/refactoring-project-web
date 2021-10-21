@@ -131,6 +131,21 @@ export class Validator{
       else return null;
   }
 
+  public static NumberValidator: ValidatorFn = (control: AbstractControl) => {
+    let char = control.value;
+    if (!control.value) return null; 
+    else {
+      let pattern = new RegExp(/^[0-9]+$/);
+      let valid =  pattern.test(char);
+      if (!valid) {
+        return  {
+          'invalidInteger': { value: 'Not an integer' }
+        }
+      }
+      else return null;
+    }
+}
+
   public static NameLowercase: ValidatorFn = (control: AbstractControl) => {
       let char = control.value;
       if (char.length > 50) {

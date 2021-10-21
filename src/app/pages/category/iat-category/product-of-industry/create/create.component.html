@@ -83,14 +83,14 @@
                                             [scrollable]="true" scrollHeight="calc(40vh)">
                                             <ng-template pTemplate="header">
                                                 <tr>
-                                                    <th style="width: 180px;">{{'category-exim-good-code' | translate}}
+                                                    <th style="width: 40%;">{{'category-exim-good-code' | translate}}
                                                     </th>
                                                     <th>{{'category-exim-good-name' | translate}}</th>
                                                 </tr>
                                             </ng-template>
                                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                                 <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                    <td style="white-space: nowrap;">
+                                                    <td style="white-space: nowrap; width: 40%;">
                                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                         {{rowData.code}}
                                                     </td>
@@ -103,20 +103,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- <div class="row mb-3">
-                            <label for="code" class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-2">{{'hide-show' |
-                                translate}}:</label>
-                            <div class="col-lg-7 col-md-6 showhide-control">
-                                <button class="btn" (click)="toggleShow()" [(value)]="showValue">
-                                    <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' |
-                                        translate}}</label>
-                                    <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' |
-                                        translate}}</label>
-                                </button>
-                            </div>
-                        </div> -->
-
                     </form>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-4 col-md-5 font-weight-bold pt-2"></p>
