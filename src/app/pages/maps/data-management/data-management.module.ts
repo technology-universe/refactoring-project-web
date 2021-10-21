@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClipboardModule } from 'ngx-clipboard';
-import { SharedModule } from '../../shared/shared.module';
-import { ReusedModule } from '../../reused/reused.module';
+import { SharedModule } from '@shared/shared.module';
+import { ReusedModule } from '@reused/reused.module';
 
 import { DataManagementRoutingModule } from './data-management-routing.module';
 import { MainComponent } from './main/main.component';
