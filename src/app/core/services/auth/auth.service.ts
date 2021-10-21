@@ -57,7 +57,8 @@ export class AuthService {
       CacheAll.deleteCookie(CacheConst.USER_IMAGE);
       CacheAll.deleteCookie(CacheConst.USER_DETAIL);
       CacheAll.deleteCookie(CacheConst.USER_SESSION);
-      this.routerService.navigate(['auth'], { queryParams: {} });
+      let currentUrl = window.location.pathname;
+      this.routerService.navigate(['auth'], { queryParams: {redirectUrl: currentUrl} });
       if (this.translate) this.toast.error(this.translate.instant("auth_invalid-user"));
       else this.toast.error("Người dùng không hợp lệ, vui lòng đăng nhập lại!");
       return true;

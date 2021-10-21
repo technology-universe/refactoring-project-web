@@ -157,6 +157,8 @@
     "sidebar-menu-category_shared": "Dùng chung",
     "sidebar-menu-category_iat": "Công thương",
     "sidebar-menu-data_management": "Quản lý dữ liệu",
+    "sidebar-menu-data_management_maps": "Khai thác dữ liệu",
+    "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
@@ -409,6 +411,11 @@
     "schedule-day_off_delete_subtitle": "Sau khi xóa thành công, lịch nghỉ sẽ không còn được áp dụng và không thể phục hồi lại được.",
     "schedule-day_off_delete_success": "Xóa lịch nghỉ thành công",
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
+
+    "extended-management-extended_layer-title": "Lớp dữ liệu mở rộng",
+    "extended-management-data_layer-title": "Lớp dữ liệu Công thương",
+    "extended-management-enterprise-title": "Thông tin doanh nghiệp",
+    "extended-management-selection_recommend": "Vui lòng chọn Lớp dữ liệu mở rộng và Lớp dữ liệu Công thương để xem Thông tin doanh nghiệp",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",
