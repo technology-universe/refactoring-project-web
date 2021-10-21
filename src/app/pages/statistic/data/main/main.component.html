@@ -54,7 +54,7 @@
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
                                             <input type="date" [(ngModel)]="selectionFromDate"
-                                                class="form-control custom-date-select padInput" id="from-date" placeholder="" [ngClass]="valid ? 'red' : ''">
+                                                class="form-control custom-date-select padInput" id="from-date" placeholder="" [ngClass]="validFrom ||validAll ? 'red' : ''">
                                         </div>
                                     </div>
                                     <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
@@ -64,10 +64,11 @@
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
                                             <input type="date" [(ngModel)]="selectionToDate"
-                                                class="form-control custom-date-select padInput" id="to-date" placeholder="" [ngClass]="valid ? 'red' : ''">
+                                                class="form-control custom-date-select padInput" id="to-date" placeholder="" [ngClass]="validTo ||validAll ? 'red' : ''">
                                         </div>
                                     </div>
-                                    <div *ngIf="valid" class="valid">Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !</div>
+                                    <div *ngIf="validTo || validFrom" class="valid">Vui lòng chọn ngày !</div>
+                                    <div *ngIf="validAll" class="valid">Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !</div>
                                 </div>
                                 <!-- monnth -->
                                 <div class="row" *ngIf="statisticByTimeId === 'Month'">

@@ -62,7 +62,11 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
-  valid: boolean = false;
+  validFrom: boolean = false;
+  validTo: boolean = false;
+  validAll: boolean = false;
+
+
 
 
   isHiddenEditorWidget: boolean = true;
@@ -97,17 +101,15 @@ export class MainComponent implements OnInit {
 
   }
   ngDoCheck() {
-    // if (this.selectionFromDate != null) {
-    //   this.valid = false;
-    // }
-    // if (this.selectionToDate != null) {
-    //   this.valid = false;
-    // }
-    if (this.selectionFromDate < this.selectionToDate) {
-      this.valid = false;
+    if (this.selectionFromDate != null && this.selectionFromDate != '') {
+      this.validFrom = false;
     }
-    if (this.selectionFromDate > this.selectionToDate) {
-      this.valid = true;
+    if (this.selectionToDate != null && this.selectionToDate != '') {
+      this.validTo = false;
+    }
+    debugger
+    if (this.selectionFromDate < this.selectionToDate) {
+      this.validAll = false;
     }
   }
   loadListLayer() {
@@ -191,19 +193,17 @@ export class MainComponent implements OnInit {
 
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
-      if(this.selectionFromDate>this.selectionToDate){
-        this.valid = true;
-        this.toast.error('Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !');
+
+      if (this.selectionFromDate == null || this.selectionFromDate == '') {
+        this.validFrom = true;
         return
       }
-      if (this.selectionFromDate == null) {
-        this.toast.error('Vui lòng chọn ngày !');
-        this.valid = true;
+      if (this.selectionToDate == null || this.selectionToDate == '') {
+        this.validTo = true;
         return
       }
-      if (this.selectionToDate == null) {
-        this.valid = true;
-        this.toast.error('Vui lòng chọn ngày !');
+      if (this.selectionFromDate > this.selectionToDate) {
+        this.validAll = true;
         return
       }
     }
