@@ -148,7 +148,7 @@ export class ElectricityEnergyComponent implements OnInit {
 
   choseLocation() {
     this.choseLocationMain.emit({
-      widget: "market"
+      widget: "electricity-energy"
     });
     this.isHidden = true;
   }

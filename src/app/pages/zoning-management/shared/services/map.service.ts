@@ -107,10 +107,10 @@ export class MapService {
       }
     });
 
-    // this.mapView.constraints = {
-    //   minZoom: 10,
-    //   maxZoom: 19
-    // };
+    this.mapView.constraints = {
+      minZoom: 10,
+      maxZoom: 19
+    };
     ////11111
     // let ext = new Extent({
     //   xmin: 11803344.725071557,

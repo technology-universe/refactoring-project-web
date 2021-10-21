@@ -23,15 +23,15 @@ export class ElecEnergyDetailModel {
     address: string
     power: string
     typeOfStation: ObjTypeModel
-    typeOfEnegry: ObjTypeModel
+    typeOfEnergy: ObjTypeModel
     electricityAndEnergyCode: string
     createdAt: string
     updatedAt: string
 }
 
 export class ObjTypeModel {
-    id: string;
-    createdAt: string;
+    id: string
+    createdAt: string
     code: string
     name: string
     objClass: string
