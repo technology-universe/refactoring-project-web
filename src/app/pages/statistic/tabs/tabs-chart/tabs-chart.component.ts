@@ -13,6 +13,7 @@ import { criteria } from '../../shared/sharemodles/models';
 import { Options } from 'selenium-webdriver';
 import { delay } from 'rxjs/operators';
 import { timer } from 'rxjs';
+import * as moment from 'moment';
 // import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
@@ -200,6 +201,7 @@ export class TabsChartComponent implements OnInit {
     }
   }
   checkTitleTime() {
+    
     if (this.time != null) {
       let time = this.time[0].name;
       if (this.time.length == 1) {
@@ -488,6 +490,8 @@ export class TabsChartComponent implements OnInit {
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {
+        responsive: true,
+        maintainAspectRatio: false,
         plugins: {
           title: {
             display: true,
@@ -500,15 +504,16 @@ export class TabsChartComponent implements OnInit {
             }
           }]
         },
-        responsive: true,
         animation: {
           duration: 100
-        }
+        },
       },
       data: {
         labels: this.barChartLabels,
         datasets: data,
       },
+
+
     });
   }
   loadChart() {
@@ -518,6 +523,8 @@ export class TabsChartComponent implements OnInit {
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {
+        responsive: true,
+        maintainAspectRatio: false,
         legend: {
           display: false
         },
@@ -631,6 +638,9 @@ export class TabsChartComponent implements OnInit {
     //Excel Title, Header, Data
     var header = this.title;
 
+    var day = moment().format('DD');
+    var month = moment().format('MM');
+    var year = moment().format('YYYY');
 
     //Create workbook and worksheet
     // let workbook = new Workbook();
@@ -643,37 +653,46 @@ export class TabsChartComponent implements OnInit {
 
     worksheet.mergeCells('A1:C1');
     worksheet.mergeCells('A2:C2');
-    worksheet.mergeCells('D1:J1');
-    worksheet.mergeCells('D2:J2');
-    worksheet.mergeCells('B6:K7');
+    worksheet.mergeCells('F1:M1');
+    worksheet.mergeCells('F2:M2');
+    worksheet.mergeCells('F3:M3');
+    worksheet.mergeCells('B6:K8');
 
     worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
-    worksheet.getCell('A1').font = { family: 4, size: 12, bold: true };
+    worksheet.getCell('A1').font = { name: 'Times New Roman',family: 4, size: 11, bold: true };
     worksheet.getCell('A1').alignment = { horizontal: 'center' };
 
     worksheet.getCell('A2').value = 'SỞ CÔNG THƯƠNG';
-    worksheet.getCell('A2').font = { family: 4, size: 12, bold: true };
+    worksheet.getCell('A2').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('A2').alignment = { horizontal: 'center' };
 
-    worksheet.getCell('D1').value = 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM';
-    worksheet.getCell('D1').font = { family: 4, size: 12, bold: true };
-    worksheet.getCell('D1').alignment = { horizontal: 'center' };
+    worksheet.getCell('F1').value = 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM';
+    worksheet.getCell('F1').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F1').alignment = { horizontal: 'center' };
 
-    worksheet.getCell('D2').value = 'ĐỘC LẬP - TỰ ĐO - HẠNH PHÚC';
-    worksheet.getCell('D2').font = { family: 4, size: 12, bold: true };
-    worksheet.getCell('D2').alignment = { horizontal: 'center' };
+    worksheet.getCell('F2').value = 'Độc lập - Tự do - Hạnh phúc';
+    worksheet.getCell('F2').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F2').alignment = { horizontal: 'center' };
+
+    worksheet.getCell('F3').value = '----------------';
+    worksheet.getCell('F3').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F3').alignment = { horizontal: 'center' };
 
     worksheet.addRow([]);
-    worksheet.getCell('H4').value = 'Bình Dương, ngày : ' + this.datePipe.transform(new Date(), 'short');
+    worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng '+ month+' năm '+ year;
+    worksheet.getCell('K4').font = {name: 'Times New Roman', family: 4, size: 11, italic: true}
     worksheet.addRow([]);
 
-    worksheet.getCell('B6').value = header;
-    worksheet.getCell('B6').font = { family: 4, size: 12, bold: true };
-    worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true };
+    worksheet.getCell('B6').value = header.toUpperCase();
+    worksheet.getCell('B6').font = {name: 'Times New Roman', family: 4, size: 13, bold: true };
+    worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical:'middle'};
+
+
 
     // worksheet.mergeCells('B8:I20');
-    let currentCellRows = 11
-    let currentCellCols = 20
+    var currentCellRows = 12
+    var currentCellCols = 24
+    // var cellEnd;
     //Add Header Row
     if (this.titleStatictis.length > 1) {
       for (let i = 0; i < this.titleStatictis.length; i++) {
@@ -683,11 +702,11 @@ export class TabsChartComponent implements OnInit {
             app.loopGetImg(app.titleStatictis[i], i);
             worksheet.addRow([]);
 
-            worksheet.getCell(`E${currentCellRows - 2}`).value = app.titleStatictis[i].name;
-            worksheet.getCell(`E${currentCellRows - 2}`).font = { family: 4, size: 12, bold: true };
+            worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i].name;
+            worksheet.getCell(`F${currentCellRows - 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
 
 
-            let currentCell = `B${currentCellRows}:I${currentCellCols}`;
+            let currentCell = `C${currentCellRows}:J${currentCellCols}`;
             worksheet.mergeCells(currentCell);
             setTimeout(() => {
               var dataURL = app.myCharts.toBase64Image();
@@ -699,8 +718,8 @@ export class TabsChartComponent implements OnInit {
             }, 200);
 
 
-            currentCellRows += 13;
-            currentCellCols += 13;
+            currentCellRows += 17;
+            currentCellCols += 17;
           }, 250 * i);
 
         })(i);
@@ -709,17 +728,24 @@ export class TabsChartComponent implements OnInit {
 
     }
     else {
-      let currentCell = `B${currentCellRows - 2}:I${currentCellCols - 2}`;
+      let currentCell = `C${currentCellRows - 2}:J${currentCellCols - 2}`;
       worksheet.mergeCells(currentCell);
       var dataURL = this.myCharts.toBase64Image();
       let logo = this.chartWorkbook.addImage({
         base64: dataURL,
         extension: 'png',
       });
-      worksheet.addImage(logo, currentCell);
-
+      worksheet.addImage(logo, currentCell);  
+      // cellEnd = currentCell;  
     }
+    // console.log(cellEnd)
+    // worksheet.getCell(`B${currentCellRows + 2}`).value = "Phụ trách bộ phận";
+    // worksheet.getCell(`B${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
+    // worksheet.getCell(`B${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
 
+    // worksheet.getCell(`I${currentCellRows + 2}`).value = "Người báo cáo";
+    // worksheet.getCell(`I${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
+    // worksheet.getCell(`I${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
   }
 
   saveExcel() {

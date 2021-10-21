@@ -39,7 +39,8 @@
 }
 
 .text-overflow {
-    width: 250px!important;
+    // width: 250px!important;
+    width: calc(100% - 10px)!important;
 }
 
 .perf-scrollbar{

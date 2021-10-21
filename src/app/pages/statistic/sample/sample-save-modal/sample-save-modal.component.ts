@@ -23,27 +23,45 @@ export class SampleSaveModalComponent implements OnInit {
   closeResult: string;
   modalReference: NgbModalRef;
 
-  actionFormGroup: FormGroup;
+  // actionFormGroup: FormGroup;
   isCreateModal: boolean = true;
   actionType: string;
-
+  isDisabled: boolean = true;
   permissionObjId: string;
-
+  selectionYear: number = null;
+  years: any[] = [];
   constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.actionType) this.actionType = 'create';
-
-    this.actionFormGroup = new FormGroup({
-      name: new FormControl(this.yearReport, Validators.required),
-    })
   }
 
   ngOnInit(): void {
+    this.years = this.getyear();
+
+  }
+  getyear() {
+    let startYear = 2018;
+    var currentYear = new Date().getFullYear();
+    var years = []
+    for (var i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    years.sort(function (a, b) { return b - a });
+    return years;
+  }
+  onChangeYear($event) {
+    let year = $event.target.value;
+    if(year=='null'){
+      this.isDisabled = true;
+      return
+    }
+    else{
+      this.yearReport = year;
+      this.isDisabled = false;
+    }
+
   }
 
-  get name() {
-    return this.actionFormGroup.get('name');
-  }
 
   clickLink(){
     // let form = this.actionFormGroup.value;
@@ -53,12 +71,12 @@ export class SampleSaveModalComponent implements OnInit {
       yearReport: this.yearReport
     }
     this.onClick.emit(data);
-    this.yearReport = null;
 
     this.modalReference.close();
   }
 
   open(code,name) {
+    // this.actionFormGroup.reset();
     this.fileCode = code;
     this.fileName = name;
     this.modalReference = this.modalService.open(this.modal, {

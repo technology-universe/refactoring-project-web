@@ -67,7 +67,6 @@ export class SampleDetailComponent implements OnInit {
           this.dataTableFilter = res.data;
           // this.collectionSize = this.allDataTable.length;
           this.changePage();
-          console.log(this.allDataTable);
         }
         else {
           if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
@@ -86,7 +85,6 @@ export class SampleDetailComponent implements OnInit {
   saveModalSample(e) {
     try {
       this.reported.getReportSample(e).subscribe(res => {
-        console.log(res)
         var file = new File([res], e.fileName, { type: res.type });
         const url = window.URL.createObjectURL(file);
         // window.open(url);
@@ -120,7 +118,6 @@ export class SampleDetailComponent implements OnInit {
   search(event) {
     let a = event.search_string;
     let sear = a.trim().toLowerCase();
-    console.log(a);
     if (a == '') {
       this.dataTableFilter = this.allDataTable;
     }

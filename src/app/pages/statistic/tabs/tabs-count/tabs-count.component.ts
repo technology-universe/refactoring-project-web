@@ -7,6 +7,7 @@ import { KeyObject } from 'crypto';
 import { keys } from 'highcharts';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
 import { jsPdfTable } from '../../shared/sharemodles/font';
@@ -46,7 +47,8 @@ export class TabsCountComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
@@ -179,16 +181,16 @@ export class TabsCountComponent implements OnInit {
 
       }
       else {
-        if (time.includes('Năm')) {
+        if (time != null && time.includes('Năm')) {
           this.title = this.title + ' tất cả các năm.';
         }
-        if (time.includes('Tháng')) {
+        if (time != null && time.includes('Tháng')) {
           let index = time.indexOf("/");
           let length = time.length;
           let year = time.slice(index + 1, length)
           this.title = this.title + ' tất cả các tháng năm ' + year;
         }
-        if (time.includes('Quý')) {
+        if (time != null && time.includes('Quý')) {
           let index = time.indexOf("/");
           let length = time.length;
           let year = time.slice(index + 1, length)

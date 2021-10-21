@@ -57,6 +57,7 @@ export const Constant = {
     OBJECT_CLASS_EXPORT_EXCEL: 'objClass/exportExcel',
     //FUNC MODULE
     FUNC_MODULE_GET_LIST: 'funcModule',
+    FUNC_MODULE_CRUD: 'funcModule/{id}',
     //PERMISSION
     SM_PERM_GET_LIST_BY_GP: 'permission?permissionGroupId={id}',
     SM_PERM_GET_LIST: 'permission',
