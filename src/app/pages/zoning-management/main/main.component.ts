@@ -39,6 +39,7 @@ import { PetrolDetailService } from '../shared/services/petrol-detail.service';
 import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
 import { LayerFormComponent } from '../layer-form/layer-form.component';
 import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
+import { ElecEnergyDetailService } from '../shared/services/elec-energy-detail.service';
 
 @Component({
   selector: 'app-main',
@@ -139,7 +140,8 @@ export class MainComponent implements AfterViewInit {
     private authService: AuthService,
     private marketDetailService: MarketDetailService, private industrialParkDetailService: IndustrialParkDetailService,
     private supermarketDetailService: SupermarketDetailService, private mallDetailService: MallDetailService,
-    private lpgDetailService: LpgDetailService, private petrolDetailService: PetrolDetailService
+    private lpgDetailService: LpgDetailService, private petrolDetailService: PetrolDetailService,
+    private elecEnergyDetailService: ElecEnergyDetailService
   ) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
@@ -701,7 +703,7 @@ export class MainComponent implements AfterViewInit {
       }
     }
     try {
-      console.log({objAdd: obj});
+      // console.log({ objAdd: obj });
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -870,6 +872,7 @@ export class MainComponent implements AfterViewInit {
       // this.removeAllVisibleLayer();
       this.mapService.resetDraw();
       this._popupDataWard.close();
+      // console.log({ controlpopupdatatward: $event.widget });
       switch ($event.widget) {
         case "industrial-cluster":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -964,6 +967,23 @@ export class MainComponent implements AfterViewInit {
           }
           this._petrol.unHide();
           break;
+        case "electricity-energy":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.elecEnergyDetailService.districtCode = $event.districtCode;
+            this.elecEnergyDetailService.wardCode = $event.wardCode;
+          } else {
+            this.elecEnergyDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.elecEnergyDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.elecEnergyDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.elecEnergyDetailService.distWard = this.addingFeatureDistWard;
+          }
+          this._electricityEnergy.unHide();
+          break;
+
+        case "logistics-serivice":
+          break;
+
+
         default:
           break;
       }
@@ -1069,8 +1089,25 @@ export class MainComponent implements AfterViewInit {
     for (let layer of this._layerlist.getAllLayers()) {
       switch (layer.code) {
         case "ITPIndustrialClusterDetail":
-          this.loadDataIndustrialClusters(stage, layer);
-          break
+        this.loadDataIndustrialClusters(stage, layer);
+          break;
+        case "ITPIndustrialParkDetail":
+          this.loadDataIndustrialPark(stage, layer);
+          break;
+        case "ITPMarketDetail":
+          break;
+        case "ITPSuperMarketDetail":
+          break;
+        case "ITPMallDetail":
+          break;
+        case "ITPPetrolDetail":
+          break;
+        case "ITPBusinessLPGDetail":
+          break;
+        case "ITPTradeSector":
+          break;
+        case "ITPElectricityAndEnergyDetail":
+          break;
 
         default:
           break;
@@ -1190,6 +1227,43 @@ export class MainComponent implements AfterViewInit {
 
   closeIndustrialPark() {
     this.isShowIndustrialPark = false;
+  }
+
+  // get industrical park by stage planning
+  loadDataIndustrialPark(stage?: StageModel, layer?) {
+    try {
+      this.industrialParkDetailService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (stage && stage.code !== "") {
+            this.listIndustrialPark= result.data.filter(item => item.stageCode === stage.code)
+          }
+          else this.listIndustrialPark = result.data;
+          const objSelectFeature = {
+            type: "single",
+            data: [layer],
+            checked: true
+          }
+          this.removeVisibleLayer(objSelectFeature.data[0]);
+          if (this.listIndustrialPark.length > 0) {
+            let expression = '';
+            for (let indClt of this.listIndustrialPark) {
+              expression = expression + ",'" + indClt.code + "'";
+            }
+            expression = "IndustrialParksCode in (''" + expression + ")";
+            this.toggleLayer(objSelectFeature, expression);
+          } else {
+            this.toast.warning(this.translate.instant("zoning-management-feature-not-found"));
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   //#endregion
 

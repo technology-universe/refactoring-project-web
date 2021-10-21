@@ -1,16 +1,14 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { formatDate } from '@angular/common';
-import * as moment from 'moment';
-
+import { AuthService } from '@core/services/auth/auth.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'app-create',
@@ -25,10 +23,9 @@ export class CreateComponent implements OnInit {
     actionFormGroup: FormGroup;
     stageDetail: StageModel;
 
-    constructor(public service: StageService, public toast: ToastrService
-        , private routerService: Router
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService) {
+    constructor(public service: StageService, public toast: ToastrService,
+        private routerService: Router, public activatedRoute: ActivatedRoute,
+        public translate: TranslateService, private authService: AuthService) {
         this.activatedRoute.params.subscribe(params => {
             this.stageId = params.id;
         })
@@ -85,7 +82,6 @@ export class CreateComponent implements OnInit {
         else this.isCreatePage = false;
     }
 
-
     loadData() {
         try {
             this.service.getDetail(this.stageId).subscribe(rs => {
@@ -101,7 +97,7 @@ export class CreateComponent implements OnInit {
                         "toDate": formatDate(this.stageDetail.toDate, 'yyyy-MM-dd', 'en-US')
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -116,58 +112,89 @@ export class CreateComponent implements OnInit {
     }
 
     submit() {
+        const form = this.actionFormGroup.value;
+        let data = form as StageModel;
+        if (data) this.trimAndRemoveDoubleSpace(data);
+        if (this.validate(data)) {
+            if (data.id.toString() === '') {
+                // Tạo mới
+                try {
+                    const reqObjectData = {
+                        "code": data.code,
+                        "name": data.name,
+                        "fromDate": data.fromDate,
+                        "toDate": data.toDate,
+                    }
+                    this.service.create(reqObjectData).subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            this.toast.success(this.translate.instant("create-success"));
+
+                            this.routerService.navigate(['/zoning-management/stage'], {});
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                        }
+                    }, error => {
+                        this.toast.error(error.statusText);
+                    })
+                } catch (error) {
+                    this.toast.error(error.statusText);
+                }
+            } else {
+                // Cập nhật
+                try {
+                    this.service.update(data).subscribe(rs => {
+                        let result = rs as ApiReturnModel;
+                        if (result.code == 0) {
+                            this.toast.success(this.translate.instant("update-success"));
+
+                            this.routerService.navigate(['/zoning-management/stage'], {});
+                        } else {
+                            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                        }
+                    }, error => {
+                        this.toast.error(error.statusText);
+                    })
+                } catch (error) {
+                    this.toast.error(error.statusText);
+                }
+            }
+        }
+    }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            let va = Basic.trimAndRemoveDoubleSpace(value as string);
+            data[key] = va;
+        }
+    }
+
+    validate(data: any) {
+        let check: boolean = true;
+
+        if (!data.code || data.code == "") {
+            this.toast.warning(this.translate.instant('zoning-management-stage-code-invalid'));
+            return false;
+        }
+        if (!data.name || data.name == "") {
+            this.toast.warning(this.translate.instant('zoning-management-stage-name-invalid'));
+            return false;
+        }
+        if (!data.fromDate || data.fromDate == "") {
+            this.toast.warning(this.translate.instant('zoning-management-stage-from-date-invalid'));
+            return false;
+        }
+        if (!data.toDate || data.toDate == "") {
+            this.toast.warning(this.translate.instant('zoning-management-stage-to-date-invalid'));
+            return false;
+        }
+
         let from = this.actionFormGroup.controls.fromDate.value;
         let to = this.actionFormGroup.controls.toDate.value;
         if (from > to) {
-            return this.toast.error(this.translate.instant('zoning-management-stage-date-invalid'))
+            this.toast.error(this.translate.instant('zoning-management-stage-date-invalid'));
+            return false;
         }
-        const form = this.actionFormGroup.value;
-        let data = form as StageModel;
-
-        if (data.id.toString() === '') {
-            // Tạo mới
-            try {
-                const reqObjectData = {
-                    "code": data.code,
-                    "name": data.name,
-                    "fromDate": data.fromDate,
-                    "toDate": data.toDate,
-                }
-                console.log(reqObjectData)
-                this.service.create(reqObjectData).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    console.log(result)
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("create-success"));
-
-                        this.routerService.navigate(['/zoning-management/stage'], {});
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        } else {
-            // Cập nhật
-            try {
-                this.service.update(data).subscribe(rs => {
-                    let result = rs as ApiReturnModel;
-                    if (result.code == 0) {
-                        this.toast.success(this.translate.instant("update-success"));
-
-                        this.routerService.navigate(['/zoning-management/stage'], {});
-                    } else {
-                        this.toast.error(result.message);
-                    }
-                }, error => {
-                    this.toast.error(error.statusText);
-                })
-            } catch (error) {
-                this.toast.error(error.statusText);
-            }
-        }
+        return check;
     }
 }
