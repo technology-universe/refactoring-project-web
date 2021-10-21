@@ -152,6 +152,7 @@
     "sidebar-menu-system_management_backup": "Cấu hình sao lưu",
     "sidebar-menu-system_management_sync-config": "Cấu hình đồng bộ",
     "sidebar-menu-system_management_criteria-config": "Cấu hình tiêu chí",
+    "sidebar-menu-system_management_field-config": "Cấu hình thuộc tính",
     "sidebar-menu-system_management_schedule": "Cấu hình lịch công tác",
     "sidebar-menu-category": "Danh mục",
     "sidebar-menu-category_shared": "Dùng chung",
@@ -459,6 +460,13 @@
     "criteria_config-objtype_delete_success": "Xóa danh mục thành công",
     "criteria_config-objtype_name_of_category": "Tên danh mục",
     "criteria_config-objtype_code_of_category": "Mã danh mục",
+
+    "field_config-field_title": "Danh sách thuộc tính",
+    "field_config-field_name": "Tên thuộc tính",
+    "field_config-field_name_en": "Tên tiếng anh",
+    "field_config-field_order": "Thứ tự hiển thị",
+    "field_config-field_type": "Loại dữ liệu",
+    "field_config-field_required": "Ràng buộc dữ liệu",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào email",
