@@ -6,7 +6,7 @@ export const ConstantReport = {
   STATISTIC_DELETE_REPORT: "savereport/{id}",
 
   STATISTIC_GET_LIST_SAMPLE: "ManagementFileReport",
-  STATISTIC_GET_SAMPLE_ID: "ManagementFileReport/download/{id}",
+  STATISTIC_GET_SAMPLE_ID: "ManagementFileReport/download?path={path}",
   STATISTIC_SAMPLE_REPORT: "SampleReport",
 
 
