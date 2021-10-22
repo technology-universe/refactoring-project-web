@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
+import { LogisticDetailService } from '@app/pages/zoning-management/shared/services/logistic-detail.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { LogisticsServiceDetailCreateComponent } from '../logistics-service-detail-create/logistics-service-detail-create.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'logistics-service-detail-detail',
@@ -23,7 +24,7 @@ export class LogisticsServiceDetailDetailComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LogisticsServiceDetailCreateComponent) _marketDetailCreateComponent;
 
-  marketDetail = this.service.sample
+  marketDetail = this.service.sample;
   isHidden: boolean = true;
 
   // delete modal
@@ -32,8 +33,9 @@ export class LogisticsServiceDetailDetailComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: MarketDetailService, public toast: ToastrService,
-    public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+  constructor(public service: LogisticDetailService, public toast: ToastrService,
+    public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private authService: AuthService) {
   }
   ngOnInit(): void {
   }
@@ -59,7 +61,7 @@ export class LogisticsServiceDetailDetailComponent implements OnInit {
         if (result.code == 0) {
           this.marketDetail = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -70,20 +72,20 @@ export class LogisticsServiceDetailDetailComponent implements OnInit {
   }
 
   edit() {
-    this._marketDetailCreateComponent.marketCode = this.marketDetail.marketsCode;
-    this._marketDetailCreateComponent.typeMarket = this.marketDetail.typeDetail.code;
+    this._marketDetailCreateComponent.marketCode = this.marketDetail.logisticsServiceCode;
+    // this._marketDetailCreateComponent.typeMarket = this.marketDetail.typeDetail.code;
     this._marketDetailCreateComponent.marketId = this.marketDetail.id;
     this._marketDetailCreateComponent.open();
   }
 
   closeMarketDetailCreate() {
     this.getDetail(this._marketDetailCreateComponent.marketId)
-    this.typeMarket = this.marketDetail.typeDetail.code
+    // this.typeMarket = this.marketDetail.typeDetail.code
   }
 
   delete() {
-    this.title = "zoning-management-market-det-confirmdelete_title";
-    this.subTitle = "zoning-management-market-det-confirmdelete_subtitle";
+    this.title = "zoning-management-logistics-service-confirm-delete_title";
+    this.subTitle = "zoning-management-logistics-service-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();
   }
@@ -94,11 +96,11 @@ export class LogisticsServiceDetailDetailComponent implements OnInit {
       this.service.delete(this.marketDetail.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-logistics-service-det-delete-success'));
 
           this.back()
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

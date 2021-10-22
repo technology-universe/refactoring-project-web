@@ -9,11 +9,10 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { LogisticsServiceDetailCreateComponent } from './logistics-service-detail-create/logistics-service-detail-create.component';
-// import { MarketDetailService } from '../../shared/services/market-detail.service';
-// import { MarketDetailModel } from '../../shared/models/market.model';
-import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
+import { LogisticDetailModel } from '../../shared/models/logistic.model';
+import { LogisticDetailService } from '../../shared/services/logistic-detail.service';
 import { LogisticsServiceDetailDetailComponent } from './logistics-service-detail-detail/logistics-service-detail-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'logistics-service-detail',
@@ -36,7 +35,7 @@ export class LogisticsServiceDetailComponent implements OnInit {
    @Output() choseLocationIndCltDet = new EventEmitter<object>();
  
    //#region variable constant
-   listMarketDetail: ElecEnergyDetailModel[] = [];
+   listMarketDetail: LogisticDetailModel[] = [];
  
    page: number = 1;
    pageSize: number = 10;
@@ -62,7 +61,7 @@ export class LogisticsServiceDetailComponent implements OnInit {
  
    constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
      public activatedRoute: ActivatedRoute,
-     private marketDetailService: ElecEnergyDetailService) {
+     private marketDetailService: LogisticDetailService, private authService: AuthService) {
      this.activatedRoute.queryParams.subscribe(data => {
        this.page = data.page ? parseInt(data.page) : 1;
        // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
@@ -82,10 +81,10 @@ export class LogisticsServiceDetailComponent implements OnInit {
          let result = rs as ApiReturnModel;
          if (result.code == 0) {
            this.listMarketDetail = result.data;
-           console.log({listMarketDetail: this.listMarketDetail})
-           this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
+           // console.log({listMarketDetail: this.listMarketDetail})
+           this.listMarketDetail = this.listMarketDetail.filter(item => item.logisticsServiceCode == this.marketCode);
          } else {
-           this.toast.error(result.message);
+           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
          }
        }, error => {
          this.toast.error(error.statusText);
@@ -117,7 +116,7 @@ export class LogisticsServiceDetailComponent implements OnInit {
            this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
            this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
          } else {
-           this.toast.error(result.message);
+           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
          }
        }, error => {
          this.toast.error(error.statusText);
@@ -145,7 +144,7 @@ export class LogisticsServiceDetailComponent implements OnInit {
    }
  
    back() {
-     this.close()
+     this.close();
    }
  
    choseLocation() {
@@ -190,18 +189,18 @@ export class LogisticsServiceDetailComponent implements OnInit {
    }
  
    closeMarketDetailCreate() {
-     this.typeMarket = this._marketDetailCreate.typeMarket
-     this.marketCode = this._marketDetailCreate.marketCode
+     this.typeMarket = this._marketDetailCreate.typeMarket;
+     this.marketCode = this._marketDetailCreate.marketCode;
      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
      this.isShowIndCltDetailCreate = false;
    }
    //#endregion
  
    openDetailComponent(id: string) {
-     this._detailComponent.marketDetailId = id
-     this._detailComponent.marketCode = this.marketCode
+     this._detailComponent.marketDetailId = id;
+     this._detailComponent.marketCode = this.marketCode;
      this._detailComponent.typeMarket = this.typeMarket;
-     this._detailComponent.open()
+     this._detailComponent.open();
    }
  
    closeDetailComponent() {

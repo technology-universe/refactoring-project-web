@@ -8,11 +8,11 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { ElectricityEnergyCreateComponent } from './electricity-energy-create/electricity-energy-create.component';
-import { ElectricityEnergyDetailComponent } from './electricity-energy-detail/electricity-energy-detail.component';
 import { StageModel } from '../shared/models/stage.model';
 import { ElecEnergyModel } from '../shared/models/elec-energy.model';
 import { ElecEnergyService } from '../shared/services/elec-energy.service';
 import { DetailElectricityEnergyComponent } from './detail-electricity-energy/detail-electricity-energy.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'electricity-energy',
@@ -24,7 +24,6 @@ export class ElectricityEnergyComponent implements OnInit {
   **Component hiển thị thông tin quy hoạch**
   ******************************************/
   @ViewChild(ElectricityEnergyCreateComponent) _electricityEnergyCreate;
-  @ViewChild(ElectricityEnergyDetailComponent) _marketDetail;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(DetailElectricityEnergyComponent) _detailComponent;
 
@@ -61,7 +60,7 @@ export class ElectricityEnergyComponent implements OnInit {
 
   constructor(public toast: ToastrService,
     public translate: TranslateService, public stageService: StageService,
-    private elecEnergyService: ElecEnergyService, public activatedRoute: ActivatedRoute) {
+    private elecEnergyService: ElecEnergyService, public activatedRoute: ActivatedRoute, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
@@ -81,10 +80,10 @@ export class ElectricityEnergyComponent implements OnInit {
         if (result.code == 0) {
           this.listElectricityEnergy = result.data;
           if (this.stage != '') {
-            this.listElectricityEnergy = this.listElectricityEnergy.filter(i => i.stageCode == this.stage)
+            this.listElectricityEnergy = this.listElectricityEnergy.filter(i => i.stageCode == this.stage);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -116,7 +115,7 @@ export class ElectricityEnergyComponent implements OnInit {
           this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -194,10 +193,10 @@ export class ElectricityEnergyComponent implements OnInit {
       this.stageService.getList('name', 'desc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.liststageCodes = result.data
+          this.liststageCodes = result.data;
         }
         else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -213,20 +212,19 @@ export class ElectricityEnergyComponent implements OnInit {
 
   openDetailComponent(id: string) {
     if (!this.isShowDetail) {
-      this._detailComponent.marketId = id
-      this.elecEnergyService.elecEnergyId = id
-      this._detailComponent.open()
+      this._detailComponent.marketId = id;
+      this.elecEnergyService.elecEnergyId = id;
+      this._detailComponent.open();
       this.isShowDetail = !this.isShowDetail;
     }
     else {
-      this._detailComponent.close()
+      this._detailComponent.close();
     }
   }
 
   closeDetailComponent() {
-    this.isShowDetail = false
+    this.isShowDetail = false;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
-
 
 }

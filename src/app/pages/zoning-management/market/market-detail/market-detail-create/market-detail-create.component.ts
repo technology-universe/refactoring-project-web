@@ -154,8 +154,14 @@ export class MarketDetailCreateComponent implements OnInit {
         }
 
         let shape: any;
-        if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
-            shape = this.mapService.districtWard.shape;
+        // if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
+        //     shape = this.mapService.districtWard.shape;
+        // } else shape = null;
+        if (this.marketDetailService.districtWardCoord && this.marketDetailService.districtWardCoord !== null) {
+            shape = {
+                coordinates: [this.marketDetailService.districtWardCoord[0], this.marketDetailService.districtWardCoord[1]],
+                type: "Point"
+            }
         } else shape = null;
 
         let kindValue = {

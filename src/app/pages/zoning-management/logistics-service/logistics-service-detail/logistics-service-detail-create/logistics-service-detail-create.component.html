@@ -6,7 +6,7 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-electricity-energy-planning' | translate}}</span>
+                <span>{{'zoning-management-logistics-service-planning' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -16,35 +16,35 @@
             <form class="form" [formGroup]='actionFormGroup'>
                 <div class="row">
                     <div class="col-lg-6 col-md-12">
-                        <!-- Mã chợ phân bổ -->
+                        <!-- Mã dịch vụ Logistics -->
                         <input type="hidden" formControlName="id">
                         <div class="row">
                             <label for="code"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-code'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-logistics-service-det-code'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'zoning-management-market-det-code' | translate}}">
+                                    placeholder="{{'zoning-management-logistics-service-det-code' | translate}}">
                                 <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
-                                        {{'zoning-management-market-det-code-required' | translate}}
+                                        {{'zoning-management-logistics-service-det-code-required' | translate}}
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- Tên chợ -->
+                        <!-- Tên dịch vụ Logistics -->
                         <div class="row">
                             <label for="name"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-name'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-logistics-service-det-name'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
-                                    placeholder="{{'zoning-management-market-det-name' | translate}}">
+                                    placeholder="{{'zoning-management-logistics-service-det-name' | translate}}">
                                 <div *ngIf="actionFormGroupControl.name.invalid && (actionFormGroupControl.name.dirty || actionFormGroupControl.name.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.name.errors.required">
-                                        {{'zoning-management-market-det-name-required' | translate}}
+                                        {{'zoning-management-logistics-service-det-name-required"' | translate}}
                                     </div>
                                 </div>
                             </div>
@@ -98,13 +98,13 @@
                         <!-- Địa điểm -->
                         <div class="row">
                             <label for="address"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-address'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-address'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="address"
                                         formControlName="address"
-                                        placeholder="{{'zoning-management-market-det-address' | translate}}">
+                                        placeholder="{{'zoning-management-electricity-energy-det-address' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
@@ -117,56 +117,23 @@
                     </div>
 
                     <div class="col-lg-6 col-md-12">
-                        <!-- Hình thức quy hoạch -->
+                        <!-- Công suất -->
                         <div class="row">
-                            <label for="managementRole"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-management-role'
+                            <label for="power"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-power'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="managementRole"
-                                    formControlName="managementRole"
-                                    placeholder="{{'zoning-management-market-det-management-role' | translate}}">
-                            </div>
-                        </div>
-
-                        <!-- Chủ đầu tư -->
-                        <div class="row">
-                            <label for="investor"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-investor'
-                                | translate}}:</label>
-                            <div class="col-lg-7 col-md-7">                       
-                                <input type="text" class="form-control form-control-lg" id="investor" formControlName="investor"
-                                    placeholder="{{'zoning-management-market-det-investor' | translate}}">
-                            </div>
-                        </div>
-                        <!-- Số giấy tờ -->
-                        <div class="row">
-                            <label for="certificate"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-certificate'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="certificate" formControlName="certificate"
-                                    placeholder="{{'zoning-management-market-det-certificate' | translate}}">
-                            </div>
-                        </div>
-                        <!-- Mục đích sử dụng đất -->
-                        <div class="row">
-                            <label for="purpose"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-purpose'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="purpose" formControlName="purpose"
-                                    placeholder="{{'zoning-management-market-det-purpose' | translate}}">
-                            </div>
-                        </div>
-                        <!-- Ghi chú -->
-                        <div class="row">
-                            <label for="note"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-note'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="note" formControlName="note"
-                                    placeholder="{{'zoning-management-ind-clt-det-note' | translate}}">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="power" formControlName="power"
+                                        placeholder="{{'zoning-management-electricity-energy-det-power' | translate}}">
+                                    <div class="input-group-append">
+                                        <span class="btn">(triệu tấn/năm)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="power.value && power.invalid" class="col-lg-9 col-md-9 error-status">
+                                    {{'zoning-management-electricity-energy-det-power-invalid' |
+                                    translate}}
+                                </div>
                             </div>
                         </div>
                         <!-- Thời điểm tạo -->
@@ -194,22 +161,12 @@
 
                         <!-- Mã dự án -->
                         <div class="row">
-                            <label for="marketPlanningCode"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-code'
-                                | translate}}: </label>
+                            <label for="logisticsServiceCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-logistics-service-code'
+                                | translate}}: <span style="color:red;">*</span> </label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="marketPlanningCode"
-                                    formControlName="marketPlanningCode" readonly>
-                            </div>
-                        </div>
-                        <!-- Loại CCN -->
-                        <div class="row">
-                            <label for="marketDetailType"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-det-type'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="marketDetailType"
-                                formControlName="marketDetailType" readonly>
+                                <input type="text" class="form-control form-control-lg" id="logisticsServiceCode"
+                                    formControlName="logisticsServiceCode" readonly>
                             </div>
                         </div>
                     </div>
