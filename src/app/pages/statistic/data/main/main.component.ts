@@ -462,10 +462,10 @@ export class MainComponent implements OnInit {
     return true
   }
   isDisabledStatisticBtn() {
-    if (this.selectionDataId == "") {
-      return true
-    }
-    else if (this.selectionDataId != '' && this.selectionCriterionId != null) {
+    // if (this.selectionDataId == "") {
+    //   return true
+    // }
+    if (this.selectionDataId != '' && this.selectionCriterionId != null) {
       return false
     }
     else if (this.selectionDataId != '' && this.selectionDistrict != null) {
