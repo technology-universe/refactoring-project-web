@@ -140,7 +140,7 @@ export class MainComponent implements AfterViewInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
           for (let item of this.listLayers){
-            if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+            if (item.layerUrl) {
               let layer = this.mapService.initFeatureLayer(item.layerUrl);    
               layer.visible = false;
               this.listFeatureLayers.push({
@@ -238,7 +238,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnMapServerId(layerUrl: string): number{
-    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
+    let idStr = layerUrl.replace("https://vnptbinhduong.vn:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
     return parseInt(idStr)
   }
 
@@ -332,7 +332,7 @@ export class MainComponent implements AfterViewInit {
       this.invisibleAllLayers();
       if (isVisible){
         for (let item of data){
-          if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+          if (item.layerUrl) {
             this.visibleLayer(item);
           }
         }

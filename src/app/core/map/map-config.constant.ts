@@ -14,11 +14,11 @@ export const MapDefaultConfig = {
         cssUrl: `https://js.arcgis.com/${arcgisVersion}/esri/css/main.css`,
     },
     arcgisServerSettings: {
-        administrativeUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
-        dataLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
-        zoningLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerZoningManagementFolder}`,
+        administrativeUrl: `https://vnptbinhduong.vn:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
+        dataLayerUrl: `https://vnptbinhduong.vn:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
+        zoningLayerUrl: `https://vnptbinhduong.vn:6444/arcgis/rest/services/${arcgisServerZoningManagementFolder}`,
         fields: ["*"], 
-        imageLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
+        imageLayerUrl: `https://vnptbinhduong.vn:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
     },
     assetsPath: {
         dev: "/assets",
