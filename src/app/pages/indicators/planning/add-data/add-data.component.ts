@@ -18,6 +18,8 @@ import { ValueTargetListTargetModel } from '../../shared/models/value-target-lis
 import { ValueTargetService } from '../../shared/services/value-target.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
+import { PlanForecastModel } from '../../shared/models/plan-forecast.model';
+import { PlanForecastService } from '../../shared/services/plan-forecast.service';
 
 @Component({
     selector: 'app-create',
@@ -28,6 +30,7 @@ export class AddDataComponent implements OnInit {
 
     planId: string;
     timeId: string;
+    planForecastId: string;
 
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
@@ -60,6 +63,7 @@ export class AddDataComponent implements OnInit {
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private unitService: UnitService
+        , private planForecastService: PlanForecastService
 
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -165,6 +169,15 @@ export class AddDataComponent implements OnInit {
                     "timeId": this.isCreatePage ? (this.currentTimeId ? this.currentTimeId : this.times[0].id) : this.timeId
                 });
                 this.planDetail = result.data;
+
+                // PlanForecast
+                const result2 = <ApiReturnModel>await this.planForecastService.getByPlanId(this.planId).toPromise();
+                if(result2.code == 0) {
+                    let planForecastModels: PlanForecastModel[] = result2.data;
+                    if(planForecastModels.length > 0) {
+                        this.planForecastId = planForecastModels[planForecastModels.length - 1].id;
+                    }
+                }
 
                 if(this.planDetail.report == "1") {
                     this.scrollHeight = (window.innerHeight - 360).toString() + "px";
@@ -333,6 +346,7 @@ export class AddDataComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
+                "planForecastId": this.planForecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,
@@ -395,7 +409,7 @@ export class AddDataComponent implements OnInit {
         this.isCreateData = true;
 
         let selTime = this.times.find(x => x.id == id);
-        if(selTime && selTime.type == 3) {
+        if(selTime && (selTime.type == 2 || selTime.type == 3)) {
             this.isCreateData = true;
         } else {
             this.isCreateData = false;
@@ -416,6 +430,10 @@ export class AddDataComponent implements OnInit {
         return Number(src);
     }
 
+    number2String(src: number) {
+        return src.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
     fixNumber(src: number) {
         return Number(src.toFixed(10));
     }
@@ -423,15 +441,26 @@ export class AddDataComponent implements OnInit {
     async submitCreateData($event) {
         this.creaetDataModal.close();
 
-        const resultTimeList = <ApiReturnModel>await this.valueTargetService.getTimeList(this.planId).toPromise();
-        if (resultTimeList.code == 0) {
-            let timeList: TimeModel[] = resultTimeList.data;
+        let currentTimeModelId = this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId;
+        let currentTimeModel = this.times.find(x => x.id == currentTimeModelId);
+
+        const result1 = <ApiReturnModel>await this.valueTargetService.getTimeList(this.planId).toPromise();
+        if (result1.code == 0) {
+            let timeModelList: TimeModel[] = result1.data;
             let valueTargetByTimeList = [];
-            for (let i = 0; i < timeList.length; ++i) {
-                if(timeList[i].type == 1) {
-                    const resultValueTarget = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, timeList[i].id).toPromise();
-                    if(resultValueTarget.code == 0) {
-                        let valueTarget: ValueTargetModel[] = resultValueTarget.data;
+            for (let i = 0; i < timeModelList.length; ++i) {
+                if(currentTimeModel.type == 2) {
+                    // Chỉ lấy 6 tháng đầu năm
+                    let startDate = new Date(timeModelList[i].startDate);
+                    if(startDate.getMonth() > 6) {
+                        continue;
+                    }
+                }
+
+                if(timeModelList[i].type == 1) {
+                    const result2 = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, timeModelList[i].id).toPromise();
+                    if(result2.code == 0) {
+                        let valueTarget: ValueTargetModel[] = result2.data;
                         valueTargetByTimeList.push(valueTarget);
                     }
                 }
@@ -482,24 +511,24 @@ export class AddDataComponent implements OnInit {
                         data5Amount = this.fixNumber(data5Amount + (vl.data5Amount ? this.string2Number(vl.data5Amount) : 0));
                     }
 
-                    valueTargetListTarget.amount = amount ? amount.toString(): "";
-                    valueTargetListTarget.value = value ? value.toString(): "";
-                    valueTargetListTarget.compare1 = compare1 ? compare1.toString() : "";
-                    valueTargetListTarget.compare1Amount = compare1Amount.toString();
-                    valueTargetListTarget.compare2 = compare2 ? compare2.toString() : "";
-                    valueTargetListTarget.compare2Amount = compare2Amount ? compare2Amount.toString(): "";
-                    valueTargetListTarget.compare3 = compare3 ? compare3.toString(): "";
-                    valueTargetListTarget.compare3Amount = compare3Amount ? compare3Amount.toString(): "";
-                    valueTargetListTarget.data1Value = data1Value ? data1Value.toString(): "";
-                    valueTargetListTarget.data1Amount = data1Amount ? data1Amount.toString(): "";
-                    valueTargetListTarget.data2Value = data2Value ? data2Value.toString(): "";
-                    valueTargetListTarget.data2Amount = data2Amount ? data2Amount.toString(): "";
-                    valueTargetListTarget.data3Value = data3Value ? data3Value.toString(): "";
-                    valueTargetListTarget.data3Amount = data3Amount ? data3Amount.toString(): "";
-                    valueTargetListTarget.data4Value = data4Value ? data4Value.toString(): "";
-                    valueTargetListTarget.data4Amount = data4Amount ? data4Amount.toString(): "";
-                    valueTargetListTarget.data5Value = data5Value ? data5Value.toString(): "";
-                    valueTargetListTarget.data5Amount = data5Amount ? data5Amount.toString(): "";
+                    valueTargetListTarget.amount = amount ? this.number2String(amount): "";
+                    valueTargetListTarget.value = value ? this.number2String(value): "";
+                    //valueTargetListTarget.compare1 = compare1 ? this.number2String(compare1) : "";
+                    //valueTargetListTarget.compare1Amount = this.number2String(compare1Amount);
+                    //valueTargetListTarget.compare2 = compare2 ? this.number2String(compare2) : "";
+                    //valueTargetListTarget.compare2Amount = compare2Amount ? this.number2String(compare2Amount): "";
+                    //valueTargetListTarget.compare3 = compare3 ? this.number2String(compare3): "";
+                    //valueTargetListTarget.compare3Amount = compare3Amount ? this.number2String(compare3Amount): "";
+                    valueTargetListTarget.data1Value = data1Value ? this.number2String(data1Value): "";
+                    valueTargetListTarget.data1Amount = data1Amount ? this.number2String(data1Amount): "";
+                    valueTargetListTarget.data2Value = data2Value ? this.number2String(data2Value): "";
+                    valueTargetListTarget.data2Amount = data2Amount ? this.number2String(data2Amount): "";
+                    valueTargetListTarget.data3Value = data3Value ? this.number2String(data3Value): "";
+                    valueTargetListTarget.data3Amount = data3Amount ? this.number2String(data3Amount): "";
+                    valueTargetListTarget.data4Value = data4Value ? this.number2String(data4Value): "";
+                    valueTargetListTarget.data4Amount = data4Amount ? this.number2String(data4Amount): "";
+                    valueTargetListTarget.data5Value = data5Value ? this.number2String(data5Value): "";
+                    valueTargetListTarget.data5Amount = data5Amount ? this.number2String(data5Amount): "";
                 });
 
                 for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
@@ -527,8 +556,12 @@ export class AddDataComponent implements OnInit {
                 }
             }
         } else {
-            this.toast.error(resultTimeList.message);
+            this.toast.error(result1.message);
         }
 
+    }
+
+    createMonthData() {
+        
     }
 }

@@ -115,8 +115,8 @@ export class Level1Component implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').toPromise().then(data => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucTinhThanh').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -132,6 +132,13 @@ export class Level1Component implements OnInit {
             }
         })
 
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
 
     //

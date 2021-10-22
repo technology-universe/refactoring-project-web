@@ -164,6 +164,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/criteria-config"
           },
           {
+            name: "Cấu hình thuộc tính",
+            routerLink: "/system-management/field-config"
+          },
+          {
             name: "Cấu hình lịch công tác",
             routerLink: "/system-management/schedule"
           },
@@ -201,7 +205,16 @@ export class SidebarComponent implements OnInit {
         icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
-        child: []
+        child: [
+          {
+            name: "Khai thác dữ liệu",
+            routerLink: "/data-management/maps",
+          },
+          {
+            name: "Quản lý dữ liệu mở rộng", 
+            routerLink: "/data-management/extended",
+          }
+        ]
       }, {
         name: "Quản lý quy hoạch",
         routerLink: "/zoning-management",
@@ -250,34 +263,34 @@ export class SidebarComponent implements OnInit {
           name: "Dữ liệu",
           routerLink: "/statistic/data",
         },
-        {
-          name: "Hồ sơ - Giấy phép",
-          routerLink: "/statistic/profile-license",
-        },
+        // {
+        //   name: "Hồ sơ - Giấy phép",
+        //   routerLink: "/statistic/profile-license",
+        // },
         {
           name: "Mẫu báo cáo",
           routerLink: "/statistic/sample",
         }]
-      }, {
-        name: "Báo cáo doanh nghiệp",
-        routerLink: "/business-report",
-        icon: "mdi-office-building",
-        isExpand: false,
-        isAdmin: false,
-        child: [
-          {
-            name: "Mẫu báo cáo",
-            routerLink: "/business-report/sample",
-          },
-          {
-            name: "Cung cấp thông tin",
-            routerLink: "/business-report/provide-infor",
-          },
-          {
-            name: "Tổng hợp số liệu",
-            routerLink: "/business-report/data-synthesis",
-          }
-        ]
+      // }, {
+      //   name: "Báo cáo doanh nghiệp",
+      //   routerLink: "/business-report",
+      //   icon: "mdi-office-building",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: [
+      //     {
+      //       name: "Mẫu báo cáo",
+      //       routerLink: "/business-report/sample",
+      //     },
+      //     {
+      //       name: "Cung cấp thông tin",
+      //       routerLink: "/business-report/provide-infor",
+      //     },
+      //     {
+      //       name: "Tổng hợp số liệu",
+      //       routerLink: "/business-report/data-synthesis",
+      //     }
+      //   ]
       }, {
         name: "Chia sẻ dữ liệu",
         routerLink: "/data-sharing",

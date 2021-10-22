@@ -17,6 +17,7 @@ export class ValueTargetListTargetModel {
     timeName: string
     //startDate: string
     //endDate: string
+    planForecastId: string
 
     valueUnitId: string
     valueUnitName: string

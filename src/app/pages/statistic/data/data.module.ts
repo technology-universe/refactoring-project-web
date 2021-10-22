@@ -12,7 +12,12 @@ import { ListComponent } from './list/list.component';
 
 
 @NgModule({
-  declarations: [MainComponent, ReportDetailComponent, ReportSaveModalComponent, ListComponent],
+  declarations: [
+    MainComponent, 
+    ReportDetailComponent, 
+    ReportSaveModalComponent, 
+    ListComponent,
+],
   imports: [
     CommonModule,
     SharedModule,

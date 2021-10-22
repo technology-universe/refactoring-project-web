@@ -10,154 +10,150 @@ import { OriginModel } from '../../shared/models/origin.model';
 import { OriginService } from '../../shared/services/origin.service';
 
 @Component({
-  selector: 'app-origin-create-modal',
-  templateUrl: './origin-create-modal.component.html',
-  styleUrls: ['./origin-create-modal.component.scss']
+	selector: 'app-origin-create-modal',
+	templateUrl: './origin-create-modal.component.html',
+	styleUrls: ['./origin-create-modal.component.scss']
 })
 export class OriginCreateModalComponent implements OnInit {
 
-  @ViewChild('modalOrigin') private modalContent: TemplateRef<OriginCreateModalComponent>
-  private modalRef: NgbModalRef
-  @Output() passEntry: EventEmitter<any> = new EventEmitter();
+	@ViewChild('modalOrigin') private modalContent: TemplateRef<OriginCreateModalComponent>
+	private modalRef: NgbModalRef
+	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-  originId: string;
+	originId: string;
 
-  isCreatePage: boolean;
-  actionFormGroup: FormGroup;
-  originDetail: OriginModel;
+	isCreatePage: boolean;
+	actionFormGroup: FormGroup;
+	originDetail: OriginModel;
 
-  isShow: boolean;
-  showValue: string;
-  
-  constructor(private modalService: NgbModal
-    , private originService: OriginService
+	isShow: boolean;
 
-    , public toast: ToastrService
-    , public translate: TranslateService) { }
+	constructor(private modalService: NgbModal
+		, private originService: OriginService
 
-  ngOnInit(): void {
-    this.showValue = '1';
-    this.isShow = true;
-    
-    this.resetForm();
-  }
+		, public toast: ToastrService
+		, public translate: TranslateService) { }
 
-  resetForm(){
-    this.actionFormGroup = new FormGroup({
-      id: new FormControl(''),
-      origin: new FormControl('', [Validators.required]),
-      show: new FormControl(''),
-    });
-  }
+	ngOnInit(): void {
+		this.isShow = true;
+		this.resetForm();
+	}
 
-  open() {
-    this.modalRef = this.modalService.open(this.modalContent)
-    this.modalRef.result.then()
-  }
+	resetForm() {
+		this.actionFormGroup = new FormGroup({
+			id: new FormControl(''),
+			origin: new FormControl('', [Validators.required]),
+			show: new FormControl(''),
+		});
+	}
 
-  close() {
-    this.modalRef.close();
-    this.passEntry.emit();
-  }
+	open() {
+		this.modalRef = this.modalService.open(this.modalContent)
+		this.modalRef.result.then()
+	}
+
+	close() {
+		this.modalRef.close();
+		this.passEntry.emit();
+	}
 
 
-  get id() {
-    return this.actionFormGroup.get('id');
-  }
+	get id() {
+		return this.actionFormGroup.get('id');
+	}
 
-  get origin() {
-    return this.actionFormGroup.get('origin');
-  }
-  
-  get actionFormGroupComtrol() {
-    return this.actionFormGroup.controls;
-  }
+	get origin() {
+		return this.actionFormGroup.get('origin');
+	}
 
-  async loadData() {
-    try {
-      const result = <ApiReturnModel>await this.originService.getDetail(this.originId).toPromise();
-      if (result.code == 0) {
-        this.originDetail = result.data;
+	get actionFormGroupComtrol() {
+		return this.actionFormGroup.controls;
+	}
 
-        this.actionFormGroup.setValue({
-          "id": this.originDetail.id,
-          "origin": this.originDetail.origin,
-          "show": this.originDetail.show
-        });
+	async loadData() {
+		try {
+			const result = <ApiReturnModel>await this.originService.getDetail(this.originId).toPromise();
+			if (result.code == 0) {
+				this.originDetail = result.data;
 
-        this.showValue = this.originDetail.show
-        if (this.showValue == '0') {
-            this.isShow = false;
-        }
-        else {
-            this.isShow = true
-        }
-        
-      } else {
-        this.toast.error(result.message);
-      }
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+				this.actionFormGroup.setValue({
+					"id": this.originDetail.id,
+					"origin": this.originDetail.origin,
+					"show": this.originDetail.show
+				});
 
-  toggleShow() {
-    this.isShow = !this.isShow;
-    if (this.isShow == true) {
-        this.showValue = '1';
-    }
-    else {
-        this.showValue = '0';
-    }
-  }
+				if (this.originDetail.show == '0') {
+					this.isShow = false;
+				}
+				else {
+					this.isShow = true
+				}
 
-  submit() {
-    const form = this.actionFormGroup.value;
-    let data = form as OriginModel;
-    data.show = this.showValue;
-    
-    if (data.id.toString() === '') {
-      // Tạo mới
-      try {
-        const reqObjectData = {
-          "origin": data.origin,
-          "show": data.show,
-        }
+			} else {
+				this.toast.error(result.message);
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-        this.originService.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
+	toggleShow() {
+		this.isShow = !this.isShow;
+	}
 
-            this.close();
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    } else {
-      // Cập nhật
-      try {
-        this.originService.update(data).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
+	submit() {
+		const form = this.actionFormGroup.value;
+		let data = form as OriginModel;
+		data.show = this.isShow ? "1" : "0";
 
-            this.close();
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-  }
-  
+		// Kiễm tra năm
+		if (Number(data.origin) <= 1970 || Number(data.origin) >= 3000) {
+			this.toast.error("Năm gốc báo cáo không chính xác");
+			return;
+		}
+
+		if (data.id.toString() === '') {
+			// Tạo mới
+			try {
+				const reqObjectData = {
+					"origin": data.origin,
+					"show": data.show,
+				}
+
+				this.originService.create(reqObjectData).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("create-success"));
+
+						this.close();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			} catch (error) {
+				this.toast.error(error.statusText);
+			}
+		} else {
+			// Cập nhật
+			try {
+				this.originService.update(data).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("update-success"));
+
+						this.close();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			} catch (error) {
+				this.toast.error(error.statusText);
+			}
+		}
+	}
+
 }

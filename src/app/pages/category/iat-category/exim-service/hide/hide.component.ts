@@ -162,4 +162,10 @@ export class HideComponent implements OnInit {
         })
     }
 
+    chooseNode(node) {
+        if (node.parent == null) {}
+        else {
+            this.selectedNodes = this.selectedNodes.filter(s => s.data.id != node.parent.data.id)
+        }
+    }
 }

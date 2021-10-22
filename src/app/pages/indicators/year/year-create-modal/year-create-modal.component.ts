@@ -10,154 +10,150 @@ import { YearModel } from '../../shared/models/year.model';
 import { YearService } from '../../shared/services/year.service';
 
 @Component({
-  selector: 'app-year-create-modal',
-  templateUrl: './year-create-modal.component.html',
-  styleUrls: ['./year-create-modal.component.scss']
+	selector: 'app-year-create-modal',
+	templateUrl: './year-create-modal.component.html',
+	styleUrls: ['./year-create-modal.component.scss']
 })
 export class YearCreateModalComponent implements OnInit {
 
-  @ViewChild('modalYear') private modalContent: TemplateRef<YearCreateModalComponent>
-  private modalRef: NgbModalRef
-  @Output() passEntry: EventEmitter<any> = new EventEmitter();
+	@ViewChild('modalYear') private modalContent: TemplateRef<YearCreateModalComponent>
+	private modalRef: NgbModalRef
+	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-  yearId: string;
+	yearId: string;
 
-  isCreatePage: boolean;
-  actionFormGroup: FormGroup;
-  yearDetail: YearModel;
+	isCreatePage: boolean;
+	actionFormGroup: FormGroup;
+	yearDetail: YearModel;
 
-  isShow: boolean;
-  showValue: string;
-  
-  constructor(private modalService: NgbModal
-    , private yearService: YearService
+	isShow: boolean;
 
-    , public toast: ToastrService
-    , public translate: TranslateService) { }
+	constructor(private modalService: NgbModal
+		, private yearService: YearService
 
-  ngOnInit(): void {
-    this.showValue = '1';
-    this.isShow = true;
-    
-    this.resetForm();
-  }
+		, public toast: ToastrService
+		, public translate: TranslateService) { }
 
-  resetForm(){
-    this.actionFormGroup = new FormGroup({
-      id: new FormControl(''),
-      year: new FormControl('', [Validators.required]),
-      show: new FormControl(''),
-    });
-  }
+	ngOnInit(): void {
+		this.isShow = true;
+		this.resetForm();
+	}
 
-  open() {
-    this.modalRef = this.modalService.open(this.modalContent)
-    this.modalRef.result.then()
-  }
+	resetForm() {
+		this.actionFormGroup = new FormGroup({
+			id: new FormControl(''),
+			year: new FormControl('', [Validators.required]),
+			show: new FormControl(''),
+		});
+	}
 
-  close() {
-    this.modalRef.close();
-    this.passEntry.emit();
-  }
+	open() {
+		this.modalRef = this.modalService.open(this.modalContent)
+		this.modalRef.result.then()
+	}
+
+	close() {
+		this.modalRef.close();
+		this.passEntry.emit();
+	}
 
 
-  get id() {
-    return this.actionFormGroup.get('id');
-  }
+	get id() {
+		return this.actionFormGroup.get('id');
+	}
 
-  get year() {
-    return this.actionFormGroup.get('year');
-  }
-  
-  get actionFormGroupComtrol() {
-    return this.actionFormGroup.controls;
-  }
+	get year() {
+		return this.actionFormGroup.get('year');
+	}
 
-  async loadData() {
-    try {
-      const result = <ApiReturnModel>await this.yearService.getDetail(this.yearId).toPromise();
-      if (result.code == 0) {
-        this.yearDetail = result.data;
+	get actionFormGroupComtrol() {
+		return this.actionFormGroup.controls;
+	}
 
-        this.actionFormGroup.setValue({
-          "id": this.yearDetail.id,
-          "year": this.yearDetail.year,
-          "show": this.yearDetail.show
-        });
+	async loadData() {
+		try {
+			const result = <ApiReturnModel>await this.yearService.getDetail(this.yearId).toPromise();
+			if (result.code == 0) {
+				this.yearDetail = result.data;
 
-        this.showValue = this.yearDetail.show
-        if (this.showValue == '0') {
-            this.isShow = false;
-        }
-        else {
-            this.isShow = true
-        }
-        
-      } else {
-        this.toast.error(result.message);
-      }
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+				this.actionFormGroup.setValue({
+					"id": this.yearDetail.id,
+					"year": this.yearDetail.year,
+					"show": this.yearDetail.show
+				});
 
-  toggleShow() {
-    this.isShow = !this.isShow;
-    if (this.isShow == true) {
-        this.showValue = '1';
-    }
-    else {
-        this.showValue = '0';
-    }
-  }
+				if (this.yearDetail.show == '0') {
+					this.isShow = false;
+				}
+				else {
+					this.isShow = true
+				}
 
-  submit() {
-    const form = this.actionFormGroup.value;
-    let data = form as YearModel;
-    data.show = this.showValue;
-    
-    if (data.id.toString() === '') {
-      // Tạo mới
-      try {
-        const reqObjectData = {
-          "year": data.year,
-          "show": data.show,
-        }
+			} else {
+				this.toast.error(result.message);
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-        this.yearService.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
+	toggleShow() {
+		this.isShow = !this.isShow;
+	}
 
-            this.close();
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    } else {
-      // Cập nhật
-      try {
-        this.yearService.update(data).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
+	submit() {
+		const form = this.actionFormGroup.value;
+		let data = form as YearModel;
+		data.show = this.isShow ? "1" : "0";
 
-            this.close();
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-  }
-  
+		// Kiễm tra năm
+		if (Number(data.year) <= 1970 || Number(data.year) >= 3000) {
+			this.toast.error("Năm báo cáo không chính xác");
+			return;
+		}
+
+		if (data.id.toString() === '') {
+			// Tạo mới
+			try {
+				const reqObjectData = {
+					"year": data.year,
+					"show": data.show,
+				}
+
+				this.yearService.create(reqObjectData).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("create-success"));
+
+						this.close();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			} catch (error) {
+				this.toast.error(error.statusText);
+			}
+		} else {
+			// Cập nhật
+			try {
+				this.yearService.update(data).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("update-success"));
+
+						this.close();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			} catch (error) {
+				this.toast.error(error.statusText);
+			}
+		}
+	}
+
 }

@@ -12,9 +12,9 @@ import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
 import { ReportSaveModalComponent } from '../report-save-modal/report-save-modal.component';
 import { LayerListService } from '@app/core/services/layerlist/layerlist.service';
 import { ToastrService } from 'ngx-toastr';
-import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { ReferenceAst } from '@angular/compiler';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 
 
 const moment = _moment;
@@ -26,7 +26,7 @@ const moment = _moment;
 })
 export class MainComponent implements OnInit {
 
-  formatdate = 'dd/MM/yyyy';
+  formatdate = 'DD/MM/YYYY';
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   actionFormGroup: FormGroup;
   districtName: any;
@@ -97,8 +97,17 @@ export class MainComponent implements OnInit {
 
   }
   ngDoCheck() {
-    if (this.selectionFromDate != null) {
+    // if (this.selectionFromDate != null) {
+    //   this.valid = false;
+    // }
+    // if (this.selectionToDate != null) {
+    //   this.valid = false;
+    // }
+    if (this.selectionFromDate < this.selectionToDate) {
       this.valid = false;
+    }
+    if (this.selectionFromDate > this.selectionToDate) {
+      this.valid = true;
     }
   }
   loadListLayer() {
@@ -167,6 +176,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
 
           this.toast.success(result.message);
+          this.saveReportModal.close();
 
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -180,6 +190,23 @@ export class MainComponent implements OnInit {
   }
 
   statistic() {
+    if (this.statisticByTimeId == 'Date2Date') {
+      if(this.selectionFromDate>this.selectionToDate){
+        this.valid = true;
+        this.toast.error('Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !');
+        return
+      }
+      if (this.selectionFromDate == null) {
+        this.toast.error('Vui lòng chọn ngày !');
+        this.valid = true;
+        return
+      }
+      if (this.selectionToDate == null) {
+        this.valid = true;
+        this.toast.error('Vui lòng chọn ngày !');
+        return
+      }
+    }
     this.check();
     this.checkArea();
     this.checkCriterion();
@@ -196,17 +223,7 @@ export class MainComponent implements OnInit {
       wardCode: this.selectionWards,
       criteriaCode: this.selectionCriterionId
     }
-    if (this.statisticByTimeId == 'Date2Date') {
-      if (this.selectionFromDate == null) {
-        this.toast.error('Vui lòng chọn ngày !');
-        this.valid = true;
-        return
-      }
-      if (this.selectionToDate == null) {
-        this.toast.error('Vui lòng chọn ngày !');
-        return
-      }
-    }
+
     this.callApi(this.data);
 
     // this.test(this.data);
@@ -221,7 +238,7 @@ export class MainComponent implements OnInit {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { EconomicSectorService } from '../../../shared/services/economic-sector.service';
 import { EconomicSectorModel } from '../../../shared/models/economic-sector.model';
@@ -19,7 +19,6 @@ import { AuthService } from '@app/core/services/auth/auth.service';
     styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
-
     economicId: string;
     activeUrl: string = "";
     isCreatePage: boolean;
@@ -300,22 +299,5 @@ export class CreateComponent implements OnInit {
         this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
-    }
-
-    getChildren() {
-        try {
-            this.service.getListShow(this.service.userId, 'code', 'asc', '').subscribe(async rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-
-                } else {
-                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
-        } catch (error) {
-            this.toast.error(error.statusText);
-        }
     }
 }

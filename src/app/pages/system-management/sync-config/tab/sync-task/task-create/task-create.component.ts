@@ -170,6 +170,7 @@ export class TaskCreateComponent implements OnInit {
                 syncStatusId: form.syncStatus,
                 repeatType: this.data.period,
                 execTime: this.data.time,
+                statusUpdAt: formatDate(new Date(), 'yyyy-MM-dd hh:mm:ss a', 'en-US')
                 // createdAt: this.taskDetail.createdAt,
             } as SyncTaskModel
 

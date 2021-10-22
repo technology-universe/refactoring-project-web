@@ -34,7 +34,7 @@
         <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
             <tr>
                 <td style="width: 5%">
-                    <p-treeTableCheckbox [value]="rowNode"></p-treeTableCheckbox>
+                    <p-treeTableCheckbox [value]="rowNode" (click)="chooseNode(rowNode)"></p-treeTableCheckbox>
                 </td>
                 <td style="width: 25%">
                     <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>

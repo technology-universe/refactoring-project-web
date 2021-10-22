@@ -75,7 +75,6 @@ export class EthnicComponent implements OnInit {
 
     loadData(sortOrder: string, sortBy: string, searchKey: string) {
         try {
-            this.changeUrl();
             this.getEthnic(sortBy, sortOrder, searchKey);
         } catch (error) {
             this.toast.error(error.statusText);
@@ -89,31 +88,12 @@ export class EthnicComponent implements OnInit {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    changeUrl() {
-        let currentUrl = window.location.pathname;
-        let data = [{
-            key: "page",
-            value: this.page
-        }, {
-            key: "sort",
-            value: this.sortOrder
-        }, {
-            key: "sortBy",
-            value: this.sortBy
-        }, {
-            key: "searchKey",
-            value: this.searchKey
-        }] as ChangeURLModel[];
-        this.basicService.replaceUrlParams(currentUrl, data);
-    }
-
     changePage($event) {
         this.page = $event as number;
-        this.changeUrl()
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucDanToc').toPromise().then(data => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucDanToc').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -128,6 +108,14 @@ export class EthnicComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
     // 
     async submit() {
@@ -271,8 +259,8 @@ export class EthnicComponent implements OnInit {
         this.updateCount = 0
     }
 
-    async syncConfig() {
+    syncConfig() {
         this.isLoading = true
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 }

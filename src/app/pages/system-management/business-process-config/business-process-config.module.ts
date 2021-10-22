@@ -12,9 +12,12 @@ import { CreateRecipientComponent } from './create-recipient/create-recipient.co
 import { SelectionHeaderComponent } from './selection-header/selection-header.component';
 import { SelectionModalComponent } from './selection-header/selection-modal/selection-modal.component';
 import { SelectboxApsComponent } from './selection-header/selection-modal/selectbox-aps/selectbox-aps.component';
+import { ConfigProcStepComponent } from './config-proc-step/config-proc-step.component';
+import { CreateProcessModalComponent } from './selection-header/create-process-modal/create-process-modal.component';
+import { CreateProcStepComponent } from './config-proc-step/create-proc-step/create-proc-step.component';
 
 @NgModule({
-  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent, CreateRecipientComponent, SelectionHeaderComponent, SelectionModalComponent, SelectboxApsComponent],
+  declarations: [BusinessProcessConfigComponent, StepComponent, RecipientComponent, CreateStepComponent, CreateRecipientComponent, SelectionHeaderComponent, SelectionModalComponent, SelectboxApsComponent, ConfigProcStepComponent, CreateProcessModalComponent, CreateProcStepComponent],
   imports: [
     CommonModule,
     BusinessProcessConfigRoutingModule,
