@@ -19,6 +19,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserPermisisonModel} from '@shared/models/user-permission.model';
 import Graphic from '@arcgis/core/Graphic';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -26,7 +27,7 @@ import Graphic from '@arcgis/core/Graphic';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements AfterViewInit {
-
+  arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup;
@@ -238,7 +239,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnMapServerId(layerUrl: string): number{
-    let idStr = layerUrl.replace("https://vnptbinhduong.vn:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
+    let idStr = layerUrl.replace(`${this.arcgisServerUrl}/DataManagement/AllDataLayers_v1/FeatureServer/`,"");
     return parseInt(idStr)
   }
 
