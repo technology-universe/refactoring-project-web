@@ -70,12 +70,10 @@ label {
     border: 1px solid red;
 }
 .bodycard{
+    height: calc(100vh - 12rem);
     padding: 1rem;
 }
 .labeld2d{
     margin: 0;
     margin-right: 10px;
-}
-.e{
-    z-index: 9999999;
 }
