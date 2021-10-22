@@ -9,6 +9,10 @@ import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 
+import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
+import { PlanningSelectModalComponent } from '../planning-select-modal/planning-select-modal.component';
+import { PlanningForecastComponent } from '../planning-forecast/planning-forecast.component';
+
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
 import { ReportModel } from '../../shared/models/report.model';
@@ -17,8 +21,6 @@ import { TargetModel } from '../../shared/models/target.model';
 import { TargetModelListTarget } from '../../shared/models/target-listtarget.model';
 import { TargetService } from '../../shared/services/target.service';
 import { TimeService } from '../../shared/services/time.service';
-import { TargetCreateModalComponent } from '../target-create-modal/target-create-modal.component';
-import { PlanningSelectModalComponent } from '../planning-select-modal/planning-select-modal.component';
 import { YearModel } from '../../shared/models/year.model';
 import { YearService } from '../../shared/services/year.service';
 import { OriginModel } from '../../shared/models/origin.model';
@@ -50,6 +52,7 @@ export class CreateComponent implements OnInit {
 
     @ViewChild('targetCreateModal') private targetCreateModal: TargetCreateModalComponent
     @ViewChild('PlanningSelectModal') private planningSelectModal: PlanningSelectModalComponent
+    @ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastComponent
 
     @ViewChild('confirmTargetDeleteModal') deleteModal;
     @ViewChild('confirmTargetDeleteAllModal') deleteAllModal;
@@ -113,6 +116,10 @@ export class CreateComponent implements OnInit {
 
         this.planningSelectModal.passEntry.subscribe(() => {
             this.closePlanModal();
+        })
+
+        this.planningForecastModal.passEntry.subscribe(() => {
+            this.closeForecastModal();
         })
 
         this.scrollHeight = (window.innerHeight - 515).toString() + "px";
@@ -533,7 +540,7 @@ export class CreateComponent implements OnInit {
                         target.sourceId = target.id;
                         target.id = undefined;
                         target.planId = this.planId;
-                        
+
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
                         map[oldId] = result2.data.id;
                     }
@@ -576,14 +583,12 @@ export class CreateComponent implements OnInit {
         try {
             let hasError: boolean = false;
             for (let i = 0; i < this.targets.length; ++i) {
-                if (this.targets[i].type == "2") {
-                    const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();
-                    if (result.code == 0) {
+                const result = <ApiReturnModel>await this.targetService.delete(this.targets[i].id).toPromise();
+                if (result.code == 0) {
 
-                    } else {
-                        hasError = true;
-                        this.toast.error(result.message);
-                    }
+                } else {
+                    hasError = true;
+                    this.toast.error(result.message);
                 }
             }
 
@@ -597,4 +602,16 @@ export class CreateComponent implements OnInit {
         this.deleteAllModal.close();
         this.loadNodes();
     }
+
+    openForecastModal() {
+        this.planningForecastModal.planId = this.planId;
+
+        this.planningForecastModal.loadData();
+        this.planningForecastModal.open();
+    }
+
+    closeForecastModal() {
+
+    }
+
 }

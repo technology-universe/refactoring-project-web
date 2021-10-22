@@ -16,9 +16,7 @@
                     <div class="col-lg-8 col-md-7">
                         <input type="text" class="form-control form-control-lg" id="year" formControlName="year">
                         <div *ngIf="actionFormGroupComtrol.year.invalid && (actionFormGroupComtrol.year.dirty || actionFormGroupComtrol.year.touched)" class="error-status">
-                            <div *ngIf="actionFormGroupComtrol.year.errors.required">
-                                Năm là bắt buộc
-                            </div>
+                            <div *ngIf="actionFormGroupComtrol.year.errors.required">Năm là bắt buộc</div>
                         </div>
                     </div>
                 </div>

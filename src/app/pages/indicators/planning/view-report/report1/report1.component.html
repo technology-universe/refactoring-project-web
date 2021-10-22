@@ -21,6 +21,8 @@
                             <span>{{'indicator-valuetarget' | translate}}</span>
 
                             <div class="group-right-items row">
+                                <button class="btn btn-primary" (click)="openForecastModal()"><i class="mdi mdi-chart-line"></i> Dự báo năm</button>
+
                                 <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
@@ -62,3 +64,5 @@
         </div>
     </div>
 </div>
+
+<app-planning-forecast #PlanningForecastModal></app-planning-forecast>
