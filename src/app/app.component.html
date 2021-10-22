@@ -5,7 +5,7 @@
             <i *ngIf="iconOnlyToggled" class="mdi mdi-menu-right-outline" title="{{'global_expand' | translate}}"></i>
             <i *ngIf="!iconOnlyToggled" class="mdi mdi-menu-left-outline"></i>
         </button>
-        <button *ngIf="showSidebar && isLoginUser" class="btn btn-secondary position-absolute menu-toggle-button" (click)="toggleOffcanvas()">
+        <button *ngIf="showSidebar && isLoginUser" class="btn btn-secondary position-fixed menu-toggle-button" (click)="toggleOffcanvas()">
             <i class="mdi mdi-menu"></i>
         </button>
         <app-sidebar *ngIf="showSidebar && isLoginUser"></app-sidebar>

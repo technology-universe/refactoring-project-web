@@ -7,7 +7,7 @@
   font-family: $type1-regular;
   padding: 0;
   width: $sidebar-width-lg;
-  z-index: 11;
+  z-index: 999;
   transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
   -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
   -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
@@ -610,9 +610,9 @@
 }
 
 .introduced-title {
-  padding-top: 0;
-  padding-bottom: 0;
+  padding: 0;
   margin-bottom: 0;
+  width: 105%;
   p {
     font-size: .7rem !important;
     margin-bottom: 0;
