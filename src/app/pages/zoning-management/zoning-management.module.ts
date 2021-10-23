@@ -104,6 +104,12 @@ import { LogisticsServiceDetailComponent } from './logistics-service/logistics-s
 import { LogisticsServiceDetailCreateComponent } from './logistics-service/logistics-service-detail/logistics-service-detail-create/logistics-service-detail-create.component';
 import { LogisticsServiceDetailDetailComponent } from './logistics-service/logistics-service-detail/logistics-service-detail-detail/logistics-service-detail-detail.component';
 import { DetailLogisticsServiceComponent } from './logistics-service/detail-logistics-service/detail-logistics-service.component';
+import { MiningMineralComponent } from './mining-mineral/mining-mineral.component';
+import { MiningMineralCreateComponent } from './mining-mineral/mining-mineral-create/mining-mineral-create.component';
+import { MiningMineralDetailComponent } from './mining-mineral/mining-mineral-detail/mining-mineral-detail.component';
+import { MiningMineralDetailCreateComponent } from './mining-mineral/mining-mineral-detail/mining-mineral-detail-create/mining-mineral-detail-create.component';
+import { MiningMineralDetailDetailComponent } from './mining-mineral/mining-mineral-detail/mining-mineral-detail-detail/mining-mineral-detail-detail.component';
+import { DetailMiningMineralComponent } from './mining-mineral/detail-mining-mineral/detail-mining-mineral.component';
 
 @NgModule({
   declarations: [
@@ -201,7 +207,13 @@ import { DetailLogisticsServiceComponent } from './logistics-service/detail-logi
     LogisticsServiceDetailComponent,
     LogisticsServiceDetailCreateComponent,
     LogisticsServiceDetailDetailComponent,
-    DetailLogisticsServiceComponent
+    DetailLogisticsServiceComponent,
+    MiningMineralComponent,
+    MiningMineralCreateComponent,
+    MiningMineralDetailComponent,
+    MiningMineralDetailCreateComponent,
+    MiningMineralDetailDetailComponent,
+    DetailMiningMineralComponent
   ],
   imports: [
     CommonModule,
