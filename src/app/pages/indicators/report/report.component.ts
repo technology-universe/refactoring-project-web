@@ -6,8 +6,8 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
-import { TimeService } from '../shared/services/time.service';
-import { TimeModel } from '../shared/models/time.model';
+import { YearModel } from '../shared/models/year.model';
+import { YearService } from '../shared/services/year.service';
 
 @Component({
   selector: 'app-report',
@@ -25,10 +25,10 @@ export class ReportComponent implements OnInit {
   sortOrder: string = '';
   year: string;
 
-  years: string[] = [];
+  years: YearModel[] = [];
   
   constructor(private service: PlanService
-    , private timeService: TimeService
+    , private yearService: YearService
     
     , private router: Router
     , public toast: ToastrService
@@ -36,13 +36,39 @@ export class ReportComponent implements OnInit {
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.year = (new Date()).getFullYear().toString();
-    this.years = this.timeService.getYear();
+    this.loadYear();
 
     this.sortBy = "name";
     this.sortOrder = "asc";
+    
+    //this.loadData();
+  }
 
-    this.loadData();
+  loadYear() {
+    try {
+      this.yearService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.years = result.data;
+
+          let currentYearString: String = (new Date()).getFullYear().toString();
+          let currentYearModel = this.years.find(x => x.year == currentYearString);
+          if(currentYearModel) {
+            this.year = currentYearModel.year;
+          } else {
+            this.year = "0"
+          }
+          this.loadData();
+
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   loadData() {

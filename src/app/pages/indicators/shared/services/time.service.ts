@@ -16,28 +16,6 @@ export class TimeService {
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
     }
-
-    getYear(){
-        let formYear = 2020;
-        let toYear = (new Date()).getFullYear() + 1;
-
-        let years: string[] = [];
-        for(let i = toYear ; i >= formYear ; --i){
-            years.push(i.toString());
-        }
-        return years;
-    }
-
-    getOrigin(){
-        let formYear = 2010;
-        let toYear = (new Date()).getFullYear() + 1;
-
-        let origins: string[] = [];
-        for(let i = toYear ; i >= formYear ; --i){
-            origins.push(i.toString());
-        }
-        return origins;
-    }
     
     getList() {
         const headers = new HttpHeaders({

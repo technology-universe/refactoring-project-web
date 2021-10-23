@@ -22,7 +22,7 @@
         <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
         <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData()">
             <option value="0">(Tất cả)</option>
-            <option *ngFor="let itemYear of years">{{itemYear}}</option>
+            <option *ngFor="let year of years">{{year.year}}</option>
         </select>
     </div>
     <div class="col">
