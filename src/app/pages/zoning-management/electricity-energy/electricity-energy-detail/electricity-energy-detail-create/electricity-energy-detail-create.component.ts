@@ -18,9 +18,9 @@ import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/di
   styleUrls: ['./electricity-energy-detail-create.component.scss']
 })
 export class ElectricityEnergyDetailCreateComponent implements OnInit {
-  /*************************************************
-       **Component chỉnh sửa phân bổ quy hoạch chợ**
-       *********************************************/
+  /********************************************
+  **Component chỉnh sửa phân bổ quy hoạch******
+  *********************************************/
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   @ViewChild(ConfirmModalComponent) deleteModal;
   @Input() marketId: string;

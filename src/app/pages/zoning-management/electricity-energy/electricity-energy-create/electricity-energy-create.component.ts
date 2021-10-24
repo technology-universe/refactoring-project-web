@@ -23,9 +23,9 @@ import { AuthService } from '@core/services/auth/auth.service';
   styleUrls: ['./electricity-energy-create.component.scss']
 })
 export class ElectricityEnergyCreateComponent implements OnInit {
-  /********************************
-      **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-      ********************************/
+  /**************************************************************
+  **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch**
+  ***************************************************************/
   @ViewChild(ElectricityEnergyDetailComponent) _marketDetailComponent;
   @ViewChild(FileUploadComponent) uploadFileModal;
   @ViewChild(TargetPlanningComponent) _targetPlanningComponent;

@@ -110,6 +110,24 @@ import { MiningMineralDetailComponent } from './mining-mineral/mining-mineral-de
 import { MiningMineralDetailCreateComponent } from './mining-mineral/mining-mineral-detail/mining-mineral-detail-create/mining-mineral-detail-create.component';
 import { MiningMineralDetailDetailComponent } from './mining-mineral/mining-mineral-detail/mining-mineral-detail-detail/mining-mineral-detail-detail.component';
 import { DetailMiningMineralComponent } from './mining-mineral/detail-mining-mineral/detail-mining-mineral.component';
+import { FoodComponent } from './food/food.component';
+import { FoodCreateComponent } from './food/food-create/food-create.component';
+import { FoodDetailComponent } from './food/food-detail/food-detail.component';
+import { FoodDetailCreateComponent } from './food/food-detail/food-detail-create/food-detail-create.component';
+import { FoodDetailDetailComponent } from './food/food-detail/food-detail-detail/food-detail-detail.component';
+import { DetailFoodComponent } from './food/detail-food/detail-food.component';
+import { ChemistryExplosiveComponent } from './chemistry-explosive/chemistry-explosive.component';
+import { ChemistryExplosiveCreateComponent } from './chemistry-explosive/chemistry-explosive-create/chemistry-explosive-create.component';
+import { ChemistryExplosiveDetailComponent } from './chemistry-explosive/chemistry-explosive-detail/chemistry-explosive-detail.component';
+import { ChemistryExplosiveDetailCreateComponent } from './chemistry-explosive/chemistry-explosive-detail/chemistry-explosive-detail-create/chemistry-explosive-detail-create.component';
+import { ChemistryExplosiveDetailDetailComponent } from './chemistry-explosive/chemistry-explosive-detail/chemistry-explosive-detail-detail/chemistry-explosive-detail-detail.component';
+import { DetailChemistryExplosiveComponent } from './chemistry-explosive/detail-chemistry-explosive/detail-chemistry-explosive.component';
+import { MechMetalComponent } from './mech-metal/mech-metal.component';
+import { MechMetalCreateComponent } from './mech-metal/mech-metal-create/mech-metal-create.component';
+import { MechMetalDetailComponent } from './mech-metal/mech-metal-detail/mech-metal-detail.component';
+import { MechMetalDetailCreateComponent } from './mech-metal/mech-metal-detail/mech-metal-detail-create/mech-metal-detail-create.component';
+import { MechMetalDetailDetailComponent } from './mech-metal/mech-metal-detail/mech-metal-detail-detail/mech-metal-detail-detail.component';
+import { DetailMechMetalComponent } from './mech-metal/detail-mech-metal/detail-mech-metal.component';
 
 @NgModule({
   declarations: [
@@ -213,7 +231,25 @@ import { DetailMiningMineralComponent } from './mining-mineral/detail-mining-min
     MiningMineralDetailComponent,
     MiningMineralDetailCreateComponent,
     MiningMineralDetailDetailComponent,
-    DetailMiningMineralComponent
+    DetailMiningMineralComponent,
+    FoodComponent,
+    FoodCreateComponent,
+    FoodDetailComponent,
+    FoodDetailCreateComponent,
+    FoodDetailDetailComponent,
+    DetailFoodComponent,
+    ChemistryExplosiveComponent,
+    ChemistryExplosiveCreateComponent,
+    ChemistryExplosiveDetailComponent,
+    ChemistryExplosiveDetailCreateComponent,
+    ChemistryExplosiveDetailDetailComponent,
+    DetailChemistryExplosiveComponent,
+    MechMetalComponent,
+    MechMetalCreateComponent,
+    MechMetalDetailComponent,
+    MechMetalDetailCreateComponent,
+    MechMetalDetailDetailComponent,
+    DetailMechMetalComponent
   ],
   imports: [
     CommonModule,
