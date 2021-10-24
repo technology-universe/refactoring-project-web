@@ -1,8 +1,8 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
     <logistics-service-create [marketId]="marketId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></logistics-service-create>
-    <logistics-service (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()">
-    </logistics-service>
+    <detail-logistics-service (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()">
+    </detail-logistics-service>
 
     <div class="card-header">
         <div class="row">
@@ -10,7 +10,7 @@
                 <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
-            <h4 class="title font-weight-bold pt-2 pl-2">{{'zoning-management-electricity-energy' | translate}}</h4>
+            <h4 class="title font-weight-bold pt-2 pl-2">{{'zoning-management-logistics-service' | translate}}</h4>
         </div>
     </div>
 

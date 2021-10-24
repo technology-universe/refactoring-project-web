@@ -188,8 +188,14 @@ export class PetrolDetailCreateComponent implements OnInit {
         }
 
         let shape: any;
-        if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
-            shape = this.mapService.districtWard.shape;
+        // if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
+        //     shape = this.mapService.districtWard.shape;
+        // } else shape = null;
+        if (this.petrolDetailService.districtWardCoord && this.petrolDetailService.districtWardCoord !== null) {
+            shape = {
+                coordinates: [this.petrolDetailService.districtWardCoord[0], this.petrolDetailService.districtWardCoord[1]],
+                type: "Point"
+            }
         } else shape = null;
 
         let kindValue = {

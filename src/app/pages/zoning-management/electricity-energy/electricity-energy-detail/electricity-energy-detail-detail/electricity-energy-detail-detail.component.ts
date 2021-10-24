@@ -6,6 +6,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ElectricityEnergyDetailCreateComponent } from '../electricity-energy-detail-create/electricity-energy-detail-create.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'electricity-energy-detail-detail',
@@ -32,7 +33,8 @@ export class ElectricityEnergyDetailDetailComponent implements OnInit {
 
   listCareer: string
   constructor(public service: ElecEnergyDetailService, public toast: ToastrService,
-    public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+    public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private authService: AuthService) {
   }
   ngOnInit(): void {
   }
@@ -58,7 +60,7 @@ export class ElectricityEnergyDetailDetailComponent implements OnInit {
         if (result.code == 0) {
           this.marketDetail = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -76,7 +78,7 @@ export class ElectricityEnergyDetailDetailComponent implements OnInit {
   }
 
   closeMarketDetailCreate() {
-    this.getDetail(this._marketDetailCreateComponent.marketId)
+    this.getDetail(this._marketDetailCreateComponent.marketId);
     // this.typeMarket = this.marketDetail.typeDetail.code
   }
 
@@ -95,9 +97,9 @@ export class ElectricityEnergyDetailDetailComponent implements OnInit {
         if (result.code == 0) {
           this.toast.success(this.translate.instant('zoning-management-electricity-energy-det-delete-success'));
 
-          this.back()
+          this.back();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -114,7 +116,7 @@ export class ElectricityEnergyDetailDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._marketDetailCreateComponent.marketId = this.marketDetail.id
+    this._marketDetailCreateComponent.marketId = this.marketDetail.id;
     this._marketDetailCreateComponent.unHide();
   }
 }

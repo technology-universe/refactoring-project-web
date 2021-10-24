@@ -15,6 +15,7 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'electricity-energy-create',
@@ -22,9 +23,9 @@ import { TargetPlanningService } from '../../shared/services/target-planning.ser
   styleUrls: ['./electricity-energy-create.component.scss']
 })
 export class ElectricityEnergyCreateComponent implements OnInit {
-  /********************************
-      **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-      ********************************/
+  /**************************************************************
+  **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch**
+  ***************************************************************/
   @ViewChild(ElectricityEnergyDetailComponent) _marketDetailComponent;
   @ViewChild(FileUploadComponent) uploadFileModal;
   @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
@@ -55,10 +56,10 @@ export class ElectricityEnergyCreateComponent implements OnInit {
   numberOfTarget: string;
   diary: string;
 
-  constructor(public service: ElecEnergyService, public targetPlanningService: TargetPlanningService, 
-    public diaryPlanningService: DiaryPlanningService, public toast: ToastrService, 
-    public activatedRoute: ActivatedRoute, public translate: TranslateService, 
-    private stageService: StageService) {
+  constructor(public service: ElecEnergyService, public targetPlanningService: TargetPlanningService,
+    public diaryPlanningService: DiaryPlanningService, public toast: ToastrService,
+    public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private stageService: StageService, private authService: AuthService) {
   }
 
   ngOnInit(): void {
@@ -125,7 +126,7 @@ export class ElectricityEnergyCreateComponent implements OnInit {
           this.loadTarget();
           this.loadDiary();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -147,7 +148,7 @@ export class ElectricityEnergyCreateComponent implements OnInit {
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   submit() {
@@ -169,9 +170,9 @@ export class ElectricityEnergyCreateComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
-            this.close()
+            this.close();
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -187,9 +188,9 @@ export class ElectricityEnergyCreateComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));
 
-            this.close()
+            this.close();
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -221,8 +222,8 @@ export class ElectricityEnergyCreateComponent implements OnInit {
   close() {
     this.isHidden = true;
     // reset value
-    this.marketDetail = null
-    this.liststageCodes = []
+    this.marketDetail = null;
+    this.liststageCodes = [];
     this.isDisabledButton = false;
     //
     this.onClose.emit();
@@ -273,10 +274,10 @@ export class ElectricityEnergyCreateComponent implements OnInit {
       this.stageService.getList('name', 'asc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.liststageCodes = result.data
+          this.liststageCodes = result.data;
         }
         else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -299,11 +300,11 @@ export class ElectricityEnergyCreateComponent implements OnInit {
 
   downloadFile() {
     if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
-      this.toast.error(this.translate.instant('file-download-invalid'))
+      this.toast.error(this.translate.instant('file-download-invalid'));
     }
     else {
       // window.location.href = this.actionFormGroup.controls.attachedFile.value
-      window.open(this.actionFormGroup.controls.attachedFile.value)
+      window.open(this.actionFormGroup.controls.attachedFile.value);
     }
   }
 
