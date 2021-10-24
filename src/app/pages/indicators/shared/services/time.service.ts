@@ -45,8 +45,24 @@ export class TimeService {
 
     }
 
-    update(data: TimeModel) {
+    createData(year: number) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
 
+          const url = this.apiUrl.concat(Constant.INDICATOR_TIME_CREATEDATA).replace('{year}', year.toString());
+          return this.http.post(url, null, {headers: headers});  
+    }
+
+    update(data: TimeModel) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.INDICATOR_TIME_UPDATE).replace('{id}', data.id);
+          return this.http.put(url, data, {headers: headers});
     }
 
     delete(id: string) {

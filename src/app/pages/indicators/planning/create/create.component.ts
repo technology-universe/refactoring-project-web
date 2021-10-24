@@ -218,7 +218,7 @@ export class CreateComponent implements OnInit {
         try {
             const result = <ApiReturnModel>await this.yearService.getList().toPromise();
             if (result.code == 0) {
-                this.years = result.data;
+                this.years = result.data.filter(x => x.show == "1");
             } else {
                 this.toast.error(result.message);
             }
@@ -231,7 +231,7 @@ export class CreateComponent implements OnInit {
         try {
             const result = <ApiReturnModel>await this.originService.getList().toPromise();
             if (result.code == 0) {
-                this.origins = result.data;
+                this.origins = result.data.filter(x => x.show == "1");
             } else {
                 this.toast.error(result.message);
             }

@@ -1,7 +1,8 @@
-<ng-template #modalOrigin>
+<ng-template #modalOrigin style="position: relative;">
     <div class="modal-header m-auto">
         <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     </div>
+    <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
     <div class="modal-body text-center">
         <b class="mb-2" *ngIf="isCreatePage">Tạo năm báo cáo</b>
         <b class="mb-2" *ngIf="!isCreatePage">Chỉnh sửa năm báo cáo</b>
@@ -12,7 +13,7 @@
                 <input type="hidden" formControlName="id">
 
                 <div class="row">
-                    <label for="origin" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Năm gốc báo cáo</label>
+                    <label for="origin" class="col-form-p col-lg-3 col-md-4 font-weight-bold mt-2 pt-2">Năm gốc báo cáo</label>
                     <div class="col-lg-8 col-md-7">
                         <input type="text" class="form-control form-control-lg" id="origin" formControlName="origin">
                         <div *ngIf="actionFormGroupComtrol.origin.invalid && (actionFormGroupComtrol.origin.dirty || actionFormGroupComtrol.origin.touched)" class="error-status">
@@ -22,9 +23,9 @@
                 </div>
 
                 <div class="row mb-3">
-                    <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
+                    <label class="col-form-p col-lg-3 col-md-4 font-weight-bold mt-2 pt-2">{{'hide-show' | translate}}:</label>
                     <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left;">
-                        <div class="btn" (click)="toggleShow()">
+                        <div class="btn" (click)="toggleShow()" style="padding-left: 0px;">
                             <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
                             <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
                         </div>
