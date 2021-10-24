@@ -1221,10 +1221,5 @@ export class MapService {
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
       return this.http.post(url, data, {headers: headers, responseType: 'blob'});
     }
-
-    public reloadData() {
-      const url = "https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/MapServer/export?bbox=11863485.344941916%2C1219483.256998781%2C11895206.71168022%2C1232878.8462057402&bboxSR=102100&imageSR=102100&size=1660%2C701&dpi=96&format=png32&transparent=true&layers=show%3A5&f=image&_ts=1631784159370";
-      return this.http.get(url);
-    }
   //#endregion
 }

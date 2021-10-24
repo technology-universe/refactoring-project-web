@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ObjClassEvent } from '../shared/models/criteria-config.model';
 import { LayerListModel } from '@shared/models/layerlist.model';
+import { ObjFieldConfigComponent } from './obj-field-config/obj-field-config.component';
 
 @Component({
   selector: 'app-field-config',
@@ -10,7 +11,7 @@ import { LayerListModel } from '@shared/models/layerlist.model';
 export class FieldConfigComponent implements OnInit {
   selectedObjClass: LayerListModel;
 
-  // @ViewChild(CriteriaSelectionComponent) criteriaSelectionComponent;
+  @ViewChild(ObjFieldConfigComponent) _objFieldConfigComponent: ObjFieldConfigComponent;
   // @ViewChild(ObjTypesListComponent) objTypesListComponent;
 
   constructor() {}
@@ -20,12 +21,11 @@ export class FieldConfigComponent implements OnInit {
 
   onSelectedObjClass(data: ObjClassEvent) {
     this.selectedObjClass = data.objClass as LayerListModel;
-    this.publishEventToCriteria(this.selectedObjClass);
+    this.publishEventToObjFieldConfig(this.selectedObjClass);
   }
 
-  publishEventToCriteria(data: LayerListModel){
-    // this.criteriaSelectionComponent.subscribeFromMain(data);
-    // this.objTypesListComponent.subscribeOnChangeObjClass(data);
+  publishEventToObjFieldConfig(data: LayerListModel){
+    this._objFieldConfigComponent.onSubscribeSelectedLayer(data);
   }
 
 }

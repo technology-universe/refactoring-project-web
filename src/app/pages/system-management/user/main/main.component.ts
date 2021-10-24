@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { UserService } from '../../shared/services/user.service';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { UpdateRoleModalComponent } from '../update-role-modal/update-role-modal.component';
@@ -17,6 +18,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  scrollbarConfig: PerfectScrollbarConfigInterface =  { suppressScrollX: false };
   defaultRoles: string[] = Constant.DEFAULT_ROLES;
   listUsers: UsersModel[] = [];
   allUsers: UsersModel[] = [];
