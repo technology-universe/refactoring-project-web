@@ -90,7 +90,7 @@ export class MapComponent implements AfterViewInit {
 
   loadMapData(){
     if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
-    if (this._layerData.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+    if (this._layerData.layerUrl) {
       this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
       this._map.add(this.selectedFeatureLayer);
       //zoom to layer

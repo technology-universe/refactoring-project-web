@@ -192,13 +192,13 @@ export class SidebarComponent implements OnInit {
             routerLink: "/category/industry-and-trade/1",
           }
         ]
-      }, {
-        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
-        icon: "mdi-checkbox-multiple-marked-outline",
-        isExpand: false,
-        isAdmin: false,
-        child: []
+      // }, {
+      //   name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+      //   routerLink: "/major-handling",
+      //   icon: "mdi-checkbox-multiple-marked-outline",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: []
       }, {
         name: "Quản lý dữ liệu",
         routerLink: "/data-management",

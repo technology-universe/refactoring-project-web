@@ -323,7 +323,7 @@
     "data_sharing-disabled_sharing_all_fields_success": "Bỏ chia sẻ tất cả thuộc tính thành công",
     "data_sharing-sharing_all_fields_success": "Chia sẻ tất cả thuộc tính thành công",
     "data_sharing-update_fields": "Cập nhật thuộc tính",
-    "data_sharing-update_fields_success": "Cập nhật tên thuộc tính thành công",
+    "data_sharing-update_fields_success": "Cập nhật thuộc tính thành công",
     "data_sharing-seq_numnber": "Thứ tự hiển thị",
     "data_sharing-required": "Ràng buộc dữ liệu",
     "data_sharing-select_required": "--- Chọn ràng buộc dữ liệu ---",
@@ -464,6 +464,7 @@
     "field_config-field_title": "Danh sách thuộc tính",
     "field_config-field_name": "Tên thuộc tính",
     "field_config-field_name_en": "Tên tiếng anh",
+    "field_config-field_code": "Mã thuộc tính",
     "field_config-field_order": "Thứ tự hiển thị",
     "field_config-field_type": "Loại dữ liệu",
     "field_config-field_required": "Ràng buộc dữ liệu",
@@ -795,37 +796,10 @@
     "statistic-data-exportTurnover" :"Kim ngạch XK",
     "statistic-data-supportContent" :"Nội dung hỗ trợ",
     "statistic-data-fundingSupport" :"Kinh phí hỗ trợ",
+    "statistic-data-licenseStatus" :"Tình trạng cấp Giấy phép",
+    "statistic-data-operationType" :"Loại hình hoạt động",
 
-    
-    
-      
 
-       
-    
-    
-    
-    
-    
-    
-    
-      
-
-           
-    
-    
-
-     
-       
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
     
     
     "statistic-list_saving_data":"Danh sách báo cáo",
@@ -855,14 +829,14 @@
     "statistic-data-address":"Địa chỉ",
     "statistic-data-phoneNumber":"Điện thoại liên hệ",
     "statistic-data-yearsActive":"Năm hoạt động",
-    "statistic-data-type":"Loại chợ",
+    "statistic-data-type":"Loại",
     "statistic-data-landArea":"Diện tích thửa đất (m2)",
     "statistic-data-marketArea":"Diện tích đất làm chợ (m2)",
     "statistic-data-inforCLUR":"Thông tin Giấy chứng nhận quyền sử dụng đất",
     "statistic-data-usingLandPurpose":"Mục đích sử sụng đất",
     "statistic-data-staNumber":"Nhà lồng (số quầy/sạp)",
     "statistic-data-kiot":"Ki-ốt",
-    "statistic-data-kind":"Hạng chợ",
+    "statistic-data-kind":"Hạng",
     "statistic-data-management":"Đơn vị quản lý",
     "statistic-data-managementRoles":"Hình thức quản lý",
     "statistic-data-nameofInvestor":"Tên chủ đầu tư",
@@ -877,7 +851,6 @@
     "statistic-data-note":"Ghi chú",
     "statistic-data-createdAt":"Thời điểm tạo",
     "statistic-data-updatedAt":"Thời điểm cập nhật",
-
     "statistic-data-statusUpdAt":"Thời điểm trạng thái",
     "statistic-data-economicSectors":"Đăng ký kinh doanh",
     "statistic-data-legalRep":"Người đại diện pháp luật",
@@ -886,15 +859,15 @@
     "statistic-data-certAuthority":"Cơ quan ban hành",
     "statistic-data-certIssuedDate":"Ngày ban hành",
     "statistic-data-certExpDate":"Thời hạn hiệu lực của Giấy chứng nhận",
-    "statistic-data-area":"Diện tích cửa hàng",
-    "statistic-data-constructPolicyDoc":"Tài liệu về chủ trương xây dựng của hàng",
+    "statistic-data-area":"Diện tích",
+    "statistic-data-constructPolicyDoc":"Tài liệu về chủ trương xây dựng",
     "statistic-data-buildingPermits":"Giấy phép xây dựng, hồ sơ thiết kế, hoàn công",
     "statistic-data-asBuilt":"Hoàn công công trình đưa vào sử dụng",
     "statistic-data-appraisalFPFF":"Thẩm duyệt PCCC",
     "statistic-data-eligibleFPFF":"Đủ điều kiện PCCC, nghiệm thu PCCC",
     "statistic-data-trafficConnect":"Đấu nối giao thông",
     "statistic-data-enviProtectDoc":"Tài liệu về bảo vệ môi trường",
-    "statistic-data-numOfTanks":"Số lượng bồn chứa của cửa hàng",
+    "statistic-data-numOfTanks":"Số lượng bồn chứa",
     "statistic-data-tankCapacity":"Tổng dung tích chứa của hàng (Xăng và dầu)",
     "statistic-data-gasolineCapacity":"Dung tích chứa xăng",
     "statistic-data-oilCapacity":"Dung tích chứa dầu",
@@ -1514,7 +1487,8 @@
     "indicator-plan-origin": "Năm gốc",
     "indicator-plan-confirmdelete_title": "Chắc chắn xóa kế hoạch?",
     "indicator-plan-confirmdelete_subtitle": "Sau khi xóa thành công, kế hoạch này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
-    "indicator-plan_buttonTime": "Danh sách báo cáo nhập",
+    "indicator-plan_buttonTime": "Xem số liệu chỉ tiêu cho kế hoạch",
+    "indicator-plan_buttonAddTime": "Xem/Nhập số liệu chỉ tiêu cho kế hoạch",
     "indicator-plan_buttonViewReport": "Báo cáo theo mẫu",
     "indicator-plan_buttonViewData": "Xem dữ liệu",
     "indicator-plan-forecast": "Dự báo",
@@ -1561,7 +1535,7 @@
     "indicator-valuetarget-confirmdelete_subtitle": "Sau khi xóa thành công, dữ liệu chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
     "indicator-valuetarget-compare1": "So với tháng trước của năm báo cáo",
     "indicator-valuetarget-compare2": "So với tháng cùng kỳ năm trước",
-    "indicator-valuetarget-compare3": "Lỹ kế so với lỹ kế cùng kỳ năm trước",
+    "indicator-valuetarget-compare3": "Luỹ kế so với luỹ kế cùng kỳ năm trước",
     "indicator-valuetarget-data1": "Thực hiện tháng trước",
     "indicator-valuetarget-data2": "Ước tính tháng báo cáo",
     "indicator-valuetarget-data3": "Cộng dồn từ đầu năm đến cuối tháng báo cáo",

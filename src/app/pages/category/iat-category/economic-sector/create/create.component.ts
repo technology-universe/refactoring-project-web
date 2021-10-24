@@ -1,24 +1,30 @@
-import { Component, OnInit } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { EconomicSectorService } from '../../../shared/services/economic-sector.service';
 import { EconomicSectorModel } from '../../../shared/models/economic-sector.model';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import * as events from 'events';
+import { event } from 'jquery';
 
 @Component({
     selector: 'app-create',
     templateUrl: './create.component.html',
-    styleUrls: ['./create.component.scss']
+    styleUrls: ['./create.component.scss'],
+    host: {
+        '(document:click)': 'onClick($event)',
+    }
 })
 export class CreateComponent implements OnInit {
+    @ViewChild("dropdown") dropdown
+    @ViewChild("inputTree") inputTree
+    @ViewChild("toggleItem") toggleItem
     economicId: string;
     activeUrl: string = "";
     isCreatePage: boolean;
@@ -279,16 +285,13 @@ export class CreateComponent implements OnInit {
     }
 
     onNodeSelect(event) {
+        console.log(1)
         this.actionFormGroup.patchValue({
             "parentText": event.node.data.code + ": " + event.node.data.name
         });
         this.parentId = event.node.data.id
         this.parentCode = event.node.data.code
         this.hideTree = true;
-    }
-
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
     }
 
     deleteNodeSelect() {
@@ -299,5 +302,14 @@ export class CreateComponent implements OnInit {
         this.parentCode = ''
         this.hideTree = true;
         this.selectedNode = null;
+    }
+
+    onClick(event) {
+        if (!this.dropdown.nativeElement.contains(event.target) 
+                && this.inputTree.nativeElement != event.target
+                && event.target.className != "pi pi-fw pi-chevron-down"
+                && event.target.className != "pi pi-fw pi-chevron-right") {
+            this.hideTree = true;
+        }
     }
 }

@@ -468,7 +468,9 @@ export const Constant = {
 
     INDICATOR_TIME_LIST: 'IndicatorTime',
     INDICATOR_TIME_DETAIL: 'IndicatorTime/{id}',
-    
+    INDICATOR_TIME_CREATEDATA: 'IndicatorTime/CreateData?year={year}',
+    INDICATOR_TIME_UPDATE: 'IndicatorTime/{id}',
+
     INDICATOR_YEAR_LIST: 'IndicatorYear',
     INDICATOR_YEAR_DETAIL: 'IndicatorYear/{id}',
     INDICATOR_YEAR_CREATE: 'IndicatorYear',
