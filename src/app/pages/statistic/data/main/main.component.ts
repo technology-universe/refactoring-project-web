@@ -142,7 +142,7 @@ export class MainComponent implements OnInit {
     if (this.selectionToDate != null && this.selectionToDate != '') {
       this.validTo = false;
     }
-    if (this.selectionFromDate < this.selectionToDate) {
+    if (this.selectionFromDate <= this.selectionToDate) {
       this.validAll = false;
     }
   }
@@ -205,8 +205,11 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
+    debugger
+    let name = e.trim();
+    name = name.replace(/\s+/g, ' ')
     let data = {
-      name: e,
+      name: name,
       data: this.data
     }
     try {
