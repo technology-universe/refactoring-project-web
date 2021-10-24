@@ -89,24 +89,6 @@ export class ObjClassSelectionComponent implements OnInit {
     this.changeUrl();
   }
 
-  getDetail(id){
-    try {
-      this.layerListService.getListDetail(id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.selectedLayer = result.data as LayerListModel;
-          // this.publishData(this.selectedLayer);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
   changePage($event) {
     this.page = $event as number;
     this.changeUrl();
@@ -128,10 +110,6 @@ export class ObjClassSelectionComponent implements OnInit {
     this.searchKey = $event.search_string;
     this.changeUrl();
     this.loadData(this.searchKey);
-  }
-
-  publishEvent(data: LayerListModel){
-
   }
 
 }

@@ -5,43 +5,46 @@
                 <span>{{'field_config-field_title' | translate}}</span>
                 <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary float-right"></span>
             </div>
-            <div class="mb-2">
-                <searchbox [id]='"la_searchId"' [value]="searchKey" (onSearch)="la_search($event)"></searchbox>
+            <div class="mb-2 w-50 float-right">
+                <searchbox class="w-50" [id]='"objFieldConfigSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
             </div>
             <div class="table-responsive">
-                <table class="table table-borderless table-hover">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="middle-vertical p-2">{{'data_sharing-attributes' | translate}}</th>
-                            <th class="text-center p-2 edit-hover"></th>
-                            <th class="text-center p-2" style="width: 90px;">{{'global_share' | translate}} ({{numberOfSharingAttrs}}/{{layerAttributes.length}})</th>
-                        </tr>
-                    </thead>
-                    <tbody *ngIf="layerAttributes.length > 0">
-                        <tr>
-                            <td ><b>{{"global_all" | translate}}</b></td>   
-                            <td class="edit-hover"></td>
-                            <td class="text-center">
-                                <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
-                                [checked]="la_checkShareAll()" #la_all 
-                                (change)="la_onCheckAll(la_all.checked)" name="layerAllAttributesCheckbox">
-                            </td>                               
-                        </tr>
-                        <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize">
-                            <td >
-                                {{attr.name}} 
-                            </td>   
-                            <td class="text-right edit-hover">
-                                <button class="btn btn-action mr-3 hover-show" title="{{'data_sharing-update_fields' | translate}}" (click)="openUpdateFieldName(attr.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            </td>
-                            <td class="text-center">
-                                <input [disabled]="!layerAttributes.length" type="checkbox" class="form-check-input my-auto" 
-                                [checked]="la_checkAllowShare(attr.allowShare)" #la_attr 
-                                (change)="la_onCheck(attr, la_attr.checked)" name="layerAttributesCheckbox">
-                            </td>                               
-                        </tr>
-                    </tbody> 
-                </table>
+                <perfect-scrollbar [config]="scrollbarConfig">
+                    <table class="table table-borderless table-hover fixed-width">
+                        <thead class="table-light">
+                            <tr class=" my-auto">
+                                <th class="row-w-150 text-center">{{'field_config-field_order' | translate}}</th>                            
+                                <th class="row-w-30-perc">{{'field_config-field_name' | translate}}</th>
+                                <th class="text-center">{{'field_config-field_code' | translate}}</th>
+                                <!-- <th class="row-w-120">{{'field_config-field_type' | translate}}</th> -->
+                                <th class="text-center">{{'field_config-field_required' | translate}}</th>
+                                <th class="row-w-100 text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="layerAttributes.length > 0">
+                            <tr *ngFor="let attr of layerAttributes | slice: (page-1) * pageSize : page * pageSize">
+                                <td class="text-center">
+                                    <p class="mb-1">{{attr.seqNum}}</p>
+                                </td>
+                                <td>
+                                    <p class="mb-1 text-overflow" title="{{attr.name}}">{{attr.name}}</p>
+                                    <p *ngIf="attr.nameEn" class="position text-muted mb-1" title="{{attr.nameEn}}">{{attr.nameEn}}</p>
+                                </td>
+                                <td>
+                                    <p class="mb-1 text-center">{{attr.code}}</p>
+                                </td>
+                                <!-- <td>
+                                    <p class="mb-1">{{attr.dataType}}</p>
+                                </td> -->
+                                <td class="text-center" *ngIf="attr.required === 1 || attr.required === 3"><label class="badge badge-pill badge-bg-danger">{{'global_required' | translate}}</label></td>
+                                <td class="text-center" *ngIf="attr.required === 0 || attr.required === 2"><label class="badge badge-pill badge-bg-success">{{'global_optional' | translate}}</label></td>
+                                <td class="text-center">
+                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateFieldName(attr)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                </td>        
+                            </tr>
+                        </tbody> 
+                    </table>
+                </perfect-scrollbar>
                 <div class="mt-2" *ngIf="!selectedLayer && layerAttributes.length == 0">
                     <i class="not-found-content">{{'data_sharing-notify_select_layer' | translate}}</i>
                 </div>
@@ -55,4 +58,4 @@
         <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="layerAttributes.length" [boundaryLinks]="false" aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  [maxSize]="3" [rotate]="true" [ellipses]="false"></ngb-pagination> 
     </div>
 </div>
-<!-- <update-name (onUpdateSuccess)="onUpdateFieldNameSuccess()"></update-name> -->
+<update (onUpdateSuccess)="onUpdateFieldNameSuccess()"></update>
