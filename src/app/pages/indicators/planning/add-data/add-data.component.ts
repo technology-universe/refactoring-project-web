@@ -184,7 +184,7 @@ export class AddDataComponent implements OnInit {
                 } else if(this.planDetail.report == "2") {
                     this.scrollHeight = (window.innerHeight - 440).toString() + "px";
                 } else {
-                    this.scrollHeight = (window.innerHeight - 390).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 420).toString() + "px";
                 }
             } else {
                 this.toast.error(result.message);
@@ -198,7 +198,7 @@ export class AddDataComponent implements OnInit {
         try {
             const result = <ApiReturnModel>await this.timeService.getList().toPromise();
             if (result.code == 0) {
-                this.times = result.data;
+                this.times = result.data.filter(x => x.show == "1");
 
                 let date = new Date();
                 let firstDay = (new Date(date.getFullYear(), date.getMonth(), 1)).getTime();
