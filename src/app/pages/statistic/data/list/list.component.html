@@ -28,7 +28,7 @@
                             <div class="mb-2">
                                 <searchbox [id]='"statsSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             </div>
-                            <div class="table-responsive">
+                            <div class="">
                                 <table class="table table-borderless table-hover">
                                     <tbody *ngIf="dataStatistic.length > 0">
                                         <tr *ngFor="let stats of dataStatistic" 

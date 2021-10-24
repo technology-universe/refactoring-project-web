@@ -28,3 +28,7 @@
   height: 57.58px;
   display: table; /* Important */ 
 }
+table{
+    table-layout:fixed;
+    width:100%;
+}

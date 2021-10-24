@@ -96,10 +96,17 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
-  validFrom: boolean = false;
-  validTo: boolean = false;
+  // validFrom: boolean = false;
+  // validTo: boolean = false;
   validAll: boolean = false;
-
+  validFrom = {
+    require : false,
+    format : false
+  }
+  validTo = {
+    require : false,
+    format : false
+  }
 
 
 
@@ -136,11 +143,20 @@ export class MainComponent implements OnInit {
   }
   
   ngDoCheck() {
-    if (this.selectionFromDate != null && this.selectionFromDate != '' && moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
-      this.validFrom = false;
+    if ( moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = false;
     }
-    if (this.selectionToDate != null && this.selectionToDate != '' && moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
-      this.validTo = false;
+    if ( moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = false;
+
+    }
+    if (this.selectionFromDate != null && this.selectionFromDate != '') {
+      this.validFrom.require = false;
+
+    }
+    if (this.selectionToDate != null && this.selectionToDate != '' ) {
+      this.validTo.require = false;
+
     }
     if (this.selectionFromDate <= this.selectionToDate) {
       this.validAll = false;
@@ -234,19 +250,19 @@ export class MainComponent implements OnInit {
     if (this.statisticByTimeId == 'Date2Date') {
       debugger
       if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
-        this.validFrom = true;
+        this.validFrom.format = true;
         return
       }
       if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
-        this.validTo = true;
+        this.validTo.format = true;
         return
       }
       if (this.selectionFromDate == null || this.selectionFromDate == '') {
-        this.validFrom = true;
+        this.validFrom.require = true;
         return
       }
       if (this.selectionToDate == null || this.selectionToDate == '') {
-        this.validTo = true;
+        this.validTo.require = true;
         return
       }
       if (this.selectionFromDate > this.selectionToDate) {
