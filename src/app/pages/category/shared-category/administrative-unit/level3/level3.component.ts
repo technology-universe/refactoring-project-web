@@ -138,6 +138,7 @@ export class Level3Component implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string'];
+        this.searchKey = encodeURIComponent(this.searchKey)
         this.getWard(this.districtCode);
     }
 
