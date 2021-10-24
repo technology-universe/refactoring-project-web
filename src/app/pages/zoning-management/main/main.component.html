@@ -20,6 +20,8 @@
         <layer-form [stageCodeValue]="stageCodeValue" (onClose)="closeLayerForm()" (choseLocationMain)="choseLocation($event)"></layer-form>
         <electricity-energy [stageCodeValue]="stageCodeValue" (onClose)="closeElectricityEnergy()" (choseLocationMain)="choseLocation($event)"></electricity-energy>
         
+        <logistics-service [stageCodeValue]="stageCodeValue" (onClose)="closeLogistic()" (choseLocationMain)="choseLocation($event)"></logistics-service>
+        
         <div class="group-btn">
             <div class="btn-group me-2" role="group" aria-label="First group">
                 <app-selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listStage" [title]="selectboxTitle" (onSelect)="onSelectStage($event)"></app-selectbox-w-search>

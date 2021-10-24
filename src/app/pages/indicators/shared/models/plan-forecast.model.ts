@@ -7,7 +7,8 @@ export class PlanForecastModel {
     planId: string
     forecast: string
     forecastUnitId: string
+    createdAt: string
     
     plan: PlanModel
-    unitId: UnitModel
+    unit: UnitModel
 }

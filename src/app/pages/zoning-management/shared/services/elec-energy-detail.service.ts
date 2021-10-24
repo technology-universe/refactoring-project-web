@@ -42,8 +42,8 @@ export class ElecEnergyDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
-    detailId: string
-    detailFormGroup: any
+    detailId: string;
+    detailFormGroup: any;
     typeElectricityEnergy: string
     apiUrl = environment.MAIN_API_URL;
     token: string;

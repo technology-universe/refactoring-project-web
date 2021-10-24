@@ -18,17 +18,21 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { ChangeTypeComponent } from '../widgets/change-type/change-type.component';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { StageModel } from '../shared/models/stage.model';
-import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
-import { District } from '@core/map/constants/district.const';
-import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
-import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
+import { District } from '@core/map/constants/district.const';
+
+import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
+import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
+import { IndustrialParkComponent } from '../industrial-park/industrial-park.component';
 import { MarketComponent } from '../market/market.component';
 import { MallComponent } from '../mall/mall.component';
 import { SupermarketComponent } from '../supermarket/supermarket.component';
-import { IndustrialParkComponent } from '../industrial-park/industrial-park.component';
 import { PetrolComponent } from '../petrol/petrol.component';
 import { LpgComponent } from '../lpg/lpg.component';
+import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
+import { LayerFormComponent } from '../layer-form/layer-form.component';
+import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
+
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MarketDetailService } from '../shared/services/market-detail.service';
 import { IndustrialParkDetailService } from '../shared/services/industrial-park-detail.service';
@@ -36,10 +40,14 @@ import { SupermarketDetailService } from '../shared/services/supermarket-detail.
 import { MallDetailService } from '../shared/services/mall-detail.service';
 import { LpgDetailService } from '../shared/services/lpg-detail.service';
 import { PetrolDetailService } from '../shared/services/petrol-detail.service';
-import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
-import { LayerFormComponent } from '../layer-form/layer-form.component';
-import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
 import { ElecEnergyDetailService } from '../shared/services/elec-energy-detail.service';
+import { IndustrialClustersDetailService } from '../shared/services/industrial-clusters-detail.service';
+import { LogisticDetailService } from '../shared/services/logistic-detail.service';
+import { FoodDetailService } from '../shared/services/food-detail.service';
+import { MiningMineralDetailService } from '../shared/services/mining-mineral-detail.service';
+import { ChemistryExplosiveDetailService } from '../shared/services/chemistry-explosive-detail.service';
+import { MechMetalDetailService } from '../shared/services/mech-metal-detail.service';
+import { LogisticsServiceComponent } from '../logistics-service/logistics-service.component';
 
 @Component({
   selector: 'app-main',
@@ -70,6 +78,12 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(TradeSectorComponent) _tradeSector;
   @ViewChild(LayerFormComponent) _layerForm;
   @ViewChild(ElectricityEnergyComponent) _electricityEnergy;
+  @ViewChild(LogisticsServiceComponent) _logisticsService;
+  
+  // @ViewChild(LayerFormComponent) _food;
+  // @ViewChild(LayerFormComponent) _miningMineral;
+  // @ViewChild(LayerFormComponent) _chemistryExplosive;
+  // @ViewChild(LayerFormComponent) _mechMetal;
 
   @Input() data: any;
   // map
@@ -97,6 +111,11 @@ export class MainComponent implements AfterViewInit {
   isShowTradeSector: boolean = false;
   isShowLayerForm: boolean = false;
   isShowElectricityEnergy: boolean = false;
+  isShowLogistic: boolean = false;
+  isShowFood: boolean = false;
+  isShowMiningMineral: boolean = false;
+  isShowChemistryExplosive: boolean = false;
+  isShowMechMetal: boolean = false;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
@@ -141,7 +160,9 @@ export class MainComponent implements AfterViewInit {
     private marketDetailService: MarketDetailService, private industrialParkDetailService: IndustrialParkDetailService,
     private supermarketDetailService: SupermarketDetailService, private mallDetailService: MallDetailService,
     private lpgDetailService: LpgDetailService, private petrolDetailService: PetrolDetailService,
-    private elecEnergyDetailService: ElecEnergyDetailService
+    private elecEnergyDetailService: ElecEnergyDetailService, private logisticDetailService: LogisticDetailService,
+    private foodDetailService: FoodDetailService, private miningMineralDetailService: MiningMineralDetailService,
+    private chemistryExplosiveDetailService: ChemistryExplosiveDetailService, private mechMetalDetailService: MechMetalDetailService
   ) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
@@ -348,8 +369,36 @@ export class MainComponent implements AfterViewInit {
         this._popupEditor.close();
         this._popup.close();
         break;
-
-
+      case "logistic":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+      case "food":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+      case "mining-mineral":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+      case "chemistry-explosive":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
+      case "mech-metal":
+        this._searchWidget.close();
+        this._editorWidget.close();
+        this._popupEditor.close();
+        this._popup.close();
+        break;
       default:
         break;
     }
@@ -827,12 +876,31 @@ export class MainComponent implements AfterViewInit {
           this.openTradeSector();
           this.closeOtherWidgets("tradesector");
           break;
-        case "ITPElectricityAndEnergyDetail":
+        case "ITPElectricityEnergyDetail":
           // this.openLayerForm('ITPElectricityAndEnergyDetail');
           this.openElectricityEnergy();
           this.closeOtherWidgets("electricityenergy");
           break;
-
+        case "ITPLogisticsServiceDetail":
+          this.openLogistic();
+          this.closeOtherWidgets("tradesector");
+          break;
+        case "ITPFoodDetail":
+          this.openFood();
+          this.closeOtherWidgets("food");
+          break;
+        case "ITPMiningMineralDetail":
+          this.openMiningMineral();
+          this.closeOtherWidgets("mining-mineral");
+          break;
+        case "ITPChemistryExplosiveDetail":
+          this.openChemistryExplosive();
+          this.closeOtherWidgets("chemistry-explosive");
+          break;
+        case "ITPMechMetalDetail":
+          this.openMechMetal();
+          this.closeOtherWidgets("mech-metal");
+          break;
         default:
           break;
       }
@@ -979,11 +1047,66 @@ export class MainComponent implements AfterViewInit {
           }
           this._electricityEnergy.unHide();
           break;
-
         case "logistics-serivice":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.logisticDetailService.districtCode = $event.districtCode;
+            this.logisticDetailService.wardCode = $event.wardCode;
+          } else {
+            this.logisticDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.logisticDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.logisticDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.logisticDetailService.distWard = this.addingFeatureDistWard;
+          }
+          this._logisticsService.unHide();
           break;
-
-
+        case "food":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.foodDetailService.districtCode = $event.districtCode;
+            this.foodDetailService.wardCode = $event.wardCode;
+          } else {
+            this.foodDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.foodDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.foodDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.foodDetailService.distWard = this.addingFeatureDistWard;
+          }
+          // this._food.unHide();
+          break;
+        case "mining-mineral":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.miningMineralDetailService.districtCode = $event.districtCode;
+            this.miningMineralDetailService.wardCode = $event.wardCode;
+          } else {
+            this.miningMineralDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.miningMineralDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.miningMineralDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.miningMineralDetailService.distWard = this.addingFeatureDistWard;
+          }
+          // this._miningMineral.unHide();
+          break;
+        case "chemistry-explosive":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.chemistryExplosiveDetailService.districtCode = $event.districtCode;
+            this.chemistryExplosiveDetailService.wardCode = $event.wardCode;
+          } else {
+            this.chemistryExplosiveDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.chemistryExplosiveDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.chemistryExplosiveDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.chemistryExplosiveDetailService.distWard = this.addingFeatureDistWard;
+          }
+          // this._chemistryExplosive.unHide();
+          break;
+        case "mech-metal":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.mechMetalDetailService.districtCode = $event.districtCode;
+            this.mechMetalDetailService.wardCode = $event.wardCode;
+          } else {
+            this.mechMetalDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.mechMetalDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.mechMetalDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.mechMetalDetailService.distWard = this.addingFeatureDistWard;
+          }
+          // this._mechMetal.unHide();
+          break;
         default:
           break;
       }
@@ -1089,7 +1212,7 @@ export class MainComponent implements AfterViewInit {
     for (let layer of this._layerlist.getAllLayers()) {
       switch (layer.code) {
         case "ITPIndustrialClusterDetail":
-        this.loadDataIndustrialClusters(stage, layer);
+          this.loadDataIndustrialClusters(stage, layer);
           break;
         case "ITPIndustrialParkDetail":
           this.loadDataIndustrialPark(stage, layer);
@@ -1106,9 +1229,18 @@ export class MainComponent implements AfterViewInit {
           break;
         case "ITPTradeSector":
           break;
-        case "ITPElectricityAndEnergyDetail":
+        case "ITPElectricityEnergyDetail":
           break;
-
+        case "ITPLogisticsServiceDetail":
+          break;
+        case "ITPFoodDetail":
+          break;
+        case "ITPMiningMineralDetail":
+          break;
+        case "ITPChemistryExplosiveDetail":
+          break;
+        case "ITPMechMetalDetail":
+          break;
         default:
           break;
       }
@@ -1236,7 +1368,7 @@ export class MainComponent implements AfterViewInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (stage && stage.code !== "") {
-            this.listIndustrialPark= result.data.filter(item => item.stageCode === stage.code)
+            this.listIndustrialPark = result.data.filter(item => item.stageCode === stage.code)
           }
           else this.listIndustrialPark = result.data;
           const objSelectFeature = {
@@ -1342,4 +1474,78 @@ export class MainComponent implements AfterViewInit {
   }
   //#endregion electricity-energy
 
+  //#region logistic
+  openLogistic() {
+    if (!this.isShowLogistic) {
+      this._logisticsService.open();
+      this.isShowLogistic = !this.isShowLogistic;
+      this.closeOtherWidgets("logistic");
+    }
+    else this._logisticsService.close();
+  }
+
+  closeLogistic() {
+    this.isShowLogistic = false;
+  }
+  //#endregion logistic
+
+  //#region food
+  openFood() {
+    if (!this.isShowFood) {
+      // this._food.open();
+      this.isShowFood = !this.isShowFood;
+      this.closeOtherWidgets("food");
+    }
+    // else this._food.close();
+  }
+
+  closeFood() {
+    this.isShowFood = false;
+  }
+  //#endregion food 
+
+  //#region mining mineral
+  openMiningMineral() {
+    if (!this.isShowMiningMineral) {
+      // this._miningMineral.open();
+      this.isShowMiningMineral = !this.isShowMiningMineral;
+      this.closeOtherWidgets("mining-mineral");
+    }
+    // else this._miningMineral.close();
+  }
+
+  closeMiningMineral() {
+    this.isShowMiningMineral = false;
+  }
+  //#endregion mining mỉneral
+
+  //#region Chemistry Explosive 
+  openChemistryExplosive() {
+    if (!this.isShowChemistryExplosive) {
+      // this._miningMineral.open();
+      this.isShowChemistryExplosive = !this.isShowChemistryExplosive;
+      this.closeOtherWidgets("chemistry-explosive");
+    }
+    // else this._miningMineral.close();
+  }
+
+  closeChemistryExplosive() {
+    this.isShowChemistryExplosive = false;
+  }
+  //#endregion Chemistry Explosive
+
+  //#region mech metal 
+  openMechMetal() {
+    if (!this.isShowMechMetal) {
+      // this._mechMetal.open();
+      this.isShowMechMetal = !this.isShowMechMetal;
+      this.closeOtherWidgets("mech-metal");
+    }
+    // else this._miningMineral.close();
+  }
+
+  closeMechMetal() {
+    this.isShowMechMetal = false;
+  }
+  //#endregion mech metal
 }
