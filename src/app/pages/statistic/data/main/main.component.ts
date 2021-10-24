@@ -136,10 +136,10 @@ export class MainComponent implements OnInit {
   }
   
   ngDoCheck() {
-    if (this.selectionFromDate != null && this.selectionFromDate != '') {
+    if (this.selectionFromDate != null && this.selectionFromDate != '' && moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom = false;
     }
-    if (this.selectionToDate != null && this.selectionToDate != '') {
+    if (this.selectionToDate != null && this.selectionToDate != '' && moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
       this.validTo = false;
     }
     if (this.selectionFromDate <= this.selectionToDate) {
@@ -205,7 +205,6 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
-    debugger
     let name = e.trim();
     name = name.replace(/\s+/g, ' ')
     let data = {
@@ -233,7 +232,15 @@ export class MainComponent implements OnInit {
 
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
-
+      debugger
+      if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+        this.validFrom = true;
+        return
+      }
+      if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
+        this.validTo = true;
+        return
+      }
       if (this.selectionFromDate == null || this.selectionFromDate == '') {
         this.validFrom = true;
         return
