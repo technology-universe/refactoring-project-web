@@ -2460,6 +2460,6 @@
 	"zoning-management-chemistry-explosives-det": "Thông tin chi tiết phân bố điện và năng lượng",
 	
 	
-	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch"
+	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
+    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ."
 }
-
