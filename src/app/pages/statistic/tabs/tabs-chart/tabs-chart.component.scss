@@ -74,11 +74,7 @@ div.location {
 .card-body{
     padding-top: 0 !important;
 }
-// .card{
-//     // height: 360px;
-//     height: calc(100vh - 12rem);
 
-// }
 .chartBox{
     position: relative;
     width: 80%;
@@ -90,4 +86,8 @@ div.chartBox canvas#myChart{
 }
 perfect-scrollbar{
     height: 90%;
+}
+.card{
+    // height: 360px;
+    height: calc(100vh - 12rem);
 }
