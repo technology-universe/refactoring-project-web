@@ -53,3 +53,7 @@ export class PopupDataModel {
     seqNumber: number;
     dataType: string;
 }
+
+export class ObjClassEvent {
+    objClass: LayerListModel;
+}
