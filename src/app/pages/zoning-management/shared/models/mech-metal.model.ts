@@ -21,10 +21,10 @@ export class MechMetalDetailModel {
     districtCode: string
     wardCode: string
     address: string
-    power: string
-    typeOfStation: ObjTypeModel
-    typeOfEnergy: ObjTypeModel
-    electricityAndEnergyCode: string
+    quantity: string
+    typeOfMechanical: ObjTypeModel
+    typeOfMetallurgical: ObjTypeModel
+    mechanicalAndMetallurgicalCode: string
     createdAt: string
     updatedAt: string
 }

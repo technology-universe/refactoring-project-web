@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ElecEnergyDetailService } from '@app/pages/zoning-management/shared/services/elec-energy-detail.service';
+import { FoodDetailService } from '@app/pages/zoning-management/shared/services/food-detail.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -33,7 +33,7 @@ export class FoodDetailDetailComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyDetailService, public toast: ToastrService,
+  constructor(public service: FoodDetailService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }

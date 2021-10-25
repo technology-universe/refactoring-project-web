@@ -21,10 +21,9 @@ export class MiningMineralDetailModel {
     districtCode: string
     wardCode: string
     address: string
-    power: string
-    typeOfStation: ObjTypeModel
-    typeOfEnergy: ObjTypeModel
-    electricityAndEnergyCode: string
+    quantity: string
+    typeOfMining: ObjTypeModel
+    miningAndMineralCode: string
     createdAt: string
     updatedAt: string
 }

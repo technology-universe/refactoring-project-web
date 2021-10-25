@@ -10,7 +10,7 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-electricity-energy-det' | translate}}</span>
+                <span>{{'zoning-management-mining-mineral-det' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -22,7 +22,7 @@
                         <!-- Mã điện lực và năng lượng phân bổ -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-code' | translate}}:</p>
+                                {{'zoning-management-mining-mineral-det-code' | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span class="font-weight-bold">{{marketDetail.code}}</span>
                             </div>
@@ -30,7 +30,7 @@
                         <!-- Tên điện lực và năng lượng -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-name' | translate}}:</p>
+                                {{'zoning-management-mining-mineral-det-name' | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.name">{{marketDetail.name}}</span>
                                 <span *ngIf="!marketDetail.name" class="not-found-content"><i>{{'global_no-infor' |
@@ -63,7 +63,7 @@
                         <!-- Địa chỉ -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-address' |
+                                {{'zoning-management-mining-mineral-det-address' |
                                 translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.address">{{marketDetail.address}}</span>
@@ -75,27 +75,14 @@
                     </div>
 
                     <div class="col-lg-6 col-12">
-                        <!-- Loại trạm điện -->
+                        <!-- Loại tài nguyên -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-type-of-station'
+                                {{'zoning-management-mining-mineral-det-type-of-station'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
-                                <span *ngIf="marketDetail.typeOfStation">{{marketDetail.typeOfStation.name}}</span>
-                                <span *ngIf="!marketDetail.typeOfStation"
-                                    class="not-found-content"><i>{{'global_no-infor'
-                                        | translate}}</i></span>
-                            </div>
-                        </div>
-
-                        <!-- Loại năng lượng -->
-                        <div class="row">
-                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-type-of-energy'
-                                | translate}}:</p>
-                            <div class="col-lg-5 col-md-4">
-                                <span *ngIf="marketDetail.typeOfEnergy">{{marketDetail.typeOfEnergy.name}}</span>
-                                <span *ngIf="!marketDetail.typeOfEnergy"
+                                <span *ngIf="marketDetail.typeOfMining">{{marketDetail.typeOfMining.name}}</span>
+                                <span *ngIf="!marketDetail.typeOfMining"
                                     class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
                             </div>
@@ -107,8 +94,8 @@
                                 {{'zoning-management-ind-clt-det-note'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
-                                <span *ngIf="marketDetail.power">{{marketDetail.power}}</span>
-                                <span *ngIf="!marketDetail.power" class="not-found-content"><i>{{'global_no-infor'
+                                <span *ngIf="marketDetail.quantity">{{marketDetail.quantity}}</span>
+                                <span *ngIf="!marketDetail.quantity" class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
                             </div>
                         </div>
@@ -140,12 +127,12 @@
                         <!-- Mã dự án -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-code'
+                                {{'zoning-management-mining-mineral-code'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span
-                                    *ngIf="marketDetail.electricityAndEnergyCode">{{marketDetail.electricityAndEnergyCode}}</span>
-                                <span *ngIf="!marketDetail.electricityAndEnergyCode"
+                                    *ngIf="marketDetail.miningAndMineralCode">{{marketDetail.miningAndMineralCode}}</span>
+                                <span *ngIf="!marketDetail.miningAndMineralCode"
                                     class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
                             </div>

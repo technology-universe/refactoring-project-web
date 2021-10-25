@@ -19,9 +19,12 @@
         <trade-sector [stageCodeValue]="stageCodeValue" (onClose)="closeTradeSector()"></trade-sector>
         <layer-form [stageCodeValue]="stageCodeValue" (onClose)="closeLayerForm()" (choseLocationMain)="choseLocation($event)"></layer-form>
         <electricity-energy [stageCodeValue]="stageCodeValue" (onClose)="closeElectricityEnergy()" (choseLocationMain)="choseLocation($event)"></electricity-energy>
-        
         <logistics-service [stageCodeValue]="stageCodeValue" (onClose)="closeLogistic()" (choseLocationMain)="choseLocation($event)"></logistics-service>
-        
+        <food [stageCodeValue]="stageCodeValue" (onClose)="openFood()" (choseLocationMain)="choseLocation($event)"></food>
+        <mining-mineral [stageCodeValue]="stageCodeValue" (onClose)="closeMiningMineral()" (choseLocationMain)="choseLocation($event)"></mining-mineral>
+        <chemistry-explosive [stageCodeValue]="stageCodeValue" (onClose)="closeChemistryExplosive()" (choseLocationMain)="choseLocation($event)"></chemistry-explosive>
+        <mech-metal [stageCodeValue]="stageCodeValue" (onClose)="closeMechMetal()" (choseLocationMain)="choseLocation($event)"></mech-metal>
+
         <div class="group-btn">
             <div class="btn-group me-2" role="group" aria-label="First group">
                 <app-selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listStage" [title]="selectboxTitle" (onSelect)="onSelectStage($event)"></app-selectbox-w-search>

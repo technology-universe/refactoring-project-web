@@ -4,8 +4,8 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { ChemistryExplosiveModel } from '../../shared/models/chemistry-explosive.model';
+import { ChemistryExplosiveService } from '../../shared/services/chemistry-explosive.service';
 import { ChemistryExplosiveCreateComponent } from '../chemistry-explosive-create/chemistry-explosive-create.component';
 import { ChemistryExplosiveDetailComponent } from '../chemistry-explosive-detail/chemistry-explosive-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -24,7 +24,7 @@ export class DetailChemistryExplosiveComponent implements OnInit {
   @ViewChild(ChemistryExplosiveDetailComponent) _marketDetailComponent;
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
-  marketDetail: ElecEnergyModel = this.service.sample;
+  marketDetail: ChemistryExplosiveModel = this.service.sample;
   isHidden: boolean = true;
 
   // delete modal
@@ -33,7 +33,7 @@ export class DetailChemistryExplosiveComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyService, public toast: ToastrService,
+  constructor(public service: ChemistryExplosiveService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }

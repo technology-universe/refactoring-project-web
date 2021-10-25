@@ -8,8 +8,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { FoodDetailCreateComponent } from './food-detail-create/food-detail-create.component';
-import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
+import { FoodDetailModel } from '../../shared/models/food.model';
+import { FoodDetailService } from '../../shared/services/food-detail.service';
 import { FoodDetailDetailComponent } from './food-detail-detail/food-detail-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
 
@@ -33,7 +33,7 @@ export class FoodDetailComponent implements OnInit {
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listMarketDetail: ElecEnergyDetailModel[] = [];
+  listMarketDetail: FoodDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -59,7 +59,7 @@ export class FoodDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private marketDetailService: ElecEnergyDetailService, private authService: AuthService) {
+    private marketDetailService: FoodDetailService, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;

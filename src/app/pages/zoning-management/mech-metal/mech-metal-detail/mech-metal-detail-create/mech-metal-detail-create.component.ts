@@ -6,8 +6,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ElecEnergyDetailModel, ObjTypeModel } from '../../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../../shared/services/elec-energy-detail.service';
+import { MechMetalDetailModel, ObjTypeModel } from '../../../shared/models/mech-metal.model';
+import { MechMetalDetailService } from '../../../shared/services/mech-metal-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
@@ -35,7 +35,7 @@ export class MechMetalDetailCreateComponent implements OnInit {
   modalType: string;
 
   isHidden: boolean = true;
-  listDetail: ElecEnergyDetailModel;
+  listDetail: MechMetalDetailModel;
 
   indCluster: string = "";
   isShowCreate: boolean = false;
@@ -44,19 +44,19 @@ export class MechMetalDetailCreateComponent implements OnInit {
   actionFormGroup: FormGroup;
   listDistrictCodes: DistrictModel[] = [];
   listWardCodes: WardModel[] = [];
-  listClusters: ElecEnergyDetailModel[] = [];
+  listClusters: MechMetalDetailModel[] = [];
   listTypes: ObjTypeModel[] = [];
   isCreatePage: boolean = true;
   districtWardModel: any;
   // PrimeNG TreeTable trong combobox
   hideTree: boolean;
   loading: boolean;
-  listTypeOfStation: any;
-  listTypeOfEnergy: any;
+  listTypeOfMechanical: any;
+  listTypeOfMetallurgical: any;
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
-    public service: ElecEnergyDetailService,
+    public service: MechMetalDetailService,
     private authService: AuthService) {
   }
 
@@ -68,12 +68,12 @@ export class MechMetalDetailCreateComponent implements OnInit {
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
       address: new FormControl(''),
-      typeOfStation: new FormControl(''),
-      typeOfEnergy: new FormControl(''),
-      power: new FormControl(''),
+      typeOfMechanical: new FormControl(''),
+      typeOfMetallurgical: new FormControl(''),
+      quantity: new FormControl(''),
       createdAt: new FormControl(''),
       updatedAt: new FormControl(''),
-      electricityAndEnergyCode: new FormControl(),
+      mechanicalAndMetallurgicalCode: new FormControl(),
     });
 
   }
@@ -96,12 +96,12 @@ export class MechMetalDetailCreateComponent implements OnInit {
             districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
             wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
             address: this.listDetail.address == null ? '' : this.listDetail.address,
-            typeOfStation: this.listDetail.typeOfStation == null ? '' : this.listDetail.typeOfStation.code,
-            typeOfEnergy: this.listDetail.typeOfEnergy == null ? '' : this.listDetail.typeOfEnergy.code,
-            power: this.listDetail.power == null ? '' : this.listDetail.power,
+            typeOfMechanical: this.listDetail.typeOfMechanical == null ? '' : this.listDetail.typeOfMechanical.code,
+            typeOfMetallurgical: this.listDetail.typeOfMetallurgical == null ? '' : this.listDetail.typeOfMetallurgical.code,
+            quantity: this.listDetail.quantity == null ? '' : this.listDetail.quantity,
             createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
             updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
-            electricityAndEnergyCode: this.marketCode,
+            mechanicalAndMetallurgicalCode: this.marketCode,
           });
           if (result.data.shape && result.data.shape.type == "Point") {
             this.districtWardModel = new DistrictWardModel();
@@ -122,7 +122,7 @@ export class MechMetalDetailCreateComponent implements OnInit {
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as ElecEnergyDetailModel;
+    let data = form as MechMetalDetailModel;
 
     let districtValue = {
       'code': data.districtCode
@@ -144,11 +144,11 @@ export class MechMetalDetailCreateComponent implements OnInit {
     } else shape = null;
 
 
-    let typeOfEnergyValue = {
-      code: data.typeOfEnergy
+    let typeOfMechanicalValue = {
+      code: data.typeOfMechanical
     }
-    let typeOfStationValue = {
-      code: data.typeOfStation
+    let typeOfMetallurgicalValue = {
+      code: data.typeOfMetallurgical
     }
 
     const reqObjectData = {
@@ -158,11 +158,11 @@ export class MechMetalDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      power: data.power ? data.power : null,
-      typeOfStation: data.typeOfStation ? typeOfStationValue : null,
-      typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
+      quantity: data.quantity ? data.quantity : null,
+      typeOfMechanical: data.typeOfMechanical ? typeOfMechanicalValue : null,
+      typeOfMetallurgical: data.typeOfMetallurgical ? typeOfMetallurgicalValue : null,
       shape: shape,
-      electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
+      mechanicalAndMetallurgicalCode: data.mechanicalAndMetallurgicalCode ? data.mechanicalAndMetallurgicalCode : null,
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -232,16 +232,16 @@ export class MechMetalDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('address');
   }
 
-  get power() {
-    return this.actionFormGroup.get('power');
+  get quantity() {
+    return this.actionFormGroup.get('quantity');
   }
 
-  get typeOfStation() {
-    return this.actionFormGroup.get('typeOfStation');
+  get typeOfMechanical() {
+    return this.actionFormGroup.get('typeOfMechanical');
   }
 
-  get typeOfEnergy() {
-    return this.actionFormGroup.get('typeOfEnergy');
+  get typeOfMetallurgical() {
+    return this.actionFormGroup.get('typeOfMetallurgical');
   }
 
   get createdAt() {
@@ -252,8 +252,8 @@ export class MechMetalDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('updatedAt');
   }
 
-  get electricityAndEnergyCode() {
-    return this.actionFormGroup.get('electricityAndEnergyCode');
+  get mechanicalAndMetallurgicalCode() {
+    return this.actionFormGroup.get('mechanicalAndMetallurgicalCode');
   }
 
   get actionFormGroupControl() {
@@ -281,12 +281,12 @@ export class MechMetalDetailCreateComponent implements OnInit {
       districtCode: '',
       wardCode: '',
       address: '',
-      power: '',
-      typeOfStation: '',
-      typeOfEnergy: '',
+      quantity: '',
+      typeOfMechanical: '',
+      typeOfMetallurgical: '',
       createdAt: '',
       updatedAt: '',
-      electricityAndEnergyCode: '',
+      mechanicalAndMetallurgicalCode: '',
     })
     this.listWardCodes = [];
     this.listDistrictCodes = []
@@ -307,18 +307,18 @@ export class MechMetalDetailCreateComponent implements OnInit {
       districtCode: this.service.districtCode,
       wardCode: this.service.wardCode,
       address: result.address,
-      power: result.power,
-      typeOfStation: result.typeOfStation,
-      typeOfEnergy: result.typeOfEnergy,
+      quantity: result.quantity,
+      typeOfMechanical: result.typeOfMechanical,
+      typeOfMetallurgical: result.typeOfMetallurgical,
       createdAt: result.createdAt,
       updatedAt: result.updatedAt,
-      electricityAndEnergyCode: result.electricityAndEnergyCode
+      mechanicalAndMetallurgicalCode: result.mechanicalAndMetallurgicalCode
     });
 
     if (this.service.detailId != "") {
       this.isCreatePage = false;
       this.typeMarket = this.service.typeElectricityEnergy;
-      this.marketCode = result.electricityAndEnergyCode;
+      this.marketCode = result.mechanicalAndMetallurgicalCode;
       this.marketId = result.id;
     }
     else {
@@ -373,8 +373,8 @@ export class MechMetalDetailCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listTypes = result.data;
-          this.listTypeOfStation = this.listTypes.filter(t => t.objClass == 'TypeOfStation');
-          this.listTypeOfEnergy = this.listTypes.filter(t => t.objClass == 'TypeOfEnergy');
+          this.listTypeOfMechanical = this.listTypes.filter(t => t.objClass == 'TypeOfMechanical');
+          this.listTypeOfMetallurgical = this.listTypes.filter(t => t.objClass == 'TypeOfMetallurgical');
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -404,7 +404,7 @@ export class MechMetalDetailCreateComponent implements OnInit {
 
           if (this.marketId == "" || this.marketId === undefined) {
             this.actionFormGroup.patchValue({
-              electricityAndEnergyCode: this.marketCode,
+              mechanicalAndMetallurgicalCode: this.marketCode,
               marketDetailType: type1
             })
             this.isCreatePage = true

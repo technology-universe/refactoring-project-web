@@ -17,22 +17,15 @@ export class ChemistryExplosiveDetailService {
         districtCode: '',
         wardCode: '',
         address: '',
-        power: '',
-        typeOfStation: {
+        quantity: '',
+        type: {
             id: '',
             createdAt: '',
             code: '',
             name: '',
             objClass: '',
         },
-        typeOfEnergy: {
-            id: '',
-            createdAt: '',
-            code: '',
-            name: '',
-            objClass: '',
-        },
-        electricityAndEnergyCode: '',
+        chemistryAndExplosivesCode: '',
         createdAt: '',
         updatedAt: ''
     }
