@@ -4,8 +4,8 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { MiningMineralModel } from '../../shared/models/mining-mineral.model';
+import { MiningMineralService } from '../../shared/services/mining-mineral.service';
 import { MiningMineralCreateComponent } from '../mining-mineral-create/mining-mineral-create.component';
 import { MiningMineralDetailComponent } from '../mining-mineral-detail/mining-mineral-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -24,7 +24,7 @@ export class DetailMiningMineralComponent implements OnInit {
   @ViewChild(MiningMineralDetailComponent) _marketDetailComponent;
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
-  marketDetail: ElecEnergyModel = this.service.sample;
+  marketDetail: MiningMineralModel = this.service.sample;
   isHidden: boolean = true;
 
   // delete modal
@@ -33,7 +33,7 @@ export class DetailMiningMineralComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyService, public toast: ToastrService,
+  constructor(public service: MiningMineralService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }

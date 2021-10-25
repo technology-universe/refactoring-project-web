@@ -6,7 +6,7 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-electricity-energy-planning' | translate}}</span>
+                <span>{{'zoning-management-mining-mineral-planning' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -20,15 +20,15 @@
                         <input type="hidden" formControlName="id">
                         <div class="row">
                             <label for="code"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-code'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mining-mineral-det-code'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
-                                    placeholder="{{'zoning-management-electricity-energy-det-code' | translate}}">
+                                    placeholder="{{'zoning-management-mining-mineral-det-code' | translate}}">
                                 <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
-                                        {{'zoning-management-electricity-energy-det-code-required' | translate}}
+                                        {{'zoning-management-mining-mineral-det-code-required' | translate}}
                                     </div>
                                 </div>
                             </div>
@@ -36,15 +36,15 @@
                         <!-- Tên điện lực và năng lượng -->
                         <div class="row">
                             <label for="name"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-name'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mining-mineral-det-name'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
-                                    placeholder="{{'zoning-management-electricity-energy-det-name' | translate}}">
+                                    placeholder="{{'zoning-management-mining-mineral-det-name' | translate}}">
                                 <div *ngIf="actionFormGroupControl.name.invalid && (actionFormGroupControl.name.dirty || actionFormGroupControl.name.touched)"
                                     class="error-status">
                                     <div *ngIf="actionFormGroupControl.name.errors.required">
-                                        {{'zoning-management-electricity-energy-det-name-required' | translate}}
+                                        {{'zoning-management-mining-mineral-det-name-required' | translate}}
                                     </div>
                                 </div>
                             </div>
@@ -98,13 +98,13 @@
                         <!-- Địa điểm -->
                         <div class="row">
                             <label for="address"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-address'
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mining-mineral-det-address'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="address"
                                         formControlName="address"
-                                        placeholder="{{'zoning-management-electricity-energy-det-address' | translate}}">
+                                        placeholder="{{'zoning-management-mining-mineral-det-address' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
                                             title="{{'global_view-detail' | translate}}"
@@ -117,53 +117,38 @@
                     </div>
 
                     <div class="col-lg-6 col-md-12">
-                        <!-- Loại trạm điện -->
+                        <!-- Loại tài nguyên khai thác -->
                         <div class="row">
-                            <label for="typeOfStation"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-type-of-station'
+                            <label for="typeOfMining"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mining-mineral-det-type'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="typeOfStation" class="form-control custom-select edit-form"
-                                    name="typeOfStation">
-                                    <option value="">{{'zoning-management-electricity-energy-det-type-of-station-select' | translate}}
+                                <select formControlName="typeOfMining" class="form-control custom-select edit-form"
+                                    name="typeOfMining">
+                                    <option value="">{{'zoning-management-mining-mineral-det-type-select' | translate}}
                                     </option>
-                                    <option *ngFor="let type of listTypeOfStation" [value]="type.code">
+                                    <option *ngFor="let type of listTypeOfMining" [value]="type.code">
                                         {{type.name}}
                                     </option>
                                 </select>
                             </div>
                         </div> 
-                        <!-- Loại năng lượng -->
+                      
+                        <!-- Sản lượng -->
                         <div class="row">
-                            <label for="typeOfEnergy"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-type-of-energy'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <select formControlName="typeOfEnergy" class="form-control custom-select edit-form"
-                                    name="typeOfEnergy">
-                                    <option value="">{{'zoning-management-electricity-energy-det-type-of-energy-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let type of listTypeOfEnergy" [value]="type.code">
-                                        {{type.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-                        <!-- Công suất -->
-                        <div class="row">
-                            <label for="power"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-det-power'
+                            <label for="quantity"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mining-mineral-det-quantity'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="power" formControlName="power"
-                                        placeholder="{{'zoning-management-electricity-energy-det-power' | translate}}">
+                                    <input type="text" class="form-control form-control-lg" id="quantity" formControlName="quantity"
+                                        placeholder="{{'zoning-management-mining-mineral-det-quantity' | translate}}">
                                     <div class="input-group-append">
-                                        <span class="btn">(kWh)</span>
+                                        <span class="btn">(nghìn tấn/năm)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="power.value && power.invalid" class="col-lg-9 col-md-9 error-status">
-                                    {{'zoning-management-electricity-energy-det-power-invalid' |
+                                <div *ngIf="quantity.value && quantity.invalid" class="col-lg-9 col-md-9 error-status">
+                                    {{'zoning-management-mining-mineral-det-quantity-invalid' |
                                     translate}}
                                 </div>
                             </div>
@@ -193,12 +178,12 @@
 
                         <!-- Mã dự án -->
                         <div class="row">
-                            <label for="electricityAndEnergyCode"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-electricity-energy-code'
+                            <label for="miningAndMineralCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mining-mineral-code'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="electricityAndEnergyCode"
-                                    formControlName="electricityAndEnergyCode" readonly>
+                                <input type="text" class="form-control form-control-lg" id="miningAndMineralCode"
+                                    formControlName="miningAndMineralCode" readonly>
                             </div>
                         </div>
                     </div>

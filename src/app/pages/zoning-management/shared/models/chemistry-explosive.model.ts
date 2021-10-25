@@ -21,10 +21,9 @@ export class ChemistryExplosiveDetailModel {
     districtCode: string
     wardCode: string
     address: string
-    power: string
-    typeOfStation: ObjTypeModel
-    typeOfEnergy: ObjTypeModel
-    electricityAndEnergyCode: string
+    quantity: string
+    type: ObjTypeModel
+    chemistryAndExplosivesCode: string
     createdAt: string
     updatedAt: string
 }

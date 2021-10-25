@@ -8,8 +8,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { MiningMineralDetailCreateComponent } from './mining-mineral-detail-create/mining-mineral-detail-create.component';
-import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
+import { MiningMineralDetailModel } from '../../shared/models/mining-mineral.model';
+import { MiningMineralDetailService } from '../../shared/services/mining-mineral-detail.service';
 import { MiningMineralDetailDetailComponent } from './mining-mineral-detail-detail/mining-mineral-detail-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
 
@@ -35,7 +35,7 @@ export class MiningMineralDetailComponent implements OnInit {
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listMarketDetail: ElecEnergyDetailModel[] = [];
+  listMarketDetail: MiningMineralDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -61,7 +61,7 @@ export class MiningMineralDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private marketDetailService: ElecEnergyDetailService, private authService: AuthService) {
+    private marketDetailService: MiningMineralDetailService, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
@@ -81,7 +81,7 @@ export class MiningMineralDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
-          this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
+          this.listMarketDetail = this.listMarketDetail.filter(item => item.miningAndMineralCode == this.marketCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

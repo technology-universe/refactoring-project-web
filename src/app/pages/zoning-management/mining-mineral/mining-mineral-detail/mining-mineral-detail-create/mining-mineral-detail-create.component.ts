@@ -6,8 +6,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ElecEnergyDetailModel, ObjTypeModel } from '../../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../../shared/services/elec-energy-detail.service';
+import { MiningMineralDetailModel, ObjTypeModel } from '../../../shared/models/mining-mineral.model';
+import { MiningMineralDetailService } from '../../../shared/services/mining-mineral-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
@@ -36,7 +36,7 @@ export class MiningMineralDetailCreateComponent implements OnInit {
   modalType: string;
 
   isHidden: boolean = true;
-  listDetail: ElecEnergyDetailModel;
+  listDetail: MiningMineralDetailModel;
 
   indCluster: string = "";
   isShowCreate: boolean = false;
@@ -45,19 +45,18 @@ export class MiningMineralDetailCreateComponent implements OnInit {
   actionFormGroup: FormGroup;
   listDistrictCodes: DistrictModel[] = [];
   listWardCodes: WardModel[] = [];
-  listClusters: ElecEnergyDetailModel[] = [];
+  listClusters: MiningMineralDetailModel[] = [];
   listTypes: ObjTypeModel[] = [];
   isCreatePage: boolean = true;
   districtWardModel: any;
   // PrimeNG TreeTable trong combobox
   hideTree: boolean;
   loading: boolean;
-  listTypeOfStation: any;
-  listTypeOfEnergy: any;
+  listTypeOfMining: any;
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
-    public service: ElecEnergyDetailService,
+    public service: MiningMineralDetailService,
     private authService: AuthService) {
   }
 
@@ -69,12 +68,11 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
       address: new FormControl(''),
-      typeOfStation: new FormControl(''),
-      typeOfEnergy: new FormControl(''),
-      power: new FormControl(''),
+      typeOfMining: new FormControl(''),
+      quantity: new FormControl(''),
       createdAt: new FormControl(''),
       updatedAt: new FormControl(''),
-      electricityAndEnergyCode: new FormControl(),
+      miningAndMineralCode: new FormControl(),
     });
 
   }
@@ -97,12 +95,11 @@ export class MiningMineralDetailCreateComponent implements OnInit {
             districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
             wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
             address: this.listDetail.address == null ? '' : this.listDetail.address,
-            typeOfStation: this.listDetail.typeOfStation == null ? '' : this.listDetail.typeOfStation.code,
-            typeOfEnergy: this.listDetail.typeOfEnergy == null ? '' : this.listDetail.typeOfEnergy.code,
-            power: this.listDetail.power == null ? '' : this.listDetail.power,
+            typeOfMining: this.listDetail.typeOfMining == null ? '' : this.listDetail.typeOfMining.code,
+            quantity: this.listDetail.quantity == null ? '' : this.listDetail.quantity,
             createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
             updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
-            electricityAndEnergyCode: this.marketCode,
+            miningAndMineralCode: this.marketCode,
           });
           if (result.data.shape && result.data.shape.type == "Point") {
             this.districtWardModel = new DistrictWardModel();
@@ -123,7 +120,7 @@ export class MiningMineralDetailCreateComponent implements OnInit {
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as ElecEnergyDetailModel;
+    let data = form as MiningMineralDetailModel;
 
     let districtValue = {
       'code': data.districtCode
@@ -145,11 +142,8 @@ export class MiningMineralDetailCreateComponent implements OnInit {
     } else shape = null;
 
 
-    let typeOfEnergyValue = {
-      code: data.typeOfEnergy
-    }
-    let typeOfStationValue = {
-      code: data.typeOfStation
+    let typeOfMiningValue = {
+      code: data.typeOfMining
     }
 
     const reqObjectData = {
@@ -159,11 +153,10 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      power: data.power ? data.power : null,
-      typeOfStation: data.typeOfStation ? typeOfStationValue : null,
-      typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
+      quantity: data.quantity ? data.quantity : null,
+      typeOfMining: data.typeOfMining ? typeOfMiningValue : null,
       shape: shape,
-      electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
+      miningAndMineralCode: data.miningAndMineralCode ? data.miningAndMineralCode : null,
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -233,16 +226,12 @@ export class MiningMineralDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('address');
   }
 
-  get power() {
-    return this.actionFormGroup.get('power');
+  get quantity() {
+    return this.actionFormGroup.get('quantity');
   }
 
-  get typeOfStation() {
-    return this.actionFormGroup.get('typeOfStation');
-  }
-
-  get typeOfEnergy() {
-    return this.actionFormGroup.get('typeOfEnergy');
+  get typeOfMining() {
+    return this.actionFormGroup.get('typeOfMining');
   }
 
   get createdAt() {
@@ -253,8 +242,8 @@ export class MiningMineralDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('updatedAt');
   }
 
-  get electricityAndEnergyCode() {
-    return this.actionFormGroup.get('electricityAndEnergyCode');
+  get miningAndMineralCode() {
+    return this.actionFormGroup.get('miningAndMineralCode');
   }
 
   get actionFormGroupControl() {
@@ -282,12 +271,11 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       districtCode: '',
       wardCode: '',
       address: '',
-      power: '',
-      typeOfStation: '',
-      typeOfEnergy: '',
+      quantity: '',
+      typeOfMining: '',
       createdAt: '',
       updatedAt: '',
-      electricityAndEnergyCode: '',
+      miningAndMineralCode: '',
     })
     this.listWardCodes = [];
     this.listDistrictCodes = []
@@ -308,18 +296,17 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       districtCode: this.service.districtCode,
       wardCode: this.service.wardCode,
       address: result.address,
-      power: result.power,
-      typeOfStation: result.typeOfStation,
-      typeOfEnergy: result.typeOfEnergy,
+      quantity: result.quantity,
+      typeOfMining: result.typeOfMining,
       createdAt: result.createdAt,
       updatedAt: result.updatedAt,
-      electricityAndEnergyCode: result.electricityAndEnergyCode
+      miningAndMineralCode: result.miningAndMineralCode
     });
 
     if (this.service.detailId != "") {
       this.isCreatePage = false;
       this.typeMarket = this.service.typeElectricityEnergy;
-      this.marketCode = result.electricityAndEnergyCode;
+      this.marketCode = result.miningAndMineralCode;
       this.marketId = result.id;
     }
     else {
@@ -374,8 +361,7 @@ export class MiningMineralDetailCreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listTypes = result.data;
-          this.listTypeOfStation = this.listTypes.filter(t => t.objClass == 'TypeOfStation');
-          this.listTypeOfEnergy = this.listTypes.filter(t => t.objClass == 'TypeOfEnergy');
+          this.listTypeOfMining = this.listTypes.filter(t => t.objClass == 'TypeOfMining');
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -405,7 +391,7 @@ export class MiningMineralDetailCreateComponent implements OnInit {
 
           if (this.marketId == "" || this.marketId === undefined) {
             this.actionFormGroup.patchValue({
-              electricityAndEnergyCode: this.marketCode,
+              miningAndMineralCode: this.marketCode,
               marketDetailType: type1
             })
             this.isCreatePage = true

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ElecEnergyDetailService } from '@app/pages/zoning-management/shared/services/elec-energy-detail.service';
+import { MechMetalDetailService } from '@app/pages/zoning-management/shared/services/mech-metal-detail.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -32,7 +32,7 @@ export class MechMetalDetailDetailComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyDetailService, public toast: ToastrService,
+  constructor(public service: MechMetalDetailService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }
@@ -71,7 +71,7 @@ export class MechMetalDetailDetailComponent implements OnInit {
   }
 
   edit() {
-    this._marketDetailCreateComponent.marketCode = this.marketDetail.electricityAndEnergyCode;
+    this._marketDetailCreateComponent.marketCode = this.marketDetail.mechanicalAndMetallurgicalCode;
     // this._marketDetailCreateComponent.typeMarket = this.marketDetail.typeDetail.code;
     this._marketDetailCreateComponent.marketId = this.marketDetail.id;
     this._marketDetailCreateComponent.open();

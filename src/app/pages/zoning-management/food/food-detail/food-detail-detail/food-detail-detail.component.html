@@ -10,7 +10,7 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-electricity-energy-det' | translate}}</span>
+                <span>{{'zoning-management-food-det' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -22,7 +22,7 @@
                         <!-- Mã điện lực và năng lượng phân bổ -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-code' | translate}}:</p>
+                                {{'zoning-management-food-det-code' | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span class="font-weight-bold">{{marketDetail.code}}</span>
                             </div>
@@ -30,7 +30,7 @@
                         <!-- Tên điện lực và năng lượng -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-name' | translate}}:</p>
+                                {{'zoning-management-food-det-name' | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.name">{{marketDetail.name}}</span>
                                 <span *ngIf="!marketDetail.name" class="not-found-content"><i>{{'global_no-infor' |
@@ -63,7 +63,7 @@
                         <!-- Địa chỉ -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-address' |
+                                {{'zoning-management-food-det-address' |
                                 translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.address">{{marketDetail.address}}</span>
@@ -78,7 +78,7 @@
                         <!-- Loại trạm điện -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-type-of-station'
+                                {{'zoning-management-food-det-type-of-station'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.typeOfStation">{{marketDetail.typeOfStation.name}}</span>
@@ -91,7 +91,7 @@
                         <!-- Loại năng lượng -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-det-type-of-energy'
+                                {{'zoning-management-food-det-type-of-energy'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.typeOfEnergy">{{marketDetail.typeOfEnergy.name}}</span>
@@ -140,7 +140,7 @@
                         <!-- Mã dự án -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-code'
+                                {{'zoning-management-food-code'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span

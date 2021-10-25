@@ -4,8 +4,8 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { FoodModel } from '../../shared/models/food.model';
+import { FoodService } from '../../shared/services/food.service';
 import { FoodCreateComponent } from '../food-create/food-create.component';
 import { FoodDetailComponent } from '../food-detail/food-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -23,7 +23,7 @@ export class DetailFoodComponent implements OnInit {
   @ViewChild(FoodDetailComponent) _marketDetailComponent;
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
-  marketDetail: ElecEnergyModel = this.service.sample;
+  marketDetail: FoodModel = this.service.sample;
   isHidden: boolean = true;
 
   // delete modal
@@ -32,7 +32,7 @@ export class DetailFoodComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyService, public toast: ToastrService,
+  constructor(public service: FoodService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }

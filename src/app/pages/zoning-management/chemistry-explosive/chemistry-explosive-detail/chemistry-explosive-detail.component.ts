@@ -8,8 +8,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { ChemistryExplosiveDetailCreateComponent } from './chemistry-explosive-detail-create/chemistry-explosive-detail-create.component';
-import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
+import { ChemistryExplosiveDetailModel } from '../../shared/models/chemistry-explosive.model';
+import { ChemistryExplosiveDetailService } from '../../shared/services/chemistry-explosive-detail.service';
 import { ChemistryExplosiveDetailDetailComponent } from './chemistry-explosive-detail-detail/chemistry-explosive-detail-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
 
@@ -33,7 +33,7 @@ export class ChemistryExplosiveDetailComponent implements OnInit {
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listMarketDetail: ElecEnergyDetailModel[] = [];
+  listMarketDetail: ChemistryExplosiveDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -59,7 +59,7 @@ export class ChemistryExplosiveDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private marketDetailService: ElecEnergyDetailService, private authService: AuthService) {
+    private service: ChemistryExplosiveDetailService, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
@@ -75,11 +75,11 @@ export class ChemistryExplosiveDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.marketDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
-          this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
+          this.listMarketDetail = this.listMarketDetail.filter(item => item.chemistryAndExplosivesCode == this.marketCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -98,8 +98,8 @@ export class ChemistryExplosiveDetailComponent implements OnInit {
   }
 
   delete(id: string) {
-    this.title = "zoning-management-electricity-energy-confirm-delete_title";
-    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
+    this.title = "zoning-management-chemistry-explosives-confirm-delete_title";
+    this.subTitle = "zoning-management-chemistry-explosives-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -107,10 +107,10 @@ export class ChemistryExplosiveDetailComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.marketDetailService.delete($event).subscribe(rs => {
+      this.service.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-electricity-energy-det-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-chemistry-explosives-det-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

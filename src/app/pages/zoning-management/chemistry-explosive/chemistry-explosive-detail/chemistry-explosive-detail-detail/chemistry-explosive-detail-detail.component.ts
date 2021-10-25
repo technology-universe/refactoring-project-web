@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ElecEnergyDetailService } from '@app/pages/zoning-management/shared/services/elec-energy-detail.service';
+import { ChemistryExplosiveDetailService } from '@app/pages/zoning-management/shared/services/chemistry-explosive-detail.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -32,7 +32,7 @@ export class ChemistryExplosiveDetailDetailComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyDetailService, public toast: ToastrService,
+  constructor(public service: ChemistryExplosiveDetailService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }
@@ -71,7 +71,7 @@ export class ChemistryExplosiveDetailDetailComponent implements OnInit {
   }
 
   edit() {
-    this._marketDetailCreateComponent.marketCode = this.marketDetail.electricityAndEnergyCode;
+    this._marketDetailCreateComponent.marketCode = this.marketDetail.chemistryAndExplosivesCode;
     // this._marketDetailCreateComponent.typeMarket = this.marketDetail.typeDetail.code;
     this._marketDetailCreateComponent.marketId = this.marketDetail.id;
     this._marketDetailCreateComponent.open();
@@ -83,8 +83,8 @@ export class ChemistryExplosiveDetailDetailComponent implements OnInit {
   }
 
   delete() {
-    this.title = "zoning-management-electricity-energy-confirm-delete_titl";
-    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
+    this.title = "zoning-management-chemistry-explosives-confirm-delete_titl";
+    this.subTitle = "zoning-management-chemistry-explosives-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();
   }
@@ -95,7 +95,7 @@ export class ChemistryExplosiveDetailDetailComponent implements OnInit {
       this.service.delete(this.marketDetail.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-electricity-energy-det-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-chemistry-explosives-det-delete-success'));
 
           this.back();
         } else {
