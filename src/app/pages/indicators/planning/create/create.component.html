@@ -9,7 +9,9 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_planning' | translate}}</li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="isCreatePage" class="breadcrumb-item" aria-current="page">{{'indicator-plan-create' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-plan-update' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -38,7 +40,7 @@
                         <input type="hidden" formControlName="id">
 
                         <div class="row">
-                            <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}</label>
+                            <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <select class="custom-select" formControlName="report" (change)="onReportChange($event.target.value)">
                                     <option *ngFor="let report of reports" [value]="report.type">{{report.name}}</option>
@@ -47,7 +49,7 @@
                         </div>
 
                         <div class="row">
-                            <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
+                            <label for="name" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-8 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
                                 <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
@@ -74,7 +76,7 @@
                             <div class="col-lg-1 col-md-1"><button style="height: 38px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button></div>
 
                             <!-- Forecast -->
-                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}</label>
+                            <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-2 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}:</label>
                             <div class="col-lg-1 col-md-2"><input type="text" class="form-control form-control-lg" id="growthRate" formControlName="growthRate"></div>
                             
                             <!-- Forecast UnitId -->
@@ -88,7 +90,7 @@
 
                         <ng-container *ngIf="actionFormGroupComtrol.report.value == '1'">
                             <div class="row">
-                                <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}</label>
+                                <label for="year" class="align-self-center col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
                                 <div class="col-lg-3 col-md-3">
                                     <select class="custom-select" formControlName="year">
                                         <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
@@ -97,7 +99,7 @@
 
                                 <div class="col-lg-1 col-md-1"></div>
 
-                                <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}</label>
+                                <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}:</label>
                                 <div class="col-lg-3 col-md-2">
                                     <select class="custom-select" formControlName="origin">
                                         <option *ngFor="let origin of origins" [value]="origin.origin">{{origin.origin}}</option>

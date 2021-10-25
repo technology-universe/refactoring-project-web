@@ -165,9 +165,9 @@
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
-    "sidebar-menu-indicators_target": "Chỉ tiêu",
-    "sidebar-menu-indicators_valuetarget": "Cập nhật dữ liệu cho các chỉ tiêu",
+    "sidebar-menu-indicators_valuetarget": "Cập nhật dữ liệu chỉ tiêu",
     "sidebar-menu-indicators_report": "Xem báo cáo",
+    "sidebar-menu-indicators_year": "Cấu hình năm báo cáo",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
     "sidebar-menu-statistic_profile_license": "Báo cáo thống kê Hồ sơ - Giấy phép",
@@ -1528,8 +1528,7 @@
     "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",
     "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
  
-    "indicator-time": "Mốc thời gian",
-    "indicator-time_label": "Tháng báo cáo",
+    "indicator-time": "Tháng báo cáo",
 
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
