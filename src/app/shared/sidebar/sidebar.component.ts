@@ -230,26 +230,26 @@ export class SidebarComponent implements OnInit {
           routerLink: "/zoning-management/stage",
         }]
       }, {
-        name: "Quản lý chỉ tiêu",
+        name: this.translate.instant("sidebar-menu-indicators"),
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
         isAdmin: false,
         child: [
           {
-            name: "Kế hoạch, chỉ tiêu",
+            name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning",
           },
           {
-            name: "Cập nhật dữ liệu cho các chỉ tiêu",
+            name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
             routerLink: "/indicators/value-target",
           },
           {
-            name: "Xem báo cáo",
+            name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/report",
           },
           {
-            name: "Cấu hình năm báo cáo",
+            name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
           }
         ]

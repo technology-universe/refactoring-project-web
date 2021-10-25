@@ -29,21 +29,20 @@ import { PlanForecastService } from '../../shared/services/plan-forecast.service
 export class AddDataComponent implements OnInit {
 
     planId: string;
+    planDetail: PlanModel;
     timeId: string;
     planForecastId: string;
 
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
-    planDetail: PlanModel;
+    module: string;
 
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
 
     times: TimeModel[] = [];
     currentTimeId: string;
-
-    module: string;
-
+    
     valueTargetListTargets: ValueTargetListTargetModel[];
 
     units: UnitModel[] = [];

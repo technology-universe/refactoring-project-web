@@ -32,6 +32,10 @@ import { LpgComponent } from '../lpg/lpg.component';
 import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
 import { LayerFormComponent } from '../layer-form/layer-form.component';
 import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
+import { FoodComponent } from '../food/food.component';
+import { MiningMineralComponent } from '../mining-mineral/mining-mineral.component';
+import { ChemistryExplosiveComponent } from '../chemistry-explosive/chemistry-explosive.component';
+import { MechMetalComponent } from '../mech-metal/mech-metal.component';
 
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MarketDetailService } from '../shared/services/market-detail.service';
@@ -79,11 +83,10 @@ export class MainComponent implements AfterViewInit {
   @ViewChild(LayerFormComponent) _layerForm;
   @ViewChild(ElectricityEnergyComponent) _electricityEnergy;
   @ViewChild(LogisticsServiceComponent) _logisticsService;
-  
-  // @ViewChild(LayerFormComponent) _food;
-  // @ViewChild(LayerFormComponent) _miningMineral;
-  // @ViewChild(LayerFormComponent) _chemistryExplosive;
-  // @ViewChild(LayerFormComponent) _mechMetal;
+  @ViewChild(FoodComponent) _food;
+  @ViewChild(MiningMineralComponent) _miningMineral;
+  @ViewChild(ChemistryExplosiveComponent) _chemistryExplosive;
+  @ViewChild(MechMetalComponent) _mechMetal;
 
   @Input() data: any;
   // map
@@ -1069,7 +1072,7 @@ export class MainComponent implements AfterViewInit {
             this.foodDetailService.wardCode = this.addingFeatureDistWard.ward.code;
             this.foodDetailService.distWard = this.addingFeatureDistWard;
           }
-          // this._food.unHide();
+          this._food.unHide();
           break;
         case "mining-mineral":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -1081,7 +1084,7 @@ export class MainComponent implements AfterViewInit {
             this.miningMineralDetailService.wardCode = this.addingFeatureDistWard.ward.code;
             this.miningMineralDetailService.distWard = this.addingFeatureDistWard;
           }
-          // this._miningMineral.unHide();
+          this._miningMineral.unHide();
           break;
         case "chemistry-explosive":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -1093,7 +1096,7 @@ export class MainComponent implements AfterViewInit {
             this.chemistryExplosiveDetailService.wardCode = this.addingFeatureDistWard.ward.code;
             this.chemistryExplosiveDetailService.distWard = this.addingFeatureDistWard;
           }
-          // this._chemistryExplosive.unHide();
+          this._chemistryExplosive.unHide();
           break;
         case "mech-metal":
           if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
@@ -1105,7 +1108,7 @@ export class MainComponent implements AfterViewInit {
             this.mechMetalDetailService.wardCode = this.addingFeatureDistWard.ward.code;
             this.mechMetalDetailService.distWard = this.addingFeatureDistWard;
           }
-          // this._mechMetal.unHide();
+          this._mechMetal.unHide();
           break;
         default:
           break;
@@ -1492,11 +1495,11 @@ export class MainComponent implements AfterViewInit {
   //#region food
   openFood() {
     if (!this.isShowFood) {
-      // this._food.open();
+      this._food.open();
       this.isShowFood = !this.isShowFood;
       this.closeOtherWidgets("food");
     }
-    // else this._food.close();
+    else this._food.close();
   }
 
   closeFood() {
@@ -1507,11 +1510,11 @@ export class MainComponent implements AfterViewInit {
   //#region mining mineral
   openMiningMineral() {
     if (!this.isShowMiningMineral) {
-      // this._miningMineral.open();
+      this._miningMineral.open();
       this.isShowMiningMineral = !this.isShowMiningMineral;
       this.closeOtherWidgets("mining-mineral");
     }
-    // else this._miningMineral.close();
+    else this._miningMineral.close();
   }
 
   closeMiningMineral() {
@@ -1522,11 +1525,11 @@ export class MainComponent implements AfterViewInit {
   //#region Chemistry Explosive 
   openChemistryExplosive() {
     if (!this.isShowChemistryExplosive) {
-      // this._miningMineral.open();
+      this._chemistryExplosive.open();
       this.isShowChemistryExplosive = !this.isShowChemistryExplosive;
       this.closeOtherWidgets("chemistry-explosive");
     }
-    // else this._miningMineral.close();
+    else this._chemistryExplosive.close();
   }
 
   closeChemistryExplosive() {
@@ -1537,11 +1540,11 @@ export class MainComponent implements AfterViewInit {
   //#region mech metal 
   openMechMetal() {
     if (!this.isShowMechMetal) {
-      // this._mechMetal.open();
+      this._mechMetal.open();
       this.isShowMechMetal = !this.isShowMechMetal;
       this.closeOtherWidgets("mech-metal");
     }
-    // else this._miningMineral.close();
+    else this._mechMetal.close();
   }
 
   closeMechMetal() {

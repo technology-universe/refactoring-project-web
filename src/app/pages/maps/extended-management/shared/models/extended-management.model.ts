@@ -1,4 +1,4 @@
-export class BackupDataModel {
+export class BaseEntModel {
     period: string;
     time: string;
     weekly_day: string;
@@ -6,3 +6,4 @@ export class BackupDataModel {
     monthly_arg: string;
     save_folder: string;
 }
+

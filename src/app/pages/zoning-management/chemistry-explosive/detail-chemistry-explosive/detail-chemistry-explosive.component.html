@@ -1,8 +1,8 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <chemistry-explosive-detail-create [marketId]="marketId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()">
-    </chemistry-explosive-detail-create>
-    <chemistry-explosive-detail-detail (onClose)="closeMarketDetail()" (choseLocationIndCltDet)="choseLocation()">
-    </chemistry-explosive-detail-detail>
+    <chemistry-explosive-create [marketId]="marketId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()">
+    </chemistry-explosive-create>
+    <chemistry-explosive-detail (onClose)="closeMarketDetail()" (choseLocationIndCltDet)="choseLocation()">
+    </chemistry-explosive-detail>
 
     <div class="card-header">
         <div class="row">
@@ -11,7 +11,7 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-electricity-energy-detail' | translate}}</span>
+                <span>{{'zoning-management-chemistry-explosives-detail' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -58,7 +58,7 @@
                         <!-- Số quy hoạch được phân bố -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-num-of-planning' |
+                                {{'zoning-management-chemistry-explosives-num-of-planning' |
                                 translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.numOfPlanning">{{marketDetail.numOfPlanning}}</span>

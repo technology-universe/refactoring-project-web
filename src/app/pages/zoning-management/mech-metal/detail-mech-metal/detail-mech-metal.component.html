@@ -1,8 +1,8 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <mech-metal-detail-create [marketId]="marketId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()">
-    </mech-metal-detail-create>
-    <mech-metal-detail-detail (onClose)="closeMarketDetail()" (choseLocationIndCltDet)="choseLocation()">
-    </mech-metal-detail-detail>
+    <mech-metal-create [marketId]="marketId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()">
+    </mech-metal-create>
+    <mech-metal-detail (onClose)="closeMarketDetail()" (choseLocationIndCltDet)="choseLocation()">
+    </mech-metal-detail>
 
     <div class="card-header">
         <div class="row">
@@ -11,7 +11,7 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span>{{'zoning-management-electricity-energy-detail' | translate}}</span>
+                <span>{{'zoning-management-mechanical-metallurgical-detail' | translate}}</span>
             </h4>
         </div>
     </div>
@@ -58,7 +58,7 @@
                         <!-- Số quy hoạch được phân bố -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-electricity-energy-num-of-planning' |
+                                {{'zoning-management-mechanical-metallurgical-num-of-planning' |
                                 translate}}:</p>
                             <div class="col-lg-5 col-md-4">
                                 <span *ngIf="marketDetail.numOfPlanning">{{marketDetail.numOfPlanning}}</span>

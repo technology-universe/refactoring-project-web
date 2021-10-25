@@ -17,22 +17,15 @@ export class MiningMineralDetailService {
         districtCode: '',
         wardCode: '',
         address: '',
-        power: '',
-        typeOfStation: {
+        quantity: '',
+        typeOfMining: {
             id: '',
             createdAt: '',
             code: '',
             name: '',
             objClass: '',
         },
-        typeOfEnergy: {
-            id: '',
-            createdAt: '',
-            code: '',
-            name: '',
-            objClass: '',
-        },
-        electricityAndEnergyCode: '',
+        miningAndMineralCode: '',
         createdAt: '',
         updatedAt: ''
     }

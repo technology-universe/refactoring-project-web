@@ -17,22 +17,22 @@ export class MechMetalDetailService {
         districtCode: '',
         wardCode: '',
         address: '',
-        power: '',
-        typeOfStation: {
+        quantity: '',
+        typeOfMechanical: {
             id: '',
             createdAt: '',
             code: '',
             name: '',
             objClass: '',
         },
-        typeOfEnergy: {
+        typeOfMetallurgical: {
             id: '',
             createdAt: '',
             code: '',
             name: '',
             objClass: '',
         },
-        electricityAndEnergyCode: '',
+        mechanicalAndMetallurgicalCode: '',
         createdAt: '',
         updatedAt: ''
     }

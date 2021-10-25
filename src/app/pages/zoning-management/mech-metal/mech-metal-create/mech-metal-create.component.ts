@@ -8,8 +8,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { MechMetalDetailComponent } from '../mech-metal-detail/mech-metal-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { MechMetalModel } from '../../shared/models/mech-metal.model';
+import { MechMetalService } from '../../shared/services/mech-metal.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
@@ -41,7 +41,7 @@ export class MechMetalCreateComponent implements OnInit {
   activeUrl: string = "";
   isCreatePage: boolean;
   actionFormGroup: FormGroup;
-  marketDetail: ElecEnergyModel;
+  marketDetail: MechMetalModel;
   isHidden: boolean = true;
   isShowMarketDetail: boolean = false;
   marketCode: string = "";
@@ -56,7 +56,7 @@ export class MechMetalCreateComponent implements OnInit {
   numberOfTarget: string;
   diary: string;
 
-  constructor(public service: ElecEnergyService, public targetPlanningService: TargetPlanningService,
+  constructor(public service: MechMetalService, public targetPlanningService: TargetPlanningService,
     public diaryPlanningService: DiaryPlanningService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private stageService: StageService, private authService: AuthService) {
@@ -153,7 +153,7 @@ export class MechMetalCreateComponent implements OnInit {
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as ElecEnergyModel;
+    let data = form as MechMetalModel;
 
     const reqObjectData = {
       'id': data.id ? data.id : null,
