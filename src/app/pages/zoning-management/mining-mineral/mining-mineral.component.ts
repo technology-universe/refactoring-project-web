@@ -9,8 +9,8 @@ import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { MiningMineralCreateComponent } from './mining-mineral-create/mining-mineral-create.component';
 import { StageModel } from '../shared/models/stage.model';
-import { ElecEnergyModel } from '../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../shared/services/elec-energy.service';
+import { MiningMineralModel } from '../shared/models/mining-mineral.model';
+import { MiningMineralService } from '../shared/services/mining-mineral.service';
 import { DetailMiningMineralComponent } from './detail-mining-mineral/detail-mining-mineral.component';
 import { AuthService } from '@core/services/auth/auth.service';
 
@@ -32,7 +32,7 @@ export class MiningMineralComponent implements OnInit {
   @Output() choseLocationMain = new EventEmitter<object>();
 
   //#region variable constant
-  listElectricityEnergy: ElecEnergyModel[] = [];
+  listElectricityEnergy: MiningMineralModel[] = [];
   page: number = 1;
   pageSize: number = 10;
 
@@ -60,7 +60,7 @@ export class MiningMineralComponent implements OnInit {
 
   constructor(public toast: ToastrService,
     public translate: TranslateService, public stageService: StageService,
-    private elecEnergyService: ElecEnergyService, public activatedRoute: ActivatedRoute, private authService: AuthService) {
+    private service: MiningMineralService, public activatedRoute: ActivatedRoute, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
@@ -75,7 +75,7 @@ export class MiningMineralComponent implements OnInit {
   //#region load data & crud data
   searchData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      this.elecEnergyService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.service.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listElectricityEnergy = result.data;
@@ -109,7 +109,7 @@ export class MiningMineralComponent implements OnInit {
   submit($event) {
     this.deleteModal.close();
     try {
-      this.elecEnergyService.delete($event).subscribe(rs => {
+      this.service.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
@@ -147,7 +147,7 @@ export class MiningMineralComponent implements OnInit {
 
   choseLocation() {
     this.choseLocationMain.emit({
-      widget: "electricity-energy"
+      widget: "mining-mineral"
     });
     this.isHidden = true;
   }
@@ -176,7 +176,7 @@ export class MiningMineralComponent implements OnInit {
       }
       this.passStageCode = this.stage
       this._electricityEnergyCreate.passStageCode = this.passStageCode
-      this.elecEnergyService.elecEnergyId = id
+      this.service.elecEnergyId = id
       this._electricityEnergyCreate.open();
       this.isShowCreate = !this.isShowCreate;
     }
@@ -213,7 +213,7 @@ export class MiningMineralComponent implements OnInit {
   openDetailComponent(id: string) {
     if (!this.isShowDetail) {
       this._detailComponent.marketId = id;
-      this.elecEnergyService.elecEnergyId = id;
+      this.service.elecEnergyId = id;
       this._detailComponent.open();
       this.isShowDetail = !this.isShowDetail;
     }

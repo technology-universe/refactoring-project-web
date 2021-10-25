@@ -4,8 +4,8 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { MechMetalModel } from '../../shared/models/mech-metal.model';
+import { MechMetalService } from '../../shared/services/mech-metal.service';
 import { MechMetalCreateComponent } from '../mech-metal-create/mech-metal-create.component';
 import { MechMetalDetailComponent } from '../mech-metal-detail/mech-metal-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
@@ -23,7 +23,7 @@ export class DetailMechMetalComponent implements OnInit {
   @ViewChild(MechMetalDetailComponent) _marketDetailComponent;
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
-  marketDetail: ElecEnergyModel = this.service.sample;
+  marketDetail: MechMetalModel = this.service.sample;
   isHidden: boolean = true;
 
   // delete modal
@@ -32,7 +32,7 @@ export class DetailMechMetalComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyService, public toast: ToastrService,
+  constructor(public service: MechMetalService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private authService: AuthService) {
   }

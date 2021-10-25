@@ -8,8 +8,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { MechMetalDetailCreateComponent } from './mech-metal-detail-create/mech-metal-detail-create.component';
-import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
+import { MechMetalDetailModel } from '../../shared/models/mech-metal.model';
+import { MechMetalDetailService } from '../../shared/services/mech-metal-detail.service';
 import { MechMetalDetailDetailComponent } from './mech-metal-detail-detail/mech-metal-detail-detail.component';
 import { AuthService } from '@core/services/auth/auth.service';
 
@@ -33,7 +33,7 @@ export class MechMetalDetailComponent implements OnInit {
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listMarketDetail: ElecEnergyDetailModel[] = [];
+  listMarketDetail: MechMetalDetailModel[] = [];
 
   page: number = 1;
   pageSize: number = 10;
@@ -59,7 +59,7 @@ export class MechMetalDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private marketDetailService: ElecEnergyDetailService, private authService: AuthService) {
+    private marketDetailService: MechMetalDetailService, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
@@ -79,7 +79,7 @@ export class MechMetalDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
-          this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
+          this.listMarketDetail = this.listMarketDetail.filter(item => item.mechanicalAndMetallurgicalCode == this.marketCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

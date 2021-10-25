@@ -6,8 +6,8 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ElecEnergyDetailModel, ObjTypeModel } from '../../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../../shared/services/elec-energy-detail.service';
+import { FoodDetailModel, ObjTypeModel } from '../../../shared/models/food.model';
+import { FoodDetailService } from '../../../shared/services/food-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
@@ -35,7 +35,7 @@ export class FoodDetailCreateComponent implements OnInit {
   modalType: string;
 
   isHidden: boolean = true;
-  listDetail: ElecEnergyDetailModel;
+  listDetail: FoodDetailModel;
 
   indCluster: string = "";
   isShowCreate: boolean = false;
@@ -44,7 +44,7 @@ export class FoodDetailCreateComponent implements OnInit {
   actionFormGroup: FormGroup;
   listDistrictCodes: DistrictModel[] = [];
   listWardCodes: WardModel[] = [];
-  listClusters: ElecEnergyDetailModel[] = [];
+  listClusters: FoodDetailModel[] = [];
   listTypes: ObjTypeModel[] = [];
   isCreatePage: boolean = true;
   districtWardModel: any;
@@ -56,7 +56,7 @@ export class FoodDetailCreateComponent implements OnInit {
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
-    public service: ElecEnergyDetailService,
+    public service: FoodDetailService,
     private authService: AuthService) {
   }
 
@@ -122,7 +122,7 @@ export class FoodDetailCreateComponent implements OnInit {
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as ElecEnergyDetailModel;
+    let data = form as FoodDetailModel;
 
     let districtValue = {
       'code': data.districtCode

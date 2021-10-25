@@ -8,8 +8,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { MiningMineralDetailComponent } from '../mining-mineral-detail/mining-mineral-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { MiningMineralModel } from '../../shared/models/mining-mineral.model';
+import { MiningMineralService } from '../../shared/services/mining-mineral.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
@@ -42,7 +42,7 @@ export class MiningMineralCreateComponent implements OnInit {
   activeUrl: string = "";
   isCreatePage: boolean;
   actionFormGroup: FormGroup;
-  marketDetail: ElecEnergyModel;
+  marketDetail: MiningMineralModel;
   isHidden: boolean = true;
   isShowMarketDetail: boolean = false;
   marketCode: string = "";
@@ -57,7 +57,7 @@ export class MiningMineralCreateComponent implements OnInit {
   numberOfTarget: string;
   diary: string;
 
-  constructor(public service: ElecEnergyService, public targetPlanningService: TargetPlanningService,
+  constructor(public service: MiningMineralService, public targetPlanningService: TargetPlanningService,
     public diaryPlanningService: DiaryPlanningService, public toast: ToastrService,
     public activatedRoute: ActivatedRoute, public translate: TranslateService,
     private stageService: StageService, private authService: AuthService) {
@@ -154,7 +154,7 @@ export class MiningMineralCreateComponent implements OnInit {
 
   submit() {
     const form = this.actionFormGroup.value;
-    let data = form as ElecEnergyModel;
+    let data = form as MiningMineralModel;
 
     const reqObjectData = {
       'id': data.id ? data.id : null,

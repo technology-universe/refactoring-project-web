@@ -12,16 +12,15 @@
         </nav>
     </div>
     <div class="row">
-        <div class="col-md-3 pr-1 pl-1 pt-0 pb-0 col-12 stretch-card">
-            <extended-management-selection 
+        <div class="col-lg-3 col-md-4 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
+            <!-- <extended-management-selection 
                 (onSelectionLayer)="onSubscribeSelectionLayer($event)" 
                 (onSelectionEnterprise)="onSubscribeSelectionEnterpriseFromSelection($event)" class="w-100">
-            </extended-management-selection>
+            </extended-management-selection> -->
+            <selection-extended (onSelectedExtendedClass)="onSelectedExtendedObjClass($event)" class="w-100"></selection-extended>
         </div>
-        <div class="col-md-9 pr-1 pl-1 pt-0 pb-0 col-12 stretch-card">
-            <extended-management-maps
-                (onSelectionEnterprise)="onSubscribeSelectionEnterpriseFromMaps($event)" class="w-100">
-            </extended-management-maps>
+        <div class="col-lg-9 col-md-8 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
+            <extended-management-maps class="w-100"></extended-management-maps>
         </div>
     </div>
 </div>
