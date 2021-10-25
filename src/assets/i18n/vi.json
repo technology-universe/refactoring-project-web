@@ -83,6 +83,7 @@
     "global-evening": "Tối",
     "global-from": "Từ",
     "global-to": "Đến",
+    "global-for": "Để",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -418,7 +419,7 @@
     "extended-management-data_layer-placeholder": "--- Loại Doanh nghiệp/Cơ sở ---",
     "extended-management-enterprise-title": "Doanh nghiệp/Cơ sở",
     "extended-management-enterprise-placeholder": "--- Doanh nghiệp/Cơ sở ---",
-    "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để ...",
+    "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",

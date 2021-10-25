@@ -25,6 +25,7 @@ export class MapsComponent implements AfterViewInit {
   @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
   @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
 
+  isHiddenMap: boolean = true;
   _map: any;
   _view: any;
   _layerCode: string;
@@ -109,6 +110,16 @@ export class MapsComponent implements AfterViewInit {
 
   subscribeFromSelectionExtended(data: ObjClassEvent){
     this.selectionExtendedLayer = data.objClass;
+  }
+
+  setExtendedName(){
+    let name = "";
+    if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
+    return name;
+  }
+
+  toggleShowHide() {
+    this.isHiddenMap = !this.isHiddenMap;
   }
 
   onSelectDataLayer($event){

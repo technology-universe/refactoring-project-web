@@ -1,7 +1,11 @@
 <div [hidden]="!selectionExtendedLayer.id">
     <div class="header-selection">
         <div class="row">
-            <p class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">{{'extended-management-selection_recommend' | translate}}</p>
+            <p class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
+                {{'extended-management-selection_recommend' | translate}} 
+                <!-- {{setExtendedName()}} -->
+                {{selectionExtendedLayer.name}}
+            </p>
             <div class="col-md-6 col-12 pl-3 pr-3">
                 <div class="title">
                     <span>{{'extended-management-data_layer-title' | translate}}</span>
@@ -20,7 +24,7 @@
             </div>
         </div>
     </div>
-    <div class="map-view" #map>
-        
-    </div>
+    <button (click)="toggleShowHide()">Ẩn/Hiện</button>
+    <extended-form [hidden]="isHiddenMap"></extended-form>
+    <div class="map-view" #map [hidden]="!isHiddenMap"></div>
 </div>
