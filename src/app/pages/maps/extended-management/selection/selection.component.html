@@ -4,7 +4,7 @@
             <div class="title">
                 <span>{{'extended-management-extended_layer-title' | translate}}</span>
             </div> 
-            <div class="mb-2">
+            <!-- <div class="mb-2">
                 <selectbox-w-search #selectboxExtendedLayerId [searchId]="'searchSelectboxExtendedLayerId'" [data]="listExtendedLayers" [title]="'search-widget-selectbox_title'" (onSelect)="onSelectExtendedLayer($event)"></selectbox-w-search>
             </div>
             <div class="title mt-3">
@@ -44,14 +44,14 @@
                 <div class="mt-2" *ngIf="showingEnterprises.length == 0">
                     <i class="not-found-content">{{'global_not-found' | translate}}</i>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
-    <div class="card-footer" *ngIf="listEnterprises.length">
+    <!-- <div class="card-footer" *ngIf="listEnterprises.length">
         <ngb-pagination 
             [(page)]="page" (pageChange)="changePage($event)"
             [pageSize]="pageSize" [collectionSize]="listEnterprises.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
             aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
         </ngb-pagination> 
-    </div>
+    </div> -->
 </div>

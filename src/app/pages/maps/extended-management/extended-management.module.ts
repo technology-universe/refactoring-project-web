@@ -7,9 +7,10 @@ import { ExtendedManagementRoutingModule } from './extended-management-routing.m
 import { ExtendedManagementComponent } from './extended-management.component';
 import { SelectionComponent } from './selection/selection.component';
 import { MapsComponent } from './maps/maps.component';
+import { SelectionExtendedComponent } from './selection-extended/selection-extended.component';
 
 @NgModule({
-  declarations: [ExtendedManagementComponent, SelectionComponent, MapsComponent],
+  declarations: [ExtendedManagementComponent, SelectionComponent, MapsComponent, SelectionExtendedComponent],
   imports: [
     CommonModule,
     ExtendedManagementRoutingModule,
