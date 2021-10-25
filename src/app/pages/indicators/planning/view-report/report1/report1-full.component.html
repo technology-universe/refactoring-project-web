@@ -7,7 +7,13 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+                <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
+
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewReport' | translate}}</li>
             </ol>
         </nav>
     </div>

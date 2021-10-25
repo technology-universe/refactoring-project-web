@@ -21,7 +21,9 @@ export class PlanningTimeComponent implements OnInit {
 
   planId: string;
   planDetail: PlanModel;
-  activeUrl: string = "";
+  
+  module: string;
+  allowEdit: boolean;
 
   times: TimeModel[] = [];
 
@@ -37,9 +39,6 @@ export class PlanningTimeComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-
-  module: string;
-  allowEdit: boolean;
 
   isLoading: boolean;
 
@@ -58,11 +57,7 @@ export class PlanningTimeComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe(params => {
       this.module = params['Module'];
     });
-    this.routerService.events.subscribe((val) => {
-      if (val instanceof NavigationEnd) {
-        this.activeUrl = val.url;
-      }
-    })
+    
     if (this.module == "report") { this.allowEdit = false } else { this.allowEdit = true }
   }
 
