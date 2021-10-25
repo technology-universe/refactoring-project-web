@@ -83,6 +83,7 @@
     "global-evening": "Tối",
     "global-from": "Từ",
     "global-to": "Đến",
+    "global-for": "Để",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -164,9 +165,9 @@
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
-    "sidebar-menu-indicators_target": "Chỉ tiêu",
-    "sidebar-menu-indicators_valuetarget": "Cập nhật dữ liệu cho các chỉ tiêu",
+    "sidebar-menu-indicators_valuetarget": "Cập nhật dữ liệu chỉ tiêu",
     "sidebar-menu-indicators_report": "Xem báo cáo",
+    "sidebar-menu-indicators_year": "Cấu hình năm báo cáo",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
     "sidebar-menu-statistic_profile_license": "Báo cáo thống kê Hồ sơ - Giấy phép",
@@ -413,10 +414,12 @@
     "schedule-day_off_delete_success": "Xóa lịch nghỉ thành công",
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
 
-    "extended-management-extended_layer-title": "Lớp dữ liệu mở rộng",
-    "extended-management-data_layer-title": "Lớp dữ liệu Công thương",
-    "extended-management-enterprise-title": "Thông tin doanh nghiệp",
-    "extended-management-selection_recommend": "Vui lòng chọn Lớp dữ liệu mở rộng và Lớp dữ liệu Công thương để xem Thông tin doanh nghiệp",
+    "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
+    "extended-management-data_layer-title": "Loại Doanh nghiệp/Cơ sở",
+    "extended-management-data_layer-placeholder": "--- Loại Doanh nghiệp/Cơ sở ---",
+    "extended-management-enterprise-title": "Doanh nghiệp/Cơ sở",
+    "extended-management-enterprise-placeholder": "--- Doanh nghiệp/Cơ sở ---",
+    "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",
@@ -541,7 +544,14 @@
     "validate-required_require": "Vui lòng chọn Ràng buộc dữ liệu",
     "validate-url_invalid": "Đường dẫn không hợp lệ",
     "validate-start_date_require": "Vui lòng chọn ngày bắt đầu",
+    "validate-format-start_date_require": "Ngày bắt đầu không hợp lệ",
+
     "validate-end_date_require": "Vui lòng chọn ngày kết thúc",
+    "validate-format-end_date_require": "Ngày kết thúc không hợp lệ",
+    "validate-start-end_date": "Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc!",
+
+
+
     "validate-day_off_name_require": "Vui lòng nhập vào Nội dung lịch nghỉ",
     "validate-day_off_name_invalid": "Nội dung lịch nghỉ không hợp lệ (Gợi ý: Nội dung lịch nghỉ chứa tối đa 255 ký tự, chỉ chứa chữ (bao gồm in hoa và thường), số và các ký tự '_', '-', '(', ')', '.', ',', ';', '/')",
     "validate-base_step_require": "Vui lòng chọn Bước cơ bản",
@@ -798,6 +808,8 @@
     "statistic-data-fundingSupport" :"Kinh phí hỗ trợ",
     "statistic-data-licenseStatus" :"Tình trạng cấp Giấy phép",
     "statistic-data-operationType" :"Loại hình hoạt động",
+    "statistic-data-nameBranchStore" :"Tên chi nhánh/cửa hàng",
+
 
 
     
@@ -1516,8 +1528,7 @@
     "indicator-target-confirmdelete_title": "Chắc chắn xóa chỉ tiêu?",
     "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
  
-    "indicator-time": "Mốc thời gian",
-    "indicator-time_label": "Tháng báo cáo",
+    "indicator-time": "Tháng báo cáo",
 
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
@@ -2452,6 +2463,6 @@
     
 	
 	
-	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch"
+	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
+    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ."
 }
-

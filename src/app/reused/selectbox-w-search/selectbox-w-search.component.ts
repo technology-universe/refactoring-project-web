@@ -11,6 +11,7 @@ export class SelectboxWSearchComponent implements OnInit {
   @Input() data: any;
   @Input() searchId: any;
   @Input() title: string;
+  @Input() disabled: boolean;
   @Output() onSelect = new EventEmitter<any>();
 
   searchKey: string = "";
@@ -22,7 +23,8 @@ export class SelectboxWSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
-   this.firstTitle = this.title;
+    if (typeof this.disabled != "boolean") this.disabled = false;
+    this.firstTitle = this.title;
   }
 
   onClickDropdown(){

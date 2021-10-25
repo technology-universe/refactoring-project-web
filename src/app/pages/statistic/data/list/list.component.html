@@ -28,7 +28,7 @@
                             <div class="mb-2">
                                 <searchbox [id]='"statsSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                             </div>
-                            <div class="table-responsive">
+                            <div class="">
                                 <table class="table table-borderless table-hover">
                                     <tbody *ngIf="dataStatistic.length > 0">
                                         <tr *ngFor="let stats of dataStatistic" 
@@ -68,8 +68,9 @@
             </perfect-scrollbar>
         </div>
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
-            <div style="background-color: white; padding:1rem; width: 100%; margin-bottom: 1rem; height: 57.58px;">
-                Thông tin chi tiết thống kê theo thời gian/địa điểm
+            <div class="headerInfo">
+                
+                <p class="center">Thông tin chi tiết thống kê theo thời gian/địa điểm</p>
                 <!-- <button class="btn btn-success" title="{{'statistic-save' | translate}}" (click)="openSaveStatisticModal()"><i class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
                 <button class="btn btn-info ml-2" title="{{'statistic-list_saving_data-title' | translate}}" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button> -->
             </div>
