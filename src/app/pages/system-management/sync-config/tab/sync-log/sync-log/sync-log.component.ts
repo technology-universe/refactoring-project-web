@@ -62,6 +62,7 @@ export class SyncLogComponent implements OnInit {
     search($event) {
         this.pageIndex = 1
         this.searchKey = $event['search_string']
+        this.searchKey = encodeURIComponent(this.searchKey)
         this.getList(this.pageIndex, this.pageSize, this.sortBy, this.sortOrder, this.searchKey)
     }
 

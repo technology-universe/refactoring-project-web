@@ -5,5 +5,6 @@ export class TimeModel {
     label: string
     startDate: Date
     endDate: Date
+    show: string
     order: number
 }

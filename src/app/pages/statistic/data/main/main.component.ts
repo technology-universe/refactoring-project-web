@@ -15,9 +15,42 @@ import { ToastrService } from 'ngx-toastr';
 
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
-
+import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { Injectable } from '@angular/core';
 
 const moment = _moment;
+function padNumber(value: number | null) {
+  if (!isNaN(value) && value !== null) {
+    return `${value}`.slice(-4);
+  } else {
+    return '';
+  }
+}
+
+@Injectable()
+export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
+  parse(value: string): NgbDateStruct | null {
+    if (value) {
+      const dateParts = value.trim().split('-');
+
+      let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
+      const dateLabels = Object.keys(dateObj);
+
+      dateParts.forEach((datePart, idx) => {
+        dateObj[dateLabels[idx]] = parseInt(datePart, 10) || <any>null;
+      });
+      return dateObj;
+    }
+    return null;
+  }
+
+  format(date: NgbDateStruct | null): string {
+    return date ?
+      `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` :
+      '';
+  }
+}
+
 
 @Component({
   selector: 'app-main',
@@ -35,10 +68,11 @@ export class MainComponent implements OnInit {
   layer: layer[];
   data: dataCreateApi;
   years: any[] = [];
+  ////date
+  selected: any;
 
   /////////////
   @ViewChild(ReportSaveModalComponent) saveReportModal;
-
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
   listCriterion: [];
@@ -62,7 +96,11 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
-  valid: boolean = false;
+  validFrom: boolean = false;
+  validTo: boolean = false;
+  validAll: boolean = false;
+
+
 
 
   isHiddenEditorWidget: boolean = true;
@@ -96,19 +134,20 @@ export class MainComponent implements OnInit {
     this.statistictService.shreStatistic('');
 
   }
+  
   ngDoCheck() {
-    // if (this.selectionFromDate != null) {
-    //   this.valid = false;
-    // }
-    // if (this.selectionToDate != null) {
-    //   this.valid = false;
-    // }
+    if (this.selectionFromDate != null && this.selectionFromDate != '') {
+      this.validFrom = false;
+    }
+    if (this.selectionToDate != null && this.selectionToDate != '') {
+      this.validTo = false;
+    }
     if (this.selectionFromDate < this.selectionToDate) {
-      this.valid = false;
+      this.validAll = false;
     }
-    if (this.selectionFromDate > this.selectionToDate) {
-      this.valid = true;
-    }
+  }
+  onDateSelection(event) {
+    
   }
   loadListLayer() {
     try {
@@ -191,19 +230,17 @@ export class MainComponent implements OnInit {
 
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
-      if(this.selectionFromDate>this.selectionToDate){
-        this.valid = true;
-        this.toast.error('Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !');
+
+      if (this.selectionFromDate == null || this.selectionFromDate == '') {
+        this.validFrom = true;
         return
       }
-      if (this.selectionFromDate == null) {
-        this.toast.error('Vui lòng chọn ngày !');
-        this.valid = true;
+      if (this.selectionToDate == null || this.selectionToDate == '') {
+        this.validTo = true;
         return
       }
-      if (this.selectionToDate == null) {
-        this.valid = true;
-        this.toast.error('Vui lòng chọn ngày !');
+      if (this.selectionFromDate > this.selectionToDate) {
+        this.validAll = true;
         return
       }
     }
@@ -425,10 +462,10 @@ export class MainComponent implements OnInit {
     return true
   }
   isDisabledStatisticBtn() {
-    if (this.selectionDataId == "") {
-      return true
-    }
-    else if (this.selectionDataId != '' && this.selectionCriterionId != null) {
+    // if (this.selectionDataId == "") {
+    //   return true
+    // }
+    if (this.selectionDataId != '' && this.selectionCriterionId != null) {
       return false
     }
     else if (this.selectionDataId != '' && this.selectionDistrict != null) {

@@ -6,8 +6,8 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PlanModel } from '../shared/models/plan.model';
 import { PlanService } from '../shared/services/plan.service';
-import { TimeService } from '../shared/services/time.service';
-import { TimeModel } from '../shared/models/time.model';
+import { YearModel } from '../shared/models/year.model';
+import { YearService } from '../shared/services/year.service';
 
 @Component({
   selector: 'app-value-target',
@@ -25,19 +25,18 @@ export class ValueTargetComponent implements OnInit {
   sortOrder: string = '';
   year: string;
 
-  years: string[] = [];
-  
+  years: YearModel[] = [];
+
   constructor(private service: PlanService
-    , private timeService: TimeService
-    
+    , private yearService: YearService
+
     , private router: Router
     , public toast: ToastrService
     , private routerService: Router
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.year = (new Date()).getFullYear().toString();
-    this.years = this.timeService.getYear();
+    this.loadYear();
 
     this.sortBy = "name";
     this.sortOrder = "asc";
@@ -45,15 +44,42 @@ export class ValueTargetComponent implements OnInit {
     this.loadData();
   }
 
+  loadYear() {
+    try {
+      this.yearService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.years = result.data;
+
+          let currentYearString: String = (new Date()).getFullYear().toString();
+          let currentYearModel = this.years.find(x => x.year == currentYearString);
+          if(currentYearModel) {
+            this.year = currentYearModel.year;
+          } else {
+            this.year = "0"
+          }
+          this.loadData();
+          
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   loadData() {
-    if(!this.year || this.year == "0"){
+    if (!this.year || this.year == "0") {
       this.loadAll_all();
     } else {
       this.loadData_byYear();
     }
   }
 
-  loadAll_all(){
+  loadAll_all() {
     try {
       this.service.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -70,7 +96,7 @@ export class ValueTargetComponent implements OnInit {
     }
   }
 
-  loadData_byYear(){
+  loadData_byYear() {
     try {
       this.service.searchByYear(this.sortBy, this.sortOrder, this.searchKey, this.year).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -93,7 +119,7 @@ export class ValueTargetComponent implements OnInit {
     this.loadData();
   }
 
-  addTime(id: string){
+  addTime(id: string) {
     this.routerService.navigate(['indicators/planning/time', id], { queryParams: { Module: "value" } });
   }
 }
