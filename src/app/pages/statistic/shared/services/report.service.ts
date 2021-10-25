@@ -181,30 +181,31 @@ export class ReportService {
         let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
         return a
     }
-    getDataTable(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+    getDataTable(layer :string, subCode:string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
+            'Authorization': 'Bearer ' + this.token,
         });
         const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
+            .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         console.log(url)
         return this.http.get<any>(url, { headers: headers })
     }
-    getDataExcel(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+    getDataExcel(layer :string, subCode:string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
         const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
+            .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        console.log(url)
         // const url = this.mainApiUrl.concat(Constant.GET_EXCELL_BY_LAYER);
         return this.http.get(url, { headers: headers, responseType: 'blob' });
     }
@@ -313,7 +314,7 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
-        var url="";
+        var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
         }
