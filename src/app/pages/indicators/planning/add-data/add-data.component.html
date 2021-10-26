@@ -9,7 +9,12 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-report-addData' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -18,8 +23,8 @@
             <div class="detail-page">
                 <div class="title">
                     <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
-                    <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
+                    <span *ngIf="isCreatePage">{{'indicator-report-addData' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'indicator-report-addData' | translate}}</span>
                 </div>
                 <form class="form" [formGroup]='actionFormGroup'>
                     <div class="pr-5 pl-5">

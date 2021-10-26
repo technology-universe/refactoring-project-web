@@ -19,13 +19,16 @@ export class ExtendedManagementService {
     this.token = CacheAll.getCookie(CacheConst.USER_TOKEN);
   }
   //#region BaseEnt
-  getListBaseEnt(searchKey:string){
+  getListBaseEnt(layerCode: string, layerSubCode: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{searchKey}", searchKey);
+    let url = this.mainApiUrl.concat(LayerConstant.BASE_ENT_GET_LIST).replace("{layer_code}", layerCode);
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("&objClassSubCode={layer_subCode}", "");
+
     return this.http.get(url, {headers: headers});
   }
 

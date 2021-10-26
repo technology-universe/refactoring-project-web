@@ -59,14 +59,18 @@
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
-                                            <input class="form-control custom-date-select padInput" [(ngModel)]="selectionFromDate"
-                                                placeholder="dd/mm/yyyy" (dateSelect)="onDateSelection($event)"
-                                                type="date"  ngbDatepicker
-                                                #d="ngbDatepicker" [ngClass]="validFrom ||validAll ? 'red' : ''">
-                                            <!-- <input type="date" [(ngModel)]="selectionFromDate"
-                                                class="form-control custom-date-select padInput" id="from-date"
-                                                placeholder="" [ngClass]="validFrom ||validAll ? 'red' : ''"> -->
+                                            <input class="form-control custom-date-select padInput"
+                                                [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy"
+                                                (dateSelect)="onDateSelection($event)" type="date" ngbDatepicker
+                                                #d="ngbDatepicker" [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
                                         </div>
+                                    </div>
+                                    <div *ngIf="validFrom.require" class="valid">
+                                        {{'validate-start_date_require' |
+                                        translate}}</div>
+                                    <div *ngIf="validFrom.format" class="valid">
+                                        {{'validate-format-start_date_require' |
+                                        translate}}
                                     </div>
                                     <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
                                         <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' |
@@ -78,16 +82,22 @@
                                             <!-- <input type="date" [(ngModel)]="selectionToDate"
                                                 class="form-control custom-date-select padInput" id="to-date"
                                                 placeholder="" [ngClass]="validTo ||validAll ? 'red' : ''"> -->
-                                            <input class="form-control custom-date-select padInput" [(ngModel)]="selectionToDate"
-                                                placeholder="dd/mm/yyyy" (dateSelect)="onDateSelection($event)"
-                                                type="date"   ngbDatepicker
-                                                #d="ngbDatepicker" [ngClass]="validTo ||validAll ? 'red' : ''">
-
+                                            <input class="form-control custom-date-select padInput"
+                                                [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy"
+                                                (dateSelect)="onDateSelection($event)" type="date" ngbDatepicker
+                                                #d="ngbDatepicker" [ngClass]="validTo.require || validTo.format ||validAll ? 'red' : ''">
                                         </div>
+
                                     </div>
-                                    <div *ngIf="validTo || validFrom" class="valid">Vui lòng chọn ngày !</div>
-                                    <div *ngIf="validAll" class="valid">Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc
-                                        !</div>
+                                    <div *ngIf="validTo.require" class="valid">
+                                        {{'validate-end_date_require' |
+                                        translate}}</div>
+                                    <div *ngIf="validTo.format" class="valid">
+                                        {{'validate-format-end_date_require' |
+                                        translate}}
+                                    </div>
+                                    <div *ngIf="validAll" class="valid">{{'validate-start-end_date' |
+                                        translate}}</div>
                                 </div>
 
                                 <!-- monnth -->

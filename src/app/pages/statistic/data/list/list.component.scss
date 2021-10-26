@@ -15,3 +15,20 @@
   height: calc(100vh - 12rem);
   overflow:auto;
 }
+.center{
+
+  display: table-cell; /* Important */ 
+  vertical-align: middle; /* Important */ 
+
+}
+.headerInfo{
+  background-color: white; 
+  padding:1rem; width: 100%; 
+  margin-bottom: 1rem; 
+  height: 57.58px;
+  display: table; /* Important */ 
+}
+table{
+    table-layout:fixed;
+    width:100%;
+}
