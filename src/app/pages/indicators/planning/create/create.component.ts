@@ -302,10 +302,11 @@ export class CreateComponent implements OnInit {
         let hasError = false;
         const form = this.actionFormGroup.value;
         let data = form as PlanModel;
+        data.name = data.name.trim();
         data.forecast = (data.forecast == "") ? null : data.forecast;
         data.forecastUnitId = (data.forecastUnitId == '' ? null : data.forecastUnitId);
         data.growthRateUnitId = (data.growthRateUnitId == '' ? null : data.growthRateUnitId);
-
+        
         if (data.id.toString() === '') {
             // Tạo mới
             try {

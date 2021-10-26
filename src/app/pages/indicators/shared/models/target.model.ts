@@ -14,6 +14,8 @@ export class TargetModel {
     iconPath: string
     iconDescription: string
 
+    parentName: string
+
     valueUnitId: string
     valueTarget: string
     valueForecast: string

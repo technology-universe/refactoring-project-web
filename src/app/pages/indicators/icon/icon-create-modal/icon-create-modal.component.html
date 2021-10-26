@@ -1,7 +1,8 @@
-<ng-template #modalIcon>
+<ng-template #modalIcon style="position: relative;">
     <div class="modal-header m-auto">
         <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     </div>
+    <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
     <div class="modal-body text-center">
         <b class="mb-2" *ngIf="isCreatePage">Tạo Icon</b>
         <b class="mb-2" *ngIf="!isCreatePage">Chỉnh Icon</b>
