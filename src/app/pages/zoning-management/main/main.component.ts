@@ -32,6 +32,7 @@ import { LpgComponent } from '../lpg/lpg.component';
 import { TradeSectorComponent } from '../trade-sector/trade-sector.component';
 import { LayerFormComponent } from '../layer-form/layer-form.component';
 import { ElectricityEnergyComponent } from '../electricity-energy/electricity-energy.component';
+import { LogisticsServiceComponent } from '../logistics-service/logistics-service.component';
 import { FoodComponent } from '../food/food.component';
 import { MiningMineralComponent } from '../mining-mineral/mining-mineral.component';
 import { ChemistryExplosiveComponent } from '../chemistry-explosive/chemistry-explosive.component';
@@ -51,7 +52,7 @@ import { FoodDetailService } from '../shared/services/food-detail.service';
 import { MiningMineralDetailService } from '../shared/services/mining-mineral-detail.service';
 import { ChemistryExplosiveDetailService } from '../shared/services/chemistry-explosive-detail.service';
 import { MechMetalDetailService } from '../shared/services/mech-metal-detail.service';
-import { LogisticsServiceComponent } from '../logistics-service/logistics-service.component';
+import { TradeSectorDetailService } from '../shared/services/trade-sector-detail.service';
 
 @Component({
   selector: 'app-main',
@@ -165,7 +166,8 @@ export class MainComponent implements AfterViewInit {
     private lpgDetailService: LpgDetailService, private petrolDetailService: PetrolDetailService,
     private elecEnergyDetailService: ElecEnergyDetailService, private logisticDetailService: LogisticDetailService,
     private foodDetailService: FoodDetailService, private miningMineralDetailService: MiningMineralDetailService,
-    private chemistryExplosiveDetailService: ChemistryExplosiveDetailService, private mechMetalDetailService: MechMetalDetailService
+    private chemistryExplosiveDetailService: ChemistryExplosiveDetailService, private mechMetalDetailService: MechMetalDetailService,
+    private tradeSectorDetailService: TradeSectorDetailService
   ) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG();
   }
@@ -441,7 +443,7 @@ export class MainComponent implements AfterViewInit {
 
   toggleLayer($event, expression?) {
     if ($event.data[0].hasShape === 0) {
-      this.openTradeSector();
+      // this.openTradeSector();
     } else {
       let type = $event.type;
       let isVisible = $event.checked;
@@ -453,14 +455,14 @@ export class MainComponent implements AfterViewInit {
           this.removeVisibleLayer(data)
         }
       } else if (type == "all") {
-        let data = $event.data;
         this.removeAllVisibleLayer();
-        if (isVisible) {
-          for (let item of data) {
-            if (item.hasShape === 0) this.openTradeSector();
-            else this.setVisibleLayer(item);
-          }
-        }
+        //let data = $event.data;
+        // if (isVisible) {
+        //   for (let item of data) {
+        //     if (item.hasShape === 0) this.openTradeSector();
+        //     else this.setVisibleLayer(item);
+        //   }
+        // }
       }
     }
   }
@@ -875,7 +877,7 @@ export class MainComponent implements AfterViewInit {
           this.openLpg();
           this.closeOtherWidgets("lpg");
           break;
-        case "ITPTradeSector":
+        case "ITPTradeSectorDetail":
           this.openTradeSector();
           this.closeOtherWidgets("tradesector");
           break;
@@ -1110,6 +1112,18 @@ export class MainComponent implements AfterViewInit {
           }
           this._mechMetal.unHide();
           break;
+        case "trade-sector":
+          if (!this.addingFeatureDistWard || this.addingFeatureDistWard === null) {
+            this.tradeSectorDetailService.districtCode = $event.districtCode;
+            this.tradeSectorDetailService.wardCode = $event.wardCode;
+          } else {
+            this.tradeSectorDetailService.districtWardCoord = this.addingFeatureDistWardCoord;
+            this.tradeSectorDetailService.districtCode = this.addingFeatureDistWard.district.code;
+            this.tradeSectorDetailService.wardCode = this.addingFeatureDistWard.ward.code;
+            this.tradeSectorDetailService.distWard = this.addingFeatureDistWard;
+          }
+          this._tradeSector.unHide();
+          break;
         default:
           break;
       }
@@ -1230,7 +1244,7 @@ export class MainComponent implements AfterViewInit {
           break;
         case "ITPBusinessLPGDetail":
           break;
-        case "ITPTradeSector":
+        case "ITPTradeSectorDetail":
           break;
         case "ITPElectricityEnergyDetail":
           break;
