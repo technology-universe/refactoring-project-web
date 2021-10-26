@@ -35,6 +35,9 @@ export class IconComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+	page: number = 1;
+	pageSize: number = 10;
+  
   active: string;
   isLoading: boolean;
 

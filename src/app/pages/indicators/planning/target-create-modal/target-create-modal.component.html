@@ -1,7 +1,8 @@
-<ng-template #modal>
+<ng-template #modal style="position: relative;">
   <div class="modal-header m-auto">
     <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
   </div>
+  <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
   <div class="modal-body text-center">
     <b class="mb-2" *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</b>
     <b class="mb-2" *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</b>
@@ -45,7 +46,7 @@
             </div>
 
             <div class="row">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}}</label>
+                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}} <span style="color: red;">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
                     <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
@@ -97,7 +98,7 @@
             </div>
 
             <div class="row">
-                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
+                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}} <span style="color: red;">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <select class="custom-select" formControlName="valueUnitId" (change)="onValueUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
