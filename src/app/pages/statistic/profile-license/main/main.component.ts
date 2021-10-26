@@ -1,4 +1,46 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Injectable, OnInit, ViewChild } from '@angular/core';
+import { BasicService } from '@app/core/services/basic/basic.service';
+import { ApiReturnModel, DateTimeModel } from '@shared/models/global.model';
+import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import * as _moment from 'moment';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ReportService } from '../../shared/services/report.service';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+
+const moment = _moment;
+function padNumber(value: number | null) {
+  if (!isNaN(value) && value !== null) {
+    return `${value}`.slice(-4);
+  } else {
+    return '';
+  }
+}
+
+@Injectable()
+export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
+  parse(value: string): NgbDateStruct | null {
+    if (value) {
+      const dateParts = value.trim().split('-');
+
+      let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
+      const dateLabels = Object.keys(dateObj);
+
+      dateParts.forEach((datePart, idx) => {
+        dateObj[dateLabels[idx]] = parseInt(datePart, 10) || <any>null;
+      });
+      return dateObj;
+    }
+    return null;
+  }
+
+  format(date: NgbDateStruct | null): string {
+    return date ?
+      `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` :
+      '';
+  }
+}
 
 @Component({
   selector: 'app-main',
@@ -6,10 +48,209 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
+  monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  quartersOfYear: DateTimeModel[] = [];
+  years: any[] = [];
+  department: any[] = [];
+  typeLicense: string = 'null';
 
-  constructor() { }
+  selectionCriterionId: string = null;
+  statisticByTimeId: string = null;
+  selectionFromDate: string = null;
+  selectionToDate: string = null;
+  selectionMonth: number = null;
+  selectionQuarter: number = null;
+  selectionYear: number = null;
+  selectionDepartmant: string = 'null';
+  selectionTyprOrStituation: string = 'type';
+
+  listCriterion = [];
+
+  showOrHiden: boolean;
+  // valid
+  validAll: boolean = false;
+  validFrom = {
+    require: false,
+    format: false
+  }
+  validTo = {
+    require: false,
+    format: false
+  }
+  // scrol bar
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  selectboxTitle: string = "search-widget-selectbox_title-department";
+  @ViewChild(SelectboxWSearchComponent) _selectbox;
+
+  constructor(
+    public baseService: BasicService,
+    public statistictService: ReportService,
+    public toast: ToastrService,
+    private authService: AuthService,
+  ) { }
 
   ngOnInit(): void {
+    this.showOrHiden = false;
+    this.years = this.getyear();
+    this.quartersOfYear = this.baseService.generateQuartersOfYear();
+    this.getListDepartment();
+  }
+  ngDoCheck() {
+    if (moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = false;
+    }
+
+    if (moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = false;
+    }
+    if (this.selectionFromDate != null && this.selectionFromDate != '') {
+      this.validFrom.require = false;
+
+    }
+    if (this.selectionToDate != null && this.selectionToDate != '') {
+      this.validTo.require = false;
+
+    }
+    if (this.selectionFromDate <= this.selectionToDate) {
+      this.validAll = false;
+    }
+  }
+  getyear() {
+    let startYear = 2000;
+    var currentYear = new Date().getFullYear();
+    var years = []
+    for (var i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    years.sort(function (a, b) { return b - a });
+    return years;
+  }
+  onModelChangeForm($event) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = true;
+    }
+  }
+  onModelChangeTo($event) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = true;
+    }
+  }
+  onChangeRangeByTime($event) {
+    this.statisticByTimeId = $event.target.value;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
+
+  }
+  onChangeMonth($event) {
+    let selectionMonth = $event.target.value;
+    if (selectionMonth == 'null') { this.selectionMonth = 0 }
+    else { this.selectionMonth = selectionMonth }
   }
 
+  onChangeYear($event) {
+    let selectYear = $event.target.value;
+    if (selectYear == 'null') { this.selectionYear = 0 }
+    else { this.selectionYear = $event.target.value; }
+  }
+
+  onChangeQuarter($event) {
+    let selectQuarter = $event.target.value;
+    switch (selectQuarter) {
+      case '1stQuarter': return this.selectionQuarter = 1;
+      case '2ndQuarter': return this.selectionQuarter = 2;
+      case '3rdQuarter': return this.selectionQuarter = 3;
+      case '4thQuater': return this.selectionQuarter = 4;
+      case 'null': return this.selectionQuarter = 0;
+    }
+  }
+  getListDepartment() {
+    try {
+      this.statistictService.getListDepartment().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.department = result.data;
+          // let data = {
+          //   code: 'all',
+          //   name: 'Tất cả phòng ban'
+          // }
+          // this.department.unshift()
+          console.log(result);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  isDisabledTime() {
+    if (this.typeLicense == 'null') {
+      return true
+    }
+    return false
+  }
+  resetStatistic() {
+    this.showOrHiden = false;
+    this.selectionCriterionId = null;
+    this.statisticByTimeId = null;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
+    this._selectbox.refresh();
+    this.typeLicense = 'null';
+    this.selectionDepartmant = 'null';
+  }
+  statistic() {
+    
+  }
+  isDisabledStatisticBtn() {
+    if (this.typeLicense == 'null') {
+      return true
+    }
+    return false;
+
+  }
+  onChangeCriterion(e) {
+    
+  }
+  openSaveStatisticModal() {
+    
+  }
+  viewListSavingStatistic() {
+    
+  }
+  onChangeDepartment($event) {
+    console.log($event)
+  }
+  isDisabledDepartment() {
+    if (this.typeLicense == 'null') {
+      return true
+    }
+    return false;
+  }
+  onChangeProfileLicense($event) {
+    console.log($event.target.value)
+    this.typeLicense = $event.target.value;
+    this.showOrHiden = false;
+    this.selectionCriterionId = null;
+    this.statisticByTimeId = null;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
+    this._selectbox.refresh();
+    this.selectionDepartmant= 'null';
+  }
+  changeTypeOrStituation(e) {
+    this.selectionTyprOrStituation = e.target.value;
+    console.log(this.selectionTyprOrStituation);
+  }
 }

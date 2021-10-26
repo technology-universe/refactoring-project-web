@@ -221,7 +221,6 @@ export class MainComponent implements OnInit {
 
   openSaveStatisticModal() {
     this.saveReportModal.open();
-
   }
 
   viewListSavingStatistic() {

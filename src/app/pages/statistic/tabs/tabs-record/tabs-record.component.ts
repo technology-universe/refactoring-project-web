@@ -34,7 +34,6 @@ export class TabsRecordComponent implements OnInit {
   objClassSubCode: string ='';
   url: string;
   // search
-  searchKey: string = "";
   // sort
   sort: string = "desc";
   sortBy: string = "createdAt";
