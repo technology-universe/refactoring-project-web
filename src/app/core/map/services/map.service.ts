@@ -1082,6 +1082,29 @@ export class MapService {
         }
       }  
     }
+
+    public stringToCoord(type: string, strCoord: string) :ShapeModel{
+      let returnData = [];
+      if (type === "Point") {
+        let coord = strCoord.split(",");
+        returnData = [parseFloat(coord[0]), parseFloat(coord[1])]
+      }
+
+      if (type === "Polygon") {
+        let coords = strCoord.split(";");
+        let pol = []
+        for (let item of coords) {
+          let coord = item.split(",");
+          pol.push([parseFloat(coord[0]), parseFloat(coord[1])])
+        }
+        returnData.push(pol);
+      }
+      let returnCoord = {
+        type: type,
+        coordinates: returnData
+      } as ShapeModel;
+      return returnCoord;
+    }
     //#endregion
   //#endregion
 
@@ -1220,6 +1243,21 @@ export class MapService {
       }
       const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
       return this.http.post(url, data, {headers: headers, responseType: 'blob'});
+    }
+
+    public getFeatureOfLayerByCode(code: string, layerCode: string, layerSubCode: string) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+                               .replace("{layer_code}", layerCode)
+                               .replace("{code}", code);
+      
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.get(url, {headers: headers});
     }
   //#endregion
 }

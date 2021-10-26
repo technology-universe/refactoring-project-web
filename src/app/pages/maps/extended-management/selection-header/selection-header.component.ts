@@ -1,0 +1,140 @@
+import { Component, OnInit, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { MapService } from '@core/map/services/map.service';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { LayerListModel, LayerEditorModel, ClickResultModel, ObjClassEvent } from '@shared/models/layerlist.model';
+import { FormSubscribedModel } from '../shared/models/extended-management.model';
+import { ShapeModel } from '@shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
+import { ExtendedManagementService } from '../shared/services/extended-management.service';
+import { FormComponent } from './form/form.component';
+import { MapsComponent } from './maps/maps.component';
+
+@Component({
+  selector: 'extended-selection-header',
+  templateUrl: './selection-header.component.html',
+  styleUrls: ['./selection-header.component.scss']
+})
+export class SelectionHeaderComponent implements OnInit {
+  @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
+  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
+  @ViewChild(FormComponent) _formComponent: FormComponent;
+  @ViewChild(MapsComponent) _mapComponent: MapsComponent;
+
+  isHiddenMap: boolean = true;
+  isSelectedEnterprise: boolean = false;
+
+  selectionExtendedLayer: LayerListModel = new LayerListModel;
+  selectionDataLayer: LayerListModel = new LayerListModel;
+  selectionEnterprise: any = {};
+
+  listDataLayers: LayerListModel[] = [];
+  listEnterprises: any = [];
+
+  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService,
+    private extMgntService: ExtendedManagementService) { 
+      
+    }
+
+  ngOnInit(): void {
+    this.getListDataLayers();
+  }
+
+  //#region main func
+  getListDataLayers(){
+    try {
+      this.layerListService.getListByFuncCode("FMITDA", "asc", "name", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listDataLayers = result.data as LayerListModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getListEnterprises(layerCode: string, layerSubCode: string){
+    try {
+      this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listEnterprises = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  setExtendedName(){
+    let name = "";
+    if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
+    return name;
+  }
+
+  showMap(data: FormSubscribedModel){
+    this.isHiddenMap = false;
+    this._mapComponent.subscribedFromSelectionEnterprise(data);
+  }
+
+  backToForm(data: FormSubscribedModel){
+    this.isHiddenMap = true;
+    this._formComponent.subscribedFromSelectionEnterprise(data);
+  }
+
+  toggleShowHide() {
+    this.isHiddenMap = !this.isHiddenMap;
+  }
+
+  refreshDataLayerDisplay(){
+    this.selectionDataLayer = new LayerListModel;
+    this.selectionEnterprise = {};
+    this._selectboxDataLayer.refresh();
+    this.refreshEnterpriseDisplay();
+  }
+
+  refreshEnterpriseDisplay(){
+    this._selectboxEnterprise.refresh();
+    this.isSelectedEnterprise = false;
+    this.isHiddenMap = true;
+    this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
+  }
+
+  //#endregion
+
+  //#region Event 
+  subscribeFromSelectionExtended(data: ObjClassEvent){
+    this.selectionExtendedLayer = data.objClass;
+    this.refreshDataLayerDisplay();
+  }
+
+  onSelectDataLayer($event){
+    this.selectionDataLayer = $event.data;
+    // this.changeShowingLayer();
+    this.refreshEnterpriseDisplay();
+  }
+
+  onSelectEnterprise(enterprise: any){
+    this.selectionEnterprise = enterprise.data;
+    this.isSelectedEnterprise = true;
+    let data = {
+      dataLayer: this.selectionDataLayer,
+      extendedLayer: this.selectionExtendedLayer,
+      enterprise: this.selectionEnterprise
+    } as FormSubscribedModel;
+    this._formComponent.subscribedFromSelectionEnterprise(data);
+  }
+  //#endregion
+
+}
