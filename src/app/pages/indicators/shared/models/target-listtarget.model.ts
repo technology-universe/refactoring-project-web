@@ -13,6 +13,8 @@ export class TargetModelListTarget {
     iconId: string
     iconPath: string
     iconDescription: string
+
+    parentName: string
     
     valueUnitId: string
     valueUnitName: string

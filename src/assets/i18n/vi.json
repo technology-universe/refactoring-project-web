@@ -84,6 +84,7 @@
     "global-from": "Từ",
     "global-to": "Đến",
     "global-for": "Để",
+    "global-infor": "Thông tin",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -420,6 +421,9 @@
     "extended-management-enterprise-title": "Doanh nghiệp/Cơ sở",
     "extended-management-enterprise-placeholder": "--- Doanh nghiệp/Cơ sở ---",
     "extended-management-selection_recommend": "Vui lòng chọn Loại và Tên Doanh nghiệp/Cơ sở để xem thông tin",
+    "extended-management-view_on_map-title": "Xem trực quan trên bản đồ",
+    "extended-management-back_to_form-title": "Trở về trang nhập liệu",
+    "extended-management-action_success": "Cập nhật thành công dữ liệu ",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",
@@ -918,6 +922,7 @@
     "popup-editor-multi_select_title": " dữ liệu đang được chọn",
     "popup-editor-coordinates_lon": "Kinh độ",
     "popup-editor-coordinates_lat": "Vĩ độ",
+    "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",

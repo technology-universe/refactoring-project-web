@@ -79,7 +79,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr *ngFor="let icon of icons">
+                                            <tr *ngFor="let icon of icons | slice: (page-1) * pageSize : page * pageSize">
                                                 <td><img src="{{apiUrl + icon.path}}"></td>
                                                 <td>{{icon.description}}</td>
                                                 <td class="text-center" *ngIf="icon.show == 0"><span class="mdi mdi-eye-off text-danger"></span></td>
@@ -98,6 +98,9 @@
                                     <div class="mt-2" *ngIf="icons.length == 0">
                                         <i class="not-found-content">{{'global_not-found' | translate}}</i>
                                     </div>
+                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="icons.length" [boundaryLinks]="true"
+                                    aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+                                    [rotate]="true" [ellipses]="false"></ngb-pagination>
                                 </div>
                             </ng-template>
                         </ngb-tab>
