@@ -128,6 +128,7 @@ import { MechMetalDetailComponent } from './mech-metal/mech-metal-detail/mech-me
 import { MechMetalDetailCreateComponent } from './mech-metal/mech-metal-detail/mech-metal-detail-create/mech-metal-detail-create.component';
 import { MechMetalDetailDetailComponent } from './mech-metal/mech-metal-detail/mech-metal-detail-detail/mech-metal-detail-detail.component';
 import { DetailMechMetalComponent } from './mech-metal/detail-mech-metal/detail-mech-metal.component';
+import { TradeSectorDetailDetailComponent } from './trade-sector/trade-sector-detail/trade-sector-detail-detail/trade-sector-detail-detail.component';
 
 @NgModule({
   declarations: [
@@ -249,7 +250,8 @@ import { DetailMechMetalComponent } from './mech-metal/detail-mech-metal/detail-
     MechMetalDetailComponent,
     MechMetalDetailCreateComponent,
     MechMetalDetailDetailComponent,
-    DetailMechMetalComponent
+    DetailMechMetalComponent,
+    TradeSectorDetailDetailComponent
   ],
   imports: [
     CommonModule,
