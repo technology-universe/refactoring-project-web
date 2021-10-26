@@ -29,7 +29,7 @@ export class TradeSectorComponent implements OnInit {
 
   @Input() stageCodeValue: string;
   @Output() onClose = new EventEmitter<object>();
-  // @Output() choseLocationMain = new EventEmitter<object>();
+  @Output() choseLocationMain = new EventEmitter<object>();
   // @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable
@@ -46,7 +46,7 @@ export class TradeSectorComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  indCltId: string;
+  marketId: string;
   modeView: string;
   liststageCodes: StageModel[] = []
   stage: string = ''
@@ -141,39 +141,38 @@ export class TradeSectorComponent implements OnInit {
   }
 
   choseLocation() {
-      // this.choseLocationMain.emit({
-      //     widget: "industrial-cluster"
-      // });
-      // this.isHidden = true;
+    this.choseLocationMain.emit({
+      widget: "trade-sector"
+    });
+    this.isHidden = true;
   }
 
   unHide() {
-    // tạm
     this.isHidden = false;
-    this._tradeSectorCreate.unHide();
+    this._detailComponent.unHide();
   }
   //#endregion
 
   //#region create industrial cluster
   openCreateComponent(modeView: string, id?: string) {
     if (!this.isShowCreate) {
-        if (modeView === "create") {
-            this.indCltId = "";
-            this._tradeSectorCreate.modeView = "create";
-            this._tradeSectorCreate.indCltId = this.indCltId;
-        } else if (modeView === "edit") {
-            this.indCltId = id;
-            this._tradeSectorCreate.modeView = "edit";
-            this._tradeSectorCreate.indCltId = this.indCltId;
-        } else if (modeView === "view") {
-            this.indCltId = id;
-            this._tradeSectorCreate.modeView = "view";
-            this._tradeSectorCreate.indCltId = this.indCltId;
-        }
-        this.passStageCode = this.stage
-        this._tradeSectorCreate.passStageCode = this.passStageCode
-        this._tradeSectorCreate.open();
-        this.isShowCreate = !this.isShowCreate;
+      if (modeView === "create") {
+        this.marketId = "";
+        this._tradeSectorCreate.modeView = "create";
+        this._tradeSectorCreate.marketId = this.marketId;
+      } else if (modeView === "edit") {
+        this.marketId = id;
+        this._tradeSectorCreate.modeView = "edit";
+        this._tradeSectorCreate.marketId = this.marketId;
+      } else if (modeView === "view") {
+        this.marketId = id;
+        this._tradeSectorCreate.modeView = "view";
+        this._tradeSectorCreate.marketId = this.marketId;
+      }
+      this.passStageCode = this.stage
+      this._tradeSectorCreate.passStageCode = this.passStageCode
+      this._tradeSectorCreate.open();
+      this.isShowCreate = !this.isShowCreate;
     }
     else this._tradeSectorCreate.close();
   }
@@ -209,12 +208,12 @@ export class TradeSectorComponent implements OnInit {
 
   openDetailComponent(id: string) {
     if (!this.isShowDetail) {
-        this._detailComponent.indCltId = id
-        this._detailComponent.open()    
-        this.isShowDetail = !this.isShowDetail;
+      this._detailComponent.marketId = id
+      this._detailComponent.open()
+      this.isShowDetail = !this.isShowDetail;
     }
     else {
-        this._detailComponent.close()
+      this._detailComponent.close()
     }
   }
 
@@ -224,7 +223,6 @@ export class TradeSectorComponent implements OnInit {
   }
 
   actionDetail(event) {
-    console.log(event)
     this.openCreateComponent(event.type, event.id);
   }
 

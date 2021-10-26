@@ -31,3 +31,10 @@
     white-space: nowrap !important;
     border: 0 !important;
 }
+
+input.form-control {
+    border-radius: 10px;
+    border: 1px solid #0091FE;
+    background-color: #0091FE30;
+    font-size: 1rem;
+}

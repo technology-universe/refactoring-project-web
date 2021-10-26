@@ -485,17 +485,17 @@ p-treetable{
 
 // Dropdown Tree dùng PrimeNG 
 .dropdownTree_container {
-  position: relative;
-  z-index: 100;
+  position: relative; 
   line-height: 1.4;
 
   .dropdownTree_placeholder {
       position: initial;
       background-color: white;
   }
-  .dropdownTree_content {
+  .dropdownTree_content {   
       position: absolute;
       min-width: 100%;
+      z-index: 100;
       .p-treetable{
         border: 1px solid #e9ecef;
       }

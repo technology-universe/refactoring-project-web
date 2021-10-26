@@ -1,4 +1,9 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
+    <trade-sector-create [marketId]="marketId" (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()">
+    </trade-sector-create>
+    <trade-sector-detail (onClose)="closetradeSectorDetail()" (choseLocationIndCltDet)="choseLocation()">
+    </trade-sector-detail>
+
     <div class="card-header">
         <div class="row">
             <h3 class="page-title text-uppercase">
@@ -130,7 +135,7 @@
                             </div>
 
                             <!-- Phát triển theo vùng -->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-by-zone' |
                                     translate}}:</p>
@@ -140,10 +145,10 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Phát triển theo không gian thị trường -->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-by-market' |
                                     translate}}:</p>
@@ -153,11 +158,29 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                         </div>
 
                         <div class="col-lg-6 col-12">
+                            <!-- Số quy hoạch được phân bố -->
+                            <div class="row">
+                                <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
+                                    {{'zoning-management-electricity-energy-num-of-planning' |
+                                    translate}}:</p>
+                                <div class="col-lg-5 col-md-4">
+                                    <span *ngIf="tradeSector.numOfPlanning">{{tradeSector.numOfPlanning}}</span>
+                                    <span *ngIf="!tradeSector.numOfPlanning"
+                                        class="not-found-content"><i>{{'global_no-infor' |
+                                            translate}}</i></span>
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+                                    <button class="btn btn-success ml-2"
+                                        title="{{'zoning-management-detail-button' | translate}}"
+                                        (click)="opentradeSectorDetail()">
+                                        <i class="mdi mdi-dots-horizontal"></i></button>
+                                </div>
+                            </div>
 
                             <!-- Phát triển theo thành phần kinh tế -->
                             <div class="row">
@@ -199,7 +222,7 @@
                             </div>
 
                             <!-- Phát triển hệ thống cửa hàng bán lẻ xăng dầu -->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-petrol' |
                                     translate}}:</p>
@@ -209,10 +232,10 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Phát triển các mặt hàng chủ yếu phục vụ xuất khẩu -->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-ex-element' |
                                     translate}}:</p>
@@ -222,10 +245,10 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Phát triển các ngành công nghiệp hỗ trợ -->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-sup-ins' |
                                     translate}}:</p>
@@ -235,10 +258,10 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Phát triển thương mại gắn với quy hoạch đô thị, dân cư-->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-with-planning' |
                                     translate}}:</p>
@@ -248,10 +271,10 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Phát triển thương mại gắn với các khu du lịch -->
-                            <div class="row">
+                            <!-- <div class="row">
                                 <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                     {{'zoning-management-trade-dev-wtih-tourist' |
                                     translate}}:</p>
@@ -261,7 +284,7 @@
                                         class="not-found-content"><i>{{'global_no-infor' |
                                             translate}}</i></span>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Phát triển cơ sở hạ tầng thương mại -->
                             <div class="row">

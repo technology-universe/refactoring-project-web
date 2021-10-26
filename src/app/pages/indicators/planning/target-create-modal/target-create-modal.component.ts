@@ -186,7 +186,8 @@ export class TargetCreateModalComponent implements OnInit {
 					"iconId": this.targetDetail.iconId ? this.targetDetail.iconId : null,
 					"iconImage": this.targetDetail.iconId ? this.targetDetail.iconDescription : null,
 					"parentId": this.targetDetail.parentId ? this.targetDetail.parentId : null,
-					"parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
+					//"parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
+					"parentText": this.targetDetail.parentId ? this.targetDetail.parentName : "",
 					"planId": this.targetDetail.planId
 				});
 
@@ -313,7 +314,14 @@ export class TargetCreateModalComponent implements OnInit {
 				if (result.code == 0) {
 					let targets: TargetModel[] = result.data;
 
+					// Loại bỏ chính Target khỏi danh sách Cha-Con
+					if(!this.isCreatePage) {
+						let exitsTarget = targets.find(x => x.id == this.targetDetail.id);
+						targets.splice(targets.indexOf(exitsTarget), 1);
+					}
+
 					this.treeService = new TreeService();
+					this.treeService.showOrphan = false;
 					this.treeService.expandAll = false;
 					targets.forEach(x => {
 						let treeNode = this.json2TreeNode(x);

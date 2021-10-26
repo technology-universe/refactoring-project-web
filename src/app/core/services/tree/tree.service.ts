@@ -13,6 +13,8 @@ export class TreeService {
 
   expandAll: boolean = false;
 
+  public showOrphan: boolean = true;
+
   constructor() {
     this.treeNodes = [];
     this.nodeArray = [];
@@ -36,7 +38,9 @@ export class TreeService {
         }
         parent.treeNode.children.push(nodeItem.treeNode);
       } else {
-        this.treeNodes.push(nodeItem.treeNode);
+        if(this.showOrphan || (!this.showOrphan && !nodeItem.parentId)) {
+          this.treeNodes.push(nodeItem.treeNode);
+        }
       }
     })
 

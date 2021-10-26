@@ -1,9 +1,8 @@
-export class BaseEntModel {
-    period: string;
-    time: string;
-    weekly_day: string;
-    monthly_day: string;
-    monthly_arg: string;
-    save_folder: string;
+import { LayerListModel } from '@shared/models/layerlist.model';
+
+export class FormSubscribedModel {
+    dataLayer: LayerListModel;
+    extendedLayer: LayerListModel;
+    enterprise: any;
 }
 
