@@ -11,6 +11,7 @@ import { LogisticDetailService } from '../../../shared/services/logistic-detail.
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'logistics-service-detail-create',
@@ -119,7 +120,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as LogisticDetailModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     let districtValue = {
       'code': data.districtCode
     }
@@ -373,6 +374,13 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+
+  trimAndRemoveDoubleSpace(data: any) {
+    for (const [key, value] of Object.entries(data)) {
+      let va = Basic.trimAndRemoveDoubleSpace(value as string);
+      data[key] = va;
     }
   }
 }

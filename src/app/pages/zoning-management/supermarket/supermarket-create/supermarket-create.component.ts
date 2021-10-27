@@ -15,17 +15,18 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
-  selector: 'supermarket-create',
-  templateUrl: './supermarket-create.component.html',
-  styleUrls: ['./supermarket-create.component.scss']
+    selector: 'supermarket-create',
+    templateUrl: './supermarket-create.component.html',
+    styleUrls: ['./supermarket-create.component.scss']
 })
 export class SupermarketCreateComponent implements OnInit {
 
-   /********************************
-    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-    ********************************/
+    /********************************
+     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+     ********************************/
     @ViewChild(SupermarketDetailComponent) _supermarketDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
     @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
@@ -59,7 +60,7 @@ export class SupermarketCreateComponent implements OnInit {
     constructor(public service: SupermarketService
         , public targetPlanningService: TargetPlanningService
         , public diaryPlanningService: DiaryPlanningService
-        
+
         , public toast: ToastrService
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
@@ -100,7 +101,7 @@ export class SupermarketCreateComponent implements OnInit {
     get numOfEtlSupMark() {
         return this.actionFormGroup.get('numOfEtlSupMark');
     }
-    
+
     get numOfSupMarkCanPln() {
         return this.actionFormGroup.get('numOfSupMarkCanPln')
     }
@@ -194,7 +195,7 @@ export class SupermarketCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as SupermarketModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -289,7 +290,7 @@ export class SupermarketCreateComponent implements OnInit {
     //#region supermarket detail
     openSupermarketDetail(type: string) {
         if (!this.isShowSupermarketDetail) {
-            if (type == 'SIEUTHI_MOI'){
+            if (type == 'SIEUTHI_MOI') {
                 this._supermarketDetailComponent.numOfSupermarketDetail = this.actionFormGroup.controls.numOfEtlSupMark.value
             }
             else if (type == 'SIEUTHI_GIAITOA') {
@@ -319,7 +320,7 @@ export class SupermarketCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -333,19 +334,19 @@ export class SupermarketCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -385,13 +386,20 @@ export class SupermarketCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
             })
         } catch (error) {
             this.toast.error(error.statusText);
+        }
+    }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            let va = Basic.trimAndRemoveDoubleSpace(value as string);
+            data[key] = va;
         }
     }
 }

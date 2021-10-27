@@ -11,6 +11,7 @@ import { ChemistryExplosiveDetailService } from '../../../shared/services/chemis
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'chemistry-explosive-detail-create',
@@ -120,7 +121,7 @@ export class ChemistryExplosiveDetailCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as ChemistryExplosiveDetailModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     let districtValue = {
       'code': data.districtCode
     }
@@ -409,5 +410,11 @@ export class ChemistryExplosiveDetailCreateComponent implements OnInit {
     }
   }
 
+  trimAndRemoveDoubleSpace(data: any) {
+    for (const [key, value] of Object.entries(data)) {
+      let va = Basic.trimAndRemoveDoubleSpace(value as string);
+      data[key] = va;
+    }
+  }
 
 }

@@ -16,6 +16,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { AuthService } from '@core/services/auth/auth.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'mech-metal-create',
@@ -154,7 +155,7 @@ export class MechMetalCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as MechMetalModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     const reqObjectData = {
       'id': data.id ? data.id : null,
       'code': data.code,
@@ -347,6 +348,13 @@ export class MechMetalCreateComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+
+  trimAndRemoveDoubleSpace(data: any) {
+    for (const [key, value] of Object.entries(data)) {
+      let va = Basic.trimAndRemoveDoubleSpace(value as string);
+      data[key] = va;
     }
   }
 

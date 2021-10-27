@@ -12,6 +12,8 @@ import { MarketDetailService } from '@app/pages/zoning-management/shared/service
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
+
 
 @Component({
     selector: 'market-detail-create',
@@ -140,7 +142,7 @@ export class MarketDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as MarketDetailModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districtValue = {
             'code': data.districtCode
         }
@@ -490,4 +492,12 @@ export class MarketDetailCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            let va = Basic.trimAndRemoveDoubleSpace(value as string);
+            data[key] = va;
+        }
+    }
+
 }
