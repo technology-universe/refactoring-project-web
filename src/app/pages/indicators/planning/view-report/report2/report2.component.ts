@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -8,6 +8,8 @@ import { Basic } from '@core/lib/basic';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
+
+import { PlanningForecastComponent } from '../../planning-forecast/planning-forecast.component';
 
 import { PlanModel } from '../../../shared/models/plan.model';
 import { PlanService } from '../../../shared/services/plan.service';
@@ -22,6 +24,8 @@ import { ValueTargetListTargetModel } from '../../../shared/models/value-target-
   styleUrls: ['./report2.component.scss']
 })
 export class Report2Component implements OnInit {
+
+  @ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastComponent
 
   planId: string;
   planDetail: PlanModel;
@@ -191,6 +195,13 @@ export class Report2Component implements OnInit {
 
   back() {
     this.routerService.navigate(['indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+  }
+
+  openForecastModal() {
+    this.planningForecastModal.planId = this.planId;
+
+    this.planningForecastModal.loadData();
+    this.planningForecastModal.open();
   }
 
 }

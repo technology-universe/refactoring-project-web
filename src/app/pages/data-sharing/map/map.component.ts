@@ -60,6 +60,15 @@ export class MapComponent implements AfterViewInit {
     })
   }
 
+  isDataLayer() :boolean{
+    if (!this._layerData) return true;
+    else {
+      if (this._layerData.layerUrl) return true;
+      else return false;
+    }
+    
+  }
+
   getClickData(e){
     try {
       this.mapService.getDataOnMapClick(e.Id, this.selectedLayersObjClass).subscribe(rs => {
@@ -90,7 +99,8 @@ export class MapComponent implements AfterViewInit {
 
   loadMapData(){
     if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
-    if (this._layerData.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+    this._popup.close();
+    if (this._layerData.layerUrl) {
       this.selectedFeatureLayer = this.mapService.initFeatureLayer(this._layerData.layerUrl);
       this._map.add(this.selectedFeatureLayer);
       //zoom to layer
@@ -106,7 +116,6 @@ export class MapComponent implements AfterViewInit {
         });       
       }.bind(this));
     }
-    
   }
 
   subscribe(data: LayerListModel){

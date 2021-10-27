@@ -68,9 +68,6 @@ export class Level3Component implements OnInit {
 
     async ngOnInit(): Promise<void> {
         this.getProvince()
-        // this.getAllWard()
-        // this.getListFromLgspDVC()
-        // default value
         this.provinceValue = '74'
         await this.getDistrict(this.provinceValue)
         this.opSelect = '718'
@@ -141,6 +138,7 @@ export class Level3Component implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string'];
+        this.searchKey = encodeURIComponent(this.searchKey)
         this.getWard(this.districtCode);
     }
 
@@ -156,8 +154,8 @@ export class Level3Component implements OnInit {
         })
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').toPromise().then(data => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucPhuongXa').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -165,13 +163,21 @@ export class Level3Component implements OnInit {
                 this.notify()
 
                 this.notifyModal.open();
-                this.isLoading = false;    
+                this.isLoading = false;
             }
             else {
                 this.isLoading = false;
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
 
     //
@@ -325,6 +331,6 @@ export class Level3Component implements OnInit {
     async syncConfig() {
         this.isLoading = true
         await this.getAllWard()
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 }

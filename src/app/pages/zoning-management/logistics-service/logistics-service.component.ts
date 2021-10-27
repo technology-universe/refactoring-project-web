@@ -8,11 +8,11 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { LogisticsServiceCreateComponent } from './logistics-service-create/logistics-service-create.component';
-import { LogisticsServiceDetailComponent } from './logistics-service-detail/logistics-service-detail.component';
 import { StageModel } from '../shared/models/stage.model';
-import { ElecEnergyModel } from '../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../shared/services/elec-energy.service';
+import { LogisticModel } from '../shared/models/logistic.model';
+import { LogisticService } from '../shared/services/logistic.service';
 import { DetailLogisticsServiceComponent } from './detail-logistics-service/detail-logistics-service.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'logistics-service',
@@ -25,7 +25,6 @@ export class LogisticsServiceComponent implements OnInit {
    **Component hiển thị thông tin quy hoạch**
    ******************************************/
   @ViewChild(LogisticsServiceCreateComponent) _electricityEnergyCreate;
-  @ViewChild(LogisticsServiceDetailComponent) _marketDetail;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(DetailLogisticsServiceComponent) _detailComponent;
 
@@ -34,7 +33,7 @@ export class LogisticsServiceComponent implements OnInit {
   @Output() choseLocationMain = new EventEmitter<object>();
 
   //#region variable constant
-  listElectricityEnergy: ElecEnergyModel[] = [];
+  listElectricityEnergy: LogisticModel[] = [];
   page: number = 1;
   pageSize: number = 10;
 
@@ -62,7 +61,7 @@ export class LogisticsServiceComponent implements OnInit {
 
   constructor(public toast: ToastrService,
     public translate: TranslateService, public stageService: StageService,
-    private elecEnergyService: ElecEnergyService, public activatedRoute: ActivatedRoute) {
+    private elecEnergyService: LogisticService, public activatedRoute: ActivatedRoute, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
@@ -82,10 +81,10 @@ export class LogisticsServiceComponent implements OnInit {
         if (result.code == 0) {
           this.listElectricityEnergy = result.data;
           if (this.stage != '') {
-            this.listElectricityEnergy = this.listElectricityEnergy.filter(i => i.stageCode == this.stage)
+            this.listElectricityEnergy = this.listElectricityEnergy.filter(i => i.stageCode == this.stage);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -96,14 +95,14 @@ export class LogisticsServiceComponent implements OnInit {
   }
 
   search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
+    this.page = 1;
+    this.searchKey = $event['search_string'];
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
   delete(id: string) {
-    this.title = "zoning-management-electricity-energy-confirm-delete_title";
-    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
+    this.title = "zoning-management-logistics-service-confirm-delete_title";
+    this.subTitle = "zoning-management-logistics-service-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -114,10 +113,10 @@ export class LogisticsServiceComponent implements OnInit {
       this.elecEnergyService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-logistics-service-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -149,7 +148,7 @@ export class LogisticsServiceComponent implements OnInit {
 
   choseLocation() {
     this.choseLocationMain.emit({
-      widget: "market"
+      widget: "logistics-serivice"
     });
     this.isHidden = true;
   }
@@ -198,7 +197,7 @@ export class LogisticsServiceComponent implements OnInit {
           this.liststageCodes = result.data
         }
         else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -209,23 +208,23 @@ export class LogisticsServiceComponent implements OnInit {
   }
 
   stageChange() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey)
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
   openDetailComponent(id: string) {
     if (!this.isShowDetail) {
-      this._detailComponent.marketId = id
-      this.elecEnergyService.elecEnergyId = id
-      this._detailComponent.open()
+      this._detailComponent.marketId = id;
+      this.elecEnergyService.elecEnergyId = id;;
+      this._detailComponent.open();
       this.isShowDetail = !this.isShowDetail;
     }
     else {
-      this._detailComponent.close()
+      this._detailComponent.close();
     }
   }
 
   closeDetailComponent() {
-    this.isShowDetail = false
+    this.isShowDetail = false;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
 

@@ -4,10 +4,11 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { LogisticModel } from '../../shared/models/logistic.model';
+import { LogisticService } from '../../shared/services/logistic.service';
 import { LogisticsServiceCreateComponent } from '../logistics-service-create/logistics-service-create.component';
 import { LogisticsServiceDetailComponent } from '../logistics-service-detail/logistics-service-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'detail-logistics-service',
@@ -23,7 +24,7 @@ export class DetailLogisticsServiceComponent implements OnInit {
   @ViewChild(LogisticsServiceDetailComponent) _marketDetailComponent;
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
-  marketDetail: ElecEnergyModel = this.service.sample;
+  marketDetail: LogisticModel = this.service.sample;
   isHidden: boolean = true;
 
   // delete modal
@@ -32,8 +33,9 @@ export class DetailLogisticsServiceComponent implements OnInit {
   modalType: string;
 
   listCareer: string
-  constructor(public service: ElecEnergyService, public toast: ToastrService,
-    public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+  constructor(public service: LogisticService, public toast: ToastrService,
+    public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private authService: AuthService) {
   }
   ngOnInit(): void {
   }
@@ -44,7 +46,7 @@ export class DetailLogisticsServiceComponent implements OnInit {
 
   open() {
     this.isHidden = false;
-    this.service.elecEnergyId = this.marketId
+    this.service.elecEnergyId = this.marketId;
     this.getDetail();
   }
 
@@ -60,7 +62,7 @@ export class DetailLogisticsServiceComponent implements OnInit {
         if (result.code == 0) {
           this.marketDetail = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -71,19 +73,19 @@ export class DetailLogisticsServiceComponent implements OnInit {
   }
 
   edit() {
-    this._createMarket.marketId = this.marketId
+    this._createMarket.marketId = this.marketId;
     this._createMarket.open();
   }
 
   closeCreateComponent() {
-    this.marketId = this.service.elecEnergyId
-    this.getDetail()
+    this.marketId = this.service.elecEnergyId;
+    this.getDetail();
   }
 
 
   delete() {
-    this.title = "zoning-management-market-confirmdelete_title";
-    this.subTitle = "zoning-management-market-confirmdelete_subtitle";
+    this.title = "zoning-management-logistics-service-confirm-delete_title";
+    this.subTitle = "zoning-management-logistics-service-confirm_delete_subtitle";
     this.modalType = "delete";
     this._deleteModal.open(this.marketId);
   }
@@ -94,11 +96,11 @@ export class DetailLogisticsServiceComponent implements OnInit {
       this.service.delete(this.marketDetail.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-logistics-service-delete-success'));
 
-          this.back()
+          this.back();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -110,10 +112,10 @@ export class DetailLogisticsServiceComponent implements OnInit {
 
   downloadFile() {
     if (this.marketDetail.attachedFile == '' || this.marketDetail.attachedFile == null) {
-      this.toast.error(this.translate.instant('file-download-invalid'))
+      this.toast.error(this.translate.instant('file-download-invalid'));
     }
     else {
-      window.open(this.marketDetail.attachedFile)
+      window.open(this.marketDetail.attachedFile);
     }
   }
 
@@ -139,7 +141,7 @@ export class DetailLogisticsServiceComponent implements OnInit {
 
   closeMarketDetail() {
     this.marketId = this.service.elecEnergyId;
-    this.getDetail()
+    this.getDetail();
   }
 
   choseLocation() {
@@ -149,7 +151,7 @@ export class DetailLogisticsServiceComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._marketDetailComponent.unHide()
-  }Ư
+    this._marketDetailComponent.unHide();
+  }
 
 }

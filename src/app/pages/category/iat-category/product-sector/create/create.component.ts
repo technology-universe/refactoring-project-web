@@ -16,10 +16,14 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 @Component({
     selector: 'app-create',
     templateUrl: './create.component.html',
-    styleUrls: ['./create.component.scss']
+    styleUrls: ['./create.component.scss'],
+    host: {
+        '(document:click)': 'onClick($event)',
+    }
 })
 export class CreateComponent implements OnInit {
-
+    @ViewChild("dropdown") dropdown
+    @ViewChild("inputTree") inputTree
     productId: string;
     activeUrl: string = "";
     isCreatePage: boolean;
@@ -280,7 +284,7 @@ export class CreateComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        
+        this.loading = false;
     }
 
     onNodeSelect(event) {
@@ -290,10 +294,6 @@ export class CreateComponent implements OnInit {
         this.parentId = event.node.data.id
         this.parentCode = event.node.data.code
         this.hideTree = true;
-    }
-
-    onNodeUnselect(event) {
-        this.deleteNodeSelect();
     }
 
     deleteNodeSelect() {
@@ -316,4 +316,12 @@ export class CreateComponent implements OnInit {
         }
     }
 
+    onClick(event) {
+        if (!this.dropdown.nativeElement.contains(event.target) 
+                && this.inputTree.nativeElement != event.target
+                && event.target.className != "pi pi-fw pi-chevron-down"
+                && event.target.className != "pi pi-fw pi-chevron-right") {
+            this.hideTree = true;
+        }
+    }
 }

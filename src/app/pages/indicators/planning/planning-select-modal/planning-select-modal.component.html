@@ -1,7 +1,8 @@
-<ng-template #modal>
+<ng-template #modal style="position: relative;">
   <div class="modal-header m-auto">
     <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
   </div>
+  <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
   <div class="modal-body">
     <p class="text-center"><b class="mb-2">Nhập chỉ tiêu</b></p>
     <p class="sub-title text-center">Nhập danh sách chỉ tiêu từ kế hoạch cũ</p>
@@ -12,10 +13,10 @@
             <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
             <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData()">
                 <option value="0">(Tất cả)</option>
-                <option *ngFor="let itemYear of years">{{itemYear}}</option>
+                <option *ngFor="let year of years">{{year.year}}</option>
             </select>
         </div>    
-    </div> 
+      </div> 
 
       <div class="table-responsive">
         <table class="table table-hover">

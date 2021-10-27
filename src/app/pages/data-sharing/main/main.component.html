@@ -22,7 +22,7 @@
                             <searchbox [id]='"ll_searchId"' [value]="ll_searchKey" (onSearch)="ll_search($event)"></searchbox>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-borderless table-hover">
+                            <table class="table table-borderless table-hover w-100">
                                 <tbody *ngIf="listLayers.length > 0">
                                     <tr *ngFor="let layer of listLayers | slice: (ll_page-1) * pageSize : ll_page * pageSize" 
                                         [ngClass]="{ 'active-row' : checkActiveLayerlist(layer)}" 

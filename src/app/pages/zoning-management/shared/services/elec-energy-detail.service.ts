@@ -25,7 +25,7 @@ export class ElecEnergyDetailService {
             name: '',
             objClass: '',
         },
-        typeOfEnegryype: {
+        typeOfEnergy: {
             id: '',
             createdAt: '',
             code: '',
@@ -42,8 +42,8 @@ export class ElecEnergyDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
-    detailId: string
-    detailFormGroup: any
+    detailId: string;
+    detailFormGroup: any;
     typeElectricityEnergy: string
     apiUrl = environment.MAIN_API_URL;
     token: string;
@@ -178,6 +178,19 @@ export class ElecEnergyDetailService {
 
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
             .replace('{objClass}', type)
+        return this.http.get(url, { headers: headers });
+    }
+
+    getObjType() {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.OBJ_TYPE_GET_LIST)
+            .replace('{sortBy}', 'name')
+            .replace('{sortOrder}', 'asc')
+            .replace('{searchKey}', '')
         return this.http.get(url, { headers: headers });
     }
 

@@ -9,7 +9,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Cấu hình năm báo cáo</li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_year' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -18,7 +18,7 @@
             <div class="card">
                 <div class="card-body">
                     <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                        <ngb-tab id="formality">
+                        <ngb-tab id="yearTab">
                             <ng-template ngbTabTitle>
                                 Năm báo cáo
                             </ng-template>
@@ -62,7 +62,9 @@
                                 </div>
                             </ng-template>
                         </ngb-tab>
-                        <ngb-tab id="sector">
+
+
+                        <ngb-tab id="originTab">
                             <ng-template ngbTabTitle>
                                 Năm gốc
                             </ng-template>
@@ -103,6 +105,48 @@
                                     <div class="mt-2" *ngIf="years.length == 0">
                                         <i class="not-found-content">{{'global_not-found' | translate}}</i>
                                     </div>
+                                </div>
+                            </ng-template>
+                        </ngb-tab>
+
+
+                        <ngb-tab id="timeTab">
+                            <ng-template ngbTabTitle>
+                                Tháng báo cáo
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <div class="title">
+                                    <span>Danh sách mốc thời gian</span>
+            
+                                    <div class="group-right-items row">
+                                        <button class="btn btn-primary" (click)="createTimeData()"><i class="mdi mdi-plus"></i> Tạo dữ liệu năm</button>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Tên đầy đủ</th>
+                                                <th class="text-center">Tên hiển thị</th>
+                                                <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let timeModel of timeModels | slice: (page-1) * pageSize : page * pageSize">
+                                                <td class="text-center">{{timeModel.name}}</td>
+                                                <td class="text-center">{{timeModel.label}}</td>
+                                                <td class="text-center" *ngIf="timeModel.show == 0"><span class="mdi mdi-eye-off text-danger" (click)="editTime(timeModel.id)"></span></td>
+                                                <td class="text-center" *ngIf="timeModel.show == 1"><span class="mdi mdi-eye text-success" (click)="editTime(timeModel.id)"></span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="mt-2" *ngIf="timeModels.length == 0">
+                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                    </div>
+                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="timeModels.length" [boundaryLinks]="true"
+                                    aria-label="Default pagination" class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+                                    [rotate]="true" [ellipses]="false"></ngb-pagination>
                                 </div>
                             </ng-template>
                         </ngb-tab>

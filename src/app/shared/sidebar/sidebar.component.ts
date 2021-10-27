@@ -164,6 +164,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/criteria-config"
           },
           {
+            name: "Cấu hình thuộc tính",
+            routerLink: "/system-management/field-config"
+          },
+          {
             name: "Cấu hình lịch công tác",
             routerLink: "/system-management/schedule"
           },
@@ -188,20 +192,29 @@ export class SidebarComponent implements OnInit {
             routerLink: "/category/industry-and-trade/1",
           }
         ]
-      }, {
-        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
-        icon: "mdi-checkbox-multiple-marked-outline",
-        isExpand: false,
-        isAdmin: false,
-        child: []
+      // }, {
+      //   name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+      //   routerLink: "/major-handling",
+      //   icon: "mdi-checkbox-multiple-marked-outline",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: []
       }, {
         name: "Quản lý dữ liệu",
         routerLink: "/data-management",
         icon: "mdi-layers-outline",
         isExpand: false,
         isAdmin: false,
-        child: []
+        child: [
+          {
+            name: "Khai thác dữ liệu",
+            routerLink: "/data-management/maps",
+          },
+          {
+            name: "Quản lý dữ liệu mở rộng", 
+            routerLink: "/data-management/extended",
+          }
+        ]
       }, {
         name: "Quản lý quy hoạch",
         routerLink: "/zoning-management",
@@ -217,26 +230,26 @@ export class SidebarComponent implements OnInit {
           routerLink: "/zoning-management/stage",
         }]
       }, {
-        name: "Quản lý chỉ tiêu",
+        name: this.translate.instant("sidebar-menu-indicators"),
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
         isAdmin: false,
         child: [
           {
-            name: "Kế hoạch, chỉ tiêu",
+            name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning",
           },
           {
-            name: "Cập nhật dữ liệu cho các chỉ tiêu",
+            name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
             routerLink: "/indicators/value-target",
           },
           {
-            name: "Xem báo cáo",
+            name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/report",
           },
           {
-            name: "Cấu hình năm báo cáo",
+            name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
           }
         ]
@@ -250,34 +263,34 @@ export class SidebarComponent implements OnInit {
           name: "Dữ liệu",
           routerLink: "/statistic/data",
         },
-        {
-          name: "Hồ sơ - Giấy phép",
-          routerLink: "/statistic/profile-license",
-        },
+        // {
+        //   name: "Hồ sơ - Giấy phép",
+        //   routerLink: "/statistic/profile-license",
+        // },
         {
           name: "Mẫu báo cáo",
           routerLink: "/statistic/sample",
         }]
-      }, {
-        name: "Báo cáo doanh nghiệp",
-        routerLink: "/business-report",
-        icon: "mdi-office-building",
-        isExpand: false,
-        isAdmin: false,
-        child: [
-          {
-            name: "Mẫu báo cáo",
-            routerLink: "/business-report/sample",
-          },
-          {
-            name: "Cung cấp thông tin",
-            routerLink: "/business-report/provide-infor",
-          },
-          {
-            name: "Tổng hợp số liệu",
-            routerLink: "/business-report/data-synthesis",
-          }
-        ]
+      // }, {
+      //   name: "Báo cáo doanh nghiệp",
+      //   routerLink: "/business-report",
+      //   icon: "mdi-office-building",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: [
+      //     {
+      //       name: "Mẫu báo cáo",
+      //       routerLink: "/business-report/sample",
+      //     },
+      //     {
+      //       name: "Cung cấp thông tin",
+      //       routerLink: "/business-report/provide-infor",
+      //     },
+      //     {
+      //       name: "Tổng hợp số liệu",
+      //       routerLink: "/business-report/data-synthesis",
+      //     }
+      //   ]
       }, {
         name: "Chia sẻ dữ liệu",
         routerLink: "/data-sharing",

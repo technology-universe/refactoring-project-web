@@ -8,13 +8,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { LogisticsServiceDetailComponent } from '../logistics-service-detail/logistics-service-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
-import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
-import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { LogisticModel } from '../../shared/models/logistic.model';
+import { LogisticService } from '../../shared/services/logistic.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'logistics-service-create',
@@ -41,13 +42,13 @@ export class LogisticsServiceCreateComponent implements OnInit {
       activeUrl: string = "";
       isCreatePage: boolean;
       actionFormGroup: FormGroup;
-      marketDetail: ElecEnergyModel;
+      marketDetail: LogisticModel;
       isHidden: boolean = true;
       isShowMarketDetail: boolean = false;
       marketCode: string = "";
       typeMarket: string = "";
     
-      liststageCodes: StageModel[] = []
+      liststageCodes: StageModel[] = [];
       isDisabledButton: boolean = false
     
       //#endregion
@@ -56,10 +57,11 @@ export class LogisticsServiceCreateComponent implements OnInit {
       numberOfTarget: string;
       diary: string;
     
-      constructor(public service: ElecEnergyService, public targetPlanningService: TargetPlanningService, 
+      constructor(public service: LogisticService, public targetPlanningService: TargetPlanningService, 
         public diaryPlanningService: DiaryPlanningService, public toast: ToastrService, 
         public activatedRoute: ActivatedRoute, public translate: TranslateService, 
-        private stageService: StageService) {
+        private stageService: StageService,
+        private authService: AuthService) {
       }
     
       ngOnInit(): void {
@@ -126,7 +128,7 @@ export class LogisticsServiceCreateComponent implements OnInit {
               this.loadTarget();
               this.loadDiary();
             } else {
-              this.toast.error(result.message);
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
           }, error => {
             this.toast.error(error.statusText);
@@ -148,12 +150,12 @@ export class LogisticsServiceCreateComponent implements OnInit {
       }
     
       back() {
-        this.close()
+        this.close();
       }
     
       submit() {
         const form = this.actionFormGroup.value;
-        let data = form as ElecEnergyModel;
+        let data = form as LogisticModel;
     
         const reqObjectData = {
           'id': data.id ? data.id : null,
@@ -170,9 +172,9 @@ export class LogisticsServiceCreateComponent implements OnInit {
               let result = rs as ApiReturnModel;
               if (result.code == 0) {
                 this.toast.success(this.translate.instant("create-success"));
-                this.close()
+                this.close();
               } else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
               }
             }, error => {
               this.toast.error(error.statusText);
@@ -188,9 +190,9 @@ export class LogisticsServiceCreateComponent implements OnInit {
               if (result.code == 0) {
                 this.toast.success(this.translate.instant("update-success"));
     
-                this.close()
+                this.close();
               } else {
-                this.toast.error(result.message);
+                if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
               }
             }, error => {
               this.toast.error(error.statusText);
@@ -222,8 +224,8 @@ export class LogisticsServiceCreateComponent implements OnInit {
       close() {
         this.isHidden = true;
         // reset value
-        this.marketDetail = null
-        this.liststageCodes = []
+        this.marketDetail = null;
+        this.liststageCodes = [];
         this.isDisabledButton = false;
         //
         this.onClose.emit();
@@ -274,10 +276,10 @@ export class LogisticsServiceCreateComponent implements OnInit {
           this.stageService.getList('name', 'asc', '').subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
-              this.liststageCodes = result.data
+              this.liststageCodes = result.data;
             }
             else {
-              this.toast.error(result.message);
+              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
             }
           }, error => {
             this.toast.error(error.statusText);
@@ -300,11 +302,11 @@ export class LogisticsServiceCreateComponent implements OnInit {
     
       downloadFile() {
         if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
-          this.toast.error(this.translate.instant('file-download-invalid'))
+          this.toast.error(this.translate.instant('file-download-invalid'));
         }
         else {
           // window.location.href = this.actionFormGroup.controls.attachedFile.value
-          window.open(this.actionFormGroup.controls.attachedFile.value)
+          window.open(this.actionFormGroup.controls.attachedFile.value);
         }
       }
     

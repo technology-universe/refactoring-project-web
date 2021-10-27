@@ -60,6 +60,13 @@ label {
 }
 .valid{
     color: red;
+    font-size: 0.8rem;
+    // margin-left: 80px;
+}
+.validAll{
+    color: red;
+    font-size: 0.8rem;
+    margin-left: 80px;
 }
 .red{
     border: 1px solid red;
@@ -68,12 +75,10 @@ label {
     border: 1px solid red;
 }
 .bodycard{
+    height: calc(100vh - 12rem);
     padding: 1rem;
 }
 .labeld2d{
     margin: 0;
     margin-right: 10px;
-}
-.padInput{
-    padding-left: 10px
 }

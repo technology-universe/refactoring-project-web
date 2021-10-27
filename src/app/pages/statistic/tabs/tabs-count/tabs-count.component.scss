@@ -25,11 +25,16 @@ div.location {
 .list {
     display: inline;
 }
+table{
+    height: 90%;
+
+}
 // .border {
 //     border: 1px solid black;
 // }
 .mrtable {
     margin: auto !important;
+    // height: 90%;
     // width: 90% !important;
 }
 th {
@@ -64,4 +69,21 @@ th {
 }
 .dropdown-menu {
     min-width: 8rem !important;
+}
+.table-responsive{
+    font-size: 0.875rem !important;
+    width: 80%;
+    margin: auto;
+
+}
+// .card{
+//     height: calc(100vh - 12rem);
+
+
+// }
+.row{
+    margin-right: 0px;
+}
+perfect-scrollbar{
+    height: 90%;
 }

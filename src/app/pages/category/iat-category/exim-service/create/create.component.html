@@ -56,30 +56,30 @@
                                 | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
                                 <div class="dropdownTree_container">
-                                    <input type="text" class="form-control form-control-lg dropdownTree_placeholder"
+                                    <input #inputTree type="text" class="form-control form-control-lg dropdownTree_placeholder"
                                         formControlName="parentText" autocomplete="off" (click)="hideTree = !hideTree"
                                         readonly>
                                     <div class="dropdownTree_delete" (click)="deleteNodeSelect()"><span
                                             class="mdi mdi-close text-primary"></span></div>
-                                    <div class="dropdownTree_content" [hidden]="hideTree">
+                                    <div #dropdown class="dropdownTree_content" [hidden]="hideTree">
 
                                         <p-treeTable styleClass="p-treetable-sm" [value]="treeNodes"
                                             [(selection)]="selectedNode" [lazy]="true" [loading]="loading"
                                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                             selectionMode="single"
                                             (onNodeSelect)="onNodeSelect($event)"
-                                            (onNodeUnselect)="onNodeUnselect($event)"
-                                            [scrollable]="true" scrollHeight="calc(40vh)">
+                                            [scrollable]="true" scrollHeight="calc(40vh)"
+                                            [metaKeySelection]="true">
                                             <ng-template pTemplate="header">
                                                 <tr>
-                                                    <th style="width: 100px;">{{'category-exim-service-code' |
+                                                    <th style="width: 40%;">{{'category-exim-service-code' |
                                                         translate}}</th>
                                                     <th>{{'category-exim-service-name' | translate}}</th>
                                                 </tr>
                                             </ng-template>
                                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                                 <tr [ttRow]="rowNode" [ttRow]="rowNode" [ttSelectableRow]="rowNode">
-                                                    <td style="white-space: nowrap;">
+                                                    <td style="white-space: nowrap; width: 40%;">
                                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                                                         {{rowData.code}}
                                                     </td>
@@ -93,27 +93,14 @@
                             </div>
                         </div>
 
-                        <!-- <div class="row mb-3">
-                            <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' |
-                                translate}}:</label>
-                            <div class="col-lg-8 col-md-7 showhide-control">
-                                <button class="btn" (click)="toggleShow()" [(value)]="showValue">
-                                    <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' |
-                                        translate}}</label>
-                                    <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' |
-                                        translate}}</label>
-                                </button>
-                            </div>
-                        </div> -->
-
                     </form>
                     <div class="row mb-3">
                         <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                         <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-primary p-2" [disabled]="actionFormGroup.invalid"
+                            <button class="btn btn-success p-2" [disabled]="actionFormGroup.invalid"
                                 (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' |
                                 translate}}</button>
-                            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span
+                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span
                                     class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                         </div>
                     </div>

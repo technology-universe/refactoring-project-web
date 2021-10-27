@@ -72,11 +72,12 @@ export class NationalityComponent implements OnInit {
         this.page = 1
         this.isSearch = true
         this.searchKey = $event['search_string']
+        this.searchKey = encodeURIComponent(this.searchKey)
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
-    async getListFromLgspDVC() {
-        await this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').toPromise().then(data => {
+    getListFromLgspDVC() {
+        let sub = this.lgspService.getLGSP_DVCQG('LayDanhMucQuocGia').subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code == 0) {
                 var rs = JSON.parse(result.data.toString())
@@ -91,6 +92,14 @@ export class NationalityComponent implements OnInit {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(this.translate.instant('category-sync-error'));
             }
         })
+
+        setTimeout(() => {
+            if (this.lgspList.length == 0) {
+                sub.unsubscribe()
+                this.isLoading = false;
+                this.toast.error(this.translate.instant('category-sync-error'));
+            }
+        }, 5000);
     }
     //
     async submit() {
@@ -233,8 +242,8 @@ export class NationalityComponent implements OnInit {
         this.updateCount = 0
     }
 
-    async syncConfig() {
+    syncConfig() {
         this.isLoading = true
-        await this.getListFromLgspDVC()
+        this.getListFromLgspDVC()
     }
 }

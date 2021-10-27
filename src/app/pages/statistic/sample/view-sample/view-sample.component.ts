@@ -60,18 +60,7 @@ export class ViewSampleComponent implements OnInit {
     });
 
     
-    // try {
-    //   this.reported.getSampleByID(code).subscribe(res => {
-    //     console.log(res)
-
-
-    //   });
-    // } catch (error) {
-    //   this.toast.error(error.statusText);
-    // }
-    // bug
     this.srcUrl = this.reported.getSampleByID(code);
-
     this.modalReference.result.then((result) => {
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {

@@ -4,13 +4,10 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-//import { ElecEnergyDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/market.model';
-//import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
-import { ElecEnergyDetailModel, ObjTypeModel } from '../../../shared/models/elec-energy.model';
-import { ElecEnergyDetailService } from '../../../shared/services/elec-energy-detail.service';
+import { LogisticDetailModel, ObjTypeModel } from '../../../shared/models/logistic.model';
+import { LogisticDetailService } from '../../../shared/services/logistic-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
@@ -22,374 +19,360 @@ import { MapService } from '@app/pages/zoning-management/shared/services/map.ser
 })
 export class LogisticsServiceDetailCreateComponent implements OnInit {
 
-  /*************************************************
-       **Component chỉnh sửa phân bổ quy hoạch chợ**
-       *********************************************/
-       scrollbarConfig: PerfectScrollbarConfigInterface = {};
-       @ViewChild(ConfirmModalComponent) deleteModal;
-       @Input() marketId: string;
-       @Input() marketCode: string;
-       @Input() typeMarket: string;
-       @Output() onClose = new EventEmitter<object>();
-       @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
-     
-       //#region variable constant
-       title: string;
-       subTitle: string;
-       modalType: string;
-     
-       isHidden: boolean = true;
-       listDetail: ElecEnergyDetailModel;
-     
-       indCluster: string = "";
-       isShowCreate: boolean = false;
-       isShowAllotmentDetail: boolean = false;
-     
-       actionFormGroup: FormGroup;
-       listDistrictCodes: DistrictModel[] = [];
-       listWardCodes: WardModel[] = [];
-       listClusters: ElecEnergyDetailModel[] = [];
-       listTypes: ObjTypeModel[] = [];
-       isCreatePage: boolean = true;
-       districtWardModel: any;
-       // PrimeNG TreeTable trong combobox
-       hideTree: boolean;
-       loading: boolean;
-       //#endregion
-       constructor(public toast: ToastrService,
-         public translate: TranslateService,
-         public marketDetailService: ElecEnergyDetailService,
-         private authService: AuthService,
-         private mapService: MapService) {
-       }
-     
-       ngOnInit(): void {
-         this.actionFormGroup = new FormGroup({
-           id: new FormControl(''),
-           code: new FormControl('', [Validators.required]),
-           name: new FormControl('', [Validators.required]),
-           districtCode: new FormControl(''),
-           wardCode: new FormControl(''),
-           address: new FormControl(''),
-           typeOfStation: new FormControl(''),
-           typeOfEnegry: new FormControl(''),
-           createdAt: new FormControl(''),
-           updatedAt: new FormControl(''),
-           electricityAndEnergyCode: new FormControl(),
-         });
-     
-       }
-     
-       //#region load data & crud data
-       loadData(id) {
-         try {
-           this.marketDetailService.getDetail(id).subscribe(rs => {
-             let result = rs as ApiReturnModel;
-             if (result.code == 0) {
-               this.listDetail = result.data;
-     
-               if (this.listDetail['district'] != null) {
-                 this.getWard(this.listDetail['district']['code'])
-               }
-               this.actionFormGroup.setValue({
-                 id: this.listDetail.id,
-                 code: this.listDetail.code,
-                 name: this.listDetail.name,
-                 districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
-                 wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
-                 address: this.listDetail.address == null ? '' : this.listDetail.address,
-                 createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
-                 updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
-                 marketPlanningCode: this.marketCode,
-               });
-               if (result.data.shape && result.data.shape.type == "Point") {
-                 this.districtWardModel = new DistrictWardModel();
-                 this.districtWardModel.district = result.data.district;
-                 this.districtWardModel.ward = result.data.ward;
-                 this.districtWardModel.shape = result.data.shape;
-               }
-             } else {
-               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-             }
-           }, error => {
-             this.toast.error(error.statusText);
-           })
-         } catch (error) {
-           this.toast.error(error.statusText);
-         }
-       }
-     
-       submit() {
-         const form = this.actionFormGroup.value;
-         let data = form as ElecEnergyDetailModel;
-     
-         let districtValue = {
-           'code': data.districtCode
-         }
-     
-         let wardValue = {
-           'code': data.wardCode
-         }
-     
-         let shape: any;
-         if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
-           shape = this.mapService.districtWard.shape;
-         } else shape = null;
-     
-         const reqObjectData = {
-           id: data.id ? data.id : null,
-           code: data.code ? data.code : null,
-           name: data.name ? data.name : null,
-           district: data.districtCode ? districtValue : null,
-           ward: data.wardCode ? wardValue : null,
-           address: data.address ? data.address : null,
-           power: data.power ? data.power : null,
-           typeOfStation: data.typeOfStation ? data.typeOfStation : null,
-           typeOfEnegry: data.typeOfEnegry ? data.typeOfEnegry : null,
-           shape: shape,
-           electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
-         }
-         if (data.id.toString() === '' || data.id == null) {
-           // Tạo mới
-           try {
-             this.marketDetailService.create(reqObjectData).subscribe(rs => {
-               let result = rs as ApiReturnModel;
-               if (result.code == 0) {
-                 this.toast.success(this.translate.instant("create-success"));
-                 this.close()
-               } else {
-                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-               }
-             }, error => {
-               this.toast.error(error.statusText);
-             })
-           } catch (error) {
-             this.toast.error(error.statusText);
-           }
-         } else {
-           // Cập nhật
-           try {
-             this.marketDetailService.update(reqObjectData).subscribe(rs => {
-               let result = rs as ApiReturnModel;
-               if (result.code == 0) {
-                 this.toast.success(this.translate.instant("update-success"));
-     
-                 this.close()
-               } else {
-                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-               }
-             }, error => {
-               this.toast.error(error.statusText);
-             })
-           } catch (error) {
-             this.toast.error(error.statusText);
-           }
-         }
-       }
-     
-       back() {
-         this.close()
-       }
-     
-       //#endregion
-     
-       //#region validate form group
-       get id() {
-         return this.actionFormGroup.get('id');
-       }
-     
-       get code() {
-         return this.actionFormGroup.get('code');
-       }
-     
-       get name() {
-         return this.actionFormGroup.get('name');
-       }
-     
-       get districtCode() {
-         return this.actionFormGroup.get('districtCode');
-       }
-     
-       get wardCode() {
-         return this.actionFormGroup.get('wardCode');
-       }
-     
-       get address() {
-         return this.actionFormGroup.get('address');
-       }
-     
-       get power() {
-         return this.actionFormGroup.get('power');
-       }
-     
-       get typeOfStation() {
-         return this.actionFormGroup.get('typeOfStation');
-       }
-     
-       get typeOfEnergy() {
-         return this.actionFormGroup.get('typeOfEnergy');
-       }
-     
-       get createdAt() {
-         return this.actionFormGroup.get('createdAt');
-       }
-     
-       get updatedAt() {
-         return this.actionFormGroup.get('updatedAt');
-       }
-     
-       get marketPlanningCode() {
-         return this.actionFormGroup.get('electricityAndEnergyCode')
-       }
-     
-       get actionFormGroupControl() {
-         return this.actionFormGroup.controls;
-       }
-       //#endregion
-     
-       //#region event emitter
-       open() {
-         this.marketDetailService.detailId = this.marketId
-         this.isHidden = false;
-         // Quận/huyện
-         this.getDistrict();
-     
-         this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket);
-       }
-     
-       close() {
-         this.isHidden = true;
-         this.actionFormGroup.reset();
-         this.actionFormGroup.setValue({
-           id: '',
-           code: '',
-           name: '',
-           districtCode: '',
-           wardCode: '',
-           address: '',
-           power: '',
-           typeOfStation: '',
-           typeOfEnegry: '',
-           createdAt: '',
-           updatedAt: '',
-           electricityAndEnergyCode: '',
-         })
-         this.listWardCodes = [];
-         this.listDistrictCodes = []
-         this.listDetail = null;
-         this.onClose.emit();
-       }
-     
-       async unHide() {
-         this.isHidden = false;
-         await this.getDistrict()
-         // await this.getWard(this.marketDetailService.districtCode);
-     
-         let result = this.marketDetailService.detailFormGroup.value
-         this.actionFormGroup.setValue({
-           id: result.id,
-           code: result.code,
-           name: result.name,
-           districtCode: this.marketDetailService.districtCode,
-           wardCode: this.marketDetailService.wardCode,
-           address: result.address,
-           power: result.power,
-           typeOfStation: result.typeOfStation,
-           typeOfEnegry: result.typeOfEnegry,
-           createdAt: result.createdAt,
-           updatedAt: result.updatedAt,
-           electricityAndEnergyCode: result.marketPlanningCode
-         });
-     
-         if (this.marketDetailService.detailId != "") {
-     
-           this.isCreatePage = false;
-           this.typeMarket = this.marketDetailService.typeElectricityEnergy
-           this.marketCode = result.marketPlanningCode
-           this.marketId = result.id
-         }
-         else {
-           this.isCreatePage = true
-           this.typeMarket = this.marketDetailService.typeElectricityEnergy
-         }
-       }
-       //#endregion
-     
-       // LẤY QUẬN/HUYỆN
-       async getDistrict() {
-         try {
-           await this.marketDetailService.getDistrict().toPromise().then(rs => {
-             let result = rs as ApiReturnModel;
-             if (result.code == 0) {
-               this.listDistrictCodes = result.data
-             } else {
-               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-             }
-           }, error => {
-             this.toast.error(error.statusText);
-           })
-         } catch (error) {
-           this.toast.error(error.statusText);
-         }
-       }
-     
-       // LẤY PHƯỜNG/XÃ
-       async getWard(districtCode: any, wardCode?: any) {
-         if (districtCode) {
-           try {
-             await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
-               let result = rs as ApiReturnModel;
-               if (result.code == 0) {
-                 this.listWardCodes = result.data
-               } else {
-                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-               }
-             }, error => {
-               this.toast.error(error.statusText);
-             })
-           } catch (error) {
-             this.toast.error(error.statusText);
-           }
-         }
-       }
-     
-       openChoseLocation() {
-         this.isHidden = true;
-         this.marketDetailService.detailFormGroup = this.actionFormGroup;
-         this.marketDetailService.typeElectricityEnergy = this.typeMarket;
-     
-         this.choseLocationIndCltDetCre.emit({});
-       }
-     
-       getObjTypeByObjClass(type: string, typeDetail: string) {
-         try {
-           this.marketDetailService.getElectricityEnergyDetailTypeByObjClass(type).subscribe(rs => {
-             let result = rs as ApiReturnModel;
-             if (result.code == 0) {
-               this.listTypes = result.data
-               this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
-               let type1 = Object.assign({}, ...this.listTypes).name
-     
-     
-               if (this.marketId == "" || this.marketId === undefined) {
-                 this.actionFormGroup.patchValue({
-                   marketPlanningCode: this.marketCode,
-                   marketDetailType: type1
-                 })
-                 this.isCreatePage = true
-               }
-               else {
-                 this.loadData(this.marketId);
-                 this.isCreatePage = false
-               }
-             } else {
-               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-             }
-           }, error => {
-             this.toast.error(error.statusText);
-           })
-         } catch (error) {
-           this.toast.error(error.statusText);
-         }
-       }
+  /*****************************************
+   **Component chỉnh sửa phân bổ quy hoạch**
+  ******************************************/
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  @Input() marketId: string;
+  @Input() marketCode: string;
+  @Input() typeMarket: string;
+  @Output() onClose = new EventEmitter<object>();
+  @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
+
+  //#region variable constant
+  title: string;
+  subTitle: string;
+  modalType: string;
+
+  isHidden: boolean = true;
+  listDetail: LogisticDetailModel;
+
+  indCluster: string = "";
+  isShowCreate: boolean = false;
+  isShowAllotmentDetail: boolean = false;
+
+  actionFormGroup: FormGroup;
+  listDistrictCodes: DistrictModel[] = [];
+  listWardCodes: WardModel[] = [];
+  listClusters: LogisticDetailModel[] = [];
+  listTypes: ObjTypeModel[] = [];
+  isCreatePage: boolean = true;
+  districtWardModel: any;
+  // PrimeNG TreeTable trong combobox
+  hideTree: boolean;
+  loading: boolean;
+  //#endregion
+  constructor(public toast: ToastrService,
+    public translate: TranslateService,
+    public marketDetailService: LogisticDetailService,
+    private authService: AuthService,
+    private mapService: MapService) {
+  }
+
+  ngOnInit(): void {
+    this.actionFormGroup = new FormGroup({
+      id: new FormControl(''),
+      code: new FormControl('', [Validators.required]),
+      name: new FormControl('', [Validators.required]),
+      districtCode: new FormControl(''),
+      wardCode: new FormControl(''),
+      address: new FormControl(''),
+      power: new FormControl(''),
+      createdAt: new FormControl(''),
+      updatedAt: new FormControl(''),
+      logisticsServiceCode: new FormControl(),
+    });
+
+  }
+
+  //#region load data & crud data
+  loadData(id) {
+    try {
+      this.marketDetailService.getDetail(id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listDetail = result.data;
+
+          if (this.listDetail['district'] != null) {
+            this.getWard(this.listDetail['district']['code'])
+          }
+          this.actionFormGroup.setValue({
+            id: this.listDetail.id,
+            code: this.listDetail.code,
+            name: this.listDetail.name,
+            districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
+            wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
+            address: this.listDetail.address == null ? '' : this.listDetail.address,
+            power: this.listDetail.power == null ? '' : this.listDetail.power,
+            createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
+            updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
+            logisticsServiceCode: this.marketCode,
+          });
+          if (result.data.shape && result.data.shape.type == "Point") {
+            this.districtWardModel = new DistrictWardModel();
+            this.districtWardModel.district = result.data.district;
+            this.districtWardModel.ward = result.data.ward;
+            this.districtWardModel.shape = result.data.shape;
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  submit() {
+    const form = this.actionFormGroup.value;
+    let data = form as LogisticDetailModel;
+
+    let districtValue = {
+      'code': data.districtCode
+    }
+
+    let wardValue = {
+      'code': data.wardCode
+    }
+
+    let shape: any;
+    // if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
+    //   shape = this.mapService.districtWard.shape;
+    // } else shape = null;
+    if (this.marketDetailService.districtWardCoord && this.marketDetailService.districtWardCoord !== null) {
+      shape = {
+        coordinates: [this.marketDetailService.districtWardCoord[0], this.marketDetailService.districtWardCoord[1]],
+        type: "Point"
+      }
+    } else shape = null;
+
+    const reqObjectData = {
+      id: data.id ? data.id : null,
+      code: data.code ? data.code : null,
+      name: data.name ? data.name : null,
+      district: data.districtCode ? districtValue : null,
+      ward: data.wardCode ? wardValue : null,
+      address: data.address ? data.address : null,
+      power: data.power ? data.power : null,
+      shape: shape,
+      logisticsServiceCode: data.logisticsServiceCode ? data.logisticsServiceCode : null,
+    }
+    if (data.id.toString() === '' || data.id == null) {
+      // Tạo mới
+      try {
+        this.marketDetailService.create(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("create-success"));
+            this.close();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    } else {
+      // Cập nhật
+      try {
+        this.marketDetailService.update(reqObjectData).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.toast.success(this.translate.instant("update-success"));
+            this.close();
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
+  }
+
+  back() {
+    this.close();
+  }
+
+  //#endregion
+
+  //#region validate form group
+  get id() {
+    return this.actionFormGroup.get('id');
+  }
+
+  get code() {
+    return this.actionFormGroup.get('code');
+  }
+
+  get name() {
+    return this.actionFormGroup.get('name');
+  }
+
+  get districtCode() {
+    return this.actionFormGroup.get('districtCode');
+  }
+
+  get wardCode() {
+    return this.actionFormGroup.get('wardCode');
+  }
+
+  get address() {
+    return this.actionFormGroup.get('address');
+  }
+
+  get power() {
+    return this.actionFormGroup.get('power');
+  }
+
+  get createdAt() {
+    return this.actionFormGroup.get('createdAt');
+  }
+
+  get updatedAt() {
+    return this.actionFormGroup.get('updatedAt');
+  }
+
+  get logisticsServiceCode() {
+    return this.actionFormGroup.get('logisticsServiceCode')
+  }
+
+  get actionFormGroupControl() {
+    return this.actionFormGroup.controls;
+  }
+  //#endregion
+
+  //#region event emitter
+  open() {
+    this.marketDetailService.detailId = this.marketId;
+    this.isHidden = false;
+    // Quận/huyện
+    this.getDistrict();
+    this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket);
+  }
+
+  close() {
+    this.isHidden = true;
+    this.actionFormGroup.reset();
+    this.actionFormGroup.setValue({
+      id: '',
+      code: '',
+      name: '',
+      districtCode: '',
+      wardCode: '',
+      address: '',
+      power: '',
+      createdAt: '',
+      updatedAt: '',
+      logisticsServiceCode: '',
+    })
+    this.listWardCodes = [];
+    this.listDistrictCodes = []
+    this.listDetail = null;
+    this.onClose.emit();
+  }
+
+  async unHide() {
+    this.isHidden = false;
+    await this.getDistrict()
+    // await this.getWard(this.marketDetailService.districtCode);
+
+    let result = this.marketDetailService.detailFormGroup.value;
+    this.actionFormGroup.setValue({
+      id: result.id,
+      code: result.code,
+      name: result.name,
+      districtCode: this.marketDetailService.districtCode,
+      wardCode: this.marketDetailService.wardCode,
+      address: result.address,
+      power: result.power,
+      createdAt: result.createdAt,
+      updatedAt: result.updatedAt,
+      logisticsServiceCode: result.logisticsServiceCode
+    });
+
+    if (this.marketDetailService.detailId != "") {
+      this.isCreatePage = false;
+      this.typeMarket = this.marketDetailService.typeElectricityEnergy;
+      this.marketCode = result.logisticsServiceCode;
+      this.marketId = result.id;
+    }
+    else {
+      this.isCreatePage = true;
+      this.typeMarket = this.marketDetailService.typeElectricityEnergy;
+    }
+  }
+  //#endregion
+
+  // LẤY QUẬN/HUYỆN
+  async getDistrict() {
+    try {
+      await this.marketDetailService.getDistrict().toPromise().then(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listDistrictCodes = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  // LẤY PHƯỜNG/XÃ
+  async getWard(districtCode: any, wardCode?: any) {
+    if (districtCode) {
+      try {
+        await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listWardCodes = result.data;
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
+  }
+
+  openChoseLocation() {
+    this.isHidden = true;
+    this.marketDetailService.detailFormGroup = this.actionFormGroup;
+    this.marketDetailService.typeElectricityEnergy = this.typeMarket;
+
+    this.choseLocationIndCltDetCre.emit({});
+  }
+
+  getObjTypeByObjClass(type: string, typeDetail: string) {
+    try {
+      this.marketDetailService.getElectricityEnergyDetailTypeByObjClass(type).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listTypes = result.data;
+          this.listTypes = this.listTypes.filter(t => t.code == typeDetail);
+
+          if (this.marketId == "" || this.marketId === undefined) {
+            this.actionFormGroup.patchValue({
+              logisticsServiceCode: this.marketCode,
+            })
+            this.isCreatePage = true;
+          }
+          else {
+            this.loadData(this.marketId);
+            this.isCreatePage = false;
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 }

@@ -153,9 +153,13 @@ export class PopupEditorComponent implements OnInit {
   }
 
   checkDisabledSaveUpdateBtn(lon: string, lat: string){
-    if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
-      return false;
-    } else return true;
+    if (this.selectedLayer.shapeType === "Polygon") {
+      return false
+    } else {
+      if (lon && lat && this.isValidCoordinates(lon) && this.isValidCoordinates(lat)) {
+        return false;
+      } else return true;
+    }
   }
   
   originalOrder(){

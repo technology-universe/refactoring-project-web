@@ -71,3 +71,23 @@ div.location {
 .text-primary, .list-wrapper .completed .remove {
     color: #2198e7 !important;
 }
+.card-body{
+    padding-top: 0 !important;
+}
+// .card{
+//     // height: 360px;
+//     height: calc(100vh - 12rem);
+
+// }
+.chartBox{
+    position: relative;
+    width: 80%;
+    height: 300px;
+    margin: auto;
+}
+div.chartBox canvas#myChart{
+    position: absolute;
+}
+perfect-scrollbar{
+    height: 90%;
+}

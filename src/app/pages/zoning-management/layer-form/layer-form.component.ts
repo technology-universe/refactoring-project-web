@@ -322,7 +322,7 @@ export class LayerFormComponent implements OnInit {
                 this.title = this.translate.instant('zoning-management-mining-mineral');
                 break;
             case "ITPChemistryAndExplosives":
-                this.title = this.translate.instant('zoning-management-chemistry-explosives');
+                this.title = this.translate.instant('zoning-management-chemistry-explosivess');
                 break;
 
             default:

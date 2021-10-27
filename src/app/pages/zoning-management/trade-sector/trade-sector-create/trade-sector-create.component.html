@@ -1,4 +1,7 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
+    <trade-sector-detail [marketCode]="marketCode" [typeMarket]="typeMarket"
+        (onClose)="closeMarketDetail()" (choseLocationIndCltDet)="choseLocation()">
+    </trade-sector-detail>
     <app-target-planning></app-target-planning>
     <app-diary-planning></app-diary-planning>
     <div class="card-header">
@@ -189,7 +192,7 @@
                         </div>
 
                         <!-- Phát triển theo vùng -->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devByZone"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-by-zone'
                                 | translate}}:</label>
@@ -200,10 +203,10 @@
                                         placeholder="{{'zoning-management-trade-dev-by-zone' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Phát triển theo không gian thị trường -->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devByMarket"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-by-market'
                                 | translate}}:</label>
@@ -214,7 +217,7 @@
                                         placeholder="{{'zoning-management-trade-dev-by-market' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Tiêu chí -->
                         <!-- <div class="row" *ngIf="!isCreatePage">
@@ -236,6 +239,27 @@
                     </div>
 
                     <div class="col-lg-6 col-md-12">
+                        <!-- Số quy hoạch được phân bổ -->
+                        <div class="row">
+                            <label for="numOfPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-electricity-energy-num-of-planning'
+                                | translate}}:</label>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="numOfPlanning" formControlName="numOfPlanning" disabled
+                                        placeholder="{{'zoning-management-electricity-energy-num-of-planning' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2" title="{{'global_view-detail' | translate}}"
+                                            (click)="openMarketDetail()" [hidden]="isDisabledButton"><i
+                                                class="mdi mdi-dots-horizontal"></i></button>
+                                    </div>
+                                </div>
+                                <div *ngIf="numOfPlanning.value && numOfPlanning.invalid" class="error-status">
+                                    {{'zoning-management-electricity-energy-num-of-planning-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Phát triển theo thành phần kinh tế -->
                         <div class="row">
@@ -308,7 +332,7 @@
                         </div>
 
                         <!-- Phát triển các ngành công nghiệp hỗ trợ -->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devSupportIns"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-sup-ins'
                                 | translate}}:</label>
@@ -319,10 +343,10 @@
                                         placeholder="{{'zoning-management-trade-dev-sup-ins' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Phát triển thương mại gắn với các khu, cụm công nghiệp -->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devWithIns"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-with-ins'
                                 | translate}}:</label>
@@ -333,10 +357,10 @@
                                         placeholder="{{'zoning-management-trade-dev-with-ins' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Phát triển thương mại gắn với quy hoạch đô thị, dân cư-->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devWithPlainning"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-with-planning'
                                 | translate}}:</label>
@@ -347,10 +371,10 @@
                                         placeholder="{{'zoning-management-trade-dev-with-planning' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Phát triển thương mại gắn với các khu du lịch -->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devWithTourist"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-wtih-tourist'
                                 | translate}}:</label>
@@ -361,10 +385,10 @@
                                         placeholder="{{'zoning-management-trade-dev-wtih-tourist' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Phát triển cơ sở hạ tầng thương mại -->
-                        <div class="row">
+                        <!-- <div class="row">
                             <label for="devInfrastructure"
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-dev-infratructure'
                                 | translate}}:</label>
@@ -375,7 +399,7 @@
                                         placeholder="{{'zoning-management-trade-dev-infratructure' | translate}}">
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Nhu cầu vốn đầu tư và sử dụng đất -->
                         <div class="row">
@@ -417,16 +441,16 @@
                             </div>
                         </div>
 
-                        <!-- Nhật ký qui hoạch -->
+                        <!-- Nhật ký quy hoạch -->
                         <!-- <div class="row" *ngIf="!isCreatePage">
                             <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Số
-                                nhật ký qui hoạch: </label>
+                                nhật ký quy hoạch: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg"
-                                        placeholder="(Danh sách nhật ký qui hoạch)" value="{{ numberOfPlanning }}">
+                                        placeholder="(Danh sách nhật ký quy hoạch)" value="{{ numberOfPlanning }}">
                                     <div class="input-group-append">
-                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký qui hoạch"
+                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký quy hoạch"
                                             (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i
                                                 class="mdi mdi-dots-horizontal"></i></button>
                                     </div>

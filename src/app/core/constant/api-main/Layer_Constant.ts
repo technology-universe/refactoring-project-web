@@ -1,5 +1,6 @@
 export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
+    LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
@@ -17,6 +18,7 @@ export const LayerConstant = {
     LAYER_UPDATE_FIELDS: 'objField/{field_id}',
 
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}',
+    LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
@@ -26,4 +28,10 @@ export const LayerConstant = {
     LAYER_SEARCH_SPATIAL_EXPORT_DATA: "indTradeData/exportExcelByIds",
     LAYER_ONCLICK_GET_DATA_ZONING: "indTradePlan/search",
     LAYER_SEARCH_SPATIAL_ZONING: "indTradePlan/getByIds",
+
+    BASE_ENT_GET_LIST: "baseEnt?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=name",
+    BASE_ENT_GET_LIST_PAGING: "baseEnt/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    BASE_ENT_GET_DETAIL: "baseEnt/{id}",
+    BASE_ENT_GET_DETAIL_BY_CODE: "baseEnt/code/{code}",
+    BASE_ENT_EXPORT_EXCEL: "baseEnt/exportExcel",
 }

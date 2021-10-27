@@ -8,6 +8,7 @@ import { ElecEnergyModel } from '../../shared/models/elec-energy.model';
 import { ElecEnergyService } from '../../shared/services/elec-energy.service';
 import { ElectricityEnergyCreateComponent } from '../electricity-energy-create/electricity-energy-create.component';
 import { ElectricityEnergyDetailComponent } from '../electricity-energy-detail/electricity-energy-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'detail-electricity-energy',
@@ -32,7 +33,8 @@ export class DetailElectricityEnergyComponent implements OnInit {
 
   listCareer: string
   constructor(public service: ElecEnergyService, public toast: ToastrService,
-    public activatedRoute: ActivatedRoute, public translate: TranslateService) {
+    public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private authService: AuthService) {
   }
   ngOnInit(): void {
   }
@@ -43,7 +45,7 @@ export class DetailElectricityEnergyComponent implements OnInit {
 
   open() {
     this.isHidden = false;
-    this.service.elecEnergyId = this.marketId
+    this.service.elecEnergyId = this.marketId;
     this.getDetail();
   }
 
@@ -59,7 +61,7 @@ export class DetailElectricityEnergyComponent implements OnInit {
         if (result.code == 0) {
           this.marketDetail = result.data;
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -70,13 +72,13 @@ export class DetailElectricityEnergyComponent implements OnInit {
   }
 
   edit() {
-    this._createMarket.marketId = this.marketId
+    this._createMarket.marketId = this.marketId;
     this._createMarket.open();
   }
 
   closeCreateComponent() {
-    this.marketId = this.service.elecEnergyId
-    this.getDetail()
+    this.marketId = this.service.elecEnergyId;
+    this.getDetail();
   }
 
 
@@ -94,10 +96,9 @@ export class DetailElectricityEnergyComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
-
-          this.back()
+          this.back();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -109,10 +110,10 @@ export class DetailElectricityEnergyComponent implements OnInit {
 
   downloadFile() {
     if (this.marketDetail.attachedFile == '' || this.marketDetail.attachedFile == null) {
-      this.toast.error(this.translate.instant('file-download-invalid'))
+      this.toast.error(this.translate.instant('file-download-invalid'));
     }
     else {
-      window.open(this.marketDetail.attachedFile)
+      window.open(this.marketDetail.attachedFile);
     }
   }
 
@@ -138,7 +139,7 @@ export class DetailElectricityEnergyComponent implements OnInit {
 
   closeMarketDetail() {
     this.marketId = this.service.elecEnergyId;
-    this.getDetail()
+    this.getDetail();
   }
 
   choseLocation() {
@@ -148,7 +149,7 @@ export class DetailElectricityEnergyComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._marketDetailComponent.unHide()
+    this._marketDetailComponent.unHide();
   }
 
 }

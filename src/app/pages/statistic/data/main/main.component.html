@@ -7,7 +7,8 @@
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" | translate}}</a></li>
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-statistic" |
+                        translate}}</a></li>
                 <li class="breadcrumb-item active">{{'sidebar-menu-statistic_data' | translate}}</li>
             </ol>
         </nav>
@@ -21,12 +22,15 @@
                         <div class="line mt-3"></div>
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-data" | translate }}<span class="valid"> *</span></h5>
-                            <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="layer" [title]="selectboxTitle" (onSelect)="onSelectLayer($event)"></selectbox-w-search>
+                            <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="layer"
+                                [title]="selectboxTitle" (onSelect)="onSelectLayer($event)" class="test">
+                            </selectbox-w-search>
                         </div>
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-criterion" | translate }}</h5>
                             <select class="form-control custom-select mb-0"
-                                [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)" [(ngModel)]="selectionCriterionId">
+                                [attr.disabled]="selectionDataId ? null : true" (change)="onChangeCriterion($event)"
+                                [(ngModel)]="selectionCriterionId">
                                 <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
                             </select>
@@ -35,39 +39,67 @@
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-range" | translate }}</h5>
                             <!-- Range By Time -->
-                            <div class="pl-2" style="margin-bottom: 0.5rem !important;" >
+                            <div class="pl-2" style="margin-bottom: 0.5rem !important;">
                                 <h6>{{"statistic-range_by_time" | translate }}</h6>
-                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)" [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime()">
-                                    <option class="title" value= "null">{{'statistic-range_by_time-selectbox_title'| translate}}</option>
+                                <select class="form-control custom-select" (change)="onChangeRangeByTime($event)"
+                                    [(ngModel)]="statisticByTimeId" [disabled]="isDisabledTime()">
+                                    <option class="title" value="null">{{'statistic-range_by_time-selectbox_title'|
+                                        translate}}</option>
                                     <option value="Date2Date">{{'statistic-range_by_time-d2d' | translate}}</option>
                                     <option value="Month">{{'statistic-range_by_time-month' | translate}}</option>
                                     <option value="Quarter">{{'statistic-range_by_time-quarter' | translate}}</option>
                                     <option value="Year">{{'statistic-range_by_time-year' | translate}}</option>
                                 </select>
                                 <!-- date to date -->
-                                <div *ngIf="statisticByTimeId === 'Date2Date'" class="row">
-                                    <div class="col-md-12 col-12 d-flex justify-content-end align-items-center pr-0">
+                                <div *ngIf="statisticByTimeId === 'Date2Date'" class="row mt-2">
+                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
-                                            <input type="date" [(ngModel)]="selectionFromDate"
-                                                class="form-control custom-date-select padInput" id="from-date" placeholder="" [ngClass]="valid ? 'red' : ''">
+                                            <input class="form-control custom-date-select padInput"
+                                                [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy"
+                                                (dateSelect)="onDateSelection($event)" type="date" ngbDatepicker
+                                                #d="ngbDatepicker" [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-12 d-flex justify-content-end align-items-center pr-0">
-                                        <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' | translate}}</label>
+                                    <div *ngIf="validFrom.require" class="valid">
+                                        {{'validate-start_date_require' |
+                                        translate}}</div>
+                                    <div *ngIf="validFrom.format" class="valid">
+                                        {{'validate-format-start_date_require' |
+                                        translate}}
+                                    </div>
+                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
+                                        <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' |
+                                            translate}}</label>
                                         <div class="input-group col-md-8 col-8">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
-                                            <input type="date" [(ngModel)]="selectionToDate"
-                                                class="form-control custom-date-select padInput" id="to-date" placeholder="" [ngClass]="valid ? 'red' : ''">
+                                            <!-- <input type="date" [(ngModel)]="selectionToDate"
+                                                class="form-control custom-date-select padInput" id="to-date"
+                                                placeholder="" [ngClass]="validTo ||validAll ? 'red' : ''"> -->
+                                            <input class="form-control custom-date-select padInput"
+                                                [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy"
+                                                (dateSelect)="onDateSelection($event)" type="date" ngbDatepicker
+                                                #d="ngbDatepicker" [ngClass]="validTo.require || validTo.format ||validAll ? 'red' : ''">
                                         </div>
+
                                     </div>
+                                    <div *ngIf="validTo.require" class="valid">
+                                        {{'validate-end_date_require' |
+                                        translate}}</div>
+                                    <div *ngIf="validTo.format" class="valid">
+                                        {{'validate-format-end_date_require' |
+                                        translate}}
+                                    </div>
+                                    <div *ngIf="validAll" class="valid">{{'validate-start-end_date' |
+                                        translate}}</div>
                                 </div>
+
                                 <!-- monnth -->
                                 <div class="row" *ngIf="statisticByTimeId === 'Month'">
                                     <div class="col-md-6 col-12 pr-1">
@@ -138,15 +170,20 @@
                                 </div>
                             </div>
                             <!-- Range By Zone -->
-                            <div class="pl-2" style="margin-bottom: 0.63rem !important;" >
+                            <div class="pl-2" style="margin-bottom: 0.63rem !important;">
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
-                                <select style="margin-bottom: 0.63rem;" class="form-control custom-select" (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict" [disabled]="isDisabledZone()">
-                                    <option class="title" value=null>{{'statistic-range_by_zone-district' | translate}}</option>
+                                <select style="margin-bottom: 0.63rem;" class="form-control custom-select"
+                                    (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict"
+                                    [disabled]="isDisabledZone()">
+                                    <option class="title" value=null>{{'statistic-range_by_zone-district' | translate}}
+                                    </option>
                                     <option value="all">{{'statistic-range-all' | translate}}</option>
                                     <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
                                     </option>
                                 </select>
-                                <select class="custom-select form-control mb-0" [attr.disabled]="(selectionDistrict==null || selectionDistrict == 'all') ? true : null" (change)="onChangeWard($event)" [(ngModel)]="selectionWard">
+                                <select class="custom-select form-control mb-0"
+                                    [attr.disabled]="(selectionDistrict==null || selectionDistrict == 'all') ? true : null"
+                                    (change)="onChangeWard($event)" [(ngModel)]="selectionWard">
                                     <!-- <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}</option> -->
                                     <option value=null>{{'statistic-range_by_zone-ward-all' | translate}}</option>
                                     <option *ngFor="let item of wardNames" value="{{item.code}}">{{item.name}}</option>
@@ -172,22 +209,25 @@
                         <i class="mdi mdi-chart-arc"></i> {{"statistic-btn-title" | translate }}
                     </button>
                 </div>
-            </div>     
+            </div>
         </div>
         <div class="col-xl-9 col-lg-9 col-md-8 col-xs-6 col-12 pl-2">
             <div class="header-stats">
-                <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
-                <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
+                <button *ngIf="showOrHiden" class="btn btn-success header-btn" (click)="openSaveStatisticModal()"><i
+                        class="mdi mdi-content-save"></i> {{'statistic-save' | translate}}</button>
+                <button class="btn btn-info header-btn ml-2" (click)="viewListSavingStatistic()"><i
+                        class="mdi mdi-view-list"></i> {{'statistic-list_saving_data' | translate}}</button>
             </div>
             <div class="card report-detail">
-                <div class="bodycard">
-                    <report-detail></report-detail>
+                <!-- <div class="bodycard"> -->
+                <div class="card-body">
 
+                    <report-detail></report-detail>
                 </div>
                 <!-- <div class="card-body"> -->
-                    <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->
-                        <!-- <report-detail></report-detail> -->
-                    <!-- </perfect-scrollbar> -->
+                <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->
+                <!-- <report-detail></report-detail> -->
+                <!-- </perfect-scrollbar> -->
                 <!-- </div> -->
             </div>
         </div>

@@ -23,6 +23,7 @@ import { SupermarketService } from '../../shared/services/supermarket.service';
 import { MallService } from '../../shared/services/mall.service';
 import { LpgService } from '../../shared/services/lpg.service';
 import { PetrolService } from '../../shared/services/petrol.service';
+import { ElecEnergyService } from '../../shared/services/elec-energy.service';
 
 @Component({
   selector: 'zoning-popup-data',
@@ -91,7 +92,8 @@ export class PopupDataComponent implements OnInit {
     private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService,
     private industrialParksService: IndustrialParkService,
     private marketService: MarketService, private mallService: MallService,
-    private supermarketService: SupermarketService, private lpgService: LpgService, private petrolService: PetrolService) {
+    private supermarketService: SupermarketService, private lpgService: LpgService, private petrolService: PetrolService,
+    private elecEnergyService: ElecEnergyService) {
   }
 
   ngOnInit(): void {
@@ -214,11 +216,11 @@ export class PopupDataComponent implements OnInit {
           if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._zoningInfoData[key];
           if (!this.checkNotShowingField(field.code)) {
             delete this._zoningInfoData[field.code.toLowerCase()];
-          } 
+          }
         }
       }
     }
-    
+
   }
   //#endregion
 
@@ -243,7 +245,7 @@ export class PopupDataComponent implements OnInit {
     this._isShowDetailInfor = true;
     this._isShowZoningInfor = true;
     this.getLayerFields(this._layerCode, this._layerSubCode);
-    
+
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
     const res: any = this._data;
     switch (code) {
@@ -272,6 +274,10 @@ export class PopupDataComponent implements OnInit {
         break;
 
       case "ITPPetrolDetail":
+        this.loadDataPetrol(res.petrolsCode);
+        break;
+
+      case "ITPElectricityEnergyDetail":
         this.loadDataPetrol(res.petrolsCode);
         break;
 
@@ -505,6 +511,26 @@ export class PopupDataComponent implements OnInit {
           res = result.data.filter(item => item.code === code);
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPPetrol', this._layerSubCode, 1);
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadElectricityEnergy(code) {
+    try {
+      this.elecEnergyService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPElectricityAndEnergy', this._layerSubCode, 1);
         } else {
           this.toast.error(result.message);
         }

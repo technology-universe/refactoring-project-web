@@ -8,11 +8,10 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
 import { ElectricityEnergyDetailCreateComponent } from './electricity-energy-detail-create/electricity-energy-detail-create.component';
-// import { MarketDetailService } from '../../shared/services/market-detail.service';
-// import { MarketDetailModel } from '../../shared/models/market.model';
 import { ElecEnergyDetailModel } from '../../shared/models/elec-energy.model';
 import { ElecEnergyDetailService } from '../../shared/services/elec-energy-detail.service';
 import { ElectricityEnergyDetailDetailComponent } from './electricity-energy-detail-detail/electricity-energy-detail-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'electricity-energy-detail',
@@ -25,7 +24,7 @@ export class ElectricityEnergyDetailComponent implements OnInit {
    ********************************/
   @ViewChild(ElectricityEnergyDetailCreateComponent) _marketDetailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
-  @ViewChild(ElectricityEnergyDetailDetailComponent) _detailComponent
+  @ViewChild(ElectricityEnergyDetailDetailComponent) _detailComponent;
 
   @Input() marketCode: string;
   @Input() typeMarket: string;
@@ -60,7 +59,7 @@ export class ElectricityEnergyDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private marketDetailService: ElecEnergyDetailService) {
+    private marketDetailService: ElecEnergyDetailService, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
@@ -80,10 +79,9 @@ export class ElectricityEnergyDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
-          console.log({listMarketDetail: this.listMarketDetail})
           this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -94,14 +92,14 @@ export class ElectricityEnergyDetailComponent implements OnInit {
   }
 
   search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
+    this.page = 1;
+    this.searchKey = $event['search_string'];
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
   }
 
   delete(id: string) {
-    this.title = "zoning-management-market-det-confirmdelete_title";
-    this.subTitle = "zoning-management-market-det-confirmdelete_subtitle";
+    this.title = "zoning-management-electricity-energy-confirm-delete_title";
+    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -112,10 +110,10 @@ export class ElectricityEnergyDetailComponent implements OnInit {
       this.marketDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-electricity-energy-det-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -143,7 +141,7 @@ export class ElectricityEnergyDetailComponent implements OnInit {
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   choseLocation() {
@@ -188,18 +186,18 @@ export class ElectricityEnergyDetailComponent implements OnInit {
   }
 
   closeMarketDetailCreate() {
-    this.typeMarket = this._marketDetailCreate.typeMarket
-    this.marketCode = this._marketDetailCreate.marketCode
+    this.typeMarket = this._marketDetailCreate.typeMarket;
+    this.marketCode = this._marketDetailCreate.marketCode;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
     this.isShowIndCltDetailCreate = false;
   }
   //#endregion
 
   openDetailComponent(id: string) {
-    this._detailComponent.marketDetailId = id
-    this._detailComponent.marketCode = this.marketCode
+    this._detailComponent.marketDetailId = id;
+    this._detailComponent.marketCode = this.marketCode;
     this._detailComponent.typeMarket = this.typeMarket;
-    this._detailComponent.open()
+    this._detailComponent.open();
   }
 
   closeDetailComponent() {
