@@ -6,6 +6,7 @@ import { ExtendedManagementRoutingModule } from './extended-management-routing.m
 
 import { ExtendedManagementComponent } from './extended-management.component';
 import { MapsComponent } from './selection-header/maps/maps.component';
+import { PopupComponent } from './selection-header/maps/popup/popup.component';
 import { SelectionExtendedComponent } from './selection-extended/selection-extended.component';
 import { FormComponent } from './selection-header/form/form.component';
 import { SelectionHeaderComponent } from './selection-header/selection-header.component';
@@ -13,7 +14,7 @@ import { SelecboxSingleChoiceComponent } from './selection-header/form/selecbox-
 import { SelecboxMultiChoiceComponent } from './selection-header/form/selecbox-multi-choice/selecbox-multi-choice.component';
 
 @NgModule({
-  declarations: [ExtendedManagementComponent, MapsComponent, SelectionExtendedComponent, FormComponent, SelectionHeaderComponent, SelecboxSingleChoiceComponent, SelecboxMultiChoiceComponent],
+  declarations: [ExtendedManagementComponent, MapsComponent, SelectionExtendedComponent, FormComponent, SelectionHeaderComponent, SelecboxSingleChoiceComponent, SelecboxMultiChoiceComponent, PopupComponent],
   imports: [
     CommonModule,
     ExtendedManagementRoutingModule,

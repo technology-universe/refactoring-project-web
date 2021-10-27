@@ -417,6 +417,7 @@
     "schedule-day_off_delete_success": "Xóa lịch nghỉ thành công",
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
 
+    "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
     "extended-management-data_layer-title": "Loại Doanh nghiệp/Cơ sở",
     "extended-management-data_layer-placeholder": "--- Loại Doanh nghiệp/Cơ sở ---",
@@ -426,6 +427,7 @@
     "extended-management-view_on_map-title": "Xem trực quan trên bản đồ",
     "extended-management-back_to_form-title": "Trở về trang nhập liệu",
     "extended-management-action_success": "Cập nhật thành công dữ liệu ",
+    "extended-management-no_infor": "Chưa có thông tin Quản lý dữ liệu mở rộng",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",

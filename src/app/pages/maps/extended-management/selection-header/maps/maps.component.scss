@@ -21,7 +21,8 @@
     padding : 0;
     padding-right: 1rem;
     margin  : 0;
-    height  : calc(100vh - 7rem - 9rem) !important;
+    height  : calc(100vh - 7rem - 7.5rem) !important;
+    min-height  : calc(100vh - 7rem - 7.5rem) !important;
     width   : 100%;
     .group-btn {
         position: absolute;
