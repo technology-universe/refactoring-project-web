@@ -79,7 +79,7 @@ export class FoodDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMarketDetail = result.data;
-          this.listMarketDetail = this.listMarketDetail.filter(item => item.electricityAndEnergyCode == this.marketCode);
+          this.listMarketDetail = this.listMarketDetail.filter(item => item.foodCode == this.marketCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

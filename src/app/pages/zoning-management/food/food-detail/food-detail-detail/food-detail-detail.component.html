@@ -75,40 +75,26 @@
                     </div>
 
                     <div class="col-lg-6 col-12">
-                        <!-- Loại trạm điện -->
+                        <!-- Ngành nghề kinh doanh -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-food-det-type-of-station'
+                                {{'zoning-management-ind-clt-det-economic'
                                 | translate}}:</p>
-                            <div class="col-lg-5 col-md-4">
-                                <span *ngIf="marketDetail.typeOfStation">{{marketDetail.typeOfStation.name}}</span>
-                                <span *ngIf="!marketDetail.typeOfStation"
-                                    class="not-found-content"><i>{{'global_no-infor'
+                            <div class="col-lg-6 col-md-5">
+                                <span *ngIf="listCareer">{{listCareer}}</span>
+                                <span *ngIf="!listCareer" class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
                             </div>
                         </div>
 
-                        <!-- Loại năng lượng -->
-                        <div class="row">
-                            <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
-                                {{'zoning-management-food-det-type-of-energy'
-                                | translate}}:</p>
-                            <div class="col-lg-5 col-md-4">
-                                <span *ngIf="marketDetail.typeOfEnergy">{{marketDetail.typeOfEnergy.name}}</span>
-                                <span *ngIf="!marketDetail.typeOfEnergy"
-                                    class="not-found-content"><i>{{'global_no-infor'
-                                        | translate}}</i></span>
-                            </div>
-                        </div>
-
-                        <!-- Công suất -->
+                        <!-- Sức chứa -->
                         <div class="row">
                             <p class="col-form-p col-lg-5 col-md-6 font-weight-bold">
                                 {{'zoning-management-ind-clt-det-note'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
-                                <span *ngIf="marketDetail.power">{{marketDetail.power}}</span>
-                                <span *ngIf="!marketDetail.power" class="not-found-content"><i>{{'global_no-infor'
+                                <span *ngIf="marketDetail.capacity">{{marketDetail.capacity}}</span>
+                                <span *ngIf="!marketDetail.capacity" class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
                             </div>
                         </div>
@@ -143,10 +129,8 @@
                                 {{'zoning-management-food-code'
                                 | translate}}:</p>
                             <div class="col-lg-5 col-md-4">
-                                <span
-                                    *ngIf="marketDetail.electricityAndEnergyCode">{{marketDetail.electricityAndEnergyCode}}</span>
-                                <span *ngIf="!marketDetail.electricityAndEnergyCode"
-                                    class="not-found-content"><i>{{'global_no-infor'
+                                <span *ngIf="marketDetail.foodCode">{{marketDetail.foodCode}}</span>
+                                <span *ngIf="!marketDetail.foodCode" class="not-found-content"><i>{{'global_no-infor'
                                         | translate}}</i></span>
                             </div>
                         </div>

@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { FoodDetailCreateComponent } from '../food-detail-create/food-detail-create.component';
 import { AuthService } from '@core/services/auth/auth.service';
+import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
 
 @Component({
   selector: 'food-detail-detail',
@@ -60,6 +61,18 @@ export class FoodDetailDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.marketDetail = result.data;
+          this.listCareer = '';
+          let careers: CareerModel[] = this.marketDetail['careers']
+          if (careers.length > 0) {
+            for (let i = 0; i < careers.length; i++) {
+              if (i == careers.length - 1) {
+                this.listCareer = this.listCareer + careers[i]['name']
+              }
+              else {
+                this.listCareer = this.listCareer + careers[i]['name'] + ', '
+              }
+            }
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -72,7 +85,7 @@ export class FoodDetailDetailComponent implements OnInit {
   }
 
   edit() {
-    this._marketDetailCreateComponent.marketCode = this.marketDetail.electricityAndEnergyCode;
+    this._marketDetailCreateComponent.marketCode = this.marketDetail.foodCode;
     // this._marketDetailCreateComponent.typeMarket = this.marketDetail.typeDetail.code;
     this._marketDetailCreateComponent.marketId = this.marketDetail.id;
     this._marketDetailCreateComponent.open();

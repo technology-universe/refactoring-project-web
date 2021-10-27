@@ -445,8 +445,10 @@ export class LpgDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            let va = Basic.trimAndRemoveDoubleSpace(value as string);
-            data[key] = va;
+            if (value instanceof String) {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
         }
     }
 }
