@@ -9,15 +9,15 @@
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-category" |
                         translate}}</a></li>
                 <li *ngIf="isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">
-                    1 <a href="javascript:;" class="cursor-disabled">{{"category-shared_category_title" | translate}}</a></li>
+                    <a href="javascript:;" class="cursor-disabled">{{"category-shared_category_title" | translate}}</a></li>
                 <li *ngIf="!isSharedCategoryPage" class="breadcrumb-item active" aria-current="page">
-                    2 <a href="javascript:;" class="cursor-disabled">{{"category-iat_category_title" | translate}}</a></li>
+                    <a href="javascript:;" class="cursor-disabled">{{"category-iat_category_title" | translate}}</a></li>
                 <li *ngIf="categorySubTitle != ''" class="breadcrumb-item active" aria-current="page">
-                    3 <a routerLink="{{activeUrl}}">{{categoryTitle | translate}}</a></li>
+                    <a routerLink="{{activeUrl}}">{{categoryTitle | translate}}</a></li>
                 <li *ngIf="categorySubTitle == ''" class="breadcrumb-item active" aria-current="page">
-                    4 {{categoryTitle | translate}}</li>
+                    {{categoryTitle | translate}}</li>
                 <li *ngIf="categorySubTitle != ''" class="breadcrumb-item active" aria-current="page">
-                    5 {{categorySubTitle | translate}}</li>
+                    {{categorySubTitle | translate}}</li>
             </ol>
         </nav>
     </div>
