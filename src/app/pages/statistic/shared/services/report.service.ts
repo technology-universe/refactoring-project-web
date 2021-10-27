@@ -4,8 +4,8 @@ import { environment } from '@env/environment';
 import { BehaviorSubject } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { ConstantReport } from '@core/constant/api-report/Constant';
-import { Constant } from '@core/constant/api-map/Constant';
-
+import {  Constant } from '@core/constant/api-map/Constant';
+import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { DatePipe } from '@angular/common';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
@@ -33,7 +33,7 @@ export class ReportService {
     // refesStatisticObservable = this.refesStatistic.asObservable();
 
     token: string;
-
+    
     constructor(private http: HttpClient,
         private datePipe: DatePipe,
         public translate: TranslateService
@@ -58,7 +58,7 @@ export class ReportService {
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
 
-
+    
 
     //////////////////////////////////////
     // getListDataStatistic(searchKey: string) {
@@ -70,6 +70,19 @@ export class ReportService {
     //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
     //     return this.http.get(url, { headers: headers });
     // }
+    getListDepartment(sortBy: string='code', sortOrder: string='asc', searchKey: string='') {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(ContantDepartment.DEPARTMENT_LIST)
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey);
+
+        return this.http.get(url, { headers: headers });
+    }
     getListCriterion(searchKey: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -181,30 +194,31 @@ export class ReportService {
         let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
         return a
     }
-    getDataTable(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+    getDataTable(layer :string, subCode:string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
+            'Authorization': 'Bearer ' + this.token,
         });
         const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
+            .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         console.log(url)
         return this.http.get<any>(url, { headers: headers })
     }
-    getDataExcel(layer :string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+    getDataExcel(layer :string, subCode:string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
         const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
+            .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        console.log(url)
         // const url = this.mainApiUrl.concat(Constant.GET_EXCELL_BY_LAYER);
         return this.http.get(url, { headers: headers, responseType: 'blob' });
     }
@@ -313,7 +327,7 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
-        var url="";
+        var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
         }

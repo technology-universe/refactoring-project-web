@@ -171,7 +171,7 @@
     "sidebar-menu-indicators_year": "Cấu hình năm báo cáo",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
-    "sidebar-menu-statistic_profile_license": "Báo cáo thống kê Hồ sơ - Giấy phép",
+    "sidebar-menu-statistic_profile_license": "Hồ sơ - Giấy phép",
     "sidebar-menu-statistic_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report": "Báo cáo doanh nghiệp",
     "sidebar-menu-business_report_sample": "Mẫu báo cáo",
@@ -603,6 +603,14 @@
     "statistic-range_by_time-quarter_name": "Quý",
     "statistic-range_by_zone": "Theo khu vực",
     "statistic-range_by_zone-district": "--- Chọn Quận/Huyện/Thành Phố ---",
+    "statistic-range_by_department": "--- Chọn phòng ban ---",
+    "statistic-profile-license" : "Hồ sơ giấy phép",
+    "statistic-profile" : "Hồ sơ",
+    "statistic-license" : "Giấy phép",
+    "statistic-profile-type" : "Loại giấy phép",
+    "statistic-profile-stituation" : "Tình trạng",
+
+    "statistic-range_profile-license" : "--- Loại hồ sơ ---",
     "statistic-range_by_zone-ward": "--- Chọn Phường/Xã ---",
     "statistic-range_by_zone-ward-all": "--- Tất cả Phường/Xã ---",
     "statistic-btn-title": "Thống kê",
@@ -705,7 +713,12 @@
     "statistic-data-numberOfDepot" :"Số lượng kho",
     "statistic-data-eqpValidityPeriod" :"Thời hạn hiệu lực của trang thiết bị",
     "statistic-data-situDrillsRespChemIncidents" :"Tình hình diễn tập định kỳ ứng phó sự cố hoá chất",
-    "statistic-data-incidentStatus" :"Tình hình sự cố",
+    "statistic-data-latestConsumpAnnual" :"Sản lượng tiêu thụ (lít) gần nhất",
+    "statistic-data-hasEqpt" :"Trang thiết bị ứng phó sự cố",
+    "statistic-data-situation" :"Tình hình diễn tập định kỳ ứng phó sự cố",
+    "statistic-data-incident" :"Tình hình sự cố",
+    "statistic-data-latestIncident" :"Sự cố mới nhất",
+
     "statistic-data-chemSafTrnSitu" :"Tình hình huấn luyện an toàn hoá chất",
     "statistic-data-numberOfPerTrained" :"Số lượng nhân sự được tập huấn",
     "statistic-data-totalConsump" :"Sản lượng tiêu thụ",
@@ -911,6 +924,10 @@
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
     "statistic-data-local": "Tên khu vực",
+
+    "statistic-license-department": "Phòng ban",
+
+    
     
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
@@ -936,6 +953,8 @@
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
     "search-widget-selectbox_title": "--- Chọn lớp dữ liệu ---",
+    "search-widget-selectbox_title-department": "--- Chọn phòng ban ---",
+
     "search-widget-spatial_rectangle": "Tìm kiếm thuộc đa giác",
     "search-widget-spatial_circle": "Tìm kiếm thuộc đường tròn",
     "search-widget-spatial_radius": "Tìm kiếm trong bán kính",

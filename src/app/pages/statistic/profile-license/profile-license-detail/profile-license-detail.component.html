@@ -1,0 +1,34 @@
+<ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+    <ngb-tab id="dataTable">
+        <ng-template ngbTabTitle>
+            {{"statistic-record" | translate}}
+            <i class="mdi mdi-table ml-2 colorrecord"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <app-tabs-record-license></app-tabs-record-license>
+
+            <!-- <stats-tabs-record></stats-tabs-record> -->
+        </ng-template>
+    </ngb-tab>
+    <ngb-tab id="countData">
+        <ng-template ngbTabTitle>
+            {{"statistic-count-record" | translate}}
+            <i class="mdi mdi-elevation-rise text-danger ml-2 colorCount"></i>
+        </ng-template>
+        <ng-template ngbTabContent >
+            <app-tabs-count-license></app-tabs-count-license>
+
+            <!-- <stats-tabs-count></stats-tabs-count> -->
+        </ng-template>
+    </ngb-tab>
+    <ngb-tab id="chart">
+        <ng-template ngbTabTitle>
+            {{"statistic-chart" | translate}}
+            <i class="mdi mdi-chart-pie text-success ml-2"></i>
+        </ng-template>
+        <ng-template ngbTabContent>
+            <app-tabs-chart-license></app-tabs-chart-license>
+            <!-- <stats-tabs-chart></stats-tabs-chart> -->
+        </ng-template>
+    </ngb-tab>
+</ngb-tabset>

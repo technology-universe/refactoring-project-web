@@ -61,7 +61,7 @@
                                             </div>
                                             <input class="form-control custom-date-select padInput"
                                                 [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy"
-                                                (dateSelect)="onDateSelection($event)" type="date" ngbDatepicker
+                                                type="date" ngbDatepicker (ngModelChange)="onModelChangeForm($event)"
                                                 #d="ngbDatepicker" [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
                                         </div>
                                     </div>
@@ -84,7 +84,7 @@
                                                 placeholder="" [ngClass]="validTo ||validAll ? 'red' : ''"> -->
                                             <input class="form-control custom-date-select padInput"
                                                 [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy"
-                                                (dateSelect)="onDateSelection($event)" type="date" ngbDatepicker
+                                                type="date" ngbDatepicker (ngModelChange)="onModelChangeTo($event)"
                                                 #d="ngbDatepicker" [ngClass]="validTo.require || validTo.format ||validAll ? 'red' : ''">
                                         </div>
 

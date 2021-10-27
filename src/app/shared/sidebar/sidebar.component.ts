@@ -263,10 +263,10 @@ export class SidebarComponent implements OnInit {
           name: "Dữ liệu",
           routerLink: "/statistic/data",
         },
-        // {
-        //   name: "Hồ sơ - Giấy phép",
-        //   routerLink: "/statistic/profile-license",
-        // },
+        {
+          name: "Hồ sơ - Giấy phép",
+          routerLink: "/statistic/profile-license",
+        },
         {
           name: "Mẫu báo cáo",
           routerLink: "/statistic/sample",
