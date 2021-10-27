@@ -1,7 +1,7 @@
 <div [hidden]="!selectionExtendedLayer.id">
     <div class="header-selection">
         <div class="row">
-            <p class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
+            <p *ngIf="!selectionDataLayer.id && !selectionEnterprise.id" class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
                 {{'extended-management-selection_recommend' | translate}} 
                 <!-- {{setExtendedName()}} -->
                 {{selectionExtendedLayer.name}}
@@ -24,7 +24,6 @@
             </div>
         </div>
     </div>
-    <button (click)="toggleShowHide()">Ẩn/Hiện</button>
-    <extended-form [hidden]="isHiddenMap"></extended-form>
-    <div class="map-view" #map [hidden]="!isHiddenMap"></div>
+    <extended-form [hidden]="!isHiddenMap || !isSelectedEnterprise" (onMapView)="showMap($event)" class="w-100"></extended-form>
+    <extended-management-maps [hidden]="isHiddenMap || !isSelectedEnterprise" (onBackToForm)="backToForm($event)" class="w-100"></extended-management-maps>
 </div>

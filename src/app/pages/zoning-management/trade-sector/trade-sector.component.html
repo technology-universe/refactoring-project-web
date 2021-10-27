@@ -1,5 +1,5 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <trade-sector-create [indCltId]="indCltId" [passStageCode]="passStageCode" [modeView]="modeView"
+    <trade-sector-create [marketId]="marketId" [passStageCode]="passStageCode" [modeView]="modeView"
         (onClose)="closeCreateComponent()" (choseLocationIndCltCre)="choseLocation()"></trade-sector-create>
     <detail-trade-sector (onClose)="closeDetailComponent()" (choseLocationIndCltDet)="choseLocation()" (onAction)="actionDetail($event)">
     </detail-trade-sector>

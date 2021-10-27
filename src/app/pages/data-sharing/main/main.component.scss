@@ -40,3 +40,33 @@ td {
     width: 30px !important;; 
     padding: 0;
 }
+
+@media screen and (min-width: 1024px) {
+    .text-overflow{
+        width: 120px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1280px) {
+    .text-overflow{
+        width: 180px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1366px) {
+    .text-overflow{
+        width: 195px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1600px) {
+    .text-overflow{
+        width: 250px!important;
+    }
+  }
+  
+  @media screen and (min-width: 1920px) {
+    .text-overflow{
+        width: 300px!important;
+    }
+  }

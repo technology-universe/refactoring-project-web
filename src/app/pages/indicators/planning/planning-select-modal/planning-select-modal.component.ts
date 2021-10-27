@@ -92,7 +92,14 @@ export class PlanningSelectModalComponent implements OnInit {
       this.service.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.plans = result.data;
+          // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
+          let plans = result.data;
+          let exitsPlan = result.data.find(x => x.id == this.planId);
+          if(exitsPlan) {
+            plans.splice(plans.indexOf(exitsPlan), 1);
+          }
+
+          this.plans = plans;
         } else {
           this.toast.error(result.message);
         }
@@ -109,7 +116,14 @@ export class PlanningSelectModalComponent implements OnInit {
       this.service.searchByYear(this.sortBy, this.sortOrder, this.searchKey, this.year).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.plans = result.data;
+          // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
+          let plans = result.data;
+          let exitsPlan = result.data.find(x => x.id == this.planId);
+          if(exitsPlan) {
+            plans.splice(plans.indexOf(exitsPlan), 1);
+          }
+
+          this.plans = plans;
         } else {
           this.toast.error(result.message);
         }
