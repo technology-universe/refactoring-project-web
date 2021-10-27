@@ -391,6 +391,9 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
 
   }
 
@@ -407,6 +410,9 @@ export class MainComponent implements OnInit {
     this.selectionYear = null;
     this.selectionMonth = null;
     this.selectionCriterionId = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
     this.statistictService.shreData('change');
     this.showOrHiden = false
     this.getListCriterion(this.selectionDataId);
@@ -544,6 +550,10 @@ export class MainComponent implements OnInit {
 
   resetStatistic() {
     this.showOrHiden = false;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
+
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;

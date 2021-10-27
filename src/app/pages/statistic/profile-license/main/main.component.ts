@@ -141,6 +141,9 @@ export class MainComponent implements OnInit {
     this.selectionFromDate = null;
     this.selectionToDate = null;
     this.selectionYear = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
     this.selectionMonth = null;
 
   }
@@ -203,12 +206,36 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
     this._selectbox.refresh();
     this.typeLicense = 'null';
     this.selectionDepartmant = 'null';
   }
   statistic() {
-    
+    if (this.statisticByTimeId == 'Date2Date') {
+      if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+        this.validFrom.format = true;
+        return
+      }
+      if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
+        this.validTo.format = true;
+        return
+      }
+      if (this.selectionFromDate == null || this.selectionFromDate == '') {
+        this.validFrom.require = true;
+        return
+      }
+      if (this.selectionToDate == null || this.selectionToDate == '') {
+        this.validTo.require = true;
+        return
+      }
+      if (this.selectionFromDate > this.selectionToDate) {
+        this.validAll = true;
+        return
+      }
+    }
   }
   isDisabledStatisticBtn() {
     if (this.typeLicense == 'null') {
@@ -246,6 +273,9 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
     this._selectbox.refresh();
     this.selectionDepartmant= 'null';
   }
