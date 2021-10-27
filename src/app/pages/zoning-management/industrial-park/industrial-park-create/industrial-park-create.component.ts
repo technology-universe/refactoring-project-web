@@ -18,6 +18,7 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'industrial-park-create',
@@ -174,7 +175,7 @@ export class IndustrialParkCreateComponent implements OnInit {
             this.service.getDetail(this.indParkId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.indParkDetail = result.data;                  
+                    this.indParkDetail = result.data;
 
                     this.actionFormGroup.setValue({
                         'id': this.indParkDetail.id,
@@ -240,7 +241,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialParkModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -346,7 +347,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     //#region industrial cluster detail
     openIndustrialParkDetail(type: string) {
         if (!this.isShowIndParkDet) {
-            if (type == 'KCN_MOI'){
+            if (type == 'KCN_MOI') {
                 this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndPark.value
             }
             else if (type == 'KCN_CHINHTRANG') {
@@ -355,7 +356,7 @@ export class IndustrialParkCreateComponent implements OnInit {
             else if (type == 'KCN_MORONG') {
                 this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndParkExp.value
             }
-            else {}
+            else { }
             this.industrialParkCode = this.indParkDetail.code;
             this._industrialParkDetailComponent.industrialParkCode = this.industrialParkCode;
             this._industrialParkDetailComponent.typeIndPark = type;
@@ -393,7 +394,7 @@ export class IndustrialParkCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -412,7 +413,7 @@ export class IndustrialParkCreateComponent implements OnInit {
         try {
             this.service.getCareers('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.careers = result.data
                 }
                 else {
@@ -426,19 +427,19 @@ export class IndustrialParkCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -478,7 +479,7 @@ export class IndustrialParkCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
@@ -487,4 +488,14 @@ export class IndustrialParkCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof String) {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
 }

@@ -113,57 +113,39 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                     </div>
 
                     <div class="col-lg-6 col-md-12">
-                        <!-- Loại trạm điện -->
+                        <!-- Ngành nghề kinh doanh -->
                         <div class="row">
-                            <label for="typeOfStation"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-type-of-station'
+                            <label for="careers"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-park-det-economic'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="typeOfStation" class="form-control custom-select edit-form"
-                                    name="typeOfStation">
-                                    <option value="">{{'zoning-management-food-det-type-of-station-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let type of listTypeOfStation" [value]="type.code">
-                                        {{type.name}}
-                                    </option>
-                                </select>
-                            </div>
-                        </div> 
-                        <!-- Loại năng lượng -->
-                        <div class="row">
-                            <label for="typeOfEnergy"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-type-of-energy'
-                                | translate}}: </label>
-                            <div class="col-lg-7 col-md-7">
-                                <select formControlName="typeOfEnergy" class="form-control custom-select edit-form"
-                                    name="typeOfEnergy">
-                                    <option value="">{{'zoning-management-food-det-type-of-energy-select' | translate}}
-                                    </option>
-                                    <option *ngFor="let type of listTypeOfEnergy" [value]="type.code">
-                                        {{type.name}}
-                                    </option>
-                                </select>
+                                <p-multiSelect formControlName="careers"
+                                    placeholder="{{'zoning-management-ind-park-det-economic-select' | translate}}"
+                                    [options]="careersList" [(ngModel)]="selectedCareer" optionLabel="name"
+                                    [style]="{'width': '100%'}">
+                                </p-multiSelect>
                             </div>
                         </div>
-                        <!-- Công suất -->
+                        <!-- Sức chứa -->
                         <div class="row">
-                            <label for="power"
-                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-power'
+                            <label for="capacity"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-capacity'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="power" formControlName="power"
-                                        placeholder="{{'zoning-management-food-det-power' | translate}}">
+                                    <input type="text" class="form-control form-control-lg" id="capacity"
+                                        formControlName="capacity"
+                                        placeholder="{{'zoning-management-food-det-capacity' | translate}}">
                                     <div class="input-group-append">
-                                        <span class="btn">(kWh)</span>
+                                        <span class="btn">(nghìn tấn)</span>
                                     </div>
                                 </div>
-                                <div *ngIf="power.value && power.invalid" class="col-lg-9 col-md-9 error-status">
-                                    {{'zoning-management-food-det-power-invalid' |
+                                <div *ngIf="capacity.value && capacity.invalid" class="col-lg-9 col-md-9 error-status">
+                                    {{'zoning-management-food-det-capacity-invalid' |
                                     translate}}
                                 </div>
                             </div>
@@ -193,20 +175,20 @@
 
                         <!-- Mã dự án -->
                         <div class="row">
-                            <label for="electricityAndEnergyCode"
+                            <label for="foodCode"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-code'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="electricityAndEnergyCode"
-                                    formControlName="electricityAndEnergyCode" readonly>
+                                <input type="text" class="form-control form-control-lg" id="foodCode"
+                                    formControlName="foodCode" readonly>
                             </div>
                         </div>
                     </div>
                     <div class="col-12 text-right" style="padding-right: 50px">
-                        <button class="btn btn-primary p-2" (click)="submit()"><span
+                        <button class="btn btn-success p-2" (click)="submit()"><span
                                 class="mdi mdi-content-save"></span> {{'global_submit' |
                             translate}}</button>
-                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
                             {{'global_cancel' | translate}}</button>
                     </div>
                 </div>

@@ -10,8 +10,8 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PetrolDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/petrol.model';
 import { PetrolDetailService } from '@app/pages/zoning-management/shared/services/petrol-detail.service';
 import { AuthService } from '@core/services/auth/auth.service';
-import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'petrol-detail-create',
@@ -174,7 +174,7 @@ export class PetrolDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as PetrolDetailModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districtValue = {
             'code': data.districtCode
         }
@@ -440,4 +440,14 @@ export class PetrolDetailCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof String) {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
 }

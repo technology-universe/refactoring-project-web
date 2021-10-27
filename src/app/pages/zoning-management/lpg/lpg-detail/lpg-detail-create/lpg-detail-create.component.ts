@@ -10,6 +10,7 @@ import { ObjTypeModel } from '@app/pages/zoning-management/shared/models/industr
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LpgDetailModel, LpgModel } from '@app/pages/zoning-management/shared/models/lpg.model';
 import { LpgDetailService } from '@app/pages/zoning-management/shared/services/lpg-detail.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'lpg-detail-create',
@@ -82,7 +83,7 @@ export class LpgDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDetail = result.data;
 
-                    if (this.listDetail['district'] != null){
+                    if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
                     this.actionFormGroup.setValue({
@@ -116,7 +117,7 @@ export class LpgDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as LpgDetailModel;
-    
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districtValue = {
             'code': data.districtCode
         }
@@ -138,7 +139,7 @@ export class LpgDetailCreateComponent implements OnInit {
             shape = {
                 coordinates: [this.lpgDetailService.districtWardCoord[0], this.lpgDetailService.districtWardCoord[1]],
                 type: "Point"
-              }
+            }
         } else shape = null;
 
         const reqObjectData = {
@@ -440,6 +441,15 @@ export class LpgDetailCreateComponent implements OnInit {
 
         this.choseLocationIndCltDetCre.emit({});
         this.isHidden = true;
+    }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof String) {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
     }
 }
 
