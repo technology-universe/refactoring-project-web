@@ -64,7 +64,7 @@ export class UpdateComponent implements OnInit {
       name: Basic.trimAndRemoveDoubleSpace(form.name),
       nameEn: Basic.trimAndRemoveDoubleSpace(form.nameEn),
       seqNum: parseFloat(form.seqNum),
-      required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : form.required
+      required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : parseFloat(form.required)
     } as UpdateObjFieldModel;
     this.submit(this.id, updateData);
   }
@@ -103,15 +103,14 @@ export class UpdateComponent implements OnInit {
   loadData(){
     this.actionFormGroup.reset();
     this.actionFormGroup.setValue({
-      name: this.data.name,
-      nameEn: this.data.nameEn,
-      seqNum: this.data.seqNum,
-      required: this.data.required
+      name: this.data.name ? this.data.name : "",
+      nameEn: this.data.nameEn ? this.data.nameEn : "",
+      seqNum: this.data.seqNum ? this.data.seqNum : null,
+      required: typeof this.data.required === "number" ? this.data.required : null
     });
   }
 
   submit(id: string, data: UpdateObjFieldModel){
-    console.log(data)
     try {
       this.layerListService.updateLayerFieldName(id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
