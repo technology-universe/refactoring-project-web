@@ -73,7 +73,7 @@ export class ObjClassSelectionComponent implements OnInit {
 
   loadData(searchKey){
     try {
-      this.layerListService.getList(searchKey).subscribe(rs => {
+      this.layerListService.getListByFuncCode("FMITDE,FMITDA", "asc", "funcModuleCode", searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];

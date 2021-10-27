@@ -3,14 +3,15 @@ import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { LayerListModel, LayerEditorModel, ClickResultModel, ObjClassEvent } from '@shared/models/layerlist.model';
+import { FormSubscribedModel } from '../../shared/models/extended-management.model';
 // import { PopupComponent } from '../popup/popup.component';
 import { ShapeModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
-import { ExtendedManagementService } from '../shared/services/extended-management.service';
+import { ExtendedManagementService } from '../../shared/services/extended-management.service';
+import { PopupComponent } from './popup/popup.component';
 
 @Component({
   selector: 'extended-management-maps',
@@ -18,14 +19,11 @@ import { ExtendedManagementService } from '../shared/services/extended-managemen
   styleUrls: ['./maps.component.scss']
 })
 export class MapsComponent implements AfterViewInit {
-  @Output() onSelectionEnterprise = new EventEmitter<any>();
+  @Output() onBackToForm = new EventEmitter<any>();
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
-  // @ViewChild(PopupComponent) _popup;
-  @ViewChild("selectboxDataLayerId") _selectboxDataLayer: SelectboxWSearchComponent;
-  @ViewChild("selectboxEnterpriseId") _selectboxEnterprise: SelectboxWSearchComponent;
 
-  isHiddenMap: boolean = true;
+  @ViewChild(PopupComponent) _popup: PopupComponent;
   _map: any;
   _view: any;
   _layerCode: string;
@@ -40,10 +38,10 @@ export class MapsComponent implements AfterViewInit {
 
   selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
-  selectionEnterprise: any = {id: ""};
-
-  listDataLayers: LayerListModel[] = [];
-  listEnterprises: any = [];
+  selectionEnterprise: any = {};
+  extendedData: any = {};
+  // selectionShape:
+  publishData: FormSubscribedModel = new FormSubscribedModel;
 
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService,
     private extMgntService: ExtendedManagementService) { 
@@ -51,7 +49,6 @@ export class MapsComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.getListDataLayers();
     this.mapService.initDefaultMap(this.mapElementRef, {
       showZoom: false
     });
@@ -74,112 +71,25 @@ export class MapsComponent implements AfterViewInit {
     }
   }
 
-  getListDataLayers(){
+  backToForm(){
+    this.onBackToForm.emit(this.publishData);
+  }
+
+  getDataFromExtended(code, layerCode, layerSubCode, showPopup: boolean){
     try {
-      this.layerListService.getListByFuncCode("FMITDA", "asc", "name", "").subscribe(rs => {
+      this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listDataLayers = result.data as LayerListModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  getListEnterprises(layerCode: string, layerSubCode: string){
-    try {
-      this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listEnterprises = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  subscribeFromSelectionExtended(data: ObjClassEvent){
-    this.selectionExtendedLayer = data.objClass;
-  }
-
-  setExtendedName(){
-    let name = "";
-    if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
-    return name;
-  }
-
-  toggleShowHide() {
-    this.isHiddenMap = !this.isHiddenMap;
-  }
-
-  onSelectDataLayer($event){
-    this.selectionDataLayer = $event.data;
-    this.changeShowingLayer();
-    this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
-    this._selectboxEnterprise.refresh();
-  }
-
-  onSelectEnterprise(enterprise: any){
-    this.selectionEnterprise = enterprise;
-  }
-
-  subscribeFromSelectionEnterprise(enterprise){
-    this.selectionEnterprise = enterprise;
-    let shape = this.selectionEnterprise.shape as ShapeModel;
-    this.highlightAndZoomToEnterprise(shape);
-  }
-
-  loadMapData(){
-    if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
-    if (this.selectionDataLayer.layerUrl) {
-      this.selectedFeatureLayer = this.mapService.initFeatureLayer(this.selectionDataLayer.layerUrl);
-      this._map.add(this.selectedFeatureLayer);
-      //zoom to layer
-      let query = this.selectedFeatureLayer.createQuery();          
-      query.where = "1=1";
-      query.outSpatialReference = this._view.spatialReference;
-      this.selectedFeatureLayer.queryFeatures(query).then(function(response){   
-        this._view.goTo(response.features, {
-          zoom: 13
-        }).then(() => {
-          let zoom = this._view.zoom;
-          if (zoom < 13) this._view.zoom = 13;
-        });       
-      }.bind(this));
-    }
-  }
-
-  changeShowingLayer(){
-    this.selectedLayerToQuerySpatial = [];
-    this.selectedLayerToQuerySpatial.push({
-      code: this.selectionDataLayer.code,
-      subCode: this.selectionDataLayer.subCode,
-      name: this.selectionDataLayer.name
-    })
-    setTimeout(() => {
-      if (this._map) this.loadMapData();
-    }, 500);
-  }
-
-  getClickData(e){
-    try {
-      this.mapService.getDataOnMapClick(e.Id, this.selectedLayerToQuerySpatial).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ClickResultModel;
-          if (data.data) {
-            this.selectionEnterprise = data.data;
-            this.publishSelectionEnterprise(this.selectionEnterprise)
+          if (result.data[0]) {
+            this.extendedData = result.data[0];
+          } else {
+            this.extendedData = null;
+          }
+          if (showPopup) {
+            let shape;
+            if (this.selectionEnterprise.shape) shape = this.selectionEnterprise.shape;
+            if (this.selectionEnterprise.shapeCoords) shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
+            this.highlightAndZoomToEnterprise(shape, false);
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -192,14 +102,73 @@ export class MapsComponent implements AfterViewInit {
     }
   }
 
-  publishSelectionEnterprise(data) {
-    this.onSelectionEnterprise.emit(data);
+  //#region Event 
+  subscribedFromSelectionEnterprise(data: FormSubscribedModel){
+    this.selectionExtendedLayer = data.extendedLayer;
+    this.selectionDataLayer = data.dataLayer;
+    this.selectionEnterprise = data.enterprise;
+    this.getDataFromExtended(this.selectionEnterprise.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, false);
+    this.publishData = data;
+    this.changeShowingLayer();
+  }
+  //#endregion
+
+  //#region Maps
+  loadMapData(){
+    if (this.selectedFeatureLayer) this._map.remove(this.selectedFeatureLayer);
+    if (this.selectionDataLayer.layerUrl) {
+      this.selectedFeatureLayer = this.mapService.initFeatureLayer(this.selectionDataLayer.layerUrl);
+      this._map.add(this.selectedFeatureLayer);
+    }
   }
 
-  highlightAndZoomToEnterprise(shape: ShapeModel){
-    this.mapService.highlightFeatureByShape(shape);
-    if (shape.type === "Point") this.mapService.zoomToPoint(shape, 17)
-    if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 15)
+  changeShowingLayer(){
+    this.selectedLayerToQuerySpatial = [];
+    this.selectedLayerToQuerySpatial.push({
+      code: this.selectionDataLayer.code,
+      subCode: this.selectionDataLayer.subCode,
+      name: this.selectionDataLayer.name
+    })
+    if (this._map) this.loadMapData();
+    setTimeout(() => {
+      let shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
+      this.highlightAndZoomToEnterprise(shape, true);
+    }, 500);
   }
+
+  getClickData(e){
+    try {
+      this.mapService.getDataOnMapClick(e.Id, this.selectedLayerToQuerySpatial).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ClickResultModel;
+          if (data.data) {
+            this.selectionEnterprise = data.data;
+            this.getDataFromExtended(data.data.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, true);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  highlightAndZoomToEnterprise(shape: ShapeModel, isZoom: boolean){
+    this.mapService.highlightFeatureByShape(shape);
+    if (isZoom) {
+      if (shape.type === "Point") this.mapService.zoomToPoint(shape, 17)
+      if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 15);
+    }   
+    this._popup.open(this.extendedData, this.publishData)
+  }
+
+  closePopupData(){
+    this.mapService.removeHighlightFeature();
+  }
+  //#endregion
 
 }
