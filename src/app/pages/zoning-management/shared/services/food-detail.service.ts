@@ -17,22 +17,8 @@ export class FoodDetailService {
         districtCode: '',
         wardCode: '',
         address: '',
-        power: '',
-        typeOfStation: {
-            id: '',
-            createdAt: '',
-            code: '',
-            name: '',
-            objClass: '',
-        },
-        typeOfEnergy: {
-            id: '',
-            createdAt: '',
-            code: '',
-            name: '',
-            objClass: '',
-        },
-        electricityAndEnergyCode: '',
+        capacity: '',
+        foodCode: '',
         createdAt: '',
         updatedAt: ''
     }
@@ -194,6 +180,18 @@ export class FoodDetailService {
         return this.http.get(url, { headers: headers });
     }
 
+    getCareers(sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.CAREER_LIST).replace("{searchKey}", searchKey)
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+        return this.http.get(url, { headers: headers });
+    }
+
     public onSelectDistrictWardSubject = new Subject<object>();
     onSelectDistricWardSubjectEvent = this.onSelectDistrictWardSubject.asObservable();
 
@@ -204,5 +202,6 @@ export class FoodDetailService {
     onSelectDistrictWardtest() {
         this.onSelectDistrictWardSubject.next();
     }
+
 
 }

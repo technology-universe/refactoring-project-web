@@ -9,17 +9,18 @@ import { DistrictModel, WardModel } from '@app/pages/category/shared/models/admi
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MallDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/mall.model';
 import { MallDetailService } from '@app/pages/zoning-management/shared/services/mall-detail.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
-  selector: 'mall-detail-create',
-  templateUrl: './mall-detail-create.component.html',
-  styleUrls: ['./mall-detail-create.component.scss']
+    selector: 'mall-detail-create',
+    templateUrl: './mall-detail-create.component.html',
+    styleUrls: ['./mall-detail-create.component.scss']
 })
 export class MallDetailCreateComponent implements OnInit {
 
-  /********************************
-    **Component chỉnh sửa phân bổ quy hoạch chợ**
-    ********************************/
+    /********************************
+      **Component chỉnh sửa phân bổ quy hoạch chợ**
+      ********************************/
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
 
@@ -27,7 +28,7 @@ export class MallDetailCreateComponent implements OnInit {
     @Output() onClose = new EventEmitter<object>();
     @Input() mallCode: string;
     @Input() typeMall: string;
-  
+
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -91,7 +92,7 @@ export class MallDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDetail = result.data;
 
-                    if (this.listDetail['district'] != null){
+                    if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
                     this.actionFormGroup.setValue({
@@ -127,7 +128,7 @@ export class MallDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as MallDetailModel;
-    
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districtValue = {
             'code': data.districtCode
         }
@@ -145,7 +146,7 @@ export class MallDetailCreateComponent implements OnInit {
             shape = {
                 coordinates: [this.mallDetailService.districtWardCoord[0], this.mallDetailService.districtWardCoord[1]],
                 type: "Point"
-              }
+            }
         } else shape = null;
 
         let kindValue = {
@@ -427,7 +428,7 @@ export class MallDetailCreateComponent implements OnInit {
         this.isHidden = true;
     }
 
-    getObjTypeByObjClass(type: string, typeDetail: string){
+    getObjTypeByObjClass(type: string, typeDetail: string) {
         try {
             this.mallDetailService.getMallDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -456,6 +457,17 @@ export class MallDetailCreateComponent implements OnInit {
             })
         } catch (error) {
             this.toast.error(error.statusText);
+        }
+    }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
         }
     }
 }

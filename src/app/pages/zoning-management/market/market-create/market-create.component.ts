@@ -15,17 +15,18 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
-  selector: 'market-create',
-  templateUrl: './market-create.component.html',
-  styleUrls: ['./market-create.component.scss']
+    selector: 'market-create',
+    templateUrl: './market-create.component.html',
+    styleUrls: ['./market-create.component.scss']
 })
 export class MarketCreateComponent implements OnInit {
 
-   /********************************
-    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-    ********************************/
+    /********************************
+     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+     ********************************/
     @ViewChild(MarketDetailComponent) _marketDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
     @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
@@ -100,7 +101,7 @@ export class MarketCreateComponent implements OnInit {
     get numOfEtlMark() {
         return this.actionFormGroup.get('numOfEtlMark');
     }
-    
+
     get numOfMarkCanPln() {
         return this.actionFormGroup.get('numOfMarkCanPln')
     }
@@ -194,7 +195,7 @@ export class MarketCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as MarketModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -289,7 +290,7 @@ export class MarketCreateComponent implements OnInit {
     //#region market detail
     openMarketDetail(type: string) {
         if (!this.isShowMarketDetail) {
-            if (type == 'CHO_MOI'){
+            if (type == 'CHO_MOI') {
                 this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfEtlMark.value
             }
             else if (type == 'CHO_GIAITOA') {
@@ -319,7 +320,7 @@ export class MarketCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -333,19 +334,19 @@ export class MarketCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -386,7 +387,7 @@ export class MarketCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
@@ -395,4 +396,16 @@ export class MarketCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
 }

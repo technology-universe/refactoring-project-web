@@ -11,6 +11,7 @@ import { MechMetalDetailService } from '../../../shared/services/mech-metal-deta
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'mech-metal-detail-create',
@@ -123,7 +124,7 @@ export class MechMetalDetailCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as MechMetalDetailModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     let districtValue = {
       'code': data.districtCode
     }
@@ -423,5 +424,16 @@ export class MechMetalDetailCreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
 
 }

@@ -10,7 +10,7 @@ import { PermissionType } from '@core/services/permission/enums/permission.enum'
 //import { LayerListModel } from '@shared/models/layerlist.model';
 import { IndustrialClustersDetailService } from '../../shared/services/industrial-clusters-detail.service';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
+// import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 import { MapService } from '../../shared/services/map.service';
 
 @Component({
