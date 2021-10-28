@@ -2,14 +2,11 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { ActivatedRoute } from '@angular/router';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
 import { IndustrialClusterDetailModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
-import { IndustrialClustersModel } from '@app/pages/zoning-management/shared/models/industrial-clusters.model';
 import { IndustrialClustersDetailService } from '@app/pages/zoning-management/shared/services/industrial-clusters-detail.service';
-import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { IndustrialClustersCreateComponent } from '../../industrial-clusters-create/industrial-clusters-create.component';
 import { IndustrialClusterDetailCreateComponent } from '../industrial-cluster-detail-create/industrial-cluster-detail-create.component';
 
 @Component({

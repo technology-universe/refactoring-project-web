@@ -15,17 +15,18 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
-  selector: 'mall-create',
-  templateUrl: './mall-create.component.html',
-  styleUrls: ['./mall-create.component.scss']
+    selector: 'mall-create',
+    templateUrl: './mall-create.component.html',
+    styleUrls: ['./mall-create.component.scss']
 })
 export class MallCreateComponent implements OnInit {
 
-   /********************************
-    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-    ********************************/
+    /********************************
+     **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+     ********************************/
     @ViewChild(MallDetailComponent) _mallDetailComponent;
     @ViewChild(FileUploadComponent) uploadFileModal;
     @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
@@ -79,7 +80,7 @@ export class MallCreateComponent implements OnInit {
             this.loadDiary();
         })
     }
-    
+
     //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
@@ -100,7 +101,7 @@ export class MallCreateComponent implements OnInit {
     get numOfEtlMalls() {
         return this.actionFormGroup.get('numOfEtlMalls');
     }
-    
+
     get numOfMallsCanPln() {
         return this.actionFormGroup.get('numOfMallsCanPln')
     }
@@ -194,7 +195,7 @@ export class MallCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as MallModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -289,7 +290,7 @@ export class MallCreateComponent implements OnInit {
     //#region mall detail
     openMallDetail(type: string) {
         if (!this.isShowMallDetail) {
-            if (type == 'TTTM_MOI'){
+            if (type == 'TTTM_MOI') {
                 this._mallDetailComponent.numOfMallDetail = this.actionFormGroup.controls.numOfEtlMalls.value
             }
             else if (type == 'TTTM_GIAITOA') {
@@ -319,7 +320,7 @@ export class MallCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -333,19 +334,19 @@ export class MallCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -385,7 +386,7 @@ export class MallCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
@@ -394,4 +395,16 @@ export class MallCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
 }

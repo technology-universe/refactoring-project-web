@@ -7,7 +7,7 @@ import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { IndustrialClustersService } from '../../shared/services/industrial-clusters.service';
 import { IndustrialClustersModel } from '../../shared/models/industrial-clusters.model';
-import { formatDate } from '@angular/common';
+// import { formatDate } from '@angular/common';
 import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/industrial-cluster-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
@@ -18,6 +18,7 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -182,7 +183,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             this.service.getDetail(this.indCltId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.indClusterDetail = result.data;                  
+                    this.indClusterDetail = result.data;
 
                     this.actionFormGroup.setValue({
                         'id': this.indClusterDetail.id,
@@ -252,7 +253,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialClustersModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             'id': data.id ? data.id : null,
             'code': data.code,
@@ -359,7 +360,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region industrial cluster detail
     openIndustrialClusterDetail(type: string) {
         if (!this.isShowIndCltDet) {
-            if (type == 'CCN_MOI'){
+            if (type == 'CCN_MOI') {
                 this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfNewIndClt.value
             }
             else if (type == 'CCN_CHINHTRANG') {
@@ -368,7 +369,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             else if (type == 'CCN_MORONG') {
                 this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfNewIndCltExp.value
             }
-            else {}
+            else { }
             this.industrialClusterCode = this.indClusterDetail.code;
             this._industrialClusterDetailComponent.industrialClusterCode = this.industrialClusterCode;
             this._industrialClusterDetailComponent.typeIndClt = type;
@@ -404,7 +405,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -423,7 +424,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
         try {
             this.service.getCareers('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.careers = result.data
                 }
                 else {
@@ -437,19 +438,19 @@ export class IndustrialClustersCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -490,13 +491,24 @@ export class IndustrialClustersCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
             })
         } catch (error) {
             this.toast.error(error.statusText);
+        }
+    }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
         }
     }
 }

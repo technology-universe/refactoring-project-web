@@ -164,12 +164,17 @@ export class CreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            let va = Basic.trimAndRemoveDoubleSpace(value as string);
-            data[key] = va;
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
         }
     }
 
     validate(data: any) {
+        console.log({ dataCheck: data });
         let check: boolean = true;
 
         if (!data.code || data.code == "") {

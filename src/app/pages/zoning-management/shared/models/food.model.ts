@@ -21,10 +21,8 @@ export class FoodDetailModel {
     districtCode: string
     wardCode: string
     address: string
-    power: string
-    typeOfStation: ObjTypeModel
-    typeOfEnergy: ObjTypeModel
-    electricityAndEnergyCode: string
+    capacity: string
+    foodCode: string
     createdAt: string
     updatedAt: string
 }

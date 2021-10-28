@@ -6,9 +6,9 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
+// import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
 import { TreeNode } from 'primeng/api';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+//import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
@@ -16,6 +16,7 @@ import { IndustrialParkDetailModel, ObjTypeModel } from '@app/pages/zoning-manag
 import { IndustrialParkModel } from '@app/pages/zoning-management/shared/models/industrial-park.model';
 import { IndustrialParkDetailService } from '@app/pages/zoning-management/shared/services/industrial-park-detail.service';
 import { IndustrialParkService } from '@app/pages/zoning-management/shared/services/industrial-park.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'industrial-park-detail-create',
@@ -93,7 +94,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             industrialParksCode: new FormControl(''),
             industrialParksDetailType: new FormControl(this.typeIndPark)
         });
-        
+
         // this.getAllWard();
     }
 
@@ -144,7 +145,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialParkDetailModel;
-        
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districValue = {
             'code': data.districtCode
         }
@@ -459,7 +460,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         }
     }
 
-    getObjTypeByObjClass(type: string, typeDetail: string){
+    getObjTypeByObjClass(type: string, typeDetail: string) {
         try {
             this.industrialParksDetailService.getIndParkDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -495,7 +496,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         try {
             await this.indService.getCareers('name', 'asc', '').toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.careers = result.data
                 }
                 else {
@@ -515,4 +516,16 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         this.choseLocationIndParkDetCre.emit({});
         this.isHidden = true;
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
 }

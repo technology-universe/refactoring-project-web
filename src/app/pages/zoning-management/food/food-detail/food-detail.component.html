@@ -48,7 +48,7 @@
                                             translate}}</th>
                                         <th class="text-center">{{'zoning-management-food-det-address' |
                                             translate}}</th>
-                                        <th class="text-center">{{'zoning-management-food-det-power'
+                                        <th class="text-center">{{'zoning-management-food-det-capacity'
                                             | translate}}</th>
                                         <th style="width: 20%" class="text-center">{{'global_action' | translate}}</th>
                                     </tr>
@@ -58,11 +58,11 @@
                                         *ngFor="let item of listMarketDetail | slice: (page-1) * pageSize : page * pageSize">
                                         <td>{{item.name}}</td>
                                         <td class="text-center">{{item.address}}</td>
-                                        <td class="text-center">{{item.power}}</td>
+                                        <td class="text-center">{{item.capacity}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
                                                 (click)="openDetailComponent(item.id)">
-                                                <span class="mdi mdi-eye text-primary"></span>
+                                                <span class="mdi mdi-eye text-success"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="openMarketDetailCreate(item.id, 2)"><span

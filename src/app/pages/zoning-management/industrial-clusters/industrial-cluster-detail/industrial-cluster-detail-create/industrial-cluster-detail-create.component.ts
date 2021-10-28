@@ -9,13 +9,14 @@ import { IndustrialClustersDetailService } from '../../../shared/services/indust
 import { IndustrialClustersModel } from '../../../shared/models/industrial-clusters.model';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
 import { IndustrialClusterDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
+// import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
 import { TreeNode } from 'primeng/api';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
+// import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
+import { Basic } from '@core/lib/basic';
 
 @Component({
     selector: 'industrial-cluster-detail-create',
@@ -92,7 +93,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             industrialClustersCode: new FormControl(''),
             industrialClustersDetailType: new FormControl(this.typeIndClt)
         });
-        
+
         // this.getAllWard();
     }
 
@@ -142,7 +143,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as IndustrialClusterDetailModel;
-        
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districValue = {
             'code': data.districtCode
         }
@@ -440,7 +441,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         }
     }
 
-    getObjTypeByObjClass(type: string, typeDetail: string){
+    getObjTypeByObjClass(type: string, typeDetail: string) {
         try {
             this.industrialClustersDetailService.getIndClusterDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -476,7 +477,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         try {
             await this.indService.getCareers('name', 'asc', '').toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.careers = result.data
                 }
                 else {
@@ -496,4 +497,13 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         this.industrialClustersDetailService.typeIndClt = this.typeIndClt;
         this.choseLocationIndCltDetCre.emit({});
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+          if (value instanceof String) {
+            let va = Basic.trimAndRemoveDoubleSpace(value as string);
+            data[key] = va;
+          }
+        }
+      }
 }

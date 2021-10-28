@@ -180,7 +180,8 @@ export class MainComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap();
     // this.addAllLayersToMap();
-    this.cdRef.detectChanges();
+    // this.cdRef.detectChanges();
+
     this.mapService.onClick((e) => {
       if (e.geometry) {
         let layer: FeatureLayer = e.layer;
@@ -693,6 +694,10 @@ export class MainComponent implements AfterViewInit {
         if (obj[key] != null)
           obj[key] = obj[key].toString();
       }
+
+      if (_value.value instanceof Array) {
+        obj[key] = undefined;
+      }
     }
     return obj;
   }
@@ -761,6 +766,7 @@ export class MainComponent implements AfterViewInit {
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.refreshFeatureLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode);
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
           // publish add success to Editor Widget
           this.publishAddingSuccess();
@@ -777,6 +783,7 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
+    // console.log({ objUpdate: obj });
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -784,6 +791,7 @@ export class MainComponent implements AfterViewInit {
           this.mapService.removeDragGraphic();
           this._popupEditor.close();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
+          this.refreshFeatureLayer(layerCode, layerSubCode);
           //refresh popup and load layer
           if (obj.shape) {
             //this._view.center.x = this._view.center.x + 1000;

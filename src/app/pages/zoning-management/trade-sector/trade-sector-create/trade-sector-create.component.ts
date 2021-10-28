@@ -17,6 +17,7 @@ import { DiaryPlanningService } from '../../shared/services/diary-planning.servi
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { TradeSectorDetailComponent } from '../trade-sector-detail/trade-sector-detail.component';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'trade-sector-create',
@@ -281,7 +282,7 @@ export class TradeSectorCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as TradeSectorModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     const reqObjectData = {
       'id': data.id ? data.id : null,
       'code': data.code,
@@ -489,5 +490,16 @@ export class TradeSectorCreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
 
 }
