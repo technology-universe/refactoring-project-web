@@ -1,10 +1,9 @@
-import { Component, OnInit, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { LayerListModel, LayerEditorModel, ClickResultModel, ObjClassEvent } from '@shared/models/layerlist.model';
+import { LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
 import { FormSubscribedModel } from '../shared/models/extended-management.model';
-import { ShapeModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
@@ -121,7 +120,6 @@ export class SelectionHeaderComponent implements OnInit {
 
   onSelectDataLayer($event){
     this.selectionDataLayer = $event.data;
-    // this.changeShowingLayer();
     this.refreshEnterpriseDisplay();
   }
 
@@ -133,7 +131,7 @@ export class SelectionHeaderComponent implements OnInit {
       extendedLayer: this.selectionExtendedLayer,
       enterprise: this.selectionEnterprise
     } as FormSubscribedModel;
-    this._formComponent.subscribedFromSelectionEnterprise(data);
+    this.backToForm(data)
   }
   //#endregion
 

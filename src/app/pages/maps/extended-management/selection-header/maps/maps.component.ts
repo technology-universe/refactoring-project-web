@@ -11,6 +11,7 @@ import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ExtendedManagementService } from '../../shared/services/extended-management.service';
+import { PopupComponent } from './popup/popup.component';
 
 @Component({
   selector: 'extended-management-maps',
@@ -22,6 +23,7 @@ export class MapsComponent implements AfterViewInit {
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
 
+  @ViewChild(PopupComponent) _popup: PopupComponent;
   _map: any;
   _view: any;
   _layerCode: string;
@@ -37,6 +39,7 @@ export class MapsComponent implements AfterViewInit {
   selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
   selectionEnterprise: any = {};
+  extendedData: any = {};
   // selectionShape:
   publishData: FormSubscribedModel = new FormSubscribedModel;
 
@@ -72,11 +75,39 @@ export class MapsComponent implements AfterViewInit {
     this.onBackToForm.emit(this.publishData);
   }
 
+  getDataFromExtended(code, layerCode, layerSubCode, showPopup: boolean){
+    try {
+      this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (result.data[0]) {
+            this.extendedData = result.data[0];
+          } else {
+            this.extendedData = null;
+          }
+          if (showPopup) {
+            let shape;
+            if (this.selectionEnterprise.shape) shape = this.selectionEnterprise.shape;
+            if (this.selectionEnterprise.shapeCoords) shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
+            this.highlightAndZoomToEnterprise(shape, false);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   //#region Event 
   subscribedFromSelectionEnterprise(data: FormSubscribedModel){
     this.selectionExtendedLayer = data.extendedLayer;
     this.selectionDataLayer = data.dataLayer;
     this.selectionEnterprise = data.enterprise;
+    this.getDataFromExtended(this.selectionEnterprise.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, false);
     this.publishData = data;
     this.changeShowingLayer();
   }
@@ -101,7 +132,7 @@ export class MapsComponent implements AfterViewInit {
     if (this._map) this.loadMapData();
     setTimeout(() => {
       let shape = this.mapService.stringToCoord(this.selectionDataLayer.shapeType, this.selectionEnterprise.shapeCoords) as ShapeModel;
-      this.highlightAndZoomToEnterprise(shape);
+      this.highlightAndZoomToEnterprise(shape, true);
     }, 500);
   }
 
@@ -113,7 +144,7 @@ export class MapsComponent implements AfterViewInit {
           let data = result.data as ClickResultModel;
           if (data.data) {
             this.selectionEnterprise = data.data;
-            // this.publishSelectionEnterprise(this.selectionEnterprise)
+            this.getDataFromExtended(data.data.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, true);
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -126,10 +157,17 @@ export class MapsComponent implements AfterViewInit {
     }
   }
 
-  highlightAndZoomToEnterprise(shape: ShapeModel){
+  highlightAndZoomToEnterprise(shape: ShapeModel, isZoom: boolean){
     this.mapService.highlightFeatureByShape(shape);
-    if (shape.type === "Point") this.mapService.zoomToPoint(shape, 17)
-    if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 15)
+    if (isZoom) {
+      if (shape.type === "Point") this.mapService.zoomToPoint(shape, 17)
+      if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 15);
+    }   
+    this._popup.open(this.extendedData, this.publishData)
+  }
+
+  closePopupData(){
+    this.mapService.removeHighlightFeature();
   }
   //#endregion
 
