@@ -352,12 +352,14 @@ export class ElectricityEnergyCreateComponent implements OnInit {
   }
 
   trimAndRemoveDoubleSpace(data: any) {
-    for (const [key, value] of Object.entries(data)) {
-      if (value instanceof String) {
-        let va = Basic.trimAndRemoveDoubleSpace(value as string);
-        data[key] = va;
-      }
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array) {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
     }
-  }
 
 }

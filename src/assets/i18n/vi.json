@@ -180,7 +180,7 @@
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
     "sidebar-menu-zoning-management": "Quản lý quy hoạch",
     "sidebar-menu-zoning-management-stage": "Danh mục giai đoạn",
-    "sidebar-menu-zoning-management-stage-update": "Sửa giai đoạn",
+    "sidebar-menu-zoning-management-stage-update": "Cập nhật giai đoạn",
     "sidebar-menu-zoning-management-stage-create": "Tạo mới giai đoạn",
     
     "user-title": "Quản trị người dùng",
@@ -1586,7 +1586,7 @@
     "zoning-management-stage-stage": "Giai đoạn",
     "zoning-management-stage-from-date": "Ngày bắt đầu",
     "zoning-management-stage-to-date": "Ngày kết thúc",
-    "zoning-management-stage-code-required": "Vui lòng nhập giai đoạn",
+    "zoning-management-stage-code-required": "Vui lòng nhập mã giai đoạn",
     "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
     "zoning-management-stage-from-date-required": "Ngày bắt đầu không hợp lệ",
     "zoning-management-stage-to-date-required": "Ngày kết thúc không hợp lệ",

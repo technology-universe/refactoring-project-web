@@ -443,7 +443,9 @@ export class PetrolDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof String) {
+            if (value instanceof Array) {
+                continue;
+            } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);
                 data[key] = va;
             }
