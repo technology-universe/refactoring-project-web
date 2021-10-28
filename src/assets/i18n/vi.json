@@ -331,6 +331,7 @@
     "data_sharing-seq_numnber": "Thứ tự hiển thị",
     "data_sharing-required": "Ràng buộc dữ liệu",
     "data_sharing-select_required": "--- Chọn ràng buộc dữ liệu ---",
+    "data_sharing-no_map_data": "Không có thông tin trên bản đồ",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
