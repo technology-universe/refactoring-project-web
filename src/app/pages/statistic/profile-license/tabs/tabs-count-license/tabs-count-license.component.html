@@ -1,5 +1,5 @@
 <div class="card">
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 1">
+        <div class="" style="overflow:auto;" *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
             <div class="col-12 mrtable">
 
 
@@ -12,7 +12,7 @@
                             </th>
                         </tr>
                     </thead>
-                    <tbody *ngIf="dataTableGenerateAll.length > 0">
+                    <tbody >
                         <tr *ngFor="let row of dataTableGenerateAll">
                             <td class="text-center p-2" height="30">{{row.value}}</td>
                             <td class="text-center p-2" height="30">{{row.sum}}</td>

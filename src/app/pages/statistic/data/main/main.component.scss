@@ -50,7 +50,7 @@ label {
 }
 
 .card.report-detail .card-body{
-    height: calc(100vh - 12rem);
+    height: calc(100vh - 11rem);
     overflow:auto;
 }
 
@@ -75,10 +75,15 @@ label {
     border: 1px solid red;
 }
 .bodycard{
-    height: calc(100vh - 12rem);
+    height: calc(100vh - 11rem);
     padding: 1rem;
 }
 .labeld2d{
     margin: 0;
     margin-right: 10px;
 }
+// .card-footer{
+//     position: absolute;
+//     bottom: 0px;
+//     right: 0px;
+// }

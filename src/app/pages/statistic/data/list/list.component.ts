@@ -27,7 +27,7 @@ export class ListComponent implements OnInit {
   selectedStatsId: string = "";
 
   page: number = 1;
-  pageSize: number = 7;
+  pageSize: number = 10;
   collectionSize = 0;
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
