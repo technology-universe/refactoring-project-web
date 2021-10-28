@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import * as Chart from 'chart.js';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
 
@@ -14,6 +15,7 @@ export class TabsChartLicenseComponent implements OnInit {
   itemClicked;
   title: string = '';
   titleStatictis = [];
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   @ViewChild('mychart') mychart: ElementRef;
   constructor(

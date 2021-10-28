@@ -14,6 +14,7 @@ import { Options } from 'selenium-webdriver';
 import { delay } from 'rxjs/operators';
 import { timer } from 'rxjs';
 import * as moment from 'moment';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
@@ -86,7 +87,8 @@ export class TabsChartComponent implements OnInit {
 
   //chart export pdf
   chartWorkbook: Workbook;
-
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false  };
   constructor(
     private reported: ReportService,
     private datePipe: DatePipe

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
 
@@ -12,6 +13,8 @@ export class TabsCountLicenseComponent implements OnInit {
   objectData = [];
   modelCode: any;
   show: boolean = false;
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+
   constructor(
     public statistictService: ReportService,
     public toast: ToastrService,
