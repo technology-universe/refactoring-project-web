@@ -795,8 +795,9 @@ export class MapService {
 
     public addMaskByShape(shape: ShapeModel){
       let avtUrl;
-      if (this.map.basemap.id  === "satellite") avtUrl = "assets/icon-layer/new/mask-sat-icon.png";
-      else avtUrl = "assets/icon-layer/new/mask-icon-1.png"; 
+      let origin = window.location.origin;
+      if (this.map.basemap.id  === "satellite") avtUrl = origin + "/assets/icon-layer/new/mask-sat-icon.png";
+      else avtUrl =  origin + "/assets/icon-layer/new/mask-icon-1.png"; 
       let coordinates = shape.coordinates;
       
       const point = {
@@ -825,8 +826,11 @@ export class MapService {
     }
 
 
-    public dragPoint(shape, avtUrl, callback) {
-      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+    public dragPoint(shape, avtUrl: string, callback) {
+      if (avtUrl.includes("assets/icon-layer")) {
+        avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+        avtUrl = window.location.origin + "/" + avtUrl;
+      }
       this.removeDragGraphic();
       this.addMaskByShape(shape);
       let coordinates = shape.coordinates;

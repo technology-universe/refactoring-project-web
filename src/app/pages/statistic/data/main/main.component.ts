@@ -77,6 +77,7 @@ export class MainComponent implements OnInit {
   quartersOfYear: DateTimeModel[] = [];
   listCriterion: [];
   selectionDataId: string = null;
+  selectionDataSub: string = null;
   selectionCriterionId: string = null;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
@@ -146,9 +147,9 @@ export class MainComponent implements OnInit {
     if ( moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = false;
     }
+
     if ( moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = false;
-
     }
     if (this.selectionFromDate != null && this.selectionFromDate != '') {
       this.validFrom.require = false;
@@ -162,8 +163,15 @@ export class MainComponent implements OnInit {
       this.validAll = false;
     }
   }
-  onDateSelection(event) {
-    
+  onModelChangeForm($event) {
+    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = true;
+    }
+  }
+  onModelChangeTo($event) {
+    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = true;
+    }
   }
   loadListLayer() {
     try {
@@ -171,6 +179,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layer = result.data;
+          console.log(this.layer)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -212,7 +221,6 @@ export class MainComponent implements OnInit {
 
   openSaveStatisticModal() {
     this.saveReportModal.open();
-
   }
 
   viewListSavingStatistic() {
@@ -248,7 +256,6 @@ export class MainComponent implements OnInit {
 
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
-      debugger
       if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
         this.validFrom.format = true;
         return
@@ -275,7 +282,7 @@ export class MainComponent implements OnInit {
     this.checkCriterion();
     this.data = {
       objClassCode: this.selectionDataId,
-      objClassSubCode: null,
+      objClassSubCode: this.selectionDataSub,
       timeType: this.statisticByTimeId,
       year: this.selectionYear,
       quarter: this.selectionQuarter,
@@ -290,7 +297,7 @@ export class MainComponent implements OnInit {
     this.callApi(this.data);
 
     // this.test(this.data);
-    // console.log(this.data)
+    console.log(this.data)
   }
   // test(data) {
   //   var a = this.statistictService.checkDataCallApiRecord(data);
@@ -384,14 +391,28 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
 
   }
 
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
+    this.selectionDataSub = $event.data.subCode;
+    if(this.selectionDataSub== ''){ this.selectionDataSub = null}
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
+    this.selectionCriterionId = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
     this.statistictService.shreData('change');
     this.showOrHiden = false
     this.getListCriterion(this.selectionDataId);
@@ -529,9 +550,18 @@ export class MainComponent implements OnInit {
 
   resetStatistic() {
     this.showOrHiden = false;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
+
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
     this.selectionCriterionId = null;
     this._selectbox.refresh();
     this.selectionDataId = null;
