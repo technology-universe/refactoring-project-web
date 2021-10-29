@@ -354,7 +354,7 @@ export class ChemistryExplosiveCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array) {
+      if (value instanceof Array ||typeof value == "boolean") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

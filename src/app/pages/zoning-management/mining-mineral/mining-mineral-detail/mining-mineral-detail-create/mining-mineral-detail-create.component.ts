@@ -414,8 +414,12 @@ export class MiningMineralDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      let va = Basic.trimAndRemoveDoubleSpace(value as string);
-      data[key] = va;
+      if (value instanceof Array ||typeof value == "boolean") {
+        continue;
+      } else {
+        let va = Basic.trimAndRemoveDoubleSpace(value as string);
+        data[key] = va;
+      }
     }
   }
 

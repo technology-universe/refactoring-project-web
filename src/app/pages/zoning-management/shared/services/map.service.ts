@@ -229,18 +229,16 @@ export class MapService {
       view.hitTest(screenPoint)
         .then(function (response) {
           if (response.results.length) {
-            if (!this._drawTool) {
-              //highlight feature
-              var firstLayer = response.results[0];
-              var geometry = firstLayer.graphic.geometry;
-              var attributes = firstLayer.graphic.attributes;
-              this.highlightFeature(geometry, attributes);
+            //highlight feature
+            var firstLayer = response.results[0];
+            var geometry = firstLayer.graphic.geometry;
+            var attributes = firstLayer.graphic.attributes;
+            this.highlightFeature(geometry, attributes);
 
-              //callback result
-              var _graphic = response.results[0].graphic;
-              //if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
-              callback(_graphic);
-            }
+            //callback result
+            var _graphic = response.results[0].graphic;
+            //if (_graphic.attributes) _graphic.attributes.Id = _graphic.attributes.Id.replace("{", "").replace("}", "").toLowerCase();
+            callback(_graphic);
           }
         }.bind(this));
     }.bind(this));
