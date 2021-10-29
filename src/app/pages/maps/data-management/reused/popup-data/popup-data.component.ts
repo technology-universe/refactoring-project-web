@@ -10,7 +10,7 @@ import { FieldsService } from '@core/services/fields/fields.service';
 import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { PopupConfig } from '../shared/config/popup.config';
+import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';

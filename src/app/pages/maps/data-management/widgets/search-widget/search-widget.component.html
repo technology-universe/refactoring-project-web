@@ -27,7 +27,7 @@
                             <i *ngIf="selectedLayer && isSearching" class="not-found-content text-primary">{{'search-widget-loading' | translate}}</i>
                             <i *ngIf="selectedLayer && showingResults.length == 0 && !isSearching" class="not-found-content">{{'global_not-found' | translate}}</i>
                             <i *ngIf="selectedLayer && showingResults.length > 0 && !isSearching" class="success-found-content" 
-                                [innerHTML]="'search-widget-results_infor' | translate: {result: allResults.length}">
+                                [innerHTML]="'search-widget-results_infor' | translate: {result: allResults}">
                             </i>
                         </div>
                         <perfect-scrollbar [config]="scrollbarConfig">
@@ -52,10 +52,10 @@
                                 </table>
                             </div>
                         </perfect-scrollbar>
-                        <div *ngIf="allResults.length > 0">
+                        <div *ngIf="allResults > 0">
                             <ngb-pagination 
                                 [(page)]="page" (pageChange)="changePage($event)"
-                                [pageSize]="pageSize" [collectionSize]="allResults.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+                                [pageSize]="pageSize" [collectionSize]="allResults" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
                                 aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
                             </ngb-pagination> 
                         </div>
