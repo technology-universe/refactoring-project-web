@@ -809,8 +809,8 @@ export class MapService {
 
       const symb = new PictureMarkerSymbol({
         url: avtUrl,
-        height: 32,
-        width: 32
+        height: 28,
+        width: 28
       });
 
       this.removeMask();

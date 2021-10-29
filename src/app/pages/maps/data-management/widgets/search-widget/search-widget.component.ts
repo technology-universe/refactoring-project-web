@@ -54,7 +54,7 @@ export class SearchWidgetComponent implements OnInit {
    page: number = 1;
    pageSize: number = 10;
    sort: string = "asc";
-   sortBy: string = "objectid";
+   sortBy: string = "objectId";
 
    isSearching: boolean = false;
    // Search Attributes
@@ -218,7 +218,7 @@ export class SearchWidgetComponent implements OnInit {
     this.page = 1;
     // this.searchAttributesAll();
     this.searchKeyForDownload = this.searchKey;
-    this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
+    if(this.selectedLayer) this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   loadSearchData(code: string, subCode: string, page: number, sort: string, sortBy: string, searchKey: string){
