@@ -56,8 +56,16 @@ div.tab-content{
 }
 .card{
     // height: 360px;
-    height: calc(100vh - 12rem);
+    height: calc(100vh - 11rem);
 }
 perfect-scrollbar{
     height: 90%;
+}
+ngb-pagination{
+    text-align: right!important;
+
+}
+.foot{
+    width: 100%;
+    float: right;
 }

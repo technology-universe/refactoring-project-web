@@ -9,8 +9,8 @@ import { LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.mod
 import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { PopupConfig } from '../shared/config/popup.config';
-import { PopupEditorInputModel } from "../shared/models/popup.model";
+import { PopupConfig } from '@reused/shared/config/popup.config';
+import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { MapService } from '@core/map/services/map.service';
 import { AuthService } from '@core/services/auth/auth.service';
 

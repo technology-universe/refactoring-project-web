@@ -1,9 +1,7 @@
 <div class="card">
     <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"> -->
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 1">
+        <div class="" style="overflow:auto;" *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
             <div class="col-12 mrtable">
-
-
                 <table class="table table-hover table-striped" #exportTableCount id="exportTableCount">
                     <thead class="table-light">
                         <tr *ngIf="objectData.length > 0" class="bg-primary">
@@ -13,7 +11,7 @@
                             </th>
                         </tr>
                     </thead>
-                    <tbody *ngIf="dataTableGenerateAll.length > 0">
+                    <tbody >
                         <tr *ngFor="let row of dataTableGenerateAll">
                             <td class="text-center p-2" height="30">{{row.value}}</td>
                             <td class="text-center p-2" height="30">{{row.sum}}</td>
@@ -28,7 +26,7 @@
                 </div> -->
             </div>
         </div>
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 3 || modelCode == 4">
+        <div class="" style="overflow:auto;" *ngIf="modelCode == 3 || modelCode == 4 && dataTableGenerateAll.length > 0">
             <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
             <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center col-12">
                 <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
@@ -38,7 +36,7 @@
                 </nav>
             </div>
             <div class="col=12 mrtable">
-                <table class="table-bordered table-hover table-responsive table-striped" #exportTableCount
+                <table class="table-bordered table-hover table-striped" #exportTableCount
                     id="exportTableCount">
                     <thead>
                         <tr class="bg-primary">
@@ -46,7 +44,7 @@
                                 {{objectKey}}</th>
                         </tr>
                     </thead>
-                    <tbody *ngIf="dataTableGenerateAll.length > 0">
+                    <tbody >
                         <tr *ngFor="let row of dataTableGenerateAll">
                             <td *ngFor="let col of row" height="30" class="text-center p-2">{{col}}</td>
                         </tr>
@@ -54,18 +52,18 @@
                 </table>
             </div>
         </div>
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 2">
-            <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
+        <div class="" style="overflow:auto;" *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
+            <h4 class="text-center font-weight-bold col-12 mb-2 p-0" >{{title}}</h4>
             <div class="col=12 mt-2 mrtable">
-                <table class="table-bordered table-hover table-responsive table-striped" #exportTableCount
+                <table class="table-bordered table-hover table-striped" #exportTableCount
                     id="exportTableCount">
-                    <thead>
+                    <thead >
                         <tr class="bg-primary">
                             <th *ngFor="let objectKey of objectData" scope="col" height="30" class="text-center p-2">
                                 {{objectKey}}</th>
                         </tr>
                     </thead>
-                    <tbody *ngIf="dataTableGenerateAll.length > 0">
+                    <tbody >
                         <tr *ngFor="let row of dataTableGenerateAll">
                             <td *ngFor="let col of row" height="30" class="text-center p-2">{{col}}</td>
                         </tr>

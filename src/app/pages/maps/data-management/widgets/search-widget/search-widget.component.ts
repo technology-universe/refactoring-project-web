@@ -8,7 +8,7 @@ import { Basic } from '@core/lib/basic';
 import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
 import { SearchService } from '../../shared/services/search.service';
 import { ToastrService } from 'ngx-toastr';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { MapService } from '@core/map/services/map.service';
 import { SearchWidgetConfig } from './search-widget.config';
 import { LayerEditorModel } from "@shared/models/layerlist.model";
@@ -49,12 +49,12 @@ export class SearchWidgetComponent implements OnInit {
    selectedLayer: LayerListModel;
    selectedLayerFields: LayerFieldsModel[];
    showingResults: any = [];
-   allResults: any = [];
+   allResults: number = 0;
 
    page: number = 1;
    pageSize: number = 10;
    sort: string = "asc";
-   sortBy: string = "objectid";
+   sortBy: string = "objectId";
 
    isSearching: boolean = false;
    // Search Attributes
@@ -205,7 +205,7 @@ export class SearchWidgetComponent implements OnInit {
     if (this._searchbox) this._searchbox.refresh();
     this.searchKeyForDownload = "";
     this.showingResults = [];
-    this.allResults = [];
+    this.allResults = 0;
   }
   //#endregion
 
@@ -216,9 +216,9 @@ export class SearchWidgetComponent implements OnInit {
 
   submitSearchAttributes(){
     this.page = 1;
-    this.searchAttributesAll();
+    // this.searchAttributesAll();
     this.searchKeyForDownload = this.searchKey;
-    this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
+    if(this.selectedLayer) this.loadSearchData(this.selectedLayer.code, this.selectedLayer.subCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   loadSearchData(code: string, subCode: string, page: number, sort: string, sortBy: string, searchKey: string){
@@ -227,10 +227,12 @@ export class SearchWidgetComponent implements OnInit {
       this.searchService.searchListPaging(code, subCode, page, sort, sortBy, searchKey).subscribe(rs => {
         this.isSearching = false;
         let result = rs as ApiReturnModel;
+        let data = result.data as ListPagingModel;
+        this.allResults = data.totalElements;
         this.showingResults = [];
         if (result.code == 0) {
-          if (result.data.content.length) {
-            for (let item of result.data.content){
+          if (data.content.length) {
+            for (let item of data.content){
               let obj = this.resultDataProcessing(item);
               this.showingResults.push(obj);
             }
