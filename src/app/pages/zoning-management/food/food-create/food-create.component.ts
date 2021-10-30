@@ -353,14 +353,14 @@ export class FoodCreateComponent implements OnInit {
   }
 
   trimAndRemoveDoubleSpace(data: any) {
-        for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array) {
-                continue;
-            } else {
-                let va = Basic.trimAndRemoveDoubleSpace(value as string);
-                data[key] = va;
-            }
-        }
+    for (const [key, value] of Object.entries(data)) {
+      if (value instanceof Array ||typeof value == "boolean") {
+        continue;
+      } else {
+        let va = Basic.trimAndRemoveDoubleSpace(value as string);
+        data[key] = va;
+      }
     }
+  }
 
 }
