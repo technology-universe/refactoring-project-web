@@ -5,5 +5,10 @@ export const environment = {
   API_DVCMC: 'https://api.binhduong.gov.vn:8687/DVC-MC/1.0/',
   REPORT_API_URL: 'http://113.161.160.168:9979/',
   ARCGIS_SERVER_URL: 'https://vnptbinhduong.vn:6444/arcgis/rest/services',
+  MQTT: {
+		SERVER: '113.161.160.168',
+		PROTOCOL: 'wss',
+		PORT: 1883
+	},
   VERSION: 'v1.0.03'
 };
