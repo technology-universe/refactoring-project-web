@@ -387,11 +387,8 @@ export class SidebarComponent implements OnInit {
 
   //mqtt
   subscribeToTopic() {
-    this.subscription = this.eventMqtt.topic()
-        .subscribe((data: IMqttMessage) => {
-            let item = JSON.parse(data.payload.toString());
-            console.log(data)
-            // this.events.push(item);
-        });
+    this.subscription = this.eventMqtt.topic().subscribe((data: IMqttMessage) => {
+      let item = JSON.parse(data.payload.toString());
+    });
   }
 }

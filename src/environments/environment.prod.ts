@@ -7,8 +7,8 @@ export const environment = {
   ARCGIS_SERVER_URL: 'https://vnptbinhduong.vn:6444/arcgis/rest/services',
   MQTT: {
 		SERVER: '113.161.160.168',
-		PROTOCOL: 'wss',
-		PORT: 1883
+		PROTOCOL: 'ws',
+		PORT: 8083
 	},
   VERSION: 'v1.0.03'
 };
