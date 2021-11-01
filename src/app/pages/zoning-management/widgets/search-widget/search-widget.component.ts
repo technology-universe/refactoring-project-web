@@ -87,9 +87,9 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          for (let layer of this.listLayers) {
-            if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
-          }
+          // for (let layer of this.listLayers) {
+          //   if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
+          // }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -172,10 +172,10 @@ export class SearchWidgetComponent implements OnInit {
   }
 
   rowClick(data) {
-    // console.log({
-    //   showingdata: this.showingResults,
-    //   data: data
-    // });
+    console.log({
+      showingdata: this.showingResults,
+      data: data
+    });
     this.onClickSearchRow.emit({
       data: data,
       layer: this.searchLayer
@@ -190,6 +190,7 @@ export class SearchWidgetComponent implements OnInit {
     this.clearSpatialSearch();
     this.page = 1;
     this.selectedLayer = $event.data as LayerListModel;
+    this.searchLayer = this.selectedLayer;
     this.getLayerFields(this.selectedLayer.code, this.selectedLayer.subCode);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
   }
