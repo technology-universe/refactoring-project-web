@@ -20,6 +20,7 @@ export class AuthService {
   loginData: LoginModel;
   userId = CacheAll.getCookie(CacheConst.USER_ID);
   userDetail: any;
+  token: string = CacheAll.getCookie(CacheConst.USER_TOKEN);
 
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
   }
@@ -147,6 +148,16 @@ export class AuthService {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.AUTH_TOKEN_VALIDATE);
+    return this.http.get(url, {headers: headers});
+  }
+
+  checkToken(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
     });
 
     const url = this.systemApiUrl.concat(Constant.AUTH_TOKEN_VALIDATE);
