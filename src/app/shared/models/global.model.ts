@@ -6,6 +6,19 @@ export class ApiReturnModel {
     data: any;
 }
 
+export class ListPagingModel {
+    constructor() {
+    }
+	pageIndex: number;
+	pageSize: number;
+	numOfElements: number;
+	totalElements: number;
+	totalPages: number;
+	content: any[];
+	hasPreviousPage: boolean;
+	hasNextPage: boolean;
+}
+
 export class ShapeModel {
     constructor() {
     }

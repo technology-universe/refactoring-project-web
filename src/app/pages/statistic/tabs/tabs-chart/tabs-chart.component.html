@@ -4,13 +4,13 @@
     <div *ngIf="isLoading" class="backSpin">
         <div class="spinner-border spiner text-primary"></div>
     </div>
-        <div class="mt-2" *ngIf="myCharts === undefined">
-            <i class="not-found-content">{{'global_not-found' | translate}}</i>
-        </div>
-    <div class="" >
+    <div class="mt-2" *ngIf="myCharts === undefined || barChartLabels.length == 0">
+        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+    </div>
+    <div>
 
-        <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
-        <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1">
+        <h4 *ngIf="barChartLabels.length > 0" class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
+        <div class="d-flex flex-wrap justify-content-center col-12" *ngIf="titleStatictis.length >1 && barChartLabels.length > 0">
             <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
                 <a class="nav-link border" (click)="selectItem(item,id)"
                     [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"

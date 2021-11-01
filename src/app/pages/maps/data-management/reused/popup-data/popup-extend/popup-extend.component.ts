@@ -2,7 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
-import { PopupConfig } from '../../shared/config/popup.config';
+import { PopupConfig } from '@reused/shared/config/popup.config';
 
 @Component({
   selector: 'popup-extend',

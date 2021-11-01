@@ -487,6 +487,8 @@ export class TabsChartComponent implements OnInit {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
     }
+    if (this.barChartLabels.length == 0 || data.length == 0) return;
+
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {
@@ -520,6 +522,7 @@ export class TabsChartComponent implements OnInit {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
     }
+    if (this.barChartLabels.length == 0 || this.barChartData.length == 0) return;
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {
