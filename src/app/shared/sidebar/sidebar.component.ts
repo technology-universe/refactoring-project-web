@@ -11,6 +11,7 @@ import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { environment } from '@env/environment';
+import { UserDataModel } from '../models/auth.model';
 
 @Component({
   selector: 'app-sidebar',
@@ -30,6 +31,7 @@ export class SidebarComponent implements OnInit {
   userLastname: string = "T";
   userFirstname: string = "H";
   isCollapsedSidebar: boolean = false;
+  currentUser: UserDataModel = new UserDataModel;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
     private authService: AuthService, public toast: ToastrService) {
@@ -58,6 +60,7 @@ export class SidebarComponent implements OnInit {
     this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
+    //this.checkToken();
   }
 
   ngAfterViewInit() {
@@ -77,11 +80,39 @@ export class SidebarComponent implements OnInit {
     });
   }
 
+  checkAdmin(user: UserDataModel) :boolean{
+    if (user.role) {
+      if (user.role.code === "ADMIN") return true
+      else return false
+    }
+    else return false;
+  }
+
+  checkToken(){
+    try {
+      this.authService.checkToken().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentUser = result.data as UserDataModel;
+          this.isAdmin = this.checkAdmin(this.currentUser);
+          // CacheAll.setCookie(CacheConst.USER_ID, this.currentUser.id, TTL.TOKEN);
+          // CacheAll.setCookie(CacheConst.USER_IMAGE, this.currentUser.avatarUrl, TTL.TOKEN);
+          // CacheAll.setCookie(CacheConst.USER_TOKEN, this.currentUser., TTL.TOKEN);
+          // CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    // if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
-    // else return true;
     return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
