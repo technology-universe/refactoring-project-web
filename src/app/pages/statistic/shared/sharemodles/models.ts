@@ -62,6 +62,17 @@ export interface statistic {
         end: string
     }
 }
+
+export interface statisticPB{
+	timeType: string,
+	year: number,
+	quarter: number,
+	month: number,
+	fromDate: string,
+	toDate: string,
+	departmentCode: string,
+	criteriaCode: string
+}
 export const listStatisticExample: statistic[] = [
     {
         layer: "Cụm công nghiệp",

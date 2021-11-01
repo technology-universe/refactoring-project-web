@@ -87,11 +87,14 @@
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
-                                            <input class="form-control custom-date-select padInput"
-                                                [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy" type="date"
-                                                ngbDatepicker (ngModelChange)="onModelChangeForm($event)"
-                                                #d="ngbDatepicker"
-                                                [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
+                                            <input matInput type="date" placeholder="Choose a time" 
+                                            [ngModel]="appointmentTime  | date:'dd/mm/yyyy'"/>
+
+
+                                            <!-- <input class="form-control custom-date-select padInput"
+                                            [(ngModel)]="selectionFromDate" 
+                                            type="date" ngbDatepicker (ngModelChange)="onModelChangeForm($event)" 
+                                            #d="ngbDatepicker" [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''"> --> -->
                                         </div>
                                     </div>
                                     <div *ngIf="validFrom.require" class="valid">
@@ -109,10 +112,9 @@
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
                                             </div>
                                             <input class="form-control custom-date-select padInput"
-                                                [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy" type="date"
-                                                ngbDatepicker (ngModelChange)="onModelChangeTo($event)"
-                                                #d="ngbDatepicker"
-                                                [ngClass]="validTo.require || validTo.format ||validAll ? 'red' : ''">
+                                                [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy"
+                                                type="date" ngbDatepicker (ngModelChange)="onModelChangeTo($event)"
+                                                #d="ngbDatepicker" [ngClass]="validTo.require || validTo.format ||validAll ? 'red' : ''">
                                         </div>
 
                                     </div>
@@ -200,9 +202,16 @@
 
                             <div class="pl-2" style="margin-bottom: 0.63rem !important;">
                                 <h6>{{"statistic-license-department" | translate }}</h6>
+                                <!-- <select class="form-control custom-select" (change)="onChangeDepartment($event)" [disabled]="isDisabledDepartment()"
+                                id="select-profile" [(ngModel)]="typeLicense">
+                                <option class="title selBox" value=null>
+                                    {{'selectbox-title-department' | translate}}</option>
+                                <option class="selBox" *ngFor="let item of department" value="item.code">
+                                    {{item.name}}</option>
 
+                            </select> -->
                                 <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="department"
-                                    [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)" class="test"
+                                    [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
                                     [disabled]="isDisabledDepartment()">
                                 </selectbox-w-search>
                             </div>
