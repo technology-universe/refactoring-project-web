@@ -290,7 +290,7 @@ export class PopupDataComponent implements OnInit {
         this.loadDataPetrol(res.petrolsCode);
         break;
 
-      case "ITPLogisticsServiceDetail":
+      case "ITPLogisticDetail":
         this.loadLogisticService(res.petrolsCode);
         break;
 
