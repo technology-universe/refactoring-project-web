@@ -12,6 +12,9 @@ import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { environment } from '@env/environment';
 import { UserDataModel } from '../models/auth.model';
+import { IMqttMessage } from "ngx-mqtt";
+import { NotificationService } from "@core/services/notification/notification.service";
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-sidebar',
@@ -33,8 +36,11 @@ export class SidebarComponent implements OnInit {
   isCollapsedSidebar: boolean = false;
   currentUser: UserDataModel = new UserDataModel;
 
+  subscription: Subscription;
+
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
-    private authService: AuthService, public toast: ToastrService) {
+    private authService: AuthService, public toast: ToastrService,
+    private readonly eventMqtt: NotificationService) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname;
@@ -78,6 +84,10 @@ export class SidebarComponent implements OnInit {
         }
       });
     });
+  }
+    
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
   checkAdmin(user: UserDataModel) :boolean{
@@ -373,5 +383,15 @@ export class SidebarComponent implements OnInit {
         callback.apply(context, args);
       }, ms || 0);
     };
+  }
+
+  //mqtt
+  subscribeToTopic() {
+    this.subscription = this.eventMqtt.topic()
+        .subscribe((data: IMqttMessage) => {
+            let item = JSON.parse(data.payload.toString());
+            console.log(data)
+            // this.events.push(item);
+        });
   }
 }

@@ -6,6 +6,8 @@ import { NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { ToastrModule } from 'ngx-toastr';
+import { IMqttServiceOptions, MqttModule } from "ngx-mqtt";
+import { environment } from '@env/environment';
 
 import { AppComponent } from './app.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
@@ -19,6 +21,12 @@ import { SharedModule } from '@shared/shared.module';
 
 import { AuthService } from '@core/services/auth/auth.service';
 
+const MQTT_SERVICE_OPTIONS: IMqttServiceOptions = {
+  hostname: environment.MQTT.SERVER,
+  port: environment.MQTT.PORT,
+  protocol: (environment.MQTT.PROTOCOL === "wss") ? "wss" : "ws",
+  path: '',
+};
 
 @NgModule({
   declarations: [
@@ -40,6 +48,7 @@ import { AuthService } from '@core/services/auth/auth.service';
       positionClass :'toast-bottom-right',
       preventDuplicates: true
     }),
+    MqttModule.forRoot(MQTT_SERVICE_OPTIONS),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
