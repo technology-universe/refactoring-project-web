@@ -3,7 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { SharedModule } from '@app/shared/shared.module';
 import { ReusedModule } from '@app/reused/reused.module';
 import { ProfileLicenseRoutingModule } from './profile-license-routing.module';
-import { MainComponent} from './main/main.component';
+import { MainComponent, NgbDateCustomParserFormatter} from './main/main.component';
 import { ProfileLicenseDetailComponent } from './profile-license-detail/profile-license-detail.component';
 import { TabsChartLicenseComponent } from './tabs/tabs-chart-license/tabs-chart-license.component';
 import { TabsRecordLicenseComponent } from './tabs/tabs-record-license/tabs-record-license.component';
@@ -20,6 +20,7 @@ import { NgbDateParserFormatter } from '@ng-bootstrap/ng-bootstrap';
     SharedModule,
     ReusedModule
   ],
-  providers: [DatePipe]
+  providers: [    {provide: NgbDateParserFormatter, useClass: NgbDateCustomParserFormatter}
+  ]
 })
 export class ProfileLicenseModule { }

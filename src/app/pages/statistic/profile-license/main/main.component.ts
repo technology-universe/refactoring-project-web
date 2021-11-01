@@ -12,36 +12,36 @@ import { statisticPB } from '../../shared/sharemodles/models';
 import { DatePipe } from '@angular/common';
 
 const moment = _moment;
-// function padNumber(value: number | null) {
-//   if (!isNaN(value) && value !== null) {
-//     return `${value}`.slice(-4);
-//   } else {
-//     return '';
-//   }
-// }
+function padNumber(value: number | null) {
+  if (!isNaN(value) && value !== null) {
+    return `${value}`.slice(-4);
+  } else {
+    return '';
+  }
+}
 
-// @Injectable()
-// export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
-//   parse(value: string): NgbDateStruct | null {
-//     if (value) {
-//       debugger
-//       const dateParts = value.trim().split('-');
+@Injectable()
+export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
+  parse(value: string): NgbDateStruct | null {
+    if (value) {
+      debugger
+      const dateParts = value.trim().split('-');
 
-//       let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
-//       const dateLabels = Object.keys(dateObj);
+      let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
+      const dateLabels = Object.keys(dateObj);
 
-//       dateParts.forEach((datePart, idx) => {
-//         dateObj[dateLabels[idx]] = parseInt(datePart, 10) || <any>null;
-//       });
-//       return dateObj;
-//     }
-//     return null;
-//   }
+      dateParts.forEach((datePart, idx) => {
+        dateObj[dateLabels[idx]] = parseInt(datePart, 10) || <any>null;
+      });
+      return dateObj;
+    }
+    return null;
+  }
 
-//   format(date: NgbDateStruct | null): string {
-//     return date ? `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` : '';
-//   }
-// }
+  format(date: NgbDateStruct | null): string {
+    return date ? `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` : '';
+  }
+}
 
 @Component({
   selector: 'app-main',
@@ -68,9 +68,9 @@ export class MainComponent implements OnInit {
   selectionTyprOrStituation: string = 'type';
 
   listCriterion = [];
-
+  placement = 'left';
   data:any;
-
+  model;
   showOrHiden: boolean;
   // valid
   validAll: boolean = false;
@@ -131,13 +131,13 @@ export class MainComponent implements OnInit {
     years.sort(function (a, b) { return b - a });
     return years;
   }
-  
+
   onModelChangeForm($event) {
     debugger
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
-      this.validFrom.format = true;
-    }
-
+    // if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+    //   this.validFrom.format = true;
+    // }
+    this.selectionFromDate = $event.day +'/'+$event.month +'/'+$event.year;
    
   }
   onModelChangeTo($event) {

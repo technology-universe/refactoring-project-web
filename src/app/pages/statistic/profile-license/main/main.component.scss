@@ -27,7 +27,6 @@ h6,h5,h4{
     position: absolute;
     top: 10px;
     right: 0px;
-
 }
 
 .custom-date-select {
@@ -73,8 +72,11 @@ label {
 .labeld2d{
     margin: 0;
     margin-right: 10px;
+    float: left;
 }
-
+.right{
+    float: right;
+}
 // .header-stats{
 //     background-color: white; 
 //     padding:1rem; width: 100%; 
@@ -98,4 +100,8 @@ label {
 }
 .selBox{
     position: absolute;
+}
+.calendar{
+    height: 30.34px;
+    margin-right: 0 !important;
 }
