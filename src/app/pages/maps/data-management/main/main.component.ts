@@ -2,11 +2,11 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
-import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
+import { PopupDataComponent } from '../reused/popup-data/popup-data.component';
 import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
-import { PopupEditorComponent } from '@reused/popup-editor/popup-editor.component';
+import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.component';
 import { Basic } from '@core/lib/basic';
 import { SelectedLayersModal, ListFeatureLayersModal } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
