@@ -14,7 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class NotificationService {
   userId = CacheAll.getCookie(CacheConst.USER_ID);
   deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
-  user: string = "it22";
+  user: string = "it2";
   pass: string = "3RP5gQbzfxeJRPxz";
   topicName: string = `${this.userId}/${this.deviceId}`;
 
