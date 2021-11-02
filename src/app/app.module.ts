@@ -6,8 +6,7 @@ import { NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { ToastrModule } from 'ngx-toastr';
-import { IMqttServiceOptions, MqttModule, MqttService } from "ngx-mqtt";
-import { environment } from '@env/environment';
+import { MqttModule } from "ngx-mqtt";
 
 import { AppComponent } from './app.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
@@ -20,14 +19,6 @@ import { ReusedModule } from '@reused/reused.module';
 import { SharedModule } from '@shared/shared.module';
 
 import { AuthService } from '@core/services/auth/auth.service';
-
-const MQTT_SERVICE_OPTIONS: IMqttServiceOptions = {
-  connectOnCreate: false,
-  hostname: environment.MQTT.SERVER,
-  port: environment.MQTT.PORT,
-  protocol: (environment.MQTT.PROTOCOL === "wss") ? "wss" : "ws",
-  path: '',
-};
 
 @NgModule({
   declarations: [
@@ -49,7 +40,7 @@ const MQTT_SERVICE_OPTIONS: IMqttServiceOptions = {
       positionClass :'toast-bottom-right',
       preventDuplicates: true
     }),
-    MqttModule.forRoot(MQTT_SERVICE_OPTIONS),
+    MqttModule.forRoot({ connectOnCreate: false }),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -68,7 +59,4 @@ export class AppModule { }
 // AOT compilation support
 export function httpTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http);
-}
-export function mqttServiceFactory() {
-  return new MqttService(MQTT_SERVICE_OPTIONS);
 }

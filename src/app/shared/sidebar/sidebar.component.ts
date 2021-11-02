@@ -15,6 +15,7 @@ import { UserDataModel } from '../models/auth.model';
 import { IMqttMessage } from "ngx-mqtt";
 import { NotificationService } from "@core/services/notification/notification.service";
 import { Subscription } from 'rxjs';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-sidebar',
@@ -37,10 +38,11 @@ export class SidebarComponent implements OnInit {
   currentUser: UserDataModel = new UserDataModel;
 
   subscription: Subscription;
+  subsFromConnectionSuccess: Subscription;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
     private authService: AuthService, public toast: ToastrService,
-    private readonly eventMqtt: NotificationService) {
+    private readonly notificationService: NotificationService) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname;
@@ -66,6 +68,7 @@ export class SidebarComponent implements OnInit {
     this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
+    this.subscribeToTopic();
     //this.checkToken();
   }
 
@@ -88,6 +91,7 @@ export class SidebarComponent implements OnInit {
     
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    this.subsFromConnectionSuccess.unsubscribe();
   }
 
   checkAdmin(user: UserDataModel) :boolean{
@@ -387,8 +391,15 @@ export class SidebarComponent implements OnInit {
 
   //mqtt
   subscribeToTopic() {
-    this.subscription = this.eventMqtt.topic().subscribe((data: IMqttMessage) => {
-      let item = JSON.parse(data.payload.toString());
+    this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
+      this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
+        let item;
+        if (Basic.checkValidJSONString(data.payload.toString()))  {
+          item = JSON.parse(data.payload.toString());
+          //show notification
+        }
+        console.log(item)
+      });
     });
   }
 }
