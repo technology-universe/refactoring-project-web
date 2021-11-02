@@ -42,7 +42,7 @@
                                         {{ time.label }}
                                     </th>
 
-                                    <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
+                                    <th class="MainTable_RowHeader" *ngIf="month != 1">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
                                     <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng cùng kỳ năm trước</th> 
                                     <th class="MainTable_RowHeader">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</th>
                                 </tr>
@@ -57,7 +57,7 @@
                                         {{ rowData[time.id] }}
                                     </td>
 
-                                    <td class="MainTable_RowData">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData" *ngIf="month != 1">{{rowData.compare1}}</td>
                                     <td class="MainTable_RowData">{{rowData.compare2}}</td>
                                     <td class="MainTable_RowData">{{rowData.compare3}}</td>
                                 </tr>
