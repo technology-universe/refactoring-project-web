@@ -1,10 +1,10 @@
 <div class="card stretch-card zoning" [hidden]="isHidden">
-    <mall-detail-create [mallId]="mallId" 
-                    [mallCode]="mallCode" [typeMall]="typeMall"
-                    (onClose)="closeMallDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
+    <mall-detail-create [mallId]="mallId" [mallCode]="mallCode" [typeMall]="typeMall"
+        (onClose)="closeMallDetailCreate()" (choseLocationIndCltDetCre)="choseLocation()">
     </mall-detail-create>
 
-    <app-mall-detail-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()"></app-mall-detail-detail>
+    <app-mall-detail-detail (onClose)="closeDetailComponent()" (choseLocationIndCltDetCre)="choseLocation()">
+    </app-mall-detail-detail>
 
     <div class="card-header">
         <div class="row">
@@ -29,12 +29,13 @@
                         <div class="group-right-items row">
                             <form class="app-search mr-2">
                                 <div class="position-relative">
-                                    <searchbox [id]='"searchMallDetail"' [value]="searchKey" (onSearch)="search($event)">
+                                    <searchbox [id]='"searchMallDetail"' [value]="searchKey"
+                                        (onSearch)="search($event)">
                                     </searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary btnHeader"
-                                (click)="openMallDetailCreate('', 1)"><i class="mdi mdi-plus"></i>
+                            <button class="btn btn-primary btnHeader" (click)="openMallDetailCreate('', 1)"><i
+                                    class="mdi mdi-plus"></i>
                                 {{"global_create" |
                                 translate}}</button>
                         </div>
