@@ -41,6 +41,9 @@ export class SidebarComponent implements OnInit {
 
   subscription: Subscription;
   subsFromConnectionSuccess: Subscription;
+  subsFromAvatarChange: Subscription;
+  subsFromCollapseMenu: Subscription;
+
   type: string = "warning";
   content: string = "";
   title: string = "";
@@ -55,11 +58,11 @@ export class SidebarComponent implements OnInit {
       }
     })
 
-    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
+    this.subsFromAvatarChange = this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
       this.checkImg();
     });
 
-    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
+    this.subsFromCollapseMenu = this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
       this.isCollapsedSidebar = this.checkIsCollapsed();
     });
 
@@ -98,6 +101,8 @@ export class SidebarComponent implements OnInit {
   ngOnDestroy() {
     this.subscription.unsubscribe();
     this.subsFromConnectionSuccess.unsubscribe();
+    this.subsFromAvatarChange.unsubscribe();
+    this.subsFromCollapseMenu.unsubscribe();
   }
 
   checkAdmin(user: UserDataModel) :boolean{
