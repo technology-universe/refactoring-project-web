@@ -134,11 +134,9 @@ export class MainComponent implements OnInit {
 
   onModelChangeForm($event) {
     debugger
-    // if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
-    //   this.validFrom.format = true;
-    // }
-    this.selectionFromDate = $event.day +'/'+$event.month +'/'+$event.year;
-   
+    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = true;
+    }   
   }
   onModelChangeTo($event) {
     if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
