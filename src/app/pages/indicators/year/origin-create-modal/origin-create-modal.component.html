@@ -3,39 +3,48 @@
         <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
     </div>
     <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
-    <div class="modal-body text-center">
-        <b class="mb-2" *ngIf="isCreatePage">Tạo năm báo cáo</b>
-        <b class="mb-2" *ngIf="!isCreatePage">Chỉnh sửa năm báo cáo</b>
-        <p class="sub-title"></p>
-        <div class="mx-auto">
-            <form class="form" [formGroup]='actionFormGroup' (submit)="submit()">
-
-                <input type="hidden" formControlName="id">
-
-                <div class="row">
-                    <label for="origin" class="col-form-p col-lg-3 col-md-4 font-weight-bold mt-2 pt-2">Năm gốc báo cáo</label>
-                    <div class="col-lg-8 col-md-7">
-                        <input type="text" class="form-control form-control-lg" id="origin" formControlName="origin">
-                        <div *ngIf="actionFormGroupComtrol.origin.invalid && (actionFormGroupComtrol.origin.dirty || actionFormGroupComtrol.origin.touched)" class="error-status">
-                            <div *ngIf="actionFormGroupComtrol.origin.errors.required">Năm là bắt buộc</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mb-3">
-                    <label class="col-form-p col-lg-3 col-md-4 font-weight-bold mt-2 pt-2">{{'hide-show' | translate}}:</label>
-                    <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left;">
-                        <div class="btn" (click)="toggleShow()" style="padding-left: 0px;">
-                            <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
-                            <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' | translate}}</button>
-                <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
-            </form>
-
+    <div class="modal-body">
+        <div class="row pt-0">
+            <div class="col-12 text-center">
+                <b class="mb-2" *ngIf="isCreatePage ">Tạo năm gốc báo cáo</b>
+                <b class="mb-2" *ngIf="!isCreatePage">Chỉnh sửa năm gốc báo cáo</b>
+                <!-- <p class="sub-title"></p> -->
+            </div>
         </div>
+
+        <form class="form" [formGroup]='actionFormGroup' (submit)="submit()">
+
+            <input type="hidden" formControlName="id">
+
+            <div class="row ml-3">
+                <label for="origin" class="col-form-p col-lg-5 col-md-6 font-weight-bold mt-2 pt-2">Năm gốc báo cáo: <span style="color: red;">*</span></label>
+                <div class="col-lg-6 col-md-5">
+                    <input type="text" class="form-control form-control-lg" id="origin" formControlName="origin">
+                    <div *ngIf="actionFormGroupComtrol.origin.invalid && (actionFormGroupComtrol.origin.dirty || actionFormGroupComtrol.origin.touched)" class="error-status">
+                        <div *ngIf="actionFormGroupComtrol.origin.errors.required">Năm là bắt buộc</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row ml-3">
+                <label class="col-form-p col-lg-5 col-md-6 font-weight-bold mt-2 pt-2">{{'hide-show' | translate}}:</label>
+                <div class="col-lg-6 col-md-5 showhide-control">
+                    <div class="btn pl-0" (click)="toggleShow()">
+                        <label *ngIf="!isShow" style="cursor: pointer"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
+                        <label *ngIf="isShow" style="cursor: pointer"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 text-center">
+                    <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' | translate}}</button>
+                    <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+                </div>
+            </div>
+
+
+        </form>
+
     </div>
 </ng-template>

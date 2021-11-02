@@ -55,8 +55,7 @@ export class SelectboxWSearchComponent implements OnInit {
   }
 
   onKeyUpSearch($event){
-    this.searchKey = $event.search_string;
-
+    this.searchKey = decodeURIComponent($event.search_string);
     if (this.searchKey !== "") this.searchData(this.searchKey);
     else this.showingData = this.data;
   }
