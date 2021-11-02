@@ -597,11 +597,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event) {
-    // console.log($event)
+    console.log($event)
     if ($event.data.shape) {
       this.clickObjClass = $event.layer;
       let shape = $event.data.shape.value as ShapeModel;
       this._objectId = $event.data.objectId.value;
+
       this.getClickData({ Id: $event.data.id.value })
       if (shape.type === "Point") {
         this.mapService.zoomToPoint(shape, 17);
@@ -940,7 +941,7 @@ export class MainComponent implements AfterViewInit {
           this.openElectricityEnergy();
           this.closeOtherWidgets("electricityenergy");
           break;
-        case "ITPLogisticsServiceDetail":
+        case "ITPLogisticDetail":
           this.openLogistic();
           this.closeOtherWidgets("tradesector");
           break;
@@ -1302,7 +1303,7 @@ export class MainComponent implements AfterViewInit {
           break;
         case "ITPElectricityEnergyDetail":
           break;
-        case "ITPLogisticsServiceDetail":
+        case "ITPLogisticDetail":
           break;
         case "ITPFoodDetail":
           break;

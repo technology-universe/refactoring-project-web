@@ -20,17 +20,17 @@ export class SearchService {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
-    
+
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA)
-                              .replace("{layer_code}", layerCode)
-                              .replace("{searchKey}", searchKey);
-                              
+      .replace("{layer_code}", layerCode)
+      .replace("{searchKey}", searchKey);
+
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
-    
-    return this.http.get(url, {headers: headers});
+
+    return this.http.get(url, { headers: headers });
   }
-  
+
   public searchListPaging(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -38,14 +38,14 @@ export class SearchService {
     });
 
     let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_PAGING_DATA)
-                                        .replace("{layer_code}", layerCode)
-                                        .replace("{page}", "" + page)
-                                        .replace("{sort}", sort)
-                                        .replace("{sortBy}", sortBy)
-                                        .replace("{searchKey}", searchKey);    
+      .replace("{layer_code}", layerCode)
+      .replace("{page}", "" + page)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey);
     if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
     else url = url.replace("/{layer_subCode}", "");
 
-    return this.http.get(url, {headers: headers});
+    return this.http.get(url, { headers: headers });
   }
 }
