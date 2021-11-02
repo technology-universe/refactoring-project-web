@@ -36,7 +36,7 @@
                             </selectbox-w-search> -->
                         </div>
                         <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
-                            <h5>{{"statistic-criterion" | translate }}</h5>
+                            <h5>{{"statistic-criterion" | translate }}<span class="valid"> *</span></h5>
                             <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
                                 [(ngModel)]="selectionCriterionId">
                                 <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
@@ -243,7 +243,7 @@
             </div>
             <div class="card report-detail">
                 <div class="card-body">
-                    <profile-license-detail></profile-license-detail>
+                    <profile-license-detail [data]= "data"></profile-license-detail>
                 </div>
             </div>
         </div>

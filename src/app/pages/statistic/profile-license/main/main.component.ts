@@ -68,9 +68,9 @@ export class MainComponent implements OnInit {
   selectionTyprOrStituation: string = 'type';
 
   listCriterion = [];
-  placement = 'left';
+
   data:any;
-  model;
+
   showOrHiden: boolean;
   // valid
   validAll: boolean = false;
@@ -257,11 +257,11 @@ export class MainComponent implements OnInit {
     }
     console.log(data)
 
-    if(this.typeLicense == 'HS'){
+    if(this.typeLicense == 'GP'){
       this.getAPICert(data);
       return
     }
-    if(this.typeLicense == 'GP'){
+    if(this.typeLicense == 'HS'){
       this.getAPIDoc(data);
       return
     }
@@ -291,6 +291,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
+          
           this.toast.success(result.message);
 
           console.log(result);
@@ -321,11 +322,15 @@ export class MainComponent implements OnInit {
     if (this.typeLicense == 'null') {
       return true
     }
+    if (this.selectionCriterionId == null) {
+      return true
+    }
     return false;
 
   }
   onChangeCriterion(e) {
-    
+    this.selectionCriterionId = e.target.value;
+    if(this.selectionCriterionId=='null')this.selectionCriterionId=null;
   }
   openSaveStatisticModal() {
     
@@ -346,13 +351,13 @@ export class MainComponent implements OnInit {
   onChangeProfileLicense($event) {
     console.log($event.target.value)
     this.typeLicense = $event.target.value;
-    if(this.typeLicense =='HS'){
+    if(this.typeLicense =='GP'){
       try {
         this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listCriterion = result.data;
-            // console.log(result);
+            console.log(result);
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }

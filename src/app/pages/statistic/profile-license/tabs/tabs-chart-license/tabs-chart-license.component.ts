@@ -1,4 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { backGroundColor } from '@app/pages/statistic/tabs/tabs-chart/tabs-chart.component';
 import * as Chart from 'chart.js';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -12,12 +13,41 @@ import { ReportService } from '../../../shared/services/report.service';
 export class TabsChartLicenseComponent implements OnInit {
   myCharts: any;
   show: boolean = false;
+  isLoading:boolean=false;
+
   itemClicked;
   title: string = '';
   titleStatictis = [];
+  dataTableAll=[];
+  dataCharts=[];
+  label=[];
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
 
   @ViewChild('mychart') mychart: ElementRef;
+  
+  @Input() 
+  get dataChart(): any { return this._dataChart; }
+  set dataChart(dataChart: any) {
+    if(dataChart != null){
+      this.dataTableAll= dataChart.table;
+      this.titleStatictis= dataChart.statisticTitle;
+      if(this.titleStatictis.length > 0){
+        this.label = dataChart.objectKey;
+        this.label.shift();
+        for(let i=0;i< this.dataTableAll.length;i++){
+          this.dataTableAll[i].shift();
+        }
+        // console.log(this.label)
+      }
+      else{
+        this.label = dataChart.objectKey;
+        // console.log(this.label)
+      }
+      this.selectItem(0)
+    }
+  }
+  private _dataChart = null;
+
   constructor(
     public statistictService: ReportService,
     public toast: ToastrService,
@@ -29,8 +59,10 @@ export class TabsChartLicenseComponent implements OnInit {
   saveExcel() {
     
   }
-  selectItem(item,id) {
-    
+  selectItem(id) {
+    console.log(id)
+    this.dataCharts = this.dataTableAll[id];
+    this.loadChart();
   }
   loadChart() {
     if (this.myCharts != undefined) {
@@ -42,33 +74,27 @@ export class TabsChartLicenseComponent implements OnInit {
         responsive: true,
         maintainAspectRatio: false,
         legend: {
-          display: true
+          display: true,
+          position: 'right'
         },
-        // scales: {
-        //   yAxes: [{
-        //     ticks: {
-        //       beginAtZero: true
-        //     }
-        //   }]
-        // },
+
         animation: {
           duration: 100
-        }
+        },
+        // plugins: {
+        //   labels: {
+        //     render: 'percentage',
+        //     fontColor: ['green', 'white', 'red'],
+        //     precision: 2
+        //   }
+        // },
       },
       data: {
-        labels: [
-          'Red',
-          'Blue',
-          'Yellow'
-        ],
+        labels: this.label,
         datasets: [{
-          label: 'My First Dataset',
-          data: [300, 50, 100],
-          backgroundColor: [
-            'rgb(255, 99, 132)',
-            'rgb(54, 162, 235)',
-            'rgb(255, 205, 86)'
-          ],
+          label: 'percentage',
+          data: this.dataCharts,
+          backgroundColor: backGroundColor,
         }]
         // labels: this.barChartLabels,
         // datasets: [{

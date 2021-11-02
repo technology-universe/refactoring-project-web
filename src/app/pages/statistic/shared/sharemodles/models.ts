@@ -62,7 +62,40 @@ export interface statistic {
         end: string
     }
 }
-
+export interface dataPBDoc {
+    title: string,
+    titleTemplate: string,
+    structure: {
+      times: [
+        {
+          code: string,
+          name: string
+        }
+      ],
+      departments: [
+        {
+          code: string,
+          name: string
+        }
+      ],
+      criteria: {
+        code: string,
+        name: string,
+        values: [
+          {
+            code: string,
+            name: string
+          }
+        ]
+      }
+    },
+    statistic: [
+      {
+        code: string,
+        value: 0
+      }
+    ]
+  }
 export interface statisticPB{
 	timeType: string,
 	year: number,

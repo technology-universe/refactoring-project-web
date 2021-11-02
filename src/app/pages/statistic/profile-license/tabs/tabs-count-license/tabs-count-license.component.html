@@ -1,23 +1,21 @@
 <div class="card">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
 
-        <div class=""  *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
+        <div class=""  *ngIf="dataTableGenerateAll.length > 0">
             <div class="col-12 mrtable">
 
 
-                <table class="table table-hover table-striped" #exportTableCount id="exportTableCount">
+                <table class="table-bordered table-hover table-striped" #exportTableCount id="exportTableCount" >
                     <thead class="table-light">
-                        <tr *ngIf="objectData.length > 0" class="bg-primary">
-                            <th class="text-center p-2" scope="col">{{'statistic-data-'+ objectData | translate}}
-                            </th>
-                            <th class="text-center p-2" scope="col">{{'statistic-data-sum' | translate}}
+                        <tr  class="bg-primary" >
+                            <th *ngFor="let obj of objectData" class="text-center p-2" scope="col">{{obj}}
                             </th>
                         </tr>
                     </thead>
                     <tbody >
                         <tr *ngFor="let row of dataTableGenerateAll">
-                            <td class="text-center p-2" height="30">{{row.value}}</td>
-                            <td class="text-center p-2" height="30">{{row.sum}}</td>
+                            <td class="text-center p-2" height="30" *ngFor="let item of row">{{item}}</td>
+                            <!-- <td class="text-center p-2" height="30">{{row.sum}}</td> -->
                         </tr>
                     </tbody>
                 </table>
