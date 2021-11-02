@@ -69,7 +69,7 @@ export class MainComponent implements OnInit {
 
   listCriterion = [];
 
-  data:any;
+  data: any;
 
   showOrHiden: boolean;
   // valid
@@ -102,18 +102,18 @@ export class MainComponent implements OnInit {
     this.getListDepartment();
   }
   ngDoCheck() {
-    if ( moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+    if (moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = false;
     }
 
-    if ( moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+    if (moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = false;
     }
     if (this.selectionFromDate != null && this.selectionFromDate != '') {
       this.validFrom.require = false;
 
     }
-    if (this.selectionToDate != null && this.selectionToDate != '' ) {
+    if (this.selectionToDate != null && this.selectionToDate != '') {
       this.validTo.require = false;
 
     }
@@ -134,12 +134,12 @@ export class MainComponent implements OnInit {
 
   onModelChangeForm($event) {
     debugger
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
-    }   
+    }
   }
   onModelChangeTo($event) {
-    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+    if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validTo.format = true;
     }
   }
@@ -220,6 +220,7 @@ export class MainComponent implements OnInit {
     this._selectbox.refresh();
     this.typeLicense = 'null';
     this.selectionDepartmant = null;
+    this.data = null;
   }
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
@@ -227,7 +228,7 @@ export class MainComponent implements OnInit {
         this.validFrom.format = true;
         return
       }
-      if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
+      if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
         this.validTo.format = true;
         return
       }
@@ -245,7 +246,7 @@ export class MainComponent implements OnInit {
       }
     }
     this.checkTime();
-    let data:statisticPB = {
+    let data: statisticPB = {
       timeType: this.statisticByTimeId,
       year: this.selectionYear,
       quarter: this.selectionQuarter,
@@ -257,16 +258,16 @@ export class MainComponent implements OnInit {
     }
     console.log(data)
 
-    if(this.typeLicense == 'GP'){
+    if (this.typeLicense == 'GP') {
       this.getAPICert(data);
       return
     }
-    if(this.typeLicense == 'HS'){
+    if (this.typeLicense == 'HS') {
       this.getAPIDoc(data);
       return
     }
   }
-  getAPICert(data){
+  getAPICert(data) {
     try {
       this.statistictService.createStatisticPB(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -285,13 +286,13 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getAPIDoc(data){
+  getAPIDoc(data) {
     try {
       this.statistictService.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
-          
+
           this.toast.success(result.message);
 
           console.log(result);
@@ -330,13 +331,13 @@ export class MainComponent implements OnInit {
   }
   onChangeCriterion(e) {
     this.selectionCriterionId = e.target.value;
-    if(this.selectionCriterionId=='null')this.selectionCriterionId=null;
+    if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
   openSaveStatisticModal() {
-    
+
   }
   viewListSavingStatistic() {
-    
+
   }
   onChangeDepartment($event) {
     this.selectionDepartmant = $event.data.code
@@ -351,7 +352,7 @@ export class MainComponent implements OnInit {
   onChangeProfileLicense($event) {
     console.log($event.target.value)
     this.typeLicense = $event.target.value;
-    if(this.typeLicense =='GP'){
+    if (this.typeLicense == 'GP') {
       try {
         this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
           let result = rs as ApiReturnModel;
@@ -380,7 +381,8 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this._selectbox.refresh();
-    this.selectionDepartmant= null;
+    this.selectionDepartmant = null;
+    this.data = null;
   }
   changeTypeOrStituation(e) {
     this.selectionTyprOrStituation = e.target.value;

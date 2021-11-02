@@ -13,12 +13,12 @@ export class ProfileLicenseDetailComponent implements OnInit {
   statisticTitle = [];
   department = [];
   criteria = [];
-  time=[];
-  objectData=[];
+  time = [];
+  objectData = [];
   dataTableGenerate = [];
-  dataCount:any;
-  dataChart:any;
-
+  dataCount: any;
+  dataChart: any;
+  title: string;
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
@@ -27,18 +27,27 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.structure.times;
       this.statistic = data.statistic;
       this.department = data.structure.departments;
+      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase();
       this.generate(data);
       this.objectDataCovert();
-      this.dataCount={
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData
-      }
-      this.dataChart={
+      this.generateTitle();
+      this.dataCount = {
         table: this.dataTableGenerateAll,
         objectKey: this.objectData,
-        statisticTitle: this.statisticTitle
+        title: this.title
+      }
+      this.dataChart = {
+        table: this.dataTableGenerateAll,
+        objectKey: this.objectData,
+        statisticTitle: this.statisticTitle,
+        title: this.title
+
       }
       console.log(this.dataTableGenerateAll)
+    }
+    if(data == null){
+      this.dataCount=null;
+      this.dataChart =null;
     }
   }
   private _data: dataPBDoc = null;
@@ -50,16 +59,16 @@ export class ProfileLicenseDetailComponent implements OnInit {
   ngOnInit(): void {
 
   }
-  objectDataCovert(){
-    this.objectData=[];
-    if(this.time !=null){
+  objectDataCovert() {
+    this.objectData = [];
+    if (this.time != null) {
       this.objectData.push("");
-      for(let i=0; i<this.criteria.length;i++){
+      for (let i = 0; i < this.criteria.length; i++) {
         this.objectData.push(this.criteria[i].name);
       }
     }
-    else{
-      for(let i=0; i<this.criteria.length;i++){
+    else {
+      for (let i = 0; i < this.criteria.length; i++) {
         this.objectData.push(this.criteria[i].name);
       }
     }
@@ -74,8 +83,8 @@ export class ProfileLicenseDetailComponent implements OnInit {
     var stringCode;
     this.dataTableGenerate = [];
     this.dataTableGenerateAll = [];
-    this.statisticTitle=[];
-    if(this.time !=null){
+    this.statisticTitle = [];
+    if (this.time != null) {
       for (let i = 0; i < this.time.length; i++) {
         this.dataTableGenerate.push(this.time[i].name);
         this.statisticTitle.push(this.time[i].name);
@@ -83,7 +92,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
         this.checkDepartment(stringCode);
       }
     }
-    else{
+    else {
       this.checkDepartment("");
     }
 
@@ -118,6 +127,40 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.dataTableGenerateAll.push(this.dataTableGenerate);
       this.dataTableGenerate = [];
     }
+  }
+  generateTitle() {
+    if (this.department != null) {
+      this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
+      this.checkTitleTime();
+    }
+    else { this.checkTitleTime(); }
+  }
+  checkTitleTime() {
+    if (this.time != null) {
+      let time = this.time[0].name;
+      if (this.time.length == 1) {
+        this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+
+      }
+      else {
+        if (time != null && time.includes('Năm')) {
+          this.title = this.title + ' tất cả các năm.';
+        }
+        if (time != null && time.includes('Tháng')) {
+          let index = time.indexOf("/");
+          let length = time.length;
+          let year = time.slice(index + 1, length)
+          this.title = this.title + ' tất cả các tháng năm ' + year;
+        }
+        if (time != null && time.includes('Quý')) {
+          let index = time.indexOf("/");
+          let length = time.length;
+          let year = time.slice(index + 1, length)
+          this.title = this.title + ' tất cả các quý năm ' + year;
+        }
+      }
+    }
+
   }
 
 }

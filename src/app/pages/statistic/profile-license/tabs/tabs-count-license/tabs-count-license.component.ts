@@ -12,6 +12,7 @@ export class TabsCountLicenseComponent implements OnInit {
   
   dataTableGenerateAll = [];
   objectData = [];
+  title:string;
   // modelCode: any;
   show: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -20,7 +21,17 @@ export class TabsCountLicenseComponent implements OnInit {
   set dataTable(dataTable: any) {
     if(dataTable != null){
       this.dataTableGenerateAll= dataTable.table;
-      this.objectData = dataTable.objectKey
+      this.objectData = dataTable.objectKey;
+      this.title= dataTable.title;
+      this.show=true;
+
+    }
+    if(dataTable == null){
+      this.dataTableGenerateAll = [];
+      this.objectData = [];
+      this.title='';
+      this.show=false;
+
     }
   }
   private _dataTable = null;

@@ -1,18 +1,19 @@
 <div class="card">
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
 
-        <div class=""  *ngIf="dataTableGenerateAll.length > 0">
+        <div class="" *ngIf="dataTableGenerateAll.length > 0">
             <div class="col-12 mrtable">
 
 
-                <table class="table-bordered table-hover table-striped" #exportTableCount id="exportTableCount" >
+                <table class="table-bordered table-hover table-striped" #exportTableCount id="exportTableCount">
                     <thead class="table-light">
-                        <tr  class="bg-primary" >
+                        <tr class="bg-primary">
                             <th *ngFor="let obj of objectData" class="text-center p-2" scope="col">{{obj}}
                             </th>
                         </tr>
                     </thead>
-                    <tbody >
+                    <tbody>
                         <tr *ngFor="let row of dataTableGenerateAll">
                             <td class="text-center p-2" height="30" *ngFor="let item of row">{{item}}</td>
                             <!-- <td class="text-center p-2" height="30">{{row.sum}}</td> -->
