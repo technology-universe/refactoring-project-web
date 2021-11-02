@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -16,6 +16,8 @@ import { IMqttMessage } from "ngx-mqtt";
 import { NotificationService } from "@core/services/notification/notification.service";
 import { Subscription } from 'rxjs';
 import { Basic } from '@app/core/lib/basic';
+import { NotificationMessageModel } from '@shared/models/global.model';
+import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 
 @Component({
   selector: 'app-sidebar',
@@ -39,6 +41,10 @@ export class SidebarComponent implements OnInit {
 
   subscription: Subscription;
   subsFromConnectionSuccess: Subscription;
+  type: string = "warning";
+  content: string = "";
+  title: string = "";
+  @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
     private authService: AuthService, public toast: ToastrService,
@@ -395,10 +401,12 @@ export class SidebarComponent implements OnInit {
       this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
         let item;
         if (Basic.checkValidJSONString(data.payload.toString()))  {
-          item = JSON.parse(data.payload.toString());
+          item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
           //show notification
+          this.title = item.Title;
+          this.content = item.Message;
+          this._notiModal.open();
         }
-        console.log(item)
       });
     });
   }
