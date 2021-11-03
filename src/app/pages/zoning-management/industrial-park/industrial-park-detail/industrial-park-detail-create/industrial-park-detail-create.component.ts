@@ -6,9 +6,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-// import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
 import { TreeNode } from 'primeng/api';
-//import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
 import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
@@ -17,6 +15,7 @@ import { IndustrialParkModel } from '@app/pages/zoning-management/shared/models/
 import { IndustrialParkDetailService } from '@app/pages/zoning-management/shared/services/industrial-park-detail.service';
 import { IndustrialParkService } from '@app/pages/zoning-management/shared/services/industrial-park.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'industrial-park-detail-create',
@@ -69,7 +68,8 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     constructor(public toast: ToastrService,
         public translate: TranslateService,
         public industrialParksDetailService: IndustrialParkDetailService,
-        public indService: IndustrialParkService) {
+        public indService: IndustrialParkService,
+        private authService: AuthService) {
     }
 
     ngOnInit(): void {
@@ -132,7 +132,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
                         industrialParksDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -196,7 +196,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("create-success"));
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -215,7 +215,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
 
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -242,71 +242,71 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     }
 
     get name() {
-        return this.actionFormGroup.get('name')
+        return this.actionFormGroup.get('name');
     }
 
     get districtCode() {
-        return this.actionFormGroup.get('districtCode')
+        return this.actionFormGroup.get('districtCode');
     }
 
     get wardCode() {
-        return this.actionFormGroup.get('wardCode')
+        return this.actionFormGroup.get('wardCode');
     }
 
     get address() {
-        return this.actionFormGroup.get('address')
+        return this.actionFormGroup.get('address');
     }
 
     get area() {
-        return this.actionFormGroup.get('area')
+        return this.actionFormGroup.get('area');
     }
 
     get totalInvestment() {
-        return this.actionFormGroup.get('totalInvestment')
+        return this.actionFormGroup.get('totalInvestment');
     }
 
     get siteCpstCost() {
-        return this.actionFormGroup.get('siteCpstCost')
+        return this.actionFormGroup.get('siteCpstCost');
     }
 
     get infIvmCost() {
-        return this.actionFormGroup.get('infIvmCost')
+        return this.actionFormGroup.get('infIvmCost');
     }
 
     get managementModel() {
-        return this.actionFormGroup.get('managementModel')
+        return this.actionFormGroup.get('managementModel');
     }
 
     get curLandUseStt() {
-        return this.actionFormGroup.get('curLandUseStt')
+        return this.actionFormGroup.get('curLandUseStt');
     }
 
     get numOfUpgIndPark() {
-        return this.actionFormGroup.get('numOfUpgIndPark')
+        return this.actionFormGroup.get('numOfUpgIndPark');
     }
 
     get investmentFunds() {
-        return this.actionFormGroup.get('investmentFunds')
+        return this.actionFormGroup.get('investmentFunds');
     }
 
     get economicSectors() {
-        return this.actionFormGroup.get('economicSectors')
+        return this.actionFormGroup.get('economicSectors');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
+        return this.actionFormGroup.get('updatedAt');
     }
 
     get industrialParksCode() {
-        return this.actionFormGroup.get('industrialParksCode')
+        return this.actionFormGroup.get('industrialParksCode');
     }
 
     get industrialParksDetailType() {
-        return this.actionFormGroup.get('industrialParksDetailType')
+        return this.actionFormGroup.get('industrialParksDetailType');
     }
 
     get actionFormGroupControl() {
@@ -316,9 +316,9 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-        this.industrialParksDetailService.detailId = this.indParkDetId
-        this.selectedCareer = []
-        this.type = this.typeIndPark
+        this.industrialParksDetailService.detailId = this.indParkDetId;
+        this.selectedCareer = [];
+        this.type = this.typeIndPark;
         this.isHidden = false;
         this.getDistrict();
         // Thông tin quy hoạch
@@ -331,7 +331,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
 
     close() {
         this.isHidden = true;
-        this.actionFormGroup.reset()
+        this.actionFormGroup.reset();
         this.actionFormGroup.setValue({
             id: '',
             code: '',
@@ -354,8 +354,8 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             industrialParksDetailType: ''
         })
         this.listWardCodes = [];
-        this.listDistrictCodes = []
-        this.listDetail = null
+        this.listDistrictCodes = [];
+        this.listDetail = null;
         this.industrialParksDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
@@ -363,12 +363,12 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     async unHide() {
         this.isHidden = false;
         // Ngành nghề
-        await this.getCareers()
+        await this.getCareers();
 
-        await this.getDistrict()
+        await this.getDistrict();
         await this.getWard(this.industrialParksDetailService.districtCode);
 
-        let result = this.industrialParksDetailService.detailFormGroup.value
+        let result = this.industrialParksDetailService.detailFormGroup.value;
         this.actionFormGroup.setValue({
             id: result.id,
             code: result.code,
@@ -394,13 +394,14 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
         if (this.industrialParksDetailService.detailId != "") {
 
             this.isCreatePage = false;
-            this.typeIndPark = this.industrialParksDetailService.typeIndPark
-            this.industrialParkCode = result.industrialParksCode
-            this.indParkDetId = result.id
+            this.typeIndPark = this.industrialParksDetailService.typeIndPark;
+            this.industrialParkCode = result.industrialParksCode;
+            this.indParkDetId = result.id;
         }
         else {
             this.isCreatePage = true
-            this.typeIndPark = this.industrialParksDetailService.typeIndPark
+            this.typeIndPark = this.industrialParksDetailService.typeIndPark;
+            this.industrialParkCode = result.industrialParksCode;
         }
     }
     //#endregion
@@ -411,9 +412,9 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             await this.industrialParksDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listDistrictCodes = result.data
+                    this.listDistrictCodes = result.data;
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -432,7 +433,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.listWardCodes = result.data;
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -450,7 +451,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listWardCodes = result.data;
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -482,7 +483,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
                         this.isCreatePage = false
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -500,7 +501,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
                     this.careers = result.data
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

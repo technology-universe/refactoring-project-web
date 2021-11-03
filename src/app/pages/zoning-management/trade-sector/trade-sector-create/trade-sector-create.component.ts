@@ -271,7 +271,7 @@ export class TradeSectorCreateComponent implements OnInit {
       devInfrastructure: new FormControl(''),
       capitalAndLand: new FormControl(''),
       otherContent: new FormControl(''),
-      numOfPlanning: new FormControl('', [Validator.IntegerValidator])
+      numOfPlanning: new FormControl('0', [Validator.IntegerValidator])
     });
   }
 

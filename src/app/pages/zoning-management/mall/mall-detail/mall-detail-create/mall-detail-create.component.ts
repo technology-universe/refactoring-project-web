@@ -10,6 +10,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { MallDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/mall.model';
 import { MallDetailService } from '@app/pages/zoning-management/shared/services/mall-detail.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'mall-detail-create',
@@ -58,7 +59,8 @@ export class MallDetailCreateComponent implements OnInit {
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public mallDetailService: MallDetailService) {
+        public mallDetailService: MallDetailService,
+        private authService: AuthService) {
     }
 
     ngOnInit(): void {
@@ -115,7 +117,7 @@ export class MallDetailCreateComponent implements OnInit {
                         mallDetailType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -177,9 +179,9 @@ export class MallDetailCreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -194,10 +196,9 @@ export class MallDetailCreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
-
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -209,7 +210,7 @@ export class MallDetailCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     //#endregion
@@ -315,19 +316,21 @@ export class MallDetailCreateComponent implements OnInit {
             mallDetailType: ''
         })
         this.listWardCodes = [];
-        this.listDistrictCodes = []
-        this.listDetail = null
+        this.listDistrictCodes = [];
+        this.listDetail = null;
         this.mallDetailService.districtWardCoord = null;
-        this.onClose.emit();
+        this.onClose.emit({
+            mallCode: this.mallCode
+        });
     }
 
     async unHide() {
         this.isHidden = false;
-        await this.getMallDetailType()
-        await this.getDistrict()
+        await this.getMallDetailType();
+        await this.getDistrict();
         await this.getWard(this.mallDetailService.districtCode);
 
-        let result = this.mallDetailService.detailFormGroup.value
+        let result = this.mallDetailService.detailFormGroup.value;
         this.actionFormGroup.setValue({
             id: result.id,
             code: result.code,
@@ -349,15 +352,15 @@ export class MallDetailCreateComponent implements OnInit {
         });
 
         if (this.mallDetailService.detailId != "") {
-
             this.isCreatePage = false;
-            this.typeMall = this.mallDetailService.typeMall
-            this.mallCode = result.mallPlanningCode
-            this.mallId = result.id
+            this.typeMall = this.mallDetailService.typeMall;
+            this.mallCode = result.mallPlanningCode;
+            this.mallId = result.id;
         }
         else {
             this.isCreatePage = true
-            this.typeMall = this.mallDetailService.typeMall
+            this.typeMall = this.mallDetailService.typeMall;
+            this.mallCode = result.mallPlanningCode;
         }
     }
     //#endregion
@@ -370,7 +373,7 @@ export class MallDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -389,7 +392,7 @@ export class MallDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.listWardCodes = result.data
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -410,7 +413,7 @@ export class MallDetailCreateComponent implements OnInit {
                     this.listMallType = this.listTypes.filter(t => t.objClass == 'MallType')
                     this.listMallKind = this.listTypes.filter(t => t.objClass == 'KindMall')
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -450,7 +453,7 @@ export class MallDetailCreateComponent implements OnInit {
                         this.isCreatePage = false
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);

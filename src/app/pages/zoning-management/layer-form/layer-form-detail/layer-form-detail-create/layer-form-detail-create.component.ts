@@ -346,8 +346,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
 
   async unHide() {
     this.isHidden = false;
-    await this.getMarketDetailType()
-    await this.getDistrict()
+    await this.getMarketDetailType();
+    await this.getDistrict();
     await this.getWard(this.marketDetailService.districtCode);
 
     let result = this.marketDetailService.detailFormGroup.value
@@ -376,13 +376,14 @@ export class LayerFormDetailCreateComponent implements OnInit {
     if (this.marketDetailService.detailId != "") {
 
       this.isCreatePage = false;
-      this.typeMarket = this.marketDetailService.typeMarket
-      this.marketCode = result.marketPlanningCode
-      this.marketId = result.id
+      this.typeMarket = this.marketDetailService.typeMarket;
+      this.marketCode = result.marketPlanningCode;
+      this.marketId = result.id;
     }
     else {
       this.isCreatePage = true
-      this.typeMarket = this.marketDetailService.typeMarket
+      this.typeMarket = this.marketDetailService.typeMarket;
+      this.marketCode = result.marketPlanningCode;
     }
   }
   //#endregion

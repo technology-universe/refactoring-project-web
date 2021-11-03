@@ -2507,5 +2507,6 @@
 	
 	
 	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
-    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ."
+    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ.",
+    "zoning-management-chose-location": "Chọn địa điểm"
 }
