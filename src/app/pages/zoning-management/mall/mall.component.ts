@@ -7,8 +7,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
-import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { MallCreateComponent } from './mall-create/mall-create.component';
 import { MallDetailComponent } from './mall-detail/mall-detail.component';
 import { StageModel } from '../shared/models/stage.model';

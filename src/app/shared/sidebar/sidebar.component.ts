@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -15,6 +15,9 @@ import { UserDataModel } from '../models/auth.model';
 import { IMqttMessage } from "ngx-mqtt";
 import { NotificationService } from "@core/services/notification/notification.service";
 import { Subscription } from 'rxjs';
+import { Basic } from '@app/core/lib/basic';
+import { NotificationMessageModel } from '@shared/models/global.model';
+import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 
 @Component({
   selector: 'app-sidebar',
@@ -37,21 +40,29 @@ export class SidebarComponent implements OnInit {
   currentUser: UserDataModel = new UserDataModel;
 
   subscription: Subscription;
+  subsFromConnectionSuccess: Subscription;
+  subsFromAvatarChange: Subscription;
+  subsFromCollapseMenu: Subscription;
+
+  type: string = "warning";
+  content: string = "";
+  title: string = "";
+  @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
     private authService: AuthService, public toast: ToastrService,
-    private readonly eventMqtt: NotificationService) {
+    private readonly notificationService: NotificationService) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname;
       }
     })
 
-    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
+    this.subsFromAvatarChange = this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
       this.checkImg();
     });
 
-    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
+    this.subsFromCollapseMenu = this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
       this.isCollapsedSidebar = this.checkIsCollapsed();
     });
 
@@ -66,6 +77,7 @@ export class SidebarComponent implements OnInit {
     this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
+    this.subscribeToTopic();
     //this.checkToken();
   }
 
@@ -88,6 +100,9 @@ export class SidebarComponent implements OnInit {
     
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    this.subsFromConnectionSuccess.unsubscribe();
+    this.subsFromAvatarChange.unsubscribe();
+    this.subsFromCollapseMenu.unsubscribe();
   }
 
   checkAdmin(user: UserDataModel) :boolean{
@@ -387,8 +402,17 @@ export class SidebarComponent implements OnInit {
 
   //mqtt
   subscribeToTopic() {
-    this.subscription = this.eventMqtt.topic().subscribe((data: IMqttMessage) => {
-      let item = JSON.parse(data.payload.toString());
+    this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
+      this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
+        let item;
+        if (Basic.checkValidJSONString(data.payload.toString()))  {
+          item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
+          //show notification
+          this.title = item.Title;
+          this.content = item.Message;
+          this._notiModal.open();
+        }
+      });
     });
   }
 }

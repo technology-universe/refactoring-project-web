@@ -331,7 +331,7 @@ export class PetrolCreateComponent implements OnInit {
 
     closePetrolDetail() {
         this.isShowDet = false;
-        this.loadData()
+        this.loadData();
     }
 
     changeActive() {

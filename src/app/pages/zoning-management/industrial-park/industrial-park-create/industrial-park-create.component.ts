@@ -368,7 +368,7 @@ export class IndustrialParkCreateComponent implements OnInit {
 
     closeIndustrialParkDetail() {
         this.isShowIndParkDet = false;
-        // this.searchData(this.sortBy, this.sortOrder, this.stageCodeValue);
+        this.loadData();
     }
     //#endregion
 

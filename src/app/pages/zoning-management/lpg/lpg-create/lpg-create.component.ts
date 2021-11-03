@@ -485,6 +485,7 @@ export class LpgCreateComponent implements OnInit {
 
     closeLPGDetail() {
         this.isShowLpgDet = false;
+		this.loadData();
     }
     //#endregion
 

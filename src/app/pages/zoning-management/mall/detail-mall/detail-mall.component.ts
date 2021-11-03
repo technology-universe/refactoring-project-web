@@ -76,7 +76,7 @@ export class DetailMallComponent implements OnInit {
   }
 
   closeCreateComponent() {
-    this.getDetail()
+    this.getDetail();
   }
 
 

@@ -267,6 +267,7 @@ export class ElectricityEnergyCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowMarketDetail = false;
+	this.loadData
   }
   //#endregion
 

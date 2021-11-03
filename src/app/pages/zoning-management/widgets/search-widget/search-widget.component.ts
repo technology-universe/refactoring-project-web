@@ -243,8 +243,12 @@ export class SearchWidgetComponent implements OnInit {
         if (result.code == 0) {
           if (result.data.content.length) {
             for (let item of result.data.content) {
-              let obj = this.resultDataProcessing(item);
-              this.showingResults.push(obj);
+              if (!item.shape) {
+                continue;
+              } else {
+                let obj = this.resultDataProcessing(item);
+                this.showingResults.push(obj);
+              }
             }
           }
         } else {
@@ -264,6 +268,7 @@ export class SearchWidgetComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allResults = result.data;
+          this.allResults = this.allResults.filter(item => item.shape);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
