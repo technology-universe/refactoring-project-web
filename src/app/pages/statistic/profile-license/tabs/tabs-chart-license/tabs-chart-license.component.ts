@@ -1,0 +1,336 @@
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { backGroundColor } from '@app/pages/statistic/tabs/tabs-chart/tabs-chart.component';
+import * as Chart from 'chart.js';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ToastrService } from 'ngx-toastr';
+import { ReportService } from '../../../shared/services/report.service';
+import 'chartjs-plugin-labels';
+import { Workbook } from 'exceljs';
+import { jsPDF } from 'jspdf';
+import { jsPdfTable } from '@app/pages/statistic/shared/sharemodles/font';
+import * as moment from 'moment';
+import * as fs from 'file-saver';
+
+@Component({
+  selector: 'app-tabs-chart-license',
+  templateUrl: './tabs-chart-license.component.html',
+  styleUrls: ['./tabs-chart-license.component.scss']
+})
+export class TabsChartLicenseComponent implements OnInit {
+  myCharts: any = undefined;
+  show: boolean = false;
+  isLoading: boolean = false;
+
+  itemPresent;
+  itemClicked;
+
+  title: string = '';
+  titleStatictis = [];
+  dataTableAll = [];
+  dataCharts = [];
+  label = [];
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+
+  doc: any;
+  chartWorkbook: Workbook;
+  @ViewChild('mychart') mychart: ElementRef;
+  @ViewChild('exportChart') exportChart: ElementRef;
+
+  @Input()
+  get dataChart(): any { return this._dataChart; }
+  set dataChart(dataChart: any) {
+    if (dataChart != null) {
+      this.title = dataChart.title
+      this.dataTableAll = dataChart.table;
+      this.titleStatictis = dataChart.statisticTitle;
+      this.show = true;
+      if (this.titleStatictis.length > 0) {
+        this.label = dataChart.objectKey;
+        this.label.shift();
+        for (let i = 0; i < this.dataTableAll.length; i++) {
+          this.dataTableAll[i].shift();
+        }
+        // console.log(this.label)
+      }
+      else {
+        this.label = dataChart.objectKey;
+        // console.log(this.label)
+      }
+      this.selectItem(0)
+    }
+    if (dataChart == null) {
+      this.title = '';
+      this.titleStatictis = [];
+      this.dataTableAll = [];
+      this.dataCharts = [];
+      this.label = [];
+      this.show = false;
+
+    }
+  }
+  private _dataChart = null;
+
+  constructor(
+    public statistictService: ReportService,
+    public toast: ToastrService,
+  ) { }
+
+  ngOnInit(): void {
+  }
+
+  selectItem(idx) {
+    this.itemClicked = -1;
+    this.itemPresent = idx;
+    this.dataCharts = this.dataTableAll[idx];
+    this.loadChart();
+    if (this.itemClicked === idx) { this.itemClicked = -1; }
+    else { this.itemClicked = idx; }
+  }
+  loopGetImg(idx) {
+    this.itemClicked = -1;
+    this.dataCharts = this.dataTableAll[idx];
+    this.loadChart();
+    if (this.itemClicked === idx) { this.itemClicked = -1; }
+    else { this.itemClicked = idx; }
+  }
+  loadChart() {
+    if (this.myCharts != undefined) {
+      this.myCharts.destroy();
+    }
+    this.myCharts = new Chart('myChart', {
+      type: 'pie',
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        legend: {
+          display: true,
+          position: 'right',
+          fullWidth: false
+        },
+
+        animation: {
+          duration: 100
+        },
+        plugins: {
+          labels: {
+            render: 'percentage',
+            fontColor: '#fff',
+            precision: 2
+          }
+        },
+      },
+      data: {
+        labels: this.label,
+        datasets: [{
+          label: 'percentage',
+          data: this.dataCharts,
+          backgroundColor: backGroundColor,
+        }]
+
+      },
+    });
+  }
+  SavePDF() {
+    this.isLoading = true;
+
+    jsPdfTable.openSanFont();
+    this.doc = new jsPDF();
+    var splitTitle = this.doc.splitTextToSize(this.title, 120, { align: 'center' });
+    this.doc.setFont('Open-Sans-Regular', 'normal');
+    this.doc.setFontSize(12);
+    var text = this.doc.text(splitTitle, 100, 20, { align: 'center' });
+
+    let y = 40;
+
+    if (this.titleStatictis.length > 1) {
+      for (let i = 0; i < this.titleStatictis.length; i++) {
+        var app = this;
+        (function (i) {
+          setTimeout(function () {
+            app.loopGetImg(i);
+            let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i].name, 120, { align: 'center' });
+            app.doc.setFont('Open-Sans-Regular', 'normal');
+            let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
+
+            // var canvas = app.exportChart.nativeElement;
+            // var dataURL = canvas.toDataURL();
+            // var img = app.doc.addImage(dataURL, 'png', 20, 50, 170, 80);
+
+            setTimeout(() => {
+              // var dataURL = this.myCharts.toBase64Image();
+              var canvas = app.exportChart.nativeElement;
+              var dataURL = canvas.toDataURL();
+              var img = app.doc.addImage(dataURL, 'png', 20, y, 170, 90);
+            }, 150);
+            setTimeout(() => {
+              if (i % 2 != 0 && i != 0 && i < app.titleStatictis.length - 1) {
+                app.doc.addPage();
+                y = 40;
+              }
+              else y += 100;
+            }, 160);
+
+            // y += 90;
+          }, 300 * i);
+        })(i);
+
+      }
+      // setTimeout(() => {
+
+      // }, 310 * this.titleStatictis.length)
+
+
+
+    }
+    else {
+      var canvas = this.exportChart.nativeElement;
+      var dataURL = canvas.toDataURL();
+      this.doc.addImage(dataURL, 'png', 20, 30, 170, 80);
+
+    }
+
+    let timeout = 310 * this.titleStatictis.length;
+    setTimeout(() => {
+      if (this.titleStatictis.length > 1) {
+        this.selectItem(this.itemPresent);
+      }
+      this.doc.save(`${this.title}.pdf`);
+      this.isLoading = false;
+
+    }, timeout);
+
+  }
+
+  initExcelForChart() {
+    this.chartWorkbook = null;
+    //Excel Title, Header, Data
+    var header = this.title;
+
+    var day = moment().format('DD');
+    var month = moment().format('MM');
+    var year = moment().format('YYYY');
+
+    //Create workbook and worksheet
+    // let workbook = new Workbook();
+    this.chartWorkbook = new Workbook();
+    let worksheet = this.chartWorkbook.addWorksheet('sheet 1');
+
+    //Add Row and formatting
+    // let titleRow = worksheet.addRow([title]);
+    // titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
+
+    worksheet.mergeCells('A1:C1');
+    worksheet.mergeCells('A2:C2');
+    worksheet.mergeCells('F1:M1');
+    worksheet.mergeCells('F2:M2');
+    worksheet.mergeCells('F3:M3');
+    worksheet.mergeCells('B6:K8');
+
+    worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
+    worksheet.getCell('A1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('A1').alignment = { horizontal: 'center' };
+
+    worksheet.getCell('A2').value = 'SỞ CÔNG THƯƠNG';
+    worksheet.getCell('A2').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('A2').alignment = { horizontal: 'center' };
+
+    worksheet.getCell('F1').value = 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM';
+    worksheet.getCell('F1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F1').alignment = { horizontal: 'center' };
+
+    worksheet.getCell('F2').value = 'Độc lập - Tự do - Hạnh phúc';
+    worksheet.getCell('F2').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F2').alignment = { horizontal: 'center' };
+
+    worksheet.getCell('F3').value = '----------------';
+    worksheet.getCell('F3').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F3').alignment = { horizontal: 'center' };
+
+    worksheet.addRow([]);
+    worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng ' + month + ' năm ' + year;
+    worksheet.getCell('K4').font = { name: 'Times New Roman', family: 4, size: 11, italic: true }
+    worksheet.addRow([]);
+
+    worksheet.getCell('B6').value = header.toUpperCase();
+    worksheet.getCell('B6').font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
+    worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical: 'middle' };
+
+
+
+    // worksheet.mergeCells('B8:I20');
+    var currentCellRows = 12
+    var currentCellCols = 24
+    // var cellEnd;
+    //Add Header Row
+    if (this.titleStatictis.length > 1) {
+      for (let i = 0; i < this.titleStatictis.length; i++) {
+        var app = this;
+        (function (i) {
+          setTimeout(function () {
+            app.loopGetImg(i);
+            worksheet.addRow([]);
+
+            worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i].name;
+            worksheet.getCell(`F${currentCellRows - 2}`).font = { name: 'Times New Roman', family: 4, size: 12, bold: true };
+
+
+            let currentCell = `C${currentCellRows}:J${currentCellCols}`;
+            worksheet.mergeCells(currentCell);
+            setTimeout(() => {
+              var dataURL = app.myCharts.toBase64Image();
+              let logo = app.chartWorkbook.addImage({
+                base64: dataURL,
+                extension: 'png',
+              });
+              worksheet.addImage(logo, currentCell);
+            }, 200);
+
+
+            currentCellRows += 17;
+            currentCellCols += 17;
+          }, 250 * i);
+
+        })(i);
+
+      }
+
+    }
+    else {
+      let currentCell = `C${currentCellRows - 2}:J${currentCellCols - 2}`;
+      worksheet.mergeCells(currentCell);
+      var dataURL = this.myCharts.toBase64Image();
+      let logo = this.chartWorkbook.addImage({
+        base64: dataURL,
+        extension: 'png',
+      });
+      worksheet.addImage(logo, currentCell);
+      // cellEnd = currentCell;  
+    }
+    // console.log(cellEnd)
+    // worksheet.getCell(`B${currentCellRows + 2}`).value = "Phụ trách bộ phận";
+    // worksheet.getCell(`B${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
+    // worksheet.getCell(`B${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
+
+    // worksheet.getCell(`I${currentCellRows + 2}`).value = "Người báo cáo";
+    // worksheet.getCell(`I${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
+    // worksheet.getCell(`I${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
+  }
+
+  saveExcel() {
+    this.isLoading = true;
+    this.initExcelForChart();
+    //Generate Excel File with given name
+    let timeout = 250 * this.titleStatictis.length;
+    setTimeout(() => {
+      if (this.titleStatictis.length > 1) {
+        this.selectItem(this.itemPresent);
+      }
+      this.chartWorkbook.xlsx.writeBuffer().then((data) => {
+        let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        fs.saveAs(blob, this.title + '.xlsx');
+        this.isLoading = false;
+      })
+    }, timeout);
+  }
+
+}

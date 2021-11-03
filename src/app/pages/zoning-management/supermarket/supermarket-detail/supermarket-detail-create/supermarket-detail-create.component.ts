@@ -5,27 +5,21 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
-import { IndustrialClustersDetailService } from '../../../shared/services/industrial-clusters-detail.service';
-import { IndustrialClustersModel } from '../../../shared/models/industrial-clusters.model';
 import { DistrictModel, WardModel } from '@app/pages/category/shared/models/administrative-unit.model';
-import { IndustrialClusterDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/industrial-clusters-detail.model';
-import { EconomicSectorModel } from '@app/pages/category/shared/models/economic-sector.model';
-import { TreeNode } from 'primeng/api';
-import { EconomicSectorService } from '@app/pages/category/shared/services/economic-sector.service';
-import { formatDate } from '@angular/common';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { SupermarketDetailModel } from '@app/pages/zoning-management/shared/models/supermarket.model';
+import { SupermarketDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/supermarket.model';
 import { SupermarketDetailService } from '@app/pages/zoning-management/shared/services/supermarket-detail.service';
+import { Basic } from '@core/lib/basic'
 
 @Component({
-  selector: 'supermarket-detail-create',
-  templateUrl: './supermarket-detail-create.component.html',
-  styleUrls: ['./supermarket-detail-create.component.scss']
+    selector: 'supermarket-detail-create',
+    templateUrl: './supermarket-detail-create.component.html',
+    styleUrls: ['./supermarket-detail-create.component.scss']
 })
 export class SupermarketDetailCreateComponent implements OnInit {
- /********************************
-    **Component chỉnh sửa phân bổ quy hoạch chợ**
-    ********************************/
+    /********************************
+       **Component chỉnh sửa phân bổ quy hoạch chợ**
+       ********************************/
     scrollbarConfig: PerfectScrollbarConfigInterface = {};
     @ViewChild(ConfirmModalComponent) deleteModal;
 
@@ -33,7 +27,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
     @Output() onClose = new EventEmitter<object>();
     @Input() supermarketCode: string;
     @Input() typeSupermarket: string;
-  
+
     @Output() choseLocationIndCltDetCre = new EventEmitter<object>();
 
     //#region variable constant
@@ -95,7 +89,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDetail = result.data;
 
-                    if (this.listDetail['district'] != null){
+                    if (this.listDetail['district'] != null) {
                         this.getWard(this.listDetail['district']['code'])
                     }
                     this.actionFormGroup.setValue({
@@ -130,7 +124,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as SupermarketDetailModel;
-    
+        if (data) this.trimAndRemoveDoubleSpace(data);
         let districtValue = {
             'code': data.districtCode
         }
@@ -148,7 +142,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
             shape = {
                 coordinates: [this.supermarketDetailService.districtWardCoord[0], this.supermarketDetailService.districtWardCoord[1]],
                 type: "Point"
-              }
+            }
         } else shape = null;
 
         let kindValue = {
@@ -395,7 +389,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
             }
         }
     }
-    
+
     // LẤY LOAI PHÂN BỔ
     async getSuperMarketDetailType() {
         try {
@@ -424,7 +418,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
         this.isHidden = true;
     }
 
-    getObjTypeByObjClass(type: string, typeDetail: string){
+    getObjTypeByObjClass(type: string, typeDetail: string) {
         try {
             this.supermarketDetailService.getSuperMarketDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
@@ -455,4 +449,16 @@ export class SupermarketDetailCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array ||typeof value == "boolean") {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
 }

@@ -25,7 +25,7 @@ export class PopupExtendComponent implements OnInit {
   pageSize: number = 5;
   isHiddenPopup: boolean = true;
   isCreate: boolean = false;
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollY: true, suppressScrollX: true};
   apiUrl: string;
   keyCode: string;
 

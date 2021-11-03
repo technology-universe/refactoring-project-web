@@ -6,6 +6,7 @@ import { NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { ToastrModule } from 'ngx-toastr';
+import { MqttModule } from "ngx-mqtt";
 
 import { AppComponent } from './app.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
@@ -18,7 +19,6 @@ import { ReusedModule } from '@reused/reused.module';
 import { SharedModule } from '@shared/shared.module';
 
 import { AuthService } from '@core/services/auth/auth.service';
-
 
 @NgModule({
   declarations: [
@@ -40,6 +40,7 @@ import { AuthService } from '@core/services/auth/auth.service';
       positionClass :'toast-bottom-right',
       preventDuplicates: true
     }),
+    MqttModule.forRoot({ connectOnCreate: false }),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

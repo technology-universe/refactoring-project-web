@@ -91,6 +91,7 @@
     "footer_company-subname": "Thành viên của VNPT",
     "footer_company-address": "Địa chỉ: 42 Phạm Ngọc Thạch, Phường 06, Quận 03, Thành phố Hồ Chí Minh",
 
+    "error_connection_notification_service": "Không thể kết nối đến Dịch vụ thông báo. Vui lòng liên hệ Quản trị viên để khắc phục!",
     "error_system": "Lỗi hệ thống. Vui lòng liên hệ Quản trị viên!",
 
     "auth_logout": "Đăng xuất",
@@ -171,7 +172,7 @@
     "sidebar-menu-indicators_year": "Cấu hình năm báo cáo",
     "sidebar-menu-statistic": "Báo cáo thống kê",
     "sidebar-menu-statistic_data": "Dữ liệu",
-    "sidebar-menu-statistic_profile_license": "Báo cáo thống kê Hồ sơ - Giấy phép",
+    "sidebar-menu-statistic_profile_license": "Hồ sơ - Giấy phép",
     "sidebar-menu-statistic_sample": "Mẫu báo cáo",
     "sidebar-menu-business_report": "Báo cáo doanh nghiệp",
     "sidebar-menu-business_report_sample": "Mẫu báo cáo",
@@ -180,6 +181,8 @@
     "sidebar-menu-data_sharing": "Chia sẻ dữ liệu",
     "sidebar-menu-zoning-management": "Quản lý quy hoạch",
     "sidebar-menu-zoning-management-stage": "Danh mục giai đoạn",
+    "sidebar-menu-zoning-management-stage-update": "Cập nhật giai đoạn",
+    "sidebar-menu-zoning-management-stage-create": "Tạo mới giai đoạn",
     
     "user-title": "Quản trị người dùng",
     "user-firstname": "Họ",
@@ -329,6 +332,7 @@
     "data_sharing-seq_numnber": "Thứ tự hiển thị",
     "data_sharing-required": "Ràng buộc dữ liệu",
     "data_sharing-select_required": "--- Chọn ràng buộc dữ liệu ---",
+    "data_sharing-no_map_data": "Không có thông tin trên bản đồ",
 
     "busi-proc-config-step_title": "Các bước quy trình",
     "busi-proc-config-step_step": "Bước",
@@ -601,6 +605,14 @@
     "statistic-range_by_time-quarter_name": "Quý",
     "statistic-range_by_zone": "Theo khu vực",
     "statistic-range_by_zone-district": "--- Chọn Quận/Huyện/Thành Phố ---",
+    "statistic-range_by_department": "--- Chọn phòng ban ---",
+    "statistic-profile-license" : "Hồ sơ giấy phép",
+    "statistic-profile" : "Hồ sơ",
+    "statistic-license" : "Giấy phép",
+    "statistic-profile-type" : "Loại giấy phép",
+    "statistic-profile-stituation" : "Tình trạng",
+
+    "statistic-range_profile-license" : "--- Loại hồ sơ ---",
     "statistic-range_by_zone-ward": "--- Chọn Phường/Xã ---",
     "statistic-range_by_zone-ward-all": "--- Tất cả Phường/Xã ---",
     "statistic-btn-title": "Thống kê",
@@ -703,7 +715,12 @@
     "statistic-data-numberOfDepot" :"Số lượng kho",
     "statistic-data-eqpValidityPeriod" :"Thời hạn hiệu lực của trang thiết bị",
     "statistic-data-situDrillsRespChemIncidents" :"Tình hình diễn tập định kỳ ứng phó sự cố hoá chất",
-    "statistic-data-incidentStatus" :"Tình hình sự cố",
+    "statistic-data-latestConsumpAnnual" :"Sản lượng tiêu thụ (lít) gần nhất",
+    "statistic-data-hasEqpt" :"Trang thiết bị ứng phó sự cố",
+    "statistic-data-situation" :"Tình hình diễn tập định kỳ ứng phó sự cố",
+    "statistic-data-incident" :"Tình hình sự cố",
+    "statistic-data-latestIncident" :"Sự cố mới nhất",
+
     "statistic-data-chemSafTrnSitu" :"Tình hình huấn luyện an toàn hoá chất",
     "statistic-data-numberOfPerTrained" :"Số lượng nhân sự được tập huấn",
     "statistic-data-totalConsump" :"Sản lượng tiêu thụ",
@@ -909,6 +926,10 @@
     "statistic-data-nameEn":"Tên tiếng anh",
     "statistic-data-time":"Thời gian",
     "statistic-data-local": "Tên khu vực",
+
+    "statistic-license-department": "Phòng ban",
+
+    
     
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
@@ -934,6 +955,8 @@
     "search-widget-attributes": "Thuộc tính",
     "search-widget-spatial": "Không gian",
     "search-widget-selectbox_title": "--- Chọn lớp dữ liệu ---",
+    "search-widget-selectbox_title-department": "--- Chọn phòng ban ---",
+
     "search-widget-spatial_rectangle": "Tìm kiếm thuộc đa giác",
     "search-widget-spatial_circle": "Tìm kiếm thuộc đường tròn",
     "search-widget-spatial_radius": "Tìm kiếm trong bán kính",
@@ -1564,10 +1587,10 @@
     "zoning-management-stage-stage": "Giai đoạn",
     "zoning-management-stage-from-date": "Ngày bắt đầu",
     "zoning-management-stage-to-date": "Ngày kết thúc",
-    "zoning-management-stage-code-required": "Vui lòng nhập giai đoạn",
+    "zoning-management-stage-code-required": "Vui lòng nhập mã giai đoạn",
     "zoning-management-stage-stage-required": "Vui lòng nhập giai đoạn",
     "zoning-management-stage-from-date-required": "Ngày bắt đầu không hợp lệ",
-    "zoning-management-stage-to-date-required": "Vui lòng nhập ngày kết thúc",
+    "zoning-management-stage-to-date-required": "Ngày kết thúc không hợp lệ",
     "zoning-management-stage-create": "Tạo mới giai đoạn",
     "zoning-management-stage-update": "Cập nhật giai đoạn",
     "zoning-management-stage-confirmdelete_title": "Chắc chắn xóa giai đoạn?",
@@ -2393,7 +2416,7 @@
 	"zoning-management-food-det-district": "Huyện/thị xã/thành phố",
 	"zoning-management-food-det-ward": "Phường/xã/thị trấn",
 	"zoning-management-food-det-address": "Địa chỉ",
-	"zoning-management-food-det-power": "Công suất",
+	"zoning-management-food-det-capacity": "Sức chứa",
 	"zoning-management-food-det-career": "Ngành nghề",
 	
 	"zoning-management-food-create": "Tạo mới thông tin quy hoạch công nghiệp tiêu dùng, thực phẩm và công nghiệp chế biến",
@@ -2407,7 +2430,7 @@
 	"zoning-management-food-det-code-required": "Vui lòng nhập mã dự án quy hoạch",
 	"zoning-management-food-det-type-of-station-select": "---Chọn loại trạm điện---",
 	"zoning-management-food-det-type-of-energy-select": "---Chọn loại năng lượng---",
-	"zoning-management-food-det-power-invalid": "Công suất không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+	"zoning-management-food-det-capacity-invalid": "Công suất không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	"zoning-management-food-det-name-required": "Vui lòng nhập tên công nghiệp tiêu dùng, thực phẩm và công nghiệp chế biến",
 	"zoning-management-food-det-delete-success": "Xóa phân bố quy hoạch công nghiệp tiêu dùng, thực phẩm và công nghiệp chế biến thành công",
 	"zoning-management-food-det": "Thông tin chi tiết phân bố điện và năng lượng",

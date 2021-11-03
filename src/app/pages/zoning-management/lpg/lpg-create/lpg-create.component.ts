@@ -9,24 +9,25 @@ import { LpgModel } from '../../shared/models/lpg.model';
 import { LpgDetailComponent } from '../lpg-detail/lpg-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
-import { TreeNode } from 'primeng/api';
+// import { TreeNode } from 'primeng/api';
 import { LpgService } from '../../shared/services/lpg.service';
 import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetPlanningComponent } from '../../widgets/target-planning/target-planning.component';
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
-  selector: 'lpg-create',
-  templateUrl: './lpg-create.component.html',
-  styleUrls: ['./lpg-create.component.scss']
+    selector: 'lpg-create',
+    templateUrl: './lpg-create.component.html',
+    styleUrls: ['./lpg-create.component.scss']
 })
 export class LpgCreateComponent implements OnInit {
 
- /********************************
-    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-    ********************************/
+    /********************************
+       **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+       ********************************/
     @ViewChild(LpgDetailComponent) _lpgDetail;
     @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
     @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
@@ -57,7 +58,7 @@ export class LpgCreateComponent implements OnInit {
     constructor(public service: LpgService
         , public targetPlanningService: TargetPlanningService
         , public diaryPlanningService: DiaryPlanningService
-        
+
         , public toast: ToastrService
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
@@ -176,8 +177,8 @@ export class LpgCreateComponent implements OnInit {
     get fcNumOfPlanning() {
         return this.actionFormGroup.get('fcNumOfPlanning')
     }
-    
-    get gsNumOfNew() { 
+
+    get gsNumOfNew() {
         return this.actionFormGroup.get('gsNumOfNew')
     }
 
@@ -208,14 +209,14 @@ export class LpgCreateComponent implements OnInit {
     get gsNumOfPlanning() {
         return this.actionFormGroup.get('gsNumOfPlanning')
     }
-    
+
     get safeDistance() {
         return this.actionFormGroup.get('safeDistance')
     }
 
     get isActive() {
         return this.actionFormGroup.get('isActive')
-    }    
+    }
 
     get actionFormGroupControl() {
         return this.actionFormGroup.controls;
@@ -267,7 +268,7 @@ export class LpgCreateComponent implements OnInit {
                         gsNumOfDestroy: this.lpgDetail.gsNumOfDestroy,
                         gsNumOfPlanning: this.lpgDetail.gsNumOfPlanning,
                         safeDistance: this.lpgDetail.safeDistance,
-                        isActive: this.lpgDetail.isActive == '1'? true : false,
+                        isActive: this.lpgDetail.isActive == '1' ? true : false,
                     });
 
                     this.loadTarget();
@@ -332,7 +333,7 @@ export class LpgCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as LpgModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             id: data.id ? data.id : null,
             code: data.code ? data.code : null,
@@ -454,7 +455,7 @@ export class LpgCreateComponent implements OnInit {
     //#region industrial cluster detail
     openLPGDetail(type: string) {
         if (!this.isShowLpgDet) {
-            if (type == 'LPG_KHOMOI'){
+            if (type == 'LPG_KHOMOI') {
                 this._lpgDetail.numOfLpgDetail = this.actionFormGroup.controls.whNumOfNew.value
             }
             else if (type == 'LPG_TRAMCHIETNAPMOI') {
@@ -484,6 +485,7 @@ export class LpgCreateComponent implements OnInit {
 
     closeLPGDetail() {
         this.isShowLpgDet = false;
+		this.loadData();
     }
     //#endregion
 
@@ -503,7 +505,7 @@ export class LpgCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -517,19 +519,19 @@ export class LpgCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -569,7 +571,7 @@ export class LpgCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
@@ -578,4 +580,17 @@ export class LpgCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array ||typeof value == "boolean") {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
+
 }

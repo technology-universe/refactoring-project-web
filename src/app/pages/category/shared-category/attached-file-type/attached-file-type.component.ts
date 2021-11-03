@@ -95,7 +95,7 @@ export class AttachedFileTypeComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        this.searchKey = encodeURIComponent(this.searchKey)
+        
         this.loadTreeTable();
     }
 

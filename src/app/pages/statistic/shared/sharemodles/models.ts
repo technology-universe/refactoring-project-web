@@ -62,6 +62,50 @@ export interface statistic {
         end: string
     }
 }
+export interface dataPBDoc {
+    title: string,
+    titleTemplate: string,
+    structure: {
+      times: [
+        {
+          code: string,
+          name: string
+        }
+      ],
+      departments: [
+        {
+          code: string,
+          name: string
+        }
+      ],
+      criteria: {
+        code: string,
+        name: string,
+        values: [
+          {
+            code: string,
+            name: string
+          }
+        ]
+      }
+    },
+    statistic: [
+      {
+        code: string,
+        value: 0
+      }
+    ]
+  }
+export interface statisticPB{
+	timeType: string,
+	year: number,
+	quarter: number,
+	month: number,
+	fromDate: string,
+	toDate: string,
+	departmentCode: string,
+	criteriaCode: string
+}
 export const listStatisticExample: statistic[] = [
     {
         layer: "Cụm công nghiệp",

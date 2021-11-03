@@ -1,0 +1,62 @@
+.locationSearch{
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+}
+.w-10 { width: 30% !important; }
+.table-responsive{
+    height: 100%;
+}
+.tableStyle{
+    margin-right: 0px;
+}
+div.location {
+    position: fixed;
+    top: 5.7rem;
+    right: 1.5rem;
+    // width: 500px;
+}
+@media screen and (max-width: 980px) {
+    div.location {
+        position: fixed;
+        top: 5.1rem;
+        right: 1.5rem;
+    }
+}
+.fontDrop {
+    font-size: 0.8rem;
+}
+.dropdown .dropdown-menu .dropdown-item {
+    font-size: 0.8rem !important;
+    padding: 0.25rem;
+}
+.colorDown {
+    color: white;
+}
+.colorExcel {
+    color: rgb(56, 161, 56);
+}
+.dropdown-menu {
+    min-width: 8rem !important;
+}
+.dropdown .dropdown-menu {
+    margin-top: 0 !important;
+}
+table.table thead th{
+    vertical-align: middle !important;
+
+}
+.table-bordered thead th, .table-bordered thead td{
+    font-size: 0.875rem !important;
+
+}
+div.tab-content{
+    height: 400px;
+}
+.card{
+   height: calc(100vh - 18.2rem);
+}
+perfect-scrollbar{
+    height: 90%;
+}

@@ -19,7 +19,9 @@ export class AuthService {
   systemApiUrl = environment.SYSTEM_API_URL;
   loginData: LoginModel;
   userId = CacheAll.getCookie(CacheConst.USER_ID);
+  deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
   userDetail: any;
+  token: string = CacheAll.getCookie(CacheConst.USER_TOKEN);
 
   constructor( private http: HttpClient, public routerService: Router, public toast: ToastrService, public translate: TranslateService ) { 
   }
@@ -130,8 +132,10 @@ export class AuthService {
       'Content-Type': 'application/json',
     });
     
-    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT).replace('{user_id}', this.userId);
-    return this.http.post(url, {headers: headers});
+    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT)
+                                  .replace('{user_id}', this.userId)
+                                  .replace('{device_id}', this.deviceId);
+    return this.http.get(url, {headers: headers});
   }
 
   resetPassword(data: ResetPassModel){
@@ -147,6 +151,16 @@ export class AuthService {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.AUTH_TOKEN_VALIDATE);
+    return this.http.get(url, {headers: headers});
+  }
+
+  checkToken(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
     });
 
     const url = this.systemApiUrl.concat(Constant.AUTH_TOKEN_VALIDATE);

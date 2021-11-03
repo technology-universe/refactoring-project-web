@@ -33,6 +33,10 @@ export class Validator{
       
     let text = control.value;
     if (!text) return null;
+    const isWhitespace = (control.value || '').trim().length === 0;
+    if (isWhitespace) return  {
+      'invalidText': { value: 'Invalid text' }
+    };
     let pattern = new RegExp(/^[0-9a-zA-Z_ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵýỷỹ\s;,.\/\-_'\()]+$/);
     let valid =  pattern.test(text);
     if (!valid) {

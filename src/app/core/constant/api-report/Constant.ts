@@ -1,7 +1,12 @@
 export const ConstantReport = {
   STATISTIC_GET_CREATEREPORT: "statistic",
+  STATISTIC_GET_CREATEREPORTPBCERT: "StatisticPBCert",
+  STATISTIC_GET_CREATEREPORTPBDOC: "StatisticPBDoc",
+
+
+  
   STATISTIC_GET_CREATEEXCEL: "statistic/exportExcel",
-  STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}',
+  STATISTIC_GET_CRITERION: 'ObjField/byCode?classCode={code}&classSubCode={subCode}',
   STATISTIC_GET_REPORT: "savereport",
   STATISTIC_DELETE_REPORT: "savereport/{id}",
 

@@ -3,17 +3,14 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 // import { ChartDataSets, ChartOptions, ChartType } from 'chart.js';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
+import { jsPdfTable } from '../../shared/sharemodles/font';
 import { Label } from 'ng2-charts';
 import { ReportService } from '../../shared/services/report.service';
-import { jsPdfTable } from '../../shared/sharemodles/font';
 import * as fs from 'file-saver';
 import * as Chart from 'chart.js';
-import { SectorModel } from '@app/pages/category/shared/models/sector.model';
 import { criteria } from '../../shared/sharemodles/models';
-import { Options } from 'selenium-webdriver';
-import { delay } from 'rxjs/operators';
-import { timer } from 'rxjs';
 import * as moment from 'moment';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 // import Chart from 'chart.js/auto';
 
 export const backGroundColor = [
@@ -86,7 +83,8 @@ export class TabsChartComponent implements OnInit {
 
   //chart export pdf
   chartWorkbook: Workbook;
-
+  scrollbarBody: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false  };
   constructor(
     private reported: ReportService,
     private datePipe: DatePipe
@@ -487,6 +485,8 @@ export class TabsChartComponent implements OnInit {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
     }
+    if (this.barChartLabels.length == 0 || data.length == 0) return;
+
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {
@@ -520,6 +520,7 @@ export class TabsChartComponent implements OnInit {
     if (this.myCharts != undefined) {
       this.myCharts.destroy();
     }
+    if (this.barChartLabels.length == 0 || this.barChartData.length == 0) return;
     this.myCharts = new Chart('myChart', {
       type: 'bar',
       options: {

@@ -11,6 +11,7 @@ import { ElecEnergyDetailService } from '../../../shared/services/elec-energy-de
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'electricity-energy-detail-create',
@@ -123,7 +124,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as ElecEnergyDetailModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     let districtValue = {
       'code': data.districtCode
     }
@@ -423,5 +424,17 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  trimAndRemoveDoubleSpace(data: any) {
+    for (const [key, value] of Object.entries(data)) {
+      if (value instanceof Array ||typeof value == "boolean") {
+        continue;
+      } else {
+        let va = Basic.trimAndRemoveDoubleSpace(value as string);
+        data[key] = va;
+      }
+    }
+  }
+
 
 }

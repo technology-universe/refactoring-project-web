@@ -16,17 +16,18 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
-  selector: 'petrol-create',
-  templateUrl: './petrol-create.component.html',
-  styleUrls: ['./petrol-create.component.scss']
+    selector: 'petrol-create',
+    templateUrl: './petrol-create.component.html',
+    styleUrls: ['./petrol-create.component.scss']
 })
 export class PetrolCreateComponent implements OnInit {
 
-  /********************************
-    **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
-    ********************************/
+    /********************************
+      **Component hiển thị danh sách, thêm, sửa thông tin quy hoạch cụm công nghiệp**
+      ********************************/
     @ViewChild(FileUploadComponent) uploadFileModal;
     @ViewChild(PetrolDetailComponent) _petrolDetail;
     @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
@@ -67,7 +68,7 @@ export class PetrolCreateComponent implements OnInit {
     constructor(public service: PetrolService
         , public targetPlanningService: TargetPlanningService
         , public diaryPlanningService: DiaryPlanningService
-        
+
         , public toast: ToastrService
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
@@ -87,7 +88,7 @@ export class PetrolCreateComponent implements OnInit {
             this.loadDiary();
         })
     }
-    
+
     //#region validate form group
     get id() {
         return this.actionFormGroup.get('id');
@@ -214,7 +215,7 @@ export class PetrolCreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as PetrolModel;
-
+        if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
             id: data.id ? data.id : '',
             code: data.code,
@@ -229,7 +230,7 @@ export class PetrolCreateComponent implements OnInit {
             numOfNewStore: data.numOfNewStore ? data.numOfNewStore : null,
             numOfNewStorage: data.numOfNewStorage ? data.numOfNewStorage : null,
             totalNewStorageCap: data.totalNewStorageCap ? data.totalNewStorageCap : null,
-            isActive: data.isActive ? '1': '0',
+            isActive: data.isActive ? '1' : '0',
         }
         if (data.id.toString() === '') {
             // Tạo mới
@@ -312,7 +313,7 @@ export class PetrolCreateComponent implements OnInit {
     //#region industrial cluster detail
     openIndustrialClusterDetail(type: string) {
         if (!this.isShowDet) {
-            if (type == 'PETROL_CUAHANGMOI'){
+            if (type == 'PETROL_CUAHANGMOI') {
                 this._petrolDetail.numOfPetrolDetail = this.actionFormGroup.controls.numOfNewStore.value
             }
             else if (type == 'PETROL_KHOMOI') {
@@ -330,9 +331,9 @@ export class PetrolCreateComponent implements OnInit {
 
     closePetrolDetail() {
         this.isShowDet = false;
-        this.loadData()
+        this.loadData();
     }
-    
+
     changeActive() {
         if (this.actionFormGroup.get('isActive').value === 1) {
             this.actionFormGroup.patchValue({
@@ -349,7 +350,7 @@ export class PetrolCreateComponent implements OnInit {
         try {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
-                if (result.code == 0){
+                if (result.code == 0) {
                     this.liststageCodes = result.data
                 }
                 else {
@@ -363,19 +364,19 @@ export class PetrolCreateComponent implements OnInit {
         }
     }
 
-    submitUploadFile($event){
+    submitUploadFile($event) {
         if ($event) {
-          this.actionFormGroup.controls.attachedFile.setValue($event);
+            this.actionFormGroup.controls.attachedFile.setValue($event);
         }
         this.uploadFileModal.close();
-      }
+    }
 
     openUploadFileModal() {
         this.uploadFileModal.open();
     }
 
     downloadFile() {
-        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null){
+        if (this.actionFormGroup.controls.attachedFile.value == '' || this.actionFormGroup.controls.attachedFile.value == null) {
             this.toast.error(this.translate.instant('file-download-invalid'))
         }
         else {
@@ -416,7 +417,7 @@ export class PetrolCreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     //this.diary = result.data.length;
-                    if(result.data.length > 0) {
+                    if (result.data.length > 0) {
                         this.diary = result.data[result.data.length - 1].updateAt;
                     }
                 }
@@ -425,4 +426,17 @@ export class PetrolCreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
     }
+
+    trimAndRemoveDoubleSpace(data: any) {
+        for (const [key, value] of Object.entries(data)) {
+            if (value instanceof Array ||typeof value == "boolean") {
+                continue;
+            } else {
+                let va = Basic.trimAndRemoveDoubleSpace(value as string);
+                data[key] = va;
+            }
+        }
+    }
+
+
 }

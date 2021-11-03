@@ -25,7 +25,7 @@ export class SearchboxComponent implements OnInit {
     searchDom.addEventListener("keydown", this.delay(function (e) {
       if (searchDom.value){
         this.onSearch.emit({
-          search_string: searchDom.value
+          search_string: encodeURIComponent(searchDom.value) 
         })
       } else {
         this.onSearch.emit({

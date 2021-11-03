@@ -11,6 +11,8 @@ import { FoodDetailService } from '../../../shared/services/food-detail.service'
 import { AuthService } from '@core/services/auth/auth.service';
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 // import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
+import { Basic } from '@core/lib/basic';
+import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
 
 @Component({
   selector: 'food-detail-create',
@@ -51,8 +53,8 @@ export class FoodDetailCreateComponent implements OnInit {
   // PrimeNG TreeTable trong combobox
   hideTree: boolean;
   loading: boolean;
-  listTypeOfStation: any;
-  listTypeOfEnergy: any;
+  careersList: CareerModel[] = [];
+  selectedCareer: CareerModel[] = [];
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
@@ -68,12 +70,11 @@ export class FoodDetailCreateComponent implements OnInit {
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
       address: new FormControl(''),
-      typeOfStation: new FormControl(''),
-      typeOfEnergy: new FormControl(''),
-      power: new FormControl(''),
+      capacity: new FormControl(''),
+      careers: new FormControl(''),
       createdAt: new FormControl(''),
       updatedAt: new FormControl(''),
-      electricityAndEnergyCode: new FormControl(),
+      foodCode: new FormControl(),
     });
 
   }
@@ -96,12 +97,11 @@ export class FoodDetailCreateComponent implements OnInit {
             districtCode: this.listDetail['district'] != null ? this.listDetail['district']['code'] : '',
             wardCode: this.listDetail['ward'] != null ? this.listDetail['ward']['code'] : '',
             address: this.listDetail.address == null ? '' : this.listDetail.address,
-            typeOfStation: this.listDetail.typeOfStation == null ? '' : this.listDetail.typeOfStation.code,
-            typeOfEnergy: this.listDetail.typeOfEnergy == null ? '' : this.listDetail.typeOfEnergy.code,
-            power: this.listDetail.power == null ? '' : this.listDetail.power,
+            capacity: this.listDetail.capacity == null ? '' : this.listDetail.capacity,
+            careers: this.listDetail['careers'].length != 0 ? this.listDetail['careers'] : null,
             createdAt: this.listDetail.createdAt == null ? '' : this.listDetail.createdAt,
             updatedAt: this.listDetail.updatedAt == null ? '' : this.listDetail.updatedAt,
-            electricityAndEnergyCode: this.marketCode,
+            foodCode: this.marketCode,
           });
           if (result.data.shape && result.data.shape.type == "Point") {
             this.districtWardModel = new DistrictWardModel();
@@ -123,7 +123,7 @@ export class FoodDetailCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as FoodDetailModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     let districtValue = {
       'code': data.districtCode
     }
@@ -143,14 +143,6 @@ export class FoodDetailCreateComponent implements OnInit {
       }
     } else shape = null;
 
-
-    let typeOfEnergyValue = {
-      code: data.typeOfEnergy
-    }
-    let typeOfStationValue = {
-      code: data.typeOfStation
-    }
-
     const reqObjectData = {
       id: data.id ? data.id : null,
       code: data.code ? data.code : null,
@@ -158,11 +150,10 @@ export class FoodDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      power: data.power ? data.power : null,
-      typeOfStation: data.typeOfStation ? typeOfStationValue : null,
-      typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
+      capacity: data.capacity ? data.capacity : null,
+      careers: this.selectedCareer != [] ? this.selectedCareer : null,
       shape: shape,
-      electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
+      foodCode: data.foodCode ? data.foodCode : null,
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -232,16 +223,12 @@ export class FoodDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('address');
   }
 
-  get power() {
-    return this.actionFormGroup.get('power');
+  get capacity() {
+    return this.actionFormGroup.get('capacity');
   }
 
-  get typeOfStation() {
-    return this.actionFormGroup.get('typeOfStation');
-  }
-
-  get typeOfEnergy() {
-    return this.actionFormGroup.get('typeOfEnergy');
+  get careers() {
+    return this.actionFormGroup.get('careers')
   }
 
   get createdAt() {
@@ -252,8 +239,8 @@ export class FoodDetailCreateComponent implements OnInit {
     return this.actionFormGroup.get('updatedAt');
   }
 
-  get electricityAndEnergyCode() {
-    return this.actionFormGroup.get('electricityAndEnergyCode');
+  get foodCode() {
+    return this.actionFormGroup.get('foodCode');
   }
 
   get actionFormGroupControl() {
@@ -265,9 +252,11 @@ export class FoodDetailCreateComponent implements OnInit {
   open() {
     this.service.detailId = this.marketId;
     this.isHidden = false;
+    this.selectedCareer = [];
     // Quận/huyện
     this.getDistrict();
-    this.getMarketDetailType();
+    // Ngành nghề
+    this.getCareers();
     this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket);
   }
 
@@ -281,12 +270,11 @@ export class FoodDetailCreateComponent implements OnInit {
       districtCode: '',
       wardCode: '',
       address: '',
-      power: '',
-      typeOfStation: '',
-      typeOfEnergy: '',
+      capacity: '',
+      careers: '',
       createdAt: '',
       updatedAt: '',
-      electricityAndEnergyCode: '',
+      foodCode: '',
     })
     this.listWardCodes = [];
     this.listDistrictCodes = []
@@ -307,18 +295,17 @@ export class FoodDetailCreateComponent implements OnInit {
       districtCode: this.service.districtCode,
       wardCode: this.service.wardCode,
       address: result.address,
-      power: result.power,
-      typeOfStation: result.typeOfStation,
-      typeOfEnergy: result.typeOfEnergy,
+      capacity: result.capacity,
+      careers: result.careers,
       createdAt: result.createdAt,
       updatedAt: result.updatedAt,
-      electricityAndEnergyCode: result.electricityAndEnergyCode
+      foodCode: result.foodCode
     });
 
     if (this.service.detailId != "") {
       this.isCreatePage = false;
       this.typeMarket = this.service.typeElectricityEnergy;
-      this.marketCode = result.electricityAndEnergyCode;
+      this.marketCode = result.foodCode;
       this.marketId = result.id;
     }
     else {
@@ -366,26 +353,6 @@ export class FoodDetailCreateComponent implements OnInit {
     }
   }
 
-  // LẤY LOAI PHÂN BỔ
-  async getMarketDetailType() {
-    try {
-      await this.service.getObjType().toPromise().then(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listTypes = result.data;
-          this.listTypeOfStation = this.listTypes.filter(t => t.objClass == 'TypeOfStation');
-          this.listTypeOfEnergy = this.listTypes.filter(t => t.objClass == 'TypeOfEnergy');
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
   openChoseLocation() {
     this.isHidden = true;
     this.service.detailFormGroup = this.actionFormGroup;
@@ -404,7 +371,7 @@ export class FoodDetailCreateComponent implements OnInit {
 
           if (this.marketId == "" || this.marketId === undefined) {
             this.actionFormGroup.patchValue({
-              electricityAndEnergyCode: this.marketCode,
+              foodCode: this.marketCode,
               marketDetailType: type1
             })
             this.isCreatePage = true
@@ -414,6 +381,35 @@ export class FoodDetailCreateComponent implements OnInit {
             this.isCreatePage = false;
           }
         } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  trimAndRemoveDoubleSpace(data: any) {
+    for (const [key, value] of Object.entries(data)) {
+      if (value instanceof Array ||typeof value == "boolean") {
+        continue;
+      } else {
+        let va = Basic.trimAndRemoveDoubleSpace(value as string);
+        data[key] = va;
+      }
+    }
+  }
+
+  async getCareers() {
+    try {
+      await this.service.getCareers('name', 'asc', '').toPromise().then(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.careersList = result.data;
+        }
+        else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {

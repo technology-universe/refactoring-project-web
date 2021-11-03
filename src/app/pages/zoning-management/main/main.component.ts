@@ -180,9 +180,10 @@ export class MainComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap();
     // this.addAllLayersToMap();
-    this.cdRef.detectChanges();
+    // this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
-      if (e.geometry) {
+      // console.log({ click_e: e });
+      if (e.geometry && e.attributes) {
         let layer: FeatureLayer = e.layer;
         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
         this._objectId = e.attributes.OBJECTID;
@@ -207,6 +208,51 @@ export class MainComponent implements AfterViewInit {
         this._popup.close();
       }
     });
+
+    // this._view.on("click", function (event) {
+    //   console.log({ mapview: this.mapService.mapView });
+    //   var screenPoint = event.screenPoint;
+    //   this._view.hitTest(screenPoint).then((response) => {
+    //     console.log(response);
+    //     if (!this.mapService._drawTool) {
+    //       //highlight feature
+    //       var firstLayer = response.results[0];
+    //       var geometry = firstLayer.graphic.geometry;
+    //       var attributes = firstLayer.graphic.attributes;
+    //       this.highlightFeature(geometry, attributes);
+
+    //       //callback result
+    //       var _graphic = response.results[0].graphic;
+    //       const e: any = _graphic;
+    //       if (e.geometry) {
+    //         let layer: FeatureLayer = e.layer;
+    //         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
+    //         this._objectId = e.attributes.OBJECTID;
+    //         this.clickAttributes = e.attributes;
+    //         if (this.clickLayer) {
+    //           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
+    //         }
+    
+    //         this.getClickData(e.attributes);
+    //         const shape = new ShapeModel();
+    //         shape.type = e.geometry.type;
+    //         if (e.geometry.type == 'polygon') {
+    //           shape.coordinates = e.geometry.rings[0];
+    //         } else if (e.geometry.type == 'point') {
+    //           shape.coordinates = [];
+    //           shape.coordinates[0] = e.geometry.longitude;
+    //           shape.coordinates[1] = e.geometry.latitude;
+    //         }
+    //         this.inputShapeEditor = shape;
+    //         this._popupEditor.inputShape = this.inputShapeEditor;
+    //       } else {
+    //         this._popup.close();
+    //       }
+    //     }
+    //   });
+    // }.bind(this));
+
+
 
     // this.loadDataStage();
     this.openLayerlist();
@@ -551,11 +597,12 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event) {
-    // console.log($event)
+    console.log($event)
     if ($event.data.shape) {
       this.clickObjClass = $event.layer;
       let shape = $event.data.shape.value as ShapeModel;
       this._objectId = $event.data.objectId.value;
+
       this.getClickData({ Id: $event.data.id.value })
       if (shape.type === "Point") {
         this.mapService.zoomToPoint(shape, 17);
@@ -581,11 +628,12 @@ export class MainComponent implements AfterViewInit {
 
   onSelectLayerEditor($event) {
     this.selectedLayerToEditor = $event;
-    this.toggleLayer({
-      type: "single",
-      checked: true,
-      data: [this.selectedLayerToEditor]
-    })
+    this._popupEditor.close();
+    // this.toggleLayer({
+    //   type: "single",
+    //   checked: true,
+    //   data: [this.selectedLayerToEditor]
+    // });
     this.selectedFeatureLayerToEditor = this.returnFeatureLayer(this.selectedLayerToEditor.id);
     let shapeType = this.selectedLayerToEditor.shapeType;
     if (shapeType == "Point") {
@@ -693,6 +741,10 @@ export class MainComponent implements AfterViewInit {
         if (obj[key] != null)
           obj[key] = obj[key].toString();
       }
+
+      if (_value.value instanceof Array) {
+        obj[key] = undefined;
+      }
     }
     return obj;
   }
@@ -761,6 +813,7 @@ export class MainComponent implements AfterViewInit {
       this.mapService.addFeatureToLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          this.refreshFeatureLayer(this.selectedLayerToEditor.code, this.selectedLayerToEditor.subCode);
           this.toast.success(this.translate.instant("editor-widget-create_success") + this.selectedLayerToEditor.name);
           // publish add success to Editor Widget
           this.publishAddingSuccess();
@@ -777,6 +830,7 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
+    // console.log({ objUpdate: obj });
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -784,6 +838,7 @@ export class MainComponent implements AfterViewInit {
           this.mapService.removeDragGraphic();
           this._popupEditor.close();
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
+          this.refreshFeatureLayer(layerCode, layerSubCode);
           //refresh popup and load layer
           if (obj.shape) {
             //this._view.center.x = this._view.center.x + 1000;
@@ -886,7 +941,7 @@ export class MainComponent implements AfterViewInit {
           this.openElectricityEnergy();
           this.closeOtherWidgets("electricityenergy");
           break;
-        case "ITPLogisticsServiceDetail":
+        case "ITPLogisticDetail":
           this.openLogistic();
           this.closeOtherWidgets("tradesector");
           break;
@@ -1248,7 +1303,7 @@ export class MainComponent implements AfterViewInit {
           break;
         case "ITPElectricityEnergyDetail":
           break;
-        case "ITPLogisticsServiceDetail":
+        case "ITPLogisticDetail":
           break;
         case "ITPFoodDetail":
           break;
