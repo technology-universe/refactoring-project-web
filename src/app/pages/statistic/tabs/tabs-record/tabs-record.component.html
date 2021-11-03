@@ -1,36 +1,37 @@
-<div class="card">
+<div class="card" >
     <div class="mt-2" *ngIf="dataTable.length == 0">
         <i class="not-found-content">{{'global_not-found' | translate}}</i>
     </div>
-    <div class="row mt-1 tableStyle">
-        <!-- <div class="col-12"> -->
-            <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
-                <div class="">
-                    <table class="table table-hover" id="exportTable" #exportTable>
-                        <thead class="table-light">
-                            <tr *ngIf="objectData.length > 0">
-                                <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;"
-                                    scope="col">{{'statistic-data-'+ item | translate}}</th>
-                            </tr>
-                        </thead>
-                        <tbody *ngIf="dataTable.length > 0">
-                            <tr *ngFor="let row of dataTable">
-                                <td *ngFor="let col of objectData" class="text-center"
-                                    style="min-width: 150px;min-height: 30px;">{{row[col]}}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </perfect-scrollbar>
-            <div *ngIf="dataTable.length" class="foot">
-                <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
-                    [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
-                    [ellipses]="false" aria-label="Default pagination"
-                    class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination>
-            </div>
-        <!-- </div> -->
+    <!-- <div class="row mt-1 tableStyle"> -->
+    <!-- <div class="col-12"> -->
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        <div class="">
+            <table class="table table-hover" id="exportTable" #exportTable>
+                <thead class="table-light">
+                    <tr *ngIf="objectData.length > 0">
+                        <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
+                            {{'statistic-data-'+ item | translate}}</th>
+                    </tr>
+                </thead>
+                <tbody *ngIf="dataTable.length > 0">
+                    <tr *ngFor="let row of dataTable">
+                        <td *ngFor="let col of objectData" class="text-center"
+                            style="min-width: 150px;min-height: 30px;">
+                            {{row[col]}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </perfect-scrollbar>
+    <div *ngIf="dataTable.length" class="foot">
+        <ngb-pagination [(page)]="page" (pageChange)="changePage()" [pageSize]="pageSize"
+            [collectionSize]="collectionSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+        </ngb-pagination>
     </div>
+    <!-- </div> -->
+    <!-- </div> -->
 </div>
 <!-- <div class="btn-group locationSearch d-flex justify-content-end" role="group">
     <div class="col-lg-12 col-md-6 col-sm-6 p-0">

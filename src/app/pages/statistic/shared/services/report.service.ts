@@ -4,7 +4,7 @@ import { environment } from '@env/environment';
 import { BehaviorSubject } from 'rxjs';
 import { CacheAll } from '@core/lib/cache';
 import { ConstantReport } from '@core/constant/api-report/Constant';
-import {  Constant } from '@core/constant/api-map/Constant';
+import { Constant } from '@core/constant/api-map/Constant';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { DatePipe } from '@angular/common';
 import { Workbook } from 'exceljs';
@@ -14,6 +14,7 @@ import autoTable from 'jspdf-autotable';
 import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
+import { statisticPB } from '../sharemodles/models';
 
 
 @Injectable()
@@ -33,7 +34,7 @@ export class ReportService {
     // refesStatisticObservable = this.refesStatistic.asObservable();
 
     token: string;
-    
+
     constructor(private http: HttpClient,
         private datePipe: DatePipe,
         public translate: TranslateService
@@ -58,7 +59,7 @@ export class ReportService {
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
 
-    
+
 
     //////////////////////////////////////
     // getListDataStatistic(searchKey: string) {
@@ -70,7 +71,7 @@ export class ReportService {
     //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
     //     return this.http.get(url, { headers: headers });
     // }
-    getListDepartment(sortBy: string='code', sortOrder: string='asc', searchKey: string='') {
+    getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -83,14 +84,15 @@ export class ReportService {
 
         return this.http.get(url, { headers: headers });
     }
-    getListCriterion(searchKey: string) {
+    getListCriterion(code: string, subCode: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CRITERION).replace("{code}", searchKey);
-
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CRITERION)
+            .replace("{code}", code)
+            .replace("{subCode}", subCode)
         return this.http.get(url, { headers: headers });
     }
     getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -194,7 +196,7 @@ export class ReportService {
         let a = this.reportAPI.concat(ConstantReport.STATISTIC_GET_SAMPLE_ID).replace("{path}", id);
         return a
     }
-    getDataTable(layer :string, subCode:string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+    getDataTable(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -208,7 +210,7 @@ export class ReportService {
         console.log(url)
         return this.http.get<any>(url, { headers: headers })
     }
-    getDataExcel(layer :string, subCode:string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',urlj:string) {
+    getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -231,6 +233,24 @@ export class ReportService {
     //     return this.http.get(url, { headers: headers, responseType:'blob'});
     // }
     ////////////////////////////////
+    createStatisticPB(data: statisticPB) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBCERT);
+
+        return this.http.post(url, data, { headers: headers });
+    }
+    createStatisticPBDoc(data: statisticPB) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBDOC);
+
+        return this.http.post(url, data, { headers: headers });
+    }
 
     generatePdf(table) {
         jsPdfTable.openSanFont();
@@ -332,22 +352,22 @@ export class ReportService {
             url = `wardCode=${data.wardCode}`;
         }
         if (data.districtCode != null && data.districtCode != 'all') {
-            url = url+`&districtCode=${data.districtCode}`;
+            url = url + `&districtCode=${data.districtCode}`;
         }
         if (data.year != null) {
-            url = url+`&year=${data.year}`;
+            url = url + `&year=${data.year}`;
         }
         if (data.month != null) {
-            url = url+`&month=${data.month}`;
+            url = url + `&month=${data.month}`;
         }
         if (data.quarter != null) {
-            url = url+`&quarter=${data.quarter}`;
+            url = url + `&quarter=${data.quarter}`;
         }
         if (data.fromDate != null) {
-            url = url+`&fromDate=${data.fromDate}`;
+            url = url + `&fromDate=${data.fromDate}`;
         }
         if (data.toDate != null) {
-            url = url+`&toDate=${data.toDate}`;
+            url = url + `&toDate=${data.toDate}`;
         }
         return url
     }
