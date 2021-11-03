@@ -213,13 +213,16 @@ export class BPService {
   //#endregion
 
   //#region Bước tổng hợp trong quy trình nghiệp vụ
-  listProcSteps(processId: string, searchKey: string){
+  listProcSteps(admstrProcedSectorId: string, admstrProcedId: string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP).replace("{processId}", processId).replace("{searchKey}", searchKey);
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP)
+                              .replace("{admstrProcedSectorId}", admstrProcedSectorId)
+                              .replace("{admstrProcedId}", admstrProcedId)
+                              .replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
 
