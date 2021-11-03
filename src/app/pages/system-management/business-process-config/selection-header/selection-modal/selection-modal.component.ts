@@ -3,13 +3,10 @@ import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-boo
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
-import { StepModel } from '../../shared/models/step.model';
-import { StepService } from '../../shared/services/step.service';
 import { AdmstrProcedSectorModel, AdmstrProcedModel, OpenSelectionModalModel } from '../../shared/models/bp.model';
 import { BPService } from '../../shared/services/bp.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
-import { SelectboxApsComponent } from './selectbox-aps/selectbox-aps.component';
+
 @Component({
   selector: 'selection-modal',
   templateUrl: './selection-modal.component.html',
