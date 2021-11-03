@@ -2514,9 +2514,19 @@
 	"zoning-management-chemistry-explosives-det-delete-success": "Xóa phân bố quy hoạch hóa chất, vật liệu nổ công nghiệp thành công",
 	"zoning-management-chemistry-explosives-det": "Thông tin chi tiết phân bố điện và năng lượng",
 
-    
-	
-	
 	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
-    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ."
+    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ.",
+
+    "category-enterprise-title": "Doanh nghiệp",
+    "category-enterprise-name": "Tên doanh nghiệp",
+    "category-enterprise-code": "Mã doanh nghiệp",
+    "category-enterprise-address": "Địa chỉ",
+    "category-enterprise-detail": "Chi tiết doanh nghiệp",
+    "category-enterprise-phone": "Số điện thoại",
+    "category-enterprise-email": "Email",
+    "category-enterprise-capital": "Vốn điều lệ",
+    "category-enterprise-economic": "Ngành nghề",
+    "category-enterprise-represent": "Người đại diện",
+    "category-enterprise-establish": "Năm thành lập",
+    "category-enterprise-num-labor": "Số lượng lao động"
 }
