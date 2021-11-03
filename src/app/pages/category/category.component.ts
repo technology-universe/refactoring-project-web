@@ -113,7 +113,10 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-position-hide-title"
         this.activeUrl = "/category/shared/8"
         break;
-      case "/category/shared/9": this.categoryTitle = ""; break;
+      case "/category/shared/9": 
+        this.categoryTitle = "category-enterprise-title"; 
+        this.categorySubTitle = "";
+        break;
       case "/category/shared/10":
         this.categoryTitle = "category-file-status_category_title";
         this.categorySubTitle = "";
@@ -447,6 +450,11 @@ export class CategoryComponent implements OnInit {
       this.categoryTitle = "category-position_category_title";
       this.categorySubTitle = "category-position-update"
       this.activeUrl = "/category/shared/8"
+    }
+    else if (this.activeUrl.includes("/category/shared/9/detail/")) {
+      this.categoryTitle = "category-enterprise-title";
+      this.categorySubTitle = "category-enterprise-detail"
+      this.activeUrl = "/category/shared/9"
     }
     else if (this.activeUrl.includes("/category/shared/15/update/")) {
       this.categoryTitle = "category-career_title";

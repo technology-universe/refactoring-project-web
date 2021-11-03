@@ -232,7 +232,7 @@ export class MainComponent implements AfterViewInit {
     //         if (this.clickLayer) {
     //           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
     //         }
-    
+
     //         this.getClickData(e.attributes);
     //         const shape = new ShapeModel();
     //         shape.type = e.geometry.type;
@@ -619,12 +619,16 @@ export class MainComponent implements AfterViewInit {
   //#region Editor Widget
   openEditorWidget() {
     if (!this.isShowEditorWidget) {
+      //11111
+      if (this._layerlist.getSelectedLayers().length > 0) {
+        this._layerlist.toggleAllLayer(this._layerlist.listLayers, false);
+      }
       this._editorWidget.open();
       this.isShowEditorWidget = !this.isShowEditorWidget;
       this.closeOtherWidgets("editor-widget");
     }
     else this._editorWidget.close();
-  }
+  } 
 
   onSelectLayerEditor($event) {
     this.selectedLayerToEditor = $event;
@@ -687,7 +691,7 @@ export class MainComponent implements AfterViewInit {
 
   closeEditorWidget() {
     this.isShowEditorWidget = false;
-    this.mapService.resetDraw();
+    // this.mapService.resetDraw();
   }
 
   dataProcessingForActionObj(data) {
@@ -902,6 +906,8 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
+    // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
+    this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":

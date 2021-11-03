@@ -705,5 +705,7 @@ export const Constant = {
     ITP_MECH_METAL_DET_UPDATE: "ITPMechMetalDetail/{id}",
     ITP_MECH_METAL_DET_DELETE: "ITPMechMetalDetail/{id}",
 
-    
+    ENTERPRISE_LIST: 'EnterprisesDPI?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    ENTERPRISE_LIST_PAGING: 'EnterprisesDPI/listPaging?pageIndex={page}&sortBy={sortBy}&sortOrder={sort}&searchKey={searchKey}',
+    ENTERPRISE_GET_BY_ID: 'EnterprisesDPI/{id}'
 }

@@ -37,7 +37,9 @@
               "xlsx",
               "chart.js",
               "crypto-js",
-              "js-sha256"
+              "js-sha256",
+              "dagre",
+              "webcola"
             ],
             "assets": [
               {

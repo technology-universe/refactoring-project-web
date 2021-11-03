@@ -32,7 +32,6 @@ export class OpenSelectionModalModel {
 export class SelectionModel {
   admstrProcedSector: AdmstrProcedSectorModel;
   admstrProced: AdmstrProcedModel;
-  process: ProcessModel;
 }
 //#endregion
 
@@ -81,10 +80,10 @@ export class ProcStepModel {
 export class ActionProcStepModel {
   appliedFields: string[];
   name: string;
-  process: {
+  admstrProcedSector: {
     id: string;
   };
-  baseStep: {
+  admstrProced: {
     id: string;
   };
   handlingTime: number;

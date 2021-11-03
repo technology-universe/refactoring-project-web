@@ -8,6 +8,8 @@ import { ReportService } from '../../shared/services/report.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
+import { statisticPB } from '../../shared/sharemodles/models';
+import { DatePipe } from '@angular/common';
 
 const moment = _moment;
 function padNumber(value: number | null) {
@@ -22,6 +24,7 @@ function padNumber(value: number | null) {
 export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   parse(value: string): NgbDateStruct | null {
     if (value) {
+      debugger
       const dateParts = value.trim().split('-');
 
       let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
@@ -36,9 +39,7 @@ export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   }
 
   format(date: NgbDateStruct | null): string {
-    return date ?
-      `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` :
-      '';
+    return date ? `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` : '';
   }
 }
 
@@ -52,7 +53,9 @@ export class MainComponent implements OnInit {
   quartersOfYear: DateTimeModel[] = [];
   years: any[] = [];
   department: any[] = [];
+
   typeLicense: string = 'null';
+  appointmentTime = new Date();
 
   selectionCriterionId: string = null;
   statisticByTimeId: string = null;
@@ -61,10 +64,12 @@ export class MainComponent implements OnInit {
   selectionMonth: number = null;
   selectionQuarter: number = null;
   selectionYear: number = null;
-  selectionDepartmant: string = 'null';
+  selectionDepartmant: string = null;
   selectionTyprOrStituation: string = 'type';
 
   listCriterion = [];
+
+  data: any;
 
   showOrHiden: boolean;
   // valid
@@ -87,6 +92,7 @@ export class MainComponent implements OnInit {
     public statistictService: ReportService,
     public toast: ToastrService,
     private authService: AuthService,
+    private datePipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -125,7 +131,9 @@ export class MainComponent implements OnInit {
     years.sort(function (a, b) { return b - a });
     return years;
   }
+
   onModelChangeForm($event) {
+    debugger
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -180,7 +188,7 @@ export class MainComponent implements OnInit {
           //   name: 'Tất cả phòng ban'
           // }
           // this.department.unshift()
-          console.log(result);
+          // console.log(result);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -211,7 +219,8 @@ export class MainComponent implements OnInit {
     this.validAll = false;
     this._selectbox.refresh();
     this.typeLicense = 'null';
-    this.selectionDepartmant = 'null';
+    this.selectionDepartmant = null;
+    this.data = null;
   }
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
@@ -219,7 +228,7 @@ export class MainComponent implements OnInit {
         this.validFrom.format = true;
         return
       }
-      if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
+      if (!moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
         this.validTo.format = true;
         return
       }
@@ -236,25 +245,103 @@ export class MainComponent implements OnInit {
         return
       }
     }
+    this.checkTime();
+    let data: statisticPB = {
+      timeType: this.statisticByTimeId,
+      year: this.selectionYear,
+      quarter: this.selectionQuarter,
+      month: this.selectionMonth,
+      fromDate: this.selectionFromDate,
+      toDate: this.selectionToDate,
+      departmentCode: this.selectionDepartmant,
+      criteriaCode: this.selectionCriterionId
+    }
+    console.log(data)
+
+    if (this.typeLicense == 'GP') {
+      this.getAPICert(data);
+      return
+    }
+    if (this.typeLicense == 'HS') {
+      this.getAPIDoc(data);
+      return
+    }
+  }
+  getAPICert(data) {
+    try {
+      this.statistictService.createStatisticPB(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.data = result.data;
+          console.log(result);
+          this.toast.success(result.message);
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getAPIDoc(data) {
+    try {
+      this.statistictService.createStatisticPBDoc(data).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.data = result.data;
+
+          this.toast.success(result.message);
+
+          console.log(result);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  checkTime() {
+    if (this.statisticByTimeId == 'null') { this.statisticByTimeId = null }
+    if (this.statisticByTimeId == 'Year' && this.selectionYear == null) {
+      this.selectionYear = 0;
+    }
+    if (this.statisticByTimeId == 'Quarter' && this.selectionQuarter == null) {
+      this.selectionQuarter = 0;
+    }
+    if (this.statisticByTimeId == 'Month' && this.selectionMonth == null) {
+      this.selectionMonth = 0;
+    }
   }
   isDisabledStatisticBtn() {
     if (this.typeLicense == 'null') {
+      return true
+    }
+    if (this.selectionCriterionId == null) {
       return true
     }
     return false;
 
   }
   onChangeCriterion(e) {
-    
+    this.selectionCriterionId = e.target.value;
+    if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
   openSaveStatisticModal() {
-    
+
   }
   viewListSavingStatistic() {
-    
+
   }
   onChangeDepartment($event) {
-    console.log($event)
+    this.selectionDepartmant = $event.data.code
+    // console.log($event.target.value)
   }
   isDisabledDepartment() {
     if (this.typeLicense == 'null') {
@@ -265,6 +352,23 @@ export class MainComponent implements OnInit {
   onChangeProfileLicense($event) {
     console.log($event.target.value)
     this.typeLicense = $event.target.value;
+    if (this.typeLicense == 'GP') {
+      try {
+        this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listCriterion = result.data;
+            console.log(result);
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
     this.showOrHiden = false;
     this.selectionCriterionId = null;
     this.statisticByTimeId = null;
@@ -277,7 +381,8 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this._selectbox.refresh();
-    this.selectionDepartmant= 'null';
+    this.selectionDepartmant = null;
+    this.data = null;
   }
   changeTypeOrStituation(e) {
     this.selectionTyprOrStituation = e.target.value;

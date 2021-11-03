@@ -27,16 +27,6 @@
                                         </span>
                                     </p>
                                     <p class="mb-0" *ngIf="selectedAdmstrProced.name"><span class="sub-title">{{'busi-proc-config-admstr_proced' | translate}} {{selectedAdmstrProced.name}}</span></p>
-                                    <p class="mb-0" *ngIf="!selectedProcess.id">
-                                        <span class="not-found-title">
-                                            {{"busi-proc-config-process_not_found" | translate}}
-                                        </span>
-                                        <button (click)="openCreateProcessModal()" class="btn btn-primary btn-sm">{{'global_create' | translate}}</button>
-                                    </p>
-                                    <p class="mb-0" *ngIf="selectedProcess.id">
-                                        <span class="sub-title">{{'busi-proc-config-process' | translate}} {{selectedProcess.name}}</span>
-                                        <button class="btn btn-action p-0" title="{{'global_edit' | translate}}" (click)="openUpdateProcessModal(selectedProcess.name)"><span class="mdi mdi-pencil text-warning"></span></button>
-                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -68,4 +58,3 @@
     </div>
 </div>
 <selection-modal [size]="'md'" (onClick)="submitSelection($event)"></selection-modal>
-<create-process-modal [size]="'md'" (onClick)="submitActionProcess($event)"></create-process-modal>

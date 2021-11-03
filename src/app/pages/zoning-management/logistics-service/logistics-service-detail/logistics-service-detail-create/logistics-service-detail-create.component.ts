@@ -232,7 +232,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   }
 
   get logisticsServiceCode() {
-    return this.actionFormGroup.get('logisticsServiceCode')
+    return this.actionFormGroup.get('logisticsServiceCode');
   }
 
   get actionFormGroupControl() {
@@ -272,7 +272,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
 
   async unHide() {
     this.isHidden = false;
-    await this.getDistrict()
+    await this.getDistrict();
     // await this.getWard(this.marketDetailService.districtCode);
 
     let result = this.marketDetailService.detailFormGroup.value;
@@ -298,6 +298,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.marketDetailService.typeElectricityEnergy;
+      this.marketCode = result.logisticsServiceCode;
     }
   }
   //#endregion

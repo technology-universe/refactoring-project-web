@@ -48,7 +48,7 @@ export class TabsCountComponent implements OnInit {
   sortBy: string = "createdAt";
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false  };
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
