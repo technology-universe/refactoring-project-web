@@ -313,6 +313,7 @@ export class SupermarketCreateComponent implements OnInit {
 
     closeSupermarketDetail() {
         this.isShowSupermarketDetail = false;
+		this.loadData();
     }
     //#endregion
 

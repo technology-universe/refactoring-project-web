@@ -46,7 +46,7 @@ export class Report1Component implements OnInit {
   treeService: TreeService;
 
   scrollHeight: string;
-
+  
   constructor(private service: TimeService
     , private valueTargetService: ValueTargetService
     , private planService: PlanService

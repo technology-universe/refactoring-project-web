@@ -313,6 +313,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowMarketDetail = false;
+	this.loadData();
   }
   //#endregion
 

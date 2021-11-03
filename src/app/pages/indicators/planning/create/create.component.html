@@ -65,21 +65,33 @@
                             <div class="col-lg-1 col-md-1"><input type="text" class="form-control form-control-lg" id="forecast" formControlName="forecast"></div>
                             
                             <!-- Forecast UnitId -->
-                            <label for="year" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 8px !important">{{'indicator-plan-unit_label' | translate}}: </label>
-                            <div class="col-lg-1 col-md-1">
-                                <select class="custom-select" formControlName="forecastUnitId">
-                                    <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
-                                </select>
+                            
+                            <div class="col-lg-2 col-md-2">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;">{{'indicator-plan-unit_label' | translate}}: </label>
+                                        </td>
+                                        <td>
+                                            <select class="custom-select" formControlName="forecastUnitId" style="padding-left: 0.75rem !important;">
+                                                <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <button style="height: 38px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
 
-                            <div class="col-lg-1 col-md-1"><button style="height: 38px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button></div>
+                            <div class="col-lg-1 col-md-1"></div>
 
                             <!-- Growth Rate -->
                             <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}:</label>
                             <div class="col-lg-1 col-md-1"><input type="text" class="form-control form-control-lg" id="growthRate" formControlName="growthRate"></div>
                             
                             <!-- Growth Rate UnitId -->
-                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 8px !important">{{'indicator-plan-unit_label' | translate}}: </label>
+                            <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
                             <div class="col-lg-1 col-md-1">
                                 <select class="custom-select" formControlName="growthRateUnitId" disabled>
                                     <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>

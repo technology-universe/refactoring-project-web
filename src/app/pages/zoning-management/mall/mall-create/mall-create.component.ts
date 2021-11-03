@@ -313,6 +313,7 @@ export class MallCreateComponent implements OnInit {
 
     closeMallDetail() {
         this.isShowMallDetail = false;
+        this.loadData();
     }
     //#endregion
 

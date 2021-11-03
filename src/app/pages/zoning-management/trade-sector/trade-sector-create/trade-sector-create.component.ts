@@ -409,6 +409,7 @@ export class TradeSectorCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowDet = false;
+	this.loadData();
   }
   //#endregion
 
