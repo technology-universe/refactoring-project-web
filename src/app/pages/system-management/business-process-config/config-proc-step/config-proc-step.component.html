@@ -1,4 +1,4 @@
-<div class="card full-height" [hidden]="!selectedProcess.id">
+<div class="card full-height" [hidden]="!selectedAdmstrProcedSector.id">
     <div class="card-body">
         <div class="row">
             <div class="col-md-6 col-12 page-title">
@@ -56,10 +56,10 @@
         </div>
     </div>
     <div class="card-footer">
-        <div *ngIf="allProcSteps.length">
+        <div *ngIf="allProcSteps > 0">
             <ngb-pagination 
                 [(page)]="page" (pageChange)="changePage($event)"
-                [pageSize]="pageSize" [collectionSize]="allProcSteps.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                [pageSize]="pageSize" [collectionSize]="allProcSteps" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                 aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
             </ngb-pagination>
         </div>

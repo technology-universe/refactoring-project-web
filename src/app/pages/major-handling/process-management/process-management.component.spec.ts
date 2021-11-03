@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CreateStepComponent } from './create-step.component';
+import { ProcessManagementComponent } from './process-management.component';
 
-describe('CreateStepComponent', () => {
-  let component: CreateStepComponent;
-  let fixture: ComponentFixture<CreateStepComponent>;
+describe('ProcessManagementComponent', () => {
+  let component: ProcessManagementComponent;
+  let fixture: ComponentFixture<ProcessManagementComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CreateStepComponent ]
+      declarations: [ ProcessManagementComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CreateStepComponent);
+    fixture = TestBed.createComponent(ProcessManagementComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

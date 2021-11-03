@@ -6,36 +6,36 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { AdmstrProcedModel } from '../../shared/models/bp.model';
 
 @Component({
-  selector: 'create-process-modal',
-  templateUrl: './create-process-modal.component.html',
-  styleUrls: ['./create-process-modal.component.scss']
+  selector: 'update-process-modal',
+  templateUrl: './update.component.html',
+  styleUrls: ['./update.component.scss']
 })
-export class CreateProcessModalComponent implements OnInit {
+export class UpdateComponent implements OnInit {
 
-  @Output() onClick = new EventEmitter<object>();
+  @Output() onSubmit = new EventEmitter<object>();
   @Input() size: string;
 
-  @ViewChild('actionStepModal') modal: any;
+  @ViewChild('updateProcessName') modal: any;
   closeResult: string;
   modalReference: NgbModalRef;
 
   actionFormGroup: FormGroup;
-  isCreateModal: boolean = true;
-  actionType: string;
-  editName: string = "";
 
-  constructor(public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
+  processId: string;
+  processData: AdmstrProcedModel = new AdmstrProcedModel;
+
+  constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private modalService: NgbModal) { 
     if (!this.size) this.size = 'md'; //size: sm, md, lg
-    if (!this.actionType) this.actionType = 'create';
     this.actionFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
     })
   }
 
   ngOnInit(): void {
-    
   }
 
   get name() {
@@ -45,14 +45,11 @@ export class CreateProcessModalComponent implements OnInit {
   clickLink(){
     let form = this.actionFormGroup.value;
     form.name = Basic.trimAndRemoveDoubleSpace(form.name);
-    let returnData = {
-      action: this.actionType,
-      name: form.name
-    }
-    this.onClick.emit(returnData);
+    form.id = this.processId;
+    this.onSubmit.emit(form);
   }
 
-  open(data) {
+  open(data: AdmstrProcedModel) {
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: false,
@@ -63,9 +60,12 @@ export class CreateProcessModalComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
-    this.actionType = data.action;
-    this.editName = data.data;
-    this.checkActionType();
+    this.processData = data;
+    this.processId = data.id;
+
+    this.actionFormGroup.setValue({
+      name: this.processData.name
+    })
   }
 
   private getDismissReason(reason: any): string {
@@ -82,16 +82,4 @@ export class CreateProcessModalComponent implements OnInit {
     this.modalReference.close();
   }
 
-  checkActionType(){
-    if (this.actionType == "create") {
-      this.isCreateModal = true;
-      this.actionFormGroup.reset();
-    }
-    else if (this.actionType == "update" && this.editName) {
-      this.isCreateModal = false;
-      this.actionFormGroup.setValue({
-        name: this.editName
-      })
-    }
-  }
 }
