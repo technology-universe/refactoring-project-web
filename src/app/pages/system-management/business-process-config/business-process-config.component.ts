@@ -31,6 +31,6 @@ export class BusinessProcessConfigComponent implements OnInit {
   onSelectionDataToConfig(data: SelectionModel) {
     this.selectedAdmstrProced = data.admstrProced;
     this.selectedAdmstrProcedSector = data.admstrProcedSector;
-    this._configProcStepComponent.subcribeOnSelectedProcess(this.selectedProcess);
+    this._configProcStepComponent.subcribeOnSelectedToProcess(data);
   }
 }

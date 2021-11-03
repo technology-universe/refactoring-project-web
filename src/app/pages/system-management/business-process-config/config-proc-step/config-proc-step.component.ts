@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ProcessModel, ProcStepModel, ActionProcStepModel, SelectionModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../shared/models/bp.model';
 import { Basic } from '@core/lib/basic';
@@ -19,7 +19,7 @@ export class ConfigProcStepComponent implements OnInit {
   selectedAdmstrProcedSector: AdmstrProcedSectorModel = new AdmstrProcedSectorModel;
   selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel;
   showingProcSteps: ProcStepModel[] = [];
-  allProcSteps: ProcStepModel[] = [];
+  allProcSteps: number = 0;
   selectedProcess: any;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { };
@@ -44,24 +44,25 @@ export class ConfigProcStepComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  subcribeOnSelectedProcess(data: SelectionModel){
+  subcribeOnSelectedToProcess(data: SelectionModel){
     this.selectedAdmstrProcedSector = data.admstrProcedSector;
     this.selectedAdmstrProced = data.admstrProced;
     this.page = 1;
     this.searchKey = '';
-    if (this.selectedProcess.id) this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);
+    this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
-  getListPagingProcStepsByProcessId(processId: string, page: number, sort: string, sortBy: string, searchKey: string){
+  getListPagingProcSteps(admstrProcedSectorId: string, admstrProcedId: string, page: number, sort: string, sortBy: string, searchKey: string){
     try {
       this.isShowLoading = true;
-      this.bpService.listPagingProcSteps(processId, page, sort, sortBy, searchKey).subscribe(rs => {
+      this.bpService.listPagingProcSteps(admstrProcedSectorId, admstrProcedId, page, sort, sortBy, searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         this.isShowLoading = false;
         if (result.code == 0) {
-          if (result.data.content) {
-            this.showingProcSteps = result.data.content as ProcStepModel[];
-            this.getAllProcStepsByProcessId(processId, searchKey);
+          let data = result.data as ListPagingModel;
+          if (data.content) {
+            this.showingProcSteps = data.content as ProcStepModel[];
+            this.allProcSteps = data.numOfElements;
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -76,32 +77,15 @@ export class ConfigProcStepComponent implements OnInit {
     }
   }
 
-  getAllProcStepsByProcessId(processId: string, searchKey: string) {
-    try {
-      this.bpService.listProcSteps(processId, searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allProcSteps = result.data as ProcStepModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
   search($event){
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);
+    this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   changePage($event) {
     this.page = $event as number;
-    this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);
+    this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   openCreateProcStepModal(){
@@ -131,8 +115,11 @@ export class ConfigProcStepComponent implements OnInit {
     let actionData = {
       appliedFields: ["handlingTime", "upcExpWarningTime"],
       name: form.name,
-      process: {
-        id: this.selectedProcess.id
+      admstrProcedSector: {
+        id: this.selectedAdmstrProcedSector.id
+      },
+      admstrProced: {
+        id: this.selectedAdmstrProced.id
       },
       baseStep: {
         id: form.baseStep
@@ -151,7 +138,7 @@ export class ConfigProcStepComponent implements OnInit {
         if (result.code == 0) {
           this._createProcStepComponent.close();
           this.toast.success(this.translate.instant("busi-proc-config-procstep_create-success"));
-          this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);
+          this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -170,7 +157,7 @@ export class ConfigProcStepComponent implements OnInit {
         if (result.code == 0) {
           this._createProcStepComponent.close();
           this.toast.success(this.translate.instant("busi-proc-config-procstep_update-success"));
-          this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);
+          this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -189,7 +176,7 @@ export class ConfigProcStepComponent implements OnInit {
         if (result.code == 0) {
           this._deleteModalProcStepComponent.close();
           this.toast.success(this.translate.instant("busi-proc-config-procstep_delete-success"));
-          this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);
+          this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

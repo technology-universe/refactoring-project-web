@@ -223,18 +223,21 @@ export class BPService {
     return this.http.get(url, {headers: headers});
   }
 
-  listPagingProcSteps(processId: string, page: number, sort: string, sortBy:string, searchKey: string){
+  listPagingProcSteps(admstrProcedSectorId: string, admstrProcedId: string, page: number, sort: string, sortBy:string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
-                                .replace("{processId}", processId)
+    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP)
+                                .replace("{admstrProcedSectorId}", admstrProcedSectorId)
                                 .replace("{page}", "" + page)
                                 .replace("{sort}", sort)
                                 .replace("{sortBy}", sortBy)
                                 .replace("{searchKey}", searchKey);
+    if (admstrProcedId) url = url.replace("{admstrProcedId}", admstrProcedId);
+    else url = url.replace("&admstrProcedId={admstrProcedId}", "");
+    
     return this.http.get(url, {headers: headers});
   }
 

@@ -3,7 +3,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { AdmstrProcedSectorModel, AdmstrProcedModel, OpenSelectionModalModel, SelectionModel, ProcessModel, ActionProcessModel } from '../shared/models/bp.model';
+import { AdmstrProcedSectorModel, AdmstrProcedModel, OpenSelectionModalModel, SelectionModel } from '../shared/models/bp.model';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BPService } from '../shared/services/bp.service';
@@ -22,7 +22,6 @@ export class SelectionHeaderComponent implements OnInit {
   _totalAdmstrProceds: AdmstrProcedModel[] = [];
   selectedAdmstrProcedSector: AdmstrProcedSectorModel = new AdmstrProcedSectorModel;
   selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel;
-  selectedProcess: ProcessModel = new ProcessModel;
 
   constructor(public authService: AuthService, private bpService: BPService, public toast: ToastrService, public translate: TranslateService) { }
 

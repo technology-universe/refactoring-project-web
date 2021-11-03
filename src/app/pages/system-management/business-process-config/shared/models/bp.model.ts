@@ -80,10 +80,10 @@ export class ProcStepModel {
 export class ActionProcStepModel {
   appliedFields: string[];
   name: string;
-  process: {
+  admstrProcedSector: {
     id: string;
   };
-  baseStep: {
+  admstrProced: {
     id: string;
   };
   handlingTime: number;
