@@ -171,8 +171,9 @@ export class ChemistryExplosiveCreateComponent implements OnInit {
         this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            this.marketId = result.data.id;
+            this.open();
             this.toast.success(this.translate.instant("create-success"));
-            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }

@@ -216,8 +216,9 @@ export class MallCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.mallId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
                         this.toast.error(result.message);
                     }
