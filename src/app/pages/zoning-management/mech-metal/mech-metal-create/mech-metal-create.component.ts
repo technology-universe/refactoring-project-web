@@ -267,6 +267,7 @@ export class MechMetalCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowMarketDetail = false;
+	this.loadData();
   }
   //#endregion
 

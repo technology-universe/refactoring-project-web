@@ -380,7 +380,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     closeIndustrialClusterDetail() {
-        this.isShowIndCltDet = false
+        this.isShowIndCltDet = false;
+		this.loadData();
     }
     //#endregion
 
