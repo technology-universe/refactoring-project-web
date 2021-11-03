@@ -91,6 +91,7 @@
     "footer_company-subname": "Thành viên của VNPT",
     "footer_company-address": "Địa chỉ: 42 Phạm Ngọc Thạch, Phường 06, Quận 03, Thành phố Hồ Chí Minh",
 
+    "error_connection_notification_service": "Không thể kết nối đến Dịch vụ thông báo. Vui lòng liên hệ Quản trị viên để khắc phục!",
     "error_system": "Lỗi hệ thống. Vui lòng liên hệ Quản trị viên!",
 
     "auth_logout": "Đăng xuất",

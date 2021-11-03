@@ -36,13 +36,17 @@
     }
 }
 
+.dropdown-toggle::after {
+    display:none;
+}
+
 .dropdown-menu.show{
     margin-top: 0;
     width: 100%;
 }
 
 .text-overflow {
-    width: 250px!important;
+    width: 95%!important;
 }
 
 .perf-scrollbar{

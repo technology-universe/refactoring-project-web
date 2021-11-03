@@ -50,7 +50,7 @@ export class LegalDocumentTypeComponent implements OnInit {
 
   search($event: any){
     this.searchKey = $event.search_string
-    this.searchKey = encodeURIComponent(this.searchKey)
+    
     this.loadData()
   }
 }
