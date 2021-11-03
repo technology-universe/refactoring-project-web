@@ -112,7 +112,7 @@ export class SectorComponent implements OnInit {
         this.page = 1
         this.isSearch = true
         this.searchKey = $event['search_string'];
-        this.searchKey = encodeURIComponent(this.searchKey)
+        
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
     }
 
