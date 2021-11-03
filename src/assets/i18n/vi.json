@@ -164,6 +164,7 @@
     "sidebar-menu-data_management_maps": "Khai thác dữ liệu",
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
+    "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
@@ -392,6 +393,16 @@
     "busi-proc-config-procstep_base_step-placeholder": "--- Lựa chọn Bước cơ bản ---",
     "busi-proc-config-procstep_handling_time": "Thời gian xử lý (giờ)",
     "busi-proc-config-procstep_exp_warning_time": "Thời gian cảnh báo sắp trễ hạn (phút)",
+
+    "process-management-title": "Quản lý quy trình",
+    "process-management-name": "Tên quy trình",
+    "process-management-code": "Mã quy trình",
+    "process-management-edit_title": "Chỉnh sửa quy trình",
+    "process-management-edit_success": "Chỉnh sửa quy trình thành công",
+    "process-management-detail_title": "Thông tin quy trình",
+    "process-management-detail_not_found": "Chưa tồn tại các bước quy trình nghiệp vụ",
+    "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
+    "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",
@@ -2503,10 +2514,19 @@
 	"zoning-management-chemistry-explosives-det-delete-success": "Xóa phân bố quy hoạch hóa chất, vật liệu nổ công nghiệp thành công",
 	"zoning-management-chemistry-explosives-det": "Thông tin chi tiết phân bố điện và năng lượng",
 
-    
-	
-	
 	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
     "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ.",
-    "zoning-management-chose-location": "Chọn địa điểm"
+
+    "category-enterprise-title": "Doanh nghiệp",
+    "category-enterprise-name": "Tên doanh nghiệp",
+    "category-enterprise-code": "Mã doanh nghiệp",
+    "category-enterprise-address": "Địa chỉ",
+    "category-enterprise-detail": "Chi tiết doanh nghiệp",
+    "category-enterprise-phone": "Số điện thoại",
+    "category-enterprise-email": "Email",
+    "category-enterprise-capital": "Vốn điều lệ",
+    "category-enterprise-economic": "Ngành nghề",
+    "category-enterprise-represent": "Người đại diện",
+    "category-enterprise-establish": "Năm thành lập",
+    "category-enterprise-num-labor": "Số lượng lao động"
 }

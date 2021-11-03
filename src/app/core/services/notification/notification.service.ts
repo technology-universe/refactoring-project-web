@@ -33,7 +33,10 @@ export class NotificationService {
 
     this._mqttService.state.subscribe((s: MqttConnectionState) => {
       const status = s === MqttConnectionState.CONNECTED ? 'CONNECTED' : 'DISCONNECTED';
-      if (s == 2) this.onPublishConnectSuccessfull();
+      if (s == 2)  {
+        this.onPublishConnectSuccessfull();
+        this._mqttService.state.unsubscribe();
+      }
       if (s == 0) {
         this._mqttService.state.unsubscribe();
         this.toast.error(this.translate.instant("error_connection_notification_service"))

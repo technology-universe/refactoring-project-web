@@ -1,0 +1,56 @@
+<div class="detail-page">
+    <app-spinner *ngIf="isLoading"></app-spinner>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="group-right-items row">
+                <form class="app-search mr-2">
+                    <div class="position-relative">
+                        <searchbox [id]='"searchEnterprise"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </div>
+                </form>
+                <button (click)="syncConfig()" class="btn btn-warning btnHeader" ><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 20%;" class="text-center">{{'category-enterprise-code' | translate}}
+                            </th>
+                            <th style="width: 35%;">{{'category-enterprise-name' | translate}}</th>
+                            <th style="width: 35%;">{{'category-enterprise-address' | translate}}</th>
+                            <th class="text-center">{{'global_action' | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="let enterprise of listEnterprise">
+                            <td class="text-center" style="height: 45px;">{{enterprise.code}}</td>
+                            <td>{{enterprise.name}}</td>
+                            <td>{{enterprise.address}}</td>
+                            <td class="text-center">
+                                <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
+                                (click)="detail(enterprise.id)"><span class="mdi mdi-eye text-success"></span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="listEnterprise.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+                <ngb-pagination [(page)]="page"
+                    [pageSize]="pageSize"
+                    (pageChange)="changePage($event)"
+                    [collectionSize]="numOfPage" [boundaryLinks]="true"
+                    aria-label="Default pagination"
+                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5"
+                    [rotate]="true" [ellipses]="false"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>

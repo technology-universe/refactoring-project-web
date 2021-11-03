@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CreateRecipientComponent } from './create-recipient.component';
+import { EnterpriseComponent } from './enterprise.component';
 
-describe('CreateRecipientComponent', () => {
-  let component: CreateRecipientComponent;
-  let fixture: ComponentFixture<CreateRecipientComponent>;
+describe('EnterpriseComponent', () => {
+  let component: EnterpriseComponent;
+  let fixture: ComponentFixture<EnterpriseComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CreateRecipientComponent ]
+      declarations: [ EnterpriseComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CreateRecipientComponent);
+    fixture = TestBed.createComponent(EnterpriseComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

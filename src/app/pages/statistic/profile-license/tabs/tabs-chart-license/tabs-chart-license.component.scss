@@ -77,7 +77,7 @@ div.location {
 
 .chartBox{
     position: relative;
-    width: 80%;
+    width: 90%;
     height: 300px;
     margin: auto;
 }
@@ -85,9 +85,8 @@ div.chartBox canvas#myChart{
     position: absolute;
 }
 perfect-scrollbar{
-    height: 90%;
+    height: 95%;
 }
 .card{
-    // height: 360px;
-    height: calc(100vh - 11rem);
+   height: calc(100vh - 18.2rem);
 }
