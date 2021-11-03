@@ -1,18 +1,23 @@
-<ng-template #modal>
-  <div class="modal-header m-auto">
-    <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
-  </div>
-  <div class="modal-body text-center">
-    <b class="mb-2" *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</b>
-    <b class="mb-2" *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</b>
-    <p class="sub-title"></p>
-    <div class="mx-auto">
+<ng-template #modal style="position: relative;">
+    <div class="modal-header m-auto">
+        <span class="mdi mdi-shape-circle-plus text-primary icon-img"></span>
+    </div>
+    <button style="position: absolute; top: 0.5em; right: 0.5em; opacity: 0.5;" type="button" class="close" (click)="close()"><span>×</span></button>
+    <div class="modal-body">
+        <div class="row pt-0">
+            <div class="col-12 text-center">
+                <b class="mb-2" *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</b>
+                <b class="mb-2" *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</b>
+                <!-- <p class="sub-title"></p> -->
+            </div>
+        </div>
+
         <form class="form" [formGroup]='actionFormGroup'>
 
             <input type="hidden" formControlName="id">
 
-            <div class="row">
-                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-parent_label' | translate}}</label>
+            <div class="row ml-2">
+                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-parent_label' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <div class="dropdownTree_container">
                         <input type="text" class="form-control form-control-lg dropdownTree_placeholder" formControlName="parentText"
@@ -44,8 +49,8 @@
                 </div>
             </div>
 
-            <div class="row">
-                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}}</label>
+            <div class="row ml-2">
+                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-name' | translate}}: <span style="color: red;">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
                     <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
@@ -56,15 +61,15 @@
                 </div>
             </div>
 
-            <div class="row">
-                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-description' | translate}}</label>
+            <div class="row ml-2">
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-description' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control form-control-lg" id="description" formControlName="description">
                 </div>
             </div>
             
-            <div class="row">
-                <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-icon' | translate}}</label>
+            <div class="row ml-2">
+                <label for="iconId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-icon' | translate}}:</label>
                 <div class="col-lg-6 col-md-6">
 
                     <div class="dropdownTree_container dropdownTree_icon">
@@ -84,11 +89,11 @@
 
                 </div>
                 <div class="col-lg-2 col-md-1" style="text-align: right;">
-                    <button type="button" class="btn btn-success mr-2 p-2" (click)="openUploadFileModal()"><i class="mdi mdi-upload"></i></button>
+                    <button type="button" class="btn btn-success p-2" style="padding: 0.7rem !important" (click)="openUploadFileModal()"><i class="mdi mdi-upload"></i></button>
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row ml-2">
                 <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
                 <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
                     <hr style="border-top: 1px solid #8c8b8b">
@@ -96,8 +101,8 @@
                 </div>                
             </div>
 
-            <div class="row">
-                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
+            <div class="row ml-2">
+                <label for="valueUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}: <span style="color: red;">*</span></label>
                 <div class="col-lg-8 col-md-7">
                     <select class="custom-select" formControlName="valueUnitId" (change)="onValueUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
@@ -105,8 +110,8 @@
                 </div>
             </div>
 
-            <div class="row">
-                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}</label>
+            <div class="row ml-2">
+                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
                     <input type="text" class="form-control form-control-lg" id="valueTarget" formControlName="valueTarget">
                 </div>
@@ -116,8 +121,8 @@
                 </div>
             </div>
 
-            <div class="row">
-                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}</label>
+            <div class="row ml-2">
+                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
                     <input type="text" class="form-control form-control-lg" id="valueForecast" formControlName="valueForecast">
                 </div>
@@ -127,9 +132,9 @@
                 </div>
             </div>
 
-            <ng-container  *ngIf="report == '2'" >
+            <ng-container *ngIf="report == '2'" >
 
-            <div class="row">
+            <div class="row ml-2">
                 <label style="height: 0px !important;" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></label>
                 <div style="position: relative; padding: 0px !important;" class="col-lg-8 col-md-7">
                     <hr style="border-top: 1px solid #8c8b8b">
@@ -137,8 +142,8 @@
                 </div>                
             </div>
 
-            <div class="row">
-                <label for="amountUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}</label>
+            <div class="row ml-2">
+                <label for="amountUnitId" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'category-exim-good-unit' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <select class="custom-select" formControlName="amountUnitId" (change)="onAmountUnitChange($event.target.value)">
                         <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
@@ -146,8 +151,8 @@
                 </div>
             </div>
 
-            <div class="row">
-                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}</label>
+            <div class="row ml-2">
+                <label for="targetValue" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-targetValue' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
                     <input type="text" class="form-control form-control-lg" id="amountTarget" formControlName="amountTarget">
                 </div>
@@ -157,8 +162,8 @@
                 </div>
             </div>
 
-            <div class="row">
-                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}</label>
+            <div class="row ml-2">
+                <label for="forecast" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-target-forecast' | translate}}:</label>
                 <div class="col-lg-4 col-md-3">
                     <input type="text" class="form-control form-control-lg" id="amountForecast" formControlName="amountForecast">
                 </div>
@@ -169,12 +174,14 @@
             </div>
 
             </ng-container>
+
+            <div class="row">
+                <div class="col-12 text-center">
+                    <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                    <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
+                </div>
+            </div>
         </form>
-
-
-      <button type="button" class="btn btn-success mr-2 p-2" (click)="submit()">{{'global_submit' | translate}}</button>
-      <button type="button" class="btn btn-secondary p-2" (click)="close()">{{'global_cancel' | translate}}</button>
-    </div>
   </div>
 </ng-template>
 

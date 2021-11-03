@@ -250,6 +250,8 @@ export class EditorWidgetComponent implements OnInit {
     else {
       let check : boolean = true;
       let isHaveCoordFields : boolean = true;
+      //remove title before review
+      this.excelFileData.shift();
       this.excelFileData.map(e => {
         if (!e.ShapeCoords) {
           isHaveCoordFields = false;

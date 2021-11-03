@@ -58,6 +58,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
+    
     this.searchData(this.sortBy, this.sortOrder, this.searchKey)
   }
 

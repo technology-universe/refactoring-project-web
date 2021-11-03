@@ -131,15 +131,15 @@
                             </div>
                         </div>
 
-                        <!-- Nhật ký qui hoạch -->
+                        <!-- Nhật ký quy hoạch -->
                         <div class="row" *ngIf="!isCreatePage">
                             <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg"
-                                        placeholder="(Chưa có nhật ký qui hoạch nào)" value="{{ diary }}" disabled>
+                                        placeholder="(Chưa có nhật ký quy hoạch nào)" value="{{ diary }}" disabled>
                                     <div class="input-group-append">
-                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký qui hoạch"
+                                        <button class="btn btn-success ml-2" title="Danh sách nhật ký quy hoạch"
                                             (click)="openDiaryPlanning()" [hidden]="isDisabledButton"><i
                                                 class="mdi mdi-dots-horizontal"></i></button>
                                     </div>
@@ -161,10 +161,10 @@
                     </div>
 
                     <div class="col-12 text-right" style="padding-right: 50px">
-                        <button class="btn btn-primary p-2" (click)="submit()"><span
+                        <button class="btn btn-success p-2" (click)="submit()"><span
                                 class="mdi mdi-content-save"></span> {{'global_submit' |
                             translate}}</button>
-                        <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
                             {{'global_cancel' | translate}}</button>
                     </div>
 

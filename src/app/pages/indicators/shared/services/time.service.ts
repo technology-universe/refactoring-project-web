@@ -16,28 +16,6 @@ export class TimeService {
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie(CacheConst.USER_TOKEN)
     }
-
-    getYear(){
-        let formYear = 2020;
-        let toYear = (new Date()).getFullYear() + 1;
-
-        let years: string[] = [];
-        for(let i = toYear ; i >= formYear ; --i){
-            years.push(i.toString());
-        }
-        return years;
-    }
-
-    getOrigin(){
-        let formYear = 2010;
-        let toYear = (new Date()).getFullYear() + 1;
-
-        let origins: string[] = [];
-        for(let i = toYear ; i >= formYear ; --i){
-            origins.push(i.toString());
-        }
-        return origins;
-    }
     
     getList() {
         const headers = new HttpHeaders({
@@ -67,8 +45,24 @@ export class TimeService {
 
     }
 
-    update(data: TimeModel) {
+    createData(year: number) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
 
+          const url = this.apiUrl.concat(Constant.INDICATOR_TIME_CREATEDATA).replace('{year}', year.toString());
+          return this.http.post(url, null, {headers: headers});  
+    }
+
+    update(data: TimeModel) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+          });
+          
+          const url = this.apiUrl.concat(Constant.INDICATOR_TIME_UPDATE).replace('{id}', data.id);
+          return this.http.put(url, data, {headers: headers});
     }
 
     delete(id: string) {

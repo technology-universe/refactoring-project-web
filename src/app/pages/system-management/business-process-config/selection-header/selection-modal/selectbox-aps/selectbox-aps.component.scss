@@ -22,6 +22,9 @@
                 color: black;
             }
         }
+        &[disabled] {
+            background-color: #eee;
+        }
     }
 
     .dropdown-items{

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Input, Output, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -8,6 +8,8 @@ import { TradeSectorModel } from '../../shared/models/trade-sector.model';
 import { TradeSectorService } from '@app/pages/zoning-management/shared/services/trade-sector.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { TradeSectorCreateComponent } from '../trade-sector-create/trade-sector-create.component';
+import { TradeSectorDetailComponent } from '../trade-sector-detail/trade-sector-detail.component';
 
 @Component({
   selector: 'detail-trade-sector',
@@ -16,15 +18,16 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 })
 export class DetailTradeSectorComponent implements OnInit {
 
-  //@Input() indCltId: string;
+  @Input() marketId: string;
   @Output() onClose = new EventEmitter<object>();
-  @ViewChild(ConfirmModalComponent) deleteModal;
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
   @Output() onAction = new EventEmitter<object>();
+  @ViewChild(ConfirmModalComponent) _deleteModal;
+  @ViewChild(TradeSectorDetailComponent) _tradeSectorComponent;
+  @ViewChild(TradeSectorCreateComponent) _createMarket
 
-  tradeSector: TradeSectorModel = this.service.sample
+  tradeSector: TradeSectorModel = this.service.sample;
   isHidden: boolean = true;
-  indCltId: string;
 
   // delete modal
   title: string;
@@ -48,7 +51,7 @@ export class DetailTradeSectorComponent implements OnInit {
 
   open() {
     this.isHidden = false;
-    this.service.tradeSectorId = this.indCltId
+    this.service.marketDetailId = this.marketId;
     this.getDetail();
   }
 
@@ -59,7 +62,7 @@ export class DetailTradeSectorComponent implements OnInit {
 
   getDetail() {
     try {
-      this.service.getDetail(this.indCltId).subscribe(rs => {
+      this.service.getDetail(this.marketId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.tradeSector = result.data;
@@ -75,37 +78,31 @@ export class DetailTradeSectorComponent implements OnInit {
   }
 
   edit() {
-    // tạm
-    // this._createClusters.indCltId = this.indCltId
-    // this._createClusters.open();
-    this.onAction.emit({
-      type: "edit",
-      id: this.indCltId
-    });
-    this.close();
+    this._createMarket.marketId = this.marketId;
+    this._createMarket.open();
   }
 
   closeCreateComponent() {
-    this.getDetail()
+    this.marketId = this.service.marketDetailId;
+    this.getDetail();
   }
 
 
   delete() {
-    this.title = "zoning-management-ind-cluster-confirmdelete_title";
-    this.subTitle = "zoning-management-ind-cluster-confirmdelete_subtitle";
+    this.title = "zoning-management-market-confirmdelete_title";
+    this.subTitle = "zoning-management-market-confirmdelete_subtitle";
     this.modalType = "delete";
-    this.deleteModal.open(this.indCltId);
+    this._deleteModal.open(this.marketId);
   }
 
   submit() {
-    this.deleteModal.close();
+    this._deleteModal.close();
     try {
       this.service.delete(this.tradeSector.id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
-
-          this.back()
+          this.toast.success(this.translate.instant('zoning-management-market-delete-success'));
+          this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -119,33 +116,36 @@ export class DetailTradeSectorComponent implements OnInit {
 
   downloadFile() {
     if (this.tradeSector.attachedFile == '' || this.tradeSector.attachedFile == null) {
-      this.toast.error(this.translate.instant('file-download-invalid'))
+      this.toast.error(this.translate.instant('file-download-invalid'));
     }
     else {
-      window.open(this.tradeSector.attachedFile)
+      window.open(this.tradeSector.attachedFile);
     }
   }
 
-  //#region industrial cluster detail
-  openIndustrialClusterDetail(type: string) {
-    // tạm
-    // if (type == 'CCN_MOI'){
-    //     this._industrialClusterDetailComponent.numOfIndClusterDetail = this.tradeSector.numOfNewIndClt
+  //#region trade sector
+  opentradeSectorDetail() {
+    // if (type == 'CHO_MOI') {
+    //   this._tradeSectorComponent.numOftradeSector = this.tradeSector.numOfEtlMark
     // }
-    // else if (type == 'CCN_CHINHTRANG') {
-    //     this._industrialClusterDetailComponent.numOfIndClusterDetail = this.tradeSector.numOfUpgIndClt
+    // else if (type == 'CHO_GIAITOA') {
+    //   this._tradeSectorComponent.numOftradeSector = this.tradeSector.numOfDslMark
     // }
-    // else if (type == 'CCN_MORONG') {
-    //     this._industrialClusterDetailComponent.numOfIndClusterDetail = this.tradeSector.numOfNewIndCltExp
+    // else if (type == 'CHO_NANGCAP') {
+    //   this._tradeSectorComponent.numOftradeSector = this.tradeSector.numOfUpgMark
     // }
-    // else {}
-    // this._industrialClusterDetailComponent.industrialClusterCode = this.tradeSector.code;
-    // this._industrialClusterDetailComponent.typeIndClt = type;
-    // this._industrialClusterDetailComponent.open();
+    // else if (type == 'CHO_DUAKHOIQH') {
+    //   this._tradeSectorComponent.numOftradeSector = this.tradeSector.numOfMarkCanPln
+    // }
+    // else { }
+    this._tradeSectorComponent.marketCode = this.tradeSector.code;
+    // this._tradeSectorComponent.typeMarket = type;
+    this._tradeSectorComponent.open();
   }
 
-  closeIndustrialClusterDetail() {
-    this.getDetail()
+  closetradeSectorDetail() {
+    this.marketId = this.service.marketDetailId;
+    this.getDetail();
   }
 
   choseLocation() {
@@ -153,11 +153,10 @@ export class DetailTradeSectorComponent implements OnInit {
     this.isHidden = true;
   }
 
-  async unHide() {
-    // tạm
-    // this.isHidden = false;
-    // await this._createClusters.unHide().toPromise();
+  unHide() {
+    this.isHidden = false;
+    this._tradeSectorComponent.unHide();
   }
-
+  //#endregion
 
 }

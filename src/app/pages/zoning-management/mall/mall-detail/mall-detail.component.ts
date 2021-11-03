@@ -7,8 +7,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
-import { MallCreateComponent } from '../mall-create/mall-create.component';
 import { MallDetailCreateComponent } from './mall-detail-create/mall-detail-create.component';
 import { MallDetailService } from '../../shared/services/mall-detail.service';
 import { MallDetailModel } from '../../shared/models/mall.model';
@@ -82,7 +80,7 @@ export class MallDetailComponent implements OnInit {
         if (result.code == 0) {
           this.listMallDetail = result.data;
           this.listMallDetail = this.listMallDetail.filter(item => item.typeDetail.code === type
-                                               && item.mallCode == this.mallCode);
+            && item.mallCode == this.mallCode);
         } else {
           this.toast.error(result.message);
         }
@@ -160,22 +158,22 @@ export class MallDetailComponent implements OnInit {
 
   //#region industrial cluster detail create
   openMallDetailCreate(mallDetId: string, isEdit: number) {
-    if (mallDetId == '' && isEdit == 1) {
-      let parent = this.numOfMallDetail
-      let child = this.listMallDetail.length
-      if (parent == null || parent == '') {
-        // DO NOTHING
-      }
-      else {
-        let numParent = Number(parent)
-        if (child < numParent) {
-          // DO NOTHING
-        }
-        else {
-          return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
-        }
-      }
-    }
+    // if (mallDetId == '' && isEdit == 1) {
+    //   let parent = this.numOfMallDetail
+    //   let child = this.listMallDetail.length
+    //   if (parent == null || parent == '') {
+    //     // DO NOTHING
+    //   }
+    //   else {
+    //     let numParent = Number(parent)
+    //     if (child < numParent) {
+    //       // DO NOTHING
+    //     }
+    //     else {
+    //       return this.toast.error(this.translate.instant('zoning-management-det-create-invalid'))
+    //     }
+    //   }
+    // }
     if (!this.isShowIndCltDetailCreate) {
       this._mallDetailCreate.mallCode = this.mallCode;
       this._mallDetailCreate.typeMall = this.typeMall;
@@ -191,7 +189,6 @@ export class MallDetailComponent implements OnInit {
   closeMallDetailCreate() {
     this.typeMall = this._mallDetailCreate.typeMall
     this.mallCode = this._mallDetailCreate.mallCode
-
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
     this.isShowIndCltDetailCreate = false;
   }
@@ -201,7 +198,7 @@ export class MallDetailComponent implements OnInit {
     this._detailComponent.mallDetailId = id
     this._detailComponent.mallCode = this.mallCode
     this._detailComponent.typeMall = this.typeMall;
-    this._detailComponent.open()    
+    this._detailComponent.open()
   }
 
   closeDetailComponent() {

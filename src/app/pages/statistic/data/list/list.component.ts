@@ -27,7 +27,7 @@ export class ListComponent implements OnInit {
   selectedStatsId: string = "";
 
   page: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 8;
   collectionSize = 0;
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
@@ -81,6 +81,8 @@ export class ListComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(result.message);
             this.loadData();
+            this.statistictService.shreData('change');
+            this.statistictService.shreStatistic('');
             this.deleteModal.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

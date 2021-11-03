@@ -87,6 +87,7 @@ export class FileStatusComponent implements OnInit {
         this.page = 1
         this.isSearch = true
         this.searchKey = $event['search_string']
+        
         this.loadData(this.sortBy, this.sortOrder, this.searchKey);
     }
 

@@ -7,7 +7,6 @@ import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
 import { TradeSectorService } from '@app/pages/zoning-management/shared/services/trade-sector.service';
 import { TradeSectorModel } from '../../shared/models/trade-sector.model';
-// import { IndustrialClusterDetailComponent } from '../industrial-cluster-detail/industrial-cluster-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
@@ -17,6 +16,8 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { AuthService } from '@core/services/auth/auth.service';
+import { TradeSectorDetailComponent } from '../trade-sector-detail/trade-sector-detail.component';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'trade-sector-create',
@@ -28,12 +29,12 @@ export class TradeSectorCreateComponent implements OnInit {
   /********************************
     **Component thêm, sửa thông tin quy hoạch ngành thương mại**
     ********************************/
-  // @ViewChild(IndustrialClusterDetailComponent) _industrialClusterDetailComponent;
+  @ViewChild(TradeSectorDetailComponent) _detail;
   @ViewChild(FileUploadComponent) uploadFileModal;
   @ViewChild(TargetPlanningComponent) _targetPlanningComponent;
   @ViewChild(DiaryPlanningComponent) _diaryPlanningComponent;
 
-  @Input() indCltId: string;
+  @Input() marketId: string;
   @Input() passStageCode: string;
   @Input() modeView: string;
   @Output() onClose = new EventEmitter<object>();
@@ -43,11 +44,11 @@ export class TradeSectorCreateComponent implements OnInit {
   activeUrl: string = "";
   isCreatePage: boolean;
   actionFormGroup: FormGroup;
-  tradeSector: TradeSectorModel;
+  marketDetail: TradeSectorModel;
   isHidden: boolean = true;
-  isShowIndCltDet: boolean = false;
-  industrialClusterCode: string = "";
-  typeIndClt: string = "";
+  isShowDet: boolean = false;
+  marketCode: string = "";
+  typeMarket: string = "";
 
   liststageCodes: StageModel[] = []
   isDisabledButton: boolean = false
@@ -181,6 +182,10 @@ export class TradeSectorCreateComponent implements OnInit {
     return this.actionFormGroup.get('otherContent')
   }
 
+  get numOfPlanning() {
+    return this.actionFormGroup.get('numOfPlanning')
+  }
+
   get actionFormGroupControl() {
     return this.actionFormGroup.controls;
   }
@@ -189,38 +194,39 @@ export class TradeSectorCreateComponent implements OnInit {
   //#region load data & crud data
   loadData() {
     try {
-      this.service.getDetail(this.indCltId).subscribe(rs => {
+      this.service.getDetail(this.marketId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.tradeSector = result.data;
+          this.marketDetail = result.data;
           this.actionFormGroup.setValue({
-            'id': this.tradeSector.id,
-            'code': this.tradeSector.code,
-            'stageCode': this.tradeSector.stageCode,
-            'attachedFile': this.tradeSector.attachedFile == null ? '' : this.tradeSector.attachedFile,
-            'avgGrowOfMRAT': this.tradeSector.avgGrowOfMRAT == null ? '' : this.tradeSector.avgGrowOfMRAT,
-            'revOfMRAT': this.tradeSector.revOfMRAT,
-            'avgGrowOfExp': this.tradeSector.avgGrowOfExp,
-            'revOfExp': this.tradeSector.revOfExp,
-            'revOfImp': this.tradeSector.revOfImp,
-            'note': this.tradeSector.note == null ? '' : this.tradeSector.note,
-            'isActive': this.tradeSector.isActive == '1' ? true : false,
-            // 'createdAt': this.tradeSector.createdAt,
-            // 'updatedAt': this.tradeSector.updatedAt,
-            'devByZone': !this.tradeSector.devByZone ? '' : this.tradeSector.devByZone,
-            'devByMarket': !this.tradeSector.devByMarket ? '' : this.tradeSector.devByMarket,
-            'devByEco': !this.tradeSector.devByEco ? '' : this.tradeSector.devByEco,
-            'devEcom': !this.tradeSector.devEcom ? '' : this.tradeSector.devEcom,
-            'devMarket': !this.tradeSector.devMarket ? '' : this.tradeSector.devMarket,
-            'devPetrol': !this.tradeSector.devPetrol ? '' : this.tradeSector.devPetrol,
-            'devExElement': !this.tradeSector.devExElement ? '' : this.tradeSector.devExElement,
-            'devSupportIns': !this.tradeSector.devSupportIns ? '' : this.tradeSector.devSupportIns,
-            'devWithIns': !this.tradeSector.devWithIns ? '' : this.tradeSector.devWithIns,
-            'devWithPlainning': !this.tradeSector.devWithPlainning ? '' : this.tradeSector.devWithPlainning,
-            'devWithTourist': !this.tradeSector.devWithTourist ? '' : this.tradeSector.devWithTourist,
-            'devInfrastructure': !this.tradeSector.devInfrastructure ? '' : this.tradeSector.devInfrastructure,
-            'capitalAndLand': !this.tradeSector.capitalAndLand ? '' : this.tradeSector.capitalAndLand,
-            'otherContent': !this.tradeSector.otherContent ? '' : this.tradeSector.otherContent
+            'id': this.marketDetail.id,
+            'code': this.marketDetail.code,
+            'stageCode': this.marketDetail.stageCode,
+            'attachedFile': this.marketDetail.attachedFile == null ? '' : this.marketDetail.attachedFile,
+            'avgGrowOfMRAT': this.marketDetail.avgGrowOfMRAT == null ? '' : this.marketDetail.avgGrowOfMRAT,
+            'revOfMRAT': this.marketDetail.revOfMRAT,
+            'avgGrowOfExp': this.marketDetail.avgGrowOfExp,
+            'revOfExp': this.marketDetail.revOfExp,
+            'revOfImp': this.marketDetail.revOfImp,
+            'note': this.marketDetail.note == null ? '' : this.marketDetail.note,
+            'isActive': this.marketDetail.isActive == '1' ? true : false,
+            // 'createdAt': this.marketDetail.createdAt,
+            // 'updatedAt': this.marketDetail.updatedAt,
+            'devByZone': !this.marketDetail.devByZone ? '' : this.marketDetail.devByZone,
+            'devByMarket': !this.marketDetail.devByMarket ? '' : this.marketDetail.devByMarket,
+            'devByEco': !this.marketDetail.devByEco ? '' : this.marketDetail.devByEco,
+            'devEcom': !this.marketDetail.devEcom ? '' : this.marketDetail.devEcom,
+            'devMarket': !this.marketDetail.devMarket ? '' : this.marketDetail.devMarket,
+            'devPetrol': !this.marketDetail.devPetrol ? '' : this.marketDetail.devPetrol,
+            'devExElement': !this.marketDetail.devExElement ? '' : this.marketDetail.devExElement,
+            'devSupportIns': !this.marketDetail.devSupportIns ? '' : this.marketDetail.devSupportIns,
+            'devWithIns': !this.marketDetail.devWithIns ? '' : this.marketDetail.devWithIns,
+            'devWithPlainning': !this.marketDetail.devWithPlainning ? '' : this.marketDetail.devWithPlainning,
+            'devWithTourist': !this.marketDetail.devWithTourist ? '' : this.marketDetail.devWithTourist,
+            'devInfrastructure': !this.marketDetail.devInfrastructure ? '' : this.marketDetail.devInfrastructure,
+            'capitalAndLand': !this.marketDetail.capitalAndLand ? '' : this.marketDetail.capitalAndLand,
+            'otherContent': !this.marketDetail.otherContent ? '' : this.marketDetail.otherContent,
+            'numOfPlanning': !this.marketDetail.numOfPlanning ? '' : this.marketDetail.numOfPlanning,
           });
 
           this.loadTarget();
@@ -264,7 +270,8 @@ export class TradeSectorCreateComponent implements OnInit {
       devWithTourist: new FormControl(''),
       devInfrastructure: new FormControl(''),
       capitalAndLand: new FormControl(''),
-      otherContent: new FormControl('')
+      otherContent: new FormControl(''),
+      numOfPlanning: new FormControl('', [Validator.IntegerValidator])
     });
   }
 
@@ -275,7 +282,7 @@ export class TradeSectorCreateComponent implements OnInit {
   submit() {
     const form = this.actionFormGroup.value;
     let data = form as TradeSectorModel;
-
+    if (data) this.trimAndRemoveDoubleSpace(data);
     const reqObjectData = {
       'id': data.id ? data.id : null,
       'code': data.code,
@@ -301,7 +308,8 @@ export class TradeSectorCreateComponent implements OnInit {
       'devWithTourist': data.devWithTourist ? data.devWithTourist : null,
       'devInfrastructure': data.devInfrastructure ? data.devInfrastructure : null,
       'capitalAndLand': data.capitalAndLand ? data.capitalAndLand : null,
-      'otherContent': data.otherContent ? data.otherContent : null
+      'otherContent': data.otherContent ? data.otherContent : null,
+      'numOfPlanning': data.numOfPlanning ? data.numOfPlanning : null
     }
     if (data.id.toString() === '') {
       // Tạo mới
@@ -344,11 +352,11 @@ export class TradeSectorCreateComponent implements OnInit {
 
   //#region event emitter
   open() {
-    this.service.tradeSectorId = this.indCltId
+    this.service.marketDetailId = this.marketId
     this.isHidden = false;
     this.initFormGroup();
     this.getStage()
-    if (this.indCltId !== "") {
+    if (this.marketId !== "") {
       this.isCreatePage = false;
       this.loadData();
     } else {
@@ -363,7 +371,7 @@ export class TradeSectorCreateComponent implements OnInit {
   close() {
     this.isHidden = true;
     // reset value
-    this.tradeSector = null
+    this.marketDetail = null
     this.liststageCodes = []
     this.isDisabledButton = false;
     //
@@ -375,61 +383,36 @@ export class TradeSectorCreateComponent implements OnInit {
     this.isHidden = true;
   }
 
-  unHide() {
-    // tạm
-    // this.isHidden = false;
-    // this._industrialClusterDetailComponent.unHide();
-  }
-  //#endregion
-
-  //#region industrial cluster detail // sẽ xóa
-  openIndustrialClusterDetail(type: string) {
-    // tạm
-    // if (!this.isShowIndCltDet) {
-    //     if (type == 'CCN_MOI'){
-    //         this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfNewIndClt.value
-    //     }
-    //     else if (type == 'CCN_CHINHTRANG') {
-    //         this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfUpgIndClt.value
-    //     }
-    //     else if (type == 'CCN_MORONG') {
-    //         this._industrialClusterDetailComponent.numOfIndClusterDetail = this.actionFormGroup.controls.numOfNewIndCltExp.value
-    //     }
-    //     else {}
-    //     this.industrialClusterCode = this.tradeSector.code;
-    //     this._industrialClusterDetailComponent.industrialClusterCode = this.industrialClusterCode;
-    //     this._industrialClusterDetailComponent.typeIndClt = type;
-    //     this._industrialClusterDetailComponent.open();
-    //     this.isShowIndCltDet = !this.isShowIndCltDet;
-    // }
-    // else this._industrialClusterDetailComponent.close();
-  }
-
-  closeIndustrialClusterDetail() {
-    this.isCreatePage = false
-    this.isShowIndCltDet = false;
-    this.indCltId = this.service.tradeSectorId;
-    this.getStage();
-    this.loadData();
-  }
-  //#endregion
-
-  //#region primary industry
-  openPriIndustry() {
-  }
-  //#endregion
-
-  changeActive() {
-    if (this.actionFormGroup.get('isActive').value === 1) {
-      this.actionFormGroup.patchValue({
-        isActive: 1,
-      });
-    } else {
-      this.actionFormGroup.patchValue({
-        isActive: 0,
-      });
+  //#region market detail
+  openMarketDetail() {
+    if (!this.isShowDet) {
+      // if (type == 'CHO_MOI') {
+      //   this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfEtlMark.value
+      // }
+      // else if (type == 'CHO_GIAITOA') {
+      //   this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfDslMark.value
+      // }
+      // else if (type == 'CHO_NANGCAP') {
+      //   this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfUpgMark.value
+      // }
+      // else if (type == 'CHO_DUAKHOIQH') {
+      //   this._marketDetailComponent.numOfMarketDetail = this.actionFormGroup.controls.numOfMarkCanPln.value
+      // }
+      this.marketCode = this.marketDetail.code;
+      this._detail.marketCode = this.marketCode;
+      //this._marketDetailComponent.typeMarket = type;
+      this._detail.open();
+      this.isShowDet = !this.isShowDet;
     }
+    else this._detail.close();
   }
+
+  closeMarketDetail() {
+    this.isShowDet = false;
+	this.loadData();
+  }
+  //#endregion
+
 
   getStage() {
     try {
@@ -472,20 +455,20 @@ export class TradeSectorCreateComponent implements OnInit {
 
 
   openTargetPlanning() {
-    this._targetPlanningComponent.planId = this.tradeSector.id;
+    this._targetPlanningComponent.planId = this.marketDetail.id;
     this._targetPlanningComponent.classCode = "ITPIndustrialClusterDetail";
     this._targetPlanningComponent.open();
   }
 
   openDiaryPlanning() {
-    this._diaryPlanningComponent.planId = this.tradeSector.id;
+    this._diaryPlanningComponent.planId = this.marketDetail.id;
     this._diaryPlanningComponent.classCode = "ITPIndustrialClusterDetail";
     this._diaryPlanningComponent.open();
   }
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.tradeSector.id, "ITPIndustrialClusterDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfPlanning = result.data.length;
@@ -498,7 +481,7 @@ export class TradeSectorCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.tradeSector.id, "ITPIndustrialClusterDetail").subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -506,6 +489,17 @@ export class TradeSectorCreateComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
+    }
+  }
+
+  trimAndRemoveDoubleSpace(data: any) {
+    for (const [key, value] of Object.entries(data)) {
+      if (value instanceof Array ||typeof value == "boolean") {
+        continue;
+      } else {
+        let va = Basic.trimAndRemoveDoubleSpace(value as string);
+        data[key] = va;
+      }
     }
   }
 

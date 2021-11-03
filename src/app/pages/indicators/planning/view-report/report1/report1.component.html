@@ -7,7 +7,13 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+                <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
+
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewData' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -21,6 +27,8 @@
                             <span>{{'indicator-valuetarget' | translate}}</span>
 
                             <div class="group-right-items row">
+                                <button class="btn btn-primary" (click)="openForecastModal()"><i class="mdi mdi-chart-line"></i> Dự báo năm</button>
+
                                 <button class="btn btn-primary" (click)="exportExcel()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-export" | translate}}</button>
                                 <button class="btn btn-primary" (click)="exportExcelFull()"><i class="mdi mdi-file-excel"></i> {{"indicator-report-exportFull" | translate}}</button>
                             </div>
@@ -34,7 +42,7 @@
                                         {{ time.label }}
                                     </th>
 
-                                    <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
+                                    <th class="MainTable_RowHeader" *ngIf="month != 1">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</th> 
                                     <th class="MainTable_RowHeader">Tháng {{this.month}} so với tháng cùng kỳ năm trước</th> 
                                     <th class="MainTable_RowHeader">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</th>
                                 </tr>
@@ -49,7 +57,7 @@
                                         {{ rowData[time.id] }}
                                     </td>
 
-                                    <td class="MainTable_RowData">{{rowData.compare1}}</td>
+                                    <td class="MainTable_RowData" *ngIf="month != 1">{{rowData.compare1}}</td>
                                     <td class="MainTable_RowData">{{rowData.compare2}}</td>
                                     <td class="MainTable_RowData">{{rowData.compare3}}</td>
                                 </tr>
@@ -62,3 +70,5 @@
         </div>
     </div>
 </div>
+
+<app-planning-forecast #PlanningForecastModal></app-planning-forecast>

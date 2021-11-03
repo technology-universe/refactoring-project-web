@@ -72,6 +72,7 @@ export class NationalityComponent implements OnInit {
         this.page = 1
         this.isSearch = true
         this.searchKey = $event['search_string']
+        
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
     }
 

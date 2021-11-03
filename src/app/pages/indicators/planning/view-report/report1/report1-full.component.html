@@ -7,7 +7,13 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+
+                <li *ngIf="module == 'planning'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/planning">{{'sidebar-menu-indicators_planning' | translate}}</a></li>
+                <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
+                <li *ngIf="module == 'report'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/report">{{'sidebar-menu-indicators_report' | translate}}</a></li>
+
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan_buttonViewReport' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -59,7 +65,7 @@
                             <td rowspan="2">TT</td>
                             <td rowspan="2">Chỉ tiêu</td>
                             <td [attr.colspan]="data.length">Các tháng năm {{this.year}} so với tháng bình quân năm gốc {{ this.planDetail.origin }}</td>                          
-                            <td rowspan="2">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</td> 
+                            <td rowspan="2" *ngIf="month != 1">Tháng {{this.month}} so với tháng {{this.month - 1}} của năm báo cáo</td> 
                             <td rowspan="2">Tháng {{this.month}} so với tháng cùng kỳ năm trước</td> 
                             <td rowspan="2">Lũy kế đến tháng {{this.month}} so với lũy kế cùng kỳ năm trước</td>
                             <!-- <td rowspan="2">{{"indicator-valuetarget-compare1" | translate}}</td>
@@ -79,7 +85,7 @@
                             </td>
                             <td>{{times.length + 1}}</td>
                             <td>{{times.length + 2}}</td>
-                            <td>{{times.length + 3}}</td>
+                            <td *ngIf="month != 1">{{times.length + 3}}</td>
                         </tr>
                         <ng-container *ngFor="let vl of data[0]; let i = index">
                             <tr class="MainTable_Row">
@@ -89,7 +95,7 @@
                                     <ng-container *ngFor="let vlArr of data; let j = index">
                                         <td>{{ (data[j])[i].value }}</td>
                                     </ng-container>
-                                <td *ngIf="currentValueModel">{{ currentValueModel[i].compare1 }}</td>
+                                <td *ngIf="currentValueModel && month != 1">{{ currentValueModel[i].compare1 }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare2 }}</td>
                                 <td *ngIf="currentValueModel">{{ currentValueModel[i].compare3 }}</td>
                             </tr>

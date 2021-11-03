@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -11,6 +11,13 @@ import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { environment } from '@env/environment';
+import { UserDataModel } from '../models/auth.model';
+import { IMqttMessage } from "ngx-mqtt";
+import { NotificationService } from "@core/services/notification/notification.service";
+import { Subscription } from 'rxjs';
+import { Basic } from '@app/core/lib/basic';
+import { NotificationMessageModel } from '@shared/models/global.model';
+import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 
 @Component({
   selector: 'app-sidebar',
@@ -30,20 +37,32 @@ export class SidebarComponent implements OnInit {
   userLastname: string = "T";
   userFirstname: string = "H";
   isCollapsedSidebar: boolean = false;
+  currentUser: UserDataModel = new UserDataModel;
+
+  subscription: Subscription;
+  subsFromConnectionSuccess: Subscription;
+  subsFromAvatarChange: Subscription;
+  subsFromCollapseMenu: Subscription;
+
+  type: string = "warning";
+  content: string = "";
+  title: string = "";
+  @ViewChild(NotifyModalComponent) _notiModal: NotifyModalComponent;
 
   constructor(private routerService: Router, public translate: TranslateService, private pubSubService: PubSubService,
-    private authService: AuthService, public toast: ToastrService) {
+    private authService: AuthService, public toast: ToastrService,
+    private readonly notificationService: NotificationService) {
     this.routerService.events.subscribe((val) => {
       if (val instanceof NavigationEnd) {
         this.activeUrl = location.pathname;
       }
     })
 
-    this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
+    this.subsFromAvatarChange = this.pubSubService.onChangeAvatarSubjectEvent.subscribe(data => {
       this.checkImg();
     });
 
-    this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
+    this.subsFromCollapseMenu = this.pubSubService.onCollapsedSidebarSubjectEvent.subscribe(data => {
       this.isCollapsedSidebar = this.checkIsCollapsed();
     });
 
@@ -58,6 +77,8 @@ export class SidebarComponent implements OnInit {
     this.getUsername();
     this.initSidebarData();
     this.initSearchMenu("searchMenuInput");
+    this.subscribeToTopic();
+    //this.checkToken();
   }
 
   ngAfterViewInit() {
@@ -76,12 +97,47 @@ export class SidebarComponent implements OnInit {
       });
     });
   }
+    
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+    this.subsFromConnectionSuccess.unsubscribe();
+    this.subsFromAvatarChange.unsubscribe();
+    this.subsFromCollapseMenu.unsubscribe();
+  }
+
+  checkAdmin(user: UserDataModel) :boolean{
+    if (user.role) {
+      if (user.role.code === "ADMIN") return true
+      else return false
+    }
+    else return false;
+  }
+
+  checkToken(){
+    try {
+      this.authService.checkToken().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentUser = result.data as UserDataModel;
+          this.isAdmin = this.checkAdmin(this.currentUser);
+          // CacheAll.setCookie(CacheConst.USER_ID, this.currentUser.id, TTL.TOKEN);
+          // CacheAll.setCookie(CacheConst.USER_IMAGE, this.currentUser.avatarUrl, TTL.TOKEN);
+          // CacheAll.setCookie(CacheConst.USER_TOKEN, this.currentUser., TTL.TOKEN);
+          // CacheAll.setCookie(CacheConst.USER_DETAIL, Base64.encode(JSON.stringify(data.user)), TTL.TOKEN);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    // if (this.avatarUrl == "" || this.avatarUrl == "undefined") return false
-    // else return true;
     return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
@@ -164,6 +220,10 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/criteria-config"
           },
           {
+            name: "Cấu hình thuộc tính",
+            routerLink: "/system-management/field-config"
+          },
+          {
             name: "Cấu hình lịch công tác",
             routerLink: "/system-management/schedule"
           },
@@ -188,13 +248,13 @@ export class SidebarComponent implements OnInit {
             routerLink: "/category/industry-and-trade/1",
           }
         ]
-      }, {
-        name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
-        routerLink: "/major-handling",
-        icon: "mdi-checkbox-multiple-marked-outline",
-        isExpand: false,
-        isAdmin: false,
-        child: []
+      // }, {
+      //   name: "Xử lý nghiệp vụ", //"sidebar-menu-major_handling",
+      //   routerLink: "/major-handling",
+      //   icon: "mdi-checkbox-multiple-marked-outline",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: []
       }, {
         name: "Quản lý dữ liệu",
         routerLink: "/data-management",
@@ -226,26 +286,26 @@ export class SidebarComponent implements OnInit {
           routerLink: "/zoning-management/stage",
         }]
       }, {
-        name: "Quản lý chỉ tiêu",
+        name: this.translate.instant("sidebar-menu-indicators"),
         routerLink: "/indicators",
         icon: "mdi-gauge",
         isExpand: false,
         isAdmin: false,
         child: [
           {
-            name: "Kế hoạch, chỉ tiêu",
+            name: this.translate.instant("sidebar-menu-indicators_planning"),
             routerLink: "/indicators/planning",
           },
           {
-            name: "Cập nhật dữ liệu cho các chỉ tiêu",
+            name: this.translate.instant("sidebar-menu-indicators_valuetarget"),
             routerLink: "/indicators/value-target",
           },
           {
-            name: "Xem báo cáo",
+            name: this.translate.instant("sidebar-menu-indicators_report"),
             routerLink: "/indicators/report",
           },
           {
-            name: "Cấu hình năm báo cáo",
+            name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
           }
         ]
@@ -267,26 +327,26 @@ export class SidebarComponent implements OnInit {
           name: "Mẫu báo cáo",
           routerLink: "/statistic/sample",
         }]
-      }, {
-        name: "Báo cáo doanh nghiệp",
-        routerLink: "/business-report",
-        icon: "mdi-office-building",
-        isExpand: false,
-        isAdmin: false,
-        child: [
-          {
-            name: "Mẫu báo cáo",
-            routerLink: "/business-report/sample",
-          },
-          {
-            name: "Cung cấp thông tin",
-            routerLink: "/business-report/provide-infor",
-          },
-          {
-            name: "Tổng hợp số liệu",
-            routerLink: "/business-report/data-synthesis",
-          }
-        ]
+      // }, {
+      //   name: "Báo cáo doanh nghiệp",
+      //   routerLink: "/business-report",
+      //   icon: "mdi-office-building",
+      //   isExpand: false,
+      //   isAdmin: false,
+      //   child: [
+      //     {
+      //       name: "Mẫu báo cáo",
+      //       routerLink: "/business-report/sample",
+      //     },
+      //     {
+      //       name: "Cung cấp thông tin",
+      //       routerLink: "/business-report/provide-infor",
+      //     },
+      //     {
+      //       name: "Tổng hợp số liệu",
+      //       routerLink: "/business-report/data-synthesis",
+      //     }
+      //   ]
       }, {
         name: "Chia sẻ dữ liệu",
         routerLink: "/data-sharing",
@@ -338,5 +398,21 @@ export class SidebarComponent implements OnInit {
         callback.apply(context, args);
       }, ms || 0);
     };
+  }
+
+  //mqtt
+  subscribeToTopic() {
+    this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
+      this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
+        let item;
+        if (Basic.checkValidJSONString(data.payload.toString()))  {
+          item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
+          //show notification
+          this.title = item.Title;
+          this.content = item.Message;
+          this._notiModal.open();
+        }
+      });
+    });
   }
 }

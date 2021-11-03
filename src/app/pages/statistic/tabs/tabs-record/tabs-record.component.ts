@@ -31,9 +31,9 @@ export class TabsRecordComponent implements OnInit {
   collectionSize = 0;
   ///
   objClassCode: string;
+  objClassSubCode: string ='';
   url: string;
   // search
-  searchKey: string = "";
   // sort
   sort: string = "desc";
   sortBy: string = "createdAt";
@@ -51,25 +51,28 @@ export class TabsRecordComponent implements OnInit {
 
 
   public ngOnInit() {
-    this.reported.dataTableOb.subscribe((result:any) => {
+    this.reported.dataTableOb.subscribe((result: any) => {
       if (result == 'change') {
         this.dataTable = [];
         this.allDataTable = [];
         this.dataTableFilter = [];
         this.filterData = [];
         this.objectData = [];
-        this.show=false;
+        this.show = false;
       }
     })
     this.reported.statisticOb.subscribe((res: any) => {
       if (res != '') {
         this.url = this.reported.checkDataCallApiRecord(res);
         this.objClassCode = res.objClassCode;
+        this.objClassSubCode = '';
+        if (res.objClassSubCode != null) { this.objClassSubCode = `/${res.objClassSubCode}` }
         try {
-          this.reported.getDataTable(res.objClassCode, "code", "asc", "", this.url).subscribe(rs => {
+          this.reported.getDataTable(res.objClassCode,this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
             let result = rs as ApiReturnModel;
             if (result.code == 0) {
               this.getData(result.data);
+              console.log(result.data)
               this.show = true;
             } else {
               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -121,8 +124,16 @@ export class TabsRecordComponent implements OnInit {
     // });
 
   }
+  FormatDateToDDMMYYY(date) {
+    let newDate = "";
+    let spliTime = date.split(" ");
+    
+    let arr = spliTime[0].split("-");
+    newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    return newDate
+  }
   getData(data) {
-    console.log(data)
+    // console.log(data)
     this.allDataTable = [];
     // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
     this.allDataTable = data;
@@ -131,7 +142,7 @@ export class TabsRecordComponent implements OnInit {
       // this.collectionSize = this.allDataTable.length;
       this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
-
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt","certExpDate","certIssuedDate","certExpDate","certIssuedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
         // console.log(this.objectData)
@@ -139,6 +150,11 @@ export class TabsRecordComponent implements OnInit {
       for (let i = 0; i < this.allDataTable.length; i++) {
         for (let key of this.objectData) {
           const obj = this.allDataTable[i][key];
+          let a = dateFormat.filter(item => item == key)
+          if (a.length > 0) {
+            this.allDataTable[i][key] = this.FormatDateToDDMMYYY(this.allDataTable[i][key])
+            // console.log(this.allDataTable[i][key])
+          }
           // console.log(obj);
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
@@ -189,7 +205,7 @@ export class TabsRecordComponent implements OnInit {
   }
   saveExcel() {
     try {
-      this.reported.getDataExcel(this.objClassCode, "code", "asc", "", this.url).subscribe(res => {
+      this.reported.getDataExcel(this.objClassCode,this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
         console.log(res)
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);

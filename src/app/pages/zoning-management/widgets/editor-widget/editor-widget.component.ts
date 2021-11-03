@@ -44,7 +44,7 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadData();
+    //this.loadData();
   }
 
   loadData() {
@@ -66,10 +66,13 @@ export class EditorWidgetComponent implements OnInit {
 
   open() {
     this.isHiddenEditorWidget = false;
+    this.loadData();
+    this.selectboxTitle = "search-widget-selectbox_title";
   }
 
   close() {
     this.isHiddenEditorWidget = true;
+    this.cancelAdd();
     this.onClose.emit();
   }
 

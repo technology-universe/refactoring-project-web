@@ -129,6 +129,7 @@ export class Level2Component implements OnInit {
     search($event) {
         this.page = 1
         this.searchKey = $event['search_string'];
+        
         this.getDistrict(this.provinceCode);
     }
 

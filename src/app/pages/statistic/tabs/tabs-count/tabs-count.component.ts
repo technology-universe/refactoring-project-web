@@ -48,7 +48,7 @@ export class TabsCountComponent implements OnInit {
   sortBy: string = "createdAt";
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false  };
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
@@ -82,6 +82,7 @@ export class TabsCountComponent implements OnInit {
         this.times = res.data.structure.times;
         this.objectClass = res.data.structure.objClass.name
         this.show = true;
+        console.log(res);
 
         if (this.cri != null && this.location != null && this.times != null) {
           // this.show = true;

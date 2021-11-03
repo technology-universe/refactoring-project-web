@@ -15,9 +15,42 @@ import { ToastrService } from 'ngx-toastr';
 
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
-
+import { NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { Injectable } from '@angular/core';
 
 const moment = _moment;
+function padNumber(value: number | null) {
+  if (!isNaN(value) && value !== null) {
+    return `${value}`.slice(-4);
+  } else {
+    return '';
+  }
+}
+
+@Injectable()
+export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
+  parse(value: string): NgbDateStruct | null {
+    if (value) {
+      const dateParts = value.trim().split('-');
+
+      let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
+      const dateLabels = Object.keys(dateObj);
+
+      dateParts.forEach((datePart, idx) => {
+        dateObj[dateLabels[idx]] = parseInt(datePart, 10) || <any>null;
+      });
+      return dateObj;
+    }
+    return null;
+  }
+
+  format(date: NgbDateStruct | null): string {
+    return date ?
+      `${padNumber(date.day)}/${padNumber(date.month)}/${padNumber(date.year)}` :
+      '';
+  }
+}
+
 
 @Component({
   selector: 'app-main',
@@ -35,14 +68,16 @@ export class MainComponent implements OnInit {
   layer: layer[];
   data: dataCreateApi;
   years: any[] = [];
+  ////date
+  selected: any;
 
   /////////////
   @ViewChild(ReportSaveModalComponent) saveReportModal;
-
   monthsOfYear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   quartersOfYear: DateTimeModel[] = [];
   listCriterion: [];
   selectionDataId: string = null;
+  selectionDataSub: string = null;
   selectionCriterionId: string = null;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
@@ -62,7 +97,18 @@ export class MainComponent implements OnInit {
   @ViewChild(SelectboxWSearchComponent) _selectbox;
   @Output() onClose = new EventEmitter<object>();
 
-  valid: boolean = false;
+  // validFrom: boolean = false;
+  // validTo: boolean = false;
+  validAll: boolean = false;
+  validFrom = {
+    require : false,
+    format : false
+  }
+  validTo = {
+    require : false,
+    format : false
+  }
+
 
 
   isHiddenEditorWidget: boolean = true;
@@ -96,18 +142,35 @@ export class MainComponent implements OnInit {
     this.statistictService.shreStatistic('');
 
   }
+  
   ngDoCheck() {
-    // if (this.selectionFromDate != null) {
-    //   this.valid = false;
-    // }
-    // if (this.selectionToDate != null) {
-    //   this.valid = false;
-    // }
-    if (this.selectionFromDate < this.selectionToDate) {
-      this.valid = false;
+    if ( moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = false;
     }
-    if (this.selectionFromDate > this.selectionToDate) {
-      this.valid = true;
+
+    if ( moment(this.selectionToDate, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = false;
+    }
+    if (this.selectionFromDate != null && this.selectionFromDate != '') {
+      this.validFrom.require = false;
+
+    }
+    if (this.selectionToDate != null && this.selectionToDate != '' ) {
+      this.validTo.require = false;
+
+    }
+    if (this.selectionFromDate <= this.selectionToDate) {
+      this.validAll = false;
+    }
+  }
+  onModelChangeForm($event) {
+    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validFrom.format = true;
+    }
+  }
+  onModelChangeTo($event) {
+    if ( !moment($event, 'YYYY-MM-DD', true).isValid()) {
+      this.validTo.format = true;
     }
   }
   loadListLayer() {
@@ -116,6 +179,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layer = result.data;
+          console.log(this.layer)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -157,7 +221,6 @@ export class MainComponent implements OnInit {
 
   openSaveStatisticModal() {
     this.saveReportModal.open();
-
   }
 
   viewListSavingStatistic() {
@@ -166,8 +229,10 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
+    let name = e.trim();
+    name = name.replace(/\s+/g, ' ')
     let data = {
-      name: e,
+      name: name,
       data: this.data
     }
     try {
@@ -191,19 +256,24 @@ export class MainComponent implements OnInit {
 
   statistic() {
     if (this.statisticByTimeId == 'Date2Date') {
-      if(this.selectionFromDate>this.selectionToDate){
-        this.valid = true;
-        this.toast.error('Vui lòng chọn ngày bắt đầu nhỏ hơn ngày kết thúc !');
+      if (!moment(this.selectionFromDate, 'YYYY-MM-DD', true).isValid()) {
+        this.validFrom.format = true;
         return
       }
-      if (this.selectionFromDate == null) {
-        this.toast.error('Vui lòng chọn ngày !');
-        this.valid = true;
+      if (!moment(this.selectionToDate, 'YYYY-MM-DD',true).isValid()) {
+        this.validTo.format = true;
         return
       }
-      if (this.selectionToDate == null) {
-        this.valid = true;
-        this.toast.error('Vui lòng chọn ngày !');
+      if (this.selectionFromDate == null || this.selectionFromDate == '') {
+        this.validFrom.require = true;
+        return
+      }
+      if (this.selectionToDate == null || this.selectionToDate == '') {
+        this.validTo.require = true;
+        return
+      }
+      if (this.selectionFromDate > this.selectionToDate) {
+        this.validAll = true;
         return
       }
     }
@@ -212,7 +282,7 @@ export class MainComponent implements OnInit {
     this.checkCriterion();
     this.data = {
       objClassCode: this.selectionDataId,
-      objClassSubCode: null,
+      objClassSubCode: this.selectionDataSub,
       timeType: this.statisticByTimeId,
       year: this.selectionYear,
       quarter: this.selectionQuarter,
@@ -227,7 +297,7 @@ export class MainComponent implements OnInit {
     this.callApi(this.data);
 
     // this.test(this.data);
-    // console.log(this.data)
+    console.log(this.data)
   }
   // test(data) {
   //   var a = this.statistictService.checkDataCallApiRecord(data);
@@ -321,22 +391,43 @@ export class MainComponent implements OnInit {
     this.selectionToDate = null;
     this.selectionYear = null;
     this.selectionMonth = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
 
   }
 
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
+    this.selectionDataSub = $event.data.subCode;
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
+    this.selectionCriterionId = null;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
     this.statistictService.shreData('change');
     this.showOrHiden = false
-    this.getListCriterion(this.selectionDataId);
+    if(this.selectionDataSub== ''){ 
+      this.selectionDataSub = null;
+      this.getListCriterion(this.selectionDataId,"");
+      return
+    }
+    if(this.selectionDataSub != ''){
+      this.getListCriterion(this.selectionDataId, this.selectionDataSub);
+
+    }
   }
 
-  getListCriterion(e) {
+  getListCriterion(code,subCode) {
     try {
-      this.statistictService.getListCriterion(e).subscribe(rs => {
+      this.statistictService.getListCriterion(code,subCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterion = result.data;
@@ -425,10 +516,10 @@ export class MainComponent implements OnInit {
     return true
   }
   isDisabledStatisticBtn() {
-    if (this.selectionDataId == "") {
-      return true
-    }
-    else if (this.selectionDataId != '' && this.selectionCriterionId != null) {
+    // if (this.selectionDataId == "") {
+    //   return true
+    // }
+    if (this.selectionDataId != '' && this.selectionCriterionId != null) {
       return false
     }
     else if (this.selectionDataId != '' && this.selectionDistrict != null) {
@@ -466,9 +557,18 @@ export class MainComponent implements OnInit {
 
   resetStatistic() {
     this.showOrHiden = false;
+    this.validFrom.format = false;
+    this.validTo.format = false;
+    this.validAll = false;
+
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
+    this.selectionQuarter = null;
+    this.selectionFromDate = null;
+    this.selectionToDate = null;
+    this.selectionYear = null;
+    this.selectionMonth = null;
     this.selectionCriterionId = null;
     this._selectbox.refresh();
     this.selectionDataId = null;

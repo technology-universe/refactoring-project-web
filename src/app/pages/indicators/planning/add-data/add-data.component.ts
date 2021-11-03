@@ -18,6 +18,8 @@ import { ValueTargetListTargetModel } from '../../shared/models/value-target-lis
 import { ValueTargetService } from '../../shared/services/value-target.service';
 import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
+import { PlanForecastModel } from '../../shared/models/plan-forecast.model';
+import { PlanForecastService } from '../../shared/services/plan-forecast.service';
 
 @Component({
     selector: 'app-create',
@@ -27,20 +29,20 @@ import { UnitService } from '../../../category/shared/services/unit.service';
 export class AddDataComponent implements OnInit {
 
     planId: string;
+    planDetail: PlanModel;
     timeId: string;
+    planForecastId: string;
 
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
-    planDetail: PlanModel;
+    module: string;
 
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
 
     times: TimeModel[] = [];
     currentTimeId: string;
-
-    module: string;
-
+    
     valueTargetListTargets: ValueTargetListTargetModel[];
 
     units: UnitModel[] = [];
@@ -60,6 +62,7 @@ export class AddDataComponent implements OnInit {
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
         , private unitService: UnitService
+        , private planForecastService: PlanForecastService
 
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
@@ -166,12 +169,21 @@ export class AddDataComponent implements OnInit {
                 });
                 this.planDetail = result.data;
 
+                // PlanForecast
+                const result2 = <ApiReturnModel>await this.planForecastService.getByPlanId(this.planId).toPromise();
+                if(result2.code == 0) {
+                    let planForecastModels: PlanForecastModel[] = result2.data;
+                    if(planForecastModels.length > 0) {
+                        this.planForecastId = planForecastModels[planForecastModels.length - 1].id;
+                    }
+                }
+
                 if(this.planDetail.report == "1") {
                     this.scrollHeight = (window.innerHeight - 360).toString() + "px";
                 } else if(this.planDetail.report == "2") {
                     this.scrollHeight = (window.innerHeight - 440).toString() + "px";
                 } else {
-                    this.scrollHeight = (window.innerHeight - 390).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 420).toString() + "px";
                 }
             } else {
                 this.toast.error(result.message);
@@ -185,7 +197,7 @@ export class AddDataComponent implements OnInit {
         try {
             const result = <ApiReturnModel>await this.timeService.getList().toPromise();
             if (result.code == 0) {
-                this.times = result.data;
+                this.times = result.data.filter(x => x.show == "1");
 
                 let date = new Date();
                 let firstDay = (new Date(date.getFullYear(), date.getMonth(), 1)).getTime();
@@ -333,6 +345,7 @@ export class AddDataComponent implements OnInit {
                 "planId": this.planDetail.id,
                 "targetId": valueTarget.id,
                 "timeId": this.isCreatePage ? this.actionFormGroup.value["timeId"] : this.timeId,
+                "planForecastId": this.planForecastId,
 
                 "amountUnitId": amountUnitId,
                 "valueUnitId": valueUnitId,
@@ -545,5 +558,9 @@ export class AddDataComponent implements OnInit {
             this.toast.error(result1.message);
         }
 
+    }
+
+    createMonthData() {
+        
     }
 }

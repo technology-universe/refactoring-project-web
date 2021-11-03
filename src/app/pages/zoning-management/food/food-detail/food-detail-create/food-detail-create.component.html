@@ -1,0 +1,198 @@
+<div class="card stretch-card zoning" [hidden]="isHidden">
+    <div class="card-header">
+        <div class="row">
+            <h3>
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+            </h3>
+            <h4 class="title font-weight-bold pt-2 pl-2">
+                <span>{{'zoning-management-food-planning' | translate}}</span>
+            </h4>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="detail-page">
+            <br>
+            <form class="form" [formGroup]='actionFormGroup'>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Mã điện lực và năng lượng phân bổ -->
+                        <input type="hidden" formControlName="id">
+                        <div class="row">
+                            <label for="code"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-code'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="code" formControlName="code"
+                                    placeholder="{{'zoning-management-food-det-code' | translate}}">
+                                <div *ngIf="actionFormGroupControl.code.invalid && (actionFormGroupControl.code.dirty || actionFormGroupControl.code.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.code.errors.required">
+                                        {{'zoning-management-food-det-code-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Tên điện lực và năng lượng -->
+                        <div class="row">
+                            <label for="name"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-name'
+                                | translate}}: <span style="color:red;">*</span></label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name"
+                                    placeholder="{{'zoning-management-food-det-name' | translate}}">
+                                <div *ngIf="actionFormGroupControl.name.invalid && (actionFormGroupControl.name.dirty || actionFormGroupControl.name.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.name.errors.required">
+                                        {{'zoning-management-food-det-name-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Huyện/thị xã/thành phố -->
+                        <div class="row">
+                            <label for="districtCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-district'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+
+                                <select formControlName="districtCode" class="form-control custom-select edit-form"
+                                    name="districtCode" (change)="getWard($event.target.value)">
+                                    <option value="">{{'zoning-management-ind-clt-select-district' | translate}}
+                                    </option>
+                                    <option *ngFor="let district of listDistrictCodes" [value]="district.code">
+                                        {{district.name}}
+                                    </option>
+                                </select>
+                                <div *ngIf="actionFormGroupControl.districtCode.invalid && (actionFormGroupControl.districtCode.dirty || actionFormGroupControl.districtCode.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.districtCode.errors.required">
+                                        {{'zoning-management-ind-clt-det-district-required' | translate}}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- Phường/ xã/thị trấn -->
+                        <div class="row">
+                            <label for="wardCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-market-det-ward'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <select formControlName="wardCode" class="form-control custom-select edit-form"
+                                    name="wardCode">
+                                    <option value="">{{'zoning-management-ind-clt-select-ward' | translate}}
+                                    </option>
+                                    <option *ngFor="let ward of listWardCodes" [value]="ward.code">
+                                        {{ward.name}}
+                                    </option>
+                                </select>
+                                <div *ngIf="actionFormGroupControl.wardCode.invalid && (actionFormGroupControl.wardCode.dirty || actionFormGroupControl.wardCode.touched)"
+                                    class="error-status">
+                                    <div *ngIf="actionFormGroupControl.wardCode.errors.required">
+                                        {{'zoning-management-ind-clt-det-ward-required' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Địa điểm -->
+                        <div class="row">
+                            <label for="address"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-address'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="address"
+                                        formControlName="address"
+                                        placeholder="{{'zoning-management-food-det-address' | translate}}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success ml-2"
+                                            title="{{'global_view-detail' | translate}}"
+                                            (click)="openChoseLocation()"><i class="mdi mdi-map-marker"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+                        <!-- Ngành nghề kinh doanh -->
+                        <div class="row">
+                            <label for="careers"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-park-det-economic'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <p-multiSelect formControlName="careers"
+                                    placeholder="{{'zoning-management-ind-park-det-economic-select' | translate}}"
+                                    [options]="careersList" [(ngModel)]="selectedCareer" optionLabel="name"
+                                    [style]="{'width': '100%'}">
+                                </p-multiSelect>
+                            </div>
+                        </div>
+                        <!-- Sức chứa -->
+                        <div class="row">
+                            <label for="capacity"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-det-capacity'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="capacity"
+                                        formControlName="capacity"
+                                        placeholder="{{'zoning-management-food-det-capacity' | translate}}">
+                                    <div class="input-group-append">
+                                        <span class="btn">(nghìn tấn)</span>
+                                    </div>
+                                </div>
+                                <div *ngIf="capacity.value && capacity.invalid" class="col-lg-9 col-md-9 error-status">
+                                    {{'zoning-management-food-det-capacity-invalid' |
+                                    translate}}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Thời điểm tạo -->
+                        <div class="row">
+                            <label for="createdAt"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-created-at'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="createdAt"
+                                    formControlName="createdAt"
+                                    placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}" readonly>
+                            </div>
+                        </div>
+                        <!-- Thời điểm cập nhật -->
+                        <div class="row">
+                            <label for="updatedAt"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-updated-at'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="updatedAt"
+                                    formControlName="updatedAt"
+                                    placeholder="{{'zoning-management-ind-clt-det-updated-at' | translate}}" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Mã dự án -->
+                        <div class="row">
+                            <label for="foodCode"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-food-code'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="foodCode"
+                                    formControlName="foodCode" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 text-right" style="padding-right: 50px">
+                        <button class="btn btn-success p-2" (click)="submit()"><span
+                                class="mdi mdi-content-save"></span> {{'global_submit' |
+                            translate}}</button>
+                        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+                            {{'global_cancel' | translate}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

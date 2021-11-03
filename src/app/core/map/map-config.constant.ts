@@ -2,11 +2,13 @@ import { BasemapId } from './enums/basemapId';
 import { WidgetPosition } from './enums/widgetPosition';
 import { SpatialRelationship } from './enums/spatialRelationship';
 import { Units } from './enums/units';
+import { environment } from '@env/environment';
 
 const arcgisVersion = '4.18';
 const arcgisServerDataManagementFolder = 'DataManagement';
 const arcgisServerZoningManagementFolder = 'ZoningManagement';
 const arcgisServerAdministrativeFolder = 'Administrative';
+const arcgisServerUrl = environment.ARCGIS_SERVER_URL;
 
 export const MapDefaultConfig = { 
     arcgisJsApiSettings: {
@@ -14,11 +16,11 @@ export const MapDefaultConfig = {
         cssUrl: `https://js.arcgis.com/${arcgisVersion}/esri/css/main.css`,
     },
     arcgisServerSettings: {
-        administrativeUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerAdministrativeFolder}`,
-        dataLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}`,
-        zoningLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerZoningManagementFolder}`,
+        administrativeUrl: `${arcgisServerUrl}/${arcgisServerAdministrativeFolder}`,
+        dataLayerUrl: `${arcgisServerUrl}/${arcgisServerDataManagementFolder}`,
+        zoningLayerUrl: `${arcgisServerUrl}/${arcgisServerZoningManagementFolder}`,
         fields: ["*"], 
-        imageLayerUrl: `https://113.161.160.168:6444/arcgis/rest/services/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
+        imageLayerUrl: `${arcgisServerUrl}/${arcgisServerDataManagementFolder}/AllDataLayers_v1/MapServer`
     },
     assetsPath: {
         dev: "/assets",
@@ -75,7 +77,7 @@ export const MapDefaultConfig = {
             type: "simple-marker",  
             style: "square",
             color: [0,0,0,0],
-            size: "35px",
+            size: "40px",
             outline: { 
               color: "#39e0fa",
               width: 1.5

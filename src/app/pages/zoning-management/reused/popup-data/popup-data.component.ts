@@ -23,6 +23,13 @@ import { SupermarketService } from '../../shared/services/supermarket.service';
 import { MallService } from '../../shared/services/mall.service';
 import { LpgService } from '../../shared/services/lpg.service';
 import { PetrolService } from '../../shared/services/petrol.service';
+import { ElecEnergyService } from '../../shared/services/elec-energy.service';
+import { LogisticService } from '../../shared/services/logistic.service';
+import { FoodService } from '../../shared/services/food.service';
+import { MiningMineralService } from '../../shared/services/mining-mineral.service';
+import { ChemistryExplosiveService } from '../../shared/services/chemistry-explosive.service';
+import { MechMetalService } from '../../shared/services/mech-metal.service';
+import { TradeSectorService } from '../../shared/services/trade-sector.service';
 
 @Component({
   selector: 'zoning-popup-data',
@@ -91,7 +98,11 @@ export class PopupDataComponent implements OnInit {
     private userPermService: UserPermissionService, private industrialClustersService: IndustrialClustersService,
     private industrialParksService: IndustrialParkService,
     private marketService: MarketService, private mallService: MallService,
-    private supermarketService: SupermarketService, private lpgService: LpgService, private petrolService: PetrolService) {
+    private supermarketService: SupermarketService, private lpgService: LpgService, private petrolService: PetrolService,
+    private elecEnergyService: ElecEnergyService, private logisticService: LogisticService,
+    private foodService: FoodService, private miningMineralService: MiningMineralService,
+    private chemistryExplosiveService: ChemistryExplosiveService,
+    private mechMetalService: MechMetalService, private tradeSectorService: TradeSectorService) {
   }
 
   ngOnInit(): void {
@@ -110,7 +121,7 @@ export class PopupDataComponent implements OnInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -144,7 +155,7 @@ export class PopupDataComponent implements OnInit {
             this.checkNotSharingFields(this.layerFields);
           }
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -214,11 +225,11 @@ export class PopupDataComponent implements OnInit {
           if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP") delete this._zoningInfoData[key];
           if (!this.checkNotShowingField(field.code)) {
             delete this._zoningInfoData[field.code.toLowerCase()];
-          } 
+          }
         }
       }
     }
-    
+
   }
   //#endregion
 
@@ -243,7 +254,7 @@ export class PopupDataComponent implements OnInit {
     this._isShowDetailInfor = true;
     this._isShowZoningInfor = true;
     this.getLayerFields(this._layerCode, this._layerSubCode);
-    
+
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
     const res: any = this._data;
     switch (code) {
@@ -273,6 +284,34 @@ export class PopupDataComponent implements OnInit {
 
       case "ITPPetrolDetail":
         this.loadDataPetrol(res.petrolsCode);
+        break;
+
+      case "ITPElectricityEnergyDetail":
+        this.loadDataPetrol(res.petrolsCode);
+        break;
+
+      case "ITPLogisticDetail":
+        this.loadLogisticService(res.petrolsCode);
+        break;
+
+      case "ITPFoodDetail":
+        this.loadFood(res.petrolsCode);
+        break;
+
+      case "ITPMiningMineralDetail":
+        this.loadMiningMineral(res.petrolsCode);
+        break;
+
+      case "ITPMechMetalDetail":
+        this.loadMechMetal(res.petrolsCode);
+        break;
+
+      case "ITPTradeSectorDetail":
+        this.loadTradeSector(res.petrolsCode);
+        break;
+
+      case "ITPChemistryExplosiveDetail":
+        this.loadChemistryExplosive(res.petrolsCode);
         break;
 
       default:
@@ -328,7 +367,7 @@ export class PopupDataComponent implements OnInit {
             subCode: this._layerSubCode
           })
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -386,7 +425,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPIndustrialCluster', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -406,7 +445,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPIndustrialPark', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -426,7 +465,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPMarket', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -446,7 +485,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPSuperMarket', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -466,7 +505,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPMall', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -486,7 +525,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPLpg', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -506,7 +545,7 @@ export class PopupDataComponent implements OnInit {
           this._zoningInfoData = res[0];
           this.getLayerFields('ITPPetrol', this._layerSubCode, 1);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -516,6 +555,145 @@ export class PopupDataComponent implements OnInit {
     }
   }
 
+  loadElectricityEnergy(code) {
+    try {
+      this.elecEnergyService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPElectricityAndEnergy', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadLogisticService(code) {
+    try {
+      this.logisticService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPLogisticsService', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadFood(code) {
+    try {
+      this.logisticService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPFood', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadMiningMineral(code) {
+    try {
+      this.logisticService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPMiningMineral', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadChemistryExplosive(code) {
+    try {
+      this.logisticService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPChemistryExplosive', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadTradeSector(code) {
+    try {
+      this.logisticService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPTradeSector', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadMechMetal(code) {
+    try {
+      this.logisticService.getList("", "", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let res: any;
+          res = result.data.filter(item => item.code === code);
+          this._zoningInfoData = res[0];
+          this.getLayerFields('ITPMechMetal', this._layerSubCode, 1);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      });
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   //#endregion
 
   actionPopupExtend($event) {

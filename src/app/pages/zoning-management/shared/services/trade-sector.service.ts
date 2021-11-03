@@ -44,9 +44,10 @@ export class TradeSectorService {
         devWithTourist: '',
         devInfrastructure: '',
         capitalAndLand: '',
-        otherContent: ''
+        otherContent: '',
+        numOfPlanning: ''
     }
-    tradeSectorId: string;
+    marketDetailId: string;
     apiUrl = environment.MAIN_API_URL;
     token: string;
 

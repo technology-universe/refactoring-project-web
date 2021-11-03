@@ -20,6 +20,7 @@ import { Report2FullComponent } from './view-report/report2/report2-full.compone
 import { Report3FullComponent } from './view-report/report3/report3-full.component';
 
 import { OnlyNumber } from '../shared/utils/only-number.directive';
+import { PlanningForecastComponent } from './planning-forecast/planning-forecast.component';
 
 @NgModule({
   declarations: [PlanningComponent,
@@ -34,7 +35,8 @@ import { OnlyNumber } from '../shared/utils/only-number.directive';
     Report1FullComponent,
     Report2FullComponent,
     Report3FullComponent,
-    OnlyNumber
+    OnlyNumber,
+    PlanningForecastComponent
   ],
   imports: [
     CommonModule,

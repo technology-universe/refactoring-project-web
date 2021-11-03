@@ -2,7 +2,8 @@ import { PlanModel } from './plan.model'
 import { TargetModel } from './target.model'
 
 export class PlanTargetModel {
-    id: string;
+    id: string
+    report: string
     planId: string
     targetId: string
 

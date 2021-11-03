@@ -426,9 +426,9 @@ span.content {
     font-size: 1rem;
   }
 }
-.md-drppicker{
-  position: fixed !important;
-}
+// .md-drppicker{
+//   position: fixed !important;
+// }
 
 // PrimNG Tree
 p-treetable{
@@ -461,6 +461,11 @@ p-treetable{
     }
   }
 
+  .p-treetable-header {
+    background-color: white !important;
+    border: 1px white !important;
+  }
+
   .p-treetable-scrollable-body::-webkit-scrollbar {
       width: -webkit-fill-available;
       height: -webkit-fill-available;
@@ -480,17 +485,17 @@ p-treetable{
 
 // Dropdown Tree dùng PrimeNG 
 .dropdownTree_container {
-  position: relative;
-  z-index: 100;
+  position: relative; 
   line-height: 1.4;
 
   .dropdownTree_placeholder {
       position: initial;
       background-color: white;
   }
-  .dropdownTree_content {
+  .dropdownTree_content {   
       position: absolute;
       min-width: 100%;
+      z-index: 100;
       .p-treetable{
         border: 1px solid #e9ecef;
       }
@@ -518,6 +523,12 @@ p-treetable{
 }
 
 p-table{
+  // :host ::ng-deep {
+  .p-datatable-header {
+    background-color: white !important;
+    border: 1px white !important;
+  }
+  // }
   table{
     thead{
       tr{
@@ -559,6 +570,7 @@ p-multiSelect {
     font-size: 11.7px !important;
   }
 }
+
 
 // CSS Widget full màn hình cho Quản lý qui hoạch - zoning-management
 .zoning.card {

@@ -6,9 +6,9 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
-import { TimeService } from '../../shared/services/time.service';
-import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
+import { YearModel } from '../../shared/models/year.model';
+import { YearService } from '../../shared/services/year.service';
 
 @Component({
   selector: 'app-planning-select-modal',
@@ -26,31 +26,57 @@ export class PlanningSelectModalComponent implements OnInit {
   selectedPlanId: string;
 
   page: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 5;
 
   searchKey: string = "";
   sortBy: string = '';
   sortOrder: string = '';
   year: string;
 
-  years: string[] = [];
+  years: YearModel[] = [];
 
   constructor(private service: PlanService
-    , private timeService: TimeService
     , public targetService: TargetService
+    , public yearService: YearService
 
     , private modalService: NgbModal
     , public toast: ToastrService
     , public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.year = (new Date()).getFullYear().toString();
-    this.years = this.timeService.getYear();
+    this.loadYear();
 
     this.sortBy = "name";
     this.sortOrder = "asc";
 
-    this.loadData();
+    //this.loadData();
+  }
+
+  loadYear() {
+    try {
+      this.yearService.getList().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.years = result.data;
+
+          let currentYearString: String = (new Date()).getFullYear().toString();
+          let currentYearModel = this.years.find(x => x.year == currentYearString);
+          if(currentYearModel) {
+            this.year = currentYearModel.year;
+          } else {
+            this.year = "0"
+          }
+          //this.loadData();
+
+        } else {
+          this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   loadData() {
@@ -66,7 +92,14 @@ export class PlanningSelectModalComponent implements OnInit {
       this.service.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.plans = result.data;
+          // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
+          let plans = result.data;
+          let exitsPlan = result.data.find(x => x.id == this.planId);
+          if(exitsPlan) {
+            plans.splice(plans.indexOf(exitsPlan), 1);
+          }
+
+          this.plans = plans;
         } else {
           this.toast.error(result.message);
         }
@@ -83,7 +116,14 @@ export class PlanningSelectModalComponent implements OnInit {
       this.service.searchByYear(this.sortBy, this.sortOrder, this.searchKey, this.year).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.plans = result.data;
+          // Loại bỏ Plan hiện tại ra khỏi danh sách chọn
+          let plans = result.data;
+          let exitsPlan = result.data.find(x => x.id == this.planId);
+          if(exitsPlan) {
+            plans.splice(plans.indexOf(exitsPlan), 1);
+          }
+
+          this.plans = plans;
         } else {
           this.toast.error(result.message);
         }

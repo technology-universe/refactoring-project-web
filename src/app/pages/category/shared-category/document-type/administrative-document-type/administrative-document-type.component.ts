@@ -50,6 +50,7 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
 
   search($event: any){
     this.searchKey = $event.search_string
+    
     this.searchData(this.sortOrder, this.sortBy, this.searchKey)
   }
 }

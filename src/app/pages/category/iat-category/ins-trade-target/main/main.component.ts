@@ -111,6 +111,7 @@ export class MainComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
+        
         this.loadTreeTable();
     }
 

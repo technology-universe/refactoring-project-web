@@ -6,6 +6,19 @@ export class ApiReturnModel {
     data: any;
 }
 
+export class ListPagingModel {
+    constructor() {
+    }
+	pageIndex: number;
+	pageSize: number;
+	numOfElements: number;
+	totalElements: number;
+	totalPages: number;
+	content: any[];
+	hasPreviousPage: boolean;
+	hasNextPage: boolean;
+}
+
 export class ShapeModel {
     constructor() {
     }
@@ -25,4 +38,9 @@ export class DateTimeModel {
     }
     id: string;
     value: string;
+}
+
+export class NotificationMessageModel {
+    Title: string;
+    Message: string;
 }

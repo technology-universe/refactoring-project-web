@@ -54,8 +54,14 @@ export class LoginComponent implements OnInit {
   checkDeviceId(){
     this.deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
     if (!this.deviceId) {
-      this.deviceId = Basic.uuidGenerator()
+      let uuid = Basic.uuidGenerator();
+      this.deviceId = "WEB-".concat(uuid);
       CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
+    } else {
+      if (!this.deviceId.startsWith("WEB-")) {
+        this.deviceId = "WEB-".concat(this.deviceId);
+       CacheAll.setCookie(CacheConst.DEVICE_ID, this.deviceId, TTL.DEVICEID);
+      }
     }
   }
   

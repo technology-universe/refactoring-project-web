@@ -1,6 +1,7 @@
 export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
-    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
+    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=1',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
     LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -28,7 +29,7 @@ export const LayerConstant = {
     LAYER_ONCLICK_GET_DATA_ZONING: "indTradePlan/search",
     LAYER_SEARCH_SPATIAL_ZONING: "indTradePlan/getByIds",
 
-    BASE_ENT_GET_LIST: "baseEnt?searchKey={searchKey}",
+    BASE_ENT_GET_LIST: "baseEnt?objClassCode={layer_code}&objClassSubCode={layer_subCode}&sortOrder=asc&sortBy=name",
     BASE_ENT_GET_LIST_PAGING: "baseEnt/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     BASE_ENT_GET_DETAIL: "baseEnt/{id}",
     BASE_ENT_GET_DETAIL_BY_CODE: "baseEnt/code/{code}",

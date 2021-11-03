@@ -9,7 +9,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-plan' | translate}}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_planning' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -58,9 +58,8 @@
                         <td>{{plan.name}}</td>
                         <td class="text-center">{{plan.year}}</td>
                         <td class="text-center">
-                            <button class="btn btn-action" title="Nhập số liệu chỉ tiêu cho kế hoạch"
+                            <button class="btn btn-action" title="{{'indicator-plan_buttonAddTime' | translate}}"
                                 (click)="addTime(plan.id)"><span class="mdi mdi-chart-timeline text-primary"></span></button>
-
 
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(plan.id)"><span class="mdi mdi-pencil text-primary"></span></button>

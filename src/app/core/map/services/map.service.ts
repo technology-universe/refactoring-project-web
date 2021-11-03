@@ -795,8 +795,9 @@ export class MapService {
 
     public addMaskByShape(shape: ShapeModel){
       let avtUrl;
-      if (this.map.basemap.id  === "satellite") avtUrl = "assets/icon-layer/new/mask-sat-icon.png";
-      else avtUrl = "assets/icon-layer/new/mask-icon-1.png"; 
+      let origin = window.location.origin;
+      if (this.map.basemap.id  === "satellite") avtUrl = origin + "/assets/icon-layer/new/mask-sat-icon.png";
+      else avtUrl =  origin + "/assets/icon-layer/new/mask-icon-1.png"; 
       let coordinates = shape.coordinates;
       
       const point = {
@@ -808,8 +809,8 @@ export class MapService {
 
       const symb = new PictureMarkerSymbol({
         url: avtUrl,
-        height: 32,
-        width: 32
+        height: 28,
+        width: 28
       });
 
       this.removeMask();
@@ -825,8 +826,12 @@ export class MapService {
     }
 
 
-    public dragPoint(shape, avtUrl, callback) {
-      avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+    public dragPoint(shape, avtUrl: string, callback) {
+      if (avtUrl.includes("assets/icon-layer")) {
+        avtUrl = avtUrl.replace("http://113.161.160.168:7444/", "");
+        avtUrl = avtUrl.replace("http://vnptbinhduong.vn:7444/", "");
+        avtUrl = window.location.origin + "/" + avtUrl;
+      }
       this.removeDragGraphic();
       this.addMaskByShape(shape);
       let coordinates = shape.coordinates;
@@ -1082,6 +1087,29 @@ export class MapService {
         }
       }  
     }
+
+    public stringToCoord(type: string, strCoord: string) :ShapeModel{
+      let returnData = [];
+      if (type === "Point") {
+        let coord = strCoord.split(",");
+        returnData = [parseFloat(coord[0]), parseFloat(coord[1])]
+      }
+
+      if (type === "Polygon") {
+        let coords = strCoord.split(";");
+        let pol = []
+        for (let item of coords) {
+          let coord = item.split(",");
+          pol.push([parseFloat(coord[0]), parseFloat(coord[1])])
+        }
+        returnData.push(pol);
+      }
+      let returnCoord = {
+        type: type,
+        coordinates: returnData
+      } as ShapeModel;
+      return returnCoord;
+    }
     //#endregion
   //#endregion
 
@@ -1222,9 +1250,19 @@ export class MapService {
       return this.http.post(url, data, {headers: headers, responseType: 'blob'});
     }
 
-    public reloadData() {
-      const url = "https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/MapServer/export?bbox=11863485.344941916%2C1219483.256998781%2C11895206.71168022%2C1232878.8462057402&bboxSR=102100&imageSR=102100&size=1660%2C701&dpi=96&format=png32&transparent=true&layers=show%3A5&f=image&_ts=1631784159370";
-      return this.http.get(url);
+    public getFeatureOfLayerByCode(code: string, layerCode: string, layerSubCode: string) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+                               .replace("{layer_code}", layerCode)
+                               .replace("{code}", code);
+      
+      if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+      else url = url.replace("/{layer_subCode}", "");
+
+      return this.http.get(url, {headers: headers});
     }
   //#endregion
 }

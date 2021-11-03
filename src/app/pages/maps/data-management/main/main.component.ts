@@ -2,11 +2,11 @@ import { Component, AfterViewInit, ViewChild, ElementRef, Input } from '@angular
 import { MapService } from '@core/map/services/map.service';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
-import { PopupDataComponent } from '@reused/popup-data/popup-data.component';
+import { PopupDataComponent } from '../reused/popup-data/popup-data.component';
 import { LayerListComponent } from '../widgets/layer-list/layer-list.component';
 import { SearchWidgetComponent } from '../widgets/search-widget/search-widget.component';
 import { EditorWidgetComponent } from '../widgets/editor-widget/editor-widget.component';
-import { PopupEditorComponent } from '@reused/popup-editor/popup-editor.component';
+import { PopupEditorComponent } from '../reused/popup-editor/popup-editor.component';
 import { Basic } from '@core/lib/basic';
 import { SelectedLayersModal, ListFeatureLayersModal } from '../shared/models/map.model';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
@@ -19,6 +19,7 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { UserPermisisonModel} from '@shared/models/user-permission.model';
 import Graphic from '@arcgis/core/Graphic';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-main',
@@ -26,7 +27,7 @@ import Graphic from '@arcgis/core/Graphic';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements AfterViewInit {
-
+  arcgisServerUrl: string = environment.ARCGIS_SERVER_URL;
   @ViewChild('map', { static: false })
   mapElementRef?: ElementRef;
   @ViewChild(PopupDataComponent) _popup;
@@ -140,7 +141,7 @@ export class MainComponent implements AfterViewInit {
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
           for (let item of this.listLayers){
-            if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+            if (item.layerUrl) {
               let layer = this.mapService.initFeatureLayer(item.layerUrl);    
               layer.visible = false;
               this.listFeatureLayers.push({
@@ -238,7 +239,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   returnMapServerId(layerUrl: string): number{
-    let idStr = layerUrl.replace("https://113.161.160.168:6444/arcgis/rest/services/DataManagement/AllDataLayers_v1/FeatureServer/","");
+    let idStr = layerUrl.replace(`${this.arcgisServerUrl}/DataManagement/AllDataLayers_v1/FeatureServer/`,"");
     return parseInt(idStr)
   }
 
@@ -332,7 +333,7 @@ export class MainComponent implements AfterViewInit {
       this.invisibleAllLayers();
       if (isVisible){
         for (let item of data){
-          if (item.layerUrl && item.layerUrl != "https://113.161.160.168:6444/arcgis/rest/services") {
+          if (item.layerUrl) {
             this.visibleLayer(item);
           }
         }

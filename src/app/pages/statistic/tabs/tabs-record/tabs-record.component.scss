@@ -15,6 +15,7 @@ div.location {
     position: fixed;
     top: 5.7rem;
     right: 1.5rem;
+    // width: 500px;
 }
 @media screen and (max-width: 980px) {
     div.location {
@@ -54,8 +55,16 @@ div.tab-content{
     height: 400px;
 }
 .card{
-    height: 360px;
+    height: calc(100vh - 18.2rem);
 }
 perfect-scrollbar{
     height: 90%;
+}
+ngb-pagination{
+    text-align: right!important;
+
+}
+.foot{
+    width: 100%;
+    float: right;
 }

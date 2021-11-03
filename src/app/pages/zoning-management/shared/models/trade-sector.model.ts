@@ -29,4 +29,19 @@ export class TradeSectorModel {
     devInfrastructure : string
     capitalAndLand : string
     otherContent : string
+	numOfPlanning: string
+}
+
+export class TradeSectorDetailModel {
+    id: string
+    objectId: string
+    code: string
+    name: string
+    districtCode: string
+    wardCode: string
+    address: string
+    power: string
+    tradeSectorCode: string
+    createdAt: string
+    updatedAt: string
 }
