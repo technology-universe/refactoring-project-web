@@ -3,7 +3,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ProcessModel, ProcStepModel, ActionProcStepModel } from '../shared/models/bp.model';
+import { ProcessModel, ProcStepModel, ActionProcStepModel, SelectionModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../shared/models/bp.model';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BPService } from '../shared/services/bp.service';
@@ -16,9 +16,11 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
   styleUrls: ['./config-proc-step.component.scss']
 })
 export class ConfigProcStepComponent implements OnInit {
-  selectedProcess: ProcessModel = new ProcessModel;
+  selectedAdmstrProcedSector: AdmstrProcedSectorModel = new AdmstrProcedSectorModel;
+  selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel;
   showingProcSteps: ProcStepModel[] = [];
   allProcSteps: ProcStepModel[] = [];
+  selectedProcess: any;
   isShowLoading: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface =  { };
   //pagination
@@ -42,8 +44,9 @@ export class ConfigProcStepComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  subcribeOnSelectedProcess(process: ProcessModel){
-    this.selectedProcess = process;
+  subcribeOnSelectedProcess(data: SelectionModel){
+    this.selectedAdmstrProcedSector = data.admstrProcedSector;
+    this.selectedAdmstrProced = data.admstrProced;
     this.page = 1;
     this.searchKey = '';
     if (this.selectedProcess.id) this.getListPagingProcStepsByProcessId(this.selectedProcess.id, this.page, this.sort, this.sortBy, this.searchKey);

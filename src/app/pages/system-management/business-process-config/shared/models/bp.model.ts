@@ -32,7 +32,6 @@ export class OpenSelectionModalModel {
 export class SelectionModel {
   admstrProcedSector: AdmstrProcedSectorModel;
   admstrProced: AdmstrProcedModel;
-  process: ProcessModel;
 }
 //#endregion
 
