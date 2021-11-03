@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { RecipientComponent } from './recipient/recipient.component';
 import { BPService } from './shared/services/bp.service';
 import { AdmstrProcedSectorModel, AdmstrProcedModel, OpenSelectionModalModel, SelectionModel, ProcessModel } from './shared/models/bp.model';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -18,7 +17,6 @@ export class BusinessProcessConfigComponent implements OnInit {
   selectedProcess: ProcessModel = new ProcessModel;
   selectedAdmstrProcedSector: AdmstrProcedSectorModel = new AdmstrProcedSectorModel;
   selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel;
-  @ViewChild(RecipientComponent) _recipientComponent;
   @ViewChild(ConfigProcStepComponent) _configProcStepComponent: ConfigProcStepComponent;
   
   constructor(private bpService: BPService, private authService: AuthService, public toast: ToastrService, public translate: TranslateService) { }
@@ -30,14 +28,9 @@ export class BusinessProcessConfigComponent implements OnInit {
     this.selectedStepId = $event;
   }
 
-  onDeleteStep(){
-    this._recipientComponent.subscribeOnDeleteStep();
-  }
-
   onSelectionDataToConfig(data: SelectionModel) {
     this.selectedAdmstrProced = data.admstrProced;
     this.selectedAdmstrProcedSector = data.admstrProcedSector;
-    this.selectedProcess = data.process;
-    this._configProcStepComponent.subcribeOnSelectedProcess(this.selectedProcess);
+    this._configProcStepComponent.subcribeOnSelectedToProcess(data);
   }
 }
