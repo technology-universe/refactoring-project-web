@@ -1,0 +1,22 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-layers-plus mdi-18px"></i></span> 
+            {{'sidebar-menu-data_management_extended' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{"sidebar-menu-data_management_extended" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
+            <selection-extended (onSelectedExtendedClass)="onSelectedExtendedObjClass($event)" class="w-100"></selection-extended>
+        </div>
+        <div class="col-lg-9 col-md-8 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
+            <!-- list data & xem|thêm|sửa|xóa -->
+        </div>
+    </div>
+</div>
