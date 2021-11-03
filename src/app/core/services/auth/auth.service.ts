@@ -19,6 +19,7 @@ export class AuthService {
   systemApiUrl = environment.SYSTEM_API_URL;
   loginData: LoginModel;
   userId = CacheAll.getCookie(CacheConst.USER_ID);
+  deviceId = CacheAll.getCookie(CacheConst.DEVICE_ID);
   userDetail: any;
   token: string = CacheAll.getCookie(CacheConst.USER_TOKEN);
 
@@ -131,8 +132,10 @@ export class AuthService {
       'Content-Type': 'application/json',
     });
     
-    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT).replace('{user_id}', this.userId);
-    return this.http.post(url, {headers: headers});
+    const url = this.systemApiUrl.concat(Constant.AUTH_LOGOUT)
+                                  .replace('{user_id}', this.userId)
+                                  .replace('{device_id}', this.deviceId);
+    return this.http.get(url, {headers: headers});
   }
 
   resetPassword(data: ResetPassModel){

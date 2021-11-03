@@ -39,3 +39,8 @@ export class DateTimeModel {
     id: string;
     value: string;
 }
+
+export class NotificationMessageModel {
+    Title: string;
+    Message: string;
+}

@@ -290,5 +290,20 @@ export class Basic {
         }
         return str;
     }
+
+    public static checkValidJSONString(str: string) :boolean{
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    public static uintToString(uintArray) {
+        var encodedString = String.fromCharCode.apply(null, uintArray),
+            decodedString = decodeURIComponent(escape(encodedString));
+        return decodedString;
+    }
 }
 
