@@ -347,7 +347,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
 
   openInfoModal(title: string, data: any, apiURL: any, item: any) {
     // console.log({data_editor: data});
-    this.popupExtend.open(title, data, apiURL, item);
+    this.popupExtend.open('', data, apiURL, item);
     // this.getLayerFields('ITPMall', '');
 
   }

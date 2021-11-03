@@ -286,6 +286,7 @@ export class TradeSectorDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.tradeSectorCode;
     }
   }
   //#endregion

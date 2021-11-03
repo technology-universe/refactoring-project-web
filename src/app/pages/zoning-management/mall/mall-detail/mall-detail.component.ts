@@ -79,6 +79,11 @@ export class MallDetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listMallDetail = result.data;
+          // console.log({
+          //   listMallDetail: this.listMallDetail,
+          //   type: type,
+          //   mallCode: this.mallCode
+          // });
           this.listMallDetail = this.listMallDetail.filter(item => item.typeDetail.code === type
             && item.mallCode == this.mallCode);
         } else {
@@ -187,8 +192,8 @@ export class MallDetailComponent implements OnInit {
   }
 
   closeMallDetailCreate() {
-    this.typeMall = this._mallDetailCreate.typeMall
-    this.mallCode = this._mallDetailCreate.mallCode
+    this.typeMall = this._mallDetailCreate.typeMall;
+    this.mallCode = this._mallDetailCreate.mallCode;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
     this.isShowIndCltDetailCreate = false;
   }

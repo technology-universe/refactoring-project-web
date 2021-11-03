@@ -201,8 +201,8 @@ export class PetrolCreateComponent implements OnInit {
             famPlaDis: new FormControl('', [Validator.FloatValidator]),
             disBet2Store: new FormControl('', [Validator.FloatValidator]),
             roofHeight: new FormControl('', [Validator.FloatValidator]),
-            numOfNewStore: new FormControl('', [Validator.IntegerValidator]),
-            numOfNewStorage: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewStore: new FormControl('0', [Validator.IntegerValidator]),
+            numOfNewStorage: new FormControl('0', [Validator.IntegerValidator]),
             totalNewStorageCap: new FormControl('', [Validator.IntegerValidator]),
             isActive: new FormControl('1'),
         });

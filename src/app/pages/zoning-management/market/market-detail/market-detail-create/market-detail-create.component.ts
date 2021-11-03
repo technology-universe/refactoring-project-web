@@ -246,63 +246,63 @@ export class MarketDetailCreateComponent implements OnInit {
     }
 
     get name() {
-        return this.actionFormGroup.get('name')
+        return this.actionFormGroup.get('name');
     }
 
     get districtCode() {
-        return this.actionFormGroup.get('districtCode')
+        return this.actionFormGroup.get('districtCode');
     }
 
     get wardCode() {
-        return this.actionFormGroup.get('wardCode')
+        return this.actionFormGroup.get('wardCode');
     }
 
     get address() {
-        return this.actionFormGroup.get('address')
+        return this.actionFormGroup.get('address');
     }
 
     get area() {
-        return this.actionFormGroup.get('area')
+        return this.actionFormGroup.get('area');
     }
 
     get kiot() {
-        return this.actionFormGroup.get('kiot')
+        return this.actionFormGroup.get('kiot');
     }
 
     get kind() {
-        return this.actionFormGroup.get('kind')
+        return this.actionFormGroup.get('kind');
     }
 
     get type() {
-        return this.actionFormGroup.get('type')
+        return this.actionFormGroup.get('type');
     }
 
     get managementRole() {
-        return this.actionFormGroup.get('managementRole')
+        return this.actionFormGroup.get('managementRole');
     }
 
     get investor() {
-        return this.actionFormGroup.get('investor')
+        return this.actionFormGroup.get('investor');
     }
 
     get certificate() {
-        return this.actionFormGroup.get('certificate')
+        return this.actionFormGroup.get('certificate');
     }
 
     get purpose() {
-        return this.actionFormGroup.get('purpose')
+        return this.actionFormGroup.get('purpose');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
+        return this.actionFormGroup.get('updatedAt');
     }
 
     get marketPlanningCode() {
-        return this.actionFormGroup.get('marketPlanningCode')
+        return this.actionFormGroup.get('marketPlanningCode');
     }
 
     get actionFormGroupControl() {
@@ -312,19 +312,19 @@ export class MarketDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-        this.marketDetailService.detailId = this.marketId
+        this.marketDetailService.detailId = this.marketId;
         this.isHidden = false;
         // Quận/huyện
-        this.getDistrict()
+        this.getDistrict();
         // Loại chợ
-        this.getMarketDetailType()
+        this.getMarketDetailType();
 
-        this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket)
+        this.getObjTypeByObjClass("MarketTypeDetail", this.typeMarket);
     }
 
     close() {
         this.isHidden = true;
-        this.actionFormGroup.reset()
+        this.actionFormGroup.reset();
         this.actionFormGroup.setValue({
             id: '',
             code: '',
@@ -354,11 +354,11 @@ export class MarketDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
-        await this.getMarketDetailType()
-        await this.getDistrict()
+        await this.getMarketDetailType();
+        await this.getDistrict();
         await this.getWard(this.marketDetailService.districtCode);
 
-        let result = this.marketDetailService.detailFormGroup.value
+        let result = this.marketDetailService.detailFormGroup.value;
         this.actionFormGroup.setValue({
             id: result.id,
             code: result.code,
@@ -389,8 +389,9 @@ export class MarketDetailCreateComponent implements OnInit {
             this.marketId = result.id
         }
         else {
-            this.isCreatePage = true
-            this.typeMarket = this.marketDetailService.typeMarket
+            this.isCreatePage = true;
+            this.typeMarket = this.marketDetailService.typeMarket;
+            this.marketCode = result.marketPlanningCode
         }
     }
     //#endregion
@@ -401,7 +402,7 @@ export class MarketDetailCreateComponent implements OnInit {
             await this.marketDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listDistrictCodes = result.data
+                    this.listDistrictCodes = result.data;
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -420,7 +421,7 @@ export class MarketDetailCreateComponent implements OnInit {
                 await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.listWardCodes = result.data
+                        this.listWardCodes = result.data;
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -439,9 +440,9 @@ export class MarketDetailCreateComponent implements OnInit {
             await this.marketDetailService.getMarketDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listMarketType = this.listTypes.filter(t => t.objClass == 'MarketType')
-                    this.listMarketKind = this.listTypes.filter(t => t.objClass == 'KindMarket')
+                    this.listTypes = result.data;
+                    this.listMarketType = this.listTypes.filter(t => t.objClass == 'MarketType');
+                    this.listMarketKind = this.listTypes.filter(t => t.objClass == 'KindMarket');
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -466,21 +467,20 @@ export class MarketDetailCreateComponent implements OnInit {
             this.marketDetailService.getMarketDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
-                    let type1 = Object.assign({}, ...this.listTypes).name
-
+                    this.listTypes = result.data;
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail);
+                    let type1 = Object.assign({}, ...this.listTypes).name;
 
                     if (this.marketId == "" || this.marketId === undefined) {
                         this.actionFormGroup.patchValue({
                             marketPlanningCode: this.marketCode,
                             marketDetailType: type1
                         })
-                        this.isCreatePage = true
+                        this.isCreatePage = true;
                     }
                     else {
                         this.loadData(this.marketId);
-                        this.isCreatePage = false
+                        this.isCreatePage = false;
                     }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
