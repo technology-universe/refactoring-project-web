@@ -143,7 +143,7 @@ export class ElectricityEnergyCreateComponent implements OnInit {
       code: new FormControl('', [Validators.required]),
       stageCode: new FormControl('', [Validators.required]),
       attachedFile: new FormControl('', [Validator.FloatValidator]),
-      numOfPlanning: new FormControl('', [Validator.IntegerValidator]),
+      numOfPlanning: new FormControl('0', [Validator.IntegerValidator]),
       isActive: new FormControl('1'),
     });
   }

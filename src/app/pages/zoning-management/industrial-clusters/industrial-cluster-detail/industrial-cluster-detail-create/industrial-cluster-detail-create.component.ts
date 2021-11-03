@@ -392,13 +392,14 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         if (this.industrialClustersDetailService.detailId != "") {
 
             this.isCreatePage = false;
-            this.typeIndClt = this.industrialClustersDetailService.typeIndClt
-            this.industrialClusterCode = result.industrialClustersCode
-            this.indCltDetId = result.id
+            this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
+            this.industrialClusterCode = result.industrialClustersCode;
+            this.indCltDetId = result.id;
         }
         else {
             this.isCreatePage = true
-            this.typeIndClt = this.industrialClustersDetailService.typeIndClt
+            this.typeIndClt = this.industrialClustersDetailService.typeIndClt;
+            this.industrialClusterCode = result.industrialClustersCode;
         }
     }
     //#endregion
