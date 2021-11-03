@@ -1,9 +1,10 @@
 {
   "name": "csdl-congthuong-binhduong",
-  "version": "1.0.0",
+  "version": "1.0.4",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --port 4567",
+    "serve": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng serve --port 4567",
     "build": "node --max_old_space_size=8192 ./node_modules/@angular/cli/bin/ng build",
     "test": "ng test",
     "lint": "ng lint",
