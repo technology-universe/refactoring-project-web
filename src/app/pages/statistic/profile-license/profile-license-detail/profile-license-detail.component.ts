@@ -27,7 +27,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.structure.times;
       this.statistic = data.statistic;
       this.department = data.structure.departments;
-      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase();
+      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase()+ ' của '+ data.type;
       this.generate(data);
       this.objectDataCovert();
       this.generateTitle();
@@ -43,7 +43,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
         title: this.title
 
       }
-      console.log(this.dataTableGenerateAll)
+      console.log(data)
     }
     if(data == null){
       this.dataCount=null;

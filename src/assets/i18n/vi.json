@@ -939,7 +939,10 @@
     "statistic-data-local": "Tên khu vực",
 
     "statistic-license-department": "Phòng ban",
-
+    "statistic-select-statusPB": "Tình trạng",
+    "statistic-select-typePB": "Loại giấy phép",
+    
+    
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",
