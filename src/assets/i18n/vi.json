@@ -164,6 +164,7 @@
     "sidebar-menu-data_management_maps": "Khai thác dữ liệu",
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
+    "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
@@ -392,6 +393,16 @@
     "busi-proc-config-procstep_base_step-placeholder": "--- Lựa chọn Bước cơ bản ---",
     "busi-proc-config-procstep_handling_time": "Thời gian xử lý (giờ)",
     "busi-proc-config-procstep_exp_warning_time": "Thời gian cảnh báo sắp trễ hạn (phút)",
+
+    "process-management-title": "Quản lý quy trình",
+    "process-management-name": "Tên quy trình",
+    "process-management-code": "Mã quy trình",
+    "process-management-edit_title": "Chỉnh sửa quy trình",
+    "process-management-edit_success": "Chỉnh sửa quy trình thành công",
+    "process-management-detail_title": "Thông tin quy trình",
+    "process-management-detail_not_found": "Chưa tồn tại các bước quy trình nghiệp vụ",
+    "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
+    "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",
@@ -929,8 +940,6 @@
 
     "statistic-license-department": "Phòng ban",
 
-    
-    
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",
@@ -1463,6 +1472,30 @@
     "category-position-code_require": "Vui lòng nhập mã chức vụ",
     "category-position-hide-title": "Ẩn danh mục chức vụ",
     
+    "category-enterprise-title": "Doanh nghiệp",
+    "category-enterprise-name": "Tên doanh nghiệp",
+    "category-enterprise-code": "Mã doanh nghiệp",
+    "category-enterprise-address": "Địa chỉ",
+    "category-enterprise-detail": "Chi tiết doanh nghiệp",
+    "category-enterprise-phone": "Số điện thoại",
+    "category-enterprise-email": "Email",
+    "category-enterprise-capital": "Vốn điều lệ",
+    "category-enterprise-economic": "Ngành nghề",
+    "category-enterprise-represent": "Người đại diện",
+    "category-enterprise-establish": "Năm thành lập",
+    "category-enterprise-num-labor": "Số lượng lao động",
+
+    "category-career_title": "Ngành nghề kinh doanh",
+    "category-career-create": "Tạo mới ngành nghề kinh doanh",
+    "category-career-update": "Cập nhật ngành nghề kinh doanh",
+    "category-career-code": "Mã ngành",
+    "category-career-name": "Tên ngành",
+    "category-career-confirmdelete_title": "Chắc chắn xóa ngành nghề kinh doanh?",
+    "category-career-confirmdelete_subtitle": "Sau khi xóa thành công, ngành nghề này sẽ xóa vĩnh viễn khỏi hệ thống và không thể khôi phục được.",
+    "category-career-code_require": "Vui lòng nhập mã ngành nghề kinh doanh",
+    "category-career-name_require": "Vui lòng nhập tên ngành nghề kinh doanh",
+    "category-error-delete": "Không thể xóa. Vui lòng kiểm tra lại!",
+    
     "sync-config-job": "Công việc",
     "sync-config-job-name": "Tên",
     "sync-config-job-name-detail": "Tên công việc",
@@ -1512,6 +1545,11 @@
     "sync-config-task-select-jobname": "--- Chọn tên công việc ---",
     "sync-config-task-select-repeat-type": "--- Chọn trạng thái ---",
     "sync-config-job-select-objclass": "--- Chọn lớp đối tượng ---",
+    "sync-config-log-objClass": "Lớp đối tượng",
+    "sync-config-log-action": "Thao tác",
+    "sync-config-log-result": "Kết quả",
+    "sync-config-log-created-at": "Thời gian tạo",
+    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ.",
 
     "warning-conflict-data": "Cảnh báo đồng bộ dữ liệu",
     "sync-data-from-lgsp": "Có {1} dữ liệu cần cập nhật và {0} dữ liệu cần thêm mới",
@@ -1559,7 +1597,6 @@
     "indicator-target-confirmdelete_subtitle": "Sau khi xóa thành công, chỉ tiêu này sẽ bị xóa vĩnh viễn khỏi hệ thống và không khôi phục lại được.",
  
     "indicator-time": "Tháng báo cáo",
-
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
     "indicator-report-addData": "Nhập báo cáo",
@@ -1582,6 +1619,19 @@
     "indicator-valuetarget-data3": "Cộng dồn từ đầu năm đến cuối tháng báo cáo",
     "indicator-valuetarget-data4": "Thực hiện tháng báo cáo",
     "indicator-valuetarget-data5": "Cộng dồn từ đầu năm đến cuối tháng báo cáo",
+
+    "file-upload-title": "Đính kèm tệp tin",
+    "file-upload-choose-file": "Chọn tệp tải lên",
+    "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 10MB",
+    "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
+    "file-download-title": "Tải xuống tệp đính kèm",
+    "file-download-success": "Tải xuống tệp đính kèm thành công",
+    "file-download-invalid": "Không tìm thấy đường dẫn đính kèm",
+    "upload-file-title": "Tải lên tệp đính kèm",
+
+	"popup-data-ward-title": "Thông tin tọa độ không gian",
+	"popup-data-ward-chose-ward": "Chọn tọa độ",
+    "popup-data-title_zoning": "Thông tin Quy hoạch",
 
     "zoning-management-stage-code": "Mã giai đoạn",
     "zoning-management-stage-stage": "Giai đoạn",
@@ -1677,7 +1727,6 @@
     "zoning-management-ind-clt-investmentFunds-invalid": "Nguồn vốn đầu tư không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-clt-infIvmCost-invalid": "Phí đầu tư hạ tầng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-ind-clt-det-economic-select": "--- Chọn ngành nghề kinh doanh ---",
-
     "zoning-management-ind-clt-det-create-new": "Tạo mới phân bố Cụm công nghiệp mới",
     "zoning-management-ind-clt-det-create-expand": "Tạo mới phân bố Cụm công nghiệp mở rộng",
     "zoning-management-ind-clt-det-create-upgrade": "Tạo mới phân bố Cụm công nghiệp chỉnh trang",
@@ -1687,28 +1736,16 @@
     "zoning-management-ind-clt-det-detail-new": "Thông tin chi tiết phân bố Cụm công nghiệp mới",
     "zoning-management-ind-clt-det-detail-expand": "Thông tin chi tiết phân bố Cụm công nghiệp mở rộng",
     "zoning-management-ind-clt-det-detail-upgrade": "Thông tin chi tiết phân bố Cụm công nghiệp chỉnh trang",
-
-
     "zoning-management-ind-clt-det-industrial-clusters-code-required": "Vui lòng nhập mã thông tin quy hoạch Cụm công nghiệp",
     "zoning-management-ind-clt-det-industrial-clusters-type-required": "Vui lòng loại phân bố Cụm công nghiệp",
     "zoning-management-ind-clt-det-name-required": "Vui lòng nhập tên Cụm công nghiệp",
     "zoning-management-ind-clt-det-code-required": "Vui lòng nhập mã Cụm công nghiệp",
-    "upload-file-title": "Tải lên tệp đính kèm",
     "zoning-management-ind-clt-det-confirmdelete_title": "Chắc chắn xóa thông tin phân bố quy hoạch cụm công nghiệp?",
     "zoning-management-ind-clt-det-confirmdelete_subtitle": "Sau khi xóa thành công, thông tin phân bố quy hoạch cụm công nghiệp sẽ xóa vĩnh viễn và không thể khôi phục.",
-    
     "zoning-management-ind-clt-det-new": "Phân bố Cụm công nghiệp mới",
     "zoning-management-ind-clt-det-upgrade": "Phân bố Cụm công nghiệp chỉnh trang",
     "zoning-management-ind-clt-det-expand": "Phân bố Cụm công nghiệp mở rộng",
     "zoning-management-det-create-invalid": "Không thể tạo mới. Danh sách phân bố không được vượt quá số lượng được phân bố",
-
-    "sync-config-log-objClass": "Lớp đối tượng",
-    "sync-config-log-action": "Thao tác",
-    "sync-config-log-result": "Kết quả",
-    "sync-config-log-created-at": "Thời gian tạo",
-	
-	"popup-data-ward-title": "Thông tin tọa độ không gian",
-	"popup-data-ward-chose-ward": "Chọn tọa độ",
 
     "zoning-management-market": "Quy hoạch Chợ", 
     "zoning-management-market-code": "Mã dự án quy hoạch",
@@ -2022,8 +2059,6 @@
 
     "zoning-management-ind-park-det-create-invalid": "Không thể tạo mới. Danh sách phân bố không được vượt quá số lượng được phân bố",
 
-
-
 	"zoning-management-chose-many-layer": "Vui lòng chỉ chọn 1 lớp.",
 	"zoning-management-chose-no-layer": "Vui lòng chọn 1 lớp quy hoạch.",
 
@@ -2203,7 +2238,6 @@
     "zoning-management-petrol-det-detail-store": "Thông tin chi tiết phân bố cửa hàng mới",
     "zoning-management-petrol-det-detail-storage": "Thông tin chi tiết phân bố kho mới",
 
-    
     "zoning-management-target": "Tiêu chí",
     "zoning-management-target-code": "Mã tiêu chí",
     "zoning-management-target-name": "Tên tiêu chí",
@@ -2215,32 +2249,9 @@
     "zoning-management-target-confirmdelete_title": "Xác nhận xóa tiêu chí",
     "zoning-management-target-confirmdelete_subtitle": "Bạn có chắc chắn muốn xóa tiêu chí này?",
 
-    "file-upload-title": "Đính kèm tệp tin",
-    "file-upload-choose-file": "Chọn tệp tải lên",
-    "file-upload_avatar-invalid-size": "Tệp tải lên không được quá 10MB",
-    "file-upload-fail": "Có lỗi xảy ra trong quá trình tải lên tệp tin. Vui lòng thử lại hoặc tải lên tệp khác!",
-    "file-download-title": "Tải xuống tệp đính kèm",
-    "file-download-success": "Tải xuống tệp đính kèm thành công",
-
-    "file-download-invalid": "Không tìm thấy đường dẫn đính kèm",
-
-    "category-career_title": "Ngành nghề kinh doanh",
-    "category-career-create": "Tạo mới ngành nghề kinh doanh",
-    "category-career-update": "Cập nhật ngành nghề kinh doanh",
-    "category-career-code": "Mã ngành",
-    "category-career-name": "Tên ngành",
-    "category-career-confirmdelete_title": "Chắc chắn xóa ngành nghề kinh doanh?",
-    "category-career-confirmdelete_subtitle": "Sau khi xóa thành công, ngành nghề này sẽ xóa vĩnh viễn khỏi hệ thống và không thể khôi phục được.",
-    "category-career-code_require": "Vui lòng nhập mã ngành nghề kinh doanh",
-    "category-career-name_require": "Vui lòng nhập tên ngành nghề kinh doanh",
-
     "zoning-management-stage-date-invalid": "Ngày bắt đầu phải nhỏ hơn ngày kết thúc",
     "zoning-management-detail-button": "Chi tiết phân bố",
-
-    "popup-data-title_zoning": "Thông tin Quy hoạch",
     "zoning-management-det-type": "Loại phân bố",
-    "category-error-delete": "Không thể xóa. Vui lòng kiểm tra lại!",
-	
 	"zoning-management-trade-sector": "Quy hoạch ngành thương mại",
 	"zoning-management-trade-id": "Id",
     "zoning-management-trade-code": "Mã ngành thương mại",
@@ -2502,11 +2513,7 @@
 	"zoning-management-chemistry-explosives-det-name-required": "Vui lòng nhập tên hóa chất, vật liệu nổ công nghiệp",
 	"zoning-management-chemistry-explosives-det-delete-success": "Xóa phân bố quy hoạch hóa chất, vật liệu nổ công nghiệp thành công",
 	"zoning-management-chemistry-explosives-det": "Thông tin chi tiết phân bố điện và năng lượng",
-
-    
-	
-	
 	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
-    "sync-task-datetime-invalid": "Vui lòng điền đầy đủ thông tin thời gian đồng bộ định kỳ trước khi lưu tác vụ.",
     "zoning-management-chose-location": "Chọn địa điểm"
+
 }

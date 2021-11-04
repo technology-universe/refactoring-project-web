@@ -20,7 +20,7 @@ export class TabsRecordLicenseComponent implements OnInit {
 
   show: boolean = false;
 
-  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+  scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false };
 
   constructor(
     public statistictService: ReportService,

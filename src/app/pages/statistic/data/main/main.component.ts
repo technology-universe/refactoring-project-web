@@ -400,7 +400,6 @@ export class MainComponent implements OnInit {
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
     this.selectionDataSub = $event.data.subCode;
-    if(this.selectionDataSub== ''){ this.selectionDataSub = null}
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
@@ -415,12 +414,20 @@ export class MainComponent implements OnInit {
     this.validAll = false;
     this.statistictService.shreData('change');
     this.showOrHiden = false
-    this.getListCriterion(this.selectionDataId);
+    if(this.selectionDataSub== ''){ 
+      this.selectionDataSub = null;
+      this.getListCriterion(this.selectionDataId,"");
+      return
+    }
+    if(this.selectionDataSub != ''){
+      this.getListCriterion(this.selectionDataId, this.selectionDataSub);
+
+    }
   }
 
-  getListCriterion(e) {
+  getListCriterion(code,subCode) {
     try {
-      this.statistictService.getListCriterion(e).subscribe(rs => {
+      this.statistictService.getListCriterion(code,subCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listCriterion = result.data;

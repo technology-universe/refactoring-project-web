@@ -1,6 +1,6 @@
 <div class="card">
-    <!-- <perfect-scrollbar class="scrollView" [config]="scrollbarConfig"> -->
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
+    <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
+        <div class=""  *ngIf="modelCode == 1 && dataTableGenerateAll.length > 0">
             <div class="col-12 mrtable">
                 <table class="table table-hover table-striped" #exportTableCount id="exportTableCount">
                     <thead class="table-light">
@@ -26,7 +26,7 @@
                 </div> -->
             </div>
         </div>
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 3 || modelCode == 4 && dataTableGenerateAll.length > 0">
+        <div class=""  *ngIf="modelCode == 3 || modelCode == 4 && dataTableGenerateAll.length > 0">
             <h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
             <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center col-12">
                 <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
@@ -52,7 +52,7 @@
                 </table>
             </div>
         </div>
-        <div class="" style="overflow:auto;" *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
+        <div class=""  *ngIf="modelCode == 2 && dataTableGenerateAll.length > 0">
             <h4 class="text-center font-weight-bold col-12 mb-2 p-0" >{{title}}</h4>
             <div class="col=12 mt-2 mrtable">
                 <table class="table-bordered table-hover table-striped" #exportTableCount
@@ -74,7 +74,7 @@
         <div class="mt-2" *ngIf="dataTableGenerateAll.length == 0">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>
-    <!-- </perfect-scrollbar> -->
+    </perfect-scrollbar>
 </div>
 
 <div class="btn-group location d-flex justify-content-end" role="group" *ngIf="show">
