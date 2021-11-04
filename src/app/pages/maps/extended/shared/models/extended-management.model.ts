@@ -6,3 +6,9 @@ export class FormSubscribedModel {
     enterprise: any;
 }
 
+export class Inspection {
+    code?: string; 
+    name?: string;
+    type?: string;
+    time?: string;
+}

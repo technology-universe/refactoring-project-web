@@ -1,12 +1,15 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
+import { SelectionHeaderComponent } from './selection-header/selection-header.component';
+import { DatalistExtendedComponent } from './datalist-extended/datalist-extended.component'
 @Component({
   selector: 'app-extended',
   templateUrl: './extended.component.html',
   styleUrls: ['./extended.component.scss']
 })
 export class ExtendedComponent implements OnInit {
-
+  // @ViewChild(SelectionHeaderComponent) _selectionHeaderComponent: SelectionHeaderComponent;
+  @ViewChild(DatalistExtendedComponent) _datalistExtendedComponent: DatalistExtendedComponent;
   selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
   selectionEnterprise: any = {id: ""};
@@ -17,6 +20,10 @@ export class ExtendedComponent implements OnInit {
 
   onSelectedExtendedObjClass(data: ObjClassEvent){
     this.selectionExtendedLayer = data.objClass;
+    this.publishSelectionExtendedObjClass(data);
   }
 
+  publishSelectionExtendedObjClass(data: ObjClassEvent) {
+    // this._selectionHeaderComponent.subscribeFromSelectionExtended(data);
+  }
 }
