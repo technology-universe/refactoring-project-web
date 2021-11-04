@@ -321,6 +321,7 @@
     "permission-user_perm_create_title": "Thêm mới người dùng vào nhóm quyền",
     "permission-user_perm_create_success": "Thêm mới người dùng vào nhóm quyền thành công",
     "permission-user_perm_create_fail": "Có lỗi xảy ra trong quá trình lấy thông tin nhóm quyền. Vui lòng tải lại trang và thử lại!",
+    "permission-user_perm_obj_class_fail": "Có lỗi xảy ra trong quá trình lấy thông tin phân quyền. Vui lòng liên hệ quản trị viên!",
 
     "data_sharing-title": "Chia sẻ dữ liệu",
     "data_sharing-layer_list": "Lớp dữ liệu Công thương",
@@ -492,7 +493,7 @@
     "field_config-field_name": "Tên thuộc tính",
     "field_config-field_name_en": "Tên tiếng anh",
     "field_config-field_code": "Mã thuộc tính",
-    "field_config-field_order": "Thứ tự hiển thị",
+    "field_config-field_order": "Thứ tự",
     "field_config-field_type": "Loại dữ liệu",
     "field_config-field_required": "Ràng buộc dữ liệu",
 
