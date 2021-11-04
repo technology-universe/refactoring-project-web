@@ -8,6 +8,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PermissionType } from '../enums/permission.enum';
+import { LayerConstant } from '@core/constant/api-main/Layer_Constant';
 
 @Injectable({
   providedIn: 'root'
@@ -32,6 +33,20 @@ export class UserPermissionService {
 
   getCurrentRole(){
     return this._currentRole;
+  }
+
+  getObjClassByCode(code: string, subCode: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
+                                  .replace("{code}", code);
+    if (subCode) url = url.replace("{subCode}", subCode);
+    else url = url.replace("&subCode={subCode}", "");
+
+    return this.http.get(url, {headers: headers});
   }
 
   getCurrentPermission(callback) {

@@ -14,7 +14,10 @@
                     <div class="col-2">
                         <input type="checkbox" [checked]="checkCheckbox(item.code)" id="{{item.code}}" class="form-check-input my-auto" #checkMultiple (change)="onCheck(item, checkMultiple.checked)">
                     </div>
-                    <div class="col-10" title="{{item.name}}">
+                    <div class="col-2" title="{{item.code}}">
+                        <label class="text-overflow" for="{{item.code}}">{{item.code}}</label>
+                    </div>
+                    <div class="col-8" title="{{item.name}}">
                         <label class="text-overflow" for="{{item.code}}">{{item.name}}</label>
                     </div>
                 </div>

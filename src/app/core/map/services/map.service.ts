@@ -1264,5 +1264,17 @@ export class MapService {
 
       return this.http.get(url, {headers: headers});
     }
+
+    public getLinkTableByCode(tableCode: string, code: string) {
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      const url = this.mainApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
+                               .replace("{table_code}", tableCode)
+                               .replace("{code}", code);
+
+      return this.http.get(url, {headers: headers});
+    }
   //#endregion
 }
