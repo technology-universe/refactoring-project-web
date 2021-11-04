@@ -9,6 +9,8 @@ export const LayerConstant = {
     LAYER_IMPORT_DATA: '{layer_code}/{layer_subCode}/importExcel',
     LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel?searchKey={searchKey}',
 
+    LINK_TABLE_GET_LIST_BY_CODE: '{table_code}/byCode/{code}',
+
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 
     LAYER_GET_ALL_FIELDS: 'objField', 

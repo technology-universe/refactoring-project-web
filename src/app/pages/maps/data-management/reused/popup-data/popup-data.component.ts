@@ -147,6 +147,7 @@ export class PopupDataComponent implements OnInit {
 
     this._title = "" + title;
     this._data = data;
+    console.log(data)
     this._layerCode = code;
     this._layerSubCode = subCode;
     this._isShowBasicInfor = true;
@@ -221,6 +222,7 @@ export class PopupDataComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }
+    console.log(this._detailInforData)
   } 
 
   checkAndFormatValue(data: PopupDataModel, value: string){
@@ -247,6 +249,10 @@ export class PopupDataComponent implements OnInit {
 
   openInfoModal(title: string, data: any){
     this.popupExtend.open(title, data);
+  }
+
+  openLinkTable(title: string, tableCode: string, layerCode: string){
+    this.popupExtend.openByUrl(title, tableCode, layerCode);
   }
 
   checkNotShowingField(field: string){
