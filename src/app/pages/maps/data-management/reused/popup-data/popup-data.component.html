@@ -35,7 +35,13 @@
                                 <ng-template #valueNotNull>
                                     <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
                                     <ng-template #checkShowTime>
-                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else showArray" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else checkShowIncident" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                    </ng-template>
+                                    <ng-template #checkShowIncident>
+                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.incidentType && item.value.value.incidentDate; else showArray" class="popup-content-value">
+                                            {{'global-time' | translate}}: {{checkAndFormatValue(item.value, item.value.value.incidentDate)}}<br>
+                                            {{'global-incident' | translate}}: {{item.value.value.incidentType.name}}
+                                        </span>
                                     </ng-template>
                                     <ng-template #showArray>
                                         <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length > 0; else showValueOnly" class="popup-content-value">
@@ -80,7 +86,25 @@
                                 <ng-template #valueNotNull>
                                     <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.name; else checkShowTime" class="popup-content-value">{{item.value.value.name}}</span>
                                     <ng-template #checkShowTime>
-                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else showArray" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                        <span *ngIf="checkType(item.value.value) == 'object' && item.value.value.time; else checkShowIncident" class="popup-content-value">{{checkAndFormatValue(item.value, item.value.value.time)}}</span>
+                                    </ng-template>
+                                    <ng-template #checkShowIncident>
+                                        <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.incidentType && item.value.value.incidentDate; else showArray" class="popup-content-value">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    {{'global-time' | translate}}:
+                                                </div>
+                                                <div class="col-6">
+                                                    {{formatDate(item.value.value.incidentDate)}}
+                                                </div>
+                                                <div class="col-6">
+                                                    {{'global-incident' | translate}}:
+                                                </div>
+                                                <div class="col-6">
+                                                    {{item.value.value.incidentType.name}}
+                                                </div>
+                                            </div>
+                                        </div>
                                     </ng-template>
                                     <ng-template #showArray>
                                         <div *ngIf="checkType(item.value.value) == 'object' && item.value.value.length > 0; else showValueOnly" class="popup-content-value">

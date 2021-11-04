@@ -221,6 +221,7 @@ export class PopupDataComponent implements OnInit {
         if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
       }
     }
+    console.log(this._detailInforData)
   } 
 
   checkAndFormatValue(data: PopupDataModel, value: string){
@@ -234,6 +235,11 @@ export class PopupDataComponent implements OnInit {
     } else {
       return value;
     }
+  }
+
+  formatDate(date: string){
+    const [year, month, day] = date.split('-');
+      return `${day}-${month}-${year}`;
   }
 
   checkType(value){
