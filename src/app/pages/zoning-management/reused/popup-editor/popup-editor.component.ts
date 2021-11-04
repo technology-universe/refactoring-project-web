@@ -125,7 +125,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
       // this.mapService.removeAllHighlightFeature();
       // this.mapService.removeSketchToMap();
     }
-    this.mapService.resetDraw();
+    // this.mapService.resetDraw();
     this.closeAndRemoveGraphic();
   }
 
