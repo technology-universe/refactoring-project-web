@@ -309,11 +309,11 @@ export class LpgDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
-        await this.getDistrict()
+        await this.getDistrict();
         await this.getWard(this.lpgDetailService.districtCode);
-        await this.getLpgDetailType()
+        await this.getLpgDetailType();
 
-        let result = this.lpgDetailService.detailFormGroup.value
+        let result = this.lpgDetailService.detailFormGroup.value;
         this.actionFormGroup.setValue({
             id: result.id,
             code: result.code,
@@ -333,15 +333,15 @@ export class LpgDetailCreateComponent implements OnInit {
         });
 
         if (this.lpgDetailService.detailId != "") {
-
             this.isCreatePage = false;
-            this.typeLpg = this.lpgDetailService.typeLpg
-            this.lpgCode = result.planningCode
-            this.lpgDetId = result.id
+            this.typeLpg = this.lpgDetailService.typeLpg;
+            this.lpgCode = result.planningCode;
+            this.lpgDetId = result.id;
         }
         else {
-            this.isCreatePage = true
-            this.typeLpg = this.lpgDetailService.typeLpg
+            this.isCreatePage = true;
+            this.typeLpg = this.lpgDetailService.typeLpg;
+            this.lpgCode = result.planningCode;
         }
     }
     //#endregion

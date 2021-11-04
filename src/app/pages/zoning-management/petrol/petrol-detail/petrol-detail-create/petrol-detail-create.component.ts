@@ -37,9 +37,9 @@ export class PetrolDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: PetrolDetailModel
+    listDetail: PetrolDetailModel;
 
-    indCluster: string = ""
+    indCluster: string = "";
     isShowCreate: boolean = false;
     isShowAllotmentDetail: boolean = false;
 
@@ -47,7 +47,7 @@ export class PetrolDetailCreateComponent implements OnInit {
     listDistrictCodes: DistrictModel[] = [];
     listWardCodes: WardModel[] = [];
     listTypes: ObjTypeModel[] = [];
-    listPetrolKind: any
+    listPetrolKind: any;
     isCreatePage: boolean = true;
     districtWardModel: any;
     constructor(public toast: ToastrService,
@@ -104,27 +104,27 @@ export class PetrolDetailCreateComponent implements OnInit {
     }
 
     get storageCapacity() {
-        return this.actionFormGroup.get('storageCapacity')
+        return this.actionFormGroup.get('storageCapacity');
     }
 
     get kind() {
-        return this.actionFormGroup.get('kind')
+        return this.actionFormGroup.get('kind');
     }
 
     get usingLandPurpose() {
-        return this.actionFormGroup.get('usingLandPurpose')
+        return this.actionFormGroup.get('usingLandPurpose');
     }
 
     get managementRoles() {
-        return this.actionFormGroup.get('managementRoles')
+        return this.actionFormGroup.get('managementRoles');
     }
 
     get note() {
-        return this.actionFormGroup.get('note')
+        return this.actionFormGroup.get('note');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
@@ -140,7 +140,7 @@ export class PetrolDetailCreateComponent implements OnInit {
                     this.listDetail = result.data;
 
                     if (this.listDetail['district'] != null) {
-                        this.getWard(this.listDetail['district']['code'])
+                        this.getWard(this.listDetail['district']['code']);
                     }
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
@@ -226,7 +226,7 @@ export class PetrolDetailCreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -244,7 +244,7 @@ export class PetrolDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -258,7 +258,7 @@ export class PetrolDetailCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
 
@@ -270,16 +270,16 @@ export class PetrolDetailCreateComponent implements OnInit {
         this.petrolDetailService.detailId = this.petrolDetId
         this.isHidden = false;
         // Quận/huyện
-        this.getDistrict()
+        this.getDistrict();
         // Loại chợ
-        this.getPetrolDetailType()
+        this.getPetrolDetailType();
 
-        this.getObjTypeByObjClass("PetrolTypeDetail", this.typePetrol)
+        this.getObjTypeByObjClass("PetrolTypeDetail", this.typePetrol);
     }
 
     close() {
         this.isHidden = true;
-        this.actionFormGroup.reset()
+        this.actionFormGroup.reset();
         this.actionFormGroup.setValue({
             id: '',
             code: '',
@@ -300,7 +300,7 @@ export class PetrolDetailCreateComponent implements OnInit {
 
         })
         this.listWardCodes = [];
-        this.listDistrictCodes = []
+        this.listDistrictCodes = [];
         this.listDetail = null;
         this.petrolDetailService.districtWardCoord = null;
         this.onClose.emit();
@@ -308,9 +308,9 @@ export class PetrolDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
-        await this.getDistrict()
+        await this.getDistrict();
         await this.getWard(this.petrolDetailService.districtCode);
-        await this.getPetrolDetailType()
+        await this.getPetrolDetailType();
 
         let result = this.petrolDetailService.detailFormGroup.value
         this.actionFormGroup.setValue({
@@ -340,7 +340,8 @@ export class PetrolDetailCreateComponent implements OnInit {
         }
         else {
             this.isCreatePage = true
-            this.typePetrol = this.petrolDetailService.typePetrol
+            this.typePetrol = this.petrolDetailService.typePetrol;
+            this.petrolCode = result.petrolPlanningCode;
         }
     }
     //#endregion
@@ -351,7 +352,7 @@ export class PetrolDetailCreateComponent implements OnInit {
             this.petrolDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listDistrictCodes = result.data
+                    this.listDistrictCodes = result.data;
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -370,7 +371,7 @@ export class PetrolDetailCreateComponent implements OnInit {
                 this.petrolDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.listWardCodes = result.data
+                        this.listWardCodes = result.data;
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -389,7 +390,7 @@ export class PetrolDetailCreateComponent implements OnInit {
             await this.petrolDetailService.getPetrolDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
+                    this.listTypes = result.data;
                     this.listPetrolKind = this.listTypes.filter(t => t.objClass == 'KindPetrol')
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -404,7 +405,7 @@ export class PetrolDetailCreateComponent implements OnInit {
 
     openChoseLocation() {
         this.isHidden = true;
-        this.petrolDetailService.typePetrol = this.typePetrol
+        this.petrolDetailService.typePetrol = this.typePetrol;
         this.petrolDetailService.detailFormGroup = this.actionFormGroup;
         this.choseLocationIndCltDetCre.emit({});
     }
@@ -414,21 +415,20 @@ export class PetrolDetailCreateComponent implements OnInit {
             this.petrolDetailService.getPetrolDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
-                    let type1 = Object.assign({}, ...this.listTypes).name
-
+                    this.listTypes = result.data;
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail);
+                    let type1 = Object.assign({}, ...this.listTypes).name;
 
                     if (this.petrolDetId == "" || this.petrolDetId === undefined) {
                         this.actionFormGroup.patchValue({
                             petrolPlanningCode: this.petrolCode,
                             petrolDetailType: type1
                         })
-                        this.isCreatePage = true
+                        this.isCreatePage = true;
                     }
                     else {
                         this.loadData(this.petrolDetId);
-                        this.isCreatePage = false
+                        this.isCreatePage = false;
                     }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

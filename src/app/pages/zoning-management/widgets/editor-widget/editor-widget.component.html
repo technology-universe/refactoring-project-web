@@ -41,7 +41,22 @@
                     </div>
                 </div>
             </div>
+            <div *ngIf="isContinueAdding" class="card note-box">
+                <div class="card-body content">
+                    <div class="mt-4 mb-4">
+                        {{"editor-widget-note_continue_adding" | translate}} 
+                        <b>{{selectedLayer.name}}</b>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <div class="text-center">
+                        <button class="btn btn-success" (click)="continueAdding()" title="{{'global_refresh' | translate}}"><i class="mdi mdi-refresh"></i> Tiếp tục</button>
+                        <button class="btn btn-danger" (click)="cancelContinueAdding()" title="{{'global_cancel' | translate}}"><i class="mdi mdi-cancel"></i> {{'global_cancel' | translate}}</button>
+                    </div>
+                </div>
+            </div>
         </perfect-scrollbar>
+
     </div>
     <div class="card-footer text-right">
         <button type="button" class="btn btn-light" (click)="close()"><i class="mdi mdi-cancel"></i> {{'global_close' | translate}}</button>

@@ -17,6 +17,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <form class="app-search mr-2">
                             <searchbox [id]='"usersListId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
