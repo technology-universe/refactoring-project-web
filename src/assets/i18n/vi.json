@@ -62,6 +62,7 @@
     "global_longitude": "Kinh độ",
     "global_latitude": "Vĩ độ",
     "global_view-detail": "Xem chi tiết",
+    "global_view-list": "Xem danh sách",
     "global_func-improving": "*Tính năng đang phát triển",
     "global_selectbox-title": "--- Lựa chọn dữ liệu ---",
     "global_selectbox-multichoice-title": "--- Chọn một hoặc nhiều dữ liệu ---",
@@ -85,6 +86,8 @@
     "global-to": "Đến",
     "global-for": "Để",
     "global-infor": "Thông tin",
+    "global-incident": "Sự cố",
+    "global-time": "Thời gian",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -939,7 +942,10 @@
     "statistic-data-local": "Tên khu vực",
 
     "statistic-license-department": "Phòng ban",
-
+    "statistic-select-statusPB": "Tình trạng",
+    "statistic-select-typePB": "Loại giấy phép",
+    
+    
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",

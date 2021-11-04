@@ -201,7 +201,9 @@ export class TabsRecordComponent implements OnInit {
 
 
   SavePDF() {
-    this.reported.generatePdf("exportTable")
+    this.reported.generatePdf("exportTable");
+    // this.reported.generateExcel(this.allDataTable);
+
   }
   saveExcel() {
     try {

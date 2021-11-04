@@ -148,7 +148,7 @@ export class TabsChartLicenseComponent implements OnInit {
         (function (i) {
           setTimeout(function () {
             app.loopGetImg(i);
-            let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i].name, 120, { align: 'center' });
+            let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i], 120, { align: 'center' });
             app.doc.setFont('Open-Sans-Regular', 'normal');
             let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
 
@@ -270,7 +270,7 @@ export class TabsChartLicenseComponent implements OnInit {
             app.loopGetImg(i);
             worksheet.addRow([]);
 
-            worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i].name;
+            worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i];
             worksheet.getCell(`F${currentCellRows - 2}`).font = { name: 'Times New Roman', family: 4, size: 12, bold: true };
 
 
