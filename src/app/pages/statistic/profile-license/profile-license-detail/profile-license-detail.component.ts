@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { generate } from 'rxjs';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { ReportService } from '../../shared/services/report.service';
 import { dataPBDoc } from '../../shared/sharemodles/models';
 
 @Component({
@@ -16,9 +19,12 @@ export class ProfileLicenseDetailComponent implements OnInit {
   time = [];
   objectData = [];
   dataTableGenerate = [];
+  listData=[];
   dataCount: any;
   dataChart: any;
+  dataRecord: any;
   title: string;
+  type:string;
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
@@ -27,37 +33,94 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.structure.times;
       this.statistic = data.statistic;
       this.department = data.structure.departments;
+      this.type=data.type;
       this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase()+ ' của '+ data.type;
-      this.generate(data);
-      this.objectDataCovert();
-      this.generateTitle();
-      this.dataCount = {
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData,
-        title: this.title
-      }
-      this.dataChart = {
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData,
-        statisticTitle: this.statisticTitle,
-        title: this.title
+      this.loadAll(data,data.url);
 
-      }
-      console.log(data)
     }
     if(data == null){
       this.dataCount=null;
       this.dataChart =null;
+      this.dataRecord =null;
+
     }
   }
   private _data: dataPBDoc = null;
 
   dataTableGenerateAll: any;
 
-  constructor() { }
+  constructor(
+    public statistictService: ReportService,
+    public toast: ToastrService,
+    private authService: AuthService,
+    // private layerListService: LayerListService
+  ) { }
 
   ngOnInit(): void {
 
+  }
+  async loadAll(data,url){
+    this.objectDataCovert();
+    let a = await this.generateTitle();
+    let b = await this.generate(data);
+    this.getRecord(data.type,url);
+    this.dataCount = {
+      table: this.dataTableGenerateAll,
+      objectKey: this.objectData,
+      title: this.title
+    }
+    this.dataChart = {
+      table: this.dataTableGenerateAll,
+      objectKey: this.objectData,
+      statisticTitle: this.statisticTitle,
+      title: this.title
+    }
+  }
+  getRecord(type,url) {
+    if(type == 'hồ sơ'){
+      try {
+        this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listData = result.data;
+            this.dataRecord={
+              data: this.listData,
+              title:this.title,
+              type: this.type
+            }
+            return
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
+    if(type == 'giấy phép'){
+      try {
+        this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.listData = result.data;
+            this.dataRecord={
+              data: this.listData,
+              title:this.title,
+              type: this.type
+            }
+            return
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
   }
   objectDataCovert() {
     this.objectData = [];
@@ -136,6 +199,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
     else { this.checkTitleTime(); }
   }
   checkTitleTime() {
+
     if (this.time != null) {
       let time = this.time[0].name;
       if (this.time.length == 1) {
