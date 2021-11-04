@@ -114,7 +114,7 @@ export const MapDefaultConfig = {
         type: 'simple-marker',
         style: 'circle',
         color: 'red',
-        size: '20px',
+        size: '12px',
         outline: {
             color: [255, 255, 255],
             width: 2

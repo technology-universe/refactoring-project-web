@@ -1,7 +1,6 @@
-<ng-template #actionStepModal let-modal>
+<ng-template #updateProcessName let-modal>
     <div class="modal-header bg-white">
-        <h5 class="modal-title" *ngIf="isCreateModal">{{'busi-proc-config-process_create-title' | translate}}</h5>
-        <h5 class="modal-title" *ngIf="!isCreateModal">{{'busi-proc-config-process_update-title' | translate}}</h5>
+        <h5 class="modal-title">{{'process-management-edit_title' | translate}}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -9,9 +8,9 @@
     <div class="modal-body bg-white">
         <form class="form" [formGroup]='actionFormGroup'>
             <div class="row mb-1 pt-0 pb-0">
-                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'busi-proc-config-process_name' | translate}}<required-notify></required-notify>:</label>
+                <label for="name" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'process-management-name' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
-                    <textarea class="form-control edit-form" id="name" rows="4" formControlName="name" placeholder="{{'busi-proc-config-process_name' | translate}}"></textarea>
+                    <textarea type="text" class="form-control p-2" formControlName="name" id="name" placeholder="{{'process-management-name' | translate}}" rows="4"></textarea>
                     <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error-status">
                         <div *ngIf="name.errors.required">
                             {{'validate-name_require' | translate}}

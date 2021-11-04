@@ -522,7 +522,7 @@ export class MapService {
       type: "simple-marker",
       style: 'circle',
       color: 'red',
-      size: '16px',
+      size: '12px',
     }
 
     this._drawGraphic = new Graphic({

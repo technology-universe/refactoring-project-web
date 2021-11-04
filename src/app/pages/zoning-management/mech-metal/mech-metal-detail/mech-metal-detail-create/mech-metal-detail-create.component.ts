@@ -325,6 +325,7 @@ export class MechMetalDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.mechanicalAndMetallurgicalCode;
     }
   }
   //#endregion
