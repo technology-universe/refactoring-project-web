@@ -4,7 +4,7 @@
 >
     <div class="card-header">
         <p class="mb-0 pb-0 text-center"><b>{{'popup-info-modal-title' | translate}}</b></p> 
-        <span class="popup-subtitle text-overflow text-center">{{title}}</span>
+        <span class="popup-subtitle text-overflow text-center">{{title | translate}}</span>
         <button class="btn-close" title="{{'global_close' | translate}}" (click)="close()"><i class="mdi mdi-window-close mdi-18px"></i></button>
     </div>
     <div class="card-body p-1">
@@ -13,14 +13,17 @@
                 <table class="table table-borderless table-hover">
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 15%;">#</th>                            
+                            <th style="width: 15%;">#</th>   
+                            <th *ngIf="isShowingTime">{{'global-time' | translate}}</th>                         
                             <th style="width: 85%;">{{'popup-info-modal-title_name' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 40px;">{{data.code}}</td>
-                            <td class="p-1">{{data.name}}</td>
+                            <td *ngIf="isShowingTime">{{formatDate(data)}}</td>   
+                            <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                            <td *ngIf="data.incidentType" class="p-1">{{data.incidentType.name}}</td>
                         </tr>
                     </tbody> 
                 </table>
