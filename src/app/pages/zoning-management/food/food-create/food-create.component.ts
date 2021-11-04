@@ -315,19 +315,19 @@ export class FoodCreateComponent implements OnInit {
 
   openTargetPlanning() {
     this._targetPlanningComponent.planId = this.marketDetail.id;
-    this._targetPlanningComponent.classCode = "ITPMarketDetail";
+    this._targetPlanningComponent.classCode = "ITPFoodDetail";
     this._targetPlanningComponent.open();
   }
 
   openDiaryPlanning() {
     this._diaryPlanningComponent.planId = this.marketDetail.id;
-    this._diaryPlanningComponent.classCode = "ITPMarketDetail";
+    this._diaryPlanningComponent.classCode = "ITPFoodDetail";
     this._diaryPlanningComponent.open();
   }
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPFoodDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -340,7 +340,7 @@ export class FoodCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPFoodDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           //this.diary = result.data.length;
