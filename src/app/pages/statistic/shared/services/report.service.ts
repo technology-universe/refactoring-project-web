@@ -15,6 +15,8 @@ import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { statisticPB } from '../sharemodles/models';
+import * as moment from 'moment';
+import { constants } from 'buffer';
 
 
 @Injectable()
@@ -201,7 +203,7 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
+        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}&es=1`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
@@ -215,7 +217,7 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
+        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}&es=1`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
@@ -238,10 +240,29 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
+
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBCERT);
 
         return this.http.post(url, data, { headers: headers });
     }
+
+    createStatisticPBRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}&es=1`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url=url.replace(/&+/g, '&')
+        console.log(url)
+        return this.http.get<any>(url, { headers: headers })
+        // const url = this.reportAPI.concat(Constant.GET_RECORD_BY_PBCERT);
+
+        // return this.http.get(url, data, { headers: headers });
+    }
+
     createStatisticPBDoc(data: statisticPB) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -271,60 +292,103 @@ export class ReportService {
         autoTable(doc, { html: '#' + table, styles: { font: 'Open-Sans-Regular', }, headStyles: { font: 'Roboto-Bold', fontSize: 12, valign: "middle", halign: 'center' }, theme: "grid", startY: 80 });
         doc.save('table.pdf')
     }
-    generateExcel(dataExport) {
+    generateExcel(title, label, dataExport) {
         //Excel Title, Header, Data
-        var title = 'title sheet';
+        var day = moment().format('DD');
+        var month = moment().format('MM');
+        var year = moment().format('YYYY');
+
+
         var data = dataExport;
-        var header = [];
-        var headerEn = Object.keys(data[0])
-        for (let i = 0; i < headerEn.length; i++) {
-            let headermer = 'statistic-data-' + headerEn[i];
-            header.push(this.translate.instant(headermer));
-        }
+        var header = label;
+        var headerTitle = title;
+
+        // var headerEn = Object.keys(data[0])
+        // for (let i = 0; i < headerEn.length; i++) {
+        //     let headermer = 'statistic-data-' + headerEn[i];
+        //     header.push(this.translate.instant(headermer));
+        // }
 
         //Create workbook and worksheet
         let workbook = new Workbook();
         let worksheet = workbook.addWorksheet('sheet 1');
 
         //Add Row and formatting
-        let titleRow = worksheet.addRow([title]);
-        titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
-        worksheet.addRow([]);
-        let subTitleRow = worksheet.addRow(['Date : ' + this.datePipe.transform(new Date(), 'medium')])
+        // let titleRow = worksheet.addRow([title]);
+        // titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true }
+        // worksheet.addRow([]);
+        // let subTitleRow = worksheet.addRow(['Date : ' + this.datePipe.transform(new Date(), 'medium')])
 
-        worksheet.mergeCells('A1:D2');
+        // worksheet.mergeCells('A1:D2');
+        worksheet.mergeCells('A1:C1');
+        worksheet.mergeCells('A2:C2');
+        worksheet.mergeCells('F1:M1');
+        worksheet.mergeCells('F2:M2');
+        worksheet.mergeCells('F3:M3');
+        worksheet.mergeCells('B6:K8');
+
+        worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
+        worksheet.getCell('A1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+        worksheet.getCell('A1').alignment = { horizontal: 'center' };
+
+        worksheet.getCell('A2').value = 'SỞ CÔNG THƯƠNG';
+        worksheet.getCell('A2').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+        worksheet.getCell('A2').alignment = { horizontal: 'center' };
+
+        worksheet.getCell('F1').value = 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM';
+        worksheet.getCell('F1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+        worksheet.getCell('F1').alignment = { horizontal: 'center' };
+
+        worksheet.getCell('F2').value = 'Độc lập - Tự do - Hạnh phúc';
+        worksheet.getCell('F2').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+        worksheet.getCell('F2').alignment = { horizontal: 'center' };
+
+        worksheet.getCell('F3').value = '----------------';
+        worksheet.getCell('F3').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
+        worksheet.getCell('F3').alignment = { horizontal: 'center' };
+
+        worksheet.addRow([]);
+        worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng ' + month + ' năm ' + year;
+        worksheet.getCell('K4').font = { name: 'Times New Roman', family: 4, size: 11, italic: true }
+        worksheet.addRow([]);
+
+        worksheet.getCell('B6').value = headerTitle.toUpperCase();
+        worksheet.getCell('B6').font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
+        worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical: 'middle' };
+
         //Blank Row 
         worksheet.addRow([]);
         //Add Header Row
+        // worksheet.columns.forEach(function (column, i) {
+        //     var maxLength = 0;
+        //     column["eachCell"]({ includeEmpty: true }, function (cell) {
+        //         var columnLength = cell.value ? cell.value.toString().length : 2;
+        //         if (columnLength > maxLength) {
+        //             maxLength = columnLength;
+        //         }
+        //     });
+        //     column.width = maxLength < 2 ? 2 : maxLength;
+        // });
+
         let headerRow = worksheet.addRow(header);
-        worksheet.columns.forEach(function (column, i) {
-            var maxLength = 0;
-            column["eachCell"]({ includeEmpty: true }, function (cell) {
-                var columnLength = cell.value ? cell.value.toString().length : 15;
-                if (columnLength > maxLength) {
-                    maxLength = columnLength;
-                }
-            });
-            column.width = maxLength < 10 ? 15 : maxLength;
-        });
-        // Cell Style : Fill and Border
-        headerRow.eachCell((cell, number) => {
+        headerRow.eachCell((cell, colNumber) => {
             cell.fill = {
                 type: 'pattern',
                 pattern: 'solid',
                 fgColor: { argb: 'FFFFFF00' },
-                bgColor: { argb: 'FF0000FF' }
+                bgColor: { argb: 'FF0000FF' },
             }
             cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
+            cell.alignment = { wrapText: true }
+            cell.font= { name: 'Times New Roman', family: 4, size: 13, bold: true };
         })
 
         // worksheet.addRows(dataExport);
         // Add Data and Conditional Formatting
         for (let i = 0; i < data.length; i++) {
             var d = Object.values(data[i])
-
             let row = worksheet.addRow(d);
-            row.eachCell((cell) => {
+            row.eachCell((cell, colNumber: 2) => {
                 cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
             })
         }
@@ -343,7 +407,7 @@ export class ReportService {
         //Generate Excel File with given name
         workbook.xlsx.writeBuffer().then((data) => {
             let blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-            fs.saveAs(blob, 'sheet.xlsx');
+            fs.saveAs(blob, `${title}.xlsx`);
         })
     }
     checkDataCallApiRecord(data) {
@@ -354,6 +418,39 @@ export class ReportService {
         if (data.districtCode != null && data.districtCode != 'all') {
             url = url + `&districtCode=${data.districtCode}`;
         }
+        // if (data.year != null) {
+        //     url = url + `&year=${data.year}`;
+        // }
+        // if (data.month != null) {
+        //     url = url + `&month=${data.month}`;
+        // }
+        // if (data.quarter != null) {
+        //     url = url + `&quarter=${data.quarter}`;
+        // }
+        // if (data.fromDate != null) {
+        //     url = url + `&fromDate=${data.fromDate}`;
+        // }
+        // if (data.toDate != null) {
+        //     url = url + `&toDate=${data.toDate}`;
+        // }
+        url = this.checkTime(data,url)
+
+        return url
+    }
+    checkDataCallApiRecordPB(data) {
+        // debugger
+        var url = "";
+        url = `departmentCode=${data.departmentCode}`;
+        if (data.criteriaCode == 'Status') {
+            url = url + `&statuses=0,1,2`;
+        }
+        // if (data.criteriaCode == 'ActType') {
+        //     url = url + `&certTypeCode=${data.criteriaCode}`;
+        // }
+        url = this.checkTime(data,url)
+        return url
+    }
+    checkTime(data,url){
         if (data.year != null) {
             url = url + `&year=${data.year}`;
         }

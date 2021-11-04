@@ -44,6 +44,7 @@ export class TabsCountLicenseComponent implements OnInit {
   ngOnInit(): void {
   }
   saveExcel() {
-    
+    console.log(this.dataTableGenerateAll)
+    this.statistictService.generateExcel(this.title,this.objectData,this.dataTableGenerateAll)
   }
 }
