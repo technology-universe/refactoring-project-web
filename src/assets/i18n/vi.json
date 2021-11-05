@@ -737,6 +737,7 @@
     "editor-widget-error_import_file_null": "Dữ liệu tải lên rỗng.",
     "editor-widget-error_import_file": "Dữ liệu tải lên tồn tại dữ liệu tọa độ không hợp lệ. Vui lòng kiểm tra lại!",
     "editor-widget-error_import_file_miss_coord": "Dữ liệu tải lên không tồn tại thông tin tọa độ. Vui lòng kiểm tra lại!",
+    "editor-widget-error_polygon_complex": "Vùng muốn thêm mới có dạng hình học phức tạp. Vui lòng kiểm tra lại!",
 
     "map-layer_changetype": "Quản lý quy hoạch dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",
