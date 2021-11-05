@@ -88,6 +88,7 @@
     "global-infor": "Thông tin",
     "global-incident": "Sự cố",
     "global-time": "Thời gian",
+    "global-not_allow": "Không được phép",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
@@ -495,7 +496,9 @@
     "field_config-field_code": "Mã thuộc tính",
     "field_config-field_order": "Thứ tự",
     "field_config-field_type": "Loại dữ liệu",
+    "field_config-field_allow_statistic": "Thống kê",
     "field_config-field_required": "Ràng buộc dữ liệu",
+    "field_config-notify_select_layer": "Vui lòng chọn Lớp dữ liệu để cấu hình thuộc tính",
 
     "validate-system_mail_require": "Vui lòng nhập vào hệ thống Mail",
     "validate-mail_require": "Vui lòng nhập vào email",
@@ -734,6 +737,7 @@
     "editor-widget-error_import_file_null": "Dữ liệu tải lên rỗng.",
     "editor-widget-error_import_file": "Dữ liệu tải lên tồn tại dữ liệu tọa độ không hợp lệ. Vui lòng kiểm tra lại!",
     "editor-widget-error_import_file_miss_coord": "Dữ liệu tải lên không tồn tại thông tin tọa độ. Vui lòng kiểm tra lại!",
+    "editor-widget-error_polygon_complex": "Vùng muốn thêm mới có dạng hình học phức tạp. Vui lòng kiểm tra lại!",
 
     "map-layer_changetype": "Quản lý quy hoạch dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",
