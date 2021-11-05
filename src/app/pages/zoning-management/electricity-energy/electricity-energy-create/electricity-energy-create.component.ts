@@ -170,8 +170,9 @@ export class ElectricityEnergyCreateComponent implements OnInit {
         this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            this.marketId = result.data.id;
+            this.open();
             this.toast.success(this.translate.instant("create-success"));
-            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -313,19 +314,19 @@ export class ElectricityEnergyCreateComponent implements OnInit {
 
   openTargetPlanning() {
     this._targetPlanningComponent.planId = this.marketDetail.id;
-    this._targetPlanningComponent.classCode = "ITPMarketDetail";
+    this._targetPlanningComponent.classCode = "ITPElectricityEnergyDetail";
     this._targetPlanningComponent.open();
   }
 
   openDiaryPlanning() {
     this._diaryPlanningComponent.planId = this.marketDetail.id;
-    this._diaryPlanningComponent.classCode = "ITPMarketDetail";
+    this._diaryPlanningComponent.classCode = "ITPElectricityEnergyDetail";
     this._diaryPlanningComponent.open();
   }
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPElectricityEnergyDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -338,7 +339,7 @@ export class ElectricityEnergyCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPElectricityEnergyDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           //this.diary = result.data.length;

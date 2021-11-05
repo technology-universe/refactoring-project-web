@@ -1021,7 +1021,7 @@ export class MapService {
       ids: ids,
       objClass: layerData
     }
-    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA);
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING);
     return this.http.post(url, data, { headers: headers, responseType: 'blob' });
   }
   //#endregion
