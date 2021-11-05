@@ -63,6 +63,7 @@ export interface statistic {
     }
 }
 export interface dataPBDoc {
+	type:string,
     title: string,
     titleTemplate: string,
     structure: {

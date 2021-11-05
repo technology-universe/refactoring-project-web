@@ -9,6 +9,8 @@ export const LayerConstant = {
     LAYER_IMPORT_DATA: '{layer_code}/{layer_subCode}/importExcel',
     LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel?searchKey={searchKey}',
 
+    LINK_TABLE_GET_LIST_BY_CODE: '{table_code}/byCode/{code}',
+
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 
     LAYER_GET_ALL_FIELDS: 'objField', 
@@ -19,6 +21,7 @@ export const LayerConstant = {
 
     LAYER_LIST_GET_ALL: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}',
     LAYER_LIST_GET_LIST: 'objClass?searchKey={searchKey}&funcModuleCodes={funcCode}&sortOrder={sort}&sortBy={sortBy}',
+    LAYER_LIST_GET_LIST_BY_CODE: 'objClass?code={code}&subCode={subCode}',
     LAYER_LIST_GET_DETAIL: 'objClass/{layer_id}',
     LAYER_LIST_UPDATE: 'objClass/{layer_id}',
     LAYER_LIST_EXPORT_EXCEL: 'objClass/exportExcel',
