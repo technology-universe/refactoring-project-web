@@ -14,6 +14,9 @@ import { HideCategoryService } from '@app/pages/category/shared/services/hide-sh
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-main',
@@ -41,15 +44,51 @@ export class MainComponent implements OnInit {
 
     listProductOfInd: ProductOfIndustryModel[] = []
     objClass: string = 'ProductOfIndustry'
+    currentObjClass: ObjClassModel = new ObjClassModel;
+    _permissionUpdateType: PermissionType = PermissionType.update;
+    _permissionDeleteType: PermissionType = PermissionType.delete;
+    _permissionCreateType: PermissionType = PermissionType.create;
+  
     selectedNodes: any = []
     constructor(public authService: AuthService, public productOfIndService: ProductOfIndustryService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
-        private treeService: TreeService, private hideCateSvc: HideCategoryService) { }
+        private treeService: TreeService, private hideCateSvc: HideCategoryService,
+        private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
+        this.getCurrentObjClass();
     }
 
+    checkPermission(objClass: ObjClassModel, type: PermissionType) {
+        if (!objClass.id) return false;
+        return this.userPermService.checkPermission(objClass, type)
+    }
+
+    getCurrentObjClass() {
+        try {
+            this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let data = result.data as ObjClassModel[];
+                    for (let oc of data) {
+                        if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+                            this.currentObjClass = oc;
+                            break;
+                        }
+                    }
+                    if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+      
     // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
         let newNode: TreeNode = {
