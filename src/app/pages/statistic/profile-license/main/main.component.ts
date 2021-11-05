@@ -270,12 +270,13 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           this.data = result.data;
           this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-          let a = await this.generateTitle();
-          this.data.title = this.title
-          this.data.type = "GP";
-          // let url = this.statistictService.checkDataCallApiRecordPBCert(data, result.data.structure.criteria.values);
           this.data.cri = result.data.structure.criteria.values;
           this.data.static = data;
+          this.data.type = "GP";
+          let a = await this.generateTitle();
+          this.data.title = this.title
+          // let url = this.statistictService.checkDataCallApiRecordPBCert(data, result.data.structure.criteria.values);
+
           
           this.toast.success(result.message);
 
@@ -304,12 +305,14 @@ export class MainComponent implements OnInit {
   }
   checkTitleTime() {
     if(this.statisticByTimeId =='Date2Date'){
+      let fromdate= this.FormatDateToDDMMYYY(this.selectionFromDate);
+      let todate =this.FormatDateToDDMMYYY(this.selectionToDate);
       if(this.selectionFromDate == this.selectionToDate){
-        this.title = this.title + ' ngày ' + this.selectionToDate;
+        this.title = this.title + ' ngày ' + fromdate;
         return
       }
       else {
-        this.title = this.title + ' từ ngày ' + this.selectionFromDate + ' tới ngày '+this.selectionToDate;
+        this.title = this.title + ' từ ngày ' + fromdate + ' tới ngày '+ todate;
         return
       }
     }
@@ -344,31 +347,14 @@ export class MainComponent implements OnInit {
       }
     }
 
-    // if (this.time != null) {
-    //   let time = this.time[0].name;
-    //   if (this.time.length == 1) {
-    //     this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+  }
+  FormatDateToDDMMYYY(date) {
+    let newDate = "";
+    let spliTime = date.split(" ");
 
-    //   }
-    //   else {
-    //     if (time != null && time.includes('Năm')) {
-    //       this.title = this.title + ' tất cả các năm.';
-    //     }
-    //     if (time != null && time.includes('Tháng')) {
-    //       let index = time.indexOf("/");
-    //       let length = time.length;
-    //       let year = time.slice(index + 1, length)
-    //       this.title = this.title + ' tất cả các tháng năm ' + year;
-    //     }
-    //     if (time != null && time.includes('Quý')) {
-    //       let index = time.indexOf("/");
-    //       let length = time.length;
-    //       let year = time.slice(index + 1, length)
-    //       this.title = this.title + ' tất cả các quý năm ' + year;
-    //     }
-    //   }
-    // }
-
+    let arr = spliTime[0].split("-");
+    newDate = `${arr[2]}/${arr[1]}/${arr[0]}`;
+    return newDate
   }
   getAPIDoc(data) {
     // console.log(data)
@@ -380,11 +366,12 @@ export class MainComponent implements OnInit {
           this.data = result.data;
           this.data.type = "HS";
           this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
+          this.data.cri = result.data.structure.criteria.values;
+          this.data.static = data;
           let a = await this.generateTitle();
           this.data.title = this.title
           // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
-          this.data.cri = result.data.structure.criteria.values;
-          this.data.static = data;
+
           // console.log(result)
           this.toast.success(result.message);
         } else {
