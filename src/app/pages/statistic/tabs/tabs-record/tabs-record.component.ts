@@ -47,7 +47,7 @@ export class TabsRecordComponent implements OnInit {
   layerFields: LayerFieldsModel[];
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-
+  searchKey:string;
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService,
@@ -86,7 +86,6 @@ export class TabsRecordComponent implements OnInit {
               this.allDataTable = result.data;
               this.dataTableFilter = result.data;
               this.getLayerFields(res.objClassCode, this.objClassSubCode);
-              console.log(result.data)
               this.show = true;
             } else {
               if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -179,13 +178,11 @@ export class TabsRecordComponent implements OnInit {
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
-        // console.log(this.objectData)
       }
       for (let i = 0; i < this.allDataTable.length; i++) {
         // let _data=[];
         let _dataDetail ={}
         for (let key of this.objectData) {
-          // debugger
           let b = this.layerFields.filter(item => item.code.toLowerCase()==key.toLowerCase());
           const obj = this.allDataTable[i][key];
           // key= b[0].name;
@@ -220,15 +217,14 @@ export class TabsRecordComponent implements OnInit {
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
 
-  search(event) {
-    let a = event.search_string;
+  onModelChangeForm(event) {
+    let a = event;
     let sear = a.trim().toLowerCase();
-    console.log(a);
     if (a == '') {
-      this.dataTableFilter = this.allDataTable;
+      this.dataTableFilter = this.newData;
     }
     else {
-      this.filterData = this.allDataTable.filter(x => {
+      this.filterData = this.newData.filter(x => {
         let row = x;
         for (let key of this.objectData) {
           let cell = row[key];
@@ -254,7 +250,6 @@ export class TabsRecordComponent implements OnInit {
   saveExcel() {
     try {
       this.reported.getDataExcel(this.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(res => {
-        console.log(res)
         var file = new File([res], 'excel.xlsx', { type: res.type });
         const url = window.URL.createObjectURL(file);
         // window.open(url);
@@ -267,7 +262,6 @@ export class TabsRecordComponent implements OnInit {
 
 
         setTimeout(() => {
-          // debugger
           window.URL.revokeObjectURL(url);
           link.remove();
 

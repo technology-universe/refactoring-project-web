@@ -72,7 +72,6 @@ export class ProcessManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          console.log(data)
           this.changeUrl();
           if (data.content) this.listProcesses = data.content as AdmstrProcedModel[];
           this.totalProcesses = data.totalElements;

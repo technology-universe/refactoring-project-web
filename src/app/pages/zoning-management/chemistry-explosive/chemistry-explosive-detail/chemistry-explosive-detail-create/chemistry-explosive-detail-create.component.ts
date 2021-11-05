@@ -152,7 +152,7 @@ export class ChemistryExplosiveDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      quantity: data.quantity ? data.quantity : null,
+      quantity: data.quantity ? data.quantity.toString() : null,
       type: data.type ? typeValue : null,
       shape: shape,
       chemistryAndExplosivesCode: data.chemistryAndExplosivesCode ? data.chemistryAndExplosivesCode : null,
@@ -413,7 +413,7 @@ export class ChemistryExplosiveDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);
