@@ -78,6 +78,7 @@ export class LayerListService {
     
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
                                                                         .replace("{layer_subCode}", layerSubCode);
+
     return this.http.get(url, {headers: headers});
   }
 

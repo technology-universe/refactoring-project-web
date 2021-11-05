@@ -203,7 +203,7 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}&es=1`
+        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
@@ -217,7 +217,7 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}&es=1`
+        const url = `${this.mainApiUrl}${Constant.GET_EXCELL_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
@@ -246,21 +246,31 @@ export class ReportService {
         return this.http.post(url, data, { headers: headers });
     }
 
-    createStatisticPBRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+    createStatisticPBCertRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}&es=1`
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBCERT}${urlj}`
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
         console.log(url)
         return this.http.get<any>(url, { headers: headers })
-        // const url = this.reportAPI.concat(Constant.GET_RECORD_BY_PBCERT);
-
-        // return this.http.get(url, data, { headers: headers });
+    }
+    createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token,
+        });
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_PBDOC}${urlj}`
+            .replace('{sortBy}', sortBy)
+            .replace('{sortOrder}', sortOrder)
+            .replace('{searchKey}', searchKey)
+        url=url.replace(/&+/g, '&')
+        console.log(url)
+        return this.http.get<any>(url, { headers: headers })
     }
 
     createStatisticPBDoc(data: statisticPB) {
@@ -418,35 +428,36 @@ export class ReportService {
         if (data.districtCode != null && data.districtCode != 'all') {
             url = url + `&districtCode=${data.districtCode}`;
         }
-        // if (data.year != null) {
-        //     url = url + `&year=${data.year}`;
-        // }
-        // if (data.month != null) {
-        //     url = url + `&month=${data.month}`;
-        // }
-        // if (data.quarter != null) {
-        //     url = url + `&quarter=${data.quarter}`;
-        // }
-        // if (data.fromDate != null) {
-        //     url = url + `&fromDate=${data.fromDate}`;
-        // }
-        // if (data.toDate != null) {
-        //     url = url + `&toDate=${data.toDate}`;
-        // }
+
         url = this.checkTime(data,url)
 
         return url
     }
-    checkDataCallApiRecordPB(data) {
-        // debugger
-        var url = "";
-        url = `departmentCode=${data.departmentCode}`;
-        if (data.criteriaCode == 'Status') {
-            url = url + `&statuses=0,1,2`;
+    CheckListCri(cri){
+        let _url="";
+        for(let i=0;i<cri.length;i++){
+            _url = _url + ','+ cri[i].code
         }
-        // if (data.criteriaCode == 'ActType') {
-        //     url = url + `&certTypeCode=${data.criteriaCode}`;
-        // }
+        _url = _url.replace(/^\,+/g ,'')
+        return _url
+    }
+    checkDataCallApiRecordPB(data,listCri) {
+        var url = "";
+        if(data.departmentCode != 'all'){
+            url = `departmentCode=${data.departmentCode}`;
+        }
+        if (data.criteriaCode == 'Status') {
+            url = url + `&statuses=`;
+            let checkValue = this.CheckListCri(listCri);
+            url=url+checkValue;
+        }
+        if (data.criteriaCode == 'ActType') {
+            url = url + `&actTypeCodes=`;
+            let checkValue = this.CheckListCri(listCri);
+            url=url+checkValue;
+        }
+
+
         url = this.checkTime(data,url)
         return url
     }
