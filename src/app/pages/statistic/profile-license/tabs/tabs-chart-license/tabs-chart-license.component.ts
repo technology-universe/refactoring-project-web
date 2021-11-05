@@ -44,19 +44,21 @@ export class TabsChartLicenseComponent implements OnInit {
       this.dataTableAll = dataChart.table;
       this.titleStatictis = dataChart.statisticTitle;
       this.show = true;
-      if (this.titleStatictis.length > 0) {
+      if (this.titleStatictis.length > 1) {
         this.label = dataChart.objectKey;
         this.label.shift();
         for (let i = 0; i < this.dataTableAll.length; i++) {
           this.dataTableAll[i].shift();
         }
-        // console.log(this.label)
+        this.selectItem(0);
+        return;
       }
       else {
         this.label = dataChart.objectKey;
-        // console.log(this.label)
+        this.dataCharts = this.dataTableAll[0];
+        this.loadChart();
+
       }
-      this.selectItem(0)
     }
     if (dataChart == null) {
       this.title = '';

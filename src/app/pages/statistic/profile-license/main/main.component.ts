@@ -24,7 +24,7 @@ function padNumber(value: number | null) {
 export class NgbDateCustomParserFormatter extends NgbDateParserFormatter {
   parse(value: string): NgbDateStruct | null {
     if (value) {
-      debugger
+      // debugger
       const dateParts = value.trim().split('-');
 
       let dateObj: NgbDateStruct = { day: <any>null, month: <any>null, year: <any>null }
@@ -53,9 +53,9 @@ export class MainComponent implements OnInit {
   quartersOfYear: DateTimeModel[] = [];
   years: any[] = [];
   department: any[] = [];
-  listData;
   typeLicense: string = 'null';
 
+  procedure: any[] = [];
   selectionCriterionId: string = null;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
@@ -63,6 +63,7 @@ export class MainComponent implements OnInit {
   selectionMonth: number = null;
   selectionQuarter: number = null;
   selectionYear: number = null;
+  selectionProcedureId: string = null;
   selectionDepartmant: string = 'all';
   selectionTyprOrStituation: string = 'type';
 
@@ -91,7 +92,6 @@ export class MainComponent implements OnInit {
     public statistictService: ReportService,
     public toast: ToastrService,
     private authService: AuthService,
-    private datePipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -132,7 +132,7 @@ export class MainComponent implements OnInit {
   }
 
   onModelChangeForm($event) {
-    debugger
+    // debugger
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
       this.validFrom.format = true;
     }
@@ -249,7 +249,7 @@ export class MainComponent implements OnInit {
       departmentCode: this.selectionDepartmant,
       criteriaCode: this.selectionCriterionId
     }
-    console.log(data)
+    // console.log(data)
 
     if (this.typeLicense == 'GP') {
       this.getAPICert(data);
@@ -262,16 +262,16 @@ export class MainComponent implements OnInit {
     }
   }
   getAPICert(data) {
-    let url = this.statistictService.checkDataCallApiRecordPB(data);
-    
     try {
       this.statistictService.createStatisticPB(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
-          this.data.type ="giấy phép";
-
-          console.log(result);
+          this.data.type = "GP";
+          // let url = this.statistictService.checkDataCallApiRecordPBCert(data, result.data.structure.criteria.values);
+          this.data.cri = result.data.structure.criteria.values;
+          this.data.static = data;
+         
           this.toast.success(result.message);
 
         } else {
@@ -284,36 +284,20 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
 
-    try {
-      this.statistictService.createStatisticPBRecord("code", "asc", "",url).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listData = result.data;
-
-          console.log(result);
-          this.toast.success(result.message);
-
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
   getAPIDoc(data) {
-
+    // console.log(data)
     try {
       this.statistictService.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
-          this.data.type ="hồ sơ";
+          this.data.type = "HS";
+          // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
+          this.data.cri = result.data.structure.criteria.values;
+          this.data.static = data;
+          // console.log(result)
           this.toast.success(result.message);
-
-          console.log(result);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -348,9 +332,13 @@ export class MainComponent implements OnInit {
 
   }
   onChangeCriterion(e) {
+    // debugger
     this.selectionCriterionId = e.target.value;
-    console.log(this.selectionCriterionId)
+    // console.log(this.selectionCriterionId)
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
+  }
+  onChangeProcedure(e) {
+    this.selectionProcedureId = e.target.value;
   }
   openSaveStatisticModal() {
 
@@ -369,15 +357,15 @@ export class MainComponent implements OnInit {
     return false;
   }
   onChangeProfileLicense($event) {
-    console.log($event.target.value)
+    // console.log($event.target.value)
     this.typeLicense = $event.target.value;
     if (this.typeLicense == 'GP') {
       try {
         this.statistictService.getListCriterion("PBCertificate").subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            // debugger
             this.listCriterion = result.data;
-            console.log(result);
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -405,6 +393,6 @@ export class MainComponent implements OnInit {
   }
   changeTypeOrStituation(e) {
     this.selectionTyprOrStituation = e.target.value;
-    console.log(this.selectionTyprOrStituation);
+    // console.log(this.selectionTyprOrStituation);
   }
 }

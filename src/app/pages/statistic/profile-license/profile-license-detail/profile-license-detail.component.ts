@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { generate } from 'rxjs';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { ReportService } from '../../shared/services/report.service';
 import { dataPBDoc } from '../../shared/sharemodles/models';
 
 @Component({
@@ -18,7 +21,9 @@ export class ProfileLicenseDetailComponent implements OnInit {
   dataTableGenerate = [];
   dataCount: any;
   dataChart: any;
+  dataRecord: any;
   title: string;
+  type:string;
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
@@ -27,38 +32,56 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.structure.times;
       this.statistic = data.statistic;
       this.department = data.structure.departments;
-      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase()+ ' của '+ data.type;
-      this.generate(data);
-      this.objectDataCovert();
-      this.generateTitle();
-      this.dataCount = {
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData,
-        title: this.title
+      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase();
+      this.type=data.type;
+      this.loadAll(data);
+      this.dataRecord={
+        cri: data.cri,
+        static: data.static,
+        title:this.title,
+        type: this.type
       }
-      this.dataChart = {
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData,
-        statisticTitle: this.statisticTitle,
-        title: this.title
-
-      }
-      console.log(data)
     }
     if(data == null){
       this.dataCount=null;
       this.dataChart =null;
+      this.dataRecord =null;
+
     }
   }
   private _data: dataPBDoc = null;
 
   dataTableGenerateAll: any;
 
-  constructor() { }
+  constructor(
+    public statistictService: ReportService,
+    public toast: ToastrService,
+    private authService: AuthService,
+    // private layerListService: LayerListService
+  ) { }
 
   ngOnInit(): void {
 
   }
+  async loadAll(data){
+    this.objectDataCovert();
+    let a = await this.generateTitle();
+    let b = await this.generate(data);
+    this.dataCount = {
+      table: this.dataTableGenerateAll,
+      objectKey: this.objectData,
+      title: this.title,
+      static: data.static,
+      type: this.type
+    }
+    this.dataChart = {
+      table: this.dataTableGenerateAll,
+      objectKey: this.objectData,
+      statisticTitle: this.statisticTitle,
+      title: this.title
+    }
+  }
+
   objectDataCovert() {
     this.objectData = [];
     if (this.time != null) {
@@ -129,6 +152,13 @@ export class ProfileLicenseDetailComponent implements OnInit {
     }
   }
   generateTitle() {
+
+    if(this.type == 'HS'){
+      this.title= this.title+ ' của hồ sơ';
+    }
+    if(this.type == 'GP'){
+      this.title= this.title+ ' của giấy phép';
+    }
     if (this.department != null) {
       this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
       this.checkTitleTime();
@@ -136,6 +166,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
     else { this.checkTitleTime(); }
   }
   checkTitleTime() {
+
     if (this.time != null) {
       let time = this.time[0].name;
       if (this.time.length == 1) {

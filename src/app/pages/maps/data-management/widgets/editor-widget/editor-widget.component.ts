@@ -14,6 +14,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
+import { MapLib } from '@core/lib/map';
 
 @Component({
   selector: 'editor-widget',
@@ -83,6 +84,10 @@ export class EditorWidgetComponent implements OnInit {
     }
   }
 
+  subscribeDrawEnd(data){
+    this.onAddingFeature(data);
+  }
+
   checkPermission(objClass: LayerListModel, type: PermissionType){
     return this.userPermService.checkPermission(objClass, type)
   }
@@ -143,7 +148,18 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   submitAdd(){
-    this.onAction.emit({
+    if (this.selectedLayer.shapeType === "Polygon") 
+    {
+      this.mapService.checkComplexPolygon(this.addingData[0], (isComplex) => {
+        if (isComplex) this.toast.error(this.translate.instant("editor-widget-error_polygon_complex"));
+        else this.onAction.emit({
+          data: this.addingData,
+          distWard: this.distWard,
+          type: "submit"
+        })
+      })
+    }
+    else this.onAction.emit({
       data: this.addingData,
       distWard: this.distWard,
       type: "submit"

@@ -15,6 +15,7 @@ export class LayerListModel {
 
 export class LayerFieldsModel {
     allowShare: number; ​​
+    allowStatistic?: number;
     ​​​code: string;
     createdAt: string;
     dataType: string;​​
@@ -45,6 +46,7 @@ export class UpdateObjFieldModel {
     nameEn: string;
     seqNum: number;
     required: number;
+    allowStatistic: number;
 }
 
 export class PopupDataModel {
