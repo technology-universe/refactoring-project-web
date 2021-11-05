@@ -31,7 +31,7 @@ export class HideComponent implements OnInit {
     // node selected
     selectedNodes: any = []
     //
-    objClass: string = 'ExImGoods'
+    objClass: string = 'ExportImportGood'
     listHide = []
 
     constructor(public authService: AuthService, public exImGoodService: ExImGoodService, public toast: ToastrService,

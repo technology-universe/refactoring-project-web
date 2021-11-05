@@ -22,7 +22,7 @@
                             <th style="width: 20%;">{{'category-position-code' | translate}}</th>
                             <th>{{'category-position-name' | translate}}</th>
                             <th style="width: 8%" class="text-center">{{'hide-show' | translate}}</th>
-                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                            <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
