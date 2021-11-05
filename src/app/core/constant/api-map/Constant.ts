@@ -6,6 +6,7 @@ export const Constant = {
     GET_RECORD_BY_LAYER: '{layer}{subCode}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_EXCELL_BY_LAYER: '{layer}{subCode}/exportExcel?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
     GET_RECORD_BY_PBCERT:'PBCertificate?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
+    GET_RECORD_BY_PBDOC:'PBDocument?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&',
 
     GET_ALL_INDUSTRIAL_CLUSTER: 'IndustrialCluster?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     GET_ALL_MALL: 'Mall?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',

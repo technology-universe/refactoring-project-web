@@ -53,9 +53,9 @@ export class MainComponent implements OnInit {
   quartersOfYear: DateTimeModel[] = [];
   years: any[] = [];
   department: any[] = [];
-  listData;
   typeLicense: string = 'null';
 
+  procedure: any[] = [];
   selectionCriterionId: string = null;
   statisticByTimeId: string = null;
   selectionFromDate: string = null;
@@ -63,6 +63,7 @@ export class MainComponent implements OnInit {
   selectionMonth: number = null;
   selectionQuarter: number = null;
   selectionYear: number = null;
+  selectionProcedureId: string = null;
   selectionDepartmant: string = 'all';
   selectionTyprOrStituation: string = 'type';
 
@@ -91,7 +92,6 @@ export class MainComponent implements OnInit {
     public statistictService: ReportService,
     public toast: ToastrService,
     private authService: AuthService,
-    private datePipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -262,15 +262,16 @@ export class MainComponent implements OnInit {
     }
   }
   getAPICert(data) {
-    let url = this.statistictService.checkDataCallApiRecordPB(data);
-    
+
+
     try {
       this.statistictService.createStatisticPB(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
-          this.data.type ="giấy phép";
-
+          this.data.type = "giấy phép";
+          let url = this.statistictService.checkDataCallApiRecordPB(data, result.data.structure.criteria.values);
+          this.data.url = url;
           console.log(result);
           this.toast.success(result.message);
 
@@ -284,35 +285,15 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
 
-    try {
-      this.statistictService.createStatisticPBRecord("code", "asc", "",url).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listData = result.data;
-
-          console.log(result);
-          this.toast.success(result.message);
-
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
   }
   getAPIDoc(data) {
-
     try {
       this.statistictService.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
-          this.data.type ="hồ sơ";
+          this.data.type = "hồ sơ";
           this.toast.success(result.message);
-
           console.log(result);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -352,6 +333,9 @@ export class MainComponent implements OnInit {
     console.log(this.selectionCriterionId)
     if (this.selectionCriterionId == 'null') this.selectionCriterionId = null;
   }
+  onChangeProcedure(e) {
+    this.selectionProcedureId = e.target.value;
+  }
   openSaveStatisticModal() {
 
   }
@@ -377,7 +361,6 @@ export class MainComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listCriterion = result.data;
-            console.log(result);
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
