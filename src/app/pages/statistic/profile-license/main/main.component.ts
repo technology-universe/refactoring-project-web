@@ -54,6 +54,7 @@ export class MainComponent implements OnInit {
   years: any[] = [];
   department: any[] = [];
   typeLicense: string = 'null';
+  title:string;
 
   procedure: any[] = [];
   selectionCriterionId: string = null;
@@ -66,6 +67,7 @@ export class MainComponent implements OnInit {
   selectionProcedureId: string = null;
   selectionDepartmant: string = 'all';
   selectionTyprOrStituation: string = 'type';
+  selectionDepartmantName:string=null;
 
   listCriterion = [];
 
@@ -263,15 +265,18 @@ export class MainComponent implements OnInit {
   }
   getAPICert(data) {
     try {
-      this.statistictService.createStatisticPB(data).subscribe(rs => {
+      this.statistictService.createStatisticPB(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = result.data;
+          this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
+          let a = await this.generateTitle();
+          this.data.title = this.title
           this.data.type = "GP";
           // let url = this.statistictService.checkDataCallApiRecordPBCert(data, result.data.structure.criteria.values);
           this.data.cri = result.data.structure.criteria.values;
           this.data.static = data;
-         
+          
           this.toast.success(result.message);
 
         } else {
@@ -283,16 +288,100 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  generateTitle() {
+    if(this.typeLicense == 'HS'){
+      this.title= this.title+ ' hồ sơ';
+    }
+    if(this.typeLicense == 'GP'){
+      this.title= this.title+ ' giấy phép';
+    }
+    if (this.selectionDepartmantName != null) {
+      this.title = this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
+      this.checkTitleTime();
+    }
+    else { this.checkTitleTime(); }
+  }
+  checkTitleTime() {
+    if(this.statisticByTimeId =='Date2Date'){
+      if(this.selectionFromDate == this.selectionToDate){
+        this.title = this.title + ' ngày ' + this.selectionToDate;
+        return
+      }
+      else {
+        this.title = this.title + ' từ ngày ' + this.selectionFromDate + ' tới ngày '+this.selectionToDate;
+        return
+      }
+    }
+    if(this.statisticByTimeId =='Month'){
+      if(this.selectionMonth == 0){
+        this.title = this.title + ' năm ' + this.selectionYear;
+        return
+      }
+      else{
+        this.title = this.title + ' tháng ' + this.selectionMonth+ ' năm ' + this.selectionYear;
+        return
+      }
+    }
+    if(this.statisticByTimeId =='Quarter'){
+      if(this.selectionQuarter == 0){
+        this.title = this.title + ' năm ' + this.selectionYear;
+        return
+      }
+      else{
+        this.title = this.title + ' quý ' + this.selectionQuarter+ ' năm ' + this.selectionYear;
+        return
+      }
+    }
+    if(this.statisticByTimeId =='Year'){
+      if(this.selectionYear == 0){
+        this.title = this.title + ' tất cả các năm';
+        return
+      }
+      else{
+        this.title = this.title + ' năm ' + this.selectionYear;
+        return
+      }
+    }
+
+    // if (this.time != null) {
+    //   let time = this.time[0].name;
+    //   if (this.time.length == 1) {
+    //     this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+
+    //   }
+    //   else {
+    //     if (time != null && time.includes('Năm')) {
+    //       this.title = this.title + ' tất cả các năm.';
+    //     }
+    //     if (time != null && time.includes('Tháng')) {
+    //       let index = time.indexOf("/");
+    //       let length = time.length;
+    //       let year = time.slice(index + 1, length)
+    //       this.title = this.title + ' tất cả các tháng năm ' + year;
+    //     }
+    //     if (time != null && time.includes('Quý')) {
+    //       let index = time.indexOf("/");
+    //       let length = time.length;
+    //       let year = time.slice(index + 1, length)
+    //       this.title = this.title + ' tất cả các quý năm ' + year;
+    //     }
+    //   }
+    // }
 
   }
   getAPIDoc(data) {
     // console.log(data)
     try {
-      this.statistictService.createStatisticPBDoc(data).subscribe(rs => {
+      this.statistictService.createStatisticPBDoc(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+
           this.data = result.data;
           this.data.type = "HS";
+          this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
+          let a = await this.generateTitle();
+          this.data.title = this.title
           // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
           this.data.cri = result.data.structure.criteria.values;
           this.data.static = data;
@@ -347,7 +436,9 @@ export class MainComponent implements OnInit {
 
   }
   onChangeDepartment($event) {
-    this.selectionDepartmant = $event.data.code
+    this.selectionDepartmant = $event.data.code;
+    this.selectionDepartmantName = $event.data.name;
+
     // console.log($event.target.value)
   }
   isDisabledDepartment() {
