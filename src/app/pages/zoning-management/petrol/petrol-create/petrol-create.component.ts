@@ -17,6 +17,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'petrol-create',
@@ -72,7 +73,7 @@ export class PetrolCreateComponent implements OnInit {
         , public toast: ToastrService
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
-        , private stageService: StageService) {
+        , private stageService: StageService, private authService: AuthService) {
     }
 
     ngOnInit(): void {
@@ -111,39 +112,39 @@ export class PetrolCreateComponent implements OnInit {
     }
 
     get pointViewObsDis() {
-        return this.actionFormGroup.get('pointViewObsDis')
+        return this.actionFormGroup.get('pointViewObsDis');
     }
 
     get crowPlaDis() {
-        return this.actionFormGroup.get('crowPlaDis')
+        return this.actionFormGroup.get('crowPlaDis');
     }
 
     get famPlaDis() {
-        return this.actionFormGroup.get('famPlaDis')
+        return this.actionFormGroup.get('famPlaDis');
     }
 
     get disBet2Store() {
-        return this.actionFormGroup.get('disBet2Store')
+        return this.actionFormGroup.get('disBet2Store');
     }
 
     get roofHeight() {
-        return this.actionFormGroup.get('roofHeight')
+        return this.actionFormGroup.get('roofHeight');
     }
 
     get numOfNewStore() {
-        return this.actionFormGroup.get('numOfNewStore')
+        return this.actionFormGroup.get('numOfNewStore');
     }
 
     get numOfNewStorage() {
-        return this.actionFormGroup.get('numOfNewStorage')
+        return this.actionFormGroup.get('numOfNewStorage');
     }
 
     get totalNewStorageCap() {
-        return this.actionFormGroup.get('totalNewStorageCap')
+        return this.actionFormGroup.get('totalNewStorageCap');
     }
 
     get isActive() {
-        return this.actionFormGroup.get('isActive')
+        return this.actionFormGroup.get('isActive');
     }
 
     get actionFormGroupControl() {
@@ -179,7 +180,7 @@ export class PetrolCreateComponent implements OnInit {
                     this.loadTarget();
                     this.loadDiary();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -201,15 +202,15 @@ export class PetrolCreateComponent implements OnInit {
             famPlaDis: new FormControl('', [Validator.FloatValidator]),
             disBet2Store: new FormControl('', [Validator.FloatValidator]),
             roofHeight: new FormControl('', [Validator.FloatValidator]),
-            numOfNewStore: new FormControl('', [Validator.IntegerValidator]),
-            numOfNewStorage: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewStore: new FormControl('0', [Validator.IntegerValidator]),
+            numOfNewStorage: new FormControl('0', [Validator.IntegerValidator]),
             totalNewStorageCap: new FormControl('', [Validator.IntegerValidator]),
             isActive: new FormControl('1'),
         });
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -217,7 +218,7 @@ export class PetrolCreateComponent implements OnInit {
         let data = form as PetrolModel;
         if (data) this.trimAndRemoveDoubleSpace(data);
         const reqObjectData = {
-            id: data.id ? data.id : '',
+            id: data.id ? data.id : null,
             code: data.code,
             stageCode: data.stageCode,
             attachedFile: data.attachedFile ? data.attachedFile : null,
@@ -238,10 +239,11 @@ export class PetrolCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.petrolId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -259,7 +261,7 @@ export class PetrolCreateComponent implements OnInit {
 
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -351,10 +353,10 @@ export class PetrolCreateComponent implements OnInit {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.liststageCodes = result.data
+                    this.liststageCodes = result.data;
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -381,7 +383,7 @@ export class PetrolCreateComponent implements OnInit {
         }
         else {
             // window.location.href = this.actionFormGroup.controls.attachedFile.value
-            window.open(this.actionFormGroup.controls.attachedFile.value)
+            window.open(this.actionFormGroup.controls.attachedFile.value);
         }
     }
 

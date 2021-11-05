@@ -217,15 +217,15 @@ export class IndustrialParkCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndPark: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewIndPark: new FormControl('0', [Validator.IntegerValidator]),
             accOfIndPark: new FormControl('', [Validator.IntegerValidator]),
             accOfIndParkLandArea: new FormControl('', [Validator.FloatValidator]),
             fillRate: new FormControl('', [Validator.FloatValidator]),
             economicSectors: new FormControl(''),
             maxArea: new FormControl('', [Validator.FloatValidator]),
             maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndParkExp: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgIndPark: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewIndParkExp: new FormControl('0', [Validator.IntegerValidator]),
+            numOfUpgIndPark: new FormControl('0', [Validator.IntegerValidator]),
             siteCpstCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
@@ -269,8 +269,9 @@ export class IndustrialParkCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.indParkId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
                         this.toast.error(result.message);
                     }

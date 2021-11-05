@@ -279,7 +279,7 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       miningAndMineralCode: '',
     })
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }
@@ -313,6 +313,7 @@ export class MiningMineralDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.miningAndMineralCode;
     }
   }
   //#endregion

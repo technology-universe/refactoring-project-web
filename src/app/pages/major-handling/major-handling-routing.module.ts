@@ -5,6 +5,7 @@ import { MajorHandlingComponent } from './major-handling.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: MajorHandlingComponent },
+  { path: 'process-management', canLoad:[AuthGuard], loadChildren: () => import('./process-management/process-management.module').then(m => m.ProcessManagementModule) },
 ];
 
 @NgModule({

@@ -227,15 +227,15 @@ export class IndustrialClustersCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndClt: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewIndClt: new FormControl('0', [Validator.IntegerValidator]),
             accOfIndClt: new FormControl('', [Validator.IntegerValidator]),
             accOfIndCltLandArea: new FormControl('', [Validator.FloatValidator]),
             fillRate: new FormControl('', [Validator.FloatValidator]),
             economicSectors: new FormControl(''),
             maxArea: new FormControl('', [Validator.FloatValidator]),
             maxAreaAftExp: new FormControl('', [Validator.FloatValidator]),
-            numOfNewIndCltExp: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgIndClt: new FormControl('', [Validator.IntegerValidator]),
+            numOfNewIndCltExp: new FormControl('0', [Validator.IntegerValidator]),
+            numOfUpgIndClt: new FormControl('0', [Validator.IntegerValidator]),
             siteCpstCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
@@ -281,8 +281,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.indCltId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
                         this.toast.error(result.message);
                     }

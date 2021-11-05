@@ -8,7 +8,7 @@
                     </div>
                 </form>
                 <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
-                <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -36,9 +36,9 @@
                                 </button>
                             </td>
                             <td class="text-center">
-                                <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                <button *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" class="btn btn-action" title="{{'global_edit' | translate}}"
                                     (click)="edit(position.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                <button *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" class="btn btn-action" title="{{'global_delete' | translate}}"
                                     (click)="delete(position.id)"><span class="mdi mdi-delete text-danger"></span></button>
                             </td>
                         </tr>

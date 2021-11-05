@@ -177,10 +177,10 @@ export class MarketCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfEtlMark: new FormControl('', [Validator.IntegerValidator]),
-            numOfDslMark: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgMark: new FormControl('', [Validator.IntegerValidator]),
-            numOfMarkCanPln: new FormControl('', [Validator.IntegerValidator]),
+            numOfEtlMark: new FormControl('0', [Validator.IntegerValidator]),
+            numOfDslMark: new FormControl('0', [Validator.IntegerValidator]),
+            numOfUpgMark: new FormControl('0', [Validator.IntegerValidator]),
+            numOfMarkCanPln: new FormControl('0', [Validator.IntegerValidator]),
             requiredArea: new FormControl('', [Validator.FloatValidator]),
             costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
@@ -216,8 +216,9 @@ export class MarketCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.marketId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
                         this.toast.error(result.message);
                     }

@@ -177,10 +177,10 @@ export class MallCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfEtlMalls: new FormControl('', [Validator.IntegerValidator]),
-            numOfDslMalls: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgMalls: new FormControl('', [Validator.IntegerValidator]),
-            numOfMallsCanPln: new FormControl('', [Validator.IntegerValidator]),
+            numOfEtlMalls: new FormControl('0', [Validator.IntegerValidator]),
+            numOfDslMalls: new FormControl('0', [Validator.IntegerValidator]),
+            numOfUpgMalls: new FormControl('0', [Validator.IntegerValidator]),
+            numOfMallsCanPln: new FormControl('0', [Validator.IntegerValidator]),
             requiredArea: new FormControl('', [Validator.FloatValidator]),
             costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalMallsPln: new FormControl('', [Validator.IntegerValidator]),
@@ -216,8 +216,9 @@ export class MallCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.mallId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
                         this.toast.error(result.message);
                     }

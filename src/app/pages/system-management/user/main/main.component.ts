@@ -22,6 +22,7 @@ export class MainComponent implements OnInit {
   defaultRoles: string[] = Constant.DEFAULT_ROLES;
   listUsers: UsersModel[] = [];
   allUsers: UsersModel[] = [];
+  isShowLoading: boolean = false;
   //pagination
   page: number;
   pageSize: number = 10;
@@ -105,8 +106,10 @@ export class MainComponent implements OnInit {
   }
 
   loadData(page: number, sort: string, sortBy:string, searchKey: string){
+    this.isShowLoading = true;
     try {
       this.userService.getListPagingUsers(page, sort, sortBy, searchKey).subscribe(rs => {
+        this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.changeUrl();
@@ -116,9 +119,11 @@ export class MainComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
+        this.isShowLoading = false;
         this.toast.error(error.statusText);
       })
     } catch (error) {
+      this.isShowLoading = false;
       this.toast.error(error.statusText);
     }
   }

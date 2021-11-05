@@ -311,6 +311,7 @@ export class FoodDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.foodCode;
     }
   }
   //#endregion

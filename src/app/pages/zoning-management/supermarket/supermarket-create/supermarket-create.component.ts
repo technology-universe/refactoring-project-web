@@ -177,10 +177,10 @@ export class SupermarketCreateComponent implements OnInit {
             code: new FormControl('', [Validators.required]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfEtlSupMark: new FormControl('', [Validator.IntegerValidator]),
-            numOfDslSupMark: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgSupMark: new FormControl('', [Validator.IntegerValidator]),
-            numOfSupMarkCanPln: new FormControl('', [Validator.IntegerValidator]),
+            numOfEtlSupMark: new FormControl('0', [Validator.IntegerValidator]),
+            numOfDslSupMark: new FormControl('0', [Validator.IntegerValidator]),
+            numOfUpgSupMark: new FormControl('0', [Validator.IntegerValidator]),
+            numOfSupMarkCanPln: new FormControl('0', [Validator.IntegerValidator]),
             requiredArea: new FormControl('', [Validator.FloatValidator]),
             costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalSupMarkPln: new FormControl('', [Validator.IntegerValidator]),
@@ -216,8 +216,9 @@ export class SupermarketCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.supermarketId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
                         this.toast.error(result.message);
                     }

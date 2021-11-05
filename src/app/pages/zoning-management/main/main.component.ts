@@ -20,6 +20,7 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { StageModel } from '../shared/models/stage.model';
 import { IndustrialClustersModel } from '../shared/models/industrial-clusters.model';
 import { District } from '@core/map/constants/district.const';
+import { Point } from "@arcgis/core/geometry";
 
 import { PopupDataWardComponent } from '../reused/popup-data-ward/popup-data-ward.component';
 import { IndustrialClustersComponent } from '../industrial-clusters/industrial-clusters.component';
@@ -232,7 +233,7 @@ export class MainComponent implements AfterViewInit {
     //         if (this.clickLayer) {
     //           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
     //         }
-    
+
     //         this.getClickData(e.attributes);
     //         const shape = new ShapeModel();
     //         shape.type = e.geometry.type;
@@ -575,6 +576,9 @@ export class MainComponent implements AfterViewInit {
   //#region Search Widget
   openSearchWidget() {
     if (!this.isShowSearchWidget) {
+      // if (this._layerlist.getSelectedLayers().length > 0) {
+      //   this._layerlist.toggleAllLayer(this._layerlist.listLayers, false);
+      // }
       this._searchWidget.open();
       this.isShowSearchWidget = !this.isShowSearchWidget;
       this.closeOtherWidgets("search-widget");
@@ -597,15 +601,21 @@ export class MainComponent implements AfterViewInit {
   }
 
   zoomToFeature($event) {
-    console.log($event)
+    // console.log($event)
     if ($event.data.shape) {
       this.clickObjClass = $event.layer;
       let shape = $event.data.shape.value as ShapeModel;
       this._objectId = $event.data.objectId.value;
 
-      this.getClickData({ Id: $event.data.id.value })
+      this.getClickData({ Id: $event.data.id.value });
       if (shape.type === "Point") {
         this.mapService.zoomToPoint(shape, 17);
+        var point = new Point({
+          latitude: shape.coordinates[1],
+          longitude: shape.coordinates[0],
+          spatialReference: this.mapService.spatialReferenceVn2000BDG()
+        });
+        this.mapService.highlightFeature(point, null);
       } else if (shape.type === "Polygon") {
         this.mapService.zoomToPolygon(shape, 15);
       }
@@ -619,6 +629,9 @@ export class MainComponent implements AfterViewInit {
   //#region Editor Widget
   openEditorWidget() {
     if (!this.isShowEditorWidget) {
+      if (this._layerlist.getSelectedLayers().length > 0) {
+        this._layerlist.toggleAllLayer(this._layerlist.listLayers, false);
+      }
       this._editorWidget.open();
       this.isShowEditorWidget = !this.isShowEditorWidget;
       this.closeOtherWidgets("editor-widget");
@@ -687,7 +700,8 @@ export class MainComponent implements AfterViewInit {
 
   closeEditorWidget() {
     this.isShowEditorWidget = false;
-    this.mapService.resetDraw();
+    this._popupEditor.close();
+    // this.mapService.resetDraw();
   }
 
   dataProcessingForActionObj(data) {
@@ -902,6 +916,8 @@ export class MainComponent implements AfterViewInit {
 
   //#region change type
   openZoningForm() {
+    // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
+    this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":

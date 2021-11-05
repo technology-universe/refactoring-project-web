@@ -46,12 +46,12 @@ export class MallDetailService {
     wardCode: string = "";
     distWard: any;
     districtWardCoord: any;
-    detailId: string
-    detailFormGroup: any
-    typeMall: string
+    detailId: string;
+    detailFormGroup: any;
+    typeMall: string;
 
     apiUrl = environment.MAIN_API_URL;
-    token: string
+    token: string;
 
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token");  

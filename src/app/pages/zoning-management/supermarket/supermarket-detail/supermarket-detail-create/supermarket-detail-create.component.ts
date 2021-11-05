@@ -9,7 +9,8 @@ import { DistrictModel, WardModel } from '@app/pages/category/shared/models/admi
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { SupermarketDetailModel, ObjTypeModel } from '@app/pages/zoning-management/shared/models/supermarket.model';
 import { SupermarketDetailService } from '@app/pages/zoning-management/shared/services/supermarket-detail.service';
-import { Basic } from '@core/lib/basic'
+import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'supermarket-detail-create',
@@ -36,7 +37,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: SupermarketDetailModel
+    listDetail: SupermarketDetailModel;
 
     isShowCreate: boolean = false;
     isShowAllotmentDetail: boolean = false;
@@ -56,7 +57,8 @@ export class SupermarketDetailCreateComponent implements OnInit {
     //#endregion
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public supermarketDetailService: SupermarketDetailService) {
+        public supermarketDetailService: SupermarketDetailService,
+        private authService: AuthService) {
     }
 
     ngOnInit(): void {
@@ -111,7 +113,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
                         supermarketDetailType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -177,7 +179,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("create-success"));
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -195,7 +197,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
 
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -314,11 +316,11 @@ export class SupermarketDetailCreateComponent implements OnInit {
 
     async unHide() {
         this.isHidden = false;
-        await this.getSuperMarketDetailType()
-        await this.getDistrict()
+        await this.getSuperMarketDetailType();
+        await this.getDistrict();
         await this.getWard(this.supermarketDetailService.districtCode);
 
-        let result = this.supermarketDetailService.detailFormGroup.value
+        let result = this.supermarketDetailService.detailFormGroup.value;
         this.actionFormGroup.setValue({
             id: result.id,
             code: result.code,
@@ -339,15 +341,15 @@ export class SupermarketDetailCreateComponent implements OnInit {
         });
 
         if (this.supermarketDetailService.detailId != "") {
-
             this.isCreatePage = false;
-            this.typeSupermarket = this.supermarketDetailService.typeSupermarket
-            this.supermarketCode = result.supermarketPlanningCode
-            this.supermarketId = result.id
+            this.typeSupermarket = this.supermarketDetailService.typeSupermarket;
+            this.supermarketCode = result.supermarketPlanningCode;
+            this.supermarketId = result.id;
         }
         else {
-            this.isCreatePage = true
-            this.typeSupermarket = this.supermarketDetailService.typeSupermarket
+            this.isCreatePage = true;
+            this.typeSupermarket = this.supermarketDetailService.typeSupermarket;
+            this.supermarketCode = result.supermarketPlanningCode;
         }
     }
     //#endregion
@@ -358,9 +360,9 @@ export class SupermarketDetailCreateComponent implements OnInit {
             await this.supermarketDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listDistrictCodes = result.data
+                    this.listDistrictCodes = result.data;
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -377,9 +379,9 @@ export class SupermarketDetailCreateComponent implements OnInit {
                 await this.supermarketDetailService.getWard(districtCode).toPromise().then(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.listWardCodes = result.data
+                        this.listWardCodes = result.data;
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -396,11 +398,11 @@ export class SupermarketDetailCreateComponent implements OnInit {
             await this.supermarketDetailService.getSuperMarketDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listSupermarketType = this.listTypes.filter(t => t.objClass == 'SuperMarketType')
-                    this.listSupermarketKind = this.listTypes.filter(t => t.objClass == 'KindSuperMarket')
+                    this.listTypes = result.data;
+                    this.listSupermarketType = this.listTypes.filter(t => t.objClass == 'SuperMarketType');
+                    this.listSupermarketKind = this.listTypes.filter(t => t.objClass == 'KindSuperMarket');
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -423,24 +425,23 @@ export class SupermarketDetailCreateComponent implements OnInit {
             this.supermarketDetailService.getSuperMarketDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
-                    let type1 = Object.assign({}, ...this.listTypes).name
-
+                    this.listTypes = result.data;
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail);
+                    let type1 = Object.assign({}, ...this.listTypes).name;
 
                     if (this.supermarketId == "" || this.supermarketId === undefined) {
                         this.actionFormGroup.patchValue({
                             supermarketPlanningCode: this.supermarketCode,
                             supermarketDetailType: type1
                         })
-                        this.isCreatePage = true
+                        this.isCreatePage = true;
                     }
                     else {
                         this.loadData(this.supermarketId);
-                        this.isCreatePage = false
+                        this.isCreatePage = false;
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
