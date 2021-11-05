@@ -260,6 +260,10 @@ button:disabled {
   padding-left: 2rem!important;
 }
 
+.custom-select.edit-form:-moz-read-only {
+  text-indent: -2px !important;
+}
+
 .middle-vertical {
   vertical-align: middle!important;
 }

@@ -38,9 +38,9 @@ export class MallDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: MallDetailModel
+    listDetail: MallDetailModel;
 
-    indCluster: string = ""
+    indCluster: string = "";
     isShowCreate: boolean = false;
     isShowAllotmentDetail: boolean = false;
 
@@ -50,8 +50,8 @@ export class MallDetailCreateComponent implements OnInit {
     listWardCodes: WardModel[] = [];
     listClusters: MallDetailModel[] = [];
     listTypes: ObjTypeModel[] = [];
-    listMallType: any
-    listMallKind: any
+    listMallType: any;
+    listMallKind: any;
     isCreatePage: boolean = true;
     // PrimeNG TreeTable trong combobox
     hideTree: boolean;
@@ -95,7 +95,7 @@ export class MallDetailCreateComponent implements OnInit {
                     this.listDetail = result.data;
 
                     if (this.listDetail['district'] != null) {
-                        this.getWard(this.listDetail['district']['code'])
+                        this.getWard(this.listDetail['district']['code']);
                     }
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
@@ -161,11 +161,11 @@ export class MallDetailCreateComponent implements OnInit {
             district: data.districtCode ? districtValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
+            area: data.area ? data.area.toString() : null,
             kind: data.kind ? kindValue : null,
             managementRoles: form.managementRole ? form.managementRole : null,
             investor: data.investor ? data.investor : null,
-            investment: data.investment ? data.investment : null,
+            investment: data.investment ? data.investment.toString() : null,
             planningContent: data.planningContent ? data.planningContent : null,
             note: data.note ? data.note : null,
             typeDetail: form.mallDetailType ? typeDetailValue : null,
@@ -225,55 +225,55 @@ export class MallDetailCreateComponent implements OnInit {
     }
 
     get name() {
-        return this.actionFormGroup.get('name')
+        return this.actionFormGroup.get('name');
     }
 
     get districtCode() {
-        return this.actionFormGroup.get('districtCode')
+        return this.actionFormGroup.get('districtCode');
     }
 
     get wardCode() {
-        return this.actionFormGroup.get('wardCode')
+        return this.actionFormGroup.get('wardCode');
     }
 
     get address() {
-        return this.actionFormGroup.get('address')
+        return this.actionFormGroup.get('address');
     }
 
     get area() {
-        return this.actionFormGroup.get('area')
+        return this.actionFormGroup.get('area');
     }
 
     get kind() {
-        return this.actionFormGroup.get('kind')
+        return this.actionFormGroup.get('kind');
     }
 
     get managementRole() {
-        return this.actionFormGroup.get('managementRole')
+        return this.actionFormGroup.get('managementRole');
     }
 
     get investor() {
-        return this.actionFormGroup.get('investor')
+        return this.actionFormGroup.get('investor');
     }
 
     get investment() {
-        return this.actionFormGroup.get('investment')
+        return this.actionFormGroup.get('investment');
     }
 
     get planningContent() {
-        return this.actionFormGroup.get('planningContent')
+        return this.actionFormGroup.get('planningContent');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
+        return this.actionFormGroup.get('updatedAt');
     }
 
     get mallPlanningCode() {
-        return this.actionFormGroup.get('mallPlanningCode')
+        return this.actionFormGroup.get('mallPlanningCode');
     }
 
     get actionFormGroupControl() {
@@ -283,19 +283,19 @@ export class MallDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-        this.mallDetailService.detailId = this.mallId
+        this.mallDetailService.detailId = this.mallId;
         this.isHidden = false;
         // Quận/huyện
-        this.getDistrict()
+        this.getDistrict();
         // Loại chợ
-        this.getMallDetailType()
+        this.getMallDetailType();
 
-        this.getObjTypeByObjClass("MallType", this.typeMall)
+        this.getObjTypeByObjClass("MallType", this.typeMall);
     }
 
     close() {
         this.isHidden = true;
-        this.actionFormGroup.reset()
+        this.actionFormGroup.reset();
         this.actionFormGroup.setValue({
             id: '',
             code: '',
@@ -409,9 +409,9 @@ export class MallDetailCreateComponent implements OnInit {
             await this.mallDetailService.getMallDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listMallType = this.listTypes.filter(t => t.objClass == 'MallType')
-                    this.listMallKind = this.listTypes.filter(t => t.objClass == 'KindMall')
+                    this.listTypes = result.data;
+                    this.listMallType = this.listTypes.filter(t => t.objClass == 'MallType');
+                    this.listMallKind = this.listTypes.filter(t => t.objClass == 'KindMall');
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -436,9 +436,9 @@ export class MallDetailCreateComponent implements OnInit {
             this.mallDetailService.getMallDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail)
-                    let type1 = Object.assign({}, ...this.listTypes).name
+                    this.listTypes = result.data;
+                    this.listTypes = this.listTypes.filter(t => t.code == typeDetail);
+                    let type1 = Object.assign({}, ...this.listTypes).name;
 
 
                     if (this.mallId == "" || this.mallId === undefined) {
@@ -450,7 +450,7 @@ export class MallDetailCreateComponent implements OnInit {
                     }
                     else {
                         this.loadData(this.mallId);
-                        this.isCreatePage = false
+                        this.isCreatePage = false;
                     }
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -465,7 +465,7 @@ export class MallDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

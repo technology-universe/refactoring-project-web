@@ -171,8 +171,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      area: data.area ? data.area : null,
-      kiot: data.kiot ? data.kiot : null,
+      area: data.area ? data.area.toString() : null,
+      kiot: data.kiot ? data.kiot.toString() : null,
       kind: data.kind ? kindValue : null,
       type: data.type ? typeValue : null,
       managementRoles: form.managementRole ? form.managementRole : null,
@@ -223,7 +223,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   //#endregion
@@ -238,59 +238,59 @@ export class LayerFormDetailCreateComponent implements OnInit {
   }
 
   get name() {
-    return this.actionFormGroup.get('name')
+    return this.actionFormGroup.get('name');
   }
 
   get districtCode() {
-    return this.actionFormGroup.get('districtCode')
+    return this.actionFormGroup.get('districtCode');
   }
 
   get wardCode() {
-    return this.actionFormGroup.get('wardCode')
+    return this.actionFormGroup.get('wardCode');
   }
 
   get address() {
-    return this.actionFormGroup.get('address')
+    return this.actionFormGroup.get('address');
   }
 
   get area() {
-    return this.actionFormGroup.get('area')
+    return this.actionFormGroup.get('area');
   }
 
   get kiot() {
-    return this.actionFormGroup.get('kiot')
+    return this.actionFormGroup.get('kiot');
   }
 
   get kind() {
-    return this.actionFormGroup.get('kind')
+    return this.actionFormGroup.get('kind');
   }
 
   get type() {
-    return this.actionFormGroup.get('type')
+    return this.actionFormGroup.get('type');
   }
 
   get managementRole() {
-    return this.actionFormGroup.get('managementRole')
+    return this.actionFormGroup.get('managementRole');
   }
 
   get investor() {
-    return this.actionFormGroup.get('investor')
+    return this.actionFormGroup.get('investor');
   }
 
   get certificate() {
-    return this.actionFormGroup.get('certificate')
+    return this.actionFormGroup.get('certificate');
   }
 
   get purpose() {
-    return this.actionFormGroup.get('purpose')
+    return this.actionFormGroup.get('purpose');
   }
 
   get createdAt() {
-    return this.actionFormGroup.get('createdAt')
+    return this.actionFormGroup.get('createdAt');
   }
 
   get updatedAt() {
-    return this.actionFormGroup.get('updatedAt')
+    return this.actionFormGroup.get('updatedAt');
   }
 
   get marketPlanningCode() {

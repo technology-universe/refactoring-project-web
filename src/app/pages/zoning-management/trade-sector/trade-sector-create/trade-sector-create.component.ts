@@ -83,7 +83,7 @@ export class TradeSectorCreateComponent implements OnInit {
   }
 
   get stageCode() {
-    return this.actionFormGroup.get('stageCode')
+    return this.actionFormGroup.get('stageCode');
   }
 
   get attachedFile() {
@@ -95,27 +95,27 @@ export class TradeSectorCreateComponent implements OnInit {
   }
 
   get revOfMRAT() {
-    return this.actionFormGroup.get('revOfMRAT')
+    return this.actionFormGroup.get('revOfMRAT');
   }
 
   get avgGrowOfExp() {
-    return this.actionFormGroup.get('avgGrowOfExp')
+    return this.actionFormGroup.get('avgGrowOfExp');
   }
 
   get revOfExp() {
-    return this.actionFormGroup.get('revOfExp')
+    return this.actionFormGroup.get('revOfExp');
   }
 
   get revOfImp() {
-    return this.actionFormGroup.get('revOfImp')
+    return this.actionFormGroup.get('revOfImp');
   }
 
   get note() {
-    return this.actionFormGroup.get('note')
+    return this.actionFormGroup.get('note');
   }
 
   get isActive() {
-    return this.actionFormGroup.get('isActive')
+    return this.actionFormGroup.get('isActive');
   }
 
   // get createdAt() {
@@ -127,63 +127,63 @@ export class TradeSectorCreateComponent implements OnInit {
   // }
 
   get devByZone() {
-    return this.actionFormGroup.get('devByZone')
+    return this.actionFormGroup.get('devByZone');
   }
 
   get devByMarket() {
-    return this.actionFormGroup.get('devByMarket')
+    return this.actionFormGroup.get('devByMarket');
   }
 
   get devByEco() {
-    return this.actionFormGroup.get('devByEco')
+    return this.actionFormGroup.get('devByEco');
   }
 
   get devEcom() {
-    return this.actionFormGroup.get('devEcom')
+    return this.actionFormGroup.get('devEcom');
   }
 
   get devMarket() {
-    return this.actionFormGroup.get('devMarket')
+    return this.actionFormGroup.get('devMarket');
   }
 
   get devPetrol() {
-    return this.actionFormGroup.get('devPetrol')
+    return this.actionFormGroup.get('devPetrol');
   }
 
   get devExElement() {
-    return this.actionFormGroup.get('devExElement')
+    return this.actionFormGroup.get('devExElement');
   }
 
   get devSupportIns() {
-    return this.actionFormGroup.get('devSupportIns')
+    return this.actionFormGroup.get('devSupportIns');
   }
 
   get devWithIns() {
-    return this.actionFormGroup.get('devWithIns')
+    return this.actionFormGroup.get('devWithIns');
   }
 
   get devWithPlainning() {
-    return this.actionFormGroup.get('devWithPlainning')
+    return this.actionFormGroup.get('devWithPlainning');
   }
 
   get devWithTourist() {
-    return this.actionFormGroup.get('devWithTourist')
+    return this.actionFormGroup.get('devWithTourist');
   }
 
   get devInfrastructure() {
-    return this.actionFormGroup.get('devInfrastructure')
+    return this.actionFormGroup.get('devInfrastructure');
   }
 
   get capitalAndLand() {
-    return this.actionFormGroup.get('capitalAndLand')
+    return this.actionFormGroup.get('capitalAndLand');
   }
 
   get otherContent() {
-    return this.actionFormGroup.get('otherContent')
+    return this.actionFormGroup.get('otherContent');
   }
 
   get numOfPlanning() {
-    return this.actionFormGroup.get('numOfPlanning')
+    return this.actionFormGroup.get('numOfPlanning');
   }
 
   get actionFormGroupControl() {
@@ -288,11 +288,11 @@ export class TradeSectorCreateComponent implements OnInit {
       'code': data.code,
       'stageCode': data.stageCode,
       'attachedFile': data.attachedFile ? data.attachedFile : null,
-      'avgGrowOfMRAT': data.avgGrowOfMRAT ? data.avgGrowOfMRAT : null,
-      'revOfMRAT': data.revOfMRAT ? data.revOfMRAT : null,
-      'avgGrowOfExp': data.avgGrowOfExp ? data.avgGrowOfExp : null,
-      'revOfExp': data.revOfExp ? data.revOfExp : null,
-      'revOfImp': data.revOfImp ? data.revOfImp : null,
+      'avgGrowOfMRAT': data.avgGrowOfMRAT ? data.avgGrowOfMRAT.toString() : null,
+      'revOfMRAT': data.revOfMRAT ? data.revOfMRAT.toString() : null,
+      'avgGrowOfExp': data.avgGrowOfExp ? data.avgGrowOfExp.toString() : null,
+      'revOfExp': data.revOfExp ? data.revOfExp.toString() : null,
+      'revOfImp': data.revOfImp ? data.revOfImp.toString() : null,
       'note': data.note ? data.note : null,
       "isActive": data.isActive ? "1" : "0",
       'devByZone': data.devByZone ? data.devByZone : null,
@@ -495,7 +495,7 @@ export class TradeSectorCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);
