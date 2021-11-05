@@ -1,9 +1,14 @@
 <div class="card">
-    <div class="mt-2" *ngIf="dataTable.length == 0">
-        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-    </div>
+
     <!-- <div class="row mt-1 tableStyle"> -->
     <!-- <div class="col-12"> -->
+    <div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center">
+        <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
+            <a class="nav-link border" (click)="selectItem(item,id)"
+                [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
+                [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
+        </nav>
+    </div>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
         <div class="">
             <table class="table table-hover" id="exportTable" #exportTable>
@@ -13,6 +18,9 @@
                             {{item}}</th>
                     </tr>
                 </thead>
+                <div class="mt-2" *ngIf="dataTable.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
                 <tbody *ngIf="dataTable.length > 0">
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"
@@ -34,7 +42,6 @@
 
 
 <div class="btn-group location d-flex flex-row-reverse" role="group" *ngIf="show">
-
     <div ngbDropdown>
         <div class="col-lg-3 col-md-3 col-sm-3 p-0">
             <button class="btn btn-primary fontDrop" type="button" id="dropdownMenuOutlineButton6" ngbDropdownToggle>
@@ -49,14 +56,14 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-6 col-md-6 col-sm-6 p-0">
-        <div class="">
-            <form class="app-search mr-2">
-                <div>
-                    <searchbox [id]='"searchPermissionId"' (onSearch)="search($event)">
-                    </searchbox>
-                </div>
-            </form>
+    <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
+        <div class="search">
+            <div class="">
+                <div class=""><i class="mdi mdi-magnify"></i></div>
+            </div>
+            <!-- <i class="mdi mdi-magnify ml-2"></i> -->
+            <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)" >
         </div>
     </div>
 </div>

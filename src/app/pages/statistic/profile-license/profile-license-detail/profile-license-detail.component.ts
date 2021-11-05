@@ -19,7 +19,6 @@ export class ProfileLicenseDetailComponent implements OnInit {
   time = [];
   objectData = [];
   dataTableGenerate = [];
-  listData=[];
   dataCount: any;
   dataChart: any;
   dataRecord: any;
@@ -33,10 +32,15 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.structure.times;
       this.statistic = data.statistic;
       this.department = data.structure.departments;
+      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase();
       this.type=data.type;
-      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase()+ ' của '+ data.type;
-      this.loadAll(data,data.url);
-
+      this.loadAll(data);
+      this.dataRecord={
+        cri: data.cri,
+        static: data.static,
+        title:this.title,
+        type: this.type
+      }
     }
     if(data == null){
       this.dataCount=null;
@@ -59,15 +63,16 @@ export class ProfileLicenseDetailComponent implements OnInit {
   ngOnInit(): void {
 
   }
-  async loadAll(data,url){
+  async loadAll(data){
     this.objectDataCovert();
     let a = await this.generateTitle();
     let b = await this.generate(data);
-    this.getRecord(data.type,url);
     this.dataCount = {
       table: this.dataTableGenerateAll,
       objectKey: this.objectData,
-      title: this.title
+      title: this.title,
+      static: data.static,
+      type: this.type
     }
     this.dataChart = {
       table: this.dataTableGenerateAll,
@@ -76,52 +81,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
       title: this.title
     }
   }
-  getRecord(type,url) {
-    if(type == 'hồ sơ'){
-      try {
-        this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listData = result.data;
-            this.dataRecord={
-              data: this.listData,
-              title:this.title,
-              type: this.type
-            }
-            return
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-    if(type == 'giấy phép'){
-      try {
-        this.statistictService.createStatisticPBCertRecord("code", "asc", "", url).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.listData = result.data;
-            this.dataRecord={
-              data: this.listData,
-              title:this.title,
-              type: this.type
-            }
-            return
-          } else {
-            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-  }
+
   objectDataCovert() {
     this.objectData = [];
     if (this.time != null) {
@@ -192,6 +152,13 @@ export class ProfileLicenseDetailComponent implements OnInit {
     }
   }
   generateTitle() {
+
+    if(this.type == 'HS'){
+      this.title= this.title+ ' của hồ sơ';
+    }
+    if(this.type == 'GP'){
+      this.title= this.title+ ' của giấy phép';
+    }
     if (this.department != null) {
       this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
       this.checkTitleTime();
