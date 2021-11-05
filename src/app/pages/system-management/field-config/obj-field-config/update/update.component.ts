@@ -38,7 +38,8 @@ export class UpdateComponent implements OnInit {
       name: new FormControl('', [Validators.required, Validator.TextValidator]),
       nameEn: new FormControl('', [Validators.required, Validator.TextValidator]),
       seqNum: new FormControl('', [Validators.required]),
-      required: new FormControl('', [Validators.required])
+      required: new FormControl('', [Validators.required]),
+      allowStatistic:  new FormControl('', [])
     })
   }
 
@@ -57,6 +58,9 @@ export class UpdateComponent implements OnInit {
   get required() {
     return this.actionFormGroup.get('required');
   }
+  get allowStatistic() {
+    return this.actionFormGroup.get('allowStatistic');
+  }
 
   clickLink(){
     let form = this.actionFormGroup.value;
@@ -66,6 +70,8 @@ export class UpdateComponent implements OnInit {
       seqNum: parseFloat(form.seqNum),
       required: (this.data.required == 2 || this.data.required == 3) ? this.data.required : parseFloat(form.required)
     } as UpdateObjFieldModel;
+    let allowStatsNum = parseFloat(form.allowStatistic);
+    if (allowStatsNum === 0 || allowStatsNum === 1) updateData.allowStatistic = allowStatsNum;
     this.submit(this.id, updateData);
   }
 
@@ -106,7 +112,8 @@ export class UpdateComponent implements OnInit {
       name: this.data.name ? this.data.name : "",
       nameEn: this.data.nameEn ? this.data.nameEn : "",
       seqNum: this.data.seqNum ? this.data.seqNum : null,
-      required: typeof this.data.required === "number" ? this.data.required : null
+      required: typeof this.data.required === "number" ? this.data.required : null,
+      allowStatistic: typeof this.data.allowStatistic === "number" ? this.data.allowStatistic : null
     });
   }
 
