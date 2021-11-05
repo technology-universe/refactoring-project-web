@@ -6,15 +6,23 @@
                         class="mdi mdi-keyboard-backspace"></i></button>
             </h3>
             <h4 class="title font-weight-bold pt-2 pl-2">
-                <span *ngIf="!isCreatePage && typeMall == 'TTTM_MOI'">{{'zoning-management-mall-det-update-est' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeMall == 'TTTM_GIAITOA'">{{'zoning-management-mall-det-update-dis' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeMall == 'TTTM_NANGCAP'">{{'zoning-management-mall-det-update-upg' | translate}}</span>
-                <span *ngIf="!isCreatePage && typeMall == 'TTTM_DUAKHOIQH'">{{'zoning-management-mall-det-update-can' | translate}}</span>
-                
-                <span *ngIf="isCreatePage && typeMall == 'TTTM_MOI'">{{'zoning-management-mall-det-create-est' | translate}}</span>
-                <span *ngIf="isCreatePage && typeMall == 'TTTM_GIAITOA'">{{'zoning-management-mall-det-create-dis' | translate}}</span>
-                <span *ngIf="isCreatePage && typeMall == 'TTTM_NANGCAP'">{{'zoning-management-mall-det-create-upg' | translate}}</span>
-                <span *ngIf="isCreatePage && typeMall == 'TTTM_DUAKHOIQH'">{{'zoning-management-mall-det-create-can' | translate}}</span>
+                <span *ngIf="!isCreatePage && typeMall == 'TTTM_MOI'">{{'zoning-management-mall-det-update-est' |
+                    translate}}</span>
+                <span *ngIf="!isCreatePage && typeMall == 'TTTM_GIAITOA'">{{'zoning-management-mall-det-update-dis' |
+                    translate}}</span>
+                <span *ngIf="!isCreatePage && typeMall == 'TTTM_NANGCAP'">{{'zoning-management-mall-det-update-upg' |
+                    translate}}</span>
+                <span *ngIf="!isCreatePage && typeMall == 'TTTM_DUAKHOIQH'">{{'zoning-management-mall-det-update-can' |
+                    translate}}</span>
+
+                <span *ngIf="isCreatePage && typeMall == 'TTTM_MOI'">{{'zoning-management-mall-det-create-est' |
+                    translate}}</span>
+                <span *ngIf="isCreatePage && typeMall == 'TTTM_GIAITOA'">{{'zoning-management-mall-det-create-dis' |
+                    translate}}</span>
+                <span *ngIf="isCreatePage && typeMall == 'TTTM_NANGCAP'">{{'zoning-management-mall-det-create-upg' |
+                    translate}}</span>
+                <span *ngIf="isCreatePage && typeMall == 'TTTM_DUAKHOIQH'">{{'zoning-management-mall-det-create-can' |
+                    translate}}</span>
             </h4>
         </div>
     </div>
@@ -128,7 +136,8 @@
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="area" formControlName="area"
+                                    <input type="text" class="form-control form-control-lg" id="area"
+                                        formControlName="area"
                                         placeholder="{{'zoning-management-mall-det-area' | translate}}">
                                     <div class="input-group-append">
                                         <span class="btn">(ha)</span>
@@ -140,15 +149,14 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Hạng chợ -->
                         <div class="row">
                             <label for="kind"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mall-det-kind'
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
-                                <select formControlName="kind" class="form-control custom-select edit-form"
-                                    name="kind">
+                                <select formControlName="kind" class="form-control custom-select edit-form" name="kind">
                                     <option value="">{{'zoning-management-mall-det-kind-select' | translate}}
                                     </option>
                                     <option *ngFor="let kind of listMallKind" [value]="kind.code">
@@ -169,7 +177,7 @@
                                     placeholder="{{'zoning-management-mall-det-management-role' | translate}}">
                             </div>
                         </div>
-                       
+
                     </div>
 
                     <div class="col-lg-6 col-md-12">
@@ -179,23 +187,24 @@
                             <label for="investor"
                                 class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mall-det-investor'
                                 | translate}}:</label>
-                            <div class="col-lg-7 col-md-7">                       
-                                <input type="text" class="form-control form-control-lg" id="investor" formControlName="investor"
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="investor"
+                                    formControlName="investor"
                                     placeholder="{{'zoning-management-mall-det-investor' | translate}}">
                             </div>
-                            </div>
-                            <!-- Nguon von -->
-                            <div class="row">
-                                <label for="investment"
-                                    class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mall-det-investment'
-                                    | translate}}: </label>
-                                <div class="col-lg-7 col-md-7">
-                                    <div class="input-group">
-                                        <input type="text" class="form-control form-control-lg" id="investment" formControlName="investment"
-                                            placeholder="{{'zoning-management-mall-det-investment' | translate}}">
-                                        <div class="input-group-append align-items-center ml-1" style="color: black">
-                                                <span>(Tỷ đồng)</span>
-                                        </div>
+                        </div>
+                        <!-- Nguon von -->
+                        <div class="row">
+                            <label for="investment"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mall-det-investment'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="investment"
+                                        formControlName="investment"
+                                        placeholder="{{'zoning-management-mall-det-investment' | translate}}">
+                                    <div class="input-group-append align-items-center ml-1" style="color: black">
+                                        <span>(Tỷ đồng)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="investment.value && investment.invalid" class="error-status">
@@ -203,36 +212,40 @@
                                     translate}}
                                 </div>
                             </div>
-                            
-                            <!-- Nội dung qh -->
-                            <div class="row">
-                                <label for="planningContent"
-                                    class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mall-det-planningContent'
-                                    | translate}}: </label>
-                                <div class="col-lg-7 col-md-7">
-                                    <input type="text" class="form-control form-control-lg" id="planningContent" formControlName="planningContent"
-                                        placeholder="{{'zoning-management-mall-det-planningContent' | translate}}">
-                                </div>
+
+                        </div>
+
+                        <!-- Nội dung qh -->
+                        <div class="row">
+                            <label for="planningContent"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-mall-det-planningContent'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="planningContent"
+                                    formControlName="planningContent"
+                                    placeholder="{{'zoning-management-mall-det-planningContent' | translate}}">
                             </div>
-                            
-                            <!-- Ghi chú -->
-                            <div class="row">
-                                <label for="note"
-                                    class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-note'
-                                    | translate}}: </label>
-                                <div class="col-lg-7 col-md-7">
-                                    <input type="text" class="form-control form-control-lg" id="note" formControlName="note"
-                                        placeholder="{{'zoning-management-ind-clt-det-note' | translate}}">
-                                </div>
+                        </div>
+
+                        <!-- Ghi chú -->
+                        <div class="row">
+                            <label for="note"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-note'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="note" formControlName="note"
+                                    placeholder="{{'zoning-management-ind-clt-det-note' | translate}}">
                             </div>
-                            <!-- Thời điểm tạo -->
-                            <div class="row">
-                                <label for="createdAt"
-                                    class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-created-at'
-                                    | translate}}: </label>
-                                <div class="col-lg-7 col-md-7">
-                                    <input type="text" class="form-control form-control-lg" id="createdAt" formControlName="createdAt"
-                                        placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}" readonly>
+                        </div>
+                        <!-- Thời điểm tạo -->
+                        <div class="row">
+                            <label for="createdAt"
+                                class="col-form-label col-lg-4 col-md-4 font-weight-bold pt-3">{{'zoning-management-ind-clt-det-created-at'
+                                | translate}}: </label>
+                            <div class="col-lg-7 col-md-7">
+                                <input type="text" class="form-control form-control-lg" id="createdAt"
+                                    formControlName="createdAt"
+                                    placeholder="{{'zoning-management-ind-clt-det-created-at' | translate}}" readonly>
                             </div>
                         </div>
                         <!-- Thời điểm cập nhật -->
@@ -264,7 +277,7 @@
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <input type="text" class="form-control form-control-lg" id="mallDetailType"
-                                formControlName="mallDetailType" readonly>
+                                    formControlName="mallDetailType" readonly>
                             </div>
                         </div>
                     </div>

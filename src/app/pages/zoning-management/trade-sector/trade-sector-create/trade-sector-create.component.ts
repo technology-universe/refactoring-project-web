@@ -317,8 +317,9 @@ export class TradeSectorCreateComponent implements OnInit {
         this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            this.marketId = result.data.id;
+            this.open();
             this.toast.success(this.translate.instant("create-success"));
-            this.close()
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -456,19 +457,19 @@ export class TradeSectorCreateComponent implements OnInit {
 
   openTargetPlanning() {
     this._targetPlanningComponent.planId = this.marketDetail.id;
-    this._targetPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+    this._targetPlanningComponent.classCode = "ITPTradeSectorDetail";
     this._targetPlanningComponent.open();
   }
 
   openDiaryPlanning() {
     this._diaryPlanningComponent.planId = this.marketDetail.id;
-    this._diaryPlanningComponent.classCode = "ITPIndustrialClusterDetail";
+    this._diaryPlanningComponent.classCode = "ITPTradeSectorDetail";
     this._diaryPlanningComponent.open();
   }
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPTradeSectorDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfPlanning = result.data.length;
@@ -481,7 +482,7 @@ export class TradeSectorCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPIndustrialClusterDetail").subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPTradeSectorDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;

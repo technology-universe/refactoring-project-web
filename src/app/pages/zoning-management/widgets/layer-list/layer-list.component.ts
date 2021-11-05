@@ -130,6 +130,7 @@ export class LayerListComponent implements OnInit {
   }
 
   getSelectedLayers() {
+    this.selectedLayers.filter((item, index) => this.selectedLayers.indexOf(item) !== index);
     return this.selectedLayers;
   }
 
