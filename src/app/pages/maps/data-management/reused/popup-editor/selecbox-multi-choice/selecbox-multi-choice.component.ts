@@ -21,14 +21,19 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   showingData: any = [];
   searchKey: string = "";
   returnData: any = [];
+  mainApiUrl: string = ""
 
   constructor(private fieldsService: FieldsService) {
   }
 
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-multichoice-title";
-    this.loadData();
     this.returnData = this.currentValue ? this.currentValue : [];
+  }
+
+  ngAfterViewInit(){
+    this.mainApiUrl = this.apiUrl;
+    this.loadData(this.searchKey);
   }
 
   checkCheckbox(code: string){
@@ -59,12 +64,16 @@ export class SelecboxMultiChoiceComponent implements OnInit {
     this.onSelect.emit(this.returnData);
   }
 
-  loadData(){
+  loadData(searchKey: string){
+    if (this.mainApiUrl.includes("?")) this.apiUrl = this.mainApiUrl + "&searchKey=" + searchKey;
+    else this.apiUrl = this.mainApiUrl + "?searchKey=" + searchKey;
+    
     try {
       this.fieldsService.getSelectboxForPopupEditor(this.apiUrl).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.dropdownData = result.data;
+          this.showingData = result.data;
         } else {
           console.error(result.message);
         }
@@ -77,24 +86,13 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   }
 
   onClickDropdown(){
-    this.searchKey = "";
-    let inputElm = document.getElementById(this.searchId) as HTMLInputElement;
-    inputElm.value = this.searchKey;
     this.showingData = this.dropdownData;
   }
 
   onKeyUpSearch($event){
     this.searchKey = $event.search_string;
-
-    if (this.searchKey !== "") this.searchData(this.searchKey);
-    else this.showingData = this.dropdownData;
-  }
-
-  searchData(key: string){
-    this.showingData = [];
-    for (let item of this.dropdownData){
-      let name = item.name as string;
-      if (name.toLowerCase().includes(key.toLowerCase())) this.showingData.push(item);
-    }
+    this.loadData(this.searchKey);
+    // if (this.searchKey !== "") this.searchData(this.searchKey);
+    // else this.showingData = this.dropdownData;
   }
 }
