@@ -92,7 +92,7 @@ export class PetrolDetailCreateComponent implements OnInit {
     }
 
     get wardCode() {
-        return this.actionFormGroup.get('wardCode')
+        return this.actionFormGroup.get('wardCode');
     }
 
     get address() {
@@ -209,8 +209,8 @@ export class PetrolDetailCreateComponent implements OnInit {
             district: data.districtCode ? districtValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
-            storageCapacity: data.storageCapacity ? data.storageCapacity : null,
+            area: data.area ? data.area.toString() : null,
+            storageCapacity: data.storageCapacity ? data.storageCapacity.toString() : null,
             kind: data.kind ? kindValue : null,
             usingLandPurpose: data.usingLandPurpose ? data.usingLandPurpose : null,
             managementRoles: data.managementRoles ? data.managementRoles : null,
@@ -443,7 +443,7 @@ export class PetrolDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

@@ -222,15 +222,15 @@ export class PetrolCreateComponent implements OnInit {
             code: data.code,
             stageCode: data.stageCode,
             attachedFile: data.attachedFile ? data.attachedFile : null,
-            outOfRanProDis: data.outOfRanProDis ? data.outOfRanProDis : null,
-            pointViewObsDis: data.pointViewObsDis ? data.pointViewObsDis : null,
-            crowPlaDis: data.crowPlaDis ? data.crowPlaDis : null,
-            famPlaDis: data.famPlaDis ? data.famPlaDis : null,
-            disBet2Store: data.disBet2Store ? data.disBet2Store : null,
-            roofHeight: data.roofHeight ? data.roofHeight : null,
-            numOfNewStore: data.numOfNewStore ? data.numOfNewStore : null,
-            numOfNewStorage: data.numOfNewStorage ? data.numOfNewStorage : null,
-            totalNewStorageCap: data.totalNewStorageCap ? data.totalNewStorageCap : null,
+            outOfRanProDis: data.outOfRanProDis ? data.outOfRanProDis.toString() : null,
+            pointViewObsDis: data.pointViewObsDis ? data.pointViewObsDis.toString() : null,
+            crowPlaDis: data.crowPlaDis ? data.crowPlaDis.toString()  : null,
+            famPlaDis: data.famPlaDis ? data.famPlaDis.toString()  : null,
+            disBet2Store: data.disBet2Store ? data.disBet2Store.toString()  : null,
+            roofHeight: data.roofHeight ? data.roofHeight.toString()  : null,
+            numOfNewStore: data.numOfNewStore ? data.numOfNewStore.toString()  : null,
+            numOfNewStorage: data.numOfNewStorage ? data.numOfNewStorage.toString()  : null,
+            totalNewStorageCap: data.totalNewStorageCap ? data.totalNewStorageCap.toString()  : null,
             isActive: data.isActive ? '1' : '0',
         }
         if (data.id.toString() === '') {
@@ -431,7 +431,7 @@ export class PetrolCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

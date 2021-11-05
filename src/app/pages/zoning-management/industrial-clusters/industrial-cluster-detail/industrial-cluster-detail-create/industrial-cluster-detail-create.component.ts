@@ -17,6 +17,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { IndustrialClustersService } from '@app/pages/zoning-management/shared/services/industrial-clusters.service';
 import { CareerModel } from '@app/pages/zoning-management/shared/models/career.model';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'industrial-cluster-detail-create',
@@ -68,7 +69,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     constructor(public toast: ToastrService,
         public translate: TranslateService,
         public industrialClustersDetailService: IndustrialClustersDetailService,
-        public indService: IndustrialClustersService) {
+        public indService: IndustrialClustersService,
+        private authService: AuthService) {
     }
 
     ngOnInit(): void {
@@ -130,7 +132,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         industrialClustersDetailType: this.listDetail.type != null ? this.listDetail.type.name : null
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -171,13 +173,13 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             district: data.districtCode ? districValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
-            totalInvestment: data.totalInvestment ? data.totalInvestment : null,
-            siteCpstCost: data.siteCpstCost ? data.siteCpstCost : null,
-            infIvmCost: data.infIvmCost ? data.infIvmCost : null,
+            area: data.area ? data.area.toString() : null,
+            totalInvestment: data.totalInvestment ? data.totalInvestment.toString() : null,
+            siteCpstCost: data.siteCpstCost ? data.siteCpstCost.toString() : null,
+            infIvmCost: data.infIvmCost ? data.infIvmCost.toString() : null,
             managementModel: data.managementModel ? data.managementModel : null,
             curLandUseStt: data.curLandUseStt ? data.curLandUseStt : null,
-            investmentFunds: data.investmentFunds ? data.investmentFunds : null,
+            investmentFunds: data.investmentFunds ? data.investmentFunds.toString() : null,
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
             note: data.note ? data.note : null,
             industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
@@ -194,7 +196,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("create-success"));
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -213,7 +215,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -315,8 +317,8 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.industrialClustersDetailService.detailId = this.indCltDetId
-        this.selectedCareer = []
-        this.type = this.typeIndClt
+        this.selectedCareer = [];
+        this.type = this.typeIndClt;
         this.isHidden = false;
         this.getDistrict();
         // Thông tin quy hoạch
@@ -412,7 +414,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                 if (result.code == 0) {
                     this.listDistrictCodes = result.data
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -431,7 +433,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.listWardCodes = result.data;
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -464,7 +466,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                         this.isCreatePage = false
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -482,7 +484,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
                     this.careers = result.data
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -501,7 +503,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

@@ -78,6 +78,8 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   onSelectLayerForEditor($event) {
+    this.isAddingFeature = false;
+    this.addingData = null;
     this.selectedLayer = $event.data as LayerListModel;
     this.onSelectLayer.emit(this.selectedLayer);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);
