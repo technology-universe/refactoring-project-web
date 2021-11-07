@@ -68,7 +68,7 @@ export class MarketDetailCreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
