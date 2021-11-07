@@ -223,7 +223,7 @@ export class TargetCreateModalComponent implements OnInit {
 		}
 
 		if (!data.valueUnitId) {
-			this.toast.error("Bạn chưa chọn đơn vị tính của trị giá!");
+			this.toast.error("Đơn vị tính là bắt buộc!");
 			return;
 		}
 
