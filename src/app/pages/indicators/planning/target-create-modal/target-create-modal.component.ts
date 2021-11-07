@@ -35,7 +35,8 @@ export class TargetCreateModalComponent implements OnInit {
 
 	targetId: string;
 	planId: string;
-	report: string
+	reportId: string;
+	report: string;
 
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
@@ -231,6 +232,7 @@ export class TargetCreateModalComponent implements OnInit {
 			// Tạo mới
 			try {
 				const reqPlanTargetData = {
+					"reportId": this.reportId,
 					"report": this.report,
 				}
 

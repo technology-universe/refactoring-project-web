@@ -96,7 +96,8 @@ export class CreateComponent implements OnInit {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
-            report: new FormControl('', [Validators.required]),
+            reportId: new FormControl('', [Validators.required]),
+            report: new FormControl(''),
             year: new FormControl('', [Validators.required]),
             origin: new FormControl(''),
             forecast: new FormControl(''),
@@ -122,7 +123,8 @@ export class CreateComponent implements OnInit {
             this.closeForecastModal();
         })
 
-        this.scrollHeight = (window.innerHeight - 505).toString() + "px";
+        //this.scrollHeight = (window.innerHeight - 505).toString() + "px";
+        this.scrollHeight = (window.innerHeight - 520).toString() + "px"; 
     }
 
     async initData() {
@@ -145,15 +147,20 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    onReportChange(type: string) {
+    onReportChange(reportId: string) {
         let currentName = this.name.value;
         let checkName = this.reports.find(x => x.name == currentName);
+        let selReport = this.reports.find(x => x.reportId == reportId);
         
         if (this.isCreatePage && checkName) {
             this.actionFormGroup.patchValue({
-                "name": this.reports.find(x => x.type == type).name
+                "name": selReport.name,
             });
         }
+
+        this.actionFormGroup.patchValue({
+            "report": selReport.type
+        });
     }
 
     search($event) {
@@ -171,6 +178,10 @@ export class CreateComponent implements OnInit {
 
     get report() {
         return this.actionFormGroup.get('report');
+    }
+
+    get reportId() {
+        return this.actionFormGroup.get('reportId');
     }
 
     get year() {
@@ -207,7 +218,8 @@ export class CreateComponent implements OnInit {
             if (result.code == 0) {
                 this.reports = result.data;
                 this.actionFormGroup.patchValue({
-                    "report": this.reports[0].type
+                    "report": this.reports[0].type,
+                    "reportId": this.reports[0].reportId
                 });
             } else {
                 this.toast.error(result.message);
@@ -273,6 +285,7 @@ export class CreateComponent implements OnInit {
                     this.actionFormGroup.setValue({
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
+                        "reportId": this.planDetail.reportId,
                         "report": this.planDetail.report,
                         "year": this.planDetail.year,
                         "origin": this.planDetail.origin,
@@ -283,6 +296,7 @@ export class CreateComponent implements OnInit {
                     });
 
                     this.report.disable();
+                    this.reportId.disable();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -313,8 +327,11 @@ export class CreateComponent implements OnInit {
         if (data.id.toString() === '') {
             // Tạo mới
             try {
+                data.report = this.reports.find(x => x.reportId == data.reportId).type;
+
                 const reqObjectData = {
                     "name": data.name,
+                    "reportId": data.reportId,
                     "report": data.report,
                     "year": data.year.toString(),
                     "origin": data.report == '1' ? data.origin.toString() : '',
@@ -359,6 +376,9 @@ export class CreateComponent implements OnInit {
             // Cập nhật
             try {
                 this.isLoading = true;
+
+                data.report = null;
+                data.reportId = null;
 
                 const result1 = <ApiReturnModel>await this.service.update(data).toPromise();
                 if (result1.code == 0) {
@@ -461,6 +481,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.isCreatePage = true;
         this.targetCreateModal.targetId = undefined;
         this.targetCreateModal.planId = this.planId;
+        this.targetCreateModal.reportId = this.planDetail.reportId;
         this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.resetForm();
@@ -611,7 +632,9 @@ export class CreateComponent implements OnInit {
     openForecastModal() {
         this.planningForecastModal.planId = this.planId;
 
-        this.planningForecastModal.loadData();
+        if(this.planId) {
+            this.planningForecastModal.loadData();
+        }
         this.planningForecastModal.open();
     }
 

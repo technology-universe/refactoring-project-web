@@ -31,8 +31,8 @@
                         <div class="row">
                             <label for="report" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-8 col-md-8">
-                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="report" (change)="onReportChange($event.target.value)">
-                                    <option *ngFor="let report of reports" [value]="report.type">{{report.name}}</option>
+                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="reportId" (change)="onReportChange($event.target.value)">
+                                    <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -131,7 +131,7 @@
                     </div>
 
 
-                    <div class="pl-5 pr-5" [class.report2]="planDetail && planDetail.report == '2'" *ngIf="planId">
+                    <div class="{{planDetail && planDetail.report == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId">
                         <div class="row mb-3">
                             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
