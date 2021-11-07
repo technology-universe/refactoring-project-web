@@ -29,7 +29,7 @@ export class HideComponent implements OnInit {
     // node selected
     selectedNodes: any = []
     //
-    objClass: string = 'InsTradeTargets'
+    objClass: string = 'IndustryTradeTarget'
     listHide = []
 
     constructor(public authService: AuthService, public insTradeTargetService: InsTradeTargetService, public toast: ToastrService,
