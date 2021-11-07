@@ -314,7 +314,7 @@ export class MallDetailCreateComponent implements OnInit {
             updatedAt: '',
             mallPlanningCode: '',
             mallDetailType: ''
-        })
+        });
         this.listWardCodes = [];
         this.listDistrictCodes = [];
         this.listDetail = null;

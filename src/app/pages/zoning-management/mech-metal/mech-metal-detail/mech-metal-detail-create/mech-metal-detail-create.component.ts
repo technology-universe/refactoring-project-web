@@ -288,9 +288,10 @@ export class MechMetalDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       mechanicalAndMetallurgicalCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }

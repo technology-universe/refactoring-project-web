@@ -277,7 +277,8 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       miningAndMineralCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = [];
     this.listDetail = null;

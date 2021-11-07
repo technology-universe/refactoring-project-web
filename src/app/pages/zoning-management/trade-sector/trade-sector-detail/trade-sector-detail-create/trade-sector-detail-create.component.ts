@@ -252,9 +252,10 @@ export class TradeSectorDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       tradeSectorCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }

@@ -317,7 +317,7 @@ export class LpgCreateComponent implements OnInit {
             gsNumOfDestroy: new FormControl('', [Validator.IntegerValidator]),
             gsNumOfPlanning: new FormControl('', [Validator.IntegerValidator]),
             safeDistance: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('', [Validators.required]),
+            isActive: new FormControl('1'),
         });
     }
 

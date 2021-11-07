@@ -275,7 +275,8 @@ export class ChemistryExplosiveDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       chemistryAndExplosivesCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;

@@ -346,6 +346,7 @@ export class MarketDetailCreateComponent implements OnInit {
             marketPlanningCode: '',
             marketDetailType: ''
         })
+        this.marketDetailService.districtWardCoord = null;
         this.listWardCodes = [];
         this.listDistrictCodes = [];
         this.listDetail = null;

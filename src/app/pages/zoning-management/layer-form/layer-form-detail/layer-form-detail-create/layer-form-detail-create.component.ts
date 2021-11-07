@@ -191,7 +191,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
-            this.close()
+            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -209,7 +209,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));
 
-            this.close()
+            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -337,7 +337,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
       updatedAt: '',
       marketPlanningCode: '',
       marketDetailType: ''
-    })
+    });
+    this.marketDetailService.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;

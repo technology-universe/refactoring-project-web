@@ -311,24 +311,27 @@ export class MainComponent implements AfterViewInit {
 
   getClickData(e) {
     try {
-      this.mapService.getDataOnMapClick(this._objectId, [this.clickObjClass]).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ClickResultModel;
-          if (data.data) {
-            for (let layer of this._layerlist.getAllLayers()) {
-              if (layer.code === data.objClass.code) {
-                this.selectedLayerToEditor = layer;
+      this.mapService.clearDraw();
+      if (this._objectId) {
+        this.mapService.getDataOnMapClick(this._objectId, [this.clickObjClass]).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ClickResultModel;
+            if (data.data) {
+              for (let layer of this._layerlist.getAllLayers()) {
+                if (layer.code === data.objClass.code) {
+                  this.selectedLayerToEditor = layer;
+                }
               }
+              this._popup.open(data.objClass.name, data.data, data.objClass.code, data.objClass.subCode);
             }
-            this._popup.open(data.objClass.name, data.data, data.objClass.code, data.objClass.subCode);
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+        }, error => {
+          this.toast.error(error.statusText);
+        });
+      }
     } catch (error) {
       this.toast.error(error.statusText);
     }

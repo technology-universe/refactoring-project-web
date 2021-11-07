@@ -300,7 +300,8 @@ export class LpgDetailCreateComponent implements OnInit {
             updatedAt: '',
             planningCode: '',
             lpgType: '',
-        })
+        });
+        this.lpgDetailService.districtWardCoord = null;
         this.listWardCodes = [];
         this.listDistrictCodes = [];
         this.listDetail = null;

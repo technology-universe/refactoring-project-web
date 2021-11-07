@@ -298,7 +298,8 @@ export class PetrolDetailCreateComponent implements OnInit {
             petrolPlanningCode: '',
             petrolDetailType: '',
 
-        })
+        });
+        this.petrolDetailService.districtWardCoord = null;
         this.listWardCodes = [];
         this.listDistrictCodes = [];
         this.listDetail = null;

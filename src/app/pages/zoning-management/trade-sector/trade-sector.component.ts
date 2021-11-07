@@ -56,12 +56,12 @@ export class TradeSectorComponent implements OnInit {
   constructor(public toast: ToastrService,
     public translate: TranslateService, public stageService: StageService, private authService: AuthService,
     private tradeSectorService: TradeSectorService, public activatedRoute: ActivatedRoute) {
-    // this.activatedRoute.queryParams.subscribe(data => {
-    //     this.page = data.page ? parseInt(data.page) : 1;
-    //     this.searchKey = data.searchKey ? data.searchKey : '';
-    //     this.sortOrder = data.sort ? data.sort : "asc";
-    //     this.sortBy = data.sortBy ? data.sortBy : "code";
-    // })
+    this.activatedRoute.queryParams.subscribe(data => {
+        this.page = data.page ? parseInt(data.page) : 1;
+        this.searchKey = data.searchKey ? data.searchKey : '';
+        this.sortOrder = data.sort ? data.sort : "asc";
+        this.sortBy = data.sortBy ? data.sortBy : "code";
+    })
   }
 
   ngOnInit(): void {
@@ -75,7 +75,7 @@ export class TradeSectorComponent implements OnInit {
         if (result.code == 0) {
           this.listTradeSector = result.data;
           if (this.stage != '') {
-            this.listTradeSector = this.listTradeSector.filter(i => i.stageCode == this.stage)
+            this.listTradeSector = this.listTradeSector.filter(i => i.stageCode == this.stage);
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -126,7 +126,7 @@ export class TradeSectorComponent implements OnInit {
     this.isHidden = false;
     this.getStage();
     //
-    this.stage = this.stageCodeValue
+    this.stage = this.stageCodeValue;
     //
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
@@ -187,7 +187,7 @@ export class TradeSectorComponent implements OnInit {
       this.stageService.getList('name', 'desc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.liststageCodes = result.data
+          this.liststageCodes = result.data;
         }
         else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -201,7 +201,7 @@ export class TradeSectorComponent implements OnInit {
   }
 
   stageChange() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey)
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
   //#endregion
@@ -213,12 +213,12 @@ export class TradeSectorComponent implements OnInit {
       this.isShowDetail = !this.isShowDetail;
     }
     else {
-      this._detailComponent.close()
+      this._detailComponent.close();
     }
   }
 
   closeDetailComponent() {
-    this.isShowDetail = false
+    this.isShowDetail = false;
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
 

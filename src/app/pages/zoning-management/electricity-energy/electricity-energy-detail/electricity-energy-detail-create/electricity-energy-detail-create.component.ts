@@ -288,7 +288,8 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       electricityAndEnergyCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;
