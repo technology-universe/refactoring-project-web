@@ -212,12 +212,18 @@ export class TargetCreateModalComponent implements OnInit {
 
 		data.parentId = (data.parentId == '' ? null : data.parentId);
 		data.iconId = (data.iconId == '' ? null : data.iconId);
+		data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
 		data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
 		data.planId = this.planId;
 		data.type = "1";
 
+		if (!data.name || data.name == '') {
+			this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
+			return;
+		}
+
 		if (!data.valueUnitId) {
-			this.toast.error("Bạn chưa chọn đơn vị tính của trị giá");
+			this.toast.error("Bạn chưa chọn đơn vị tính của trị giá!");
 			return;
 		}
 
@@ -414,7 +420,13 @@ export class TargetCreateModalComponent implements OnInit {
 		this.uploadFileModal.open();
 	}
 
+	closeUploadFileModal() {
+		this.uploadFileModal.close();
+	}
+
 	async submitUploadFile($event) {
+		this.closeUploadFileModal();
+
 		if ($event) {
 			let a = document.createElement('a');
 			a.href = $event;
@@ -422,7 +434,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 			// Tạo IconModel
 			const reqObjectData = {
-				"description": uploadPath,
+				"description": this.name.value ? this.name.value : ("Icon chỉ tiêu " + (new Date().getTime())),
 				"path": uploadPath,
 				"show": "1",
 			}
@@ -436,6 +448,7 @@ export class TargetCreateModalComponent implements OnInit {
 					"iconImage": icon.description
 				});
 			}
+			this.loadIcon();
 		}
 	}
 }

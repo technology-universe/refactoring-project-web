@@ -53,9 +53,9 @@ select {
 }
 
 :host ::ng-deep {
-    .p-treetable-scrollable-body {
+    .p-treetable-scrollable-body::-webkit-min-device-pixel-ratio {
         margin-right: -8px !important;
-    }    
+    }
 
     .p-treetable-scrollable-body::-webkit-scrollbar {
         width: 25px !important;

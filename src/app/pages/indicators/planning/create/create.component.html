@@ -22,16 +22,6 @@
                     <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
                     <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
-                
-                    <div class="group-right-items row">
-                        <form class="app-search mr-2">
-                            <form class="app-search mr-2">
-                                <div class="position-relative">
-                                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                                </div>
-                            </form>
-                        </form>
-                    </div>
                 </div>
 
                 <form class="form" [formGroup]='actionFormGroup'>
@@ -39,9 +29,9 @@
                         <input type="hidden" formControlName="id">
 
                         <div class="row">
-                            <label for="name" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}: <span style="color: red;">*</span></label>
+                            <label for="report" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-report' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-8 col-md-8">
-                                <select class="custom-select" formControlName="report" (change)="onReportChange($event.target.value)">
+                                <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="report" (change)="onReportChange($event.target.value)">
                                     <option *ngFor="let report of reports" [value]="report.type">{{report.name}}</option>
                                 </select>
                             </div>
@@ -50,7 +40,7 @@
                         <div class="row">
                             <label for="name" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}: <span style="color: red;">*</span></label>
                             <div class="col-lg-8 col-md-8">
-                                <input type="text" class="form-control form-control-lg" id="name" formControlName="name">
+                                <input type="text" class="form-control" id="name" formControlName="name">
                                 <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
                                     <div *ngIf="actionFormGroupComtrol.name.errors.required">
                                         {{'indicator-plan-name_require' | translate}}
@@ -62,23 +52,23 @@
                         <div class="row">
                             <!-- Forecast -->
                             <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-forecast' | translate}}:</label>
-                            <div class="col-lg-1 col-md-1"><input type="text" class="form-control form-control-lg" id="forecast" formControlName="forecast"></div>
+                            <div class="col-lg-1 col-md-1"><input type="text" class="form-control" id="forecast" formControlName="forecast"></div>
                             
                             <!-- Forecast UnitId -->
                             
                             <div class="col-lg-2 col-md-2">
-                                <table>
+                                <table style="width: 100%;" class="TableForecast">
                                     <tr>
                                         <td>
                                             <label for="year" class="align-self-center col-form-p font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;">{{'indicator-plan-unit_label' | translate}}: </label>
                                         </td>
-                                        <td>
-                                            <select class="custom-select" formControlName="forecastUnitId" style="padding-left: 0.75rem !important;">
+                                        <td style="width: 100%">
+                                            <select class="form-control custom-select" formControlName="forecastUnitId" style="padding-left: 0.75rem !important;">
                                                 <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
                                             </select>
                                         </td>
                                         <td>
-                                            <button style="height: 38px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
+                                            <button style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
                                         </td>
                                     </tr>
                                 </table>
@@ -88,12 +78,12 @@
 
                             <!-- Growth Rate -->
                             <label for="growthRate" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-growthRate' | translate}}:</label>
-                            <div class="col-lg-1 col-md-1"><input type="text" class="form-control form-control-lg" id="growthRate" formControlName="growthRate"></div>
+                            <div class="col-lg-1 col-md-1"><input type="text" class="form-control" id="growthRate" formControlName="growthRate"></div>
                             
                             <!-- Growth Rate UnitId -->
                             <label for="growthRateUnitId" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2 text-right" style="padding-right: 0.75rem !important">{{'indicator-plan-unit_label' | translate}}: </label>
                             <div class="col-lg-1 col-md-1">
-                                <select class="custom-select" formControlName="growthRateUnitId" disabled>
+                                <select class="form-control custom-select" style="padding-right: 0.75rem !important; padding-left: 0.75rem !important;" formControlName="growthRateUnitId" disabled>
                                     <option *ngFor="let unit of units" [value]="unit.id">{{unit.name}}</option>
                                 </select>
                             </div>
@@ -103,7 +93,7 @@
                             <div class="row">
                                 <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
                                 <div class="col-lg-3 col-md-3">
-                                    <select class="custom-select" formControlName="year">
+                                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="year">
                                         <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
                                     </select>
                                 </div>
@@ -112,7 +102,7 @@
 
                                 <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}: <span style="color: red;">*</span></label>
                                 <div class="col-lg-3 col-md-3">
-                                    <select class="custom-select" formControlName="origin">
+                                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="origin">
                                         <option *ngFor="let origin of origins" [value]="origin.origin">{{origin.origin}}</option>
                                     </select>
                                 </div>
@@ -123,7 +113,7 @@
                             <div class="row">
                                 <label for="year" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-year' | translate}}: <span style="color: red;">*</span></label>
                                 <div class="col-lg-8 col-md-8">
-                                    <select class="custom-select" formControlName="year">
+                                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="year">
                                         <option *ngFor="let year of years" [value]="year.year">{{year.year}}</option>
                                     </select>
                                 </div>
@@ -139,6 +129,14 @@
 
                                 <button class="btn btn-danger p-2" (click)="targetDeleteAll()"><span class="mdi mdi-delete"></span> Xóa tất cả chỉ tiêu</button>
 
+                            </div>
+
+                            <div class="col-lg-2 col-md-1">
+                                <form class="app-search">
+                                    <div class="position-relative">
+                                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>

@@ -122,7 +122,7 @@ export class CreateComponent implements OnInit {
             this.closeForecastModal();
         })
 
-        this.scrollHeight = (window.innerHeight - 515).toString() + "px";
+        this.scrollHeight = (window.innerHeight - 505).toString() + "px";
     }
 
     async initData() {
@@ -145,10 +145,13 @@ export class CreateComponent implements OnInit {
         }
     }
 
-    onReportChange(reportId: string) {
-        if (this.isCreatePage) {
+    onReportChange(type: string) {
+        let currentName = this.name.value;
+        let checkName = this.reports.find(x => x.name == currentName);
+        
+        if (this.isCreatePage && checkName) {
             this.actionFormGroup.patchValue({
-                "name": this.reports.find(x => x.id == reportId).name
+                "name": this.reports.find(x => x.type == type).name
             });
         }
     }
@@ -511,6 +514,7 @@ export class CreateComponent implements OnInit {
 
     openPlanModal() {
         this.planningSelectModal.planId = this.planId;
+        this.planningSelectModal.selectedPlanId = null;
 
         this.planningSelectModal.loadData();
         this.planningSelectModal.open();
