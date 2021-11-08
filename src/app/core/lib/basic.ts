@@ -94,6 +94,10 @@ export class Basic {
         return array.filter(item => item[key] != obj[key]);
     }
 
+    public static removeObjByField(array, field, fieldValue) {
+        return array.filter(item => item[field] != fieldValue);
+    }
+
     public static pushData(array, data) {
         if (array.includes(data)) {
             return array;

@@ -1301,5 +1301,27 @@ export class MapService {
 
       return this.http.get(url, {headers: headers});
     }
+
+    public getEnterpriseDpiByCode(code: string){
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
+                               .replace("{code}", code);
+
+      return this.http.get(url, {headers: headers});
+    }
+
+    public getEnterpriseDpiById(id: string){
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_ID)
+                               .replace("{id}", id);
+
+      return this.http.get(url, {headers: headers});
+    }
   //#endregion
 }
