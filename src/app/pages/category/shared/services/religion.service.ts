@@ -13,7 +13,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class ReligionService {
-    systemApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
 
     token: string
 
@@ -22,7 +22,7 @@ export class ReligionService {
     }
 
     getReligion(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.RC_GET_LIST).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.RC_GET_LIST).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -34,7 +34,7 @@ export class ReligionService {
     }
 
     getById(id: string) {
-        const url = this.systemApiUrl.concat(Constant.RC_GET_BY_ID).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.RC_GET_BY_ID).replace('{id}', id)
 
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -50,7 +50,7 @@ export class ReligionService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.RC_CREATE);
+        let url = this.mainApiUrl.concat(Constant.RC_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -60,7 +60,7 @@ export class ReligionService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.RC_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.RC_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 }

@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class ProductOfIndustryService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
     userId: string
 
@@ -25,7 +25,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_LIST).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_LIST).replace("{sortBy}", sortBy)
                                                                     .replace("{sortOrder}", sortOrder)
                                                                     .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
@@ -37,7 +37,7 @@ export class ProductOfIndustryService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_BY_ID).replace('{id}', id);
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_BY_ID).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
@@ -47,12 +47,12 @@ export class ProductOfIndustryService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_BY_PARENTID).replace('{id}', parentId);
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_BY_PARENTID).replace('{id}', parentId);
         return this.http.get(url, {headers: headers});
     }
     
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -69,7 +69,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_CREATE);
+          const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -79,7 +79,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_UPDATE).replace('{id}', data.id);
+          const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -89,7 +89,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_DELETE).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -99,7 +99,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_HIDE).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_HIDE).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
@@ -112,7 +112,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_SHOW).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_SHOW).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
@@ -125,7 +125,7 @@ export class ProductOfIndustryService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_CHILDREN).replace("{parentId}", parentId)
+        const url = this.mainApiUrl.concat(Constant.PRODUCTOFINDUSTRY_GET_CHILDREN).replace("{parentId}", parentId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)

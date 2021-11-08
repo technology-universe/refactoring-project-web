@@ -11,7 +11,7 @@ import { PositionModel } from '../models/position.model';
     providedIn: 'root'
 })
 export class PositionService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
     userId: string
     constructor(private http: HttpClient) {
@@ -25,7 +25,7 @@ export class PositionService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.POSITION_LIST).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.POSITION_LIST).replace("{sortBy}", sortBy)
         .replace("{sortOrder}", sortOrder)
         .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
@@ -37,7 +37,7 @@ export class PositionService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.POSITION_DETAIL).replace('{id}', id);
+        const url = this.mainApiUrl.concat(Constant.POSITION_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
@@ -47,7 +47,7 @@ export class PositionService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.POSITION_GET_BY_PARENTID).replace('{id}', parentId);
+        const url = this.mainApiUrl.concat(Constant.POSITION_GET_BY_PARENTID).replace('{id}', parentId);
         return this.http.get(url, {headers: headers});
     }
 
@@ -57,7 +57,7 @@ export class PositionService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.POSITION_CREATE);
+          const url = this.mainApiUrl.concat(Constant.POSITION_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -67,7 +67,7 @@ export class PositionService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.POSITION_UPDATE).replace('{id}', data.id);
+          const url = this.mainApiUrl.concat(Constant.POSITION_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -77,7 +77,7 @@ export class PositionService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.POSITION_DELETE).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.POSITION_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -87,7 +87,7 @@ export class PositionService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.POSITION_GET_HIDE).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.POSITION_GET_HIDE).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
@@ -100,7 +100,7 @@ export class PositionService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.POSITION_GET_SHOW).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.POSITION_GET_SHOW).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
