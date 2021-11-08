@@ -10,7 +10,7 @@ import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-
 import { ExtendedManagementService } from '../shared/services/extended-management.service';
 import { FormComponent } from './form/form.component';
 import { MapsComponent } from './maps/maps.component';
-
+import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 @Component({
   selector: 'extended-selection-header',
   templateUrl: './selection-header.component.html',
@@ -28,21 +28,33 @@ export class SelectionHeaderComponent implements OnInit {
   selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
   selectionEnterprise: any = {};
-
+  
   listDataLayers: LayerListModel[] = [];
   listEnterprises: any = [];
-
-  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService,
-    private extMgntService: ExtendedManagementService) { 
-      
-    }
+  extendInfoData: any = {};
+  enterpriseInfo: any = {};
+  public idExtendLayer: string = "";
+  public isCreatePage: boolean = true;
+  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService,
+    private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute) {
+      this.activatedRoute.paramMap.subscribe(data => {
+        this.selectionExtendedLayer.code = data.get("layerCode");
+        this.idExtendLayer = data.get("id");
+      })
+      if (this.router.url.includes("/create")) this.isCreatePage = true;
+      else this.isCreatePage = false;
+  }
 
   ngOnInit(): void {
-    this.getListDataLayers();
+    if(!this.isCreatePage && this.idExtendLayer){
+      this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
+    } else {
+      this.getListDataLayers();
+    }
   }
 
   //#region main func
-  getListDataLayers(){
+  getListDataLayers() {
     try {
       this.layerListService.getListByFuncCode("FMITDA", "asc", "name", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -59,7 +71,7 @@ export class SelectionHeaderComponent implements OnInit {
     }
   }
 
-  getListEnterprises(layerCode: string, layerSubCode: string){
+  getListEnterprises(layerCode: string, layerSubCode: string) {
     try {
       this.extMgntService.getListBaseEnt(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -76,18 +88,60 @@ export class SelectionHeaderComponent implements OnInit {
     }
   }
 
-  setExtendedName(){
+  getEnterprisesByCode(code: string) {
+    try {
+      this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.enterpriseInfo = result.data;
+          let data = {
+            isCreatePage:  this.isCreatePage,
+            dataLayer: this.selectionDataLayer,
+            extendedLayer: this.selectionExtendedLayer,
+            enterprise: this.selectionEnterprise, 
+            extendData: result.data
+          } as FormSubscribedModel;
+          this.backToForm(data)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getExtendLayerById(layerCode: string, layerSubCode: string, id: string){
+    try {
+      this.extMgntService.getExtendLayerById(layerCode, layerSubCode, id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.extendInfoData = result.data;
+          this.getEnterprisesByCode(this.extendInfoData.code);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  setExtendedName() {
     let name = "";
     if (this.selectionExtendedLayer.name) name = this.selectionExtendedLayer.name.replace("Doanh nghiệp ", "");
     return name;
   }
 
-  showMap(data: FormSubscribedModel){
+  showMap(data: FormSubscribedModel) {
     this.isHiddenMap = false;
     this._mapComponent.subscribedFromSelectionEnterprise(data);
   }
 
-  backToForm(data: FormSubscribedModel){
+  backToForm(data: FormSubscribedModel) {
     this.isHiddenMap = true;
     this._formComponent.subscribedFromSelectionEnterprise(data);
   }
@@ -95,43 +149,31 @@ export class SelectionHeaderComponent implements OnInit {
   toggleShowHide() {
     this.isHiddenMap = !this.isHiddenMap;
   }
-
-  refreshDataLayerDisplay(){
-    this.selectionDataLayer = new LayerListModel;
-    this.selectionEnterprise = {};
-    this._selectboxDataLayer.refresh();
-    this.refreshEnterpriseDisplay();
-  }
-
-  refreshEnterpriseDisplay(){
+  refreshEnterpriseDisplay() {
     this._selectboxEnterprise.refresh();
     this.isSelectedEnterprise = false;
     this.isHiddenMap = true;
     this.getListEnterprises(this.selectionDataLayer.code, this.selectionDataLayer.subCode);
   }
-
-  //#endregion
-
-  //#region Event 
-  subscribeFromSelectionExtended(data: ObjClassEvent){
-    this.selectionExtendedLayer = data.objClass;
-    this.refreshDataLayerDisplay();
-  }
-
-  onSelectDataLayer($event){
+  onSelectDataLayer($event) {
     this.selectionDataLayer = $event.data;
     this.refreshEnterpriseDisplay();
   }
 
-  onSelectEnterprise(enterprise: any){
+  onSelectEnterprise(enterprise: any) {
     this.selectionEnterprise = enterprise.data;
     this.isSelectedEnterprise = true;
     let data = {
+      isCreatePage:  this.isCreatePage,
       dataLayer: this.selectionDataLayer,
       extendedLayer: this.selectionExtendedLayer,
       enterprise: this.selectionEnterprise
     } as FormSubscribedModel;
     this.backToForm(data)
+  }
+
+  back() {
+    this.router.navigate(['data-management/extended'], { queryParams: {} });
   }
   //#endregion
 

@@ -6,7 +6,8 @@ import { SelectionHeaderComponent } from './selection-header/selection-header.co
 
 const routes: Routes = [
   { path: '', canActivate:[AuthGuard], component: ExtendedComponent },
-  { path: 'inspection/detail/:id', canActivate:[AuthGuard], component: SelectionHeaderComponent }
+  { path: ':layerCode/update/:id', canActivate:[AuthGuard], component: SelectionHeaderComponent },
+  { path: ':layerCode/create', canActivate:[AuthGuard], component: SelectionHeaderComponent }
 ];
 
 @NgModule({

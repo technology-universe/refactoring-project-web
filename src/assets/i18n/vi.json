@@ -445,6 +445,8 @@
     "extended-management-back_to_form-title": "Trở về trang nhập liệu",
     "extended-management-action_success": "Cập nhật thành công dữ liệu ",
     "extended-management-no_infor": "Chưa có thông tin Quản lý dữ liệu mở rộng",
+    "extended-management-delete-title": "Xác nhận xóa dữ liệu",
+    "extended-management-delete-confirm": "Sau khi xác nhận, dữ liệu xe bị xóa khỏi hệ thống",
     
     "log_system-system": "Hệ thống",
     "log_system-file": "Hồ sơ",

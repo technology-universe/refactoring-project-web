@@ -22,8 +22,15 @@ export class ExtendedComponent implements OnInit {
     this.selectionExtendedLayer = data.objClass;
     this.publishSelectionExtendedObjClass(data);
   }
-
   publishSelectionExtendedObjClass(data: ObjClassEvent) {
+    switch(data.objClass.code){
+      case "Inspection":
+        this._datalistExtendedComponent.subscribeFromSelectionExtended(data);
+        break;
+      default:
+        this._datalistExtendedComponent.subscribeFromSelectionExtended(data);
+    }
+    
     // this._selectionHeaderComponent.subscribeFromSelectionExtended(data);
   }
 }

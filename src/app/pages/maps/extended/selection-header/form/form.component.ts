@@ -54,8 +54,14 @@ export class FormComponent implements OnInit {
     this.selectionDataLayer = data.dataLayer;
     this.selectionEnterprise = data.enterprise;
     this.publishData = data;
-    this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode); 
-    this.getDataFromExtended(this.selectionEnterprise.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
+    this._isCreateExtened = data.isCreatePage;
+    if(!this._isCreateExtened) this._data = data.extendData;
+    this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
+    // if(!this._isCreateExtened){
+    //   // this.getDataFromExtendedByCode(this.selectionEnterprise.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
+    //   this._data = data.extendData;
+    //   this.filterNotInputFields();
+    // }
   }
 
   //#region Main Func
@@ -151,6 +157,7 @@ export class FormComponent implements OnInit {
         } as PopupEditorInputModel; 
       }
     }
+    console.log(this._returnData);
   }
 
   checkType(value){
@@ -222,6 +229,9 @@ export class FormComponent implements OnInit {
         if (result.code == 0) {
           this.allFields = result.data as LayerFieldsModel[];
           this.getCodeField();
+          // this._data = null;
+          // if(this._isCreateExtened) this.filterNotInputFields();
+          this.filterNotInputFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -233,7 +243,7 @@ export class FormComponent implements OnInit {
     }
   }
 
-  getDataFromExtended(code, layerCode, layerSubCode){
+  getDataFromExtendedByCode(code, layerCode, layerSubCode){
     try {
       this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -256,7 +266,29 @@ export class FormComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-
+  getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string){
+    try {
+      this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (result.data[0]) {
+            this._data = result.data[0];
+            this._isCreateExtened = false;
+          } else {
+            this._data = null;
+            this._isCreateExtened = true;
+          }
+          this.filterNotInputFields();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   submit(){
     let data = this.dataProcessingForActionObj(this._returnData);
     data["Code"] = this.selectionEnterprise.code;

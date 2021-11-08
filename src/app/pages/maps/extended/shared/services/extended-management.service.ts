@@ -105,4 +105,37 @@ export class ExtendedManagementService {
   }
 
   //#endregion
+
+  //#region CRUD Extend Layer
+  deleteData(layerCode: string, layerSubCode: string, id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DELETE_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{data_id}", id);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.delete(url, {headers: headers});
+  }
+  getExtendLayerById(layerCode: string, layerSubCode: string, id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_DETAIL_DATA)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{data_id}", id);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, {headers: headers});
+  }
+  ///#endregion
 }
