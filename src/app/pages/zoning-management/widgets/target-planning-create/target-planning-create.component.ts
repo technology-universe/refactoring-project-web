@@ -52,7 +52,7 @@ export class TargetPlanningCreateComponent implements OnInit {
   resetForm() {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(20)]),
       name: new FormControl('', [Validators.required]),
       description: new FormControl(''),
       note: new FormControl(''),
