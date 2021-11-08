@@ -87,6 +87,7 @@ export class MainComponent implements OnInit {
   // scrol bar
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   selectboxTitle: string = "search-widget-selectbox_title-department";
+  selectboxTitleProcedure: string = "statistic-select-procedure";
   @ViewChild(SelectboxWSearchComponent) _selectbox;
 
   constructor(
@@ -132,7 +133,22 @@ export class MainComponent implements OnInit {
     years.sort(function (a, b) { return b - a });
     return years;
   }
-
+  getProcedure(code){
+    try {
+      this.statistictService.getListProcedure("code", "asc", "",code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.procedure = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   onModelChangeForm($event) {
     // debugger
     if (!moment($event, 'YYYY-MM-DD', true).isValid()) {
@@ -193,6 +209,12 @@ export class MainComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  isDisabledProcedure(){
+    if(this.selectionDepartmant == 'all'){
+      return true
+    }
+    return false
   }
   isDisabledTime() {
     if (this.typeLicense == 'null') {
@@ -437,6 +459,7 @@ export class MainComponent implements OnInit {
   onChangeDepartment($event) {
     this.selectionDepartmant = $event.data.code;
     this.selectionDepartmantName = $event.data.name;
+    this.getProcedure($event.data.code);
 
     // console.log($event.target.value)
   }

@@ -86,6 +86,18 @@ export class ReportService {
 
         return this.http.get(url, { headers: headers });
     }
+    getListProcedure(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '',code) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = `${this.mainApiUrl}${ContantDepartment.AF_GET_LIST}&departmentCode=${code}`
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+            .replace("{searchKey}", searchKey);
+        // console.log(url)
+        return this.http.get(url, { headers: headers });
+    }
     getListCriterion(code: string, subCode: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
