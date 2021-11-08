@@ -14,7 +14,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class AdministrativeUnitService {
-    systemApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
 
     token: string
 
@@ -23,7 +23,7 @@ export class AdministrativeUnitService {
     }
 
     getProvince(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.PROVINCE).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.PROVINCE).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -35,7 +35,7 @@ export class AdministrativeUnitService {
     }
 
     getDistrictWithProviceCode(code: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.DISTRICT_OF).replace('{code}', code).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
 
@@ -48,7 +48,7 @@ export class AdministrativeUnitService {
     }
 
     getWardWithDistrictCode(code: string, sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.WARD_OF).replace('{code}', code).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.WARD_OF).replace('{code}', code).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
 
@@ -65,7 +65,7 @@ export class AdministrativeUnitService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.PROVINCE_CREATE);
+        let url = this.mainApiUrl.concat(Constant.PROVINCE_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -75,7 +75,7 @@ export class AdministrativeUnitService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.PROVINCE_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.PROVINCE_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 
@@ -85,7 +85,7 @@ export class AdministrativeUnitService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.DISTRICT_CREATE);
+        let url = this.mainApiUrl.concat(Constant.DISTRICT_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -95,12 +95,12 @@ export class AdministrativeUnitService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.DISTRICT_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.DISTRICT_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 
     getAllDistrict() {
-        const url = this.systemApiUrl.concat(Constant.DISTRICT_GET)
+        const url = this.mainApiUrl.concat(Constant.DISTRICT_GET)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -113,7 +113,7 @@ export class AdministrativeUnitService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
-        let url = this.systemApiUrl.concat(Constant.WARD_CREATE);
+        let url = this.mainApiUrl.concat(Constant.WARD_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -122,12 +122,12 @@ export class AdministrativeUnitService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
-        let url = this.systemApiUrl.concat(Constant.WARD_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.WARD_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 
     getAllWard() {
-        const url = this.systemApiUrl.concat(Constant.WARD_GET)
+        const url = this.mainApiUrl.concat(Constant.WARD_GET)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

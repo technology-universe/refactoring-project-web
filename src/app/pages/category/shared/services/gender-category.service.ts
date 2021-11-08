@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class GenderService {
-    systemApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
 
     token: string;
     userId: string;
@@ -26,12 +26,12 @@ export class GenderService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.systemApiUrl.concat(Constant.GENDER_LIST);
+        const url = this.mainApiUrl.concat(Constant.GENDER_LIST);
         return this.http.get(url, { headers: headers });
     }
 
     searchGenders(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.GENDER_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.GENDER_SEARCH).replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
             .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -48,7 +48,7 @@ export class GenderService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.GENDER_CREATE);
+        let url = this.mainApiUrl.concat(Constant.GENDER_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -58,7 +58,7 @@ export class GenderService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.GENDER_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.GENDER_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 
