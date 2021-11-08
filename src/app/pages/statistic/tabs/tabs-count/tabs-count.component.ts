@@ -1,16 +1,12 @@
-import { newArray } from '@angular/compiler/src/util';
+
 import { Component, OnInit } from '@angular/core';
 import { Basic } from '@app/core/lib/basic';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
-import { KeyObject } from 'crypto';
-import { keys } from 'highcharts';
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
+
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import { jsPdfTable } from '../../shared/sharemodles/font';
 import { criteria, dataexample } from '../../shared/sharemodles/models';
 
 @Component({
@@ -80,7 +76,7 @@ export class TabsCountComponent implements OnInit {
         this.location = res.data.structure.districts;
         this.cri = res.data.structure.criteria;
         this.times = res.data.structure.times;
-        this.objectClass = res.data.structure.objClass.name
+        this.objectClass = res.data.structure.objClass.name;
         this.show = true;
         // console.log(res);
 
@@ -453,55 +449,7 @@ export class TabsCountComponent implements OnInit {
     }
   }
 
-  // changePage() {
-  //   this.dataTable = this.allDataTable.map((user, i) => ({ id: i + 1, ...user }))
-  //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-  // }
 
-
-
-  // getListRecord(searchKey) {
-  //   try {
-  //     this.reported.getListDataStatistic(searchKey).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       // bug
-  //       result.code = 0;
-  //       if (result.code == 0) {
-  //         // this.dataTable = result.data;
-  //         this.allDataTable = this.dataExample.data.list;
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
-  // loadData(page: number, sort: string, sortBy: string, searchKey: string) {
-  //   try {
-  //     this.reported.getListPagingStaticList(page, sort, sortBy, searchKey).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       //bug
-  //       result.code = 0;
-  //       if (result.code == 0) {
-  //         this.changeUrl();
-  //         this.getListRecord(searchKey);
-  //         if (result.data) {
-  //           // this.dataTable = result.data;
-  //           this.dataTable = this.dataExample.data.list;
-  //         }
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{

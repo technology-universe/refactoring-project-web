@@ -410,6 +410,9 @@
     "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
     "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
 
+    "doc-management-name": "Tên hồ sơ",
+    "doc-management-code": "Mã hồ sơ",
+
     "document-management-title": "Quản lý hồ sơ",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
