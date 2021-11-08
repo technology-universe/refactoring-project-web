@@ -205,7 +205,13 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
           }
-          _dataDetail[b[0].name] = this.allDataTable[i][key]
+          if (b.length == 0) {
+            _dataDetail[key] = this.allDataTable[i][key];
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this.allDataTable[i][key];
+          }
+          // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
         this.newData.push(_dataDetail);
       }
