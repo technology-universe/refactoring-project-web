@@ -84,13 +84,19 @@ export class TabsChartComponent implements OnInit {
   //chart export pdf
   chartWorkbook: Workbook;
   scrollbarBody: PerfectScrollbarConfigInterface = {};
-  scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false  };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
   @Input()
   get selectItemInput(): any { return this._selectItemInput; }
   set selectItemInput(data: any) {
-    this.selectItem(data.item, data.id)
+    if (data != null) {
+      this.selectItem(data.item, data.id)
+      this.indexSelectTab = data.id;
+
+    }
   }
   private _selectItemInput: any = null;
+
   constructor(
     private reported: ReportService,
     private datePipe: DatePipe
@@ -117,7 +123,6 @@ export class TabsChartComponent implements OnInit {
         this.titleStatictis = [];
         this.barChartData = [];
         this.barChartLabels = [];
-        this.indexSelectTab = 0;
         this.show = true;
 
         if (this.cri != null && this.location != null && this.time != null) {
@@ -205,7 +210,7 @@ export class TabsChartComponent implements OnInit {
     }
   }
   checkTitleTime() {
-    
+
     if (this.time != null) {
       let time = this.time[0].name;
       if (this.time.length == 1) {
@@ -666,33 +671,33 @@ export class TabsChartComponent implements OnInit {
     worksheet.mergeCells('B6:K8');
 
     worksheet.getCell('A1').value = 'UBND TỈNH BÌNH DƯƠNG';
-    worksheet.getCell('A1').font = { name: 'Times New Roman',family: 4, size: 11, bold: true };
+    worksheet.getCell('A1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('A1').alignment = { horizontal: 'center' };
 
     worksheet.getCell('A2').value = 'SỞ CÔNG THƯƠNG';
-    worksheet.getCell('A2').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('A2').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('A2').alignment = { horizontal: 'center' };
 
     worksheet.getCell('F1').value = 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM';
-    worksheet.getCell('F1').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F1').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('F1').alignment = { horizontal: 'center' };
 
     worksheet.getCell('F2').value = 'Độc lập - Tự do - Hạnh phúc';
-    worksheet.getCell('F2').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F2').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('F2').alignment = { horizontal: 'center' };
 
     worksheet.getCell('F3').value = '----------------';
-    worksheet.getCell('F3').font = {name: 'Times New Roman', family: 4, size: 11, bold: true };
+    worksheet.getCell('F3').font = { name: 'Times New Roman', family: 4, size: 11, bold: true };
     worksheet.getCell('F3').alignment = { horizontal: 'center' };
 
     worksheet.addRow([]);
-    worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng '+ month+' năm '+ year;
-    worksheet.getCell('K4').font = {name: 'Times New Roman', family: 4, size: 11, italic: true}
+    worksheet.getCell('K4').value = 'Bình Dương, ngày ' + day + ' tháng ' + month + ' năm ' + year;
+    worksheet.getCell('K4').font = { name: 'Times New Roman', family: 4, size: 11, italic: true }
     worksheet.addRow([]);
 
     worksheet.getCell('B6').value = header.toUpperCase();
-    worksheet.getCell('B6').font = {name: 'Times New Roman', family: 4, size: 13, bold: true };
-    worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical:'middle'};
+    worksheet.getCell('B6').font = { name: 'Times New Roman', family: 4, size: 13, bold: true };
+    worksheet.getCell('B6').alignment = { horizontal: 'center', wrapText: true, vertical: 'middle' };
 
 
 
@@ -710,7 +715,7 @@ export class TabsChartComponent implements OnInit {
             worksheet.addRow([]);
 
             worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i].name;
-            worksheet.getCell(`F${currentCellRows - 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
+            worksheet.getCell(`F${currentCellRows - 2}`).font = { name: 'Times New Roman', family: 4, size: 12, bold: true };
 
 
             let currentCell = `C${currentCellRows}:J${currentCellCols}`;
@@ -742,7 +747,7 @@ export class TabsChartComponent implements OnInit {
         base64: dataURL,
         extension: 'png',
       });
-      worksheet.addImage(logo, currentCell);  
+      worksheet.addImage(logo, currentCell);
       // cellEnd = currentCell;  
     }
     // console.log(cellEnd)

@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild, } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild, } from '@angular/core';
 import { BasicService } from '@app/core/services/basic/basic.service';
 
 import { ToastrService } from 'ngx-toastr';
@@ -48,6 +48,43 @@ export class TabsRecordComponent implements OnInit {
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   searchKey: string;
+
+  @Input()
+  get statistic(): any { return this._statistic; }
+  set statistic(data: any) {
+    debugger
+    if (data != null) {
+      this.url = this.reported.checkDataCallApiRecord(data);
+      this.objClassCode = data.objClassCode;
+      this.objClassSubCode = '';
+      if (data.objClassSubCode != null) { this.objClassSubCode = `/${data.objClassSubCode}` }
+      try {
+        this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            console.log(result.data)
+            this.allDataTable = [];
+            // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
+            this.allDataTable = result.data;
+            this.dataTableFilter = result.data;
+            this.getLayerFields(data.objClassCode, this.objClassSubCode);
+            this.show = true;
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+      } catch (error) {
+        this.toast.error(error.statusText);
+      }
+    }
+    if (data == null) {
+      
+    }
+  }
+  private _statistic: any = null;
+
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService,
@@ -70,35 +107,33 @@ export class TabsRecordComponent implements OnInit {
         this.show = false;
       }
     })
-    this.reported.statisticOb.subscribe((res: any) => {
-      if (res != '') {
-        this.url = this.reported.checkDataCallApiRecord(res);
-        this.objClassCode = res.objClassCode;
-        this.objClassSubCode = '';
-        if (res.objClassSubCode != null) { this.objClassSubCode = `/${res.objClassSubCode}` }
-        try {
-          this.reported.getDataTable(res.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
-            let result = rs as ApiReturnModel;
-            if (result.code == 0) {
-              // console.log(data)
-              this.allDataTable = [];
-              // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
-              this.allDataTable = result.data;
-              this.dataTableFilter = result.data;
-              this.getLayerFields(res.objClassCode, this.objClassSubCode);
-              this.show = true;
-            } else {
-              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-            }
-          }, error => {
-            this.toast.error(error.statusText);
-          })
-        } catch (error) {
-          this.toast.error(error.statusText);
-        }
+    // this.reported.statisticOb.subscribe((res: any) => {
+    //   if (res != '') {
+    //     this.url = this.reported.checkDataCallApiRecord(res);
+    //     this.objClassCode = res.objClassCode;
+    //     this.objClassSubCode = '';
+    //     if (res.objClassSubCode != null) { this.objClassSubCode = `/${res.objClassSubCode}` }
+    //     try {
+    //       this.reported.getDataTable(res.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
+    //         let result = rs as ApiReturnModel;
+    //         if (result.code == 0) {
+    //           this.allDataTable = [];
+    //           this.allDataTable = result.data;
+    //           this.dataTableFilter = result.data;
+    //           this.getLayerFields(res.objClassCode, this.objClassSubCode);
+    //           this.show = true;
+    //         } else {
+    //           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //         }
+    //       }, error => {
+    //         this.toast.error(error.statusText);
+    //       })
+    //     } catch (error) {
+    //       this.toast.error(error.statusText);
+    //     }
 
-      }
-    })
+    //   }
+    // })
 
     // this.reported.dataTableOb.subscribe((res: any) => {
     //   if (res != '') {

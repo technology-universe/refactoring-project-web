@@ -451,6 +451,7 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
+        // debugger
         var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
