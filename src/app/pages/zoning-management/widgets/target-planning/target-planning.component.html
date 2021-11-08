@@ -53,6 +53,9 @@
                             </tr>
                         </ng-template>
                     </p-treeTable>
+                    <div class="mt-2" *ngIf="targetTreeNodes.length == 0">
+                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                    </div>
                 </div>
             </div>
         </div>
