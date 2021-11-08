@@ -46,6 +46,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-mall-det-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
