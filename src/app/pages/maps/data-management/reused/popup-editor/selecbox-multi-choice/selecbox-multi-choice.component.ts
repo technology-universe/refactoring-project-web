@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild, SimpleChange } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FieldsService } from '@core/services/fields/fields.service';
 import { ApiReturnModel } from '@shared/models/global.model';
@@ -29,6 +29,16 @@ export class SelecboxMultiChoiceComponent implements OnInit {
   ngOnInit(): void {
     if (!this.title) this.title = "global_selectbox-multichoice-title";
     this.returnData = this.currentValue ? this.currentValue : [];
+  }
+
+  ngOnChanges(changes: SimpleChange) {
+    // if (changes.currentValue && changes.currentValue.currentValue) {
+    //   this.returnData = [];
+    //   for (let item of changes.currentValue.currentValue) {
+    //     console.log(item)
+    //     this.returnData.push(item.code);
+    //   } 
+    // }
   }
 
   ngAfterViewInit(){

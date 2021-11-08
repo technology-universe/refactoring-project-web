@@ -169,6 +169,7 @@
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
+    "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
@@ -408,6 +409,8 @@
     "process-management-detail_not_found": "Chưa tồn tại các bước quy trình nghiệp vụ",
     "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
     "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
+
+    "document-management-title": "Quản lý hồ sơ",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",
@@ -681,7 +684,7 @@
     "popup-data-title": "Thông tin dữ liệu",
     "popup-data-title_basic": "Thông tin Cơ bản",
     "popup-data-title_detail": "Thông tin Chi tiết",
-    "popup-info-modal-title": "Thông tin mở rộng",
+    "popup-info-modal-title": "Thông tin chi tiết",
     "popup-info-modal-title_name": "Tên",
     "popup-info-modal-confirm_delete_title": "Chắc chắn xóa dữ liệu",
     "popup-info-modal-confirm_delete_subtitle": "Dữ liệu bị xóa sẽ không thể phục hồi lại được.",
@@ -693,6 +696,8 @@
     "popup-editor-coordinates_lon": "Kinh độ",
     "popup-editor-coordinates_lat": "Vĩ độ",
     "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",
+    "popup-editor-sync_enterprise_DPI": "Đồng bộ dữ liệu DN từ Sở KHĐT",
+    "popup-editor-sync_enterprise_DPI_not_found": "Chưa có thông tin Doanh nghiệp/Cơ sở từ Sở KHĐT",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
     "layer-list-zoning_layer": "Lớp dữ liệu Quy hoạch",
@@ -1916,6 +1921,9 @@
     "zoning-management-lpg-detail-pipeline": "Thông tin chi tiết phân bố quy hoạch trạm cấp bằng đường ống mới",
     "zoning-management-lpg-detail-car-station": "Thông tin chi tiết phân bố quy hoạch trạm nạp vào ô tô mới",
     "zoning-management-lpg-detail-gas-station": "Thông tin chi tiết phân bố quy hoạch cửa hàng bán lẻ mới",
+    "zoning-management-lpg-det-confirmdelete_title": "Chắc chắn xóa thông tin phân bố kinh doanh khí?",
+    "zoning-management-lpg-det-confirmdelete_subtitle": "Sau khi xóa thành công, thông tin phân bố kinh doanh khí sẽ xóa vĩnh viễn và không thể khôi phục.",
+    "zoning-management-lpg-det-delete-success": "Xóa thông tin phân bố kinh doanh khí thành công",
 
     "zoning-management-petrol": "Quy hoạch Xăng dầu",
     "zoning-management-petrol-code": "Mã dự án quy hoạch",
@@ -1937,6 +1945,12 @@
     "zoning-management-petrol-created-at": "Thời điểm tạo",
     "zoning-management-petrol-updated-at": "Thời điểm cập nhật",
     "zoning-management-petrol-distance-invalid": "Khoảng cách không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-petrol-point-of-view-obstructed-distance-invalid": "Khoảng cách có tầm nhìn cản trở không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-petrol-out-of-range-protection-distance-invalid": "Khoảng cách ngoài phạm vi bảo vệ không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-petrol-roof-height-invalid": "Độ cao mái che không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-petrol-crowded-place-distance-invalid": "Khoảng cách nơi đông người không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-petrol-famous-place-distance-invalid": "Khoảng cách danh lam thắng cảnh không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-petrol-distance-between-two-store-invalid": "Khoảng cách giữa các cửa hàng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-petrol-num-new-store-invalid": "Số lượng cửa hàng mới không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
     "zoning-management-petrol-num-new-storage-invalid": "Số lượng kho mới không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
     "zoning-management-petrol-capital-invalid": "Tổng dung tích không hợp lệ (Gợi ý: Định dạng số nguyên không âm)",
@@ -2253,6 +2267,7 @@
 	"zoning-management-chemistry-explosives-det-delete-success": "Xóa phân bố quy hoạch hóa chất, vật liệu nổ công nghiệp thành công",
 	"zoning-management-chemistry-explosives-det": "Thông tin chi tiết phân bố điện và năng lượng",
 	"zoning-management-criteria-list": "Danh sách tiêu chí của quy hoạch",
-    "zoning-management-chose-location": "Chọn địa điểm"
+    "zoning-management-chose-location": "Chọn địa điểm",
+    "zoning-management-code-length-invalid": "Mã dự án quy hoạch phải có độ dài từ 1 đến 50! "
 
 }

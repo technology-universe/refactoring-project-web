@@ -257,6 +257,9 @@ export class SidebarComponent implements OnInit {
         child: [{
           name: "Quản lý quy trình",
           routerLink: "/major-handling/process-management",
+        },{
+          name: "Quản lý hồ sơ",
+          routerLink: "/major-handling/document-management",
         }]
       }, {
         name: "Quản lý dữ liệu",

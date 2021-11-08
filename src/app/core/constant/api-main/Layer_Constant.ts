@@ -10,6 +10,8 @@ export const LayerConstant = {
     LAYER_EXPORT_DATA: '{layer_code}/{layer_subCode}/exportExcel?searchKey={searchKey}',
 
     LINK_TABLE_GET_LIST_BY_CODE: '{table_code}/byCode/{code}',
+    ENTERPRISE_DPI_GET_DETAIL_BY_CODE: 'EnterprisesDPI/byCode/{code}',
+    ENTERPRISE_DPI_GET_DETAIL_BY_ID: 'EnterprisesDPI/{id}',
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 

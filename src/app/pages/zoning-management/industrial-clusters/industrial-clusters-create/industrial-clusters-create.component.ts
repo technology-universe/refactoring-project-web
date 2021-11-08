@@ -220,7 +220,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
             numOfNewIndClt: new FormControl('0', [Validator.IntegerValidator]),
@@ -243,7 +243,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -297,7 +297,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -314,11 +314,11 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.service.indCltId = this.indCltId
-        this.selectedCareer = []
+        this.selectedCareer = [];
         this.isHidden = false;
         this.initFormGroup();
         // ngành nghề
-        this.getCareers()
+        this.getCareers();
         // this.loadNodes();
         this.getStage()
         if (this.indCltId !== "") {
@@ -336,8 +336,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.indClusterDetail = null
-        this.liststageCodes = []
+        this.indClusterDetail = null;
+        this.liststageCodes = [];
         this.isDisabledButton = false;
         //
         this.onClose.emit();

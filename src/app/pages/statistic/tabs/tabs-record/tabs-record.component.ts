@@ -42,12 +42,12 @@ export class TabsRecordComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  newData=[];
+  newData = [];
 
   layerFields: LayerFieldsModel[];
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  searchKey:string;
+  searchKey: string;
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService,
@@ -66,7 +66,7 @@ export class TabsRecordComponent implements OnInit {
         this.dataTableFilter = [];
         this.filterData = [];
         this.objectData = [];
-        this.newData=[];
+        this.newData = [];
         this.show = false;
       }
     })
@@ -181,9 +181,9 @@ export class TabsRecordComponent implements OnInit {
       }
       for (let i = 0; i < this.allDataTable.length; i++) {
         // let _data=[];
-        let _dataDetail ={}
+        let _dataDetail = {}
         for (let key of this.objectData) {
-          let b = this.layerFields.filter(item => item.code.toLowerCase()==key.toLowerCase());
+          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
           // key= b[0].name;
           let a = dateFormat.filter(item => item == key)
@@ -198,8 +198,14 @@ export class TabsRecordComponent implements OnInit {
           //   field: b[0].name,
           //   value: this.allDataTable[i][key]
           // }
-          
-          _dataDetail[b[0].name]=this.allDataTable[i][key]
+          if (b.length == 0) {
+            _dataDetail[key] = this.allDataTable[i][key];
+
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this.allDataTable[i][key];
+
+          }
         }
         this.newData.push(_dataDetail);
       }

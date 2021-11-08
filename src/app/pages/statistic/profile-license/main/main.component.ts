@@ -268,15 +268,20 @@ export class MainComponent implements OnInit {
       this.statistictService.createStatisticPB(data).subscribe(async rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.data = result.data;
+          // this.data = result.data;
           this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-          this.data.cri = result.data.structure.criteria.values;
-          this.data.static = data;
-          this.data.type = "GP";
+          // this.data.cri = result.data.structure.criteria.values;
+          // this.data.static = data;
+          // this.data.type = "GP";
           let a = await this.generateTitle();
-          this.data.title = this.title
-          // let url = this.statistictService.checkDataCallApiRecordPBCert(data, result.data.structure.criteria.values);
-
+          this.data = {
+            title: this.title,
+            cri: result.data.structure.criteria.values,
+            static : data,
+            type: "GP",
+            data:result.data
+          }
+          // this.data.title = this.title
           
           this.toast.success(result.message);
 
@@ -363,13 +368,20 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
 
-          this.data = result.data;
-          this.data.type = "HS";
+          // this.data = result.data;
+          // this.data.type = "HS";
           this.title = 'Thống kê số lượng ' + result.data.structure.criteria.name.toLowerCase();
-          this.data.cri = result.data.structure.criteria.values;
-          this.data.static = data;
+          // this.data.cri = result.data.structure.criteria.values;
+          // this.data.static = data;
           let a = await this.generateTitle();
-          this.data.title = this.title
+          this.data = {
+            title: this.title,
+            cri: result.data.structure.criteria.values,
+            static : data,
+            type: "HS",
+            data:result.data
+          }
+          // this.data.title = this.title
           // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
 
           // console.log(result)
