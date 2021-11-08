@@ -10,7 +10,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class AttachedFileTypeService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -18,7 +18,7 @@ export class AttachedFileTypeService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.ATTACHED_FILE_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.mainApiUrl.concat(Constant.ATTACHED_FILE_GET_LIST).replace("{searchKey}", searchKey)
                                                                 .replace("{sortBy}", sortBy)
                                                                 .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
@@ -30,7 +30,7 @@ export class AttachedFileTypeService {
     }
 
     getById(id: string){
-        const url = this.apiUrl.concat(Constant.ATTACHED_FILE_GET_BY_ID).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.ATTACHED_FILE_GET_BY_ID).replace('{id}', id)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -46,7 +46,7 @@ export class AttachedFileTypeService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.ATTACHED_FILE_LIST_PAGING)
+        const url = this.mainApiUrl.concat(Constant.ATTACHED_FILE_LIST_PAGING)
                                     .replace("{page}", "" + page)
                                     .replace("{sort}", sort)
                                     .replace("{sortBy}", sortBy)
