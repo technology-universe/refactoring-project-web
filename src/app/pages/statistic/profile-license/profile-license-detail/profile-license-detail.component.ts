@@ -21,8 +21,8 @@ export class ProfileLicenseDetailComponent implements OnInit {
   dataTableGenerate = [];
   dataCount: any;
   dataChart: any;
+  title:string;
   dataRecord: any;
-  title: string;
   type:string;
   @Input()
   get data(): dataPBDoc { return this._data; }
@@ -32,8 +32,8 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.time = data.structure.times;
       this.statistic = data.statistic;
       this.department = data.structure.departments;
-      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase();
       this.type=data.type;
+      this.title=data.title;
       this.loadAll(data);
       this.dataRecord={
         cri: data.cri,
@@ -65,7 +65,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
   }
   async loadAll(data){
     this.objectDataCovert();
-    let a = await this.generateTitle();
+    
     let b = await this.generate(data);
     this.dataCount = {
       table: this.dataTableGenerateAll,
@@ -151,47 +151,47 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.dataTableGenerate = [];
     }
   }
-  generateTitle() {
+  // generateTitle() {
 
-    if(this.type == 'HS'){
-      this.title= this.title+ ' của hồ sơ';
-    }
-    if(this.type == 'GP'){
-      this.title= this.title+ ' của giấy phép';
-    }
-    if (this.department != null) {
-      this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
-      this.checkTitleTime();
-    }
-    else { this.checkTitleTime(); }
-  }
-  checkTitleTime() {
+  //   if(this.type == 'HS'){
+  //     this.title= this.title+ ' của hồ sơ';
+  //   }
+  //   if(this.type == 'GP'){
+  //     this.title= this.title+ ' của giấy phép';
+  //   }
+  //   if (this.department != null) {
+  //     this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
+  //     this.checkTitleTime();
+  //   }
+  //   else { this.checkTitleTime(); }
+  // }
+  // checkTitleTime() {
 
-    if (this.time != null) {
-      let time = this.time[0].name;
-      if (this.time.length == 1) {
-        this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+  //   if (this.time != null) {
+  //     let time = this.time[0].name;
+  //     if (this.time.length == 1) {
+  //       this.title = this.title + ' ' + this.time[0].name.toLowerCase();
 
-      }
-      else {
-        if (time != null && time.includes('Năm')) {
-          this.title = this.title + ' tất cả các năm.';
-        }
-        if (time != null && time.includes('Tháng')) {
-          let index = time.indexOf("/");
-          let length = time.length;
-          let year = time.slice(index + 1, length)
-          this.title = this.title + ' tất cả các tháng năm ' + year;
-        }
-        if (time != null && time.includes('Quý')) {
-          let index = time.indexOf("/");
-          let length = time.length;
-          let year = time.slice(index + 1, length)
-          this.title = this.title + ' tất cả các quý năm ' + year;
-        }
-      }
-    }
+  //     }
+  //     else {
+  //       if (time != null && time.includes('Năm')) {
+  //         this.title = this.title + ' tất cả các năm.';
+  //       }
+  //       if (time != null && time.includes('Tháng')) {
+  //         let index = time.indexOf("/");
+  //         let length = time.length;
+  //         let year = time.slice(index + 1, length)
+  //         this.title = this.title + ' tất cả các tháng năm ' + year;
+  //       }
+  //       if (time != null && time.includes('Quý')) {
+  //         let index = time.indexOf("/");
+  //         let length = time.length;
+  //         let year = time.slice(index + 1, length)
+  //         this.title = this.title + ' tất cả các quý năm ' + year;
+  //       }
+  //     }
+  //   }
 
-  }
+  // }
 
 }
