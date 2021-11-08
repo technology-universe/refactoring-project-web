@@ -169,6 +169,7 @@
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
+    "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
@@ -408,6 +409,8 @@
     "process-management-detail_not_found": "Chưa tồn tại các bước quy trình nghiệp vụ",
     "process-management-detail_step-title": "Thứ tự bước quy trình nghiệp vụ",
     "process-management-detail_graph-title": "Sơ đồ mô tả quy trình nghiệp vụ",
+
+    "document-management-title": "Quản lý hồ sơ",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",
