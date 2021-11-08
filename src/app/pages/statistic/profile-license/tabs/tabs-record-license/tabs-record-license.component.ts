@@ -102,7 +102,8 @@ export class TabsRecordLicenseComponent implements OnInit {
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
 
-  selectItem(item,id){
+  selectItem(item, id) {
+    debugger
     this.itemClicked =-1;
     if(this.type == 'GP'){
       this.getdataPBCert(item);
@@ -137,7 +138,8 @@ export class TabsRecordLicenseComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  async getdataPBDoc(item){
+  async getdataPBDoc(item) {
+    debugger
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static,item.code);
     try {
       this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
@@ -203,7 +205,13 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
           }
-          _dataDetail[b[0].name] = this.allDataTable[i][key]
+          if (b.length == 0) {
+            _dataDetail[key] = this.allDataTable[i][key];
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this.allDataTable[i][key];
+          }
+          // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
         this.newData.push(_dataDetail);
       }
