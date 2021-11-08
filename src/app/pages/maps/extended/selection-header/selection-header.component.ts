@@ -47,6 +47,8 @@ export class SelectionHeaderComponent implements OnInit {
 
   ngOnInit(): void {
     if(!this.isCreatePage && this.idExtendLayer){
+      this.isSelectedEnterprise = true;
+      this.isHiddenMap = false;
       this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
     } else {
       this.getListDataLayers();
@@ -98,8 +100,8 @@ export class SelectionHeaderComponent implements OnInit {
             isCreatePage:  this.isCreatePage,
             dataLayer: this.selectionDataLayer,
             extendedLayer: this.selectionExtendedLayer,
-            enterprise: this.selectionEnterprise, 
-            extendData: result.data
+            enterprise: this.enterpriseInfo, 
+            extendData: this.extendInfoData
           } as FormSubscribedModel;
           this.backToForm(data)
         } else {
@@ -167,7 +169,8 @@ export class SelectionHeaderComponent implements OnInit {
       isCreatePage:  this.isCreatePage,
       dataLayer: this.selectionDataLayer,
       extendedLayer: this.selectionExtendedLayer,
-      enterprise: this.selectionEnterprise
+      enterprise: this.selectionEnterprise,
+      extendData: null
     } as FormSubscribedModel;
     this.backToForm(data)
   }

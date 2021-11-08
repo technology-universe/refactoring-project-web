@@ -55,13 +55,9 @@ export class FormComponent implements OnInit {
     this.selectionEnterprise = data.enterprise;
     this.publishData = data;
     this._isCreateExtened = data.isCreatePage;
-    if(!this._isCreateExtened) this._data = data.extendData;
+    this._data = data.extendData;
+    console.log(this._data, "=>", this._isCreateExtened);
     this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
-    // if(!this._isCreateExtened){
-    //   // this.getDataFromExtendedByCode(this.selectionEnterprise.code, this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
-    //   this._data = data.extendData;
-    //   this.filterNotInputFields();
-    // }
   }
 
   //#region Main Func
@@ -157,7 +153,6 @@ export class FormComponent implements OnInit {
         } as PopupEditorInputModel; 
       }
     }
-    console.log(this._returnData);
   }
 
   checkType(value){
@@ -229,8 +224,6 @@ export class FormComponent implements OnInit {
         if (result.code == 0) {
           this.allFields = result.data as LayerFieldsModel[];
           this.getCodeField();
-          // this._data = null;
-          // if(this._isCreateExtened) this.filterNotInputFields();
           this.filterNotInputFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
