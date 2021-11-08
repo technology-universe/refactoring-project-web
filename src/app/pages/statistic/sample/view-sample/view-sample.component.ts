@@ -15,7 +15,7 @@ export class ViewSampleComponent implements OnInit {
 
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
-
+  
 
   @ViewChild('viewSample') modal: any;
   closeResult: string;

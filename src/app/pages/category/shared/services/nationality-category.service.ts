@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
   providedIn: 'root'
 })
 export class NationalityService {
-  systemApiUrl = environment.MAIN_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
 
   //auth
   token: string;
@@ -27,12 +27,12 @@ export class NationalityService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.systemApiUrl.concat(Constant.NATINALITY_LIST);
+    const url = this.mainApiUrl.concat(Constant.NATINALITY_LIST);
     return this.http.get(url, { headers: headers });
   }
 
   searchNationalitys(sortBy: string, sortOrder: string, searchKey: string) {
-    const url = this.systemApiUrl.concat(Constant.NATINALITY_SEARCH).replace("{sortBy}", sortBy)
+    const url = this.mainApiUrl.concat(Constant.NATINALITY_SEARCH).replace("{sortBy}", sortBy)
       .replace("{sortOrder}", sortOrder)
       .replace("{searchKey}", searchKey)
     const headers = new HttpHeaders({
@@ -49,7 +49,7 @@ export class NationalityService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    let url = this.systemApiUrl.concat(Constant.NATINALITY_CREATE);
+    let url = this.mainApiUrl.concat(Constant.NATINALITY_CREATE);
     return this.http.post(url, data, { headers: headers }).toPromise()
   }
 
@@ -59,7 +59,7 @@ export class NationalityService {
       'Authorization': 'Bearer ' + this.token
     });
 
-    let url = this.systemApiUrl.concat(Constant.NATINALITY_UPDATE).replace('{id}', id);
+    let url = this.mainApiUrl.concat(Constant.NATINALITY_UPDATE).replace('{id}', id);
     return this.http.put(url, data, { headers: headers }).toPromise()
   }
 

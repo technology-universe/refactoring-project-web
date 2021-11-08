@@ -5,7 +5,6 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { formatDate } from '@angular/common';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
 import { TreeNode } from 'primeng/api';
@@ -19,6 +18,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service'
 
 @Component({
     selector: 'industrial-park-create',
@@ -67,14 +67,9 @@ export class IndustrialParkCreateComponent implements OnInit {
     numberOfTarget: string;
     diary: string;
 
-    constructor(public service: IndustrialParkService
-        , public targetPlanningService: TargetPlanningService
-        , public diaryPlanningService: DiaryPlanningService
-
-        , public toast: ToastrService
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService
-        , private stageService: StageService) {
+    constructor(public service: IndustrialParkService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+        private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
+        private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -101,7 +96,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     }
 
     get stageCode() {
-        return this.actionFormGroup.get('stageCode')
+        return this.actionFormGroup.get('stageCode');
     }
 
     get attachedFile() {
@@ -113,55 +108,55 @@ export class IndustrialParkCreateComponent implements OnInit {
     }
 
     get accOfIndPark() {
-        return this.actionFormGroup.get('accOfIndPark')
+        return this.actionFormGroup.get('accOfIndPark');
     }
 
     get accOfIndParkLandArea() {
-        return this.actionFormGroup.get('accOfIndParkLandArea')
+        return this.actionFormGroup.get('accOfIndParkLandArea');
     }
 
     get fillRate() {
-        return this.actionFormGroup.get('fillRate')
+        return this.actionFormGroup.get('fillRate');
     }
 
     get economicSectors() {
-        return this.actionFormGroup.get('economicSectors')
+        return this.actionFormGroup.get('economicSectors');
     }
 
     get maxArea() {
-        return this.actionFormGroup.get('maxArea')
+        return this.actionFormGroup.get('maxArea');
     }
 
     get maxAreaAftExp() {
-        return this.actionFormGroup.get('maxAreaAftExp')
+        return this.actionFormGroup.get('maxAreaAftExp');
     }
 
     get numOfNewIndParkExp() {
-        return this.actionFormGroup.get('numOfNewIndParkExp')
+        return this.actionFormGroup.get('numOfNewIndParkExp');
     }
 
     get numOfUpgIndPark() {
-        return this.actionFormGroup.get('numOfUpgIndPark')
+        return this.actionFormGroup.get('numOfUpgIndPark');
     }
 
     get siteCpstCost() {
-        return this.actionFormGroup.get('siteCpstCost')
+        return this.actionFormGroup.get('siteCpstCost');
     }
 
     get infIvmCost() {
-        return this.actionFormGroup.get('infIvmCost')
+        return this.actionFormGroup.get('infIvmCost');
     }
 
     get infIvmCostOutSide() {
-        return this.actionFormGroup.get('infIvmCostOutSide')
+        return this.actionFormGroup.get('infIvmCostOutSide');
     }
 
     get upgIndParkCost() {
-        return this.actionFormGroup.get('upgIndParkCost')
+        return this.actionFormGroup.get('upgIndParkCost');
     }
 
     get isActive() {
-        return this.actionFormGroup.get('isActive')
+        return this.actionFormGroup.get('isActive');
     }
 
     get actionFormGroupControl() {
@@ -201,7 +196,7 @@ export class IndustrialParkCreateComponent implements OnInit {
                     this.loadTarget();
                     this.loadDiary();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -214,7 +209,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
             numOfNewIndPark: new FormControl('0', [Validator.IntegerValidator]),
@@ -235,7 +230,7 @@ export class IndustrialParkCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -248,17 +243,17 @@ export class IndustrialParkCreateComponent implements OnInit {
             'stageCode': data.stageCode,
             'attachedFile': data.attachedFile ? data.attachedFile : null,
             'numOfNewIndPark': data.numOfNewIndPark ? data.numOfNewIndPark : null,
-            'accOfIndPark': data.accOfIndPark ? data.accOfIndPark : null,
-            'accOfIndParkLandArea': data.accOfIndParkLandArea ? data.accOfIndParkLandArea : null,
-            'fillRate': data.fillRate ? data.fillRate : null,
+            'accOfIndPark': data.accOfIndPark ? data.accOfIndPark.toString() : null,
+            'accOfIndParkLandArea': data.accOfIndParkLandArea ? data.accOfIndParkLandArea.toString() : null,
+            'fillRate': data.fillRate ? data.fillRate.toString() : null,
             'priIndustry': data.priIndustry ? data.priIndustry : null,
-            'maxArea': data.maxArea ? data.maxArea : null,
-            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
+            'maxArea': data.maxArea ? data.maxArea.toString() : null,
+            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp.toString() : null,
             'numOfNewIndParkExp': data.numOfNewIndParkExp ? data.numOfNewIndParkExp : null,
             'numOfUpgIndPark': data.numOfUpgIndPark ? data.numOfUpgIndPark : null,
-            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
-            'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
-            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
+            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost.toString() : null,
+            'infIvmCost': data.infIvmCost ? data.infIvmCost.toString() : null,
+            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide.toString() : null,
             'upgIndParkCost': data.upgIndParkCost ? data.upgIndParkCost : null,
             "isActive": data.isActive ? "1" : "0",
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
@@ -273,7 +268,7 @@ export class IndustrialParkCreateComponent implements OnInit {
                         this.open();
                         this.toast.success(this.translate.instant("create-success"));
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -289,9 +284,9 @@ export class IndustrialParkCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -349,13 +344,13 @@ export class IndustrialParkCreateComponent implements OnInit {
     openIndustrialParkDetail(type: string) {
         if (!this.isShowIndParkDet) {
             if (type == 'KCN_MOI') {
-                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndPark.value
+                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndPark.value;
             }
             else if (type == 'KCN_CHINHTRANG') {
-                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfUpgIndPark.value
+                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfUpgIndPark.value;
             }
             else if (type == 'KCN_MORONG') {
-                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndParkExp.value
+                this._industrialParkDetailComponent.numOfIndParkDetail = this.actionFormGroup.controls.numOfNewIndParkExp.value;
             }
             else { }
             this.industrialParkCode = this.indParkDetail.code;
@@ -396,10 +391,10 @@ export class IndustrialParkCreateComponent implements OnInit {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.liststageCodes = result.data
+                    this.liststageCodes = result.data;
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -415,10 +410,10 @@ export class IndustrialParkCreateComponent implements OnInit {
             this.service.getCareers('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.careers = result.data
+                    this.careers = result.data;
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -492,7 +487,7 @@ export class IndustrialParkCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

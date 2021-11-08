@@ -66,7 +66,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -171,8 +171,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      area: data.area ? data.area : null,
-      kiot: data.kiot ? data.kiot : null,
+      area: data.area ? data.area.toString() : null,
+      kiot: data.kiot ? data.kiot.toString() : null,
       kind: data.kind ? kindValue : null,
       type: data.type ? typeValue : null,
       managementRoles: form.managementRole ? form.managementRole : null,
@@ -191,7 +191,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
-            this.close()
+            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -209,7 +209,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));
 
-            this.close()
+            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -223,7 +223,7 @@ export class LayerFormDetailCreateComponent implements OnInit {
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   //#endregion
@@ -238,59 +238,59 @@ export class LayerFormDetailCreateComponent implements OnInit {
   }
 
   get name() {
-    return this.actionFormGroup.get('name')
+    return this.actionFormGroup.get('name');
   }
 
   get districtCode() {
-    return this.actionFormGroup.get('districtCode')
+    return this.actionFormGroup.get('districtCode');
   }
 
   get wardCode() {
-    return this.actionFormGroup.get('wardCode')
+    return this.actionFormGroup.get('wardCode');
   }
 
   get address() {
-    return this.actionFormGroup.get('address')
+    return this.actionFormGroup.get('address');
   }
 
   get area() {
-    return this.actionFormGroup.get('area')
+    return this.actionFormGroup.get('area');
   }
 
   get kiot() {
-    return this.actionFormGroup.get('kiot')
+    return this.actionFormGroup.get('kiot');
   }
 
   get kind() {
-    return this.actionFormGroup.get('kind')
+    return this.actionFormGroup.get('kind');
   }
 
   get type() {
-    return this.actionFormGroup.get('type')
+    return this.actionFormGroup.get('type');
   }
 
   get managementRole() {
-    return this.actionFormGroup.get('managementRole')
+    return this.actionFormGroup.get('managementRole');
   }
 
   get investor() {
-    return this.actionFormGroup.get('investor')
+    return this.actionFormGroup.get('investor');
   }
 
   get certificate() {
-    return this.actionFormGroup.get('certificate')
+    return this.actionFormGroup.get('certificate');
   }
 
   get purpose() {
-    return this.actionFormGroup.get('purpose')
+    return this.actionFormGroup.get('purpose');
   }
 
   get createdAt() {
-    return this.actionFormGroup.get('createdAt')
+    return this.actionFormGroup.get('createdAt');
   }
 
   get updatedAt() {
-    return this.actionFormGroup.get('updatedAt')
+    return this.actionFormGroup.get('updatedAt');
   }
 
   get marketPlanningCode() {
@@ -337,7 +337,8 @@ export class LayerFormDetailCreateComponent implements OnInit {
       updatedAt: '',
       marketPlanningCode: '',
       marketDetailType: ''
-    })
+    });
+    this.marketDetailService.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;

@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 })
 export class LgspService {
 
-    systemApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     lgspApiMC_get = environment.API_DVCMC
     //auth
     token: string;
@@ -27,7 +27,7 @@ export class LgspService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.systemApiUrl.concat(Constant.CONNECT_LGSP_DVCQG).replace('{service}', service)
+        const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_DVCQG).replace('{service}', service)
         return this.http.get(url, { headers: headers });
     }
 
@@ -37,7 +37,7 @@ export class LgspService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.systemApiUrl.concat(Constant.CONNECT_LGSP_DVCMC)
+        const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_DVCMC)
         return this.http.get(url, { headers: headers });
     }
 

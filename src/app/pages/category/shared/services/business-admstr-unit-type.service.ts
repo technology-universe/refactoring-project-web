@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class BusinessAdmstrUnitTypeService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
     userId: string
 
@@ -25,7 +25,7 @@ export class BusinessAdmstrUnitTypeService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_LIST).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_LIST).replace("{sortBy}", sortBy)
                                                                 .replace("{sortOrder}", sortOrder)
                                                                 .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
@@ -37,7 +37,7 @@ export class BusinessAdmstrUnitTypeService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_DETAIL).replace('{id}', id);
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
@@ -47,7 +47,7 @@ export class BusinessAdmstrUnitTypeService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_CREATE);
+          const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -57,7 +57,7 @@ export class BusinessAdmstrUnitTypeService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_UPDATE).replace('{id}', data.id);
+          const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -67,7 +67,7 @@ export class BusinessAdmstrUnitTypeService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_DELETE).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -77,7 +77,7 @@ export class BusinessAdmstrUnitTypeService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_GET_HIDE).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_GET_HIDE).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
@@ -90,7 +90,7 @@ export class BusinessAdmstrUnitTypeService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.BUSINESSADMSUNITTYPE_GET_SHOW).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.BUSINESSADMSUNITTYPE_GET_SHOW).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)

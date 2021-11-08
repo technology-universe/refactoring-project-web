@@ -36,6 +36,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-trade-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -96,7 +99,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="avgGrowOfMRAT"
+                                    <input type="number" class="form-control form-control-lg" id="avgGrowOfMRAT"
                                         formControlName="avgGrowOfMRAT"
                                         placeholder="{{'zoning-management-trade-avg-grow-of-mrat' | translate}}">
                                 </div>
@@ -115,7 +118,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="revOfMRAT"
+                                    <input type="number" class="form-control form-control-lg" id="revOfMRAT"
                                         formControlName="revOfMRAT"
                                         placeholder="{{'zoning-management-trade-rev-of-mrat' | translate}}">
                                 </div>
@@ -134,7 +137,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="avgGrowOfExp"
+                                    <input type="number" class="form-control form-control-lg" id="avgGrowOfExp"
                                         formControlName="avgGrowOfExp"
                                         placeholder="{{'zoning-management-trade-avg-grow-of-exp' | translate}}">
                                 </div>
@@ -151,7 +154,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-rev-of-exp'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="revOfExp"
+                                <input type="number" class="form-control form-control-lg" id="revOfExp"
                                     formControlName="revOfExp"
                                     placeholder="{{'zoning-management-trade-rev-of-exp' | translate}}">
                                 <div *ngIf="revOfExp.value && revOfExp.invalid" class="error-status">
@@ -167,7 +170,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-trade-rev-of-imp'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="revOfImp"
+                                <input type="number" class="form-control form-control-lg" id="revOfImp"
                                     formControlName="revOfImp"
                                     placeholder="{{'zoning-management-trade-rev-of-imp' | translate}}">
                                 <div *ngIf="revOfImp.value && revOfImp.invalid" class="error-status">

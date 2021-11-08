@@ -11,6 +11,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { LpgDetailModel, LpgModel } from '@app/pages/zoning-management/shared/models/lpg.model';
 import { LpgDetailService } from '@app/pages/zoning-management/shared/services/lpg-detail.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'lpg-detail-create',
@@ -38,9 +39,9 @@ export class LpgDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: LpgDetailModel
+    listDetail: LpgDetailModel;
 
-    indCluster: string = ""
+    indCluster: string = "";
     isShowCreate: boolean = false;
 
     actionFormGroup: FormGroup;
@@ -52,13 +53,13 @@ export class LpgDetailCreateComponent implements OnInit {
     isCreatePage: boolean = true;
     constructor(public toast: ToastrService,
         public translate: TranslateService,
-        public lpgDetailService: LpgDetailService) {
+        public lpgDetailService: LpgDetailService, private authService: AuthService) {
     }
 
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
@@ -104,7 +105,7 @@ export class LpgDetailCreateComponent implements OnInit {
                         lpgType: this.listDetail.typeDetail != null ? this.listDetail.typeDetail.name : null
                     });
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -149,8 +150,8 @@ export class LpgDetailCreateComponent implements OnInit {
             district: data.districtCode ? districtValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
-            tankCapacity: data.tankCapacity ? data.tankCapacity : null,
+            area: data.area ? data.area.toString() : null,
+            tankCapacity: data.tankCapacity ? data.tankCapacity.toString() : null,
             type: data.type ? typeValue : null,
             managementRoles: data.managementRoles ? data.managementRoles : null,
             note: data.note ? data.note : null,
@@ -167,7 +168,7 @@ export class LpgDetailCreateComponent implements OnInit {
                         this.toast.success(this.translate.instant("create-success"));
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -183,9 +184,9 @@ export class LpgDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -197,7 +198,7 @@ export class LpgDetailCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     //#endregion
@@ -211,55 +212,55 @@ export class LpgDetailCreateComponent implements OnInit {
     }
 
     get name() {
-        return this.actionFormGroup.get('name')
+        return this.actionFormGroup.get('name');
     }
 
     get districtCode() {
-        return this.actionFormGroup.get('districtCode')
+        return this.actionFormGroup.get('districtCode');
     }
 
     get wardCode() {
-        return this.actionFormGroup.get('wardCode')
+        return this.actionFormGroup.get('wardCode');
     }
 
     get address() {
-        return this.actionFormGroup.get('address')
+        return this.actionFormGroup.get('address');
     }
 
     get area() {
-        return this.actionFormGroup.get('area')
+        return this.actionFormGroup.get('area');
     }
 
     get type() {
-        return this.actionFormGroup.get('type')
+        return this.actionFormGroup.get('type');
     }
 
     get capacity() {
-        return this.actionFormGroup.get('capacity')
+        return this.actionFormGroup.get('capacity');
     }
 
     get note() {
-        return this.actionFormGroup.get('note')
+        return this.actionFormGroup.get('note');
     }
 
     get managementRoles() {
-        return this.actionFormGroup.get('managementRoles')
+        return this.actionFormGroup.get('managementRoles');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
+        return this.actionFormGroup.get('updatedAt');
     }
 
     get planningCode() {
-        return this.actionFormGroup.get('planningCode')
+        return this.actionFormGroup.get('planningCode');
     }
 
     get lpgType() {
-        return this.actionFormGroup.get('lpgType')
+        return this.actionFormGroup.get('lpgType');
     }
 
     get actionFormGroupControl() {
@@ -269,20 +270,20 @@ export class LpgDetailCreateComponent implements OnInit {
 
     //#region event emitter
     open() {
-        this.lpgDetailService.detailId = this.lpgDetId
+        this.lpgDetailService.detailId = this.lpgDetId;
         this.isHidden = false;
         // Quận/huyện
         this.getDistrict()
         // Thông tin quy hoạch
         // Loại phân bổ
-        this.getLpgDetailType()
+        this.getLpgDetailType();
 
-        this.getObjTypeByObjClass("LpgTypeDetail", this.typeLpg)
+        this.getObjTypeByObjClass("LpgTypeDetail", this.typeLpg);
     }
 
     close() {
         this.isHidden = true;
-        this.actionFormGroup.reset()
+        this.actionFormGroup.reset();
         this.actionFormGroup.setValue({
             id: '',
             code: '',
@@ -299,10 +300,11 @@ export class LpgDetailCreateComponent implements OnInit {
             updatedAt: '',
             planningCode: '',
             lpgType: '',
-        })
+        });
+        this.lpgDetailService.districtWardCoord = null;
         this.listWardCodes = [];
-        this.listDistrictCodes = []
-        this.listDetail = null
+        this.listDistrictCodes = [];
+        this.listDetail = null;
         this.lpgDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
@@ -352,9 +354,9 @@ export class LpgDetailCreateComponent implements OnInit {
             await this.lpgDetailService.getDistrict().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listDistrictCodes = result.data
+                    this.listDistrictCodes = result.data;
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -373,7 +375,7 @@ export class LpgDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.listWardCodes = result.data
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -390,10 +392,10 @@ export class LpgDetailCreateComponent implements OnInit {
             await this.lpgDetailService.getLpgDetailType().toPromise().then(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.listTypes = result.data
-                    this.listTypes = this.listTypes.filter(t => t.objClass == 'LpgType')
+                    this.listTypes = result.data;
+                    this.listTypes = this.listTypes.filter(t => t.objClass == 'LpgType');
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -408,9 +410,9 @@ export class LpgDetailCreateComponent implements OnInit {
             this.lpgDetailService.getLpgDetailTypeByObjClass(type).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    let listType = result.data
-                    let type1 = listType.filter(t => t.code == typeDetail)
-                    let type2 = Object.assign({}, ...type1).name
+                    let listType = result.data;
+                    let type1 = listType.filter(t => t.code == typeDetail);
+                    let type2 = Object.assign({}, ...type1).name;
 
 
                     if (this.lpgDetId == "" || this.lpgDetId === undefined) {
@@ -418,14 +420,14 @@ export class LpgDetailCreateComponent implements OnInit {
                             planningCode: this.lpgCode,
                             lpgType: type2
                         })
-                        this.isCreatePage = true
+                        this.isCreatePage = true;
                     }
                     else {
                         this.loadData(this.lpgDetId);
-                        this.isCreatePage = false
+                        this.isCreatePage = false;
                     }
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -445,7 +447,7 @@ export class LpgDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

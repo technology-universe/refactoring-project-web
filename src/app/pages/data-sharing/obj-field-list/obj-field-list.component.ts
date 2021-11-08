@@ -9,6 +9,7 @@ import { LayerListModel, LayerFieldsModel } from '@shared/models/layerlist.model
 import { UpdateNameComponent } from '../update-name/update-name.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SearchboxComponent } from '@reused/searchbox/searchbox.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'obj-field-list',
@@ -53,6 +54,7 @@ export class ObjFieldListComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerAttributes = result.data as LayerFieldsModel[];
+          this.layerAttributes = Basic.removeObjByField(this.layerAttributes, "code", "Id");//remove Id 
           let sharingArr = [];
           this.layerAttributes.map(e => {
             if (e.allowShare == 1) sharingArr.push(e);

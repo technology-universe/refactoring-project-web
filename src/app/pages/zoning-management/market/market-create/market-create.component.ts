@@ -16,6 +16,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'market-create',
@@ -57,14 +58,9 @@ export class MarketCreateComponent implements OnInit {
     numberOfTarget: string;
     diary: string;
 
-    constructor(public service: MarketService
-        , public targetPlanningService: TargetPlanningService
-        , public diaryPlanningService: DiaryPlanningService
-
-        , public toast: ToastrService
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService
-        , private stageService: StageService) {
+    constructor(public service: MarketService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+        private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
+        private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -91,7 +87,7 @@ export class MarketCreateComponent implements OnInit {
     }
 
     get stageCode() {
-        return this.actionFormGroup.get('stageCode')
+        return this.actionFormGroup.get('stageCode');
     }
 
     get attachedFile() {
@@ -103,31 +99,31 @@ export class MarketCreateComponent implements OnInit {
     }
 
     get numOfMarkCanPln() {
-        return this.actionFormGroup.get('numOfMarkCanPln')
+        return this.actionFormGroup.get('numOfMarkCanPln');
     }
 
     get numOfUpgMark() {
-        return this.actionFormGroup.get('numOfUpgMark')
+        return this.actionFormGroup.get('numOfUpgMark');
     }
 
     get numOfDslMark() {
-        return this.actionFormGroup.get('numOfDslMark')
+        return this.actionFormGroup.get('numOfDslMark');
     }
 
     get requiredArea() {
-        return this.actionFormGroup.get('requiredArea')
+        return this.actionFormGroup.get('requiredArea');
     }
 
     get costPlanning() {
-        return this.actionFormGroup.get('costPlanning')
+        return this.actionFormGroup.get('costPlanning');
     }
 
     get totalMarkPln() {
-        return this.actionFormGroup.get('totalMarkPln')
+        return this.actionFormGroup.get('totalMarkPln');
     }
 
     get isActive() {
-        return this.actionFormGroup.get('isActive')
+        return this.actionFormGroup.get('isActive');
     }
 
     get actionFormGroupControl() {
@@ -161,7 +157,7 @@ export class MarketCreateComponent implements OnInit {
                     this.loadTarget();
                     this.loadDiary();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -174,7 +170,7 @@ export class MarketCreateComponent implements OnInit {
     initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
             numOfEtlMark: new FormControl('0', [Validator.IntegerValidator]),
@@ -189,7 +185,7 @@ export class MarketCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -205,9 +201,9 @@ export class MarketCreateComponent implements OnInit {
             'numOfDslMark': data.numOfDslMark ? data.numOfDslMark : null,
             'numOfUpgMark': data.numOfUpgMark ? data.numOfUpgMark : null,
             'numOfMarkCanPln': data.numOfMarkCanPln ? data.numOfMarkCanPln : null,
-            'totalMarkPln': data.totalMarkPln ? data.totalMarkPln : null,
-            'requiredArea': data.requiredArea ? data.requiredArea : null,
-            'costPlanning': data.costPlanning ? data.costPlanning : null,
+            'totalMarkPln': data.totalMarkPln ? data.totalMarkPln.toString() : null,
+            'requiredArea': data.requiredArea ? data.requiredArea.toString() : null,
+            'costPlanning': data.costPlanning ? data.costPlanning.toString() : null,
             'isActive': data.isActive ? '1' : '0',
         }
         if (data.id.toString() === '') {
@@ -220,7 +216,7 @@ export class MarketCreateComponent implements OnInit {
                         this.open();
                         this.toast.success(this.translate.instant("create-success"));
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -236,9 +232,9 @@ export class MarketCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -254,7 +250,7 @@ export class MarketCreateComponent implements OnInit {
     open() {
         this.isHidden = false;
         this.initFormGroup();
-        this.getStage()
+        this.getStage();
         if (this.marketId !== "") {
             this.isCreatePage = false;
             this.loadData();
@@ -270,8 +266,8 @@ export class MarketCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.marketDetail = null
-        this.liststageCodes = []
+        this.marketDetail = null;
+        this.liststageCodes = [];
         this.isDisabledButton = false;
         //
         this.onClose.emit();
@@ -323,10 +319,10 @@ export class MarketCreateComponent implements OnInit {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.liststageCodes = result.data
+                    this.liststageCodes = result.data;
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -401,7 +397,7 @@ export class MarketCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

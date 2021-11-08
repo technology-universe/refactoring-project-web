@@ -1,3 +1,5 @@
+import { ShapeModel } from "./global.model";
+
 export class LayerListModel {
     ​​​code: string;
     createdAt: string;
@@ -11,10 +13,12 @@ export class LayerListModel {
     nameEn: string;  ​​
     shapeType: string;  ​​
     subCode: string;
+    extra: string;
 }
 
 export class LayerFieldsModel {
     allowShare: number; ​​
+    allowStatistic?: number;
     ​​​code: string;
     createdAt: string;
     dataType: string;​​
@@ -45,6 +49,7 @@ export class UpdateObjFieldModel {
     nameEn: string;
     seqNum: number;
     required: number;
+    allowStatistic: number;
 }
 
 export class PopupDataModel {
@@ -56,4 +61,61 @@ export class PopupDataModel {
 
 export class ObjClassEvent {
     objClass: LayerListModel;
+}
+
+export class EnterpriseDpiModel {
+    name: string;
+    abbrName: string;
+    code: string;
+    address: string;
+    email: string;
+    phoneNumber: string;
+    establishYear: string;
+    note: string;
+    economicSectors: EconomicSectorModel[];
+    id: string;
+    objectId: number;
+    status: string;
+    statusName: string;
+    shape: ShapeModel;
+    ward: any;
+    district: any;
+    legalRep: string;
+    charterCapital:	number;
+    mainSector: EconomicSectorModel;
+    enterpriseStatus: number;
+    registrationChange:	string;
+    numberOfLabor: number;
+    group: EconomicSectorModel;
+    type: ObjTypeModel;
+    enterpriseType:	ObjTypeModel;
+    createdAt: string;
+    updatedAt: string;
+    statusUpdAt: string;
+}
+
+export class EconomicSectorModel { 
+    id:	string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    show: string;
+    parentCode:	string;
+    parentId: string;
+    level: string;
+    lgspId:	string;
+    syncStatus:	string;
+    syncDate: string;
+    parent:	EconomicSectorModel;
+    childCount:	number;
+}
+
+export class ObjTypeModel {
+    id:	string;
+    createdAt: string;
+    updatedAt: string;
+    code: string;
+    name: string;
+    objClass: string;
 }

@@ -31,6 +31,9 @@ import * as projection from '@arcgis/core/geometry/projection';
 import { Basic } from '@app/core/lib/basic';
 import PictureMarkerSymbol  from '@arcgis/core/symbols/PictureMarkerSymbol';
 import * as watchUtils  from '@arcgis/core/core/watchUtils'
+import * as geometryEngine from "@arcgis/core/geometry/geometryEngine";
+import { MapLib } from '@app/core/lib/map';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -613,6 +616,13 @@ export class MapService {
       }.bind(this));
     }
 
+    public checkComplexPolygon(coordinatesVn2000, callback){
+      this.polygonFromVn2000ToWGS84(coordinatesVn2000, (coord) => {
+        let isComplex = MapLib.checkComplexPolygon(coord);
+        callback(isComplex);
+      })
+    }
+
     public drawRectangle(callback){
       if (!this._drawTool) {
         this._drawTool = new Draw({
@@ -942,9 +952,24 @@ export class MapService {
         spatialReference: fromProj
       });
       let polygonWgs84 = webMercatorUtils.webMercatorToGeographic(polygon) as Polygon;
+      if (toProj == SpatialReference.WGS84) callback(polygonWgs84.rings[0])
+      else {
+        projection.load().then(function() {
+          let coordinates = projection.project(polygonWgs84, toProj) as Polygon;
+          callback(coordinates.rings[0]);
+        }.bind(this))
+      }
+    }
 
+    public polygonFromVn2000ToWGS84(coord, callback){
+      let polygon = new Polygon({
+        hasZ: false,
+        hasM: false,
+        rings: coord,
+        spatialReference: this.spatialReferenceVn2000BDG()
+      });
       projection.load().then(function() {
-        let coordinates = projection.project(polygonWgs84, toProj) as Polygon;
+        let coordinates = projection.project(polygon, SpatialReference.WGS84) as Polygon;
         callback(coordinates.rings[0]);
       }.bind(this))
     }
@@ -1273,6 +1298,28 @@ export class MapService {
       const url = this.mainApiUrl.concat(LayerConstant.LINK_TABLE_GET_LIST_BY_CODE)
                                .replace("{table_code}", tableCode)
                                .replace("{code}", code);
+
+      return this.http.get(url, {headers: headers});
+    }
+
+    public getEnterpriseDpiByCode(code: string){
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_CODE)
+                               .replace("{code}", code);
+
+      return this.http.get(url, {headers: headers});
+    }
+
+    public getEnterpriseDpiById(id: string){
+      const headers = new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + this.token
+      });
+      const url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_GET_DETAIL_BY_ID)
+                               .replace("{id}", id);
 
       return this.http.get(url, {headers: headers});
     }

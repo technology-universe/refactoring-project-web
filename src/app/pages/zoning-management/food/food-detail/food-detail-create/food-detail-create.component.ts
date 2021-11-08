@@ -65,7 +65,7 @@ export class FoodDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -150,7 +150,7 @@ export class FoodDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      capacity: data.capacity ? data.capacity : null,
+      capacity: data.capacity ? data.capacity.toString() : null,
       careers: this.selectedCareer != [] ? this.selectedCareer : null,
       shape: shape,
       foodCode: data.foodCode ? data.foodCode : null,
@@ -275,9 +275,10 @@ export class FoodDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       foodCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }
@@ -394,7 +395,7 @@ export class FoodDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

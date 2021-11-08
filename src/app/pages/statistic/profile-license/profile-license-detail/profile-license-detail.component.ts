@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { generate } from 'rxjs';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ApiReturnModel } from '@app/shared/models/global.model';
+import { ToastrService } from 'ngx-toastr';
+import { ReportService } from '../../shared/services/report.service';
 import { dataPBDoc } from '../../shared/sharemodles/models';
 
 @Component({
@@ -18,47 +21,67 @@ export class ProfileLicenseDetailComponent implements OnInit {
   dataTableGenerate = [];
   dataCount: any;
   dataChart: any;
-  title: string;
+  title:string;
+  dataRecord: any;
+  type:string;
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
     if (data != null) {
-      this.criteria = data.structure.criteria.values;
-      this.time = data.structure.times;
-      this.statistic = data.statistic;
-      this.department = data.structure.departments;
-      this.title = 'Thống kê số lượng ' + data.structure.criteria.name.toLowerCase()+ ' của '+ data.type;
-      this.generate(data);
-      this.objectDataCovert();
-      this.generateTitle();
-      this.dataCount = {
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData,
-        title: this.title
+      this.criteria = data.data.structure.criteria.values;
+      this.time = data.data.structure.times;
+      this.statistic = data.data.statistic;
+      this.department = data.data.structure.departments;
+      this.type=data.type;
+      this.title=data.title;
+      this.loadAll(data);
+      this.dataRecord={
+        cri: data.cri,
+        static: data.static,
+        title:this.title,
+        type: this.type
       }
-      this.dataChart = {
-        table: this.dataTableGenerateAll,
-        objectKey: this.objectData,
-        statisticTitle: this.statisticTitle,
-        title: this.title
-
-      }
-      console.log(data)
     }
     if(data == null){
       this.dataCount=null;
       this.dataChart =null;
+      this.dataRecord =null;
+
     }
   }
   private _data: dataPBDoc = null;
 
   dataTableGenerateAll: any;
 
-  constructor() { }
+  constructor(
+    public statistictService: ReportService,
+    public toast: ToastrService,
+    private authService: AuthService,
+    // private layerListService: LayerListService
+  ) { }
 
   ngOnInit(): void {
 
   }
+  async loadAll(data){
+    this.objectDataCovert();
+    
+    let b = await this.generate(data);
+    this.dataCount = {
+      table: this.dataTableGenerateAll,
+      objectKey: this.objectData,
+      title: this.title,
+      static: data.static,
+      type: this.type
+    }
+    this.dataChart = {
+      table: this.dataTableGenerateAll,
+      objectKey: this.objectData,
+      statisticTitle: this.statisticTitle,
+      title: this.title
+    }
+  }
+
   objectDataCovert() {
     this.objectData = [];
     if (this.time != null) {
@@ -128,39 +151,47 @@ export class ProfileLicenseDetailComponent implements OnInit {
       this.dataTableGenerate = [];
     }
   }
-  generateTitle() {
-    if (this.department != null) {
-      this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
-      this.checkTitleTime();
-    }
-    else { this.checkTitleTime(); }
-  }
-  checkTitleTime() {
-    if (this.time != null) {
-      let time = this.time[0].name;
-      if (this.time.length == 1) {
-        this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+  // generateTitle() {
 
-      }
-      else {
-        if (time != null && time.includes('Năm')) {
-          this.title = this.title + ' tất cả các năm.';
-        }
-        if (time != null && time.includes('Tháng')) {
-          let index = time.indexOf("/");
-          let length = time.length;
-          let year = time.slice(index + 1, length)
-          this.title = this.title + ' tất cả các tháng năm ' + year;
-        }
-        if (time != null && time.includes('Quý')) {
-          let index = time.indexOf("/");
-          let length = time.length;
-          let year = time.slice(index + 1, length)
-          this.title = this.title + ' tất cả các quý năm ' + year;
-        }
-      }
-    }
+  //   if(this.type == 'HS'){
+  //     this.title= this.title+ ' của hồ sơ';
+  //   }
+  //   if(this.type == 'GP'){
+  //     this.title= this.title+ ' của giấy phép';
+  //   }
+  //   if (this.department != null) {
+  //     this.title = this.title + ' thuộc ' + this.department[0].name.toLowerCase();
+  //     this.checkTitleTime();
+  //   }
+  //   else { this.checkTitleTime(); }
+  // }
+  // checkTitleTime() {
 
-  }
+  //   if (this.time != null) {
+  //     let time = this.time[0].name;
+  //     if (this.time.length == 1) {
+  //       this.title = this.title + ' ' + this.time[0].name.toLowerCase();
+
+  //     }
+  //     else {
+  //       if (time != null && time.includes('Năm')) {
+  //         this.title = this.title + ' tất cả các năm.';
+  //       }
+  //       if (time != null && time.includes('Tháng')) {
+  //         let index = time.indexOf("/");
+  //         let length = time.length;
+  //         let year = time.slice(index + 1, length)
+  //         this.title = this.title + ' tất cả các tháng năm ' + year;
+  //       }
+  //       if (time != null && time.includes('Quý')) {
+  //         let index = time.indexOf("/");
+  //         let length = time.length;
+  //         let year = time.slice(index + 1, length)
+  //         this.title = this.title + ' tất cả các quý năm ' + year;
+  //       }
+  //     }
+  //   }
+
+  // }
 
 }

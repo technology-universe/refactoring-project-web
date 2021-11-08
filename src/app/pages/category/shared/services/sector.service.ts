@@ -10,7 +10,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class SectorService {
-    ApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -18,7 +18,7 @@ export class SectorService {
     }
 
     getSector(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.ApiUrl.concat(Constant.AS_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.mainApiUrl.concat(Constant.AS_GET_LIST).replace("{searchKey}", searchKey)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
@@ -29,7 +29,7 @@ export class SectorService {
     }
 
     getById(id: string){
-        const url = this.ApiUrl.concat(Constant.AS_GET_BY_ID).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.AS_GET_BY_ID).replace('{id}', id)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -43,7 +43,7 @@ export class SectorService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          let url = this.ApiUrl.concat(Constant.AS_CREATE);
+          let url = this.mainApiUrl.concat(Constant.AS_CREATE);
           return this.http.post(url, data, {headers: headers}).toPromise()  
     }
 
@@ -53,7 +53,7 @@ export class SectorService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          let url = this.ApiUrl.concat(Constant.AS_UPDATE).replace('{id}', id);
+          let url = this.mainApiUrl.concat(Constant.AS_UPDATE).replace('{id}', id);
           return this.http.put(url, data, {headers: headers}).toPromise()
     }
 
