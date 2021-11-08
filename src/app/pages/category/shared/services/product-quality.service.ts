@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class ProductQualityService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
     userId: string
     constructor(private http: HttpClient) {
@@ -24,7 +24,7 @@ export class ProductQualityService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_LIST)
+        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_LIST)
         return this.http.get(url, { headers: headers });
     }
 
@@ -34,12 +34,12 @@ export class ProductQualityService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_DETAIL).replace('{id}', id);
+        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_DETAIL).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -56,7 +56,7 @@ export class ProductQualityService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_CREATE);
+          const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -66,7 +66,7 @@ export class ProductQualityService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_UPDATE).replace('{id}', data.id);
+          const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -76,7 +76,7 @@ export class ProductQualityService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_DELETE).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -86,7 +86,7 @@ export class ProductQualityService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_GET_HIDE).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_GET_HIDE).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
@@ -99,7 +99,7 @@ export class ProductQualityService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRODUCT_QUALITY_GET_SHOW).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.PRODUCT_QUALITY_GET_SHOW).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)

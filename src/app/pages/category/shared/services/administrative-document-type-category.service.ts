@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
   providedIn: 'root'
 })
 export class AdministrativeDocumentTypeService {
-  systemApiUrl = environment.MAIN_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
   //auth
   token: string;
   userId: string;
@@ -26,12 +26,12 @@ export class AdministrativeDocumentTypeService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.systemApiUrl.concat(Constant.ADMSTRDOCTYPE_LIST);
+    const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_LIST);
     return this.http.get(url, {headers: headers});
   }
 
   searchAdministrativeDocumentTypes(sortBy: string, sortOrder: string, searchKey: string) {
-    const url = this.systemApiUrl.concat(Constant.ADMSTRDOCTYPE_SEARCH).replace("{sortBy}", sortBy)
+    const url = this.mainApiUrl.concat(Constant.ADMSTRDOCTYPE_SEARCH).replace("{sortBy}", sortBy)
                                                     .replace("{sortOrder}", sortOrder)
                                                     .replace("{searchKey}", searchKey)
     const headers = new HttpHeaders({

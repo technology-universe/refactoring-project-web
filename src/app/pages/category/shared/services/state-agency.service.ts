@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
   providedIn: 'root'
 })
 export class StateAgencyService {
-  ApiUrl = environment.MAIN_API_URL;
+  mainApiUrl = environment.MAIN_API_URL;
   //auth
   token: string;
   userId: string;
@@ -26,7 +26,7 @@ export class StateAgencyService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.ApiUrl.concat(Constant.STATEAGENCY_LIST).replace("{sortBy}", sortBy)
+    const url = this.mainApiUrl.concat(Constant.STATEAGENCY_LIST).replace("{sortBy}", sortBy)
                                                               .replace("{sortOrder}", sortOrder)
                                                               .replace("{searchKey}", searchKey)
     return this.http.get(url, {headers: headers});
@@ -38,7 +38,7 @@ export class StateAgencyService {
       'Authorization': 'Bearer ' + this.token
     });
     
-    const url = this.ApiUrl.concat(Constant.STATEAGENCY_GET_BY_PARENTCODE).replace('{id}', parentCode);
+    const url = this.mainApiUrl.concat(Constant.STATEAGENCY_GET_BY_PARENTCODE).replace('{id}', parentCode);
     return this.http.get(url, {headers: headers});
   }
 
