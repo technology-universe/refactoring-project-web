@@ -54,7 +54,7 @@ export class ChangeTypeComponent implements OnInit {
     this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       stage: new FormControl('', [Validators.required]),
       fromDate: new FormControl(''),
       toDate: new FormControl('')

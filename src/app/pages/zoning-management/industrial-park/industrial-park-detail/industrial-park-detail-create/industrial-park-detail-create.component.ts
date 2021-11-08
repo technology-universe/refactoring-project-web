@@ -75,7 +75,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
@@ -173,10 +173,10 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             district: data.districtCode ? districValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
-            totalInvestment: data.totalInvestment ? data.totalInvestment : null,
-            siteCpstCost: data.siteCpstCost ? data.siteCpstCost : null,
-            infIvmCost: data.infIvmCost ? data.infIvmCost : null,
+            area: data.area ? data.area.toString() : null,
+            totalInvestment: data.totalInvestment ? data.totalInvestment.toString() : null,
+            siteCpstCost: data.siteCpstCost ? data.siteCpstCost.toString() : null,
+            infIvmCost: data.infIvmCost ? data.infIvmCost.toString() : null,
             managementModel: data.managementModel ? data.managementModel : null,
             curLandUseStt: data.curLandUseStt ? data.curLandUseStt : null,
             investmentFunds: data.investmentFunds ? data.investmentFunds : null,
@@ -520,7 +520,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

@@ -36,6 +36,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-supermarket-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -197,7 +200,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-supermarket-total-planning'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="totalSupMarkPln" formControlName="totalSupMarkPln"
+                                <input type="number" class="form-control form-control-lg" id="totalSupMarkPln" formControlName="totalSupMarkPln"
                                     placeholder="{{'zoning-management-supermarket-total-planning' | translate}}">
                                 <div *ngIf="totalSupMarkPln.value && totalSupMarkPln.invalid" class="error-status">
                                     {{'zoning-management-supermarket-total-planning-invalid' |
@@ -213,7 +216,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="requiredArea" formControlName="requiredArea"
+                                    <input type="number" class="form-control form-control-lg" id="requiredArea" formControlName="requiredArea"
                                         placeholder="{{'zoning-management-supermarket-required-area' | translate}}">
                                     <div class="input-group-append align-items-center ml-1" style="color: black">
                                         <span>(ha)</span>
@@ -233,7 +236,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                        <input type="text" class="form-control form-control-lg" id="costPlanning"
+                                        <input type="number" class="form-control form-control-lg" id="costPlanning"
                                             formControlName="costPlanning"
                                             placeholder="{{'zoning-management-supermarket-cost-planning' | translate}}">
                                     <div class="input-group-append align-items-center ml-1" style="color: black">

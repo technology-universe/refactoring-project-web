@@ -41,6 +41,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-petrol-code-det-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -120,7 +123,7 @@
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="area"
+                                    <input type="number" class="form-control form-control-lg" id="area"
                                         formControlName="area"
                                         placeholder="{{'zoning-management-petrol-det-area' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">
@@ -152,7 +155,7 @@
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="storageCapacity"
+                                    <input type="number" class="form-control form-control-lg" id="storageCapacity"
                                         formControlName="storageCapacity"
                                         placeholder="{{'zoning-management-petrol-det-capacity' | translate}}">
 

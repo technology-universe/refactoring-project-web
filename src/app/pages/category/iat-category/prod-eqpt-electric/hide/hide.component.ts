@@ -26,7 +26,7 @@ export class HideComponent implements OnInit {
 
     selectedNodes: any = []
 
-    objClass: string = 'ProdEqptElectric'
+    objClass: string = 'ProductionEquipmentElectric'
     listHide = []
 
     constructor(public authService: AuthService, private router: Router, private prodEqptElectricService: ProdEqptElectricService,

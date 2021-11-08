@@ -39,9 +39,9 @@ export class MarketDetailCreateComponent implements OnInit {
     modalType: string;
 
     isHidden: boolean = true;
-    listDetail: MarketDetailModel
+    listDetail: MarketDetailModel;
 
-    indCluster: string = ""
+    indCluster: string = "";
     isShowCreate: boolean = false;
     isShowAllotmentDetail: boolean = false;
 
@@ -50,8 +50,8 @@ export class MarketDetailCreateComponent implements OnInit {
     listWardCodes: WardModel[] = [];
     listClusters: MarketDetailModel[] = [];
     listTypes: ObjTypeModel[] = [];
-    listMarketType: any
-    listMarketKind: any
+    listMarketType: any;
+    listMarketKind: any;
     isCreatePage: boolean = true;
     districtWardModel: any;
     // PrimeNG TreeTable trong combobox
@@ -68,7 +68,7 @@ export class MarketDetailCreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
@@ -99,7 +99,7 @@ export class MarketDetailCreateComponent implements OnInit {
                     this.listDetail = result.data;
 
                     if (this.listDetail['district'] != null) {
-                        this.getWard(this.listDetail['district']['code'])
+                        this.getWard(this.listDetail['district']['code']);
                     }
                     this.actionFormGroup.setValue({
                         id: this.listDetail.id,
@@ -179,8 +179,8 @@ export class MarketDetailCreateComponent implements OnInit {
             district: data.districtCode ? districtValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
-            kiot: data.kiot ? data.kiot : null,
+            area: data.area ? data.area.toString() : null,
+            kiot: data.kiot ? data.kiot.toString() : null,
             kind: data.kind ? kindValue : null,
             type: data.type ? typeValue : null,
             managementRoles: form.managementRole ? form.managementRole : null,
@@ -199,7 +199,7 @@ export class MarketDetailCreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -217,7 +217,7 @@ export class MarketDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -231,7 +231,7 @@ export class MarketDetailCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     //#endregion
@@ -346,8 +346,9 @@ export class MarketDetailCreateComponent implements OnInit {
             marketPlanningCode: '',
             marketDetailType: ''
         })
+        this.marketDetailService.districtWardCoord = null;
         this.listWardCodes = [];
-        this.listDistrictCodes = []
+        this.listDistrictCodes = [];
         this.listDetail = null;
         this.onClose.emit();
     }
@@ -495,7 +496,7 @@ export class MarketDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

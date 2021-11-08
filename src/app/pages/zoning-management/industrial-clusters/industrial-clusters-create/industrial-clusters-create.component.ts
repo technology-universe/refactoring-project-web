@@ -19,6 +19,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'industrial-clusters-create',
@@ -67,14 +68,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
     numberOfTarget: string;
     diary: string;
 
-    constructor(public service: IndustrialClustersService
-        , public targetPlanningService: TargetPlanningService
-        , public diaryPlanningService: DiaryPlanningService
-
-        , public toast: ToastrService
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService
-        , private stageService: StageService) {
+    constructor(public service: IndustrialClustersService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+        private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
+        private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -211,7 +207,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                     this.loadTarget();
                     this.loadDiary();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -224,7 +220,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
             numOfNewIndClt: new FormControl('0', [Validator.IntegerValidator]),
@@ -247,7 +243,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -260,17 +256,17 @@ export class IndustrialClustersCreateComponent implements OnInit {
             'stageCode': data.stageCode,
             'attachedFile': data.attachedFile ? data.attachedFile : null,
             'numOfNewIndClt': data.numOfNewIndClt ? data.numOfNewIndClt : null,
-            'accOfIndClt': data.accOfIndClt ? data.accOfIndClt : null,
-            'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea : null,
-            'fillRate': data.fillRate ? data.fillRate : null,
+            'accOfIndClt': data.accOfIndClt ? data.accOfIndClt.toString() : null,
+            'accOfIndCltLandArea': data.accOfIndCltLandArea ? data.accOfIndCltLandArea.toString() : null,
+            'fillRate': data.fillRate ? data.fillRate.toString() : null,
             'priIndustry': data.priIndustry ? data.priIndustry : null,
-            'maxArea': data.maxArea ? data.maxArea : null,
-            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp : null,
+            'maxArea': data.maxArea ? data.maxArea.toString() : null,
+            'maxAreaAftExp': data.maxAreaAftExp ? data.maxAreaAftExp.toString() : null,
             'numOfNewIndCltExp': data.numOfNewIndCltExp ? data.numOfNewIndCltExp : null,
             'numOfUpgIndClt': data.numOfUpgIndClt ? data.numOfUpgIndClt : null,
-            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost : null,
-            'infIvmCost': data.infIvmCost ? data.infIvmCost : null,
-            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide : null,
+            'siteCpstCost': data.siteCpstCost ? data.siteCpstCost.toString() : null,
+            'infIvmCost': data.infIvmCost ? data.infIvmCost.toString() : null,
+            'infIvmCostOutSide': data.infIvmCostOutSide ? data.infIvmCostOutSide.toString() : null,
             'upgIndCltCost': data.upgIndCltCost ? data.upgIndCltCost : null,
             "isActive": data.isActive ? "1" : "0",
             economicSectors: this.selectedCareer != [] ? this.selectedCareer : null,
@@ -285,7 +281,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                         this.open();
                         this.toast.success(this.translate.instant("create-success"));
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -301,9 +297,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -318,11 +314,11 @@ export class IndustrialClustersCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.service.indCltId = this.indCltId
-        this.selectedCareer = []
+        this.selectedCareer = [];
         this.isHidden = false;
         this.initFormGroup();
         // ngành nghề
-        this.getCareers()
+        this.getCareers();
         // this.loadNodes();
         this.getStage()
         if (this.indCltId !== "") {
@@ -340,8 +336,8 @@ export class IndustrialClustersCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.indClusterDetail = null
-        this.liststageCodes = []
+        this.indClusterDetail = null;
+        this.liststageCodes = [];
         this.isDisabledButton = false;
         //
         this.onClose.emit();
@@ -411,7 +407,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                     this.liststageCodes = result.data
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -430,7 +426,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
                     this.careers = result.data
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -505,7 +501,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

@@ -36,6 +36,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-ind-park-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -171,7 +174,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-ind-park-accumulation-of-industrial-park'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="accOfIndPark"
+                                <input type="number" class="form-control form-control-lg" id="accOfIndPark"
                                     formControlName="accOfIndPark"
                                     placeholder="{{'zoning-management-ind-park-accumulation-of-industrial-park' | translate}}">
                                 <div *ngIf="accOfIndPark.value && accOfIndPark.invalid" class="error-status">
@@ -202,7 +205,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="maxArea"
+                                    <input type="number" class="form-control form-control-lg" id="maxArea"
                                         formControlName="maxArea"
                                         placeholder="{{'zoning-management-ind-park-maximum-area' | translate}}">
 
@@ -227,7 +230,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="accOfIndParkLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="accOfIndParkLandArea"
                                         formControlName="accOfIndParkLandArea"
                                         placeholder="{{'zoning-management-ind-park-accumulation-of-industrial-park-land-area' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">
@@ -249,7 +252,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="maxAreaAftExp"
+                                    <input type="number" class="form-control form-control-lg" id="maxAreaAftExp"
                                         formControlName="maxAreaAftExp"
                                         placeholder="{{'zoning-management-ind-park-maximum-area-after-expansion' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">
@@ -270,7 +273,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="fillRate"
+                                    <input type="number" class="form-control form-control-lg" id="fillRate"
                                         formControlName="fillRate"
                                         placeholder="{{'zoning-management-ind-park-fill-rate' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">
@@ -291,7 +294,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="siteCpstCost"
+                                    <input type="number" class="form-control form-control-lg" id="siteCpstCost"
                                         formControlName="siteCpstCost"
                                         placeholder="{{'zoning-management-ind-park-site-compensation-cost' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">
@@ -312,7 +315,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="infIvmCost"
+                                    <input type="number" class="form-control form-control-lg" id="infIvmCost"
                                         formControlName="infIvmCost"
                                         placeholder="{{'zoning-management-ind-park-infrastructure-investment-costs' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">
@@ -333,7 +336,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="infIvmCostOutSide"
+                                    <input type="number" class="form-control form-control-lg" id="infIvmCostOutSide"
                                         formControlName="infIvmCostOutSide"
                                         placeholder="{{'zoning-management-infrastructure-investment-costs-outside-the-industrial-park' | translate}}">
                                     <div class="input-group-append align-items-center" style="color: black">

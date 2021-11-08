@@ -64,7 +64,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
@@ -160,7 +160,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
             district: data.districtCode ? districtValue : null,
             ward: data.wardCode ? wardValue : null,
             address: data.address ? data.address : null,
-            area: data.area ? data.area : null,
+            area: data.area ? data.area.toString() : null,
             kind: data.kind ? kindValue : null,
             type: data.type ? typeValue : null,
             managementRoles: form.managementRole ? form.managementRole : null,
@@ -177,7 +177,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -195,7 +195,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -224,51 +224,51 @@ export class SupermarketDetailCreateComponent implements OnInit {
     }
 
     get name() {
-        return this.actionFormGroup.get('name')
+        return this.actionFormGroup.get('name');
     }
 
     get districtCode() {
-        return this.actionFormGroup.get('districtCode')
+        return this.actionFormGroup.get('districtCode');
     }
 
     get wardCode() {
-        return this.actionFormGroup.get('wardCode')
+        return this.actionFormGroup.get('wardCode');
     }
 
     get address() {
-        return this.actionFormGroup.get('address')
+        return this.actionFormGroup.get('address');
     }
 
     get area() {
-        return this.actionFormGroup.get('area')
+        return this.actionFormGroup.get('area');
     }
 
     get kind() {
-        return this.actionFormGroup.get('kind')
+        return this.actionFormGroup.get('kind');
     }
 
     get type() {
-        return this.actionFormGroup.get('type')
+        return this.actionFormGroup.get('type');
     }
 
     get managementRole() {
-        return this.actionFormGroup.get('managementRole')
+        return this.actionFormGroup.get('managementRole');
     }
 
     get investor() {
-        return this.actionFormGroup.get('investor')
+        return this.actionFormGroup.get('investor');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
+        return this.actionFormGroup.get('updatedAt');
     }
 
     get supermarketPlanningCode() {
-        return this.actionFormGroup.get('supermarketPlanningCode')
+        return this.actionFormGroup.get('supermarketPlanningCode');
     }
 
     get actionFormGroupControl() {
@@ -308,8 +308,8 @@ export class SupermarketDetailCreateComponent implements OnInit {
             supermarketDetailType: ''
         })
         this.listWardCodes = [];
-        this.listDistrictCodes = []
-        this.listDetail = null
+        this.listDistrictCodes = [];
+        this.listDetail = null;
         this.supermarketDetailService.districtWardCoord = null;
         this.onClose.emit();
     }
@@ -453,7 +453,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

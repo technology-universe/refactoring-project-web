@@ -33,7 +33,7 @@
                         <div class="row">
                             <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-plan-name' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" formControlName="name">
+                                <input type="text" class="form-control" formControlName="name">
                                 <div *ngIf="actionFormGroupComtrol.name.invalid && (actionFormGroupComtrol.name.dirty || actionFormGroupComtrol.name.touched)" class="error-status">
                                     <div *ngIf="actionFormGroupComtrol.name.errors.required">
                                         {{'indicator-plan-name_require' | translate}}
@@ -45,11 +45,11 @@
                         <div class="row">
                             <label for="time" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'indicator-time' | translate}}</label>
                             <div class="col-lg-8 col-md-7">
-                                <select class="custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
+                                <select class="form-control custom-select" style="width: 25%;" formControlName="timeId" (change)="onTimeIdChange($event.target.value)">
                                     <option *ngFor="let time of times" [value]="time.id">{{time.name}}</option>
                                 </select>
                                 <button *ngIf="isCreateData" class="btn btn-primary p-2" (click)="createData()" style="margin-left: 8px; height: 36px"> Tạo dữ liệu 6T/năm </button>
-                                <button class="btn btn-primary p-2" (click)="createMonthData()" style="margin-left: 8px; height: 36px"> Tính toán dữ liệu tháng </button>
+                                <button class="btn btn-primary p-2" (click)="createMonthData()" style="margin-left: 8px; height: 33px"><span class="mdi mdi-calculator"></span> Tính dữ liệu tháng </button>
                             </div>
                         </div>
                     </div>

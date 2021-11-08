@@ -61,7 +61,7 @@ export class TradeSectorDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -252,9 +252,10 @@ export class TradeSectorDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       tradeSectorCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }
@@ -364,7 +365,7 @@ export class TradeSectorDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

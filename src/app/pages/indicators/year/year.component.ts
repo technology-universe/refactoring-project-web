@@ -139,6 +139,7 @@ export class YearComponent implements OnInit {
 
 	openYearModal() {
 		this.yearCreateModalComponent.isCreatePage = true;
+		this.yearCreateModalComponent.isShow = true;
 
 		this.yearCreateModalComponent.resetForm();
 		this.yearCreateModalComponent.open();
@@ -189,6 +190,7 @@ export class YearComponent implements OnInit {
 
 	openOriginModal() {
 		this.originCreateModalComponent.isCreatePage = true;
+		this.originCreateModalComponent.isShow = true;
 
 		this.originCreateModalComponent.resetForm();
 		this.originCreateModalComponent.open();

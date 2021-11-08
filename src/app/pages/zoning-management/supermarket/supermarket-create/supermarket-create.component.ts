@@ -16,6 +16,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'supermarket-create',
@@ -57,14 +58,9 @@ export class SupermarketCreateComponent implements OnInit {
     numberOfTarget: string;
     diary: string;
 
-    constructor(public service: SupermarketService
-        , public targetPlanningService: TargetPlanningService
-        , public diaryPlanningService: DiaryPlanningService
-
-        , public toast: ToastrService
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService
-        , private stageService: StageService) {
+    constructor(public service: SupermarketService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+        private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
+        private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -91,7 +87,7 @@ export class SupermarketCreateComponent implements OnInit {
     }
 
     get stageCode() {
-        return this.actionFormGroup.get('stageCode')
+        return this.actionFormGroup.get('stageCode');
     }
 
     get attachedFile() {
@@ -103,31 +99,31 @@ export class SupermarketCreateComponent implements OnInit {
     }
 
     get numOfSupMarkCanPln() {
-        return this.actionFormGroup.get('numOfSupMarkCanPln')
+        return this.actionFormGroup.get('numOfSupMarkCanPln');
     }
 
     get numOfUpgSupMark() {
-        return this.actionFormGroup.get('numOfUpgSupMark')
+        return this.actionFormGroup.get('numOfUpgSupMark');
     }
 
     get numOfDslSupMark() {
-        return this.actionFormGroup.get('numOfDslSupMark')
+        return this.actionFormGroup.get('numOfDslSupMark');
     }
 
     get requiredArea() {
-        return this.actionFormGroup.get('requiredArea')
+        return this.actionFormGroup.get('requiredArea');
     }
 
     get costPlanning() {
-        return this.actionFormGroup.get('costPlanning')
+        return this.actionFormGroup.get('costPlanning');
     }
 
     get totalSupMarkPln() {
-        return this.actionFormGroup.get('totalSupMarkPln')
+        return this.actionFormGroup.get('totalSupMarkPln');
     }
 
     get isActive() {
-        return this.actionFormGroup.get('isActive')
+        return this.actionFormGroup.get('isActive');
     }
 
     get actionFormGroupControl() {
@@ -161,7 +157,7 @@ export class SupermarketCreateComponent implements OnInit {
                     this.loadTarget();
                     this.loadDiary();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -174,7 +170,7 @@ export class SupermarketCreateComponent implements OnInit {
     initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
             numOfEtlSupMark: new FormControl('0', [Validator.IntegerValidator]),
@@ -189,7 +185,7 @@ export class SupermarketCreateComponent implements OnInit {
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -205,9 +201,9 @@ export class SupermarketCreateComponent implements OnInit {
             'numOfDslSupMark': data.numOfDslSupMark ? data.numOfDslSupMark : null,
             'numOfUpgSupMark': data.numOfUpgSupMark ? data.numOfUpgSupMark : null,
             'numOfSupMarkCanPln': data.numOfSupMarkCanPln ? data.numOfSupMarkCanPln : null,
-            'totalSupMarkPln': data.totalSupMarkPln ? data.totalSupMarkPln : null,
-            'requiredArea': data.requiredArea ? data.requiredArea : null,
-            'costPlanning': data.costPlanning ? data.costPlanning : null,
+            'totalSupMarkPln': data.totalSupMarkPln ? data.totalSupMarkPln.toString() : null,
+            'requiredArea': data.requiredArea ? data.requiredArea.toString() : null,
+            'costPlanning': data.costPlanning ? data.costPlanning.toString() : null,
             'isActive': data.isActive ? '1' : '0',
         }
         if (data.id.toString() === '') {
@@ -220,7 +216,7 @@ export class SupermarketCreateComponent implements OnInit {
                         this.open();
                         this.toast.success(this.translate.instant("create-success"));
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -236,9 +232,9 @@ export class SupermarketCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -254,7 +250,7 @@ export class SupermarketCreateComponent implements OnInit {
     open() {
         this.isHidden = false;
         this.initFormGroup();
-        this.getStage()
+        this.getStage();
         if (this.supermarketId !== "") {
             this.isCreatePage = false;
             this.loadData();
@@ -270,8 +266,8 @@ export class SupermarketCreateComponent implements OnInit {
     close() {
         this.isHidden = true;
         // reset value
-        this.supermarketDetail = null
-        this.liststageCodes = []
+        this.supermarketDetail = null;
+        this.liststageCodes = [];
         this.isDisabledButton = false;
         //
         this.onClose.emit();
@@ -323,10 +319,10 @@ export class SupermarketCreateComponent implements OnInit {
             this.stageService.getList('name', 'asc', '').subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.liststageCodes = result.data
+                    this.liststageCodes = result.data;
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -400,7 +396,7 @@ export class SupermarketCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);
