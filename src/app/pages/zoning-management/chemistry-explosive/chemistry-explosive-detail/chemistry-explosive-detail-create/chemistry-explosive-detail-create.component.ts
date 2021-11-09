@@ -156,6 +156,9 @@ export class ChemistryExplosiveDetailCreateComponent implements OnInit {
       type: data.type ? typeValue : null,
       shape: shape,
       chemistryAndExplosivesCode: data.chemistryAndExplosivesCode ? data.chemistryAndExplosivesCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+    }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới

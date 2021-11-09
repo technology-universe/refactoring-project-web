@@ -164,6 +164,9 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
       shape: shape,
       electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới

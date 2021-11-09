@@ -97,7 +97,7 @@ export class SidebarComponent implements OnInit {
       });
     });
   }
-    
+
   ngOnDestroy() {
     this.subscription.unsubscribe();
     this.subsFromConnectionSuccess.unsubscribe();
@@ -105,7 +105,7 @@ export class SidebarComponent implements OnInit {
     this.subsFromCollapseMenu.unsubscribe();
   }
 
-  checkAdmin(user: UserDataModel) :boolean{
+  checkAdmin(user: UserDataModel): boolean {
     if (user.role) {
       if (user.role.code === "ADMIN") return true
       else return false
@@ -113,7 +113,7 @@ export class SidebarComponent implements OnInit {
     else return false;
   }
 
-  checkToken(){
+  checkToken() {
     try {
       this.authService.checkToken().subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -138,7 +138,7 @@ export class SidebarComponent implements OnInit {
   checkImg() {
     let imgUrl = CacheAll.getCookie(CacheConst.USER_IMAGE);
     this.avatarUrl = imgUrl;
-    return(this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
+    return (this.avatarUrl.match(/\.(jpeg|jpg|gif|png)$/) != null);
   }
 
   getUsername() {
@@ -212,7 +212,7 @@ export class SidebarComponent implements OnInit {
             routerLink: "/system-management/mail"
           },
           {
-            name: "Cấu hình đồng bộ", 
+            name: "Cấu hình đồng bộ",
             routerLink: "/system-management/sync-config"
           },
           {
@@ -244,7 +244,7 @@ export class SidebarComponent implements OnInit {
             routerLink: "/category/shared/1",
           },
           {
-            name: "Danh mục ngành công thương", 
+            name: "Danh mục ngành công thương",
             routerLink: "/category/industry-and-trade/1",
           }
         ]
@@ -257,7 +257,7 @@ export class SidebarComponent implements OnInit {
         child: [{
           name: "Quản lý quy trình",
           routerLink: "/major-handling/process-management",
-        },{
+        }, {
           name: "Quản lý hồ sơ",
           routerLink: "/major-handling/document-management",
         }]
@@ -273,7 +273,7 @@ export class SidebarComponent implements OnInit {
             routerLink: "/data-management/maps",
           },
           {
-            name: "Quản lý dữ liệu mở rộng", 
+            name: "Quản lý dữ liệu mở rộng",
             routerLink: "/data-management/extended",
           }
         ]
@@ -290,6 +290,10 @@ export class SidebarComponent implements OnInit {
         {
           name: "Danh mục giai đoạn",
           routerLink: "/zoning-management/stage",
+        },
+        {
+          name: "Kết quả thực hiện quy hoạch",
+          routerLink: "/zoning-management/planning-results",
         }]
       }, {
         name: this.translate.instant("sidebar-menu-indicators"),
@@ -333,26 +337,26 @@ export class SidebarComponent implements OnInit {
           name: "Mẫu báo cáo",
           routerLink: "/statistic/sample",
         }]
-      // }, {
-      //   name: "Báo cáo doanh nghiệp",
-      //   routerLink: "/business-report",
-      //   icon: "mdi-office-building",
-      //   isExpand: false,
-      //   isAdmin: false,
-      //   child: [
-      //     {
-      //       name: "Mẫu báo cáo",
-      //       routerLink: "/business-report/sample",
-      //     },
-      //     {
-      //       name: "Cung cấp thông tin",
-      //       routerLink: "/business-report/provide-infor",
-      //     },
-      //     {
-      //       name: "Tổng hợp số liệu",
-      //       routerLink: "/business-report/data-synthesis",
-      //     }
-      //   ]
+        // }, {
+        //   name: "Báo cáo doanh nghiệp",
+        //   routerLink: "/business-report",
+        //   icon: "mdi-office-building",
+        //   isExpand: false,
+        //   isAdmin: false,
+        //   child: [
+        //     {
+        //       name: "Mẫu báo cáo",
+        //       routerLink: "/business-report/sample",
+        //     },
+        //     {
+        //       name: "Cung cấp thông tin",
+        //       routerLink: "/business-report/provide-infor",
+        //     },
+        //     {
+        //       name: "Tổng hợp số liệu",
+        //       routerLink: "/business-report/data-synthesis",
+        //     }
+        //   ]
       }, {
         name: "Chia sẻ dữ liệu",
         routerLink: "/data-sharing",
@@ -411,7 +415,7 @@ export class SidebarComponent implements OnInit {
     this.subsFromConnectionSuccess = this.notificationService.onConnectSuccessfullEvent.subscribe(() => {
       this.subscription = this.notificationService.addTopic().subscribe((data: IMqttMessage) => {
         let item;
-        if (Basic.checkValidJSONString(data.payload.toString()))  {
+        if (Basic.checkValidJSONString(data.payload.toString())) {
           item = JSON.parse(data.payload.toString()) as NotificationMessageModel;
           //show notification
           this.title = item.Title;

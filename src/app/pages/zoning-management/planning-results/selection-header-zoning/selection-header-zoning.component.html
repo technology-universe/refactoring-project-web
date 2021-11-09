@@ -1,0 +1,29 @@
+<div [hidden]="!selectionExtendedLayer.id">
+    <div class="header-selection">
+        <div class="row">
+            <p *ngIf="!selectionDataLayer.id && !selectionEnterprise.id"
+                class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
+                {{'zoning-management-selection_recommend' | translate}}
+                {{selectionExtendedLayer.name}}
+            </p>
+            <div class="col-md-6 col-12 pl-3 pr-3">
+                <div class="title">
+                    <span>{{'zoning-management-stage-stage' | translate}}</span>
+                </div>
+                <div>
+                    <selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'" [data]="listDataLayers" [title]="'extended-management-data_layer-placeholder'" (onSelect)="onSelectDataLayer($event)"></selectbox-w-search>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 pl-3 pr-3">
+                <div class="title">
+                    <span>{{'zoning-management-code' | translate}}</span>
+                </div>
+                <div>
+                    <!-- <selectbox-w-search #selectboxEnterpriseId [disabled]="!selectionDataLayer.id" [searchId]="'searchSelectboxEnterpriseId'" [data]="listEnterprises" [title]="'extended-management-enterprise-placeholder'" (onSelect)="onSelectEnterprise($event)"></selectbox-w-search> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <extended-zoning-form [hidden]="!isHiddenMap || !isSelectedEnterprise" (onMapView)="showMap($event)" class="w-100"></extended-zoning-form> -->
+    <!-- <planning-results-map [hidden]="isHiddenMap || !isSelectedEnterprise" (onBackToForm)="backToForm($event)" class="w-100"></planning-results-map> -->
+</div>

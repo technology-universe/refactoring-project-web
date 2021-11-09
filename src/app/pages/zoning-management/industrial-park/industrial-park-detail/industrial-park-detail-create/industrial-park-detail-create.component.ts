@@ -184,7 +184,10 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             note: data.note ? data.note : null,
             industrialParksCode: data.industrialParksCode ? data.industrialParksCode : null,
             type: data.industrialParksDetailType ? typeValue : null,
-            shape: shape
+            shape: shape,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới

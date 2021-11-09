@@ -169,6 +169,9 @@ export class SupermarketDetailCreateComponent implements OnInit {
             typeDetail: form.supermarketDetailType ? typeDetailValue : null,
             shape: shape,
             superMarketCode: form.supermarketPlanningCode ? form.supermarketPlanningCode : null,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
