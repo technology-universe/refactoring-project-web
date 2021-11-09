@@ -31,8 +31,12 @@ export class SelectionExtendedComponent implements OnInit {
 
   constructor(private authService: AuthService, public activatedRoute: ActivatedRoute, public toast: ToastrService, private basicService: BasicService, public layerListService:LayerListService) { 
       this.activatedRoute.queryParams.subscribe(data => {
-        this.searchKey = data.searchKey ? data.searchKey : "";
-        this.page = data.page ? data.page : 1;
+        this.searchKey = data.searchKeyIndex ? data.searchKey : "";
+        this.page = data.pageIndex ? data.pageIndex : 1;
+        this.selectedLayer = {
+          code: data.code ? data.code : "",
+          subCode: data.subCode ? data.subCode : ""
+        } as LayerListModel;
       })
     }
 
@@ -43,11 +47,17 @@ export class SelectionExtendedComponent implements OnInit {
   changeUrl(){
     let currentUrl = window.location.pathname;
     let data = [{
-      key: "searchKey",
+      key: "searchKeyIndex",
       value: this.searchKey
     },{
-      key: "page",
+      key: "pageIndex",
       value: this.page
+    },{
+      key: "code",
+      value: this.selectedLayer ? this.selectedLayer.code : ""
+    },{
+      key: "subCode",
+      value: this.selectedLayer ? this.selectedLayer.subCode : ""
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
@@ -94,6 +104,7 @@ export class SelectionExtendedComponent implements OnInit {
     let data = {
       objClass: this.selectedLayer
     } as ObjClassEvent;
+    this.changeUrl();
     this.onSelectedExtendedClass.emit(data);
   }
 

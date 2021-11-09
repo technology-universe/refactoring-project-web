@@ -22,41 +22,27 @@ export class ExtendedComponent implements OnInit {
   listLayers: LayerListModel[] = [];
   constructor(private authService: AuthService, private router: Router, private activatedRoute: ActivatedRoute, 
     private layerListService:LayerListService, public toast: ToastrService,) {
-    this.activatedRoute.paramMap.subscribe(data => {
-      // this.selectionExtendedLayer.code = data.get("layerCode");
-      // this.selectionExtendedLayer = data.objClass;
-      // this.isShowDataList = true;
-      // this.publishSelectionExtendedObjClass(data);
-    })
    }
 
   ngOnInit(): void {
-  }
 
-  loadData(searchKey){
-    try {
-      this.layerListService.getListByFuncCode("FMITDE", "asc", "name", searchKey).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.listLayers = result.data as LayerListModel[];
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-    // this.changeUrl();
+  }
+  ngAfterViewInit(): void {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.selectionExtendedLayer.code = data.code ? data.code : "";
+      this.selectionExtendedLayer.subCode = data.subCode ? data.subCode : "";
+      if(this.selectionExtendedLayer.code) {
+        this.publishSelectionExtendedObjClass({ objClass: this.selectionExtendedLayer } as ObjClassEvent);
+      }
+    })
   }
   onSelectedExtendedObjClass(data: ObjClassEvent){
     this.selectionExtendedLayer = data.objClass;
-    // console.log(this.selectionExtendedLayer);
-    this.isShowDataList = true;
+    console.log(this.selectionExtendedLayer);
     this.publishSelectionExtendedObjClass(data);
   }
   publishSelectionExtendedObjClass(data: ObjClassEvent) {
+    this.isShowDataList = true;
     switch(data.objClass.code){
       case "Inspection":
         this._datalistExtendedComponent.subscribeFromSelectionExtended(data);
