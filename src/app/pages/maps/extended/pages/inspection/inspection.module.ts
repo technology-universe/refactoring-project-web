@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SharedModule } from '@shared/shared.module';
+import { ReusedModule } from '@reused/reused.module';
 
 import { InspectionRoutingModule } from './inspection-routing.module';
 import { InspectionComponent } from './inspection.component';
@@ -10,7 +12,9 @@ import { CreateComponent } from './create/create.component';
   declarations: [InspectionComponent, DetailComponent, CreateComponent],
   imports: [
     CommonModule,
-    InspectionRoutingModule
+    InspectionRoutingModule,
+    SharedModule,
+    ReusedModule
   ]
 })
 export class InspectionModule { }

@@ -167,6 +167,7 @@
     "sidebar-menu-data_management": "Quản lý dữ liệu",
     "sidebar-menu-data_management_maps": "Khai thác dữ liệu",
     "sidebar-menu-data_management_extended": "Quản lý dữ liệu mở rộng",
+    "sidebar-menu-data_management_extended-inspection": "Thanh tra - kiểm tra",
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
     "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
@@ -443,7 +444,7 @@
 
     "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
-    "extended-management-extended_layer-title-inspection": "Danh sách quản lý mở rộng: Thanh tra - Kiểm tra",
+    "extended-management-extended_layer-title-inspection": "Danh sách: Thanh tra - Kiểm tra",
     "extended-management-data_layer-title": "Loại Doanh nghiệp/Cơ sở",
     "extended-management-data_layer-placeholder": "--- Loại Doanh nghiệp/Cơ sở ---",
     "extended-management-enterprise-title": "Doanh nghiệp/Cơ sở",
