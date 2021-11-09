@@ -700,6 +700,9 @@
     "popup-editor-coordinates_lat": "Vĩ độ",
     "popup-editor-coordinates_recommend": "(Có thể kéo/thả điểm trên bản đồ đến vị trí mong muốn)",
     "popup-editor-sync_enterprise_DPI": "Đồng bộ dữ liệu DN từ Sở KHĐT",
+    "popup-editor-sync_enterprise_DPI_success": "Đồng bộ dữ liệu thành công",
+    "popup-editor-sync_enterprise_DPI_confirm": "Chắc chắn đồng bộ dữ liệu từ Sở KHĐT có Mã doanh nghiệp/cơ sở {code}?",
+    "popup-editor-sync_enterprise_DPI_confirm_input": "Vui lòng nhập Mã doanh nghiệp/cơ sở để đồng bộ thông tin DN từ Sở KHĐT",
     "popup-editor-sync_enterprise_DPI_not_found": "Chưa có thông tin Doanh nghiệp/Cơ sở từ Sở KHĐT",
 
     "layer-list-data_layer": "Lớp dữ liệu Công thương",
