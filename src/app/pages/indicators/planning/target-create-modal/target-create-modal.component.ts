@@ -280,6 +280,9 @@ export class TargetCreateModalComponent implements OnInit {
 		} else {
 			// Cập nhật
 			try {
+				data.parentId = null;
+				data.planTargetId = null;
+
 				this.service.update(data).subscribe(rs => {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
