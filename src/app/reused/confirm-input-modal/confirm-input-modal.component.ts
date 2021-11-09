@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Basic } from '@app/core/lib/basic';
 import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -15,6 +16,7 @@ export class ConfirmInputModalComponent implements OnInit {
   @Input() centerPage:boolean;
   @Input() size: string;
   @Input() inputValue: string;
+  firstInput: string = "";
 
   @ViewChild('confirmModal') modal: any;
   
@@ -29,12 +31,13 @@ export class ConfirmInputModalComponent implements OnInit {
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
     if (!this.inputValue) this.inputValue = '';
+    this.firstInput = this.inputValue;
   }
 
   clickLink(){
     let returnData = {
       data: this.confirmData,
-      inputValue: this.inputValue
+      inputValue: Basic.trimAndRemoveDoubleSpace(this.inputValue)
     }
     this.onClick.emit(returnData);
   }
@@ -50,6 +53,7 @@ export class ConfirmInputModalComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+    this.inputValue = this.firstInput;
     this.confirmData = data;
   }
 
