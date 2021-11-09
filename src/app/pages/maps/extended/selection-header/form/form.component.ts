@@ -14,7 +14,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
-
+import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 @Component({
   selector: 'extended-form',
   templateUrl: './form.component.html',
@@ -43,8 +43,10 @@ export class FormComponent implements OnInit {
   allFields: LayerFieldsModel[] = [];
   codeField: LayerFieldsModel = new LayerFieldsModel;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { }
+  constructor(public translate: TranslateService, private pubSubService: PubSubService, 
+    private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
+    private mapService: MapService, private toast: ToastrService, 
+    private layerListService: LayerListService, private authService: AuthService) { }
 
   ngOnInit(): void {
   }

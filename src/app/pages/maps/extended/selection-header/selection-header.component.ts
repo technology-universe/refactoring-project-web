@@ -176,7 +176,9 @@ export class SelectionHeaderComponent implements OnInit {
   }
 
   back() {
-    this.router.navigate(['data-management/extended'], { queryParams: {} });
+    // this.router.navigate(['data-management/extended'], { queryParams: {} });
+    this.router.navigate(["data-management/extended"],
+    { queryParams: { code: this.selectionExtendedLayer.code, subCode: this.selectionExtendedLayer.subCode } });
   }
   //#endregion
 
