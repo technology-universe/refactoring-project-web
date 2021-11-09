@@ -62,6 +62,7 @@
     "global_longitude": "Kinh độ",
     "global_latitude": "Vĩ độ",
     "global_view-detail": "Xem chi tiết",
+    "global_view-detail-placeholder": "Đi đến trang",
     "global_view-list": "Xem danh sách",
     "global_func-improving": "*Tính năng đang phát triển",
     "global_selectbox-title": "--- Lựa chọn dữ liệu ---",
@@ -442,6 +443,13 @@
     "schedule-day_off_delete_success": "Xóa lịch nghỉ thành công",
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
 
+    "extended-management-menu_cleaner_prod": "Doanh nghiệp sản xuất sạch hơn",
+    "extended-management-menu_capacity_mng_foreign": "Doanh nghiệp xúc tiến thương mại nước ngoài",
+    "extended-management-menu_capacity_mng_domestic": "Doanh nghiệp xúc tiến thương mại trong nước",
+    "extended-management-menu_fairs_evt_foreign": "Hội chợ/sự kiện giao thương, xúc tiến thương mại nước ngoài",
+    "extended-management-menu_fairs_evt_domestic": "Hội chợ/sự kiện giao thương, xúc tiến thương mại trong nước",
+    "extended-management-menu_inspection": "Thanh tra - Kiểm tra",
+    
     "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
     "extended-management-extended_layer-title-inspection": "Danh sách: Thanh tra - Kiểm tra",

@@ -9,12 +9,12 @@ const routes: Routes = [
   // { path: ':layerCode', canActivate:[AuthGuard], component: ExtendedComponent },
   // { path: ':layerCode/update/:id', canActivate:[AuthGuard], component: SelectionHeaderComponent },
   // { path: ':layerCode/create', canActivate:[AuthGuard], component: SelectionHeaderComponent },
-  { path: 'capacity-mng-domestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/capacity-mng-domestic/capacity-mng-domestic.module').then(m => m.CapacityMngDomesticModule) },
-  { path: 'capacity-mng-foreign', canLoad:[AuthGuard], loadChildren: () => import('./pages/capacity-mng-foreign/capacity-mng-foreign.module').then(m => m.CapacityMngForeignModule) },
-  { path: 'cleaner-prod', canLoad:[AuthGuard], loadChildren: () => import('./pages/cleaner-prod/cleaner-prod.module').then(m => m.CleanerProdModule) },
-  { path: 'fairs-evt-domestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-domestic/fairs-evt-domestic.module').then(m => m.FairsEvtDomesticModule) },
-  { path: 'fairs-evt-foreign', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-foreign/fairs-evt-foreign.module').then(m => m.FairsEvtForeignModule) },
-  { path: 'inspection', canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
+  { path: 'CapacityManagDomestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/capacity-mng-domestic/capacity-mng-domestic.module').then(m => m.CapacityMngDomesticModule) },
+  { path: 'CapacityManagForeign', canLoad:[AuthGuard], loadChildren: () => import('./pages/capacity-mng-foreign/capacity-mng-foreign.module').then(m => m.CapacityMngForeignModule) },
+  { path: 'CleanerProdEnt', canLoad:[AuthGuard], loadChildren: () => import('./pages/cleaner-prod/cleaner-prod.module').then(m => m.CleanerProdModule) },
+  { path: 'FairsEventsTradePromoDomestic', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-domestic/fairs-evt-domestic.module').then(m => m.FairsEvtDomesticModule) },
+  { path: 'FairsEventsTradePromoForeign', canLoad:[AuthGuard], loadChildren: () => import('./pages/fairs-evt-foreign/fairs-evt-foreign.module').then(m => m.FairsEvtForeignModule) },
+  { path: 'Inspection', canLoad:[AuthGuard], loadChildren: () => import('./pages/inspection/inspection.module').then(m => m.InspectionModule) },
 ];
 
 @NgModule({
