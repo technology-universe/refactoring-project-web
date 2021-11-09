@@ -12,13 +12,39 @@
         </nav>
     </div>
     <div class="row">
-        <div class="col-lg-3 col-md-4 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
+        <!-- <div class="col-lg-3 col-md-4 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
             <selection-extended (onSelectedExtendedClass)="onSelectedExtendedObjClass($event)" class="w-100"></selection-extended>
         </div>
         <div class="col-lg-9 col-md-8 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
-            <!-- list data & xem|thêm|sửa|xóa -->
             <datalist-extended [hidden]="!isShowDataList" class="w-100"></datalist-extended>
-            <!-- <extended-selection-header class="w-100"></extended-selection-header> -->
-        </div>
+        </div> -->
+        <ng-container *ngFor="let layer of listLayers">
+            <div class="col-4 p-2 stretch-card">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-xl-5 my-auto border-end">
+                                <div class="text-center p-4">
+                                    <img src="{{layer.iconUrl}}" class="img-fluid" height="80" width="80" alt="">
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="p-4">
+                                    <div class="intro">
+                                        <p class="title">{{layer.name}}</p>
+                                        <p class="sub-title">{{layer.nameEn}}</p>
+                                    </div>
+                                    <div class="mt-4 view-detail">
+                                        <label class="badge badge-pill badge-bg-primary" title="{{'global_view-detail-placeholder' | translate}}" (click)="viewDetail(layer)">
+                                            {{"global_view-detail" | translate}} <i class="mdi mdi-arrow-right"></i>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
     </div>
 </div>

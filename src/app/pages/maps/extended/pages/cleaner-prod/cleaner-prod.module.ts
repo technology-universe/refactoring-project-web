@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { SharedModule } from '@shared/shared.module';
+import { ReusedModule } from '@reused/reused.module';
 import { CleanerProdRoutingModule } from './cleaner-prod-routing.module';
 import { CleanerProdComponent } from './cleaner-prod.component';
 import { DetailComponent } from './detail/detail.component';
@@ -11,7 +12,9 @@ import { CreateComponent } from './create/create.component';
   declarations: [CleanerProdComponent, DetailComponent, CreateComponent],
   imports: [
     CommonModule,
-    CleanerProdRoutingModule
+    CleanerProdRoutingModule,
+    SharedModule,
+    ReusedModule
   ]
 })
 export class CleanerProdModule { }
