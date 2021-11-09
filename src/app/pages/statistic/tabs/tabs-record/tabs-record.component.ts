@@ -12,6 +12,7 @@ import { LayerListService } from '@app/core/services/layerlist/layerlist.service
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { Basic } from '@app/core/lib/basic';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
+import { data } from 'jquery';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -52,14 +53,17 @@ export class TabsRecordComponent implements OnInit {
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
-    debugger
     if (data != null) {
-      this.url = this.reported.checkDataCallApiRecord(data);
-      this.objClassCode = data.objClassCode;
+      this.url = this.reported.checkDataCallApiRecord(data.data);
+      this.objClassCode = data.data.objClassCode;
       this.objClassSubCode = '';
-      if (data.objClassSubCode != null) { this.objClassSubCode = `/${data.objClassSubCode}` }
+      let subCode='';
+      if (data.data.objClassSubCode != null) {
+        this.objClassSubCode = `/${data.data.objClassSubCode}`;
+        subCode = data.data.objClassSubCode;
+      }
       try {
-        this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
+        this.reported.getDataTable(data.data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             console.log(result.data)
@@ -67,7 +71,7 @@ export class TabsRecordComponent implements OnInit {
             // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
             this.allDataTable = result.data;
             this.dataTableFilter = result.data;
-            this.getLayerFields(data.objClassCode, this.objClassSubCode);
+            this.getLayerFields(data.data.objClassCode, subCode);
             this.show = true;
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -80,7 +84,13 @@ export class TabsRecordComponent implements OnInit {
       }
     }
     if (data == null) {
-      
+      this.dataTable = [];
+      this.allDataTable = [];
+      this.dataTableFilter = [];
+      this.filterData = [];
+      this.objectData = [];
+      this.newData = [];
+      this.show = false;
     }
   }
   private _statistic: any = null;
@@ -96,17 +106,18 @@ export class TabsRecordComponent implements OnInit {
 
 
   public ngOnInit() {
-    this.reported.dataTableOb.subscribe((result: any) => {
-      if (result == 'change') {
-        this.dataTable = [];
-        this.allDataTable = [];
-        this.dataTableFilter = [];
-        this.filterData = [];
-        this.objectData = [];
-        this.newData = [];
-        this.show = false;
-      }
-    })
+    // this.reported.dataTableOb.subscribe((result: any) => {
+    //   if (result == 'change') {
+    //     this.dataTable = [];
+    //     this.allDataTable = [];
+    //     this.dataTableFilter = [];
+    //     this.filterData = [];
+    //     this.objectData = [];
+    //     this.newData = [];
+    //     this.show = false;
+    //   }
+    // })
+
     // this.reported.statisticOb.subscribe((res: any) => {
     //   if (res != '') {
     //     this.url = this.reported.checkDataCallApiRecord(res);
@@ -178,6 +189,7 @@ export class TabsRecordComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
+          console.log(this.layerFields);
           this.getData()
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -193,10 +205,18 @@ export class TabsRecordComponent implements OnInit {
 
   FormatDateToDDMMYYY(date) {
     let newDate = "";
-    let spliTime = date.split(" ");
+    let checkDate = / /.test(date);
+    if(date == undefined) return newDate = 'Không có thông tin'
 
-    let arr = spliTime[0].split("-");
-    newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    if(checkDate){
+      let spliTime = date.split(" ");
+      let arr = spliTime[0].split("-");
+      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    }
+    else{
+      let arr = date.split("-");
+      newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    }
     return newDate
   }
   getData() {
@@ -313,6 +333,7 @@ export class TabsRecordComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
 }
 
 

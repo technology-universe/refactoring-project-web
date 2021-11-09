@@ -616,6 +616,8 @@
     "statistic-data-statusName": "Trạng thái",
     "statistic-range_by_time": "Theo thời gian",
     "statistic-range_by_time-selectbox_title": "--- Chọn mốc thời gian ---",
+    "statistic-type-object-certificate":"Loại đối tượng cấp phép",
+    "statistic-select-type-object-certificate":"--- Chọn đối tượng cấp phép ---",
     "statistic-range_by_time-d2d": "Từ ngày đến ngày",
     "statistic-range_by_time-month": "Theo tháng",
     "statistic-range_by_time-quarter": "Theo quý",

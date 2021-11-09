@@ -53,9 +53,11 @@ export class ReportDetailComponent implements OnInit {
   set statisticAPI(data: any) {
     if (data != null) {
       this._statisticData = data;
+      this.statisticData = {data:data};
+
     }
     if (data == null) {
-
+      this.statisticData = null;
     }
   }
   private _statisticAPI: any = null;
@@ -93,7 +95,6 @@ export class ReportDetailComponent implements OnInit {
       if (this._statisticData.timeType == "Year") {
         
       }
-      
     }
   }
   generateTitle() {

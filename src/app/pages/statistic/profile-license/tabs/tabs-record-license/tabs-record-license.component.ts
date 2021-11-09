@@ -6,6 +6,7 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-tabs-record-license',
@@ -103,7 +104,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   }
 
   selectItem(item, id) {
-    debugger
+    // debugger
     this.itemClicked =-1;
     if(this.type == 'GP'){
       this.getdataPBCert(item);
@@ -139,7 +140,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
   async getdataPBDoc(item) {
-    debugger
+    // debugger
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static,item.code);
     try {
       this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
@@ -269,5 +270,22 @@ export class TabsRecordLicenseComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  saveExcel1(){
+    let arr = this.newData;
+
+    let Heading = [['FirstName', 'Last Name', 'Email']];
+
+    //Had to create a new workbook and then add the header
+    const wb = XLSX.utils.book_new();
+    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet([]);
+    XLSX.utils.sheet_add_aoa(ws, Heading);
+
+    //Starting in the second row to avoid overriding and skipping headers
+    XLSX.utils.sheet_add_json(ws, arr, { origin: 'A4', skipHeader: true });
+
+    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+
+    XLSX.writeFile(wb, 'filename.xlsx');
   }
 }

@@ -270,6 +270,8 @@ export const Constant = {
     PRODEQPTTOBACCO_GET_HIDE: 'ProdEqptTobacco/hide/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     PRODEQPTTOBACCO_GET_SHOW: 'ProdEqptTobacco/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
+    //Depart Obj Class Ctrl
+    DEPART_OBJECT_CLASS_GET_LIST:'DepartObjClass/GetObjClasses?departmentCode={code}',
     // PRODUCTION EQUIPMENT PETROL
     PRODEQPTIT_LIST: 'ProdEqptIT',
     PRODEQPTIT_SEARCH: "ProdEqptIT?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

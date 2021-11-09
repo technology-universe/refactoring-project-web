@@ -309,7 +309,7 @@ export class MainComponent implements OnInit {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
+          console.log(result);
           this.dataStatistic = result.data;
           this.statistictService.shreData(result);
           this.toast.success(result.message);
@@ -414,6 +414,7 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
+    this.data=null;
     this.statistictService.shreData('change');
     this.showOrHiden = false;
     this.dataStatistic=null;
@@ -578,6 +579,7 @@ export class MainComponent implements OnInit {
     this.statistictService.shreData('change');
     this.statistictService.shreStatistic('');
     this.dataStatistic = null;
+    this.data=null;
   }
 
 }
