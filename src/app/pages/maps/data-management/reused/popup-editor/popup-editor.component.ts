@@ -40,7 +40,7 @@ export class PopupEditorComponent implements OnInit {
   _data: any;
   _title: string = "";
   _layerData: LayerEditorModel;
-  _returnData: object = {};
+  _returnData: object;
   _basicInforFields: string[] = PopupConfig.basicInforFields;
   _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
   _basicInforData: object;
@@ -58,9 +58,10 @@ export class PopupEditorComponent implements OnInit {
   selectedLayer: LayerListModel;
 
   type: string = "update";
-  title: string = "Đồng bộ dữ liệu DN từ Sở KHĐT";
-  updateContent: string = "Chắc chắn đồng bộ?";
-  createContent: string = "Vui lòng nhập Mã doanh nghiệp/cơ sở để đồng bộ thông tin DN từ Sở KHĐT";
+  title: string = "popup-editor-sync_enterprise_DPI";
+  updateContent: string = "popup-editor-sync_enterprise_DPI_confirm";
+  createContent: string = "popup-editor-sync_enterprise_DPI_confirm_input";
+  _isShowConfirmInputModal: boolean = false;
   @ViewChild(ConfirmModalComponent) _confirmSync: ConfirmModalComponent;
   @ViewChild(ConfirmInputModalComponent) _confirmInputSync: ConfirmInputModalComponent;
   enterpriseDpiData: EnterpriseDpiModel = new EnterpriseDpiModel;
@@ -118,12 +119,12 @@ export class PopupEditorComponent implements OnInit {
   }
 
   submitCreate(){
-    console.log(this._returnData)
     this.onSubmit.emit(this._returnData);
   }
 
   saveUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
+    console.log(editResult)
     //delete fields code when update
     delete editResult["Code"]; 
     Object.keys(editResult).map(function(key, index) {
@@ -366,10 +367,30 @@ export class PopupEditorComponent implements OnInit {
   //#endregion
 
   //#region Sync Data
-  //id: c9298496-520b-4d75-884d-c73517511ce2
   syncDataFromEnterpriseDPI(){
-    if (this._isCreatePopup) this._confirmInputSync.open("")
-    else this._confirmSync.open(this._data.code);    
+    let code = this._basicInforData["Code"].value;
+    if (this._isCreatePopup && !code) {
+      this._confirmInputSync.open("");
+      this._isShowConfirmInputModal = true;
+    }
+    if (this._isCreatePopup && code) {
+      this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", code);
+      this._confirmSync.open(code);
+      this._isShowConfirmInputModal = false;
+    }
+    if (!this._isCreatePopup)  {
+      this.updateContent = this.translate.instant("popup-editor-sync_enterprise_DPI_confirm").replace("{code}", this._data.code);
+      this._confirmSync.open(this._data.code);
+      this._isShowConfirmInputModal = false;
+    };    
+  }
+  
+  submitSync($event) {
+    let code = "";
+    if (this._isShowConfirmInputModal) code = $event.inputValue;
+    else code = $event;   
+    this.getEnterpriseDpi(code);
+    this.closeModal();
   }
 
   getEnterpriseDpi(code: string){
@@ -391,13 +412,6 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
-  submitSync($event) {
-    let code = "";
-    if (this._isCreatePopup) code = $event.inputValue;
-    else code = $event;   
-    this.getEnterpriseDpi(code);
-  }
-
   syncData(){
     for (const [key, value] of Object.entries(this._basicInforData)) { 
       Object.keys(this.enterpriseDpiData).map(function(keyObj, index) {
@@ -414,7 +428,11 @@ export class PopupEditorComponent implements OnInit {
         }
       }.bind(this));
     }
-    if (this._isCreatePopup) this._confirmInputSync.close();
+    this.toast.success(this.translate.instant("popup-editor-sync_enterprise_DPI_success"));
+  }
+
+  closeModal(){
+    if (this._isShowConfirmInputModal) this._confirmInputSync.close();
     else this._confirmSync.close();
   }
   //#endregion
