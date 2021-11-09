@@ -1,183 +1,196 @@
-import { Component, Injectable, Output, OnInit, TemplateRef, ViewChild, EventEmitter } from '@angular/core'
+import { Component, Output, OnInit, TemplateRef, ViewChild, EventEmitter } from '@angular/core'
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { environment } from '@env/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Constant } from '@core/constant/api-main/Constant';
+import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
 
 @Component({
-  selector: 'app-icon-create-modal',
-  templateUrl: './icon-create-modal.component.html',
-  styleUrls: ['./icon-create-modal.component.scss']
+	selector: 'app-icon-create-modal',
+	templateUrl: './icon-create-modal.component.html',
+	styleUrls: ['./icon-create-modal.component.scss']
 })
 export class IconCreateModalComponent implements OnInit {
 
-  @ViewChild('modalIcon') private modalContent: TemplateRef<IconCreateModalComponent>;
-  @ViewChild(FileUploadComponent) uploadFileModal;
-  private modalRef: NgbModalRef
-  @Output() passEntry: EventEmitter<any> = new EventEmitter();
+	@ViewChild('modalIcon') private modalContent: TemplateRef<IconCreateModalComponent>;
+	private modalRef: NgbModalRef
+	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-  iconId: string;
+	iconId: string;
 
-  isCreatePage: boolean;
-  actionFormGroup: FormGroup;
-  iconDetail: IconModel;
+	isCreatePage: boolean;
+	actionFormGroup: FormGroup;
+	iconDetail: IconModel;
 
-  isShow: boolean;
-  showValue: string;
+	isShow: boolean;
+	isUpload: boolean;
 
-  constructor(private modalService: NgbModal
-    , private iconService: IconService
+	file: File;
 
-    , public toast: ToastrService
-    , public translate: TranslateService) { }
+	constructor(private modalService: NgbModal
+		, private iconService: IconService
 
-  ngOnInit(): void {
-    this.showValue = '1';
-    this.isShow = true;
+		, private http: HttpClient
+		, public toast: ToastrService
+		, public translate: TranslateService) { }
 
-    this.resetForm();
-  }
+	ngOnInit(): void {
+		this.resetForm();
+	}
 
-  resetForm() {
-    this.actionFormGroup = new FormGroup({
-      id: new FormControl(''),
-      description: new FormControl(''),
-      path: new FormControl(''),
-      show: new FormControl(''),
-    });
-  }
+	resetForm() {
+		this.actionFormGroup = new FormGroup({
+			id: new FormControl(''),
+			type: new FormControl(''),
+			description: new FormControl(''),
+			path: new FormControl(''),
+			show: new FormControl(''),
+		});
+		this.isShow = true;
+		this.isUpload = false;
+	}
 
-  open() {
-    this.modalRef = this.modalService.open(this.modalContent)
-    this.modalRef.result.then()
-  }
+	open() {
+		this.modalRef = this.modalService.open(this.modalContent)
+		this.modalRef.result.then()
+	}
 
-  close() {
-    this.modalRef.close();
-    this.passEntry.emit();
-  }
+	close() {
+		this.modalRef.close();
+		this.passEntry.emit();
+	}
 
+	get id() {
+		return this.actionFormGroup.get('id');
+	}
 
-  get id() {
-    return this.actionFormGroup.get('id');
-  }
+	get icon() {
+		return this.actionFormGroup.get('icon');
+	}
 
-  get icon() {
-    return this.actionFormGroup.get('icon');
-  }
+	get actionFormGroupComtrol() {
+		return this.actionFormGroup.controls;
+	}
 
-  get actionFormGroupComtrol() {
-    return this.actionFormGroup.controls;
-  }
+	async loadData() {
+		try {
+			const result = <ApiReturnModel>await this.iconService.getDetail(this.iconId).toPromise();
+			if (result.code == 0) {
+				this.iconDetail = result.data;
 
-  async loadData() {
-    try {
-      const result = <ApiReturnModel>await this.iconService.getDetail(this.iconId).toPromise();
-      if (result.code == 0) {
-        this.iconDetail = result.data;
+				this.actionFormGroup.setValue({
+					"id": this.iconDetail.id,
+					"type": this.iconDetail.type,
+					"description": this.iconDetail.description,
+					"path": this.iconDetail.path,
+					"show": this.iconDetail.show
+				});
 
-        this.actionFormGroup.setValue({
-          "id": this.iconDetail.id,
-          "description": this.iconDetail.description,
-          "path": this.iconDetail.path,
-          "show": this.iconDetail.show
-        });
+				if (this.iconDetail.show == '0') {
+					this.isShow = false;
+				}
+				else {
+					this.isShow = true
+				}
 
-        this.showValue = this.iconDetail.show
-        if (this.showValue == '0') {
-          this.isShow = false;
-        }
-        else {
-          this.isShow = true
-        }
+			} else {
+				this.toast.error(result.message);
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-      } else {
-        this.toast.error(result.message);
-      }
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	toggleShow() {
+		this.isShow = !this.isShow;
+	}
 
-  toggleShow() {
-    this.isShow = !this.isShow;
-    if (this.isShow == true) {
-      this.showValue = '1';
-    }
-    else {
-      this.showValue = '0';
-    }
-  }
+	async submit() {
+		const form = this.actionFormGroup.value;
+		let data = form as IconModel;
+		data.type = data.type;
+		data.fileName = this.isUpload ? this.file.name : null;
+		data.fileContentType = this.isUpload ? this.file.type : null;
+		data.show = this.isShow ? "1" : "0";
+		
+		if (data.id.toString() === '') {
+			// Tạo mới
+			try {
+				const reqObjectData = {
+					"type": data.type,
+					"description": data.description,
+					"fileName": data.fileName,
+					"fileContentType": data.fileContentType,
+					"path": data.path,
+					"show": data.show,
+				}
 
-  submit() {
-    const form = this.actionFormGroup.value;
-    let data = form as IconModel;
-    data.show = this.showValue;
+				const result = <ApiReturnModel>await this.iconService.create(reqObjectData).toPromise();
+				if (result.code == 0) {
+					this.iconDetail = result.data;
+					this.iconId = this.iconDetail.id;
 
-    if (data.id.toString() === '') {
-      // Tạo mới
-      try {
-        const reqObjectData = {
-          "description": data.description,
-          "path": data.path,
-          "show": data.show,
-        }
+					this.uploadFile();
 
-        this.iconService.create(reqObjectData).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
+					this.toast.success(this.translate.instant("create-success"));
+					this.close();
+				} else {
+					this.toast.error(result.message);
+				}
+			} catch (error) {
+				this.toast.error(error.statusText);
+			}
+		} else {
+			// Cập nhật
+			try {
+				this.iconService.update(data).subscribe(rs => {
+					let result = rs as ApiReturnModel;
+					if (result.code == 0) {
+						this.toast.success(this.translate.instant("update-success"));
+						this.uploadFile();
+						this.close();
+					} else {
+						this.toast.error(result.message);
+					}
+				}, error => {
+					this.toast.error(error.statusText);
+				})
+			} catch (error) {
+				this.toast.error(error.statusText);
+			}
+		}
+	}
 
-            this.close();
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    } else {
-      // Cập nhật
-      try {
-        this.iconService.update(data).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("update-success"));
+	onFileSelected($event) {
+		this.file = $event.target.files[0] as File;
+		this.isUpload = true;
+	}
 
-            this.close();
-          } else {
-            this.toast.error(result.message);
-          }
-        }, error => {
-          this.toast.error(error.statusText);
-        })
-      } catch (error) {
-        this.toast.error(error.statusText);
-      }
-    }
-  }
+	uploadFile() {
+		if (this.isUpload && this.iconId) {
+			let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+			let mainApiUrl = environment.MAIN_API_URL;
 
-  openUploadFileModal() {
-    this.uploadFileModal.open();
-  }
-  
-  submitUploadFile($event) {
-    if($event) {
-      let a = document.createElement('a');
-      a.href = $event;
-      let uploadPath = a.href.replace(a.origin, "");
+			const headers = new HttpHeaders({
+				'Authorization': 'Bearer ' + token
+			});
+			const formData = new FormData();
+			formData.append('files', this.file);
 
-      this.actionFormGroup.controls.path.setValue(uploadPath);
-    }
-
-    this.uploadFileModal.close();
-  }
+			const url = mainApiUrl.concat(Constant.INDICATOR_ICON_UPLOAD).replace('{id}', this.iconId);
+			this.http.post(url, formData, { headers: headers }).subscribe(rs => {
+				this.toast.success("Upload icon thành công");
+			}, error => {
+				this.toast.error(this.translate.instant("file-upload-fail"));
+			})
+		}
+	}
 }

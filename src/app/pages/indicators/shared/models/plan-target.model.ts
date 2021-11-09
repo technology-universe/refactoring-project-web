@@ -5,4 +5,8 @@ export class PlanTargetModel {
     id: string
     reportId: string
     report: string
+    type: string
+    name: string
+    description: string
+    parentId: string
 }
