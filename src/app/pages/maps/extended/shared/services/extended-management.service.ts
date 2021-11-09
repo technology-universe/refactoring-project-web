@@ -137,5 +137,20 @@ export class ExtendedManagementService {
 
     return this.http.get(url, {headers: headers});
   }
+  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{code}", code);
+
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
+
+    return this.http.get(url, {headers: headers});
+  }
   ///#endregion
 }

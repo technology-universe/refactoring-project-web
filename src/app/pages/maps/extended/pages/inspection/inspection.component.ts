@@ -52,8 +52,7 @@ export class InspectionComponent implements OnInit {
     this.router.navigate([`data-management/extended/inspection/create`]);
   }
   detail(id: string) {
-    this.router.navigate(["data-management/extended/detail"],
-      { queryParams: { code: this.layerCode, subCode: this.layerSubCode, id: id } });
+    this.router.navigate([`data-management/extended/inspection/detail/${id}`]);
   }
   update(id: string) {
     this.router.navigate([`data-management/extended/inspection/update/${id}`]);

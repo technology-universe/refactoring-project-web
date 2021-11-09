@@ -1,1 +1,22 @@
-<p>detail works!</p>
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+        </div>
+    </div>
+</div>
