@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Inspection } from '../../shared/models/extended-management.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
@@ -8,7 +7,6 @@ import { ExtendedManagementService } from '../../shared/services/extended-manage
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
-import { LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'app-inspection',
@@ -51,14 +49,14 @@ export class InspectionComponent implements OnInit {
     this.getListData(this.layerCode, this.layerSubCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
   create() {
-    this.router.navigate([`data-management/extended/${"Inspection"}/create`]);
+    this.router.navigate([`data-management/extended/inspection/create`]);
   }
   detail(id: string) {
     this.router.navigate(["data-management/extended/detail"],
       { queryParams: { code: this.layerCode, subCode: this.layerSubCode, id: id } });
   }
   update(id: string) {
-    this.router.navigate([`data-management/extended/${"Inspection"}/update/${id}`]);
+    this.router.navigate([`data-management/extended/inspection/update/${id}`]);
   }
   delete(id: string) {
     this.title = "extended-management-delete-title";
