@@ -26,6 +26,10 @@ export class IconComponent implements OnInit {
 	icons: IconModel[] = [];
 	reports: ReportModel[] = [];
 
+	searchKey: string = "";
+	sortBy: string = "createdAt";
+	sortOrder: string = "asc";
+
 	@ViewChild(ConfirmModalComponent) deleteIconModal;
 	title: string;
 	subTitle: string;
@@ -70,7 +74,7 @@ export class IconComponent implements OnInit {
 
 	loadIcon() {
 		try {
-			this.iconService.getList().subscribe(rs => {
+			this.iconService.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.icons = result.data;

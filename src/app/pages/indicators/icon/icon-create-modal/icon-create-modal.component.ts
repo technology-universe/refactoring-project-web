@@ -52,10 +52,10 @@ export class IconCreateModalComponent implements OnInit {
 		this.resetForm();
 	}
 
-	resetForm() {
+	async resetForm() {
 		this.actionFormGroup = new FormGroup({
 			id: new FormControl(''),
-			type: new FormControl(''),
+			type: new FormControl('1'),
 			reportId: new FormControl(''),
 			description: new FormControl(''),
 			path: new FormControl(''),
@@ -63,6 +63,12 @@ export class IconCreateModalComponent implements OnInit {
 		});
 		this.isShow = true;
 		this.isUpload = false;
+		this.file = null;
+		if(this.reports.length > 0) {
+			this.actionFormGroup.patchValue({
+				"reportId": this.reports[0].reportId
+			});
+		}
 	}
 
 	open() {
@@ -92,10 +98,6 @@ export class IconCreateModalComponent implements OnInit {
             const result = <ApiReturnModel>await this.reportService.getList().toPromise();
             if (result.code == 0) {
                 this.reports = result.data;
-                this.actionFormGroup.patchValue({
-                    "report": this.reports[0].type,
-                    "reportId": this.reports[0].reportId
-                });
             } else {
                 this.toast.error(result.message);
             }
@@ -209,7 +211,7 @@ export class IconCreateModalComponent implements OnInit {
 				'Authorization': 'Bearer ' + token
 			});
 			const formData = new FormData();
-			formData.append('files', this.file);
+			formData.append('file', this.file);
 
 			const url = mainApiUrl.concat(Constant.INDICATOR_ICON_UPLOAD).replace('{id}', this.iconId);
 			this.http.post(url, formData, { headers: headers }).subscribe(rs => {
