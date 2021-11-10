@@ -1,6 +1,5 @@
-import { Component, OnInit, ViewChild, Input, Output } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -82,12 +81,8 @@ export class CreateComponent implements OnInit {
         this.activatedRoute.params.subscribe(params => {
             this.planId = params.id;
         })
-        this.routerService.events.subscribe((val) => {
-            if (val instanceof NavigationEnd) {
-                if (val.url.includes("/create")) this.isCreatePage = true;
-                else this.isCreatePage = false;
-            }
-        })
+
+        this.checkUrl();
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
     }
@@ -125,6 +120,12 @@ export class CreateComponent implements OnInit {
 
         //this.scrollHeight = (window.innerHeight - 505).toString() + "px";
         this.scrollHeight = (window.innerHeight - 520).toString() + "px"; 
+    }
+
+    checkUrl(){
+        let activeUrl = this.routerService.url;
+        if (activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
     }
 
     async initData() {
