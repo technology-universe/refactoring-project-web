@@ -11,6 +11,7 @@ import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-state-agency',
@@ -32,10 +33,15 @@ export class StateAgencyComponent implements OnInit {
     pageSize: number = 10;
 
     constructor(public authService: AuthService, private router: Router, private stateAgencyService: StateAgencyService,
-        public toast: ToastrService, private treeService: TreeService) { }
+        public toast: ToastrService, private treeService: TreeService,
+        private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
+    }
+
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
 
     // json => tree

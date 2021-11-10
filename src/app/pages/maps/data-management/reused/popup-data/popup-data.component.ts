@@ -67,7 +67,7 @@ export class PopupDataComponent implements OnInit {
   @Output() onDeleteFeature = new EventEmitter<object>();
   @Output() onUpdateFeature = new EventEmitter<object>();
 
-  @ViewChild(PopupExtendComponent) popupExtend;
+  @ViewChild(PopupExtendComponent) _popupExtend: PopupExtendComponent;
    //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
@@ -142,6 +142,7 @@ export class PopupDataComponent implements OnInit {
   // lọc ra theo Code và SubCode -> lấy objClass hiện tại
   // thực hiện phân quyền 
   open(title: string, data: object, code: string, subCode: string){
+    this._popupExtend.close();
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
 
@@ -159,7 +160,8 @@ export class PopupDataComponent implements OnInit {
 
   close(){
     this.isHiddenPopup = true;
-    this.pubSubService.onClosedPopupData();
+    // this.pubSubService.onClosedPopupData();
+    this._popupExtend.close();
     this.onClose.emit();
   }
 
@@ -246,11 +248,11 @@ export class PopupDataComponent implements OnInit {
   }
 
   openInfoModal(title: string, data: any){
-    this.popupExtend.open(title, data);
+    this._popupExtend.open(title, data);
   }
 
   openLinkTable(title: string, tableCode: string, layerCode: string){
-    this.popupExtend.openByUrl(title, tableCode, layerCode);
+    this._popupExtend.openByUrl(title, tableCode, layerCode);
   }
 
   checkNotShowingField(field: string){

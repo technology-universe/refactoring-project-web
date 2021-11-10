@@ -10,7 +10,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class FileStatusService {
-    systemApiUrl = environment.MAIN_API_URL
+    mainApiUrl = environment.MAIN_API_URL
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) {
@@ -18,7 +18,7 @@ export class FileStatusService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.FILE_STATUS_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.mainApiUrl.concat(Constant.FILE_STATUS_GET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
@@ -30,7 +30,7 @@ export class FileStatusService {
     }
 
     getById(id: string) {
-        const url = this.systemApiUrl.concat(Constant.FILE_STATUS_GET_BY_ID).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.FILE_STATUS_GET_BY_ID).replace('{id}', id)
 
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -46,7 +46,7 @@ export class FileStatusService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.systemApiUrl.concat(Constant.FILE_STATUS_LIST_PAGING)
+        const url = this.mainApiUrl.concat(Constant.FILE_STATUS_LIST_PAGING)
             .replace("{page}", "" + page)
             .replace("{sort}", sort)
             .replace("{sortBy}", sortBy)
@@ -60,7 +60,7 @@ export class FileStatusService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.FILE_STATUS_CREATE);
+        let url = this.mainApiUrl.concat(Constant.FILE_STATUS_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -70,7 +70,7 @@ export class FileStatusService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.FILE_STATUS_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.FILE_STATUS_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 }

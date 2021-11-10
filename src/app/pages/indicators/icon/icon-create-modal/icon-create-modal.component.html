@@ -6,8 +6,8 @@
     <div class="modal-body">
         <div class="row pt-0">
             <div class="col-12 text-center">
-                <b class="mb-2" *ngIf="isCreatePage">{{'indicator-target-create' | translate}}</b>
-                <b class="mb-2" *ngIf="!isCreatePage">{{'indicator-target-update' | translate}}</b>
+                <b class="mb-2" *ngIf="isCreatePage">Tạo biểu tượng mới</b>
+                <b class="mb-2" *ngIf="!isCreatePage">Cập nhật thông tin biểu tượng</b>
                 <!-- <p class="sub-title"></p> -->
             </div>
         </div>
@@ -17,33 +17,53 @@
             <input type="hidden" formControlName="id">
 
             <div class="row ml-2">
-                <label for="path" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Path: <span style="color: red;">*</span></label>
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Loại:</label>
                 <div class="col-lg-8 col-md-7">
-                    <input type="text" class="form-control" id="path" formControlName="path">
+                    <select class="form-control custom-select" formControlName="type" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;">
+                        <option value="1">Báo cáo</option>
+                        <option value="2">Chỉ tiêu</option>
+                    </select>
                 </div>
             </div>
 
             <div class="row ml-2">
-                <label class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Upload:</label>
-                <div class="col-lg-8 col-md-7" style="text-align: left;">
-                    <button type="button" class="btn btn-success mr-2 p-2" (click)="openUploadFileModal()"><i class="mdi mdi-upload"></i></button>
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Báo cáo:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="reportId">
+                        <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
+                    </select>
                 </div>
             </div>
 
             <div class="row ml-2">
-                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">Mô tả:</label>
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Mô tả:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control" id="description" formControlName="description">
                 </div>
             </div>
 
             <div class="row ml-2">
-                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'hide-show' | translate}}:</label>
+                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{"file-upload-choose-file" | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <div class="custom-file">
+                        <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)">
+                        <label class="custom-file-label" for="fileInput">{{"file-upload-choose-file" | translate}}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row ml-2" *ngIf="isUpload">
+                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Tên tải lên:</label>
+                <div class="col-lg-8 col-md-7 pt-3">{{file.name}}</div>
+            </div>
+
+            <div class="row ml-2">
+                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'hide-show' | translate}}:</label>
                 <div class="col-lg-8 col-md-7 showhide-control" style="text-align: left;">
-                    <button class="btn" (click)="toggleShow()" [(value)]="showValue">
+                    <div class="btn pl-0" (click)="toggleShow()">
                         <label *ngIf="!isShow"><i class="mdi mdi-eye-off text-danger pr-2"></i>{{'hide' | translate}}</label>
                         <label *ngIf="isShow"><i class="mdi mdi-eye text-success pr-2"></i>{{'show' | translate}}</label>
-                    </button>
+                    </div>
                 </div>
             </div>
 
@@ -57,5 +77,3 @@
         </form>
     </div>
 </ng-template>
-
-<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

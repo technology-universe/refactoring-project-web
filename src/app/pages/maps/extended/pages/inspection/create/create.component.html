@@ -1,0 +1,60 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3>
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
+                        translate}}</a></li>
+                <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div>
+                <div class="header-selection" [hidden]="!isCreatePage">
+                    <div class="row">
+                        <p *ngIf="!selectionDataLayer.id && !selectionEnterprise.id"
+                            class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
+                            {{'extended-management-selection_recommend' | translate}}
+                            <!-- {{setExtendedName()}} -->
+                            {{selectionExtendedLayer.name}}
+                        </p>
+                        <div class="col-md-6 col-12 pl-3 pr-3">
+                            <div class="title">
+                                <span>{{'extended-management-data_layer-title' | translate}}</span>
+                            </div>
+                            <div>
+                                <selectbox-w-search #selectboxDataLayerId [searchId]="'searchSelectboxDataLayerId'"
+                                    [data]="listDataLayers" [title]="'extended-management-data_layer-placeholder'"
+                                    (onSelect)="onSelectDataLayer($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 pl-3 pr-3">
+                            <div class="title">
+                                <span>{{'extended-management-enterprise-title' | translate}}</span>
+                            </div>
+                            <div>
+                                <selectbox-w-search #selectboxEnterpriseId [disabled]="!selectionDataLayer.id"
+                                    [searchId]="'searchSelectboxEnterpriseId'" [data]="listEnterprises"
+                                    [title]="'extended-management-enterprise-placeholder'"
+                                    (onSelect)="onSelectEnterprise($event)"></selectbox-w-search>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- <extended-form [hidden]="!isHiddenMap || !isSelectedEnterprise" (onMapView)="showMap($event)"
+                    class="w-100"></extended-form> -->
+                <extended-form [hidden]="!isHiddenMap || !isSelectedEnterprise" class="w-100"></extended-form>
+                <!-- <extended-management-maps [hidden]="isHiddenMap || !isSelectedEnterprise"
+                    (onBackToForm)="backToForm($event)" class="w-100"></extended-management-maps> -->
+            </div>
+        </div>
+    </div>
+</div>

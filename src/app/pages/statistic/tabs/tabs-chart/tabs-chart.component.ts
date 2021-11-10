@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 // import { ChartDataSets, ChartOptions, ChartType } from 'chart.js';
 import { Workbook } from 'exceljs';
 import { jsPDF } from 'jspdf';
@@ -85,6 +85,12 @@ export class TabsChartComponent implements OnInit {
   chartWorkbook: Workbook;
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = {suppressScrollX: false  };
+  @Input()
+  get selectItemInput(): any { return this._selectItemInput; }
+  set selectItemInput(data: any) {
+    this.selectItem(data.item, data.id)
+  }
+  private _selectItemInput: any = null;
   constructor(
     private reported: ReportService,
     private datePipe: DatePipe

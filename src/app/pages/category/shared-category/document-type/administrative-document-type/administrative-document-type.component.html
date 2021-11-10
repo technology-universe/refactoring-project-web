@@ -7,7 +7,7 @@
                         <searchbox [id]='"searchDocumentType"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </div>
                 </form>
-                <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
+                <button *ngIf="isAdmin()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
             </div>
         </div>
     </div>
