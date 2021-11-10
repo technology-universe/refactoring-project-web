@@ -262,6 +262,9 @@ import { TradeSectorDetailDetailComponent } from './trade-sector/trade-sector-de
     TreeModule,
     TreeTableModule,
     MultiSelectModule
+  ],
+  exports: [
+    SelectboxWSearchComponent
   ]
 })
 export class ZoningManagementModule { }

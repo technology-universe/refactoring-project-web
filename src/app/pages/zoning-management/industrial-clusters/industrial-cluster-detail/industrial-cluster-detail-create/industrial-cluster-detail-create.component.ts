@@ -184,7 +184,10 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             note: data.note ? data.note : null,
             industrialClustersCode: data.industrialClustersCode ? data.industrialClustersCode : null,
             type: data.industrialClustersDetailType ? typeValue : null,
-            shape: shape
+            shape: shape,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới

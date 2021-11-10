@@ -192,7 +192,7 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-
+        console.log({clickObjClass: this.clickObjClass});
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
@@ -847,7 +847,7 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    // console.log({ objUpdate: obj });
+    console.log({ objUpdate: obj });
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;

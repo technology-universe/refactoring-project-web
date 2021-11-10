@@ -154,6 +154,9 @@ export class FoodDetailCreateComponent implements OnInit {
       careers: this.selectedCareer != [] ? this.selectedCareer : null,
       shape: shape,
       foodCode: data.foodCode ? data.foodCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
