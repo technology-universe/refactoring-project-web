@@ -4,11 +4,13 @@ import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { CapacityManagDomesticModel, BaseEntModel, SupportedDomesticModel } from '../../../shared/models/extended-data.model';
 import { CreateLinkDataComponent } from './create-link-data/create-link-data.component';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-detail',
@@ -28,11 +30,15 @@ export class DetailComponent implements OnInit {
   selectionLinkData: CapacityManagDomesticModel = new CapacityManagDomesticModel;
   linkObjFields: LayerFieldsModel[] = [];
   @ViewChild(CreateLinkDataComponent) _actionLink: CreateLinkDataComponent;
+  @ViewChild(ConfirmModalComponent) _deleteLinkModal: ConfirmModalComponent;
+  title: string;
+  subTitle: string;
+  modalType: string;
 
   isShowLoading: boolean = false;
 
   constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
       this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
@@ -148,7 +154,6 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLinkData = result.data;
-          console.log(this.listLinkData)
           if (this.listLinkData[0]) {
             this.selectionLinkData = this.listLinkData[0];
             this.selectionLinkYear = this.selectionLinkData.year;
@@ -208,7 +213,28 @@ export class DetailComponent implements OnInit {
   }
 
   deleteLink(){
-    
+    this.title = "global_delete_title";
+    this.subTitle = "global_delete_subtitle";
+    this.modalType = "delete";
+    this._deleteLinkModal.open(this.selectionLinkData.id)
   }
 
+  submitDeleteLink(id: string) {
+    try {
+      this.extendedDataService.deleteData(this.linkCode, id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("global_delete_success"));
+          this._deleteLinkModal.close();
+          this.reloadLinkData();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
 }

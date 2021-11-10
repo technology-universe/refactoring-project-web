@@ -96,6 +96,8 @@
     "global_update_success": "Chỉnh sửa thành công",
     "global_create_success": "Thêm mới thành công",
     "global_delete_success": "Xóa thành công",
+    "global_delete_title": "Chắc chắn xóa dữ liệu?",
+    "global_delete_subtitle": "Sau khi xóa thành công, dữ liệu sẽ mất vĩnh viễn và không thể phục hồi lại được!",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",

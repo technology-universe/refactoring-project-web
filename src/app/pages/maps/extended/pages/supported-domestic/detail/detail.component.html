@@ -146,3 +146,4 @@
     </div>
 </div>
 <create-link-data-modal (onActionSuccess)="reloadLinkData()"></create-link-data-modal>
+<confirm-modal (onClick)="submitDeleteLink($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
