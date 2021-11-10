@@ -171,6 +171,9 @@ export class MallDetailCreateComponent implements OnInit {
             typeDetail: form.mallDetailType ? typeDetailValue : null,
             shape: shape,
             mallCode: form.mallPlanningCode ? form.mallPlanningCode : null,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới

@@ -3,12 +3,13 @@ import { PlanModel } from "./plan.model"
 
 export class TargetModel {
     id: string
+    planId: string
+    planTargetId: string
     type: string
     name: string
     description: string
     show: string
-    parentId: string
-    planId: string
+    parentId: string 
     sourceId: string
     iconId: string
     iconPath: string

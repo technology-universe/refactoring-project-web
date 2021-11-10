@@ -150,6 +150,9 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
       power: data.power ? data.power.toString() : null,
       shape: shape,
       logisticsServiceCode: data.logisticsServiceCode ? data.logisticsServiceCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới

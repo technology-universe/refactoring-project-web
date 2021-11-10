@@ -7,197 +7,152 @@ import { TranslateService } from '@ngx-translate/core';
 import { Location } from '@angular/common';
 import { environment } from '@env/environment';
 
-import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { IconModel } from '../shared/models/icon.model';
 import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
-import { data } from 'jquery';
+import { Constant } from '@app/core/constant/api-main/Constant';
 
 @Component({
-  selector: 'app-icon',
-  templateUrl: './icon.component.html',
-  styleUrls: ['./icon.component.scss']
+	selector: 'app-icon',
+	templateUrl: './icon.component.html',
+	styleUrls: ['./icon.component.scss']
 })
 export class IconComponent implements OnInit {
-  apiUrl = environment.SYSTEM_API_URL.slice(0, -1);
+	apiUrl = environment.MAIN_API_URL;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");;
+	
+	icons: IconModel[] = [];
+	reports: ReportModel[] = [];
 
-  icons: IconModel[] = [];
-  reports: ReportModel[] = [];
-
-  selectReportId: string;
-
-  @ViewChild(FileUploadComponent) uploadFileModal;
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteIconModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
+	@ViewChild(ConfirmModalComponent) deleteIconModal;
+	title: string;
+	subTitle: string;
+	modalType: string;
 
 	page: number = 1;
 	pageSize: number = 10;
-  
-  active: string;
-  isLoading: boolean;
 
-  @ViewChild(IconCreateModalComponent) private iconCreateModalComponent: IconCreateModalComponent
+	active: string;
+	isLoading: boolean;
 
-  constructor(private iconService: IconService,
-    private reportService: ReportService
+	@ViewChild(IconCreateModalComponent) private iconCreateModalComponent: IconCreateModalComponent
 
-    , private location: Location
-    , private router: Router
-    , public toast: ToastrService
-    , private routerService: Router
-    , public translate: TranslateService) { }
+	constructor(private iconService: IconService,
+		private reportService: ReportService
 
-  ngOnInit(): void {
-    this.loadData();
-  }
+		, private location: Location
+		, private router: Router
+		, public toast: ToastrService
+		, private routerService: Router
+		, public translate: TranslateService) { }
 
-  ngAfterViewInit() {
-    this.iconCreateModalComponent.passEntry.subscribe(() => {
-      this.closeIconModal();
-    })
+	ngOnInit(): void {
+		this.loadData();
+	}
 
-  }
+	ngAfterViewInit() {
+		this.iconCreateModalComponent.passEntry.subscribe(() => {
+			this.closeIconModal();
+		})
 
-  changeTab($event) {
-    this.active = $event.nextId;
-  }
+	}
 
-  loadData() {
-    this.loadIcon();
-    this.loadReport();
-  }
+	changeTab($event) {
+		this.active = $event.nextId;
+	}
 
-  loadIcon() {
-    try {
-      this.iconService.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.icons = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	loadData() {
+		this.loadIcon();
+		this.loadReport();
+	}
 
-  loadReport() {
-    try {
-      this.reportService.getList().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.reports = result.data;
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+	loadIcon() {
+		try {
+			this.iconService.getList().subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.icons = result.data;
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-  closeIconModal() {
-    this.loadIcon();
-  }
+	loadReport() {
+		try {
+			this.reportService.getList().subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.reports = result.data;
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-  createIcon() {
-    this.openIconModal();
-  }
+	closeIconModal() {
+		this.loadIcon();
+	}
 
-  openIconModal() {
-    this.iconCreateModalComponent.isCreatePage = true;
+	createIcon() {
+		this.openIconModal();
+	}
 
-    this.iconCreateModalComponent.resetForm();
-    this.iconCreateModalComponent.open();
-  }
+	openIconModal() {
+		this.iconCreateModalComponent.isCreatePage = true;
 
-  editIcon(id: string) {
-    this.iconCreateModalComponent.isCreatePage = false;
-    this.iconCreateModalComponent.iconId = id;
+		this.iconCreateModalComponent.resetForm();
+		this.iconCreateModalComponent.open();
+	}
 
-    this.iconCreateModalComponent.loadData();
-    this.iconCreateModalComponent.open();
-  }
+	editIcon(id: string) {
+		this.iconCreateModalComponent.isCreatePage = false;
+		this.iconCreateModalComponent.iconId = id;
 
-  deleteIcon(id: string) {
-    this.title = "Xác nhận xóa icon này";
-    this.subTitle = "Bạn có chắc chắn muốn xóa icon này";
-    this.modalType = "delete";
-    this.deleteIconModal.open(id);
-  }
+		this.iconCreateModalComponent.loadData();
+		this.iconCreateModalComponent.open();
+	}
 
-  submitIconDelete($event) {
-    try {
-      this.iconService.delete($event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("delete-success"));
-          this.loadIcon();
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+	deleteIcon(id: string) {
+		this.title = "Xác nhận xóa icon này";
+		this.subTitle = "Bạn có chắc chắn muốn xóa icon này";
+		this.modalType = "delete";
+		this.deleteIconModal.open(id);
+	}
 
-    this.deleteIconModal.close();
-  }
+	submitIconDelete($event) {
+		try {
+			this.iconService.delete($event).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("delete-success"));
+					this.loadIcon();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
 
+		this.deleteIconModal.close();
+	}
 
-  editReport(id: string) {
-    this.selectReportId = id;
-    this.uploadFileModal.open();
-  }
-
-  submitUploadFile($event) {
-    if ($event) {
-      let a = document.createElement('a');
-      a.href = $event;
-      let uploadPath = a.href.replace(a.origin, "");
-
-      let selReport: ReportModel = this.reports.find(x => x.id == this.selectReportId);
-
-      const reqObjectData = {
-        "description": selReport.name,
-        "path": uploadPath,
-        "show": "1",
-      }
-
-      this.iconService.create(reqObjectData).subscribe(async rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("create-success"));
-
-          // Update Icon cho report
-          selReport.iconId = result.data.id
-          const result2 = <ApiReturnModel>await this.reportService.update(selReport).toPromise();
-          if (result.code == 0) {
-            this.toast.success(this.translate.instant("create-success"));
-          }
-
-          this.loadData();
-
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    }
-
-    this.uploadFileModal.close();
-  }
+	editReport(id: string) {
+		
+	}
 }

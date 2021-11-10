@@ -144,6 +144,9 @@ export class TradeSectorDetailCreateComponent implements OnInit {
       address: data.address ? data.address : null,
       shape: shape,
       tradeSectorCode: data.tradeSectorCode ? data.tradeSectorCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới

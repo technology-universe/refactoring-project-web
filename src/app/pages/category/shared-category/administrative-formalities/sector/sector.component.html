@@ -10,7 +10,7 @@
                         </searchbox>
                     </div>
                 </form>
-                <button (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
+                <button *ngIf="isAdmin()" (click)="syncConfig()" class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i>
                     {{"log_system-sync" | translate}}</button>
             </div>
         </div>

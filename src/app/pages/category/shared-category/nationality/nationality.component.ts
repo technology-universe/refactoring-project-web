@@ -10,6 +10,7 @@ import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-nationality',
@@ -42,10 +43,15 @@ export class NationalityComponent implements OnInit {
     isLoading: boolean;
     isSearch: boolean = false;
     constructor(public authService: AuthService, private router: Router, private nationalityService: NationalityService,
-        public toast: ToastrService, private lgspService: LgspService, public translate: TranslateService) { }
+        public toast: ToastrService, private lgspService: LgspService, 
+        public translate: TranslateService, private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
 
     searchData(sortOrder: string, sortBy: string, searchKey: string) {

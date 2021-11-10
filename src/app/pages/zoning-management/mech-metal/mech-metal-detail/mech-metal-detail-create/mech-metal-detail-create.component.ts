@@ -164,6 +164,9 @@ export class MechMetalDetailCreateComponent implements OnInit {
       typeOfMetallurgical: data.typeOfMetallurgical ? typeOfMetallurgicalValue : null,
       shape: shape,
       mechanicalAndMetallurgicalCode: data.mechanicalAndMetallurgicalCode ? data.mechanicalAndMetallurgicalCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới

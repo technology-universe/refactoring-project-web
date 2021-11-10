@@ -312,7 +312,7 @@ export class LayerFormComponent implements OnInit {
             case "ITPLogisticsService":
                 this.title = this.translate.instant('zoning-management-logistics-service');
                 break;
-            case "ITPMechanicalAndMetallurgical":
+            case "ITPMechMetalDetail":
                 this.title = this.translate.instant('zoning-management-mechanical-metallurgical');
                 break;
             case "ITPFood":
