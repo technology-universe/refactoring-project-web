@@ -33,9 +33,6 @@ export class PopupExtendComponent implements OnInit {
   isShowingTime: boolean = false;
 
   constructor(private mapService: MapService, private pubSubService: PubSubService, ) { 
-    this.pubSubService.onClosedPopupDataSubject.subscribe(data=>{
-      this.close();
-    });
   }
 
   ngOnInit(): void {

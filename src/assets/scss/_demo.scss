@@ -9,6 +9,14 @@
   line-height: 1.3;
 }
 
+.breadcrumb-overflow{
+  white-space: nowrap;
+  width: 200px!important;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: inline-block;
+}
+
 .text-recommend {
   font-size: .8rem;
   color: #aaa;

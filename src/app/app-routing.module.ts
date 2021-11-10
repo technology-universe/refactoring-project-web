@@ -10,7 +10,7 @@ const routes: Routes = [
   { path: 'error', loadChildren: () => import('./pages/error-pages/error-pages.module').then(m => m.ErrorPagesModule) },
   { path: 'data-management', redirectTo: 'data-management/maps', pathMatch: 'full' },
   { path: 'data-management/maps', canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/data-management/data-management.module').then(m => m.DataManagementModule) },
-  { path: 'data-management/extended', canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/extended-management/extended-management.module').then(m => m.ExtendedManagementModule) },
+  { path: 'data-management/extended', canLoad:[AuthGuard], loadChildren: () => import('./pages/maps/extended/extended.module').then(m => m.ExtendedModule) },
   { path: 'zoning-management', canLoad:[AuthGuard], loadChildren: () => import('./pages/zoning-management/zoning-management.module').then(m => m.ZoningManagementModule) },
   { path: 'system-management', canLoad:[AdminGuard], loadChildren: () => import('./pages/system-management/system-management.module').then(m => m.SystemManagementModule) },
   { path: 'category', canLoad:[AuthGuard], loadChildren: () => import('./pages/category/category.module').then(m => m.CategoryModule) },
