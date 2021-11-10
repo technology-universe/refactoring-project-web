@@ -11,6 +11,7 @@ import { LgspGender } from '../../shared/models/lgsp.model';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-gender',
@@ -41,10 +42,16 @@ export class GenderComponent implements OnInit {
     @ViewChild(ConfirmSyncModalComponent) notifyModal;
 
     constructor(public authService: AuthService, private genderService: GenderService,
-        public toast: ToastrService, public translate: TranslateService, private lgspService: LgspService) { }
+        public toast: ToastrService, public translate: TranslateService, 
+        private lgspService: LgspService,
+        private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
         this.searchData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
 
     searchData(sortOrder: string, sortBy: string, searchKey: string) {

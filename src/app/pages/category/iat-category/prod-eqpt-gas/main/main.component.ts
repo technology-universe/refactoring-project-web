@@ -47,7 +47,7 @@ export class MainComponent implements OnInit {
 
   ngOnInit(): void {
     this.searchData(this.sortBy, this.sortOrder, this.searchKey)
-    this.getCurrentObjClass();
+    // this.getCurrentObjClass();
   }
 
   checkPermission(objClass: ObjClassModel, type: PermissionType) {
@@ -85,6 +85,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allProdEqptGas = result.data;
+          this.getCurrentObjClass();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
