@@ -12,6 +12,7 @@ import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
+import { Constant } from '@app/core/constant/api-main/Constant';
 
 @Component({
 	selector: 'app-icon',
@@ -20,6 +21,7 @@ import { ReportService } from '../shared/services/report.service';
 })
 export class IconComponent implements OnInit {
 	apiUrl = environment.MAIN_API_URL;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");;
 	
 	icons: IconModel[] = [];
 	reports: ReportModel[] = [];
