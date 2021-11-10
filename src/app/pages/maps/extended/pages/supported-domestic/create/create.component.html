@@ -1,0 +1,27 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_supported_domestic' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_supported_domestic' | translate}}</a></li>
+                <li class="breadcrumb-item active" *ngIf="isCreatePage" aria-current="page">{{"global_create" | translate}}</li>
+                <li class="breadcrumb-item active" *ngIf="!isCreatePage" aria-current="page">{{"global_edit" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="detail-page">
+                <div class="title">
+                    <span *ngIf="isCreatePage">{{'global_create' | translate}} {{'extended-management-menu_supported_domestic' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'global_edit' | translate}} {{'extended-management-menu_supported_domestic' | translate}}</span>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>
