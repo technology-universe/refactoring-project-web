@@ -32,6 +32,19 @@ export class ExtendedDataService {
     return this.http.get(url, {headers: headers});
   }
 
+  public getListObjFieldsByCode(layerCode: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS)
+                              .replace("{layer_code}", layerCode)
+                              .replace("&objClassSubCode={layer_subCode}", "")
+    
+    return this.http.get(url, {headers: headers});
+  }
+
   public getList(layerCode: string, searchKey: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -63,7 +76,7 @@ export class ExtendedDataService {
     return this.http.get(url, {headers: headers});
   }
 
-  public getDetailById(id: string, layerCode: string) {
+  public getDetailById(layerCode: string, id: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
@@ -116,5 +129,21 @@ export class ExtendedDataService {
                               .replace("/{layer_subCode}", "");
 
     return this.http.delete(url, {headers: headers});
+  }
+
+  public getListLinkDataByCode(linkCode: string, code: string, sort?: string, sortBy?: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_CODE)
+                              .replace("{layer_code}", linkCode)
+                              .replace("/{layer_subCode}", "")
+                              .replace("{code}", code);
+    if (sort) url = url.concat("&sortOrder=" + sort);
+    if (sortBy) url = url.concat("&sortBy=" + sortBy);
+    
+    return this.http.get(url, {headers: headers});
   }
 }

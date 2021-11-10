@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -17,7 +17,8 @@ import { CapacityManagDomesticModel } from '../../shared/models/extended-data.mo
 })
 export class CapacityMngDomesticComponent implements OnInit {
   currentLayer: LayerListModel = new LayerListModel;
-  extendedCode: string = "CapacityManagDomestic";
+  currentObjFields: LayerFieldsModel[] = [];
+  extendedCode: string = window.location.pathname.replace("/data-management/extended/", "");
   showingData: CapacityManagDomesticModel[] = [];
   totalData: number = 0;
 
@@ -32,7 +33,7 @@ export class CapacityMngDomesticComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private router: Router, private activatedRoute: ActivatedRoute, 
+  constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
@@ -44,6 +45,7 @@ export class CapacityMngDomesticComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadObjClassData();
+    this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
@@ -65,9 +67,29 @@ export class CapacityMngDomesticComponent implements OnInit {
     }
   }
 
+  loadObjFieldsData(){
+    try {
+      this.extendedDataService.getListObjFieldsByCode(this.extendedCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentObjFields = result.data;
+          console.log(this.currentObjFields);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
   loadData(layerCode: string, page: number, sort: string, sortBy: string, searchKey: string){
+    this.isShowLoading = true;
     try {
       this.extendedDataService.getListPaging(layerCode, page, sort, sortBy, searchKey).subscribe(rs => {
+        this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
@@ -78,11 +100,24 @@ export class CapacityMngDomesticComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
+        this.isShowLoading = false;
         this.toast.error(error.statusText);
       })
     } catch (error) {
+      this.isShowLoading = false;
       this.toast.error(error.statusText);
     }
+  }
+  
+  renderTableNameByCode(code: string) {
+    let objField = new LayerFieldsModel;
+    for (let field of this.currentObjFields){
+      if (field.code === code) {
+        objField = field;
+        break;
+      }
+    }
+    return objField.name;
   }
 
   changeUrl(){
@@ -119,7 +154,7 @@ export class CapacityMngDomesticComponent implements OnInit {
   }
 
   detail(id: string){
-
+    this.routerService.navigate([`data-management/extended/${this.extendedCode}/detail`, id], {queryParams: {}});
   }
 
   edit(id: string){

@@ -272,6 +272,10 @@ button:disabled {
   text-indent: -2px !important;
 }
 
+.custom-select:disabled {
+  cursor: not-allowed!important;
+}
+
 .middle-vertical {
   vertical-align: middle!important;
 }
