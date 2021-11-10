@@ -7,7 +7,7 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../shared/services/bp.service';
-import { AdmstrDocModel, statisticPBDoc } from './reused/model';
+import { AdmstrDocModel, statisticPBDoc } from './reused/model/model';
 import { DocumentService } from './reused/service/service-document.service';
 
 @Component({
@@ -56,18 +56,9 @@ export class DocumentManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
-    let data: statisticPBDoc = {
-      timeType: null,
-      year: null,
-      quarter: null,
-      month: null,
-      fromDate: null,
-      toDate: null,
-      departmentCode: "all",
-      criteriaCode: "status",
-      admstrProcedCode: "all"
-    }
-    this.getAPIDoc(data);
+    this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+
+
   }
   submitUpdateDoc(event) {
 
@@ -90,14 +81,13 @@ export class DocumentManagementComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  statusCert(e) {
-    // debugger
-    console.log(e);
-    this.titleStatus = 'Danh sách hồ sơ ' + e.name.toLowerCase();
-    this.selectStatus = e.code;
-    this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+  // statusCert(e) {
 
-  }
+  //   console.log(e);
+  //   this.titleStatus = 'Danh sách hồ sơ ' + e.name.toLowerCase();
+  //   this.selectStatus = e.code;
+
+  // }
 
   changeUrl() {
     let currentUrl = window.location.pathname;
@@ -155,40 +145,13 @@ export class DocumentManagementComponent implements OnInit {
     this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
-  getAPIDoc(data) {
-    try {
-      this.documentService.createStatisticPBDoc(data).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          console.log(result);
-          let cri = result.data.structure.criteria.values;
-          let data = result.data.statistic;
-          this.genderDataHeader(cri, data);
-          // this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+
 
   selectCert(id, idx) {
     console.log(id)
     this.routerService.navigate(['major-handling/document-management/detail', id], { queryParams: {} });
   }
-  genderDataHeader(cri, data) {
-    for (let i = 0; i < data.length; i++) {
-      let item = cri.filter(item => item.code === data[i].code);
-      if (item.length > 0) {
-        data[i].name = item[0].name;
-      }
-    }
-    this.dataHeader = data;
-  }
+
   getData() {
 
     this._objectData = [];

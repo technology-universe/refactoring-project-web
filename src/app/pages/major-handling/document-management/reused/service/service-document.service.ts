@@ -7,7 +7,8 @@ import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { statisticPBDoc } from '../model';
+import { statisticPBDoc } from '../model/model';
+
 
 @Injectable({
   providedIn: 'root'
