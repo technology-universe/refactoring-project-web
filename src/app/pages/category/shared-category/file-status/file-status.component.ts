@@ -11,6 +11,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { formatDate } from '@angular/common';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 
 @Component({
@@ -47,7 +48,8 @@ export class FileStatusComponent implements OnInit {
 
     constructor(public authService: AuthService, private router: Router, private service: FileStatusService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
-        public translate: TranslateService, private lgspService: LgspService) {
+        public translate: TranslateService, private lgspService: LgspService,
+        private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -58,6 +60,10 @@ export class FileStatusComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortBy, this.sortOrder, this.searchKey);
+    }
+
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {

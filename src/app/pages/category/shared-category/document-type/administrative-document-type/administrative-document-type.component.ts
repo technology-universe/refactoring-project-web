@@ -5,6 +5,7 @@ import { AdministrativeDocumentTypeModel } from '../../../shared/models/administ
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'app-administrative-document-type',
@@ -21,7 +22,10 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
   sortOrder: string = 'asc';
   searchKey: string = "";
 
-  constructor(public authService: AuthService, private router: Router, private administrativeDocumentTypeService: AdministrativeDocumentTypeService, public toast: ToastrService) { }
+  constructor(public authService: AuthService, private router: Router, 
+    private administrativeDocumentTypeService: AdministrativeDocumentTypeService, 
+    public toast: ToastrService,
+    private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     this.searchData(this.sortOrder, this.sortBy, this.searchKey)
@@ -31,6 +35,10 @@ export class AdministrativeDocumentTypeComponent implements OnInit {
     this.searchData(this.sortOrder, this.sortBy, this.searchKey);
   }
 
+  isAdmin() {
+    return this.userPermService.isAdmin()
+  }
+  
   searchData(sortOrder: string, sortBy: string, searchKey: string) {
     try {
       this.administrativeDocumentTypeService.searchAdministrativeDocumentTypes(sortBy, sortOrder, searchKey).subscribe(rs => {

@@ -11,6 +11,7 @@ import { formatDate } from '@angular/common';
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 
 @Component({
@@ -52,7 +53,8 @@ export class Level2Component implements OnInit {
 
     constructor(public authService: AuthService, private router: Router, private service: AdministrativeUnitService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
-        public translate: TranslateService, private lgspService: LgspService) {
+        public translate: TranslateService, private lgspService: LgspService,
+        private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -73,6 +75,10 @@ export class Level2Component implements OnInit {
         this.loadData(this.provinceCode);
     }
 
+    isAdmin() {
+        return this.userPermService.isAdmin()
+    }
+    
     async getProvince() {
         await this.service.getProvince('name', 'asc', '').toPromise().then(data => {
             let result = data as ApiReturnModel

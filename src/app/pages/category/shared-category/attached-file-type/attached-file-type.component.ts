@@ -9,6 +9,7 @@ import { TreeNode } from 'primeng/api';
 import { TreeService } from '@app/core/services/tree/tree.service';
 import { TreeNodeItem } from '@app/core/services/tree/tree-node-item';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-attached-file-type',
@@ -32,10 +33,14 @@ export class AttachedFileTypeComponent implements OnInit {
     listFiles: AttachedFileTypeModel[] = []
     constructor(public authService: AuthService, public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
-        private treeService: TreeService) { }
+        private treeService: TreeService, private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
         this.loadTreeTable()
+    }
+
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
 
     // json => tree
