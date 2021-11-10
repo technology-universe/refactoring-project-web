@@ -1,0 +1,26 @@
+.border-end {
+    border-right: 1px solid #eff2f7 !important;
+}
+
+.intro {
+    .title {
+        font-weight: bold;
+        font-size: 1rem;
+        margin-bottom: .5rem!important;
+    }
+    .sub-title {
+        font-size: .9rem;
+        color: #aaa;
+    }
+}
+
+.view-detail {
+    label {
+        font-size: .7rem;
+        text-decoration: none;
+        &:hover {
+            // color: #0091FE!important;
+            cursor: pointer;
+        }
+    }
+}
