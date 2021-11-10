@@ -1,6 +1,7 @@
 export class IconModel {
     id: string
     type: string
+    reportId: string
     description: string
     fileName: string
     fileContentType: string
