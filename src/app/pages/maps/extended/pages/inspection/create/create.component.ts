@@ -47,7 +47,6 @@ export class CreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.isCreatePage);
     if(!this.isCreatePage && this.idExtendLayer){
       this.isSelectedEnterprise = true;
       this.isHiddenMap = false;

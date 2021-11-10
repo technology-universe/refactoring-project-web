@@ -219,7 +219,6 @@ export class FormComponent implements OnInit {
   getLayerFields(layerCode, layerSubCode){
     this.allFields = [];
     this._returnData = {};
-    console.log(layerCode, layerSubCode);
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
