@@ -5,7 +5,7 @@
         <div *ngIf="isLoading" class="backSpin">
             <div class="spinner-border spiner text-primary"></div>
         </div>
-        <div class="mt-2" *ngIf="myCharts === undefined">
+        <div class="mt-2" *ngIf="title == ''">
             <i class="not-found-content">{{'global_not-found' | translate}}</i>
         </div>
         <div class="">

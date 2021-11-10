@@ -1,71 +1,65 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-file-document-multiple mdi-18px"></i></span>
+            <span class="page-title-icon bg-primary text-white mr-2"><i
+                    class="mdi mdi-file-document-multiple mdi-18px"></i></span>
             {{"sidebar-menu-major_handling_document_management" | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_document_management' | translate}}</li>
+                <li class="breadcrumb-item"><a href="javascript:;"
+                        class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
+                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_document_information' | translate}}
+                </li>
             </ol>
         </nav>
     </div>
     <div class="card full-height">
         <div class="card-body">
-            <div class="row">
-                <div class="col-12">
-                    <div class="group-right-items row">
-                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
-                        <searchbox [id]='"docessManagementSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                    </div>
-                </div>
-            </div>
+            <status-document [dataHeader]="dataHeader" (status)="statusCert($event)"></status-document>
+            <search-box></search-box>
+            <h4 class="titleStatus">{{titleStatus}}</h4>
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
-                                    <tr >
-                                        <th class="row-w-150">{{'doc-management-code' | translate}}</th>                            
-                                        <th >{{'doc-management-name' | translate}}</th>              
-                                        <th class="text-center row-w-100">{{'global_action' | translate}}</th>
+                                    <tr>
+
+                                        <th class="text-center" style="min-width: 150px;" *ngFor="let item of _objectData"
+                                            >
+                                            {{item}}
+                                        </th>
+
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalDocs > 0">
-                                    <tr *ngFor="let doc of listDocs">
-                                        <td class="pl-3">
-                                            <p *ngIf="doc.code" class="mb-1">{{doc.code}}</p>
-                                            <p *ngIf="!doc.code" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
-                                        </td>
-                                        <td>
-                                            <p *ngIf="doc.name" class="mb-1">{{doc.name}}</p>
-                                            <p *ngIf="!doc.name" class="not-found-content mb-1"><i>{{'global_no-infor' | translate}}</i></p>
-                                        </td>
-                                        <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(doc)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(doc)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                    <tr *ngFor="let row of listDocs; let i=index;" (click)="selectCert(row.id,i)">
+                                        <td class="pl-3 text-center" style="min-width: 150px;"
+                                            *ngFor="let col of objectData" [ngClass]="col === 'id' ? 'hiden' : ''">
+                                            <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' |
+                                                    translate}}</i></p>
                                         </td>
                                     </tr>
-                                </tbody> 
+                                </tbody>
                             </table>
                         </perfect-scrollbar>
                         <div class="mt-2" *ngIf="totalDocs == 0">
                             <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                        </div>  
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="card-footer">
             <div class="mt-2" *ngIf="totalDocs > 0">
-                <ngb-pagination 
-                    [(page)]="page" (pageChange)="changePage($event)"
-                    [pageSize]="pageSize" [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
+                    [collectionSize]="totalDocs" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
                     aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
-                </ngb-pagination> 
-            </div>  
+                </ngb-pagination>
+            </div>
         </div>
     </div>
 </div>
