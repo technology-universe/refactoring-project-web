@@ -66,7 +66,7 @@ export class TabsRecordComponent implements OnInit {
         this.reported.getDataTable(data.data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            console.log(result.data)
+            // console.log(result.data)
             this.allDataTable = [];
             // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
             this.allDataTable = result.data;
@@ -189,7 +189,7 @@ export class TabsRecordComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields);
+          // console.log(this.layerFields);
           this.getData()
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -253,6 +253,7 @@ export class TabsRecordComponent implements OnInit {
           //   field: b[0].name,
           //   value: this.allDataTable[i][key]
           // }
+          
           if (b.length == 0) {
             _dataDetail[key] = this.allDataTable[i][key];
 

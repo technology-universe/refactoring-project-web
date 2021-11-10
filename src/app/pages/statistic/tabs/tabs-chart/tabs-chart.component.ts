@@ -92,7 +92,6 @@ export class TabsChartComponent implements OnInit {
     if (data != null) {
       this.selectItem(data.item, data.id)
       this.indexSelectTab = data.id;
-
     }
   }
   private _selectItemInput: any = null;

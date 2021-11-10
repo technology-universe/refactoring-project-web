@@ -170,6 +170,8 @@
     "sidebar-menu-major_handling": "Xử lý nghiệp vụ",
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
     "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
+    "sidebar-menu-major_handling_document_information": "Thông tin hồ sơ",
+
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
     "sidebar-menu-indicators_planning": "Quản lý kế hoạch chỉ tiêu",
@@ -414,6 +416,20 @@
     "doc-management-code": "Mã hồ sơ",
 
     "document-management-title": "Quản lý hồ sơ",
+    "doc-management-search-box":"Tra cứu hồ sơ",
+    "document-unit": "Đơn vị",
+    "document-economic-sectors": "Lĩnh vực",
+    "document-type": "Loại hồ sơ",
+    "document-deparmant": "Phòng ban",
+    "document-receipt-number": "Số biên nhận",
+    "document-from-date": "Từ ngày",
+    "document-district": "Thành phố/Huyện",
+    "document-ward": "Phường/Xã",
+    "document-name-of-person-submit": "Họ tên người nộp",
+    "document-name-organization-unit": "Tên tổ chức/Đơn vị",
+    "document-type-submit": "Hình thức nộp",
+    "document-to-date": "Đến ngày",
+
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",

@@ -281,7 +281,7 @@ export class MainComponent implements OnInit {
     this.check();
     this.checkArea();
     this.checkCriterion();
-    this.data = {
+    let data = {
       objClassCode: this.selectionDataId,
       objClassSubCode: this.selectionDataSub,
       timeType: this.statisticByTimeId,
@@ -295,7 +295,7 @@ export class MainComponent implements OnInit {
       criteriaCode: this.selectionCriterionId
     }
 
-    this.callApi(this.data);
+    this.callApi(data);
 
     // this.test(this.data);
     // console.log(this.data)
@@ -315,7 +315,7 @@ export class MainComponent implements OnInit {
           this.toast.success(result.message);
           this.showOrHiden = true;
           this.statistictService.shreStatistic(this.data);
-
+          this.data=data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 

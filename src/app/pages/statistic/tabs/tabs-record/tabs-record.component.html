@@ -1,7 +1,5 @@
 <div class="card" >
-    <div class="mt-2" *ngIf="dataTable.length == 0">
-        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-    </div>
+
     <!-- <div class="row mt-1 tableStyle"> -->
     <!-- <div class="col-12"> -->
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -13,6 +11,9 @@
                             {{item}}</th>
                     </tr>
                 </thead>
+                <div class="mt-2" *ngIf="dataTable.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
                 <tbody *ngIf="dataTable.length > 0">
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"

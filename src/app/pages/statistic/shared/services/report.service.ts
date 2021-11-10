@@ -60,18 +60,6 @@ export class ReportService {
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
 
-
-
-    //////////////////////////////////////
-    // getListDataStatistic(searchKey: string) {
-    //     const headers = new HttpHeaders({
-    //         'Content-Type': 'application/json',
-    //         'Authorization': 'Bearer ' + this.token
-    //     });
-
-    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
-    //     return this.http.get(url, { headers: headers });
-    // }
     getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

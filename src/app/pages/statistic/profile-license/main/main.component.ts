@@ -304,8 +304,6 @@ export class MainComponent implements OnInit {
         departmentCode: this.selectionDepartmant,
         criteriaCode: "status",
         admstrProcedCode: this.selectionProcedureId
-        // admstrProcedCode: null
-
       }
       console.log(data);
 

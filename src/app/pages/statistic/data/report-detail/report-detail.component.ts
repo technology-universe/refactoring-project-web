@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { GenderComponent } from '@app/pages/category/shared-category/gender/gender.component';
 
 @Component({
   selector: 'report-detail',
@@ -36,7 +37,9 @@ export class ReportDetailComponent implements OnInit {
       this.generateTitle();
       if (this.cri != null && this.location != null && this.times != null || this.cri == null && this.location != null && this.times != null) {
         this.titleStatictis = this.times;
-        console.log(this.titleStatictis);
+        this.genderStatisticTitle();
+
+        // console.log(this.titleStatictis);
         this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
       }
     }
@@ -53,7 +56,7 @@ export class ReportDetailComponent implements OnInit {
   set statisticAPI(data: any) {
     if (data != null) {
       this._statisticData = data;
-      this.statisticData = {data:data};
+      this.statisticData = { data: data };
 
     }
     if (data == null) {
@@ -65,7 +68,13 @@ export class ReportDetailComponent implements OnInit {
 
   ngOnInit(): void {
   }
-
+  genderStatisticTitle() {
+    console.log(this.titleStatictis);
+    for (let i = 0; i < this.titleStatictis.length; i++) {
+      let arr = this.titleStatictis[i].name.split('/');
+      this.titleStatictis[i].name=arr[0];
+    }
+  }
   changeTab($event) {
     this.activeTab = $event.nextId;
     // let url =this.router.url;
@@ -90,10 +99,10 @@ export class ReportDetailComponent implements OnInit {
       }
       if (this._statisticData.timeType == "Month") {
         this._statisticData.month = this.currentSelect + 1;
-        this.statisticData =  { data: this._statisticData };
+        this.statisticData = { data: this._statisticData };
       }
       if (this._statisticData.timeType == "Year") {
-        
+
       }
     }
   }

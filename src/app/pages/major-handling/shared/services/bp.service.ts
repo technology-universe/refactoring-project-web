@@ -107,19 +107,19 @@ export class BPService {
                                 .replace("{searchKey}", searchKey);
     return this.http.get(url, {headers: headers});
   }
-  listPagingAdmstrDocs(admstrDocId: string, page: number, sort: string, sortBy:string, searchKey: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
+  // listPagingAdmstrDocs(admstrDocId: string, page: number, sort: string, sortBy:string, searchKey: string){
+  //   const headers = new HttpHeaders({
+  //     'Content-Type': 'application/json',
+  //     'Authorization': 'Bearer ' + this.token
+  //   });
     
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_DOCUMENT)
-                                .replace("{page}", "" + page)
-                                .replace("{sort}", sort)
-                                .replace("{sortBy}", sortBy)
-                                .replace("{searchKey}", searchKey);
-    return this.http.get(url, {headers: headers});
-  }
+  //   const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_DOCUMENT)
+  //                               .replace("{page}", "" + page)
+  //                               .replace("{sort}", sort)
+  //                               .replace("{sortBy}", sortBy)
+  //                               .replace("{searchKey}", searchKey);
+  //   return this.http.get(url, {headers: headers});
+  // }
 
   createAdmstrProced(data: any){
     const headers = new HttpHeaders({

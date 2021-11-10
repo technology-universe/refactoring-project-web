@@ -24,6 +24,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   objectData = [];
   newData = [];
   titleStatictis=[];
+  cri=[];
   type:string;
   static:any;
   layerFields: LayerFieldsModel[];
@@ -35,11 +36,13 @@ export class TabsRecordLicenseComponent implements OnInit {
   get dataRecord(): any { return this._dataRecord; }
   set dataRecord(dataRecord: any) {
     if (dataRecord != null) {
+      debugger
       this.show=true;
-      this.titleStatictis = dataRecord.cri;
+      this.cri = dataRecord.cri;
       this.type=dataRecord.type;
       this.static= dataRecord.static;
       this.title= dataRecord.title;
+      this.genderDataHeader(this.cri,dataRecord.count);
       if (dataRecord.type == 'GP') {
         this.getLayerFields("PBCertificate", "");
         // this.selectItem(dataRecord.cri[0],0);
@@ -102,7 +105,16 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
-
+  genderDataHeader(cri,data){
+    debugger
+    for(let i=0; i<data.length;i++){
+      let item = cri.filter(item => item.code === data[i].code);
+      if(item.length >0){
+        data[i].name = item[0].name;
+      }
+    }
+    this.titleStatictis= data;
+  }
   selectItem(item, id) {
     // debugger
     this.itemClicked =-1;
@@ -272,20 +284,6 @@ export class TabsRecordLicenseComponent implements OnInit {
     }
   }
   saveExcel1(){
-    let arr = this.newData;
-
-    let Heading = [['FirstName', 'Last Name', 'Email']];
-
-    //Had to create a new workbook and then add the header
-    const wb = XLSX.utils.book_new();
-    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet([]);
-    XLSX.utils.sheet_add_aoa(ws, Heading);
-
-    //Starting in the second row to avoid overriding and skipping headers
-    XLSX.utils.sheet_add_json(ws, arr, { origin: 'A4', skipHeader: true });
-
-    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-
-    XLSX.writeFile(wb, 'filename.xlsx');
+    
   }
 }
