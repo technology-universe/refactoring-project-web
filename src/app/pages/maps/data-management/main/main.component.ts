@@ -560,6 +560,7 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
     let obj = this.dataProcessingForActionObj(data) as any;
+    console.log(obj)
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
