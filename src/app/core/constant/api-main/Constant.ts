@@ -452,7 +452,6 @@ export const Constant = {
     INDICATOR_PLANFORECAST_DELETE: "IndicatorPlanForecast/{id}",
 
     INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
-    INDICATOR_PLANTARGET_PLANID: "IndicatorPlanTarget/PlanId/{id}",
     INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
     INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
     INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
@@ -488,7 +487,9 @@ export const Constant = {
     INDICATOR_ICON_CREATE: 'IndicatorIcon',
     INDICATOR_ICON_UPDATE: 'IndicatorIcon/{id}',
     INDICATOR_ICON_DELETE: "IndicatorIcon/{id}",
-    
+    INDICATOR_ICON_UPLOAD: "IndicatorIcon/upload/{id}",
+    INDICATOR_ICON_DOWNLOAD: "IndicatorIcon/download/{id}",
+
     INDICATOR_VALUETARGET_DETAIL: 'IndicatorValueTarget/{id}',
     INDICATOR_VALUETARGET_CREATE: 'IndicatorValueTarget',
     INDICATOR_VALUETARGET_UPDATE: 'IndicatorValueTarget/{id}',
