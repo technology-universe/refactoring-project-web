@@ -192,7 +192,7 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-
+        console.log({clickObjClass: this.clickObjClass});
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;

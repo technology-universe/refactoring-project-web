@@ -17,6 +17,7 @@ import { MapPlanningResultsComponent } from './selection-header-zoning/map/map.c
 // import { SelectionHeaderComponent } from './selection-header/selection-header.component';
 // import { SelecboxSingleChoiceComponent } from './selection-header/form/selecbox-single-choice/selecbox-single-choice.component';
 // import { SelecboxMultiChoiceComponent } from './selection-header/form/selecbox-multi-choice/selecbox-multi-choice.component';
+import { ZoningManagementModule } from '../zoning-management.module';
 
 
 @NgModule({
@@ -25,7 +26,8 @@ import { MapPlanningResultsComponent } from './selection-header-zoning/map/map.c
     CommonModule,
     PlanningResultsRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    ZoningManagementModule
   ]
 })
 export class PlanningResultsModule { }
