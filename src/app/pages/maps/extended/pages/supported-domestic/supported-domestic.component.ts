@@ -148,7 +148,7 @@ export class SupportedDomesticComponent implements OnInit {
   }
 
   create(){
-
+    this.routerService.navigate([`data-management/extended/${this.extendedCode}/create`], {queryParams: {}});
   }
 
   detail(id: string){
@@ -156,10 +156,14 @@ export class SupportedDomesticComponent implements OnInit {
   }
 
   edit(id: string){
-
+    this.routerService.navigate([`data-management/extended/${this.extendedCode}/update`, id], {queryParams: {}});
   }
 
   delete(id: string){
+
+  }
+
+  viewMap(){
 
   }
 }
