@@ -476,6 +476,8 @@
     "extended-management-menu_fairs_evt_foreign": "Hội chợ/sự kiện giao thương, xúc tiến thương mại nước ngoài",
     "extended-management-menu_fairs_evt_domestic": "Hội chợ/sự kiện giao thương, xúc tiến thương mại trong nước",
     "extended-management-menu_inspection": "Thanh tra - Kiểm tra",
+    "extended-management-select_time_placeholder": "--- Chọn thời gian ---",
+    "extended-management-select_ent_placeholder": "--- Chọn doanh nghiệp/cơ sở ---",
 
     "extended-management-supported_foreign_name": "Tên doanh nghiệp - cơ sở",
     "extended-management-supported_foreign_type": "Loại hình",
