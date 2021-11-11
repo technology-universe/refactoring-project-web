@@ -7,7 +7,7 @@ import { SupportedDomesticComponent } from './supported-domestic.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 import { CreateLinkDataComponent } from './detail/create-link-data/create-link-data.component';
-
+import { ExtendedModule } from '../../extended.module';
 
 @NgModule({
   declarations: [SupportedDomesticComponent, DetailComponent, CreateComponent, CreateLinkDataComponent],
@@ -15,7 +15,8 @@ import { CreateLinkDataComponent } from './detail/create-link-data/create-link-d
     CommonModule,
     SupportedDomesticRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    ExtendedModule
   ]
 })
 export class SupportedDomesticModule { }

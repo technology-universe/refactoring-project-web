@@ -1,8 +1,0 @@
-import { LayerListModel } from '@shared/models/layerlist.model';
-
-export class FormSubscribedModel {
-    dataLayer: LayerListModel;
-    extendedLayer: LayerListModel;
-    enterprise: any;
-}
-

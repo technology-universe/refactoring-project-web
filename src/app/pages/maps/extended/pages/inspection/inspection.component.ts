@@ -49,13 +49,13 @@ export class InspectionComponent implements OnInit {
     this.getListData(this.layerCode, this.layerSubCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
   create() {
-    this.router.navigate([`data-management/extended/inspection/create`]);
+    this.router.navigate([`data-management/extended/Inspection/create`]);
   }
   detail(id: string) {
-    this.router.navigate([`data-management/extended/inspection/detail/${id}`]);
+    this.router.navigate([`data-management/extended/Inspection/detail/${id}`]);
   }
   update(id: string) {
-    this.router.navigate([`data-management/extended/inspection/update/${id}`]);
+    this.router.navigate([`data-management/extended/Inspection/update/${id}`]);
   }
   delete(id: string) {
     this.title = "extended-management-delete-title";

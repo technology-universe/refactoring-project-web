@@ -109,7 +109,7 @@
                             </div>
                             <div class="col-3 pt-0 pb-0">
                                 <select class="form-control custom-select" [attr.disabled]="!selectionLinkYear ? true : null" (change)="onSelectionListLink($event)">
-                                    <option class="title" *ngIf="!selectionLinkYear" value="">--- Chọn năm ---</option>  
+                                    <option class="title" *ngIf="!selectionLinkYear" value="">{{'extended-management-select_time_placeholder' | translate}}</option>  
                                     <option *ngFor="let item of listLinkData" [value]="item.year" [selected]="selectionLinkYear == item.year"> 
                                         {{item.year}}
                                     </option>                        

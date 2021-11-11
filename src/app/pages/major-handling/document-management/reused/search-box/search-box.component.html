@@ -1,24 +1,23 @@
 <h4 class="mt-2">{{'doc-management-search-box' | translate}}</h4>
-<!-- (keydown.enter)="$event.preventDefault()" -->
 <form class="form" [formGroup]='actionFormGroup'>
     <div class="row">
         <div class="col-lg-6 col-md-12">
             <div class="row ">
-                <label for="unit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-unit' |
+                <label for="unit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'unit' |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="unit" formControlName="unit"
-                        placeholder="{{'document-unit' | translate}}">
+                        placeholder="{{'unit' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="sectors"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-economic-sectors' |
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'economic-sectors' |
                     translate}}
                 </label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="sectors" formControlName="sectors"
-                        placeholder="{{'document-economic-sectors' | translate}}">
+                        placeholder="{{'economic-sectors' | translate}}">
                 </div>
             </div>
             <div class="row ">
@@ -31,63 +30,63 @@
                 </div>
             </div>
             <div class="row ">
-                <label for="deparmant" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-deparmant'
+                <label for="deparmant" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'deparmant'
                     |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="deparmant" formControlName="deparmant"
-                        placeholder="{{'document-deparmant' | translate}}">
+                        placeholder="{{'deparmant' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="receiptNumber"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-receipt-number' |
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'receipt-number' |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="receiptNumber"
-                        formControlName="receiptNumber" placeholder="{{'document-receipt-number' | translate}}">
+                        formControlName="receiptNumber" placeholder="{{'receipt-number' | translate}}">
                 </div>
             </div>
             <div class="row ">
-                <label for="fromDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-from-date'
+                <label for="fromDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'from-date'
                     |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="date" class="form-control form-control-lg" id="fromDate" formControlName="fromDate"
-                        placeholder="{{'document-from-date' | translate}}">
+                        placeholder="{{'from-date' | translate}}">
                 </div>
             </div>
         </div>
         <div class="col-lg-6 col-md-12">
             <div class="row ">
-                <label for="district" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-district' |
+                <label for="district" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'district' |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="district"
-                        formControlName="district" placeholder="{{'document-district' | translate}}">
+                        formControlName="district" placeholder="{{'district' | translate}}">
                 </div>
             </div>
             <div class="row ">
-                <label for="ward" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-ward' |
+                <label for="ward" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'ward' |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="ward" formControlName="ward"
-                        placeholder="{{'document-ward' | translate}}">
+                        placeholder="{{'ward' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="namePersonSubmit"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-name-of-person-submit' |
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-of-person-submit' |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="namePersonSubmit"
                         formControlName="namePersonSubmit"
-                        placeholder="{{'document-name-of-person-submit' | translate}}">
+                        placeholder="{{'name-of-person-submit' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="organization"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-name-organization-unit' |
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-organization-unit' |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="organization"
@@ -96,19 +95,19 @@
             </div>
             <div class="row ">
                 <label for="typeSubmit"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-type-submit' |
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'type-submit' |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="typeSubmit" formControlName="typeSubmit"
-                        placeholder="{{'document-type-submit' | translate}}">
+                        placeholder="{{'type-submit' | translate}}">
                 </div>
             </div>
             <div class="row ">
-                <label for="toDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-to-date' |
+                <label for="toDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'to-date' |
                     translate}}:</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="date" class="form-control form-control-lg" id="toDate" formControlName="toDate"
-                        placeholder="{{'document-to-date' | translate}}">
+                        placeholder="{{'to-date' | translate}}">
                 </div>
             </div>
         </div>
