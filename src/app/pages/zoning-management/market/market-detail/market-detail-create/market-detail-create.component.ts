@@ -191,6 +191,9 @@ export class MarketDetailCreateComponent implements OnInit {
             typeDetail: form.marketDetailType ? typeDetailValue : null,
             shape: shape,
             marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới

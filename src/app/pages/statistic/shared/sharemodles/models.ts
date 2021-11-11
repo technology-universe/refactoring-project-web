@@ -101,7 +101,7 @@ export interface dataPBDoc {
 	]
 	}
 }
-export interface statisticPB {
+export interface statisticPBCert {
 	timeType: string,
 	year: number,
 	quarter: number,
@@ -109,7 +109,20 @@ export interface statisticPB {
 	fromDate: string,
 	toDate: string,
 	departmentCode: string,
-	criteriaCode: string
+	criteriaCode: string,
+	objClassCode:string,
+	objClassSubCode:string,
+}
+export interface statisticPBDoc{
+	timeType: string,
+	year: number,
+	quarter: number,
+	month: number,
+	fromDate: string,
+	toDate: string,
+	departmentCode: string,
+	criteriaCode: string,
+	admstrProcedCode: string
 }
 export const listStatisticExample: statistic[] = [
 	{

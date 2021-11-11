@@ -6,7 +6,7 @@
         <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
             <a class="nav-link border" (click)="selectItem(item,id)"
                 [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
-                [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
+                [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}  ({{item.value}})</a>
         </nav>
     </div>
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">

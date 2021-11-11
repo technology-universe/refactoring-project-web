@@ -12,6 +12,8 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
 
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
+import { ReportModel } from '../../shared/models/report.model';
+import { ReportService } from '../../shared/services/report.service';
 
 @Component({
 	selector: 'app-icon-create-modal',
@@ -33,16 +35,20 @@ export class IconCreateModalComponent implements OnInit {
 	isShow: boolean;
 	isUpload: boolean;
 
+	reports: ReportModel[] = [];
+
 	file: File;
 
 	constructor(private modalService: NgbModal
 		, private iconService: IconService
+		, public reportService: ReportService
 
 		, private http: HttpClient
 		, public toast: ToastrService
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {
+		this.loadReport();
 		this.resetForm();
 	}
 
@@ -50,6 +56,7 @@ export class IconCreateModalComponent implements OnInit {
 		this.actionFormGroup = new FormGroup({
 			id: new FormControl(''),
 			type: new FormControl(''),
+			reportId: new FormControl(''),
 			description: new FormControl(''),
 			path: new FormControl(''),
 			show: new FormControl(''),
@@ -80,6 +87,23 @@ export class IconCreateModalComponent implements OnInit {
 		return this.actionFormGroup.controls;
 	}
 
+	async loadReport() {
+        try {
+            const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+            if (result.code == 0) {
+                this.reports = result.data;
+                this.actionFormGroup.patchValue({
+                    "report": this.reports[0].type,
+                    "reportId": this.reports[0].reportId
+                });
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+    }
+
 	async loadData() {
 		try {
 			const result = <ApiReturnModel>await this.iconService.getDetail(this.iconId).toPromise();
@@ -89,6 +113,7 @@ export class IconCreateModalComponent implements OnInit {
 				this.actionFormGroup.setValue({
 					"id": this.iconDetail.id,
 					"type": this.iconDetail.type,
+					"reportId": this.iconDetail.type,
 					"description": this.iconDetail.description,
 					"path": this.iconDetail.path,
 					"show": this.iconDetail.show
@@ -126,6 +151,7 @@ export class IconCreateModalComponent implements OnInit {
 			try {
 				const reqObjectData = {
 					"type": data.type,
+					"reportId": data.reportId,
 					"description": data.description,
 					"fileName": data.fileName,
 					"fileContentType": data.fileContentType,

@@ -11,8 +11,8 @@ import { SelectionExtendedComponent } from './selection-extended/selection-exten
 import { DatalistExtendedComponent } from './datalist-extended/datalist-extended.component';
 import { FormComponent } from './selection-header/form/form.component';
 import { SelectionHeaderComponent } from './selection-header/selection-header.component';
-import { SelecboxSingleChoiceComponent } from './selection-header/form/selecbox-single-choice/selecbox-single-choice.component';
-import { SelecboxMultiChoiceComponent } from './selection-header/form/selecbox-multi-choice/selecbox-multi-choice.component';
+import { SelecboxSingleChoiceComponent } from './reused/selecbox-single-choice/selecbox-single-choice.component';
+import { SelecboxMultiChoiceComponent } from './reused/selecbox-multi-choice/selecbox-multi-choice.component';
 
 @NgModule({
   declarations: [
@@ -31,6 +31,10 @@ import { SelecboxMultiChoiceComponent } from './selection-header/form/selecbox-m
     ExtendedRoutingModule,
     SharedModule,
     ReusedModule
+  ],
+  exports: [
+    SelecboxSingleChoiceComponent,
+    SelecboxMultiChoiceComponent,
   ]
 })
 export class ExtendedModule { }

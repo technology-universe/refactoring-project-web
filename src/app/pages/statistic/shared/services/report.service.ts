@@ -14,9 +14,8 @@ import autoTable from 'jspdf-autotable';
 import { jsPdfTable } from '../sharemodles/font';
 import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
-import { statisticPB } from '../sharemodles/models';
+import { statisticPBCert, statisticPBDoc } from '../sharemodles/models';
 import * as moment from 'moment';
-import { constants } from 'buffer';
 
 
 @Injectable()
@@ -61,18 +60,6 @@ export class ReportService {
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
 
-
-
-    //////////////////////////////////////
-    // getListDataStatistic(searchKey: string) {
-    //     const headers = new HttpHeaders({
-    //         'Content-Type': 'application/json',
-    //         'Authorization': 'Bearer ' + this.token
-    //     });
-
-    //     const url = this.systemApiUrl.concat(Constant.STATISTIC_GET_LIST_DATA).replace("{searchKey}", searchKey);
-    //     return this.http.get(url, { headers: headers });
-    // }
     getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -107,6 +94,16 @@ export class ReportService {
         const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CRITERION)
             .replace("{code}", code)
             .replace("{subCode}", subCode)
+        return this.http.get(url, { headers: headers });
+    }
+    getListTypeObjCert(code: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(ContantDepartment.DEPART_OBJECT_CLASS_GET_LIST)
+            .replace("{code}", code)
         return this.http.get(url, { headers: headers });
     }
     getListDistrict(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
@@ -233,13 +230,15 @@ export class ReportService {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
         });
-        const url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
+        var url = `${this.mainApiUrl}${Constant.GET_RECORD_BY_LAYER}${urlj}`
             .replace('{layer}', layer)
             .replace('{subCode}', subCode)
             .replace('{sortBy}', sortBy)
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
-        // console.log(url)
+        url=url.replace(/&+/g, '&');
+        // console.log(url);
+
         return this.http.get<any>(url, { headers: headers })
     }
     getDataExcel(layer: string, subCode: string, sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
@@ -265,7 +264,7 @@ export class ReportService {
     //     return this.http.get(url, { headers: headers, responseType:'blob'});
     // }
     ////////////////////////////////
-    createStatisticPB(data: statisticPB) {
+    createStatisticPB(data: statisticPBCert) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -286,7 +285,7 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url)
+        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
     createStatisticPBDocRecord(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '', urlj: string) {
@@ -299,11 +298,11 @@ export class ReportService {
             .replace('{sortOrder}', sortOrder)
             .replace('{searchKey}', searchKey)
         url=url.replace(/&+/g, '&')
-        // console.log(url)
+        // console.log(url);
         return this.http.get<any>(url, { headers: headers })
     }
 
-    createStatisticPBDoc(data: statisticPB) {
+    createStatisticPBDoc(data: statisticPBDoc) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,
@@ -451,6 +450,7 @@ export class ReportService {
         })
     }
     checkDataCallApiRecord(data) {
+        // debugger
         var url = "";
         if (data.wardCode != null && data.wardCode != 'all') {
             url = `wardCode=${data.wardCode}`;
@@ -476,6 +476,9 @@ export class ReportService {
         if(data.departmentCode != 'all'){
             url = `departmentCode=${data.departmentCode}`;
         }
+        if(data.admstrProcedCode != 'all'){
+            url = url +`&admstrProcedCode=${data.admstrProcedCode}`;
+        }
         if (data.criteriaCode != null) {
             url = url + `&statuses=${code}`;
         }
@@ -483,9 +486,16 @@ export class ReportService {
         return url
     }
     checkDataCallApiRecordPBCert(data,code) {
+        // debugger
         var url = "";
         if(data.departmentCode != 'all'){
             url = `departmentCode=${data.departmentCode}`;
+        }
+        if(data.objClassCode != 'all'){
+            url = url+ `&objClassCode=${data.objClassCode}`;
+        }
+        if(data.objClassSubCode != null){
+            url = `&objClassSubCode=${data.objClassSubCode}`;
         }
         if (data.criteriaCode == 'Status') {
             url = url + `&statuses=${code}`;

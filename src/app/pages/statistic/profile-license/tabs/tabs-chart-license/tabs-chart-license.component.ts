@@ -61,13 +61,14 @@ export class TabsChartLicenseComponent implements OnInit {
       }
     }
     if (dataChart == null) {
+      // debugger
+      this.myCharts.destroy();     
       this.title = '';
       this.titleStatictis = [];
       this.dataTableAll = [];
       this.dataCharts = [];
       this.label = [];
       this.show = false;
-
     }
   }
   private _dataChart = null;
@@ -308,14 +309,7 @@ export class TabsChartLicenseComponent implements OnInit {
       worksheet.addImage(logo, currentCell);
       // cellEnd = currentCell;  
     }
-    // console.log(cellEnd)
-    // worksheet.getCell(`B${currentCellRows + 2}`).value = "Phụ trách bộ phận";
-    // worksheet.getCell(`B${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
-    // worksheet.getCell(`B${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
 
-    // worksheet.getCell(`I${currentCellRows + 2}`).value = "Người báo cáo";
-    // worksheet.getCell(`I${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
-    // worksheet.getCell(`I${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
   }
 
   saveExcel() {

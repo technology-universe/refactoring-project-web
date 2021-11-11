@@ -58,7 +58,6 @@ export class MainComponent implements OnInit {
     ngOnInit(): void {
         this.treeNodes = []
         this.loadTreeTable();
-        this.getCurrentObjClass();
     }
 
     checkPermission(objClass: ObjClassModel, type: PermissionType) {
@@ -131,6 +130,8 @@ export class MainComponent implements OnInit {
 
                     this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
                     this.treeService.nodeArray = []
+                    
+                    this.getCurrentObjClass();
 
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

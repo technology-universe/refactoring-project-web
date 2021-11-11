@@ -18,12 +18,14 @@ export class SelectboxWSearchComponent implements OnInit {
   showingData: any = [];
   firstTitle: string = "";
   isShowSearchBox: boolean = false;
+  isShowCode: boolean = false;
 
   constructor() {
   }
 
   ngOnInit(): void {
     this.firstTitle = this.title;
+    if (this.title === "zoning-management-code") this.isShowCode = true;
   }
 
   onClickDropdown() {
@@ -47,7 +49,12 @@ export class SelectboxWSearchComponent implements OnInit {
   }
 
   selectedRow(data) {
-    this.title = data.name;
+    if (this.isShowCode) {
+      this.title = data.code;
+    } else {
+      this.title = data.name;
+    }
+    
     this.onSelect.emit({
       id: data.id,
       data: data
