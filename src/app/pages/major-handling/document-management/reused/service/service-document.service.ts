@@ -7,7 +7,8 @@ import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { statisticPBDoc } from '../model';
+import { statisticPBDoc } from '../model/model';
+
 
 @Injectable({
   providedIn: 'root'
@@ -44,6 +45,16 @@ export class DocumentService {
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey);
+    return this.http.get(url, { headers: headers });
+  }
+  getDocsByID(id:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
+      .replace("{id}", id);
     return this.http.get(url, { headers: headers });
   }
   getLayerFields(layerCode, layerSubCode){

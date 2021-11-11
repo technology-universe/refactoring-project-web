@@ -8,6 +8,9 @@ import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
 import { StatusDocumentComponent } from './reused/status-document/status-document.component';
 import { SearchBoxDocumentComponent } from './reused/search-box/search-box.component';
+import { InfoGeneralComponent } from './detail/tabs/info-general/info-general.component';
+import { InfoSubmittedComponent } from './detail/tabs/info-submitted/info-submitted.component';
+import { FileAttachComponent } from './detail/tabs/file-attach/file-attach.component';
 
 
 @NgModule({
@@ -16,7 +19,10 @@ import { SearchBoxDocumentComponent } from './reused/search-box/search-box.compo
     DetailComponent, 
     UpdateComponent, 
     StatusDocumentComponent,
-    SearchBoxDocumentComponent
+    SearchBoxDocumentComponent,
+    InfoGeneralComponent,
+    InfoSubmittedComponent,
+    FileAttachComponent
   ],
   imports: [
     CommonModule,

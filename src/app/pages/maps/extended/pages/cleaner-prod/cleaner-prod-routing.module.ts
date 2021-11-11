@@ -8,6 +8,7 @@ import { AuthGuard } from '@core/guard/auth.guard';
 const routes: Routes = [
   { path: '', canActivate:[AuthGuard], component: CleanerProdComponent },
   { path: 'create', canActivate:[AuthGuard], component: CreateComponent },
+  { path: 'createByCode/:code', canActivate:[AuthGuard], component: CreateComponent },
   { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
   { path: 'detail/:id', canActivate:[AuthGuard], component: DetailComponent },
 ];

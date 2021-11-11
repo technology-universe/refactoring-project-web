@@ -32,6 +32,21 @@ export class ExtendedDataService {
     return this.http.get(url, {headers: headers});
   }
 
+  public getObjClassByCodeAndSubCode(layerCode: string, layerSubCode: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
+                              .replace("{code}", layerCode);
+
+    if (layerSubCode) url = url.replace("{subCode}", layerSubCode)
+    else url = url.replace("&subCode={subCode}", "")
+    
+    return this.http.get(url, {headers: headers});
+  }
+
   public getListObjFieldsByCode(layerCode: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
