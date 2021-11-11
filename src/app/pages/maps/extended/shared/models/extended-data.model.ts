@@ -22,6 +22,13 @@ export class BaseEntModel {
     "updatedAt": string;
 }
 
+export class EconomicSectorModel {
+  "code": string;
+  "name": string;
+  "level": string;
+  "id": string;
+}
+
 export class SupportedDomesticModel {
     "id": string;
     "code": string;
@@ -55,11 +62,40 @@ export class SupportedDomesticModel {
     "updatedAt": string;
 }
 
-export class EconomicSectorModel {
+export class SupportedForeignModel {
+  "id": string;
+  "code": string;
+  "name": string;
+  "address": string;
+  "phoneNumber": string;
+  "website": string;
+  "email": string;
+  "note": string;
+  "businessType": {
     "code": string;
     "name": string;
-    "level": string;
+    "objClass": string;
     "id": string;
+  };
+  "product": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "qualityStandards": string;
+  "supportContent": string;
+  "distSystem": string;
+  "majorMarket": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "status": number;
+  "statusUpdAt": string;
+  "createdAt": string;
+  "updatedAt": string;
 }
 
 export class CapacityManagDomesticModel {
