@@ -27,31 +27,40 @@ export class SearchBoxDocumentComponent implements OnInit {
 
   ngOnInit(): void {
   }
-  get firstName() {
-    return this.actionFormGroup.get('firstName');
+  get unit() {
+    return this.actionFormGroup.get('unit');
   }
-  get lastName() {
-    return this.actionFormGroup.get('lastName');
+  get sectors() {
+    return this.actionFormGroup.get('sectors');
   }
-  get email() {
-    return this.actionFormGroup.get('email');
+  get type() {
+    return this.actionFormGroup.get('type');
   }
-  get phone() {
-    return this.actionFormGroup.get('phone');
+  get organization() {
+    return this.actionFormGroup.get('organization');
   }
-  get secondPhone() {
-    return this.actionFormGroup.get('secondPhone');
+  get toDate() {
+    return this.actionFormGroup.get('toDate');
   }
-  get avatarUrl() {
-    return this.actionFormGroup.get('avatarUrl');
+  get typeSubmit() {
+    return this.actionFormGroup.get('typeSubmit');
   }
-  get address() {
-    return this.actionFormGroup.get('address');
+  get deparmant() {
+    return this.actionFormGroup.get('deparmant');
   }
-  get birthday() {
-    return this.actionFormGroup.get('birthday');
+  get receiptNumber() {
+    return this.actionFormGroup.get('receiptNumber');
   }
-  get gender() {
-    return this.actionFormGroup.get('gender');
+  get fromDate() {
+    return this.actionFormGroup.get('fromDate');
+  }
+  get district() {
+    return this.actionFormGroup.get('district');
+  }
+  get ward() {
+    return this.actionFormGroup.get('ward');
+  }
+  get namePersonSubmit() {
+    return this.actionFormGroup.get('namePersonSubmit');
   }
 }
