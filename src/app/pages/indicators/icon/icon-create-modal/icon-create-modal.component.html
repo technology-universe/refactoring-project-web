@@ -46,15 +46,18 @@
                 <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{"file-upload-choose-file" | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
                     <div class="custom-file">
-                        <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)">
+                        <input type="file" class="form-control mb-2 custom-file-input" id="fileInput" (change)="onFileSelected($event)" (click)="onFileClick($event)">
                         <label class="custom-file-label" for="fileInput">{{"file-upload-choose-file" | translate}}</label>
                     </div>
                 </div>
             </div>
 
             <div class="row ml-2" *ngIf="isUpload">
-                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Tên tải lên:</label>
-                <div class="col-lg-8 col-md-7 pt-3">{{file.name}}</div>
+                <label for="code" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">File tải lên:</label>
+                <div class="col-lg-8 col-md-7 pt-3">
+                    {{file.name}}
+                    <button *ngIf="isUpload" type="button" class="btn btn-danger p-2 ml-1" style="padding: 0.7rem !important" (click)="onFileDelete()"><i class="mdi mdi-delete"></i></button>
+                </div>
             </div>
 
             <div class="row ml-2">

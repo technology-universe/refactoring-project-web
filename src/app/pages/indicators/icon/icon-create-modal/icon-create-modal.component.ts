@@ -197,9 +197,18 @@ export class IconCreateModalComponent implements OnInit {
 		}
 	}
 
+	onFileClick($event){
+		$event.target.value = '';
+	}
+
 	onFileSelected($event) {
 		this.file = $event.target.files[0] as File;
 		this.isUpload = true;
+	}
+
+	onFileDelete(){
+		this.file = null;
+		this.isUpload = false;
 	}
 
 	uploadFile() {
@@ -215,9 +224,9 @@ export class IconCreateModalComponent implements OnInit {
 
 			const url = mainApiUrl.concat(Constant.INDICATOR_ICON_UPLOAD).replace('{id}', this.iconId);
 			this.http.post(url, formData, { headers: headers }).subscribe(rs => {
-				this.toast.success("Upload icon thành công");
+				this.toast.success(this.translate.instant("indicator-icon-upload-success"));
 			}, error => {
-				this.toast.error(this.translate.instant("file-upload-fail"));
+				this.toast.error(this.translate.instant("indicator-icon-upload-fail"));
 			})
 		}
 	}

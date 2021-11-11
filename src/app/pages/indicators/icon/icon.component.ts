@@ -6,13 +6,13 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { TranslateService } from '@ngx-translate/core';
 import { Location } from '@angular/common';
 import { environment } from '@env/environment';
+import { Constant } from '@app/core/constant/api-main/Constant';
 
 import { IconModel } from '../shared/models/icon.model';
 import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
-import { Constant } from '@app/core/constant/api-main/Constant';
 
 @Component({
 	selector: 'app-icon',
@@ -21,7 +21,7 @@ import { Constant } from '@app/core/constant/api-main/Constant';
 })
 export class IconComponent implements OnInit {
 	apiUrl = environment.MAIN_API_URL;
-	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 	
 	icons: IconModel[] = [];
 	reports: ReportModel[] = [];

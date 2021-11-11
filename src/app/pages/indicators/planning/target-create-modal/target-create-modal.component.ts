@@ -9,8 +9,11 @@ import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 import { environment } from '@env/environment';
+import { Constant } from '@app/core/constant/api-main/Constant';
+import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
@@ -26,10 +29,10 @@ import { IconService } from '../../shared/services/icon.service';
 	styleUrls: ['./target-create-modal.component.scss']
 })
 export class TargetCreateModalComponent implements OnInit {
-	apiUrl = environment.SYSTEM_API_URL.slice(0, -1);
+	apiUrl = environment.MAIN_API_URL;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 
-	@ViewChild(FileUploadComponent) uploadFileModal;
-	@ViewChild('modal') private modalContent: TemplateRef<TargetCreateModalComponent>
+	@ViewChild('targetCreateModal') private modalContent: TemplateRef<TargetCreateModalComponent>
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
@@ -57,21 +60,26 @@ export class TargetCreateModalComponent implements OnInit {
 	valueUnitName: string;
 	amountUnitName: string;
 
+	file: File;
+	isUpload: boolean;
+
 	constructor(public service: TargetService
 		, private planTargetService: PlanTargetService
 		, private unitService: UnitService
 		, private iconService: IconService
 
+		, private http: HttpClient
 		, private modalService: NgbModal
 		, public toast: ToastrService
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {
 		this.loadUnit();
-		this.loadIcon();
+		//this.loadIcon();
 		this.resetForm();
 		this.hideTree = true;
 		this.hideIcon = true;
+		this.isUpload = false;
 	}
 
 	resetForm() {
@@ -102,6 +110,8 @@ export class TargetCreateModalComponent implements OnInit {
 
 		this.hideTree = true;
 		this.hideIcon = true;
+		this.file = null;
+		this.isUpload = false;
 	}
 
 	open() {
@@ -135,6 +145,10 @@ export class TargetCreateModalComponent implements OnInit {
 		return this.actionFormGroup.get('parentText');
 	}
 
+	get iconId() {
+		return this.actionFormGroup.get('iconId');
+	}
+
 	get actionFormGroupComtrol() {
 		return this.actionFormGroup.controls;
 	}
@@ -154,7 +168,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	async loadIcon() {
 		try {
-			const result = <ApiReturnModel>await this.iconService.getList().toPromise();
+			const result = <ApiReturnModel>await this.iconService.search("2", this.reportId ? this.reportId : "description", "asc", "", "").toPromise();
 			if (result.code == 0) {
 				this.icons = result.data.filter(x => x.show == "1");
 			} else {
@@ -228,6 +242,27 @@ export class TargetCreateModalComponent implements OnInit {
 			return;
 		}
 
+		// Tạo icom mới
+		if(this.isUpload) {
+			const reqIconData = {
+				"type": "2",
+				"reportId": this.reportId,
+				"description": data.name,
+				"fileName": this.file.name,
+				"fileContentType": this.file.type,
+				"path": "",
+				"show": "1",
+			}
+			const resultIcon = <ApiReturnModel>await this.iconService.create(reqIconData).toPromise();
+			if (resultIcon.code == 0) {
+				let iconDetail : IconModel = resultIcon.data;
+				data.iconId = iconDetail.id;
+				this.uploadFile(iconDetail.id);
+			} else {
+				this.toast.error(resultIcon.message);
+			}
+		}
+
 		if (data.id.toString() === '') {
 			// Tạo mới
 			try {
@@ -284,7 +319,6 @@ export class TargetCreateModalComponent implements OnInit {
 		} else {
 			// Cập nhật
 			try {
-				data.parentId = null;
 				data.planTargetId = null;
 
 				this.service.update(data).subscribe(rs => {
@@ -425,39 +459,37 @@ export class TargetCreateModalComponent implements OnInit {
 		this.hideIcon = true;
 	}
 
-	openUploadFileModal() {
-		this.uploadFileModal.open();
+	onFileClick($event){
+		$event.target.value = '';
 	}
 
-	closeUploadFileModal() {
-		this.uploadFileModal.close();
+	onFileSelected($event) {
+		this.file = $event.target.files[0] as File;
+		this.isUpload = true;
 	}
 
-	async submitUploadFile($event) {
-		this.closeUploadFileModal();
+	onFileDelete(){
+		this.file = null;
+		this.isUpload = false;
+	}
 
-		if ($event) {
-			let a = document.createElement('a');
-			a.href = $event;
-			let uploadPath = a.href.replace(a.origin, "");
+	uploadFile(iconId: string) {
+		if (this.isUpload && iconId) {
+			let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+			let mainApiUrl = environment.MAIN_API_URL;
 
-			// Tạo IconModel
-			const reqObjectData = {
-				"description": this.name.value ? this.name.value : ("Icon chỉ tiêu " + (new Date().getTime())),
-				"path": uploadPath,
-				"show": "1",
-			}
+			const headers = new HttpHeaders({
+				'Authorization': 'Bearer ' + token
+			});
+			const formData = new FormData();
+			formData.append('file', this.file);
 
-			const result = <ApiReturnModel>await this.iconService.create(reqObjectData).toPromise();
-			if (result.code == 0) {
-				let icon: IconModel = result.data;
-
-				this.actionFormGroup.patchValue({
-					"iconId": icon.id,
-					"iconImage": icon.description
-				});
-			}
-			this.loadIcon();
+			const url = mainApiUrl.concat(Constant.INDICATOR_ICON_UPLOAD).replace('{id}', iconId);
+			this.http.post(url, formData, { headers: headers }).subscribe(rs => {
+				this.toast.success(this.translate.instant("indicator-icon-upload-success"));
+			}, error => {
+				this.toast.error(this.translate.instant("indicator-icon-upload-fail"));
+			})
 		}
 	}
 }
