@@ -178,7 +178,7 @@ export class CreateComponent implements OnInit {
 
   back() {
     // this.router.navigate(['data-management/extended'], { queryParams: {} });
-    this.router.navigate(["data-management/extended/inspection"]);
+    this.router.navigate(["data-management/extended/Inspection"]);
   }
   //#endregion
 

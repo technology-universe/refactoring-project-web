@@ -55,10 +55,12 @@ export class DetailComponent implements OnInit {
   }
 
   back() {
-    this.router.navigate(["data-management/extended/inspection"]);
+    this.router.navigate(["data-management/extended/Inspection"]);
   }
   //#region Function UI
+  selectionLinkYear: string = "";
   onSelectTime($event) {
+    console.log($event)
     let selctionItem = $event.data;
     // this.curId = selctionItem.id;
     this._returnData =  this.filterNotInputFields(this.allFields, this.dictExtendInfoData[selctionItem.id]);
@@ -69,6 +71,16 @@ export class DetailComponent implements OnInit {
     } else {
       return -1
     }
+  }
+  selectionLinkTime: boolean = true;
+  createLink(){
+
+  }
+  updateLink(){
+
+  }
+  deleteLink(){
+
   }
   //#endregion
   //#region Function Data

@@ -17,142 +17,117 @@
     </div>
     <div class="card">
         <div class="card-body">
-            <div>
-                <div class="header-selection">
-                    <div class="row">
-                        <p class="text-recommend text-overflow mb-0 col-12 pl-3 pb-0">
-                            <!-- {{'extended-management-selection_recommend' | translate}} -->
-                            <!-- {{setExtendedName()}} -->
-                            <!-- {{selectionExtendedLayer.name}} -->
-                        </p>
-                        <div class="col-md-6 col-12 pl-3 pr-3">
-                            <div class="title">
-                                <!-- <span>{{'extended-management-data_layer-title' | translate}}</span> -->
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">Thông tin cơ bản</label>
+                        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
+                            [config]="scrollbarConfig">
+                            <div *ngIf="allFieldEnts" class="group-content">
+                                <div class="row" *ngFor="let item of _returnDataEnt | keyvalue: orderBySeqNumber">
+                                    <ng-container *ngIf="item.key != 'Code'">
+                                        <div class="col-3">
+                                            <label class="title">{{item.value.name}}:</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="content" *ngIf="item.value.type == 'string'">
+                                                {{item.value.value}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value.type == 'double' || item.value.type == 'int'">
+                                                {{item.value.value}}
+                                            </div>
+                                            <div class="content" *ngIf="item.value.type == 'Date'">
+                                                {{item.value.value}}
+                                            </div>
+                                            <div class="content" *ngIf="item.value.type == 'DateTime'">
+                                                {{item.value.value}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value.type == 'ObjType' && item.value.value">
+                                                {{item.value.value.name}}</div>
+                                            <div class="content" *ngIf="!item.value.value"><i
+                                                    class="not-found-content">{{'global_no-infor' |
+                                                    translate}}</i></div>
+                                        </div>
+                                    </ng-container>
+                                </div>
                             </div>
-                            <div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-12 pl-3 pr-3">
-                            <!-- <div class="title"> -->
-                            <!-- <span>{{'extended-management-enterprise-title' | translate}}</span> -->
-                            <!-- <span>Thời gian thanh tra - kiểm tra</span> -->
-                            <!-- </div> -->
-                            <div>
-                                <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                    [data]="listTime" [title]="'extended-management-time-inspection-placeholder'"
-                                    (onSelect)="onSelectTime($event)"></selectbox-w-search>
-                            </div>
-                        </div>
+                        </perfect-scrollbar>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div class="popup-content">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor">
                         <div class="row">
-                            <div class="col-md-6 col-12 pl-3 pr-3 card-style">
-                                <div class="card-header pr-0 header-backgroud">Thông tin doanh nghiệp/cơ sở thanh tra - kiểm tra</div>
-                                <div class="card-body pr-1">
-                                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
-                                        [config]="scrollbarConfig">
-                                        <div *ngIf="allFields" class="popup-content">
-                                            <div *ngFor="let item of _returnDataEnt | keyvalue: orderBySeqNumber">
-                                                <div class="row popup-row align-items-centert">
-                                                    <div class="col-5 p-1">
-                                                        <span
-                                                            class="popup-content-title font-weight-bold">{{item.value.name}}:</span>
-                                                    </div>
-                                                    <div class="col-7 p-1">
-                                                        <span *ngIf="item.value.type == 'string'" type="text"
-                                                            class="mb-2">{{item.value.value}}</span>
-                                                        <span
-                                                            *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                                            type="number"
-                                                            class="mb-2">{{item.value.value}}</span>
-                                                        <span *ngIf="item.value.type == 'Date'" type="date"
-                                                            class="mb-2">{{item.value.value}}</span>
-                                                        <span *ngIf="item.value.type == 'DateTime'" type="datetime"
-                                                            class="mb-2">{{item.value.value}}</span>
-                                                        <span *ngIf="item.value.type == 'ObjType' && item.value.value"
-                                                            type="text" class="mb-2">{{item.value.value.name}}</span>
-                                                        <!-- <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
-                                                            class="mb-2">
-                                                            <selecbox-multi-choice
-                                                                [searchId]="'searchForSelectMultiChoice'"
-                                                                [apiUrl]="item.value.apiUrl"
-                                                                [currentValue]="item.value.value"
-                                                                (onSelect)="item.value.value = $event">
-                                                            </selecbox-multi-choice>
-                                                        </div> -->
-                                                        <span *ngIf="!item.value.value"
-                                                            class="not-found-content"><i>{{'global_no-infor' |
-                                                                translate}}</i></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </perfect-scrollbar>
-                                </div>
+                            <div class="col-9 pt-0 pb-0">
+                                <label class="group-label">Thông tin thanh tra - kiểm tra</label>
                             </div>
-                            <div class="col-md-6 col-12 pl-3 pr-3 card-style">
-                                <div class="card-header pr-0 header-backgroud">
-                                    <div class="row">
-                                        <div class = "col-8">Thông tin thanh tra - kiểm tra</div>
-                                        <div class = "col-4">
-                                            <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                                [data]="listTime" [title]="'extended-management-time-inspection-placeholder'"
-                                                (onSelect)="onSelectTime($event)"></selectbox-w-search>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-body pr-0">
-                                    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
-                                        [config]="scrollbarConfig">
-                                        <div *ngIf="allFields" class="popup-content">
-                                            <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
-                                                <div *ngIf="item.key != 'Code'"
-                                                    class="row popup-row align-items-center">
-                                                    <!-- <div class="popup-content"> -->
-                                                        <div class="col-5 p-1">
-                                                            <span
-                                                                class="popup-content-title font-weight-bold">{{item.value.name}}:</span>
-                                                        </div>
-                                                        <div class="col-7 p-1">
-                                                            <span *ngIf="item.value.type == 'string'" type="text"
-                                                                class="mb-2">{{item.value.value}}</span>
-                                                            <span
-                                                                *ngIf="item.value.type == 'double' || item.value.type == 'int'"
-                                                                type="number"
-                                                                class="form-control mb-2">{{item.value.value}}</span>
-                                                            <span *ngIf="item.value.type == 'Date'" type="date"
-                                                                class="form-control mb-2">{{item.value.value}}</span>
-                                                            <span *ngIf="item.value.type == 'DateTime'" type="datetime"
-                                                                class="form-control mb-2">{{item.value.value}}</span>
-                                                            <span
-                                                                *ngIf="item.value.type == 'ObjType' && item.value.value"
-                                                                type="text"
-                                                                class="mb-2">{{item.value.value.name}}</span>
-                                                            <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
-                                                                class="mb-2">
-                                                                <selecbox-multi-choice
-                                                                    [searchId]="'searchForSelectMultiChoice'"
-                                                                    [apiUrl]="item.value.apiUrl"
-                                                                    [currentValue]="item.value.value"
-                                                                    (onSelect)="item.value.value = $event">
-                                                                </selecbox-multi-choice>
-                                                            </div>
-                                                            <span *ngIf="!item.value.value"
-                                                                class="not-found-content"><i>{{'global_no-infor' |
-                                                                    translate}}</i></span>
-                                                        </div>
-                                                    <!-- </div> -->
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </perfect-scrollbar>
-                                </div>
+                            <div class="col-3 pt-0 pb-0">
+                                <select class="form-control custom-select"
+                                    [attr.disabled]="!selectionLinkYear ? true : null"
+                                    (change)="onSelectTime($event)">
+                                    <option class="title" *ngIf="!selectionLinkTime" value="">
+                                        {{'extended-management-time-inspection-placeholder' | translate}}</option>
+                                    <option *ngFor="let item of listTime" [value]="listTime.id"
+                                        [selected]="selectionLinkYear == item.name">
+                                        {{item.name}}
+                                    </option>
+                                </select>
+                                <!-- <div class="form-control custom-select">
+                                    <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
+                                        [data]="listTime" [title]="'extended-management-time-inspection-placeholder'"
+                                        (onSelect)="onSelectTime($event)"></selectbox-w-search>
+                                </div> -->
                             </div>
                         </div>
+                        <div class="text-right mt-2">
+                            <button class="btn btn-success p-2" (click)="createLink()"
+                                title="{{'global_create' | translate}}"><span class="mdi mdi-plus"></span></button>
+                            <button class="btn btn-warning p-2" (click)="updateLink()" [disabled]="!selectionLinkTime"
+                                title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil"></span></button>
+                            <button class="btn btn-danger p-2" (click)="deleteLink()" [disabled]="!selectionLinkTime"
+                                title="{{'global_delete' | translate}}"><span class="mdi mdi-delete"></span></button>
+                        </div>
+                        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
+                            [config]="scrollbarConfig">
+                            <div *ngIf="allFields" class="group-content">
+                                <div class="row" *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
+                                    <ng-container *ngIf="item.key != 'Code'">
+                                        <div class="col-3">
+                                            <label class="title">{{item.value.name}}:</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="content" *ngIf="item.value.type == 'string'" type="text">
+                                                {{item.value.value}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value.type == 'double' || item.value.type == 'int'"
+                                                type="number">{{item.value.value}}</div>
+                                            <div class="content" *ngIf="item.value.type == 'Date'" type="date">
+                                                {{item.value.value}}
+                                            </div>
+                                            <div class="content" *ngIf="item.value.type == 'DateTime'" type="datetime">
+                                                {{item.value.value}}</div>
+                                            <div class="content"
+                                                *ngIf="item.value.type == 'ObjType' && item.value.value" type="text">
+                                                {{item.value.value.name}}</div>
+                                            <!-- <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
+                                                                    class="mb-2">
+                                                                    <selecbox-multi-choice
+                                                                        [searchId]="'searchForSelectMultiChoice'"
+                                                                        [apiUrl]="item.value.apiUrl"
+                                                                        [currentValue]="item.value.value"
+                                                                        (onSelect)="item.value.value = $event">
+                                                                    </selecbox-multi-choice>
+                                                                </div> -->
+                                            <div class="content" *ngIf="!item.value.value"><i
+                                                    class="not-found-content">{{'global_no-infor' |
+                                                    translate}}</i></div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
