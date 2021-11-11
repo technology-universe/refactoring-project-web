@@ -26,6 +26,8 @@ export class IconComponent implements OnInit {
 	icons: IconModel[] = [];
 	reports: ReportModel[] = [];
 
+	type: string ="";
+	reportId = "";
 	searchKey: string = "";
 	sortBy: string = "createdAt";
 	sortOrder: string = "asc";
@@ -74,7 +76,7 @@ export class IconComponent implements OnInit {
 
 	loadIcon() {
 		try {
-			this.iconService.search(this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
+			this.iconService.search(this.type, this.reportId, this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.icons = result.data;
@@ -158,5 +160,15 @@ export class IconComponent implements OnInit {
 
 	editReport(id: string) {
 		
+	}
+
+	onTypeChange(id: string) {
+		this.type = id;
+		this.loadIcon();
+	}
+
+	onReportIdChange(id: string) {
+		this.reportId = id;
+		this.loadIcon();
 	}
 }

@@ -486,7 +486,7 @@ export const Constant = {
 
     INDICATOR_ICON_LIST: 'IndicatorIcon',
     INDICATOR_ICON_DETAIL: 'IndicatorIcon/{id}',
-    INDICATOR_ICON_SEARCH: "IndicatorIcon?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_ICON_SEARCH: "IndicatorIcon?type={type}&reportId={reportId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INDICATOR_ICON_CREATE: 'IndicatorIcon',
     INDICATOR_ICON_UPDATE: 'IndicatorIcon/{id}',
     INDICATOR_ICON_DELETE: "IndicatorIcon/{id}",

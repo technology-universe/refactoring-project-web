@@ -59,13 +59,36 @@
                                 Danh sách icon
                             </ng-template>
                             <ng-template ngbTabContent>
-                                <div class="title">
+                                <div class="title mb-3">
                                     <span>&nbsp;</span>
             
                                     <div class="group-right-items row">
                                         <button class="btn btn-primary" (click)="createIcon()"><i class="mdi mdi-plus"></i> Thêm icon</button>
                                     </div>
                                 </div>
+
+                                <form class="form pl-5 pr-5">
+                                    <div class="row">
+                                        <label for="type" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Loại:</label>
+                                        <div class="col-lg-8 col-md-7">
+                                            <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onTypeChange($event.target.value)">
+                                                <option value="">(Tất cả)</option>
+                                                <option value="1">Báo cáo</option>
+                                                <option value="2">Chỉ tiêu</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                        
+                                    <div class="row">
+                                        <label for="reportId" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Báo cáo:</label>
+                                        <div class="col-lg-8 col-md-7">
+                                            <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onReportIdChange($event.target.value)">
+                                                <option value="">(Tất cả)</option>
+                                                <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
 
                                 <div class="table-responsive">
                                     <table class="table table-hover">
