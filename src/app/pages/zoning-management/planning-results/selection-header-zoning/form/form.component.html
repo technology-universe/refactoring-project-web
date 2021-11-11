@@ -2,40 +2,50 @@
     <div class="card-header pr-1">
         <div class="row p-0 pl-3 pr-3">
             <div class="col-md-10 col-9 pt-1">
-                <p class="mb-0 pb-0"><b>{{'global-infor' | translate}} {{selectionExtendedLayer.name}}</b></p> 
-                <p class="mb-0"><span class="popup-subtitle">{{'extended-management-enterprise-title' | translate}}: {{selectionEnterprise.name}}</span></p>
-                <p class="mb-0"><span class="popup-subtitle">{{codeField.name}}: {{selectionEnterprise.code}}</span></p>
+                <p class="mb-0 pb-0"><b> </b></p>
+                <p class="mb-0"><span class="popup-subtitle"> </span></p>
             </div>
-            <div class="col-md-2 col-3 text-right pr-2">
+            <!-- <div class="col-md-2 col-3 text-right pr-2">
                 <button class="btn btn-primary btn-round" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewInMap()"><i class="mdi mdi-earth mdi-18px"></i></button>
                 <button class="btn btn-success btn-round" title="{{'global_submit' | translate}}" (click)="submit()"><i class="mdi mdi-content-save mdi-18px"></i></button>
-            </div>
+            </div> -->
         </div>
     </div>
     <div class="card-body pr-0">
         <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);" [config]="scrollbarConfig">
-            <div *ngIf="allFields" class="popup-content">
-                <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
-                    <div *ngIf="_isCreateExtened || (!_isCreateExtened && item.key != 'Code')" class="row popup-row align-items-center">
-                        <div class="col-5 p-1">
-                            <span class="popup-content-title">{{item.value.name}}</span><span *ngIf="item.value.required === 1 || item.value.required === 3" class="text-danger"> *</span>:
-                        </div>
-                        <div class="col-7 p-1">
-                            <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
-                            <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime" class="form-control mb-2">
-                            <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
-                                <!-- <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice> -->
+            <div class="popup-content">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th></th>
+                                        <th class="text-center">{{'zoning-management-count' | translate}}</th>
+                                        <th class="text-center">{{'zoning-management-count-planning' | translate}}</th>
+                                        <th class="text-center">{{'zoning-management-count-constructing' | translate}}</th>
+                                        <th class="text-center">{{'zoning-management-count-constructed' | translate}}</th>
+                                        <th class="text-center">{{'zoning-management-count-waituse' | translate}}</th>
+                                        <th class="text-center">{{'zoning-management-count-using' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of resultList">
+                                        <td>{{item.name}}</td>
+                                        <td class="text-center">{{item.count}}</td>
+                                        <td class="text-center">{{item.countPlanning}}</td>
+                                        <td class="text-center">{{item.countConstrusting}}</td>
+                                        <td class="text-center">{{item.countConstructed}}</td>
+                                        <td class="text-center">{{item.countWaitUse}}</td>
+                                        <td class="text-center">{{item.countUsing}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-2" *ngIf="resultList.length == 0">
+                                <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
-                            <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'" class="mb-2"> 
-                                <!-- <selecbox-multi-choice 
-                                    [searchId]="'searchForSelectMultiChoice'" [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" 
-                                    (onSelect)="item.value.value = $event">
-                                </selecbox-multi-choice> -->
-                            </div>
                         </div>
-                    </div> 
+                    </div>
                 </div>
             </div>
         </perfect-scrollbar>
