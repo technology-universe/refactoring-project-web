@@ -13,7 +13,7 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
-import { FormSubscribedModel } from '../../../shared/models/extended-management.model';
+import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 
 @Component({
   selector: 'popup-extended',
@@ -51,8 +51,8 @@ export class PopupComponent implements OnInit {
 
   _isMinimizePopup: boolean = false;
 
-  selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
+  selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionEnterprise: any = {};
 
   @Input() position:string;
@@ -69,7 +69,7 @@ export class PopupComponent implements OnInit {
   isHiddenPopup: boolean = true;
   
   constructor(public translate: TranslateService, private pubSubService: PubSubService, private fieldsDicService: FieldsService, 
-    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService) { 
+    private mapService: MapService, private toast: ToastrService, private layerListService: LayerListService, private authService: AuthService, private extendedDataService: ExtendedDataService) { 
   }
 
   ngOnInit(): void {
@@ -96,19 +96,34 @@ export class PopupComponent implements OnInit {
   
   //#endregion
 
-  open(data: object, subscribeData: FormSubscribedModel){
+  open(data: object, subscribeData){
     this.isHiddenPopup = false;
     this._isMinimizePopup = false;
 
     this._data = data;
     this.selectionDataLayer = subscribeData.dataLayer;
-    this.selectionExtendedLayer = subscribeData.extendedLayer;
-    this.selectionEnterprise = subscribeData.enterprise;
-    this._layerCode = this.selectionExtendedLayer.code;
-    this._layerSubCode = this.selectionExtendedLayer.subCode;
+    this._layerCode = subscribeData.extendedCode;
+    this.getExtendedLayerByCode(this._layerCode);
     this._detailInforData = data;
 
-    this.getLayerFields(this._layerCode, this._layerSubCode);
+  }
+
+  getExtendedLayerByCode(code: string){
+    try {
+      this.extendedDataService.getExtendedObjClassByCode(code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.selectionExtendedLayer = result.data[0] as LayerListModel;
+          this.getLayerFields(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   close(){

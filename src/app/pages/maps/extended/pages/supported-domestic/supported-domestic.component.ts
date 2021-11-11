@@ -192,7 +192,7 @@ export class SupportedDomesticComponent implements OnInit {
     }
   }
 
-  viewMap(){
-
+  viewMap(data){
+    this.routerService.navigate([`data-management/extended/map-viewer`, this.extendedCode, data.code], {queryParams: {returnPage: this.page, returnSearch: this.searchKey}});
   }
 }

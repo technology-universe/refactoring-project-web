@@ -1,28 +1,10 @@
-.header-selection {
-    background-color: white; 
-    // padding:1rem; 
-    width: 100%; 
-    margin-bottom: 1rem;
-    .header-btn {
-        height: 2rem;
-    }
-}
-
-.title {
-    margin-bottom: 1rem;
-    span {
-      font-size: .8rem;
-      font-weight: bold;
-    }
-}
-
 .map-view {
     position: absolute;
     padding : 0;
     padding-right: 1rem;
     margin  : 0;
-    height  : calc(100vh - 7rem - 7.5rem) !important;
-    min-height  : calc(100vh - 7rem - 7.5rem) !important;
+    height  : calc(100vh) !important;
+    // min-height  : calc(100vh - 7rem - 7.5rem) !important;
     width   : 100%;
     .group-btn {
         position: absolute;
