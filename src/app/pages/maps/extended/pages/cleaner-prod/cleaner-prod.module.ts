@@ -7,9 +7,19 @@ import { CleanerProdComponent } from './cleaner-prod.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
 
+import { FormComponent } from './create/form/form.component'
+import { SelecboxSingleChoiceComponent } from './create/form/selecbox-single-choice/selecbox-single-choice.component';
+import { SelecboxMultiChoiceComponent } from './create/form/selecbox-multi-choice/selecbox-multi-choice.component';
 
 @NgModule({
-  declarations: [CleanerProdComponent, DetailComponent, CreateComponent],
+  declarations: [
+    CleanerProdComponent, 
+    DetailComponent, 
+    CreateComponent,
+    FormComponent,
+    SelecboxSingleChoiceComponent,
+    SelecboxMultiChoiceComponent
+  ],
   imports: [
     CommonModule,
     CleanerProdRoutingModule,

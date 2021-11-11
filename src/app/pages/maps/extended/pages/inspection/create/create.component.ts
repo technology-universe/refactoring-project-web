@@ -27,32 +27,39 @@ export class CreateComponent implements OnInit {
   selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
   selectionEnterprise: any = {};
-  
+
   listDataLayers: LayerListModel[] = [];
   listEnterprises: any = [];
   extendInfoData: any = {};
   enterpriseInfo: any = {};
   public idExtendLayer: string = "";
+  public codeEnt: string = "";
+  public iscreateByCode: boolean = false;
   public isCreatePage: boolean = true;
   constructor(public authService: AuthService, readonly mapService: MapService, public layerListService: LayerListService, private toast: ToastrService,
     private extMgntService: ExtendedManagementService, private router: Router, private activatedRoute: ActivatedRoute) {
-      this.activatedRoute.paramMap.subscribe(data => {
-        // this.selectionExtendedLayer.code = data.get("layerCode");
-        this.idExtendLayer = data.get("id");
-      })
-      this.selectionExtendedLayer.code = "Inspection";
-      this.selectionExtendedLayer.subCode = "";
-      if (this.router.url.includes("/create")) this.isCreatePage = true;
-      else this.isCreatePage = false;
+    this.activatedRoute.paramMap.subscribe(data => {
+      this.codeEnt = data.get("code");
+      this.idExtendLayer = data.get("id");
+    })
+    this.selectionExtendedLayer.code = "Inspection";
+    this.selectionExtendedLayer.subCode = "";
+    if (this.router.url.includes("/create")) this.isCreatePage = true;
+    else this.isCreatePage = false;
+    this.iscreateByCode = this.router.url.includes("/createByCode")
   }
 
   ngOnInit(): void {
-    console.log(this.isCreatePage);
-    if(!this.isCreatePage && this.idExtendLayer){
+    if (!this.isCreatePage && this.idExtendLayer) {
       this.isSelectedEnterprise = true;
       this.isHiddenMap = false;
       this.getExtendLayerById(this.selectionExtendedLayer.code, this.selectionDataLayer.subCode, this.idExtendLayer)
-    } else {
+    } else if (this.iscreateByCode) {
+      this.isSelectedEnterprise = true;
+      this.getListDataLayers();
+      this.getEnterprisesByCode(this.codeEnt);
+    }
+    else {
       this.getListDataLayers();
     }
   }
@@ -99,11 +106,11 @@ export class CreateComponent implements OnInit {
         if (result.code == 0) {
           this.enterpriseInfo = result.data;
           let data = {
-            isCreatePage:  this.isCreatePage,
+            isCreatePage: this.isCreatePage,
             dataLayer: this.selectionDataLayer,
             extendedLayer: this.selectionExtendedLayer,
-            enterprise: this.enterpriseInfo, 
-            extendData: this.extendInfoData
+            enterprise: this.enterpriseInfo,
+            extendData: Object.keys(this.extendInfoData).length != 0? this.extendInfoData : null
           } as FormSubscribedModel;
           this.backToForm(data)
         } else {
@@ -116,7 +123,7 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getExtendLayerById(layerCode: string, layerSubCode: string, id: string){
+  getExtendLayerById(layerCode: string, layerSubCode: string, id: string) {
     try {
       this.extMgntService.getExtendLayerById(layerCode, layerSubCode, id).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -168,7 +175,7 @@ export class CreateComponent implements OnInit {
     this.selectionEnterprise = enterprise.data;
     this.isSelectedEnterprise = true;
     let data = {
-      isCreatePage:  this.isCreatePage,
+      isCreatePage: this.isCreatePage,
       dataLayer: this.selectionDataLayer,
       extendedLayer: this.selectionExtendedLayer,
       enterprise: this.selectionEnterprise,
@@ -179,7 +186,10 @@ export class CreateComponent implements OnInit {
 
   back() {
     // this.router.navigate(['data-management/extended'], { queryParams: {} });
-    this.router.navigate(["data-management/extended/inspection"]);
+    if (this.isCreatePage) this.router.navigate(["data-management/extended/Inspection"]);
+    else if(this.iscreateByCode) this.router.navigate(["data-management/extended/Inspection/detail", this.extendInfoData.code]);
+    else this.router.navigate(["data-management/extended/Inspection/detail", this.extendInfoData.code],
+      { queryParams: {id: this.extendInfoData.id}});
   }
   //#endregion
 
