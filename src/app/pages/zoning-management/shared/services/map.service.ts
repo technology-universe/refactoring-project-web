@@ -25,7 +25,7 @@ import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import { District } from '@core/map/constants/district.const';
 import Circle from "@arcgis/core/geometry/Circle";
-import Extent from "@arcgis/core/geometry/Extent";
+// import Extent from "@arcgis/core/geometry/Extent";
 import { DistrictWardModel } from '@app/pages/zoning-management/shared/models/district-ward.model';
 
 @Injectable({
@@ -1023,6 +1023,20 @@ export class MapService {
     }
     const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_EXPORT_DATA_ZONING);
     return this.http.post(url, data, { headers: headers, responseType: 'blob' });
+  }
+
+  public getResultPlanning(planningCode: number, layersCode: LayerEditorModel[]) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let data = {
+      planningCode: planningCode,
+      objClasses: layersCode
+    }
+    const url = this.mainApiUrl.concat(LayerConstant.LAYER_SEARCH_SPATIAL_ZONING_GET_RESULT);
+    return this.http.post(url, data, { headers: headers });
   }
   //#endregion
 

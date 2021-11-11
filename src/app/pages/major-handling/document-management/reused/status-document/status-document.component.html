@@ -1,0 +1,8 @@
+<div class="row">
+    <div class="border" *ngFor="let item of header" (click)="selectStatus(item)">
+        <a>
+            <p>{{item.name}}</p>
+            <label for="">{{item.value}}</label>
+        </a>
+    </div>
+</div>

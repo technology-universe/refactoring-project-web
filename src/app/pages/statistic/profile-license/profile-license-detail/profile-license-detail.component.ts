@@ -27,6 +27,7 @@ export class ProfileLicenseDetailComponent implements OnInit {
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
+    debugger
     if (data != null) {
       this.criteria = data.data.structure.criteria.values;
       this.time = data.data.structure.times;
@@ -39,7 +40,8 @@ export class ProfileLicenseDetailComponent implements OnInit {
         cri: data.cri,
         static: data.static,
         title:this.title,
-        type: this.type
+        type: this.type,
+        count: data.data.statistic
       }
     }
     if(data == null){

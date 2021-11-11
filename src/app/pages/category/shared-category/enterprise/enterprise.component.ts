@@ -8,6 +8,7 @@ import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { EnterpriseModel } from '../../shared/models/enterprise.model';
 import { EnterpriseService } from '../../shared/services/enterprise.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'app-enterprise',
@@ -29,7 +30,7 @@ export class EnterpriseComponent implements OnInit {
 
   constructor(public authService: AuthService, private router: Router, private service: EnterpriseService, public toast: ToastrService,
       private basicService: BasicService, public activatedRoute: ActivatedRoute, private routerService: Router,
-      public translate: TranslateService) {
+      public translate: TranslateService, private userPermService: UserPermissionService) {
       this.activatedRoute.queryParams.subscribe(data => {
           this.page = data.page ? parseInt(data.page) : 1;
           this.searchKey = data.searchKey ? data.searchKey : "";
@@ -40,6 +41,10 @@ export class EnterpriseComponent implements OnInit {
 
   ngOnInit(): void {
     this.getEnterprise(this.page, this.sortBy, this.sortOrder, this.searchKey);
+  }
+
+  isAdmin() {
+    return this.userPermService.isAdmin()
   }
 
   getEnterprise(page: number, sortBy: string, sortOrder: string, searchKey: string) {

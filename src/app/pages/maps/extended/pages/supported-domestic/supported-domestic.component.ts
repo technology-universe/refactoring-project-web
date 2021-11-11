@@ -9,6 +9,8 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { SupportedDomesticModel } from '../../shared/models/extended-data.model';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-supported-domestic',
@@ -33,8 +35,13 @@ export class SupportedDomesticComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "Code";
 
+  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  title: string;
+  subTitle: string;
+  modalType: string;
+
   constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -148,7 +155,7 @@ export class SupportedDomesticComponent implements OnInit {
   }
 
   create(){
-
+    this.routerService.navigate([`data-management/extended/${this.extendedCode}/create`], {queryParams: {}});
   }
 
   detail(id: string){
@@ -156,10 +163,37 @@ export class SupportedDomesticComponent implements OnInit {
   }
 
   edit(id: string){
-
+    this.routerService.navigate([`data-management/extended/${this.extendedCode}/update`, id], {queryParams: {}});
   }
 
   delete(id: string){
+    this.title = "global_delete_title";
+    this.subTitle = "global_delete_subtitle";
+    this.modalType = "delete";
+    this._deleteModal.open(id)
+  }
+
+  submitDelete($event) {
+    let id = $event;
+    try {
+      this.extendedDataService.deleteData(this.extendedCode, id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("global_delete_success"));
+          this._deleteModal.close();
+          this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  viewMap(){
 
   }
 }

@@ -14,6 +14,7 @@ import { LgspAdmstrProcedModel } from '@app/pages/category/shared/models/lgsp.mo
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { AttachedFileModalComponent } from '@app/reused/attached-file-modal/attached-file-modal.component';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-formality',
@@ -53,7 +54,8 @@ export class FormalityComponent implements OnInit {
     isSearch: boolean = false;
     constructor(public authService: AuthService, private router: Router, private service: FormalityService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute, private sectorService: SectorService,
-        private lgspService: LgspService, public translate: TranslateService) {
+        private lgspService: LgspService, public translate: TranslateService,
+        private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -68,6 +70,10 @@ export class FormalityComponent implements OnInit {
 
     ngOnChanges(changes: SimpleChange) {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+    }
+
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {

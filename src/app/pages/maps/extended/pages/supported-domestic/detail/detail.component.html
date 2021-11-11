@@ -7,7 +7,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_supported_domestic' | translate}}" aria-current="page"><a routerLink="/data-management/extended/CapacityManagDomestic">{{'extended-management-menu_supported_domestic' | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_supported_domestic' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_supported_domestic' | translate}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
           </ol>
         </nav>
@@ -109,7 +109,7 @@
                             </div>
                             <div class="col-3 pt-0 pb-0">
                                 <select class="form-control custom-select" [attr.disabled]="!selectionLinkYear ? true : null" (change)="onSelectionListLink($event)">
-                                    <option class="title" *ngIf="!selectionLinkYear" value="">--- Chọn năm ---</option>  
+                                    <option class="title" *ngIf="!selectionLinkYear" value="">{{'extended-management-select_time_placeholder' | translate}}</option>  
                                     <option *ngFor="let item of listLinkData" [value]="item.year" [selected]="selectionLinkYear == item.year"> 
                                         {{item.year}}
                                     </option>                        
@@ -146,3 +146,4 @@
     </div>
 </div>
 <create-link-data-modal (onActionSuccess)="reloadLinkData()"></create-link-data-modal>
+<confirm-modal (onClick)="submitDeleteLink($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

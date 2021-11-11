@@ -94,16 +94,3 @@ export class UpdateProcessModel {
   name: string;
 }
 
-export class AdmstrDocModel {
-  code: string;
-  name: string;
-  admstrProcedSectorId: string;
-  lgspId: string;
-  syncStatus: string;
-  syncDate: string;
-  sectorName: string;
-  admstrSectorLgspId: string;
-  resolvedDate: string;
-  attachedFile: any;
-  id: string;
-}

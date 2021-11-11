@@ -27,6 +27,15 @@
             </div>
 
             <div class="row ml-2">
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Báo cáo:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" formControlName="reportId">
+                        <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row ml-2">
                 <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Mô tả:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="text" class="form-control" id="description" formControlName="description">

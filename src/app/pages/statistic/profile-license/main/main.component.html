@@ -203,6 +203,13 @@
                                     [disabled]="isDisabledProcedure()">
                                 </selectbox-w-search>
                             </div>
+                            <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
+                                <h5>{{"statistic-type-object-certificate" | translate }}</h5>
+                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="typeObjCert"
+                                    [title]="selectboxTitleTypeObjCert" (onSelect)="onChangeTypeObjCert($event)"
+                                    [disabled]="isDisabledTypeObjCert()">
+                                </selectbox-w-search>
+                            </div>
                         </div>
 
                     </div>

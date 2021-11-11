@@ -6,10 +6,18 @@ import { DocumentManagementRoutingModule } from './document-management-routing.m
 import { DocumentManagementComponent } from './document-management.component';
 import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
+import { StatusDocumentComponent } from './reused/status-document/status-document.component';
+import { SearchBoxDocumentComponent } from './reused/search-box/search-box.component';
 
 
 @NgModule({
-  declarations: [DocumentManagementComponent, DetailComponent, UpdateComponent],
+  declarations: [
+    DocumentManagementComponent, 
+    DetailComponent, 
+    UpdateComponent, 
+    StatusDocumentComponent,
+    SearchBoxDocumentComponent
+  ],
   imports: [
     CommonModule,
     DocumentManagementRoutingModule,

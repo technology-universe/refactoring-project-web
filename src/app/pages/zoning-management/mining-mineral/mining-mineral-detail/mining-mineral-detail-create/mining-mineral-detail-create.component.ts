@@ -158,6 +158,9 @@ export class MiningMineralDetailCreateComponent implements OnInit {
       typeOfMining: data.typeOfMining ? typeOfMiningValue : null,
       shape: shape,
       miningAndMineralCode: data.miningAndMineralCode ? data.miningAndMineralCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
