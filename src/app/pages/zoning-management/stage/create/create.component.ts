@@ -9,6 +9,7 @@ import { StageService } from '@app/pages/zoning-management/shared/services/stage
 import { formatDate } from '@angular/common';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Basic } from '@core/lib/basic';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-create',
@@ -93,8 +94,10 @@ export class CreateComponent implements OnInit {
                         "id": this.stageDetail.id,
                         "code": this.stageDetail.code,
                         "name": this.stageDetail.name,
-                        "fromDate": formatDate(this.stageDetail.fromDate, 'yyyy-MM-dd', 'en-US'),
+                        "fromDate":  formatDate(this.stageDetail.fromDate, 'yyyy-MM-dd', 'en-US'),
                         "toDate": formatDate(this.stageDetail.toDate, 'yyyy-MM-dd', 'en-US')
+                        // "fromDate": new DatePipe('en-US').transform(this.stageDetail.fromDate, 'dd/MM/yyyy'),
+                        // "toDate": new DatePipe('en-US').transform(this.stageDetail.toDate, 'dd/MM/yyyy')
                     });
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
