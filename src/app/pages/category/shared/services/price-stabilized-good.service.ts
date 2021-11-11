@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class PriceStabilizedGoodService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
     userId: string
 
@@ -25,7 +25,7 @@ export class PriceStabilizedGoodService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_LIST)
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_LIST)
         return this.http.get(url, { headers: headers });
     }
 
@@ -35,12 +35,12 @@ export class PriceStabilizedGoodService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_BY_ID).replace('{id}', id);
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_BY_ID).replace('{id}', id);
         return this.http.get(url, {headers: headers});
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_SEARCH).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
         const headers = new HttpHeaders({
@@ -57,7 +57,7 @@ export class PriceStabilizedGoodService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_CREATE);
+          const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -67,7 +67,7 @@ export class PriceStabilizedGoodService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_UPDATE).replace('{id}', data.id);
+          const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -77,7 +77,7 @@ export class PriceStabilizedGoodService {
             'Authorization': 'Bearer ' + this.token 
         });
   
-        const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_DELETE).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_DELETE).replace('{id}', id)
         return this.http.delete(url, {headers: headers})
     }
 
@@ -87,7 +87,7 @@ export class PriceStabilizedGoodService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_HIDE).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_HIDE).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)
@@ -100,7 +100,7 @@ export class PriceStabilizedGoodService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_SHOW).replace("{userId}", userId)
+        const url = this.mainApiUrl.concat(Constant.PRICESTABILIZEDGOOD_GET_SHOW).replace("{userId}", userId)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
                                                             .replace("{searchKey}", searchKey)

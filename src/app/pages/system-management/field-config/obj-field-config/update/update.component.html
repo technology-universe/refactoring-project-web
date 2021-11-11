@@ -53,6 +53,16 @@
                 </div>
             </div>
             <div class="row mb-1 pt-0 pb-0">
+                <label for="allowStatistic" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'field_config-field_allow_statistic' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <select formControlName="allowStatistic" class="form-control custom-select edit-form" name="allowStatistic" [attr.disabled]="data.allowStatistic == 2 ? true : null">
+                        <option [hidden]="data.allowStatistic != 2" value="2">{{'global-not_allow' | translate}}</option> 
+                        <option value="1">{{'global_true' | translate}}</option>                        
+                        <option value="0">{{'global_false' | translate}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
                 <label for="seqNum" class="col-form-p col-lg-4 col-md-5 mt-2 pt-2">{{'data_sharing-seq_numnber' | translate}}<required-notify></required-notify>:</label>
                 <div class="col-lg-8 col-md-7">
                     <input type="number" class="form-control form-control-lg" id="seqNum" formControlName="seqNum" placeholder="{{'data_sharing-seq_numnber' | translate}}">

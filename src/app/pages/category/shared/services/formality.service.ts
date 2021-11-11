@@ -14,7 +14,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class FormalityService {
-    systemApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -22,7 +22,7 @@ export class FormalityService {
     }
 
     getFormality(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.AF_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.mainApiUrl.concat(Constant.AF_GET_LIST).replace("{searchKey}", searchKey)
                                                                 .replace("{sortBy}", sortBy)
                                                                 .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
@@ -33,7 +33,7 @@ export class FormalityService {
     }
 
     getById(id: string){
-        const url = this.systemApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -47,7 +47,7 @@ export class FormalityService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.ADMSTRPROCED_CREATE);
+        let url = this.mainApiUrl.concat(Constant.ADMSTRPROCED_CREATE);
         return this.http.post(url, data, { headers: headers }).toPromise()
     }
 
@@ -57,7 +57,7 @@ export class FormalityService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.ADMSTRPROCED_UPDATE).replace('{id}', id);
         return this.http.put(url, data, { headers: headers }).toPromise()
     }
 
@@ -67,7 +67,7 @@ export class FormalityService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        let url = this.systemApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id);
+        let url = this.mainApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id);
         return this.http.get(url, {headers: headers})
 
     }

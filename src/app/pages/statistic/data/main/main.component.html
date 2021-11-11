@@ -52,13 +52,13 @@
                                 </select>
                                 <!-- date to date -->
                                 <div *ngIf="statisticByTimeId === 'Date2Date'" class="row mt-2">
-                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
+                                    <div class="col-md-12 col-12 d-flex justify-content-between align-items-center p-0">
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <div class="input-group-prepend">
+                                            <!-- <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
-                                            </div>
+                                            </div> -->
                                             <input class="form-control custom-date-select padInput"
                                                 [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy"
                                                 type="date" ngbDatepicker (ngModelChange)="onModelChangeForm($event)"
@@ -72,13 +72,13 @@
                                         {{'validate-format-start_date_require' |
                                         translate}}
                                     </div>
-                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
+                                    <div class="col-md-12 col-12 d-flex justify-content-between align-items-center p-0">
                                         <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <div class="input-group-prepend">
+                                            <!-- <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
-                                            </div>
+                                            </div> -->
                                             <!-- <input type="date" [(ngModel)]="selectionToDate"
                                                 class="form-control custom-date-select padInput" id="to-date"
                                                 placeholder="" [ngClass]="validTo ||validAll ? 'red' : ''"> -->
@@ -221,8 +221,7 @@
             <div class="card report-detail">
                 <!-- <div class="bodycard"> -->
                 <div class="card-body">
-
-                    <report-detail></report-detail>
+                    <report-detail [data]="dataStatistic" [statisticAPI]="data"></report-detail>
                 </div>
                 <!-- <div class="card-body"> -->
                 <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->

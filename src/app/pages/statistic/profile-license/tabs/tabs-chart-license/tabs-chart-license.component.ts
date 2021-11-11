@@ -44,28 +44,31 @@ export class TabsChartLicenseComponent implements OnInit {
       this.dataTableAll = dataChart.table;
       this.titleStatictis = dataChart.statisticTitle;
       this.show = true;
-      if (this.titleStatictis.length > 0) {
+      if (this.titleStatictis.length > 1) {
         this.label = dataChart.objectKey;
         this.label.shift();
         for (let i = 0; i < this.dataTableAll.length; i++) {
           this.dataTableAll[i].shift();
         }
-        // console.log(this.label)
+        this.selectItem(0);
+        return;
       }
       else {
         this.label = dataChart.objectKey;
-        // console.log(this.label)
+        this.dataCharts = this.dataTableAll[0];
+        this.loadChart();
+
       }
-      this.selectItem(0)
     }
     if (dataChart == null) {
+      // debugger
+      this.myCharts.destroy();     
       this.title = '';
       this.titleStatictis = [];
       this.dataTableAll = [];
       this.dataCharts = [];
       this.label = [];
       this.show = false;
-
     }
   }
   private _dataChart = null;
@@ -148,7 +151,7 @@ export class TabsChartLicenseComponent implements OnInit {
         (function (i) {
           setTimeout(function () {
             app.loopGetImg(i);
-            let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i].name, 120, { align: 'center' });
+            let splitTitle = app.doc.splitTextToSize(app.titleStatictis[i], 120, { align: 'center' });
             app.doc.setFont('Open-Sans-Regular', 'normal');
             let text = app.doc.text(splitTitle, 100, y - 5, { align: 'center' });
 
@@ -270,7 +273,7 @@ export class TabsChartLicenseComponent implements OnInit {
             app.loopGetImg(i);
             worksheet.addRow([]);
 
-            worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i].name;
+            worksheet.getCell(`F${currentCellRows - 2}`).value = app.titleStatictis[i];
             worksheet.getCell(`F${currentCellRows - 2}`).font = { name: 'Times New Roman', family: 4, size: 12, bold: true };
 
 
@@ -306,14 +309,7 @@ export class TabsChartLicenseComponent implements OnInit {
       worksheet.addImage(logo, currentCell);
       // cellEnd = currentCell;  
     }
-    // console.log(cellEnd)
-    // worksheet.getCell(`B${currentCellRows + 2}`).value = "Phụ trách bộ phận";
-    // worksheet.getCell(`B${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
-    // worksheet.getCell(`B${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
 
-    // worksheet.getCell(`I${currentCellRows + 2}`).value = "Người báo cáo";
-    // worksheet.getCell(`I${currentCellRows + 2}`).font = {name: 'Times New Roman', family: 4, size: 12, bold: true };
-    // worksheet.getCell(`I${currentCellRows + 2}`).alignment = { horizontal: 'center', wrapText: true };
   }
 
   saveExcel() {

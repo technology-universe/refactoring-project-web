@@ -142,10 +142,10 @@ export class LogisticsServiceCreateComponent implements OnInit {
   initFormGroup() {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       stageCode: new FormControl('', [Validators.required]),
       attachedFile: new FormControl('', [Validator.FloatValidator]),
-      numOfPlanning: new FormControl('', [Validator.IntegerValidator]),
+      numOfPlanning: new FormControl('0', [Validator.IntegerValidator]),
       isActive: new FormControl('1'),
     });
   }
@@ -172,8 +172,9 @@ export class LogisticsServiceCreateComponent implements OnInit {
         this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            this.marketId = result.data.id;
+            this.open();
             this.toast.success(this.translate.instant("create-success"));
-            this.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -315,19 +316,19 @@ export class LogisticsServiceCreateComponent implements OnInit {
 
   openTargetPlanning() {
     this._targetPlanningComponent.planId = this.marketDetail.id;
-    this._targetPlanningComponent.classCode = "ITPMarketDetail";
+    this._targetPlanningComponent.classCode = "ITPLogisticDetail";
     this._targetPlanningComponent.open();
   }
 
   openDiaryPlanning() {
     this._diaryPlanningComponent.planId = this.marketDetail.id;
-    this._diaryPlanningComponent.classCode = "ITPMarketDetail";
+    this._diaryPlanningComponent.classCode = "ITPLogisticDetail";
     this._diaryPlanningComponent.open();
   }
 
   loadTarget() {
     try {
-      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.targetPlanningService.getListByPlan(this.marketDetail.id, "ITPLogisticDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.numberOfTarget = result.data.length;
@@ -340,7 +341,7 @@ export class LogisticsServiceCreateComponent implements OnInit {
 
   loadDiary() {
     try {
-      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPMarketDetail").subscribe(rs => {
+      this.diaryPlanningService.getListByPlan(this.marketDetail.id, "ITPLogisticDetail").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           //this.diary = result.data.length;
@@ -356,7 +357,7 @@ export class LogisticsServiceCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

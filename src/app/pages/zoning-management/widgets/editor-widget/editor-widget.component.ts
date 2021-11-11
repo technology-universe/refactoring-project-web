@@ -1,14 +1,13 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { LayerListService } from '../../shared/services/layerlist.service';
 import { LayerListModel } from '@shared/models/layerlist.model';
-import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { environment } from '@env/environment';
-import { Constant } from '@core/constant/api-main/Constant';
+import { SelectboxWSearchComponent } from '../selectbox-w-search/selectbox-w-search.component';
 
 @Component({
   selector: 'editor-widget',
@@ -23,6 +22,7 @@ export class EditorWidgetComponent implements OnInit {
   @Output() onSelectLayer = new EventEmitter<object>();
   @Output() onClose = new EventEmitter<object>();
   @Output() onAction = new EventEmitter<object>();
+  @ViewChild(SelectboxWSearchComponent) _selectboxWSearch;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   isHiddenEditorWidget: boolean = true;
@@ -66,6 +66,7 @@ export class EditorWidgetComponent implements OnInit {
 
   open() {
     this.isHiddenEditorWidget = false;
+    this._selectboxWSearch.refresh();
     this.loadData();
     this.selectboxTitle = "search-widget-selectbox_title";
   }
@@ -77,6 +78,8 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   onSelectLayerForEditor($event) {
+    this.isAddingFeature = false;
+    this.addingData = null;
     this.selectedLayer = $event.data as LayerListModel;
     this.onSelectLayer.emit(this.selectedLayer);
     this.pubSubService.onSelectLayerPub(this.selectedLayer);

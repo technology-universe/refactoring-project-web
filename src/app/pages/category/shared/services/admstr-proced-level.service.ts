@@ -13,7 +13,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class AdmstrProcedLevelService {
-    systemApiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -21,7 +21,7 @@ export class AdmstrProcedLevelService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.systemApiUrl.concat(Constant.ADMSTRPROCEDLEVEL_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.mainApiUrl.concat(Constant.ADMSTRPROCEDLEVEL_GET_LIST).replace("{searchKey}", searchKey)
                                                                     .replace("{sortBy}", sortBy)
                                                                     .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({

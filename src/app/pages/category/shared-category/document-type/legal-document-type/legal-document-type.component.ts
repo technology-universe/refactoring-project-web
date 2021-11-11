@@ -5,6 +5,7 @@ import { LegalDocumentTypeModel } from '../../../shared/models/legal-document-ty
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'app-legal-document-type',
@@ -21,7 +22,9 @@ export class LegalDocumentTypeComponent implements OnInit {
   sortOrder: string = 'asc';
   searchKey: string = "";
 
-  constructor(public authService: AuthService, private router: Router, private legalDocumentTypeService: LegalDocumentTypeService, public toast: ToastrService) { }
+  constructor(public authService: AuthService, private router: Router, 
+      private legalDocumentTypeService: LegalDocumentTypeService, 
+      public toast: ToastrService, private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -29,6 +32,10 @@ export class LegalDocumentTypeComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChange) {
     this.loadData();
+  }
+
+  isAdmin() {
+    return this.userPermService.isAdmin()
   }
 
   loadData() {

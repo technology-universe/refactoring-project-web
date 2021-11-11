@@ -35,6 +35,10 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-lpg-code-required' | translate}}
                                     </div>
+                                    <div
+                                        *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength">
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -47,7 +51,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <select formControlName="stageCode" class="form-control custom-select edit-form"
                                     name="stageCode">
-                                    <option value="">{{'zoning-management-lpg-stage-select' | translate}}
+                                    <option value="text">{{'zoning-management-lpg-stage-select' | translate}}
                                     </option>
                                     <option *ngFor="let stage of liststageCodes" [value]="stage.code">
                                         {{stage.name}}
@@ -72,8 +76,8 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg" id="attachedFile"
                                         formControlName="attachedFile"
-                                        placeholder="{{'zoning-management-lpg-attached-file' | translate}}"
-                                        disabled style="background-color: white">
+                                        placeholder="{{'zoning-management-lpg-attached-file' | translate}}" disabled
+                                        style="background-color: white">
                                     <div class="input-group-append">
                                         <button *ngIf="isCreatePage" class="btn btn-success ml-2"
                                             title="{{'upload-file-title' | translate}}" (click)="openUploadFileModal()">
@@ -96,7 +100,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="whNumOfNew" disabled
+                                    <input type="number" class="form-control form-control-lg" id="whNumOfNew" disabled
                                         formControlName="whNumOfNew"
                                         placeholder="{{'zoning-management-lpg-num-of-warehouse' | translate}}">
                                     <div class="input-group-append">
@@ -121,7 +125,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="whTotalCapacity"
+                                    <input type="number" class="form-control form-control-lg" id="whTotalCapacity"
                                         formControlName="whTotalCapacity"
                                         placeholder="{{'zoning-management-lpg-total-capacity-warehouse' | translate}}">
                                     <div class="input-group-append">
@@ -142,7 +146,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="whLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="whLandArea"
                                         formControlName="whLandArea"
                                         placeholder="{{'zoning-management-lpg-land-area-warehouse' | translate}}">
                                     <div class="input-group-append">
@@ -164,7 +168,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="WhCapital"
+                                        <input type="number" class="form-control form-control-lg" id="WhCapital"
                                             formControlName="WhCapital"
                                             placeholder="{{'zoning-management-lpg-capital-warehouse' | translate}}">
                                     </div>
@@ -186,7 +190,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
 
-                                <input type="text" class="form-control form-control-lg" id="whNumOfPlanning"
+                                <input type="number" class="form-control form-control-lg" id="whNumOfPlanning"
                                     formControlName="whNumOfPlanning"
                                     placeholder="{{'zoning-management-lpg-num-planning-warehouse' | translate}}">
 
@@ -204,7 +208,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="fsNumOfNew" disabled
+                                    <input type="number" class="form-control form-control-lg" id="fsNumOfNew" disabled
                                         formControlName="fsNumOfNew"
                                         placeholder="{{'zoning-management-lpg-num-filling-station' | translate}}">
                                     <div class="input-group-append">
@@ -228,7 +232,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="fsLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="fsLandArea"
                                         formControlName="fsLandArea"
                                         placeholder="{{'zoning-management-lpg-land-area-filling-station' | translate}}">
                                     <div class="input-group-append">
@@ -250,7 +254,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="fsCapital"
+                                        <input type="number" class="form-control form-control-lg" id="fsCapital"
                                             formControlName="fsCapital"
                                             placeholder="{{'zoning-management-lpg-capital-filling-station' | translate}}">
                                     </div>
@@ -272,7 +276,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="bfNumOfNew" disabled
+                                    <input type="number" class="form-control form-control-lg" id="bfNumOfNew" disabled
                                         formControlName="bfNumOfNew"
                                         placeholder="{{'zoning-management-lpg-num-finished-product' | translate}}">
                                     <div class="input-group-append">
@@ -296,7 +300,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="bfTotalCapacity"
+                                    <input type="number" class="form-control form-control-lg" id="bfTotalCapacity"
                                         formControlName="bfTotalCapacity"
                                         placeholder="{{'zoning-management-lpg-total-capacity-finished-product' | translate}}">
                                     <div class="input-group-append">
@@ -317,7 +321,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="bfLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="bfLandArea"
                                         formControlName="bfLandArea"
                                         placeholder="{{'zoning-management-lpg-land-area-finished-product' | translate}}">
                                     <div class="input-group-append">
@@ -339,7 +343,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="bfCapital"
+                                        <input type="number" class="form-control form-control-lg" id="bfCapital"
                                             formControlName="bfCapital"
                                             placeholder="{{'zoning-management-lpg-capital-filling-station' | translate}}">
                                     </div>
@@ -361,7 +365,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
 
-                                <input type="text" class="form-control form-control-lg" id="bfNumOfPlanning" disabled
+                                <input type="number" class="form-control form-control-lg" id="bfNumOfPlanning"
                                     formControlName="bfNumOfPlanning"
                                     placeholder="{{'zoning-management-lpg-num-planning-finished-product' | translate}}">
 
@@ -379,7 +383,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="pfNumOfNew"
+                                    <input type="number" class="form-control form-control-lg" id="pfNumOfNew" disabled
                                         formControlName="pfNumOfNew"
                                         placeholder="{{'zoning-management-lpg-num-pipeline-feed-station' | translate}}">
                                     <div class="input-group-append">
@@ -404,7 +408,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="pfTotalCapacity"
+                                    <input type="number" class="form-control form-control-lg" id="pfTotalCapacity"
                                         formControlName="pfTotalCapacity"
                                         placeholder="{{'zoning-management-lpg-total-capacity-pipeline-feed-station' | translate}}">
                                     <div class="input-group-append">
@@ -429,7 +433,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="pfLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="pfLandArea"
                                         formControlName="pfLandArea"
                                         placeholder="{{'zoning-management-lpg-land-area-pipeline-feed-station' | translate}}">
                                     <div class="input-group-append">
@@ -449,14 +453,12 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-capital-pipeline-feed-station'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <div class="row">
-                                    <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="pfCapital"
-                                            formControlName="pfCapital"
-                                            placeholder="{{'zoning-management-lpg-capital-pipeline-feed-station' | translate}}">
-                                    </div>
-                                    <div class="col-form-label pt-3 col-lg-3 col-md-3 pl-1">
-                                        <span>(Tỷ đồng)</span>
+                                <div class="input-group">
+                                    <input type="number" class="form-control form-control-lg" id="pfCapital"
+                                    formControlName="pfCapital"
+                                    placeholder="{{'zoning-management-lpg-capital-pipeline-feed-station' | translate}}">
+                                    <div class="input-group-append">
+                                        <span class="btn">(Tỷ đồng)</span>
                                     </div>
                                 </div>
                                 <div *ngIf="pfCapital.value && pfCapital.invalid" class="error-status">
@@ -473,7 +475,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
 
-                                <input type="text" class="form-control form-control-lg" id="planningFeedStation"
+                                <input type="number" class="form-control form-control-lg" id="planningFeedStation"
                                     formControlName="planningFeedStation"
                                     placeholder="{{'zoning-management-lpg-num-planning-pipeline-feed-station' | translate}}">
 
@@ -492,7 +494,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="fcNumOfNew" disabled
+                                    <input type="number" class="form-control form-control-lg" id="fcNumOfNew" disabled
                                         formControlName="fcNumOfNew"
                                         placeholder="{{'zoning-management-lpg-num-car-station' | translate}}">
                                     <div class="input-group-append">
@@ -517,7 +519,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="fcTotalCapacity"
+                                    <input type="number" class="form-control form-control-lg" id="fcTotalCapacity"
                                         formControlName="fcTotalCapacity"
                                         placeholder="{{'zoning-management-lpg-total-capacity-car-station' | translate}}">
                                     <div class="input-group-append">
@@ -538,7 +540,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="fcLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="fcLandArea"
                                         formControlName="fcLandArea"
                                         placeholder="{{'zoning-management-lpg-land-area-car-station' | translate}}">
                                     <div class="input-group-append">
@@ -560,7 +562,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="fcCapital"
+                                        <input type="number" class="form-control form-control-lg" id="fcCapital"
                                             formControlName="fcCapital"
                                             placeholder="{{'zoning-management-lpg-capital-car-station' | translate}}">
                                     </div>
@@ -582,7 +584,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
 
-                                <input type="text" class="form-control form-control-lg" id="fcNumOfPlanning"
+                                <input type="number" class="form-control form-control-lg" id="fcNumOfPlanning"
                                     formControlName="fcNumOfPlanning"
                                     placeholder="{{'zoning-management-lpg-num-planning-car-station' | translate}}">
 
@@ -600,7 +602,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="gsNumOfNew" disabled
+                                    <input type="number" class="form-control form-control-lg" id="gsNumOfNew" disabled
                                         formControlName="gsNumOfNew"
                                         placeholder="{{'zoning-management-lpg-num-gas-station' | translate}}">
                                     <div class="input-group-append">
@@ -624,7 +626,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="gsLandArea"
+                                    <input type="number" class="form-control form-control-lg" id="gsLandArea"
                                         formControlName="gsLandArea"
                                         placeholder="{{'zoning-management-lpg-land-area-gas-station' | translate}}">
                                     <div class="input-group-append">
@@ -646,7 +648,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <div class="row">
                                     <div class="col-lg-9 col-md-9">
-                                        <input type="text" class="form-control form-control-lg" id="gsCapital"
+                                        <input type="number" class="form-control form-control-lg" id="gsCapital"
                                             formControlName="gsCapital"
                                             placeholder="{{'zoning-management-lpg-capital-gas-station' | translate}}">
                                     </div>
@@ -668,7 +670,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="gsRadius"
+                                    <input type="number" class="form-control form-control-lg" id="gsRadius"
                                         formControlName="gsRadius"
                                         placeholder="{{'zoning-management-lpg-radius-service' | translate}}">
                                     <div class="input-group-append">
@@ -688,7 +690,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-people-service'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="gsNumOfPeople"
+                                <input type="number" class="form-control form-control-lg" id="gsNumOfPeople"
                                     formControlName="gsNumOfPeople"
                                     placeholder="{{'zoning-management-lpg-num-people-service' | translate}}">
                                 <div *ngIf="gsNumOfPeople.value && gsNumOfPeople.invalid" class="error-status">
@@ -704,7 +706,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-density-gas-shop'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="gsDensity"
+                                <input type="number" class="form-control form-control-lg" id="gsDensity"
                                     formControlName="gsDensity"
                                     placeholder="{{'zoning-management-lpg-density-gas-shop' | translate}}">
                                 <div *ngIf="gsDensity.value && gsDensity.invalid" class="error-status">
@@ -720,7 +722,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-gas-shop-destroy'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="gsNumOfDestroy"
+                                <input type="number" class="form-control form-control-lg" id="gsNumOfDestroy"
                                     formControlName="gsNumOfDestroy"
                                     placeholder="{{'zoning-management-lpg-num-gas-shop-destroy' | translate}}">
                                 <div *ngIf="gsNumOfDestroy.value && gsNumOfDestroy.invalid" class="error-status">
@@ -736,7 +738,7 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-lpg-num-planning-gas-shop'
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
-                                <input type="text" class="form-control form-control-lg" id="gsNumOfPlanning"
+                                <input type="number" class="form-control form-control-lg" id="gsNumOfPlanning"
                                     formControlName="gsNumOfPlanning"
                                     placeholder="{{'zoning-management-lpg-num-planning-gas-shop' | translate}}">
                                 <div *ngIf="gsNumOfPlanning.value && gsNumOfPlanning.invalid" class="error-status">
@@ -753,7 +755,7 @@
                                 | translate}}:</label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="safeDistance"
+                                    <input type="number" class="form-control form-control-lg" id="safeDistance"
                                         formControlName="safeDistance"
                                         placeholder="{{'zoning-management-lpg-safe-distance' | translate}}">
                                     <div class="input-group-append">
@@ -773,7 +775,8 @@
                                 class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Tiêu chí: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" value="{{ numberOfTarget }}" disabled>
+                                    <input type="text" class="form-control form-control-lg" value="{{ numberOfTarget }}"
+                                        disabled>
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2" title="Danh sách tiêu chí"
                                             (click)="openTargetPlanning()" [hidden]="isDisabledButton"><i
@@ -785,7 +788,8 @@
 
                         <!-- Nhật ký quy hoạch -->
                         <div class="row" *ngIf="!isCreatePage">
-                            <label for="diaryPlanning" class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
+                            <label for="diaryPlanning"
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">Nhật ký: </label>
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-lg"
@@ -827,10 +831,10 @@
 
     <div class="card-footer">
         <div class="col-12 text-right" style="padding-right: 50px; padding-bottom: 50px;">
-            <button class="btn btn-primary p-2" (click)="submit()"><span class="mdi mdi-content-save"></span>
+            <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span>
                 {{'global_submit' |
                 translate}}</button>
-            <button class="btn btn-danger p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
                 {{'global_cancel' | translate}}</button>
         </div>
     </div>

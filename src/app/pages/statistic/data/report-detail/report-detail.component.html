@@ -1,3 +1,11 @@
+<h4 class="text-center font-weight-bold col-12 mb-2 p-0">{{title}}</h4>
+<div *ngIf="titleStatictis.length >1" class="d-flex flex-wrap justify-content-center col-12">
+    <nav class="nav navTitle" *ngFor="let item of titleStatictis let id = index;">
+        <a class="nav-link border" (click)="selectItem(item,id)"
+            [style.background-color]="itemClicked == id ? '#0086fa' : 'white'"
+            [style.color]="itemClicked == id ? 'white' : 'black'">{{item.name}}</a>
+    </nav>
+</div>
 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
     <ngb-tab id="dataTable">
         <ng-template ngbTabTitle>
@@ -5,7 +13,7 @@
             <i class="mdi mdi-table-large text-info ml-2 colorrecord"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <stats-tabs-record></stats-tabs-record>
+            <stats-tabs-record [statistic]= "statisticData"></stats-tabs-record>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="countData">
@@ -14,7 +22,7 @@
             <i class="mdi mdi-chart-line-variant text-danger ml-2 colorCount"></i>
         </ng-template>
         <ng-template ngbTabContent >
-            <stats-tabs-count></stats-tabs-count>
+            <stats-tabs-count [selectItemInput]= "outData"></stats-tabs-count>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="chart">
@@ -23,7 +31,7 @@
             <i class="mdi mdi-chart-bar text-success ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <stats-tabs-chart></stats-tabs-chart>
+            <stats-tabs-chart [selectItemInput]= "outData"></stats-tabs-chart>
         </ng-template>
     </ngb-tab>
 </ngb-tabset>

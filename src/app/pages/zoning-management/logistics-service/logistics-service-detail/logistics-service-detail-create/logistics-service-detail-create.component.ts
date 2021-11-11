@@ -56,7 +56,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   //#endregion
   constructor(public toast: ToastrService,
     public translate: TranslateService,
-    public marketDetailService: LogisticDetailService,
+    public service: LogisticDetailService,
     private authService: AuthService,
     private mapService: MapService) {
   }
@@ -64,7 +64,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -80,7 +80,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   //#region load data & crud data
   loadData(id) {
     try {
-      this.marketDetailService.getDetail(id).subscribe(rs => {
+      this.service.getDetail(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listDetail = result.data;
@@ -133,9 +133,9 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
     // if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
     //   shape = this.mapService.districtWard.shape;
     // } else shape = null;
-    if (this.marketDetailService.districtWardCoord && this.marketDetailService.districtWardCoord !== null) {
+    if (this.service.districtWardCoord && this.service.districtWardCoord !== null) {
       shape = {
-        coordinates: [this.marketDetailService.districtWardCoord[0], this.marketDetailService.districtWardCoord[1]],
+        coordinates: [this.service.districtWardCoord[0], this.service.districtWardCoord[1]],
         type: "Point"
       }
     } else shape = null;
@@ -147,14 +147,17 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      power: data.power ? data.power : null,
+      power: data.power ? data.power.toString() : null,
       shape: shape,
       logisticsServiceCode: data.logisticsServiceCode ? data.logisticsServiceCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
       try {
-        this.marketDetailService.create(reqObjectData).subscribe(rs => {
+        this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("create-success"));
@@ -171,7 +174,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
     } else {
       // Cập nhật
       try {
-        this.marketDetailService.update(reqObjectData).subscribe(rs => {
+        this.service.update(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));
@@ -232,7 +235,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   }
 
   get logisticsServiceCode() {
-    return this.actionFormGroup.get('logisticsServiceCode')
+    return this.actionFormGroup.get('logisticsServiceCode');
   }
 
   get actionFormGroupControl() {
@@ -242,7 +245,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
 
   //#region event emitter
   open() {
-    this.marketDetailService.detailId = this.marketId;
+    this.service.detailId = this.marketId;
     this.isHidden = false;
     // Quận/huyện
     this.getDistrict();
@@ -263,7 +266,8 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       logisticsServiceCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;
@@ -272,16 +276,16 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
 
   async unHide() {
     this.isHidden = false;
-    await this.getDistrict()
-    // await this.getWard(this.marketDetailService.districtCode);
+    await this.getDistrict();
+    // await this.getWard(this.service.districtCode);
 
-    let result = this.marketDetailService.detailFormGroup.value;
+    let result = this.service.detailFormGroup.value;
     this.actionFormGroup.setValue({
       id: result.id,
       code: result.code,
       name: result.name,
-      districtCode: this.marketDetailService.districtCode,
-      wardCode: this.marketDetailService.wardCode,
+      districtCode: this.service.districtCode,
+      wardCode: this.service.wardCode,
       address: result.address,
       power: result.power,
       createdAt: result.createdAt,
@@ -289,15 +293,16 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
       logisticsServiceCode: result.logisticsServiceCode
     });
 
-    if (this.marketDetailService.detailId != "") {
+    if (this.service.detailId != "") {
       this.isCreatePage = false;
-      this.typeMarket = this.marketDetailService.typeElectricityEnergy;
+      this.typeMarket = this.service.typeElectricityEnergy;
       this.marketCode = result.logisticsServiceCode;
       this.marketId = result.id;
     }
     else {
       this.isCreatePage = true;
-      this.typeMarket = this.marketDetailService.typeElectricityEnergy;
+      this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.logisticsServiceCode;
     }
   }
   //#endregion
@@ -305,7 +310,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   // LẤY QUẬN/HUYỆN
   async getDistrict() {
     try {
-      await this.marketDetailService.getDistrict().toPromise().then(rs => {
+      await this.service.getDistrict().toPromise().then(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listDistrictCodes = result.data;
@@ -324,7 +329,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
   async getWard(districtCode: any, wardCode?: any) {
     if (districtCode) {
       try {
-        await this.marketDetailService.getWard(districtCode).toPromise().then(rs => {
+        await this.service.getWard(districtCode).toPromise().then(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.listWardCodes = result.data;
@@ -342,15 +347,15 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
 
   openChoseLocation() {
     this.isHidden = true;
-    this.marketDetailService.detailFormGroup = this.actionFormGroup;
-    this.marketDetailService.typeElectricityEnergy = this.typeMarket;
+    this.service.detailFormGroup = this.actionFormGroup;
+    this.service.typeElectricityEnergy = this.typeMarket;
 
     this.choseLocationIndCltDetCre.emit({});
   }
 
   getObjTypeByObjClass(type: string, typeDetail: string) {
     try {
-      this.marketDetailService.getElectricityEnergyDetailTypeByObjClass(type).subscribe(rs => {
+      this.service.getElectricityEnergyDetailTypeByObjClass(type).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listTypes = result.data;
@@ -379,7 +384,7 @@ export class LogisticsServiceDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

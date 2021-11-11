@@ -1,14 +1,13 @@
 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-    <!-- <ngb-tab id="dataTable">
+    <ngb-tab id="dataTable">
         <ng-template ngbTabTitle>
             {{"statistic-record" | translate}}
             <i class="mdi mdi-table ml-2 colorrecord"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <app-tabs-record-license></app-tabs-record-license>
-
+            <app-tabs-record-license [dataRecord]="dataRecord"></app-tabs-record-license>
         </ng-template>
-    </ngb-tab> -->
+    </ngb-tab>
     <ngb-tab id="countData">
         <ng-template ngbTabTitle>
             {{"statistic-count-record" | translate}}

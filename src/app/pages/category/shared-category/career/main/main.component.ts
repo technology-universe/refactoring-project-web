@@ -8,6 +8,9 @@ import { CareerModel } from '@app/pages/zoning-management/shared/models/career.m
 import { CareerService } from '@app/pages/category/shared/services/career.service';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { PermissionType } from '@app/core/services/permission/enums/permission.enum';
+import { ObjClassModel } from '@app/core/services/permission/models/permission.model';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
     selector: 'app-main',
@@ -29,9 +32,15 @@ export class MainComponent implements OnInit {
     subTitle: string;
     modalType: string;
 
+    objClass: string = 'Career'
+    currentObjClass: ObjClassModel = new ObjClassModel;
+    _permissionUpdateType: PermissionType = PermissionType.update;
+    _permissionDeleteType: PermissionType = PermissionType.delete;
+    _permissionCreateType: PermissionType = PermissionType.create;
+  
     constructor(public authService: AuthService, private router: Router, private service: CareerService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
-        public translate: TranslateService) {
+        public translate: TranslateService, private userPermService: UserPermissionService) {
         this.activatedRoute.queryParams.subscribe(data => {
             this.page = data.page ? parseInt(data.page) : 1;
             this.searchKey = data.searchKey ? data.searchKey : "";
@@ -42,6 +51,36 @@ export class MainComponent implements OnInit {
 
     ngOnInit(): void {
         this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+        // this.getCurrentObjClass();
+    }
+
+    checkPermission(objClass: ObjClassModel, type: PermissionType) {
+        if (!objClass.id) return false;
+        return this.userPermService.checkPermission(objClass, type)
+    }
+
+    getCurrentObjClass() {
+        try {
+            this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    let data = result.data as ObjClassModel[];
+                    for (let oc of data) {
+                        if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+                            this.currentObjClass = oc;
+                            break;
+                        }
+                    }
+                    if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 
     getCareer(sortBy: string, sortOrder: string, searchKey: string) {
@@ -49,6 +88,7 @@ export class MainComponent implements OnInit {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listCareer = result['data']
+                this.getCurrentObjClass();
             }
             else {
                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

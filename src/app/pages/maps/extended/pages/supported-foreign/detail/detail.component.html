@@ -1,0 +1,149 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item breadcrumb-overflow" title="{{'extended-management-menu_supported_foreign' | translate}}" aria-current="page"><a routerLink="/data-management/extended/{{extendedCode}}">{{'extended-management-menu_supported_foreign' | translate}}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{"global_detail" | translate}}</li>
+          </ol>
+        </nav>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor">
+                        <label class="group-label">{{"global_basic_infor" | translate}}</label>
+                        <div class="group-content">
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{renderTableNameByCode("Code")}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content"><b>{{baseEntData.code}}</b></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-supported_foreign_name" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content">{{baseEntData.name}}</div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"global_address" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
+                                    <div class="content" *ngIf="!baseEntData.address"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"auth_phone" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="showingData.phoneNumber">{{showingData.phoneNumber}}</div>
+                                    <div class="content" *ngIf="!showingData.phoneNumber"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"auth_email" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="showingData.email">{{showingData.email}}</div>
+                                    <div class="content" *ngIf="!showingData.email"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"global_website" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="showingData.website">{{showingData.website}}</div>
+                                    <div class="content" *ngIf="!showingData.website"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-supported_foreign_type" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}</div>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"global-infor" | translate}} {{'extended-management-menu_supported_foreign' | translate}}</label>
+                        <div class="group-content">
+                            <div class="row" *ngFor="let item of showingData | keyvalue">
+                                <ng-container *ngIf="isShowData(item.key)">
+                                    <div class="col-3">
+                                        <label class="title">{{renderTableNameByCode(item.key)}}:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'string'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{item.value.name}}</div>
+                                        <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                    </div>  
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-12 pl-2 pr-2">
+                    <div class="group-infor">
+                        <div class="row">
+                            <div class="col-9 pt-0 pb-0">
+                                <label class="group-label">{{"global-infor" | translate}} {{'extended-management-menu_capacity_mng_foreign' | translate}}</label>
+                            </div>
+                            <div class="col-3 pt-0 pb-0">
+                                <select class="form-control custom-select" [attr.disabled]="!selectionLinkYear ? true : null" (change)="onSelectionListLink($event)">
+                                    <option class="title" *ngIf="!selectionLinkYear" value="">{{'extended-management-select_time_placeholder' | translate}}</option>  
+                                    <option *ngFor="let item of listLinkData" [value]="item.year" [selected]="selectionLinkYear == item.year"> 
+                                        {{item.year}}
+                                    </option>                        
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-right mt-2">
+                            <button class="btn btn-success p-2" (click)="createLink()" title="{{'global_create' | translate}}"><span class="mdi mdi-plus"></span></button>
+                            <button class="btn btn-warning p-2" (click)="updateLink()" [disabled]="!selectionLinkYear" title="{{'global_edit' | translate}}"><span class="mdi mdi-pencil"></span></button>
+                            <button  class="btn btn-danger p-2" (click)="deleteLink()" [disabled]="!selectionLinkYear" title="{{'global_delete' | translate}}"><span class="mdi mdi-delete"></span></button>
+                        </div>
+                        <div class="group-content">
+                            <div *ngIf="selectionLinkData.year">
+                                <div class="row" *ngFor="let item of selectionLinkData | keyvalue">
+                                    <ng-container *ngIf="isShowLinkData(item.key)">
+                                        <div class="col-3">
+                                            <label class="title">{{renderLinkNameByCode(item.key)}}:</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="content" *ngIf="item.value">{{item.value}}</div>
+                                            <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                        </div>  
+                                    </ng-container>
+                                </div>
+                            </div>
+                            <div *ngIf="!selectionLinkData.year">
+                                <i class="not-found-content">{{'global_no-infor' | translate}}</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<create-link-data-modal (onActionSuccess)="reloadLinkData()"></create-link-data-modal>
+<confirm-modal (onClick)="submitDeleteLink($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

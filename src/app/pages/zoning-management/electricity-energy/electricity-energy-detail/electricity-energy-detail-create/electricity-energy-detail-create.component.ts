@@ -64,7 +64,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -159,11 +159,14 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       district: data.districtCode ? districtValue : null,
       ward: data.wardCode ? wardValue : null,
       address: data.address ? data.address : null,
-      power: data.power ? data.power : null,
+      power: data.power ? data.power.toString() : null,
       typeOfStation: data.typeOfStation ? typeOfStationValue : null,
       typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
       shape: shape,
       electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -288,7 +291,8 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       electricityAndEnergyCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;
@@ -325,6 +329,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.electricityAndEnergyCode;
     }
   }
   //#endregion
@@ -427,7 +432,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

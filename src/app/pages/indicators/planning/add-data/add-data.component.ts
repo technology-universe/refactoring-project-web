@@ -1,8 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PlanModel } from '../../shared/models/plan.model';
 import { PlanService } from '../../shared/services/plan.service';
-import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -179,11 +178,11 @@ export class AddDataComponent implements OnInit {
                 }
 
                 if(this.planDetail.report == "1") {
-                    this.scrollHeight = (window.innerHeight - 360).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 350).toString() + "px";
                 } else if(this.planDetail.report == "2") {
-                    this.scrollHeight = (window.innerHeight - 440).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 430).toString() + "px";
                 } else {
-                    this.scrollHeight = (window.innerHeight - 420).toString() + "px";
+                    this.scrollHeight = (window.innerHeight - 410).toString() + "px";
                 }
             } else {
                 this.toast.error(result.message);
@@ -306,7 +305,9 @@ export class AddDataComponent implements OnInit {
             // Xóa ValueTarget cũ
             for (let i = 0; i < this.valueTargetListTargets.length; ++i) {
                 const vt = this.valueTargetListTargets[i];
-                const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+                if(vt.valueTargetId) {
+                    const resultDelete = <ApiReturnModel>await this.valueTargetService.delete(vt.valueTargetId).toPromise();
+                }
             }
         } else {
             let resultCheck = <ApiReturnModel> await this.valueTargetService.getTimeList(this.planId).toPromise();
@@ -382,9 +383,13 @@ export class AddDataComponent implements OnInit {
     async submit() {
         try{
             this.isLoading = true;
-            await this.saveData();
-            this.toast.success(this.translate.instant("update-success"));
-            this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+            if(this.valueTargetListTargets.length == 0) {
+                this.toast.error("Chưa khởi tạo chỉ tiêu.");
+            } else {
+                await this.saveData();
+                this.toast.success(this.translate.instant("update-success"));
+                this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+            }
             this.isLoading = false;
         } catch (error) {
             this.toast.error(error);
@@ -394,12 +399,19 @@ export class AddDataComponent implements OnInit {
 
     async createNew() {
         try{
-            await this.saveData();
-            this.toast.success(this.translate.instant("update-success"));
-            
-            this.routerService.navigated = false;
-            this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });            
+            this.isLoading = true;
+            if(this.valueTargetListTargets.length == 0) {
+                this.toast.error("Chưa khởi tạo chỉ tiêu.");
+            } else {
+                await this.saveData();
+                this.toast.success(this.translate.instant("update-success"));
+                
+                this.routerService.navigated = false;
+                this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });  
+            }
+            this.isLoading = false;
         } catch (error) {
+            this.isLoading = false;
             this.toast.error(error);
         } 
     }

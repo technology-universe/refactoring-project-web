@@ -5,7 +5,6 @@ import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Validator } from '@core/lib/validator';
 import { TranslateService } from '@ngx-translate/core';
-// import { MarketDetailComponent } from '../market-detail/market-detail.component';
 import { LayerFormDetailComponent } from '../layer-form-detail/layer-form-detail.component';
 import { StageModel } from '../../shared/models/stage.model';
 import { StageService } from '../../shared/services/stage.service';
@@ -16,6 +15,7 @@ import { TargetPlanningComponent } from '../../widgets/target-planning/target-pl
 import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-planning.component';
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'layer-form-create',
@@ -57,14 +57,9 @@ export class LayerFormCreateComponent implements OnInit {
   numberOfTarget: string;
   diary: string;
 
-  constructor(public service: MarketService
-    , public targetPlanningService: TargetPlanningService
-    , public diaryPlanningService: DiaryPlanningService
-
-    , public toast: ToastrService
-    , public activatedRoute: ActivatedRoute
-    , public translate: TranslateService
-    , private stageService: StageService) {
+  constructor(public service: MarketService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+    private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
+    private stageService: StageService) {
   }
 
   ngOnInit(): void {
@@ -103,31 +98,31 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   get numOfMarkCanPln() {
-    return this.actionFormGroup.get('numOfMarkCanPln')
+    return this.actionFormGroup.get('numOfMarkCanPln');
   }
 
   get numOfUpgMark() {
-    return this.actionFormGroup.get('numOfUpgMark')
+    return this.actionFormGroup.get('numOfUpgMark');
   }
 
   get numOfDslMark() {
-    return this.actionFormGroup.get('numOfDslMark')
+    return this.actionFormGroup.get('numOfDslMark');
   }
 
   get requiredArea() {
-    return this.actionFormGroup.get('requiredArea')
+    return this.actionFormGroup.get('requiredArea');
   }
 
   get costPlanning() {
-    return this.actionFormGroup.get('costPlanning')
+    return this.actionFormGroup.get('costPlanning');
   }
 
   get totalMarkPln() {
-    return this.actionFormGroup.get('totalMarkPln')
+    return this.actionFormGroup.get('totalMarkPln');
   }
 
   get isActive() {
-    return this.actionFormGroup.get('isActive')
+    return this.actionFormGroup.get('isActive');
   }
 
   get actionFormGroupControl() {
@@ -161,7 +156,7 @@ export class LayerFormCreateComponent implements OnInit {
           this.loadTarget();
           this.loadDiary();
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -174,13 +169,13 @@ export class LayerFormCreateComponent implements OnInit {
   initFormGroup() {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       stageCode: new FormControl('', [Validators.required]),
       attachedFile: new FormControl('', [Validator.FloatValidator]),
-      numOfEtlMark: new FormControl('', [Validator.IntegerValidator]),
-      numOfDslMark: new FormControl('', [Validator.IntegerValidator]),
-      numOfUpgMark: new FormControl('', [Validator.IntegerValidator]),
-      numOfMarkCanPln: new FormControl('', [Validator.IntegerValidator]),
+      numOfEtlMark: new FormControl('0', [Validator.IntegerValidator]),
+      numOfDslMark: new FormControl('0', [Validator.IntegerValidator]),
+      numOfUpgMark: new FormControl('0', [Validator.IntegerValidator]),
+      numOfMarkCanPln: new FormControl('0', [Validator.IntegerValidator]),
       requiredArea: new FormControl('', [Validator.FloatValidator]),
       costPlanning: new FormControl('', [Validator.FloatValidator]),
       totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
@@ -205,9 +200,9 @@ export class LayerFormCreateComponent implements OnInit {
       'numOfDslMark': data.numOfDslMark ? data.numOfDslMark : null,
       'numOfUpgMark': data.numOfUpgMark ? data.numOfUpgMark : null,
       'numOfMarkCanPln': data.numOfMarkCanPln ? data.numOfMarkCanPln : null,
-      'totalMarkPln': data.totalMarkPln ? data.totalMarkPln : null,
-      'requiredArea': data.requiredArea ? data.requiredArea : null,
-      'costPlanning': data.costPlanning ? data.costPlanning : null,
+      'totalMarkPln': data.totalMarkPln ? data.totalMarkPln.toString() : null,
+      'requiredArea': data.requiredArea ? data.requiredArea.toString() : null,
+      'costPlanning': data.costPlanning ? data.costPlanning.toString() : null,
       'isActive': data.isActive ? '1' : '0',
     }
     if (data.id.toString() === '') {
@@ -216,10 +211,11 @@ export class LayerFormCreateComponent implements OnInit {
         this.service.create(reqObjectData).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            this.marketId = result.data.id;
+            this.open();
             this.toast.success(this.translate.instant("create-success"));
-            this.close()
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -235,9 +231,9 @@ export class LayerFormCreateComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(this.translate.instant("update-success"));
 
-            this.close()
+            this.close();
           } else {
-            this.toast.error(result.message);
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
           this.toast.error(error.statusText);
@@ -253,7 +249,7 @@ export class LayerFormCreateComponent implements OnInit {
   open() {
     this.isHidden = false;
     this.initFormGroup();
-    this.getStage()
+    this.getStage();
     if (this.marketId !== "") {
       this.isCreatePage = false;
       this.loadData();
@@ -322,10 +318,10 @@ export class LayerFormCreateComponent implements OnInit {
       this.stageService.getList('name', 'asc', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.liststageCodes = result.data
+          this.liststageCodes = result.data;
         }
         else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

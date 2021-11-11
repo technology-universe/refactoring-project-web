@@ -1,16 +1,12 @@
-import { newArray } from '@angular/compiler/src/util';
-import { Component, OnInit } from '@angular/core';
+
+import { Component, Input, OnInit } from '@angular/core';
 import { Basic } from '@app/core/lib/basic';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel, ChangeURLModel } from '@app/shared/models/global.model';
-import { KeyObject } from 'crypto';
-import { keys } from 'highcharts';
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
+
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../shared/services/report.service';
-import { jsPdfTable } from '../../shared/sharemodles/font';
 import { criteria, dataexample } from '../../shared/sharemodles/models';
 
 @Component({
@@ -30,7 +26,7 @@ export class TabsCountComponent implements OnInit {
   cri: criteria;
   objectClass: string;
   modelCode: number;
-  rowClicked;
+  currentSelect;
   itemClicked;
   title: string;
   objectData = [];
@@ -48,7 +44,18 @@ export class TabsCountComponent implements OnInit {
   sortBy: string = "createdAt";
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
-  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false  };
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+  
+  @Input()
+  get selectItemInput(): any { return this._selectItemInput; }
+  set selectItemInput(data: any) {
+    if (data != null) {
+      this.selectItem(data.item, data.id)
+      this.currentSelect = data.id;
+    }
+  }
+  private _selectItemInput: any = null;
+  
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
@@ -80,9 +87,9 @@ export class TabsCountComponent implements OnInit {
         this.location = res.data.structure.districts;
         this.cri = res.data.structure.criteria;
         this.times = res.data.structure.times;
-        this.objectClass = res.data.structure.objClass.name
+        this.objectClass = res.data.structure.objClass.name;
         this.show = true;
-        console.log(res);
+        // console.log(res);
 
         if (this.cri != null && this.location != null && this.times != null) {
           // this.show = true;
@@ -90,7 +97,7 @@ export class TabsCountComponent implements OnInit {
           this.titleStatictis = this.times;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
-          this.selectItem(this.titleStatictis[0], 0);
+          this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
         }
         if (this.cri == null && this.location != null && this.times != null) {
           // this.show = true;
@@ -98,7 +105,7 @@ export class TabsCountComponent implements OnInit {
           this.titleStatictis = res.data.structure.times;
           this.checkDisOrWard(this.location);
           this.getObjectKey(this.cri);
-          this.selectItem(this.titleStatictis[0], 0);
+          this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
         }
         if (this.cri != null && this.location == null && this.times != null) {
           // this.show = true;
@@ -453,55 +460,7 @@ export class TabsCountComponent implements OnInit {
     }
   }
 
-  // changePage() {
-  //   this.dataTable = this.allDataTable.map((user, i) => ({ id: i + 1, ...user }))
-  //   .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
-  // }
 
-
-
-  // getListRecord(searchKey) {
-  //   try {
-  //     this.reported.getListDataStatistic(searchKey).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       // bug
-  //       result.code = 0;
-  //       if (result.code == 0) {
-  //         // this.dataTable = result.data;
-  //         this.allDataTable = this.dataExample.data.list;
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
-  // loadData(page: number, sort: string, sortBy: string, searchKey: string) {
-  //   try {
-  //     this.reported.getListPagingStaticList(page, sort, sortBy, searchKey).subscribe(rs => {
-  //       let result = rs as ApiReturnModel;
-  //       //bug
-  //       result.code = 0;
-  //       if (result.code == 0) {
-  //         this.changeUrl();
-  //         this.getListRecord(searchKey);
-  //         if (result.data) {
-  //           // this.dataTable = result.data;
-  //           this.dataTable = this.dataExample.data.list;
-  //         }
-  //       } else {
-  //         this.toast.error(result.message);
-  //       }
-  //     }, error => {
-  //       this.toast.error(error.statusText);
-  //     })
-  //   } catch (error) {
-  //     this.toast.error(error.statusText);
-  //   }
-  // }
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
@@ -550,15 +509,16 @@ export class TabsCountComponent implements OnInit {
     }
 
   }
-  RowSelected(e, idx) {
+  // RowSelected(e, idx) {
 
-    this.rowClicked = -1;
-    if (this.rowClicked === idx) this.rowClicked = -1;
-    else this.rowClicked = idx;
-    this.dataTableChild = e.child;
-    this.objectDataChild = Basic.lowercaseFirstLetter(e.child[0].type);
+  //   this.rowClicked = -1;
+  //   if (this.rowClicked === idx) this.rowClicked = -1;
+  //   else this.rowClicked = idx;
+  //   this.dataTableChild = e.child;
+  //   this.objectDataChild = Basic.lowercaseFirstLetter(e.child[0].type);
 
-  }
+  // }
+
   // search(event) {
   //   let a = event.search_string;
   //   let sear = a.trim().toLowerCase();

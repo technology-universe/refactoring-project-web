@@ -17,8 +17,8 @@ export const BusiProcConstant = {
     LIST_PAGING_BASE_STEP: '​PBBaseStep​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_BASE_STEP: 'PBBaseStep/{id}',
     // Bước tổng hợp trong quy trình nghiệp vụ
-    LIST_PROC_STEP: 'PBProcStep?processId={processId}&searchKey={searchKey}',
-    LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?processId={processId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_PROC_STEP: 'PBProcStep?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP: 'PBProcStep/{id}',
     // Cấu hình nhóm quyền nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
     LIST_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup?searchKey={searchKey}',

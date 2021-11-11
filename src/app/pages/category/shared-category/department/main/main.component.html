@@ -8,7 +8,7 @@
                     </div>
                 </form>
                 <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
-                <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary btnHeader" *ngIf="isAdmin()" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
                         <th style="width: 25%;">{{'category-department-code' | translate}}</th>
                         <th>{{'category-department-name' | translate}}</th>
                         <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                        <th *ngIf="isAdmin()" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -37,7 +37,7 @@
                                 <span class="mdi mdi-eye text-success"></span>
                             </button>
                         </td>
-                        <td class="text-center">
+                        <td *ngIf="isAdmin()" class="text-center">
                             <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                             <button class="btn btn-action" title="{{'global_delete' | translate}}"

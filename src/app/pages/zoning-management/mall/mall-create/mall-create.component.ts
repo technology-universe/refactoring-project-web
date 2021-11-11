@@ -16,6 +16,7 @@ import { DiaryPlanningComponent } from '../../widgets/diary-planning/diary-plann
 import { DiaryPlanningService } from '../../shared/services/diary-planning.service';
 import { TargetPlanningService } from '../../shared/services/target-planning.service';
 import { Basic } from '@core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
     selector: 'mall-create',
@@ -57,14 +58,9 @@ export class MallCreateComponent implements OnInit {
     numberOfTarget: string;
     diary: string;
 
-    constructor(public service: MallService
-        , public targetPlanningService: TargetPlanningService
-        , public diaryPlanningService: DiaryPlanningService
-
-        , public toast: ToastrService
-        , public activatedRoute: ActivatedRoute
-        , public translate: TranslateService
-        , private stageService: StageService) {
+    constructor(public service: MallService, public targetPlanningService: TargetPlanningService, public diaryPlanningService: DiaryPlanningService,
+        private authService: AuthService, public toast: ToastrService, public activatedRoute: ActivatedRoute, public translate: TranslateService,
+        private stageService: StageService) {
     }
 
     ngOnInit(): void {
@@ -161,7 +157,7 @@ export class MallCreateComponent implements OnInit {
                     this.loadTarget();
                     this.loadDiary();
                 } else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -174,13 +170,13 @@ export class MallCreateComponent implements OnInit {
     initFormGroup() {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             stageCode: new FormControl('', [Validators.required]),
             attachedFile: new FormControl('', [Validator.FloatValidator]),
-            numOfEtlMalls: new FormControl('', [Validator.IntegerValidator]),
-            numOfDslMalls: new FormControl('', [Validator.IntegerValidator]),
-            numOfUpgMalls: new FormControl('', [Validator.IntegerValidator]),
-            numOfMallsCanPln: new FormControl('', [Validator.IntegerValidator]),
+            numOfEtlMalls: new FormControl('0', [Validator.IntegerValidator]),
+            numOfDslMalls: new FormControl('0', [Validator.IntegerValidator]),
+            numOfUpgMalls: new FormControl('0', [Validator.IntegerValidator]),
+            numOfMallsCanPln: new FormControl('0', [Validator.IntegerValidator]),
             requiredArea: new FormControl('', [Validator.FloatValidator]),
             costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalMallsPln: new FormControl('', [Validator.IntegerValidator]),
@@ -205,9 +201,9 @@ export class MallCreateComponent implements OnInit {
             'numOfDslMalls': data.numOfDslMalls ? data.numOfDslMalls : null,
             'numOfUpgMalls': data.numOfUpgMalls ? data.numOfUpgMalls : null,
             'numOfMallsCanPln': data.numOfMallsCanPln ? data.numOfMallsCanPln : null,
-            'totalMallsPln': data.totalMallsPln ? data.totalMallsPln : null,
-            'requiredArea': data.requiredArea ? data.requiredArea : null,
-            'costPlanning': data.costPlanning ? data.costPlanning : null,
+            'totalMallsPln': data.totalMallsPln ? data.totalMallsPln.toString() : null,
+            'requiredArea': data.requiredArea ? data.requiredArea.toString() : null,
+            'costPlanning': data.costPlanning ? data.costPlanning.toString() : null,
             'isActive': data.isActive ? '1' : '0',
         }
         if (data.id.toString() === '') {
@@ -216,10 +212,11 @@ export class MallCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
+                        this.mallId = result.data.id;
+                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -237,7 +234,7 @@ export class MallCreateComponent implements OnInit {
 
                         this.close()
                     } else {
-                        this.toast.error(result.message);
+                        if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
                 }, error => {
                     this.toast.error(error.statusText);
@@ -325,7 +322,7 @@ export class MallCreateComponent implements OnInit {
                     this.liststageCodes = result.data
                 }
                 else {
-                    this.toast.error(result.message);
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
             }, error => {
                 this.toast.error(error.statusText);
@@ -399,7 +396,7 @@ export class MallCreateComponent implements OnInit {
 
     trimAndRemoveDoubleSpace(data: any) {
         for (const [key, value] of Object.entries(data)) {
-            if (value instanceof Array ||typeof value == "boolean") {
+            if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
                 continue;
             } else {
                 let va = Basic.trimAndRemoveDoubleSpace(value as string);

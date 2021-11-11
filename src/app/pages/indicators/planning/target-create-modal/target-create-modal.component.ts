@@ -35,7 +35,8 @@ export class TargetCreateModalComponent implements OnInit {
 
 	targetId: string;
 	planId: string;
-	report: string
+	reportId: string;
+	report: string;
 
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
@@ -212,12 +213,18 @@ export class TargetCreateModalComponent implements OnInit {
 
 		data.parentId = (data.parentId == '' ? null : data.parentId);
 		data.iconId = (data.iconId == '' ? null : data.iconId);
+		data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
 		data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
 		data.planId = this.planId;
 		data.type = "1";
 
+		if (!data.name || data.name == '') {
+			this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
+			return;
+		}
+
 		if (!data.valueUnitId) {
-			this.toast.error("Bạn chưa chọn đơn vị tính của trị giá");
+			this.toast.error("Đơn vị tính là bắt buộc!");
 			return;
 		}
 
@@ -225,7 +232,12 @@ export class TargetCreateModalComponent implements OnInit {
 			// Tạo mới
 			try {
 				const reqPlanTargetData = {
+					"reportId": this.reportId,
 					"report": this.report,
+					"type": data.type,
+					"name": data.name,
+					"description": data.description,
+					"parentId": data.parentId ? this.targets.find(x => x.id == data.parentId).planTargetId : null
 				}
 
 				const result = <ApiReturnModel>await this.planTargetService.create(reqPlanTargetData).toPromise();
@@ -272,6 +284,9 @@ export class TargetCreateModalComponent implements OnInit {
 		} else {
 			// Cập nhật
 			try {
+				data.parentId = null;
+				data.planTargetId = null;
+
 				this.service.update(data).subscribe(rs => {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
@@ -312,18 +327,18 @@ export class TargetCreateModalComponent implements OnInit {
 			this.service.getByPlanId(this.planId, '').subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
-					let targets: TargetModel[] = result.data;
-
+					this.targets = result.data;
+					
 					// Loại bỏ chính Target khỏi danh sách Cha-Con
 					if(!this.isCreatePage) {
-						let exitsTarget = targets.find(x => x.id == this.targetDetail.id);
-						targets.splice(targets.indexOf(exitsTarget), 1);
+						let exitsTarget = this.targets.find(x => x.id == this.targetDetail.id);
+						this.targets.splice(this.targets.indexOf(exitsTarget), 1);
 					}
 
 					this.treeService = new TreeService();
 					this.treeService.showOrphan = false;
 					this.treeService.expandAll = false;
-					targets.forEach(x => {
+					this.targets.forEach(x => {
 						let treeNode = this.json2TreeNode(x);
 						let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
 						this.treeService.nodeArray.push(treeNodeItem);
@@ -414,7 +429,13 @@ export class TargetCreateModalComponent implements OnInit {
 		this.uploadFileModal.open();
 	}
 
+	closeUploadFileModal() {
+		this.uploadFileModal.close();
+	}
+
 	async submitUploadFile($event) {
+		this.closeUploadFileModal();
+
 		if ($event) {
 			let a = document.createElement('a');
 			a.href = $event;
@@ -422,7 +443,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 			// Tạo IconModel
 			const reqObjectData = {
-				"description": uploadPath,
+				"description": this.name.value ? this.name.value : ("Icon chỉ tiêu " + (new Date().getTime())),
 				"path": uploadPath,
 				"show": "1",
 			}
@@ -436,6 +457,7 @@ export class TargetCreateModalComponent implements OnInit {
 					"iconImage": icon.description
 				});
 			}
+			this.loadIcon();
 		}
 	}
 }

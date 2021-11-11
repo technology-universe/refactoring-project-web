@@ -30,7 +30,6 @@ export class ObjFieldConfigComponent implements OnInit {
 
   selectedLayer: LayerListModel;
   layerAttributes: LayerFieldsModel[] = [];
-  numberOfSharingAttrs: number = 0;
   isShowLoading: boolean = false;
   constructor(public authService: AuthService, public activatedRoute: ActivatedRoute, public layerListService:LayerListService,
     public toast: ToastrService, public translate: TranslateService, public basicService: BasicService) { }
@@ -55,11 +54,6 @@ export class ObjFieldConfigComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerAttributes = result.data as LayerFieldsModel[];
-          let sharingArr = [];
-          this.layerAttributes.map(e => {
-            if (e.allowShare == 1) sharingArr.push(e);
-          })
-          this.numberOfSharingAttrs = sharingArr.length;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

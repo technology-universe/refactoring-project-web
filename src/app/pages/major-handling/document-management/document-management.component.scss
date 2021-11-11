@@ -1,0 +1,23 @@
+.titleStatus{
+    font-weight: bold;
+}
+// th,td{
+
+//     p{
+//         font-size: 0.875rem;
+
+//     }
+// }
+table.table thead th{
+    font-size: 0.875rem;
+    vertical-align: middle !important;
+    p{
+        font-size: 0.875rem;
+
+    }
+
+}
+th.hiden, td.hiden {
+    display: none;
+    width: 0 !important;
+}

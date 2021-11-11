@@ -40,27 +40,11 @@
                             <select class="form-control custom-select mb-0" (change)="onChangeCriterion($event)"
                                 [(ngModel)]="selectionCriterionId">
                                 <option class="title" value=null>{{'statistic-select-criterion' | translate}}</option>
+                                <!-- <option value="Status">{{'statistic-select-statusPB' | translate}}</option>
+                                <option value="ActType">{{'statistic-select-typePB' | translate}}</option> -->
                                 <option *ngFor="let item of listCriterion" value="{{item.code}}">{{item.name}}</option>
+
                             </select>
-                            <!-- <div class="form-check">
-                                    <label class="form-check-label">
-                                        <input type="radio" class="form-check-input" name="optionsRadios"
-                                            id="optionsRadios1" value="type" (change)="changeTypeOrStituation($event)"
-                                            checked>
-                                        {{'statistic-profile-type' | translate}}
-                                        <i class="input-helper"></i>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <label class="form-check-label">
-                                        <input type="radio" class="form-check-input" name="optionsRadios"
-                                            id="optionsRadios2" value="stituation"
-                                            (change)="changeTypeOrStituation($event)">
-                                        {{'statistic-profile-stituation' | translate}}
-                                        <i class="input-helper"></i>
-                                    </label>
-                                </div> 
-                            </div>-->
 
                         </div>
                         <!-- Range -->
@@ -84,23 +68,13 @@
                                         <label for="from-date" class="labeld2d">{{'statistic-range_by_time-d2d_from' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-<!-- 
-                                            <input class="form-control custom-date-select" type="text" [(ngModel)]="selectionFromDate" placeholder="dd/mm/yyyy">
-                                            <input class="form-control" style="display:none" placeholder="yyyy-mm-dd"
-                                                name="dp" [(ngModel)]="model"
-                                                (ngModelChange)="onModelChangeForm($event)" ngbDatepicker
-                                                #d="ngbDatepicker" [placement]="placement" [positionTarget]="buttonEl">
-                                            <div class="input-group-append">
-                                                <button class="btn btn-outline-secondary calendar" (click)="d.toggle()"
-                                                    type="button" #buttonEl><i class="mdi mdi-calendar-blank"></i></button>
-                                            </div> -->
-                                            <div class="input-group-prepend">
+                                            <!-- <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
-                                            </div>
+                                            </div> -->
                                             <input class="form-control custom-date-select padInput"
-                                            [(ngModel)]="selectionFromDate" 
-                                            type="date" ngbDatepicker (ngModelChange)="onModelChangeForm($event)" 
-                                            #d="ngbDatepicker" [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
+                                                [(ngModel)]="selectionFromDate" type="date" ngbDatepicker
+                                                (ngModelChange)="onModelChangeForm($event)" #d="ngbDatepicker"
+                                                [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
                                         </div>
                                     </div>
                                     <div *ngIf="validFrom.require" class="valid">
@@ -110,13 +84,13 @@
                                         {{'validate-format-start_date_require' |
                                         translate}}
                                     </div>
-                                    <div class="col-md-12 col-12 d-flex justify-content-around align-items-center p-0">
+                                    <div class="col-md-12 col-12 d-flex justify-content-between align-items-center p-0">
                                         <label class="labeld2d" for="to-date">{{'statistic-range_by_time-d2d_to' |
                                             translate}}</label>
                                         <div class="input-group col-md-8 col-8">
-                                            <div class="input-group-prepend">
+                                            <!-- <div class="input-group-prepend">
                                                 <div class="input-group-text"><i class="mdi mdi-calendar"></i></div>
-                                            </div>
+                                            </div> -->
                                             <input class="form-control custom-date-select padInput"
                                                 [(ngModel)]="selectionToDate" placeholder="dd/mm/yyyy" type="date"
                                                 ngbDatepicker (ngModelChange)="onModelChangeTo($event)"
@@ -217,12 +191,27 @@
                                     {{item.name}}</option>
 
                             </select> -->
-                                <selectbox-w-search [searchId]="'searchWidgetAttributesId'" [data]="department"
+                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="department"
                                     [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
                                     [disabled]="isDisabledDepartment()">
                                 </selectbox-w-search>
                             </div>
+                            <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
+                                <h5>{{"statistic-procedure" | translate }}</h5>
+                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="procedure"
+                                    [title]="selectboxTitleProcedure" (onSelect)="onChangeProcedure($event)"
+                                    [disabled]="isDisabledProcedure()">
+                                </selectbox-w-search>
+                            </div>
+                            <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
+                                <h5>{{"statistic-type-object-certificate" | translate }}</h5>
+                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="typeObjCert"
+                                    [title]="selectboxTitleTypeObjCert" (onSelect)="onChangeTypeObjCert($event)"
+                                    [disabled]="isDisabledTypeObjCert()">
+                                </selectbox-w-search>
+                            </div>
                         </div>
+
                     </div>
                 </perfect-scrollbar>
                 <div class="card-footer btn-footer">
@@ -243,7 +232,7 @@
             </div>
             <div class="card report-detail">
                 <div class="card-body">
-                    <profile-license-detail [data]= "data"></profile-license-detail>
+                    <profile-license-detail [data]="data"></profile-license-detail>
                 </div>
             </div>
         </div>

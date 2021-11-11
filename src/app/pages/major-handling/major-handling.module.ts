@@ -5,7 +5,6 @@ import { ReusedModule } from '@reused/reused.module';
 import { MajorHandlingRoutingModule } from './major-handling-routing.module';
 import { MajorHandlingComponent } from './major-handling.component';
 
-
 @NgModule({
   declarations: [MajorHandlingComponent],
   imports: [

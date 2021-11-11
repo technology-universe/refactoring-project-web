@@ -443,7 +443,7 @@ export class MainComponent implements AfterViewInit {
               distWard: this.addingFeatureDistWard,
               coord: this.addingFeatureData
             }
-            this._editorWidget.onAddingFeature(result);
+            this._editorWidget.subscribeDrawEnd(result);
           })
         })
       } 
@@ -465,7 +465,7 @@ export class MainComponent implements AfterViewInit {
             distWard: this.addingFeatureDistWard,
             coord: this.addingFeatureData
           }
-          this._editorWidget.onAddingFeature(result);
+          this._editorWidget.subscribeDrawEnd(result);
         })
       }
     }
@@ -560,6 +560,7 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
     let obj = this.dataProcessingForActionObj(data) as any;
+    console.log(obj)
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -569,22 +570,6 @@ export class MainComponent implements AfterViewInit {
           this.toast.success(this.translate.instant("editor-widget-update_success") + this.selectedLayerToUpdate.name);
           //refresh popup and load layer
           if (obj.shape){
-            // let fLayer = this.returnFeatureLayerByObjClass(layerCode, layerSubCode);
-            // let query = fLayer.createQuery();          
-            // query.where = "Id = '" + featureId + "'";
-            // fLayer.queryFeatures(query).then(function(response){      
-            //   console.log(response.features[0].attributes)
-            //   const objId = response.features[0].attributes.OBJECTID
-            //   var feature = new Graphic({  
-            //     geometry: this.mapService.returnPointGeometryByShape(obj.shape),  
-            //     attributes: {
-            //       Id: featureId,
-            //       OBJECTID: objId
-            //     }
-            //   });
-            //   fLayer.applyEdits({updateFeatures: [feature]});
-            //   fLayer.refresh()
-            // }.bind(this));
             this.mapImageLayers.refresh();
             this.getClickData({Id: featureId});
           } else {

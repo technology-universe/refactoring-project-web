@@ -11,7 +11,7 @@
                 </form>
                 <button class="btn btn-warning btnHeader"><i class="mdi mdi-sync"></i> {{"log_system-sync" | translate}}</button>
                 <button class="btn btn-info btnHeader" (click)="hide()"><i class="mdi mdi-eye-off"></i> {{'hide' | translate}}</button>
-                <button class="btn btn-primary btnHeader" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                <button class="btn btn-primary btnHeader" *ngIf="checkPermission(currentObjClass, _permissionCreateType)" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
             </div>
         </div>
     </div>
@@ -24,9 +24,8 @@
                         <th style="width: 100px;">{{'category-product-of-industry-code_label' | translate}}</th>
                         <th>{{'category-product-of-industry-name_label' | translate}}</th>
                         <th class="text-center">{{'category-product-of-industry-unit_label' | translate}}</th>
-                        <!-- <th class="text-center" style="width: 15%;">{{'sync-date' | translate}}</th> -->
                         <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>   
+                        <th *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" style="width: 10%" class="text-center">{{'global_action' | translate}}</th>   
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -37,18 +36,16 @@
                         </td>
                         <td>{{rowData.name}}</td>
                         <td class="text-center">{{rowData.unit}}</td>
-
-                        <!-- <td class="text-center"></td> -->
                         <td class="text-center">
                             <button class="btn btn-action" title="{{'hide' | translate}}" 
                                     (click)="toggleHide(rowNode)">
                                 <span class="mdi mdi-eye text-success"></span>
                             </button>
                         </td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                        <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
+                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
                                 (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                            <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"
                                 (click)="delete(rowNode)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
                     </tr>

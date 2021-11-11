@@ -1,7 +1,5 @@
 <div class="card" >
-    <div class="mt-2" *ngIf="dataTable.length == 0">
-        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-    </div>
+
     <!-- <div class="row mt-1 tableStyle"> -->
     <!-- <div class="col-12"> -->
     <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
@@ -10,9 +8,12 @@
                 <thead class="table-light">
                     <tr *ngIf="objectData.length > 0">
                         <th *ngFor="let item of objectData" class="text-center" style="min-width: 150px;" scope="col">
-                            {{'statistic-data-'+ item | translate}}</th>
+                            {{item}}</th>
                     </tr>
                 </thead>
+                <div class="mt-2" *ngIf="dataTable.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
                 <tbody *ngIf="dataTable.length > 0">
                     <tr *ngFor="let row of dataTable">
                         <td *ngFor="let col of objectData" class="text-center"
@@ -70,17 +71,20 @@
                 <a class="dropdown-item fontDrop" (click)="saveExcel()">
                     <i class="mdi mdi-file-excel mr-2 colorExcel"></i>
                     {{"statistic-export-excel" | translate}}</a>
+                    <!-- <a class="dropdown-item fontDrop" (click)="SavePDF()">
+                        <i class=" mr-2 colorExcel"></i>
+                        {{"statistic-export-excel" | translate}}</a> -->
             </div>
         </div>
     </div>
-    <div class="col-lg-6 col-md-6 col-sm-6 p-0">
-        <div class="">
-            <form class="app-search mr-2">
-                <div>
-                    <searchbox [id]='"searchPermissionId"' (onSearch)="search($event)">
-                    </searchbox>
-                </div>
-            </form>
+    <div class="col-lg-6 col-md-6 col-sm-6 p-0 mr-2">
+        <div class="search">
+            <div class="">
+                <div class=""><i class="mdi mdi-magnify"></i></div>
+            </div>
+            <!-- <i class="mdi mdi-magnify ml-2"></i> -->
+            <input class="searchInput" type="text" name="search" [(ngModel)]="searchKey" autocomplete="off"
+                placeholder="Tìm kiếm..." (ngModelChange)="onModelChangeForm($event)" >
         </div>
     </div>
 </div>

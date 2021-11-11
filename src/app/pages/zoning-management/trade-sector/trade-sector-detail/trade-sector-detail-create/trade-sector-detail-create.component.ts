@@ -61,7 +61,7 @@ export class TradeSectorDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -144,6 +144,9 @@ export class TradeSectorDetailCreateComponent implements OnInit {
       address: data.address ? data.address : null,
       shape: shape,
       tradeSectorCode: data.tradeSectorCode ? data.tradeSectorCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -252,9 +255,10 @@ export class TradeSectorDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       tradeSectorCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }
@@ -286,6 +290,7 @@ export class TradeSectorDetailCreateComponent implements OnInit {
     else {
       this.isCreatePage = true;
       this.typeMarket = this.service.typeElectricityEnergy;
+      this.marketCode = result.tradeSectorCode;
     }
   }
   //#endregion
@@ -363,7 +368,7 @@ export class TradeSectorDetailCreateComponent implements OnInit {
 
   trimAndRemoveDoubleSpace(data: any) {
     for (const [key, value] of Object.entries(data)) {
-      if (value instanceof Array ||typeof value == "boolean") {
+      if (value instanceof Array || typeof value == "boolean" || typeof value == "number") {
         continue;
       } else {
         let va = Basic.trimAndRemoveDoubleSpace(value as string);

@@ -30,6 +30,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-mining-mineral-det-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -107,7 +110,7 @@
                                         placeholder="{{'zoning-management-mining-mineral-det-address' | translate}}">
                                     <div class="input-group-append">
                                         <button class="btn btn-success ml-2"
-                                            title="{{'global_view-detail' | translate}}"
+                                            title="{{'zoning-management-chose-location' | translate}}"
                                             (click)="openChoseLocation()"><i class="mdi mdi-map-marker"></i></button>
                                     </div>
                                 </div>
@@ -141,7 +144,7 @@
                                 | translate}}: </label>
                             <div class="col-lg-7 col-md-7">
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg" id="quantity" formControlName="quantity"
+                                    <input type="number" class="form-control form-control-lg" id="quantity" formControlName="quantity"
                                         placeholder="{{'zoning-management-mining-mineral-det-quantity' | translate}}">
                                     <div class="input-group-append">
                                         <span class="btn">(nghìn tấn/năm)</span>

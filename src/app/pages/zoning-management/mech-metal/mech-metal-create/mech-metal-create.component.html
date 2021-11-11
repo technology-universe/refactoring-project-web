@@ -36,6 +36,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-market-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -43,7 +46,7 @@
                         <!-- Mã giai đoạn -->
                         <div class="row">
                             <label for="stageCode"
-                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mechanical-metallurgical-stage-code'
+                                class="col-form-label col-lg-5 col-md-5 font-weight-bold pt-3">{{'zoning-management-mechanical-metallurgical-stage'
                                 | translate}}: <span style="color:red;">*</span></label>
                             <div class="col-lg-6 col-md-6">
                                 <select formControlName="stageCode" class="form-control custom-select edit-form"
