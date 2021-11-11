@@ -61,21 +61,10 @@
                                 <label class="group-label">Thông tin thanh tra - kiểm tra</label>
                             </div>
                             <div class="col-3 pt-0 pb-0">
-                                <select class="form-control custom-select"
-                                    [attr.disabled]="!selectionLinkYear ? true : null"
-                                    (change)="onSelectTime($event)">
-                                    <option class="title" *ngIf="!selectionLinkTime" value="">
-                                        {{'extended-management-time-inspection-placeholder' | translate}}</option>
-                                    <option *ngFor="let item of listTime" [value]="listTime.id"
-                                        [selected]="selectionLinkYear == item.name">
-                                        {{item.name}}
-                                    </option>
-                                </select>
-                                <!-- <div class="form-control custom-select">
-                                    <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                        [data]="listTime" [title]="'extended-management-time-inspection-placeholder'"
-                                        (onSelect)="onSelectTime($event)"></selectbox-w-search>
-                                </div> -->
+                                <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
+                                    [title] = "curTime"
+                                    [data]="listTime" [title]="'extended-management-time-inspection-placeholder'"
+                                    (onSelect)="onSelectTime($event)"></selectbox-w-search>
                             </div>
                         </div>
                         <div class="text-right mt-2">
@@ -131,3 +120,4 @@
         </div>
     </div>
 </div>
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
