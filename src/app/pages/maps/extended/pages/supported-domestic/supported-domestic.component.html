@@ -9,7 +9,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
-                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_supported_domestic' | translate}}" aria-current="page">{{'extended-management-menu_supported_domestic' | translate}}</li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_supported_domestic' | translate}}" aria-current="page">{{'extended-management-menu_supported_foreign' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -20,7 +20,7 @@
                     <div class="group-right-items row">
                         <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                         <form class="app-search mr-2">
-                            <searchbox [id]='"searchCapacityManagDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                            <searchbox [id]='"searchCapacityManagForeignId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
                         <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
                     </div>

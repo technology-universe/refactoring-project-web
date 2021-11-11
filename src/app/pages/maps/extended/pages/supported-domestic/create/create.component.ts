@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
-import { CapacityManagDomesticModel, BaseEntModel, SupportedDomesticModel } from '../../../shared/models/extended-data.model';
+import { BaseEntModel, SupportedDomesticModel } from '../../../shared/models/extended-data.model';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
@@ -36,12 +36,6 @@ export class CreateComponent implements OnInit {
   currentObjFields: LayerFieldsModel[] = [];
   allBaseEntData: BaseEntModel[] = [];
   extendedCode: string = "";
-
-  linkCode: string = "CapacityManagDomestic";
-  listLinkData: CapacityManagDomesticModel[] = [];
-  selectionLinkYear: number = 0;
-  selectionLinkData: CapacityManagDomesticModel = new CapacityManagDomesticModel;
-  linkObjFields: LayerFieldsModel[] = [];
 
   constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
     public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private extendedManagementService: ExtendedManagementService) { 
@@ -245,6 +239,7 @@ export class CreateComponent implements OnInit {
   }
   //#endregion
 
+  //#region submit data
   dataProcessingForActionObj(data){
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
@@ -335,4 +330,5 @@ export class CreateComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  //#endregion
 }

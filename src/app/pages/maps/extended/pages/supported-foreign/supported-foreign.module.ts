@@ -6,15 +6,17 @@ import { SupportedForeignRoutingModule } from './supported-foreign-routing.modul
 import { SupportedForeignComponent } from './supported-foreign.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
-
+import { CreateLinkDataComponent } from './detail/create-link-data/create-link-data.component';
+import { ExtendedModule } from '../../extended.module';
 
 @NgModule({
-  declarations: [SupportedForeignComponent, DetailComponent, CreateComponent],
+  declarations: [SupportedForeignComponent, DetailComponent, CreateComponent, CreateLinkDataComponent],
   imports: [
     CommonModule,
     SupportedForeignRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    ExtendedModule
   ]
 })
 export class SupportedForeignModule { }
