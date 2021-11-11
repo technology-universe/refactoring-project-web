@@ -29,7 +29,6 @@ export class StatusDocumentComponent implements OnInit {
 
   constructor(
     public authService: AuthService,
-    // private bpService: BPService,
     public toast: ToastrService,
     // public translate: TranslateService, 
     // private routerService: Router,
@@ -61,7 +60,7 @@ export class StatusDocumentComponent implements OnInit {
       this.documentService.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           let cri = result.data.structure.criteria.values;
           let data = result.data.statistic;
           this.genderDataHeader(cri, data);

@@ -47,6 +47,16 @@ export class DocumentService {
       .replace("{searchKey}", searchKey);
     return this.http.get(url, { headers: headers });
   }
+  getDocsByID(id:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
+      .replace("{id}", id);
+    return this.http.get(url, { headers: headers });
+  }
   getLayerFields(layerCode, layerSubCode){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
