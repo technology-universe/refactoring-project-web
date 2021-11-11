@@ -1422,6 +1422,9 @@
     "indicator-report-export": "Xuất file Excel dữ liệu",
     "indicator-report-exportFull": "Xuất file Excel báo cáo",
 
+    "indicator-icon-upload-success": "Upload icon thành công",
+    "indicator-icon-upload-fail": "Upload icon không thành công",
+
     "indicator-valuetarget": "Số liệu chỉ tiêu",
     "indicator-valuetarget-amount": "Số lượng",
     "indicator-valuetarget-value": "Trị giá",

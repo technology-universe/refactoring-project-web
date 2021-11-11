@@ -38,6 +38,20 @@ export class IconService {
         return this.http.get(url, { headers: headers });
     }
 
+    search(type: string, reportId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_ICON_SEARCH).replace("{type}", type)
+                                                        .replace("{reportId}", reportId)
+                                                        .replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
+    }
+
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
