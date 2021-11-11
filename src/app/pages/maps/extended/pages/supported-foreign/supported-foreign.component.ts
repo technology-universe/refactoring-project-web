@@ -1,11 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { LayerFieldsModel, LayerListModel, ObjClassEvent } from '@shared/models/layerlist.model';
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
+import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { SupportedForeignModel } from '../../shared/models/extended-data.model';
