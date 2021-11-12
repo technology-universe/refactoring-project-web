@@ -112,6 +112,10 @@ export class SupportedForeignComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+
+  back(){
+    this.routerService.navigate([`data-management/extended`], {queryParams: {}});
+  }
   
   renderTableNameByCode(code: string) {
     let objField = new LayerFieldsModel;
