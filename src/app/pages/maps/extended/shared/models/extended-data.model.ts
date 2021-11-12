@@ -142,3 +142,30 @@ export class FairsEvtDomesticModel {
   "smktOrDistParticipateList": string;
   "status": number;
 }
+
+export class FairsEvtForeignModel {
+  "id": string;
+  "name": string;
+  "code": string;
+  "organization": string;
+  "address": string;
+  "subject": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "participatbusinesses": BaseEntModel[];
+  "status": number;
+  "subjectCode": string;
+  "subjectName": string;
+  "startingDate": string;
+  "place": string;
+  "extent": string;
+  "numStalls": string;
+  "numOfEntParticipate": string;
+  "participateSupplier": string;
+  "participatbusinessList": string[];
+  "participatbusinessesCodes": string;
+  "note": string;
+}
