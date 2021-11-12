@@ -25,10 +25,6 @@ export class CreateComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   _returnData: object = {};
 
-  _codeFieldName: string = "";
-  _codeFieldValue: string = "";
-  _selectedCodeForCreate: string = "";
-
   _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFieldsFairsEvt;
 
   dataId: string = "";
@@ -46,8 +42,6 @@ export class CreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkPageType();
-    this.getListBaseEntByCode();
-    console.log(this._notShowingEditorFields)
   }
 
   checkPageType(){
@@ -68,12 +62,6 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.currentObjFields = result.data;
-          for (let item of this.currentObjFields){
-            if (item.code == "Code") {
-              this._codeFieldName = item.name;
-              break;
-            }
-          }
           if (this.isCreatePage) {
             this.showingData = new FairsEvtDomesticModel;
             this.filterNotInputFields();
@@ -99,8 +87,6 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          console.log(this.showingData)
-          this._codeFieldValue = this.showingData.code;
           this.filterNotInputFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -118,30 +104,6 @@ export class CreateComponent implements OnInit {
   back(){
     this.routerService.navigate([`data-management/extended/${this.extendedCode}`], {queryParams: {}});
   }
-  //#region baseEnt
-
-  getListBaseEntByCode(){
-    try {
-      this.extendedManagementService.getAllBaseEnt().subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.allBaseEntData = result.data;
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
-  onSelectionCode($event){
-    this._selectedCodeForCreate = $event.data.code;
-  }
-  //#endregion
-
   //#region Auto Form
   checkType(value){
     return typeof value;
@@ -167,7 +129,7 @@ export class CreateComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value: this.isCreatePage ? null : Basic.trimAndRemoveDoubleSpace(this.showingData[Basic.lowercaseFirstLetter(field.code)]),
+          value: this.isCreatePage ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
@@ -236,7 +198,6 @@ export class CreateComponent implements OnInit {
         } as PopupEditorInputModel; 
       }
     }
-    console.log(this._returnData)
   }
   //#endregion
 
@@ -266,35 +227,22 @@ export class CreateComponent implements OnInit {
         } else {
           obj[key] = null
         }
+      } else if (_value.type == "string"){
+        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
       } else {
         obj[key] = _value.value;
       }
-      //edit coordinates/district/ward
-      if (key === "district"|| key === "shape") {
-        obj["district"] = {
-          code: _value.code
-        };
-      }
-      if ( key === "ward") {
-        obj["ward"] = {
-          code: _value.code
-        };
-      }
-      if ( key === "shape") {
-        obj["shape"] = _value;
-      }
     }
-
     return obj;
   }
 
   submit(){
     let data = this.dataProcessingForActionObj(this._returnData);
     data["status"] = 1;
-    // data["code"] = this.isCreatePage ? this._selectedCodeForCreate : this._codeFieldValue;
-    console.log(data)
+    data["NumOfEntParticipate"] = data["EntParticipates"].length + "";
+
     if (this.isCreatePage) this.create(data)
-    else this.update(this.dataId, data)
+    else this.update(this.dataId, data);
   }
 
   create(data){

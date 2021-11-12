@@ -497,6 +497,8 @@
     "extended-management-supported_foreign_year": "Năm",
     "extended-management-supported_foreign_output_year": "Sản lượng",
     "extended-management-supported_foreign_export_turnover": "Kinh ngạch xuất khẩu",
+    "extended-management-fairs_evt_code": "Mã số DN - MST",
+    "extended-management-fairs_evt_name": "Tên doanh nghiệp/cơ sở",
 
     "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",

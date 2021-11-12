@@ -135,7 +135,7 @@ export class FairsEvtDomesticModel {
     "objClass": string;
     "id": string;
   };
-  "entParticipateList": string[];
+  "entParticipates": BaseEntModel[];
   "numOfEntParticipate": string;
   "entParticipateListCode": string;
   "participateSupplier": string;

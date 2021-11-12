@@ -32,8 +32,8 @@ export class FairsEvtDomesticComponent implements OnInit {
   //search
   searchKey: string = "";
   //sort
-  sort: string = "asc";
-  sortBy: string = "name";
+  sort: string = "desc";
+  sortBy: string = "createdAt";
 
   @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
   title: string;
@@ -45,8 +45,8 @@ export class FairsEvtDomesticComponent implements OnInit {
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
-        this.sort = data.sort ? data.sort : "asc";
-        this.sortBy = data.sortBy ? data.sortBy : "Code";
+        this.sort = data.sort ? data.sort : "desc";
+        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
       })
     }
 

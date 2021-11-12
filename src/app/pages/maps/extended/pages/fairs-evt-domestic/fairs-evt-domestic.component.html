@@ -55,8 +55,8 @@
                                         <td *ngIf="!data.level" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.product" class="text-center">{{data.product.name}}</td>
                                         <td *ngIf="!data.product" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.entParticipateList" class="text-center">{{data.entParticipateList.length}}</td>
-                                        <td *ngIf="!data.entParticipateList" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.entParticipates" class="text-center">{{data.entParticipates.length}}</td>
+                                        <td *ngIf="!data.entParticipates" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.startingDate" class="text-center">{{formatDateTime(data.startingDate)}}</td>
                                         <td *ngIf="!data.startingDate" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">

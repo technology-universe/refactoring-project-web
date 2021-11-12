@@ -40,27 +40,37 @@
                     <div class="group-infor mt-3">
                         <label class="group-label">{{"global-infor" | translate}} {{'extended-management-ent_participate' | translate}}</label>
                         <div class="group-content">
-                            <div *ngIf="showingData.entParticipateList && showingData.entParticipateList.length > 0">
+                            <div *ngIf="showingData.entParticipates && showingData.entParticipates.length > 0">
                                 <div class="row">
-                                    <div class="col-3">
+                                    <div class="col-12">
                                         <label class="title">{{renderTableNameByCode("NumOfEntParticipate")}}:</label>
+                                        <label class="pl-2 content">{{showingData.entParticipates.length}}</label>
                                     </div>
-                                    <div class="col-9">
-                                        <div class="content">{{showingData.entParticipateList.length}}</div>
-                                    </div>  
+                                    
                                 </div>
                                 <div class="row">
-                                    <div class="col-3">
-                                        <label class="title">{{renderTableNameByCode("EntParticipateList")}}:</label>
+                                    <div class="col-12">
+                                        <label class="title">{{renderTableNameByCode("EntParticipates")}}:</label>
                                     </div>
-                                    <div class="col-9" >
-                                        <ng-container *ngFor="let ent of showingData.entParticipateList">
-                                            <div class="content">{{ent}}</div>
-                                        </ng-container>
+                                    <div class="col-12 pl-2 pr-2" >
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="p-0" style="width: 30%;">{{'extended-management-fairs_evt_code' | translate}}</th>   
+                                                    <th class="p-0" style="width: 70%;">{{'extended-management-fairs_evt_name' | translate}}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let data of showingData.entParticipates">
+                                                    <td style="height: 40px;">{{data.code}}</td>
+                                                    <td *ngIf="data.name" class="p-1">{{data.name}}</td>
+                                                </tr>
+                                            </tbody> 
+                                        </table>
                                     </div>  
                                 </div>
                             </div>
-                            <div *ngIf="!showingData.entParticipateList">
+                            <div *ngIf="!showingData.entParticipates || (showingData.entParticipates && showingData.entParticipates.length == 0)">
                                 <i class="not-found-content">{{'global_no-infor' | translate}}</i>
                             </div>
                         </div>
