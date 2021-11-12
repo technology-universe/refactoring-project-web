@@ -109,3 +109,63 @@ export class CapacityManagDomesticModel {
     createdAt: string;
     updatedAt: string;
 }
+
+export class FairsEvtDomesticModel {
+  "id": string;
+  "name": string;
+  "code": string;
+  "extent": string;
+  "phoneNumber": string;
+  "website": string;
+  "email": string;
+  "place": string;
+  "startingDate": string;
+  "hostOrganization": string;
+  "unitOrganization": string;
+  "level": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "address": string;
+  "product": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "entParticipates": BaseEntModel[];
+  "numOfEntParticipate": string;
+  "entParticipateListCode": string;
+  "participateSupplier": string;
+  "smktOrDistParticipateList": string;
+  "status": number;
+}
+
+export class FairsEvtForeignModel {
+  "id": string;
+  "name": string;
+  "code": string;
+  "organization": string;
+  "address": string;
+  "subject": {
+    "code": string;
+    "name": string;
+    "objClass": string;
+    "id": string;
+  };
+  "participatbusinesses": BaseEntModel[];
+  "status": number;
+  "subjectCode": string;
+  "subjectName": string;
+  "startingDate": string;
+  "place": string;
+  "extent": string;
+  "numStalls": string;
+  "numOfEntParticipate": string;
+  "participateSupplier": string;
+  "participatbusinessList": string[];
+  "participatbusinessesCodes": string;
+  "note": string;
+}

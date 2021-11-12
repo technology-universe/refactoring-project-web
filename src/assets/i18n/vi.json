@@ -501,12 +501,15 @@
     "extended-management-menu_inspection": "Thanh tra - Kiểm tra",
     "extended-management-select_time_placeholder": "--- Chọn thời gian ---",
     "extended-management-select_ent_placeholder": "--- Chọn doanh nghiệp/cơ sở ---",
+    "extended-management-ent_participate": "Doanh nghiệp tham gia",
 
     "extended-management-supported_foreign_name": "Tên doanh nghiệp - cơ sở",
     "extended-management-supported_foreign_type": "Loại hình",
     "extended-management-supported_foreign_year": "Năm",
     "extended-management-supported_foreign_output_year": "Sản lượng",
     "extended-management-supported_foreign_export_turnover": "Kinh ngạch xuất khẩu",
+    "extended-management-fairs_evt_code": "Mã số DN - MST",
+    "extended-management-fairs_evt_name": "Tên doanh nghiệp/cơ sở",
 
     "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
@@ -1433,6 +1436,9 @@
     "indicator-report-export": "Xuất file Excel dữ liệu",
     "indicator-report-exportFull": "Xuất file Excel báo cáo",
 
+    "indicator-icon-upload-success": "Upload icon thành công",
+    "indicator-icon-upload-fail": "Upload icon không thành công",
+
     "indicator-valuetarget": "Số liệu chỉ tiêu",
     "indicator-valuetarget-amount": "Số lượng",
     "indicator-valuetarget-value": "Trị giá",
@@ -2357,6 +2363,12 @@
 
     "zoning-management-layer-title": "Danh sách lớp dữ liệu quy hoạch",
     "zoning-management-selection_recommend": "Vui lòng chọn Giai đoạn và Mã dự án quy hoạch để xem thông tin",
-    "zoning-management-code": "Mã dự án quy hoạch"
+    "zoning-management-code": "Mã dự án quy hoạch",
+    "zoning-management-count": "Số lượng quy hoạch",
+    "zoning-management-count-planning": "Đang quy hoạch",
+    "zoning-management-count-constructing": "Đang xây dựng",
+    "zoning-management-count-constructed": "Đã xây dựng xong",
+    "zoning-management-count-waituse": "Chờ đưa vào sử dụng",
+    "zoning-management-count-using": "Đang sử dụng"
 
 }
