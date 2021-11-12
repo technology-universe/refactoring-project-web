@@ -428,18 +428,30 @@
 
     "document-management-title": "Quản lý hồ sơ",
     "doc-management-search-box":"Tra cứu hồ sơ",
-    "document-unit": "Đơn vị",
-    "document-economic-sectors": "Lĩnh vực",
+    "unit": "Đơn vị",
+    "economic-sectors": "Lĩnh vực",
     "document-type": "Loại hồ sơ",
-    "document-deparmant": "Phòng ban",
-    "document-receipt-number": "Số biên nhận",
-    "document-from-date": "Từ ngày",
-    "document-district": "Thành phố/Huyện",
-    "document-ward": "Phường/Xã",
-    "document-name-of-person-submit": "Họ tên người nộp",
-    "document-name-organization-unit": "Tên tổ chức/Đơn vị",
-    "document-type-submit": "Hình thức nộp",
-    "document-to-date": "Đến ngày",
+    "deparmant": "Phòng ban",
+    "receipt-number": "Số biên nhận",
+    "from-date": "Từ ngày",
+    "district": "Thành phố/Huyện",
+    "ward": "Phường/Xã",
+    "name-of-person-submit": "Họ tên người nộp",
+    "name-organization-unit": "Tên tổ chức/Đơn vị",
+    "type-submit": "Hình thức nộp",
+    "to-date": "Đến ngày",
+    "general-information":"Thông tin chung",
+    "information-submitted":"Thông tin người nộp", 
+    "file-attach":"Hồ sơ đính kèm",
+    "infomation-document":"Thông tin hồ sơ",
+    "full-name":"Họ tên",
+    "status":"Tình trạng",
+    "registered-address": "Địa chỉ đăng ký",
+    "other-content": "Nội dung khác",
+    "date-receipt-document": "Ngày nhận hồ sơ",
+    "date-return-document": "Ngày hẹn trả hồ sơ",
+    "date-finish-document": "Ngày hoàn thành hồ sơ",
+    "document-processing-process": "Quy trình xử lý hồ sơ",
 
 
     "schedule-work_title": "Cấu hình lịch làm việc",
@@ -478,12 +490,15 @@
     "extended-management-menu_inspection": "Thanh tra - Kiểm tra",
     "extended-management-select_time_placeholder": "--- Chọn thời gian ---",
     "extended-management-select_ent_placeholder": "--- Chọn doanh nghiệp/cơ sở ---",
+    "extended-management-ent_participate": "Doanh nghiệp tham gia",
 
     "extended-management-supported_foreign_name": "Tên doanh nghiệp - cơ sở",
     "extended-management-supported_foreign_type": "Loại hình",
     "extended-management-supported_foreign_year": "Năm",
     "extended-management-supported_foreign_output_year": "Sản lượng",
     "extended-management-supported_foreign_export_turnover": "Kinh ngạch xuất khẩu",
+    "extended-management-fairs_evt_code": "Mã số DN - MST",
+    "extended-management-fairs_evt_name": "Tên doanh nghiệp/cơ sở",
 
     "extended-management-title": "Quản lý dữ liệu mở rộng",
     "extended-management-extended_layer-title": "Danh sách quản lý mở rộng",
@@ -1410,6 +1425,9 @@
     "indicator-report-export": "Xuất file Excel dữ liệu",
     "indicator-report-exportFull": "Xuất file Excel báo cáo",
 
+    "indicator-icon-upload-success": "Upload icon thành công",
+    "indicator-icon-upload-fail": "Upload icon không thành công",
+
     "indicator-valuetarget": "Số liệu chỉ tiêu",
     "indicator-valuetarget-amount": "Số lượng",
     "indicator-valuetarget-value": "Trị giá",
@@ -2334,6 +2352,12 @@
 
     "zoning-management-layer-title": "Danh sách lớp dữ liệu quy hoạch",
     "zoning-management-selection_recommend": "Vui lòng chọn Giai đoạn và Mã dự án quy hoạch để xem thông tin",
-    "zoning-management-code": "Mã dự án quy hoạch"
+    "zoning-management-code": "Mã dự án quy hoạch",
+    "zoning-management-count": "Số lượng quy hoạch",
+    "zoning-management-count-planning": "Đang quy hoạch",
+    "zoning-management-count-constructing": "Đang xây dựng",
+    "zoning-management-count-constructed": "Đã xây dựng xong",
+    "zoning-management-count-waituse": "Chờ đưa vào sử dụng",
+    "zoning-management-count-using": "Đang sử dụng"
 
 }

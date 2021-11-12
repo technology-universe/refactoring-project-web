@@ -48,7 +48,7 @@ export class MainComponent implements OnInit {
   }
 
   isAdmin() {
-    this.userPermService.isAdmin()
+    return this.userPermService.isAdmin()
   }
   // checkPermission(objClass: ObjClassModel, type: PermissionType){
   //   if (!objClass.id) return false;

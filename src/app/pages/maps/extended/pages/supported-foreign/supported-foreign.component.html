@@ -1,8 +1,9 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
-            <img src="{{currentLayer.iconUrl}}" class="img-fluid mr-2" height="30" width="30" alt="">
+            <!-- <img src="{{currentLayer.iconUrl}}" class="img-fluid mr-2" height="30" width="30" alt=""> -->
             <!-- <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>  -->
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
             {{'extended-management-menu_supported_foreign' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">

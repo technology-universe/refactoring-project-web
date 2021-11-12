@@ -26,7 +26,6 @@ import { SupermarketService } from '@app/pages/zoning-management/shared/services
 import { TradeSectorService } from '@app/pages/zoning-management/shared/services/trade-sector.service';
 import { MapService } from '@app/pages/zoning-management/shared/services/map.service';
 
-
 @Component({
   selector: 'selection-header-zoning',
   templateUrl: './selection-header-zoning.component.html',
@@ -91,8 +90,7 @@ export class SelectionHeaderZoningComponent implements OnInit {
 
   backToForm(data) {
     this.isHiddenMap = true;
-    // console.log({datatoForm: data});
-    // this._formComponent.subscribedFromSelectionEnterprise(data);
+    this._formComponent.subscribedFromSelectionEnterprise(data);
   }
 
   toggleShowHide() {
@@ -128,26 +126,23 @@ export class SelectionHeaderZoningComponent implements OnInit {
   }
 
   onSelectPlanning(planning: any) {
-    // console.log(planning)
-    
     this.selectionPlanning = planning.data;
     this.isSelectedEnterprise = true;
-    let data = {
-      layer: this.selectionLayer,
-      stage: this.selectionStage,
-      planning: this.selectionPlanning
-    } // as FormSubscribedModel;
     let layerObjClass = new LayerEditorModel();
     layerObjClass.code = this.selectionLayer.code;
     layerObjClass.name = this.selectionLayer.name;
-    // thêm hàm lấy dữ liệu ở chỗ này hoặc truyền dữ liệu qua bên kia rồi lấy lên
-    console.log({palningcode: this.selectionPlanning.code})
     this.mapService.getResultPlanning(this.selectionPlanning.code, [layerObjClass]).subscribe(rs => {
       let result = rs as ApiReturnModel;
       if (result.code == 0) {
-        let data = result.data //as ClickResultModel;
+        let data = result.data;
         if (data.data) {
-          console.log({getResult: data.data})
+          let result = {
+            layer: this.selectionLayer,
+            stage: this.selectionStage,
+            planning: this.selectionPlanning,
+            data: data
+          }
+          this.backToForm(result);
         }
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -155,8 +150,6 @@ export class SelectionHeaderZoningComponent implements OnInit {
     }, error => {
       this.toast.error(error.statusText);
     });
-
-    this.backToForm(data);
   }
   //#endregion
 
@@ -215,7 +208,6 @@ export class SelectionHeaderZoningComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listPlanning = result.data;
-          // console.log({listPlanning: this.listPlanning});
         } else {
           this.toast.error(result.message);
         }

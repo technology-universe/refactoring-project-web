@@ -6,10 +6,16 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
+  activeTab: string;
 
-  constructor() { }
+  constructor() {
+
+   }
 
   ngOnInit(): void {
+  }
+  changeTab($event) {
+    this.activeTab = $event.nextId;
   }
 
 }

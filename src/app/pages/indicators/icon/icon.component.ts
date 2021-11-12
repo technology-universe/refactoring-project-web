@@ -6,13 +6,13 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { TranslateService } from '@ngx-translate/core';
 import { Location } from '@angular/common';
 import { environment } from '@env/environment';
+import { Constant } from '@app/core/constant/api-main/Constant';
 
 import { IconModel } from '../shared/models/icon.model';
 import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
-import { Constant } from '@app/core/constant/api-main/Constant';
 
 @Component({
 	selector: 'app-icon',
@@ -21,10 +21,16 @@ import { Constant } from '@app/core/constant/api-main/Constant';
 })
 export class IconComponent implements OnInit {
 	apiUrl = environment.MAIN_API_URL;
-	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 	
 	icons: IconModel[] = [];
 	reports: ReportModel[] = [];
+
+	type: string ="";
+	reportId = "";
+	searchKey: string = "";
+	sortBy: string = "createdAt";
+	sortOrder: string = "asc";
 
 	@ViewChild(ConfirmModalComponent) deleteIconModal;
 	title: string;
@@ -70,7 +76,7 @@ export class IconComponent implements OnInit {
 
 	loadIcon() {
 		try {
-			this.iconService.getList().subscribe(rs => {
+			this.iconService.search(this.type, this.reportId, this.sortBy, this.sortOrder, this.searchKey).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.icons = result.data;
@@ -154,5 +160,15 @@ export class IconComponent implements OnInit {
 
 	editReport(id: string) {
 		
+	}
+
+	onTypeChange(id: string) {
+		this.type = id;
+		this.loadIcon();
+	}
+
+	onReportIdChange(id: string) {
+		this.reportId = id;
+		this.loadIcon();
 	}
 }

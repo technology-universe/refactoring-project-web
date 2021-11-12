@@ -4,6 +4,8 @@ import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@core/lib/basic';
+import { environment } from '@env/environment';
+import { Constant } from '@app/core/constant/api-main/Constant';
 
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
@@ -24,6 +26,8 @@ import { ValueTargetListTargetModel } from '../../../shared/models/value-target-
   styleUrls: ['./report3.component.scss']
 })
 export class Report3Component implements OnInit {
+	apiUrl = environment.MAIN_API_URL;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 
   @ViewChild('PlanningForecastModal') private planningForecastModal: PlanningForecastComponent
 
@@ -138,7 +142,8 @@ export class Report3Component implements OnInit {
         id: jsonNode.id,
         name: jsonNode.name,
         description: jsonNode.description,
-
+        iconId: jsonNode.iconId,
+        
         valueUnitId: jsonNode.valueUnitId,
         valueUnitName: jsonNode.valueUnitName,
         valueTarget: jsonNode.valueTarget,
