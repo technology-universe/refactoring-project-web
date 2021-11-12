@@ -43,5 +43,6 @@ export const BusiProcConstant = {
     // Hồ sơ
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    CRUD_DOCUMENT: 'PBDocument/{id}'
+    CRUD_DOCUMENT: 'PBDocument/{id}',
+    GET_PROC_STEP_BY_ID:'PBDocProcStep?documentId={id}',
 }

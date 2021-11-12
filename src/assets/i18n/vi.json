@@ -425,7 +425,6 @@
 
     "doc-management-name": "Tên hồ sơ",
     "doc-management-code": "Mã hồ sơ",
-
     "document-management-title": "Quản lý hồ sơ",
     "doc-management-search-box":"Tra cứu hồ sơ",
     "unit": "Đơn vị",
@@ -452,6 +451,18 @@
     "date-return-document": "Ngày hẹn trả hồ sơ",
     "date-finish-document": "Ngày hoàn thành hồ sơ",
     "document-processing-process": "Quy trình xử lý hồ sơ",
+    "applicant-name":"Họ tên người nộp",
+    "type-doc":"Loại giấy tờ",
+    "id-number":"Số giấy tờ",
+    "place-issue":"Nơi cấp",
+    "issued-date":"Ngày cấp",
+    "birth-date":"Ngày sinh",
+    "gender":"Giới tính",
+    "permanent-address":"Địa chỉ thường trú",
+    "phone-number":"Điện thoại di động",
+    "landline":"Điện thoại bàn",
+    "email":"Thư điện tử",
+    "contact-information":"Thông tin liên lạc", 
 
 
     "schedule-work_title": "Cấu hình lịch làm việc",

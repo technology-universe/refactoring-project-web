@@ -148,7 +148,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   selectCert(id, idx) {
-    console.log(id)
+    // console.log(id)
     this.routerService.navigate(['major-handling/document-management/detail', id], { queryParams: {} });
   }
 
@@ -158,8 +158,8 @@ export class DocumentManagementComponent implements OnInit {
     this.objectData = [];
     if (this.totalDocs > 0) {
       this.objectData = Object.keys(this._listDocs[0]);
-      const valueToRemove = ["objectId"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "receivedDate", "createdAt","ReturnedDate"]
+      const valueToRemove = ["objectId","currProcStep","admstrProced","code","reprName","email", "createdAt","statusUpdAt", "updatedAt","district","ward","name"];
+      const dateFormat = [ "receivedDate",,"returnedDate","completedDate"]
       // "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"
       for (let a = 0; a < valueToRemove.length; a++) {
         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);

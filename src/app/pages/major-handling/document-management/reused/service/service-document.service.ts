@@ -57,6 +57,16 @@ export class DocumentService {
       .replace("{id}", id);
     return this.http.get(url, { headers: headers });
   }
+  getProcStepByID(id:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_BY_ID}`
+      .replace("{id}", id);
+    return this.http.get(url, { headers: headers });
+  }
   getLayerFields(layerCode, layerSubCode){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
