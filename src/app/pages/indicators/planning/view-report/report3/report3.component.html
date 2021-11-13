@@ -52,6 +52,8 @@
                                 <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
                                     <td>
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                        <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}">
+                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
                                         {{rowData.name}}
                                     </td>
                                     <td class="MainTable_RowData">{{rowData.data1Value}}</td>

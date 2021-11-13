@@ -298,6 +298,8 @@ export class CreateComponent implements OnInit {
 
                     this.report.disable();
                     this.reportId.disable();
+                    this.targetCreateModal.reportId = this.planDetail.reportId;
+                    this.targetCreateModal.loadIcon();
                 } else {
                     this.toast.error(result.message);
                 }

@@ -36,7 +36,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   get dataRecord(): any { return this._dataRecord; }
   set dataRecord(dataRecord: any) {
     if (dataRecord != null) {
-      debugger
+      // debugger
       this.show=true;
       this.cri = dataRecord.cri;
       this.type=dataRecord.type;

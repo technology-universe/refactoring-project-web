@@ -1,0 +1,102 @@
+<h4 class="mt-2">{{'infomation-document' | translate}}</h4>
+<form class="form" [formGroup]='actionFormGroup'>
+    <div class="row">
+        <div class="col-lg-6 col-md-12">
+            <div class="row ">
+                <label for="receiptNumber" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'receipt-number' |
+                    translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="receiptNumber"
+                        formControlName="receiptNumber" placeholder="{{'document-receipt-number' | translate}}">
+                </div>
+            </div>
+            <div class="row ">
+                <label for="fullName" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'full-name' |
+                    translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="fullName" formControlName="fullName"
+                        placeholder="{{'full-name' | translate}}">
+                </div>
+            </div>
+            <div class="row ">
+                <label for="organization"
+                    class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'name-organization-unit' |
+                    translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="organization"
+                        formControlName="organization" placeholder="{{'name-organization-unit' | translate}}">
+                </div>
+            </div>
+            <div class="row ">
+                <label for="type" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'document-type' |
+                    translate}}
+                </label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="type" formControlName="type"
+                        placeholder="{{'document-type' | translate}}">
+                </div>
+            </div>
+            <div class="row ">
+                <label for="address" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'registered-address' |
+                    translate}}
+                </label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="address" formControlName="address"
+                        placeholder="{{'registered-address' | translate}}">
+                </div>
+            </div>
+
+
+        </div>
+        <div class="col-lg-6 col-md-12">
+
+            <div class="row ">
+                <label for="status" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'status' |
+                    translate}}
+                </label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="status" formControlName="status"
+                        placeholder="{{'status' | translate}}">
+                </div>
+            </div>
+            <div class="row">
+                <label for="otherContent" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'other-content'
+                    |
+                    translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="otherContent"
+                        formControlName="otherContent" placeholder="{{'other-content' | translate}}">
+                </div>
+            </div>
+
+            <div class="row ">
+                <label for="dateReceipt"
+                    class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'date-receipt-document'
+                    |
+                    translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="dateReceipt"
+                        formControlName="dateReceipt" placeholder="{{'date-receipt-document' | translate}}">
+                </div>
+            </div>
+            <div class="row ">
+                <label for="dateReturn" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'date-return-document'
+                    |
+                    translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="dateReturn" formControlName="dateReturn"
+                        placeholder="{{'date-return-document' | translate}}">
+                </div>
+            </div>
+            <div class="row ">
+                <label for="dateFinish" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'date-finish-document' | translate}}</label>
+                <div class="col-lg-7 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="dateFinish" formControlName="dateFinish"
+                        placeholder="{{'date-finish-document' | translate}}">
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<h4 class="mt-2">{{'document-processing-process' | translate}}</h4>
+

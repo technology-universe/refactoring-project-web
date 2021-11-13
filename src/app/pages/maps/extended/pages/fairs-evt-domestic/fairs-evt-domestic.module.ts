@@ -6,7 +6,7 @@ import { FairsEvtDomesticRoutingModule } from './fairs-evt-domestic-routing.modu
 import { FairsEvtDomesticComponent } from './fairs-evt-domestic.component';
 import { DetailComponent } from './detail/detail.component';
 import { CreateComponent } from './create/create.component';
-
+import { ExtendedModule } from '../../extended.module';
 
 @NgModule({
   declarations: [FairsEvtDomesticComponent, DetailComponent, CreateComponent],
@@ -14,7 +14,8 @@ import { CreateComponent } from './create/create.component';
     CommonModule,
     FairsEvtDomesticRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    ExtendedModule
   ]
 })
 export class FairsEvtDomesticModule { }
