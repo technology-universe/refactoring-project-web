@@ -17,6 +17,7 @@ import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
+import { BaseEntModel } from '../../../shared/models/extended-data.model';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -37,12 +38,7 @@ export class DetailComponent implements OnInit {
       this.enterpriseCode = params.get('code');
       this.getEnterprisesByCode(this.enterpriseCode);
       this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-      // this.activatedRoute.queryParams.subscribe(params => {
-      //   this.curId = params.id? params.id : null;
-      //   this.getEnterprisesByCode(this.enterpriseCode);
-      //   this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-      //   console.log(this.curId, this.curTime);
-      // })
+      this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
   }
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -56,6 +52,7 @@ export class DetailComponent implements OnInit {
   public layerSubCode: string = "";
   public enterpriseCode: string = "";
   public enterpriseInfo: any = {};
+  public baseEntData: BaseEntModel = new BaseEntModel;
   public dictExtendInfoData: any = {};
   public listTime: any = [];
   public _returnData: object = {};
@@ -65,6 +62,7 @@ export class DetailComponent implements OnInit {
   public codeField: LayerFieldsModel = new LayerFieldsModel;
   public curId: string = "";
   public curTime: string = "";
+  public inspectionInfo: any;
   public selectionLinkTime: boolean = false;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
@@ -85,6 +83,17 @@ export class DetailComponent implements OnInit {
     this.router.navigate(["data-management/extended/Inspection"]);
   }
   //#region Function UI
+  renderTableNameByCode(code: string) {
+    let objField = new LayerFieldsModel;
+    for (let field of this.allFieldEnts){
+      if (field.code.toLowerCase() === code.toLowerCase()) {
+        objField = field;
+        break;
+      }
+    }
+    if (objField.name) return objField.name;
+    else return code;
+  }
   onSelectTime($event) {
     let selctionItem = $event.data;
     this.selectionLinkTime = true;
@@ -146,6 +155,7 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.enterpriseInfo = result.data;
+          this.baseEntData = result.data as BaseEntModel;
           this.getLayerFields(
             this.enterpriseInfo.objClass.code,
             this.enterpriseInfo.objClass.subCode,
@@ -223,6 +233,23 @@ export class DetailComponent implements OnInit {
     this.codeField = new LayerFieldsModel;
     for (let flds of this.allFields) {
       if (flds.code === "Code") this.codeField = flds;
+    }
+  }
+  getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
+    try {
+      this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
+        .subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.inspectionInfo = result.data[0];
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
   }
   checkShowingField(field: string) {

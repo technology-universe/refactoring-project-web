@@ -19,7 +19,7 @@ export class CleanerProdComponent implements OnInit {
     public authService: AuthService,
     private toast: ToastrService,
     private translate: TranslateService) {
-    this.getListData(this.layerCode, this.layerSubCode, this.page, this.sort, this.sortBy, this.searchKey);
+    this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
   }
 
   // Delete Modal
@@ -28,7 +28,7 @@ export class CleanerProdComponent implements OnInit {
   public modalType: string;
 
   //
-  public layerCode: string = "Inspection";
+  public layerCode: string = "CleanerProdEnt";
   public layerSubCode: string = "";
 
   public page: number = 1;
@@ -45,16 +45,16 @@ export class CleanerProdComponent implements OnInit {
   }
   changePage($event) {
     this.page = $event as number;
-    this.getListData(this.layerCode, this.layerSubCode, this.page, this.sort, this.sortBy, this.searchKey);
+    this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
   }
   create() {
-    this.router.navigate([`data-management/extended/Inspection/create`]);
+    this.router.navigate([`data-management/extended/${this.layerCode}/create`]);
   }
   detail(id: string) {
-    this.router.navigate([`data-management/extended/Inspection/detail/${id}`]);
+    this.router.navigate([`data-management/extended/${this.layerCode}/detail/${id}`]);
   }
   update(id: string) {
-    this.router.navigate([`data-management/extended/Inspection/update/${id}`]);
+    this.router.navigate([`data-management/extended/${this.layerCode}/update/${id}`]);
   }
   delete(id: string) {
     this.title = "extended-management-delete-title";
@@ -69,7 +69,7 @@ export class CleanerProdComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant('mail-delete_success'));
-          this.getListData(this.layerCode, this.layerSubCode, this.page, this.sort, this.sortBy, this.searchKey);
+          this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -83,14 +83,16 @@ export class CleanerProdComponent implements OnInit {
   back() {
     this.router.navigate(["data-management/extended"]);
   }
-  getListData(layerCode: string, layerSubCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  viewMap(code: string){
+    this.router.navigate([`data-management/extended/map-viewer`, this.layerCode, code], {queryParams: {returnPage: this.page, returnSearch: this.searchKey}});
+  }
+  getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
     try {
-      this.extMgntService.getListPagingEnterprises(layerCode, layerSubCode, page, sort, sortBy, searchKey)
+      this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
         .subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            this.listData = result.data.content;
-            this.numItem = result.data.totalElements;
+            this.listData = result.data;
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
