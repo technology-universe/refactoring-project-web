@@ -69,7 +69,6 @@ export class DetailComponent implements OnInit {
   ngOnInit(): void {
     this.activatedRoute.queryParams.subscribe(params => {
       this.curId = params.id? params.id : null;
-      console.log("it take!!")
       if(this.curTime != null && Object.keys(this.dictExtendInfoData).length != 0){
         this.selectionLinkTime = true;
         this.curTime = this.dictExtendInfoData[this.curId]['time'];
@@ -179,8 +178,7 @@ export class DetailComponent implements OnInit {
         if (result.code == 0) {
           // this.listExtendInfoData = result.data;
           for (let item of result.data) {
-            item.time = Basic.formatDateTime(item.time);
-            this.listTime.push({ id: item.id, name: item.time });
+            this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
             this.dictExtendInfoData[`${item.id}`] = item;
             this.getLayerFields(this.layerCode, this.layerSubCode, true);
           }
@@ -329,6 +327,9 @@ export class DetailComponent implements OnInit {
       }
     }
     return returnData;
+  }
+  formatDateTime(date: string){
+    return Basic.formatDateTime(date);
   }
   //#endregion
 }

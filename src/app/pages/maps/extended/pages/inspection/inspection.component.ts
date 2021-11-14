@@ -4,9 +4,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { ExtendedManagementService } from '../../shared/services/extended-management.service';
+import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { ToastrService } from 'ngx-toastr';
+import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
+import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 
 @Component({
   selector: 'app-inspection',
@@ -16,10 +19,13 @@ import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 export class InspectionComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(NotifyModalComponent) notifyModal;
-  constructor(private router: Router, private extMgntService: ExtendedManagementService,
-    public authService: AuthService,
+  constructor(private router: Router,
+    private extMgntService: ExtendedManagementService,
+    private extendedDataService: ExtendedDataService,
+    private authService: AuthService,
     private toast: ToastrService,
     private translate: TranslateService) {
+    this.loadObjFieldsData();
     this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
   }
 
@@ -38,6 +44,7 @@ export class InspectionComponent implements OnInit {
   public sortBy: string = "code";
   public searchKey: string = "";
   public listData: any = [];
+  public currentObjFields: LayerFieldsModel[] = [];
   ngOnInit(): void {
   }
   search($event) {
@@ -83,10 +90,20 @@ export class InspectionComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  viewMap(code: string){
-    this.router.navigate([`data-management/extended/map-viewer`, this.layerCode, code], {queryParams: {returnPage: this.page, returnSearch: this.searchKey}});
+  renderTableNameByCode(code: string) {
+    let objField = new LayerFieldsModel;
+    for (let field of this.currentObjFields) {
+      if (field.code === code) {
+        objField = field;
+        break;
+      }
+    }
+    return objField.name;
   }
-  back(){
+  viewMap(code: string) {
+    this.router.navigate([`data-management/extended/map-viewer`, this.layerCode, code], { queryParams: { returnPage: this.page, returnSearch: this.searchKey } });
+  }
+  back() {
     this.router.navigate(["data-management/extended"]);
   }
   getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
@@ -105,5 +122,24 @@ export class InspectionComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  loadObjFieldsData() {
+    try {
+      this.extendedDataService.getListObjFieldsByCode(this.layerCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentObjFields = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  formatDateTime(date: string){
+    return Basic.formatDateTime(date);
   }
 }

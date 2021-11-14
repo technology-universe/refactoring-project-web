@@ -36,9 +36,9 @@ export class DetailComponent implements OnInit {
     private basicService: BasicService) {
     this.activatedRoute.paramMap.subscribe(params => {
       this.enterpriseCode = params.get('code');
-      console.log(this.enterpriseCode);
       this.getEnterprisesByCode(this.enterpriseCode);
       this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+      this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
   }
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -63,6 +63,7 @@ export class DetailComponent implements OnInit {
   public curId: string = "";
   public curTime: string = "";
   public selectionLinkTime: boolean = false;
+  public cleanerProdEntInfo: any;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
   ngOnInit(): void {
@@ -126,6 +127,9 @@ export class DetailComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
+  }
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
@@ -177,8 +181,7 @@ export class DetailComponent implements OnInit {
         if (result.code == 0) {
           // this.listExtendInfoData = result.data;
           for (let item of result.data) {
-            item.time = Basic.formatDateTime(item.time);
-            this.listTime.push({ id: item.id, name: item.time });
+            this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
             this.dictExtendInfoData[`${item.id}`] = item;
             this.getLayerFields(this.layerCode, this.layerSubCode, true);
           }
@@ -231,6 +234,23 @@ export class DetailComponent implements OnInit {
     this.codeField = new LayerFieldsModel;
     for (let flds of this.allFields) {
       if (flds.code === "Code") this.codeField = flds;
+    }
+  }
+  getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
+    try {
+      this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
+        .subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.cleanerProdEntInfo = result.data[0];
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
   }
   checkShowingField(field: string) {
@@ -297,7 +317,6 @@ export class DetailComponent implements OnInit {
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
         } as PopupEditorInputModel;
-
         if (field.dataType === "Date" || field.dataType === "DateTime") returnData[field.code] = {
           type: field.dataType,
           name: field.name,
@@ -310,6 +329,9 @@ export class DetailComponent implements OnInit {
       }
     }
     return returnData;
+  }
+  formatDateTime(date: string){
+    return Basic.formatDateTime(date);
   }
   //#endregion
 }

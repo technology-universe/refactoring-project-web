@@ -11,6 +11,9 @@
                 <li class="breadcrumb-item"><a
                         routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/data-management/extended/CleanerProdEnt">{{'extended-management-menu_cleaner_prod' |
+                        translate}}</a></li>
                 <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
             </ol>
         </nav>
@@ -58,10 +61,12 @@
                         <div class="group-content">
                             <div class="row">
                                 <div class="col-3">
-                                    <label class="title">{{renderTableNameByCode("Code")}}:</label>
+                                    <label class="title">{{"category-enterprise-code" | translate}}:</label>
                                 </div>
                                 <div class="col-9">
-                                    <div class="content"><b>{{baseEntData.code}}</b></div>
+                                    <div class="content" *ngIf="baseEntData.code"><b>{{baseEntData.code}}</b></div>
+                                    <div class="content" *ngIf="!baseEntData.code"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -70,7 +75,9 @@
                                         translate}}:</label>
                                 </div>
                                 <div class="col-9">
-                                    <div class="content">{{baseEntData.name}}</div>
+                                    <div class="content" *ngIf="baseEntData.name">{{baseEntData.name}}</div>
+                                    <div class="content" *ngIf="!baseEntData.name"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -118,28 +125,38 @@
                                 <div class="col-9">
                                     <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}
                                     </div>
+                                    <div class="content" *ngIf="!baseEntData.objClass"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="group-infor mt-3">
-                        <label class="group-label">Thông tin cơ sở sản xuất sạch hơn</label>
-                        <div class="group-content">
+                        <label class="group-label">{{"extended-management-info_cleaner_prod" | translate}}</label>
+                        <div class="group-content" *ngIf="cleanerProdEntInfo">
                             <div class="row">
                                 <div class="col-3">
-                                    <label class="title">Đã tiến hành đánh giá:</label>
+                                    <label class="title">{{"extended-management-numEvaluate_cleaner_prod" |
+                                        translate}}:</label>
                                 </div>
                                 <div class="col-9">
-                                    <div class="content">{{baseEntData.name}}</div>
+                                    <div class="content" *ngIf="cleanerProdEntInfo.count">
+                                        {{cleanerProdEntInfo.count}}
+                                    </div>
+                                    <div class="content" *ngIf="!cleanerProdEntInfo.count"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-3">
-                                    <label class="title">Đánh giá gần nhất:</label>
+                                    <label class="title">{{"extended-management-latestTime_cleaner_prod" |
+                                        translate}}:</label>
                                 </div>
                                 <div class="col-9">
-                                    <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
-                                    <div class="content" *ngIf="!baseEntData.address"><i
+                                    <div class="content" *ngIf="cleanerProdEntInfo.latestTime">
+                                        {{formatDateTime(cleanerProdEntInfo.latestTime)}}
+                                    </div>
+                                    <div class="content" *ngIf="!cleanerProdEntInfo.latestTime"><i
                                             class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                 </div>
                             </div>
@@ -150,11 +167,12 @@
                     <div class="group-infor">
                         <div class="row">
                             <div class="col-9 pt-0 pb-0">
-                                <label class="group-label">Thông tin chi tiết</label>
+                                <label class="group-label">{{'extended-management-info_detail' |
+                                    translate}}</label>
                             </div>
                             <div class="col-3 pt-0 pb-0">
                                 <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                    [title]="curTime" [data]="listTime"
+                                    [title]="formatDateTime(curTime)" [data]="listTime"
                                     [title]="'extended-management-time-inspection-placeholder'"
                                     (onSelect)="onSelectTime($event)"></selectbox-w-search>
                             </div>
@@ -185,7 +203,7 @@
                                                 {{item.value.value}}
                                             </div>
                                             <div class="content" *ngIf="item.value.type == 'DateTime'" type="datetime">
-                                                {{item.value.value}}</div>
+                                                {{formatDateTime(item.value.value)}}</div>
                                             <div class="content"
                                                 *ngIf="item.value.type == 'ObjType' && item.value.value" type="text">
                                                 {{item.value.value.name}}</div>

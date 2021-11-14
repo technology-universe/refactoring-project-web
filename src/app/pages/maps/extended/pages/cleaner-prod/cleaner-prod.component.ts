@@ -6,6 +6,7 @@ import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.componen
 import { ExtendedManagementService } from '../../shared/services/extended-management.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { Basic } from '@core/lib/basic';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 @Component({
   selector: 'app-cleaner-prod',
@@ -15,7 +16,8 @@ import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 export class CleanerProdComponent implements OnInit {
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(NotifyModalComponent) notifyModal;
-  constructor(private router: Router, private extMgntService: ExtendedManagementService,
+  constructor(private router: Router, 
+    private extMgntService: ExtendedManagementService,
     public authService: AuthService,
     private toast: ToastrService,
     private translate: TranslateService) {
@@ -79,6 +81,9 @@ export class CleanerProdComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  formatDateTime(date: string){
+    return Basic.formatDateTime(date);
   }
   back() {
     this.router.navigate(["data-management/extended"]);

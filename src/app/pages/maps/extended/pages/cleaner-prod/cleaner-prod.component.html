@@ -1,7 +1,12 @@
 <div class="content-wrapper">
     <div class="page-header">
-        <h3 class="page-title text-uppercase">
+        <!-- <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>
+            {{'extended-management-menu_cleaner_prod' | translate}}
+        </h3> -->
+        <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
             {{'extended-management-menu_cleaner_prod' | translate}}
         </h3>
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -44,11 +49,15 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr>
-                                        <th scope="col" class="text-center">Mã doanh nghiệp</th>
+                                        <th scope="col" class="text-center">{{"category-enterprise-code" | translate}}
+                                        </th>
                                         <!-- <th scope="col" class="text-center">Tên</th> -->
-                                        <th scope="col" class="text-center">Loại đánh giá</th>
-                                        <th scope="col" class="text-center">Đã đánh giá</th>
-                                        <th scope="col" class="text-center">Đánh giá gần nhất</th>
+                                        <th scope="col" class="text-center">{{"category-enterprise-name" | translate}}
+                                        </th>
+                                        <th scope="col" class="text-center">
+                                            {{"extended-management-numEvaluate_cleaner_prod" | translate}}</th>
+                                        <th scope="col" class="text-center">
+                                            {{"extended-management-latestTime_cleaner_prod" | translate}}</th>
                                         <!-- <th scope="col" class="text-center">{{'global_status' | translate}}</th> -->
                                         <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
                                         <th style="width: 100px" class="text-center">{{'global_action' | translate}}
@@ -72,7 +81,8 @@
                                         <td *ngIf="!item.count" class="text-center not-found-content">
                                             <i>{{'global_no-infor' | translate}}</i>
                                         </td>
-                                        <td *ngIf="item.latestTime" class="text-center">{{item.latestTime}}</td>
+                                        <td *ngIf="item.latestTime" class="text-center">
+                                            {{formatDateTime(item.latestTime)}}</td>
                                         <td *ngIf="!item.latestTime" class="text-center not-found-content">
                                             <i>{{'global_no-infor' | translate}}</i>
                                         </td>
@@ -118,8 +128,9 @@
         <div class="card-footer">
             <div *ngIf="listData > 0">
                 <ngb-pagination [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize"
-                    [collectionSize]="listData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
-                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                    [collectionSize]="listData.length" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                    [ellipses]="false" aria-label="Default pagination"
+                    class="pt-3 pagination-rounded d-flex justify-content-end">
                 </ngb-pagination>
             </div>
         </div>

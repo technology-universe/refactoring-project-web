@@ -183,9 +183,6 @@ export class CreateComponent implements OnInit {
   }
 
   back() {
-    console.log("byCode", this.iscreateByCode)
-    console.log("layer", this.selectionExtendedLayer.code);
-    console.log("code", this.extendInfoData.code);
     // this.router.navigate(['data-management/extended'], { queryParams: {} });
     if (this.iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.codeEnt]);
     else if (this.isCreatePage && !this.iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
