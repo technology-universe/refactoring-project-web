@@ -57,6 +57,8 @@ export class AddDataComponent implements OnInit {
     title: string;
     subTitle: string;
     modalType: string;
+
+    frozenheaderHeight: string;
     
     constructor(public planService: PlanService, public toast: ToastrService
         , private valueTargetService: ValueTargetService
@@ -103,6 +105,33 @@ export class AddDataComponent implements OnInit {
         await this.loadNodes();
 
         this.routerService.routeReuseStrategy.shouldReuseRoute = () => false;
+
+        let browserName = this.getBrowserName();
+        if(browserName == 'chrome') {
+
+        } else {
+            
+        }
+    }
+
+    public getBrowserName() {
+        const agent = window.navigator.userAgent.toLowerCase()
+        switch (true) {
+          case agent.indexOf('edge') > -1:
+            return 'edge';
+          case agent.indexOf('opr') > -1 && !!(<any>window).opr:
+            return 'opera';
+          case agent.indexOf('chrome') > -1 && !!(<any>window).chrome:
+            return 'chrome';
+          case agent.indexOf('trident') > -1:
+            return 'ie';
+          case agent.indexOf('firefox') > -1:
+            return 'firefox';
+          case agent.indexOf('safari') > -1:
+            return 'safari';
+          default:
+            return 'other';
+        }
     }
 
     createFormGroup() {
@@ -135,8 +164,8 @@ export class AddDataComponent implements OnInit {
         }
 
         if(this.valueTargetListTargets.length > 0) {
-            this.valueUnitName = this.valueTargetListTargets[0].valueUnitName;
-            this.amountUnitName = this.valueTargetListTargets[0].amountUnitName;
+            this.valueUnitName = (this.valueTargetListTargets[0].valueUnitName ? "(" + this.valueTargetListTargets[0].valueUnitName + ")" : "");
+            this.amountUnitName = (this.valueTargetListTargets[0].amountUnitName ? "(" + this.valueTargetListTargets[0].amountUnitName + ")" : "") ;
         }
     }
 
