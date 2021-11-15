@@ -44,15 +44,23 @@ p-treeTable {
 }
 
 :host ::ng-deep {
-    .p-treetable-scrollable-body {
+    /* .p-treetable-scrollable-body {
         margin-right: -8px !important;
     }    
 
     .p-treetable-scrollable-body::-webkit-scrollbar {
         width: 25px !important;
         height: 25px !important;
-    }
+    } */
     .p-treetable-frozen-view .p-treetable-scrollable-body {
         overflow-x: scroll;
+    }
+
+    .p-treetable-frozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
+        height: 130px !important;
+    }
+
+    .p-treetable-unfrozen-view .p-treetable-scrollable-header .p-treetable-scrollable-header-table {
+        height: 130px !important;
     }
 }

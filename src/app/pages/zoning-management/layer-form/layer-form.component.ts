@@ -306,7 +306,7 @@ export class LayerFormComponent implements OnInit {
             case "ITPPetrol":
                 this.title = this.translate.instant('zoning-management-petrol');
                 break;
-            case "ITPElectricityAndEnergy":
+            case "ITPElectricityEnergy":
                 this.title = this.translate.instant('zoning-management-electricity-energy');
                 break;
             case "ITPLogisticsService":
@@ -318,10 +318,10 @@ export class LayerFormComponent implements OnInit {
             case "ITPFood":
                 this.title = this.translate.instant('zoning-management-food');
                 break;
-            case "ITPMiningAndMineral":
+            case "ITPMiningMineral":
                 this.title = this.translate.instant('zoning-management-mining-mineral');
                 break;
-            case "ITPChemistryAndExplosives":
+            case "ITPChemistryExplosives":
                 this.title = this.translate.instant('zoning-management-chemistry-explosivess');
                 break;
 
