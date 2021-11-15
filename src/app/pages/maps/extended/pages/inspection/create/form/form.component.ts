@@ -147,13 +147,26 @@ export class FormComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value:  this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value:  this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
         } as PopupEditorInputModel; 
       }
     }
+  }
+
+  formatDateTime(dateTime: string){
+    const [date, time] = dateTime.split(' ');
+    const [year, month, day] = date.split('-');
+    const [hour, minutes, second] = time.split(':')
+    return `${year}-${month}-${day}T${hour}:${minutes}`;
+  }
+  convertFormatDateTime(dateTime: string){
+    const [date, time] = dateTime.trim().split('T');
+    const [year, month, day] = date.split('-');
+    // const [hour, minutes, second] = time.split(':')
+    return `${year}-${month}-${day} ${time}:00`;
   }
 
   checkType(value){
@@ -193,6 +206,8 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
+      } else if (_value.type == "DateTime") {
+        obj[key] = this.convertFormatDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }
@@ -296,7 +311,7 @@ export class FormComponent implements OnInit {
       this.mapService.addFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("extended-management-action_create_success") + this.selectionExtendedLayer.name);
+          this.toast.success(this.translate.instant("extended-management-action_create_success"));
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -313,7 +328,7 @@ export class FormComponent implements OnInit {
       this.mapService.updateFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("extended-management-action_success") + this.selectionExtendedLayer.name);
+          this.toast.success(this.translate.instant("extended-management-action_success"));
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
