@@ -1,10 +1,14 @@
 <div class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                    class="mdi mdi-keyboard-backspace"></i></button>
+        </h3>
+        <!-- <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i
                     class="mdi mdi-file-document-multiple mdi-18px"></i></span>
             {{"sidebar-menu-major_handling_document_management" | translate}}
-        </h3>
+        </h3> -->
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
@@ -14,7 +18,8 @@
                         {{'sidebar-menu-major_handling_document_management' | translate}}
                     </a>
                 </li>
-                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_document_management' | translate}}
+                <li class="breadcrumb-item active">{{'sidebar-menu-major_handling_document_management_information' |
+                    translate}}
                 </li>
             </ol>
         </nav>
@@ -39,7 +44,7 @@
                             {{"information-submitted" | translate}}
                             <i class="mdi mdi-account-search text-danger ml-2"></i>
                         </ng-template>
-                        <ng-template ngbTabContent >
+                        <ng-template ngbTabContent>
                             <info-submitted></info-submitted>
                         </ng-template>
                     </ngb-tab>

@@ -57,6 +57,30 @@ export class DocumentService {
       .replace("{id}", id);
     return this.http.get(url, { headers: headers });
   }
+  getProcStepByID(idAdmstrProced:string,admstrProcedSectorId:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_BY_ID}`
+      .replace("{admstrProcedId}", idAdmstrProced)
+      .replace("{admstrProcedSectorId}", admstrProcedSectorId);
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
+  getProcStepLinkByID(idAdmstrProced:string,admstrProcedSectorId:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
+      .replace("{admstrProcedId}", idAdmstrProced)
+      .replace("{admstrProcedSectorId}", admstrProcedSectorId);
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
   getLayerFields(layerCode, layerSubCode){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -68,4 +92,15 @@ export class DocumentService {
                                                                         .replace("{layer_subCode}", layerSubCode);
     return this.http.get(url, {headers: headers});
   }
+  getApplicantByID(id:string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_APPLICANT_BY_ID}`
+      .replace("{id}", id);
+    return this.http.get(url, { headers: headers });
+  }
+  
 }
