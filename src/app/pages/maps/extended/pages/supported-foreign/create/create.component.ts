@@ -125,7 +125,6 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allBaseEntData = result.data;
-          console.log(this.allBaseEntData)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -237,7 +236,6 @@ export class CreateComponent implements OnInit {
         } as PopupEditorInputModel; 
       }
     }
-    console.log(this._returnData)
   }
   //#endregion
 
@@ -267,25 +265,12 @@ export class CreateComponent implements OnInit {
         } else {
           obj[key] = null
         }
+      } else if (_value.type == "string"){
+        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
       } else {
         obj[key] = _value.value;
       }
-      //edit coordinates/district/ward
-      if (key === "district"|| key === "shape") {
-        obj["district"] = {
-          code: _value.code
-        };
-      }
-      if ( key === "ward") {
-        obj["ward"] = {
-          code: _value.code
-        };
-      }
-      if ( key === "shape") {
-        obj["shape"] = _value;
-      }
     }
-
     return obj;
   }
 

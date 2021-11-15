@@ -67,6 +67,7 @@ export class MapComponent implements AfterViewInit {
       showZoom: false
     });
     this.mapService.addAllMapWidgets();
+    this.mapService.initDistrictBasemapImage();
     this._map = this.mapService.map;
     this._view = this.mapService.mapView;
 
@@ -203,8 +204,8 @@ export class MapComponent implements AfterViewInit {
   highlightAndZoomToEnterprise(shape: ShapeModel, isZoom: boolean){
     this.mapService.highlightFeatureByShape(shape);
     if (isZoom) {
-      if (shape.type === "Point") this.mapService.zoomToPoint(shape, 17)
-      if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 15);
+      if (shape.type === "Point") this.mapService.zoomToPoint(shape, 14)
+      if (shape.type === "Polygon") this.mapService.zoomToPolygon(shape, 13);
     }   
     let data = {
       dataLayer: this.selectionDataLayer,

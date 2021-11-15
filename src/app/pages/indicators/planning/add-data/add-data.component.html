@@ -14,7 +14,9 @@
                 <li *ngIf="module == 'value'" class="breadcrumb-item" aria-current="page"><a routerLink="/indicators/value-target">{{'sidebar-menu-indicators_valuetarget' | translate}}</a></li>
 
                 <li class="breadcrumb-item" aria-current="page"><a routerLink="{{'/indicators/planning/time/' + planId}}" [queryParams]="{Module: module}">{{'indicator-time' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{'indicator-report-addData' | translate}}</li>
+                
+                <li *ngIf="isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-addData' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active" aria-current="page">{{'indicator-report-editData' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -24,7 +26,7 @@
                 <div class="title">
                     <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
                     <span *ngIf="isCreatePage">{{'indicator-report-addData' | translate}}</span>
-                    <span *ngIf="!isCreatePage">{{'indicator-report-addData' | translate}}</span>
+                    <span *ngIf="!isCreatePage">{{'indicator-report-editData' | translate}}</span>
                 </div>
                 <form class="form" [formGroup]='actionFormGroup'>
                     <div class="pr-5 pl-5">
@@ -95,7 +97,7 @@
                             </ng-template>
                             <ng-template pTemplate="frozenheader" let-columns>
                                 <tr>
-                                    <th style="height: 126px !important; width: 300px !important; text-align: left; padding-left: 20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
+                                    <th style="width: 300px !important; text-align: left; padding-left: 20px; border-bottom: 1px solid #e9ecef !important;">{{'indicator-target-name' | translate}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="header">
@@ -118,25 +120,25 @@
                                     <th colspan="2" style="width: 240px !important;" class="MainTable_RowHeader stripedRow">{{'indicator-valuetarget-compare3' | translate}}</th>
                                 </tr>
                                 <tr class="SubHeader">
-                                    <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
 
-                                    <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader">Trị giá <br> ({{ valueUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > ({{ amountUnitName }})</th>
-                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> ({{ valueUnitName }})</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader">Trị giá <br> {{valueUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Số lượng <br > {{amountUnitName}}</th>
+                                    <th class="MainTable_RowHeader stripedRow">Trị giá <br> {{valueUnitName}}</th>
                                 </tr>
                             </ng-template>
                             <ng-template pTemplate="frozenbody" let-rowNode let-rowData="rowData">
@@ -236,7 +238,7 @@
                     <p class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2"></p>
                     <div class="col-lg-8 col-md-7">
                         <button class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> Lưu</button>
-                        <button class="btn btn-success p-2" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
+                        <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="createNew()"><span class="mdi mdi-content-save"></span> Lưu  & Thêm mới </button>
                         <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
                     </div>
                 </div>
