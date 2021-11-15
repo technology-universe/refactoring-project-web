@@ -58,4 +58,8 @@ export class FormComponent implements OnInit {
     this.onMapView.emit();
   }
 
+  viewDetail($event) {
+
+  }
+
 }

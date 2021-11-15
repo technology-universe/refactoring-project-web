@@ -71,7 +71,7 @@ export class Report2Component implements OnInit {
   loadData() {
     this.loadData_plan();
     this.loadData_times();
-    this.loadData_target();
+    this.loadData_valueTarget();
   }
 
   loadData_plan() {
@@ -108,12 +108,12 @@ export class Report2Component implements OnInit {
     }
   }
 
-  async loadData_target() {
+  async loadData_valueTarget() {
     try {
       const result = <ApiReturnModel>await this.valueTargetService.getTargetList(this.planId, this.timeId).toPromise();
       if (result.code == 0) {
         this.currentValueModel = result.data;
-
+        
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
         this.currentValueModel.forEach(x => {

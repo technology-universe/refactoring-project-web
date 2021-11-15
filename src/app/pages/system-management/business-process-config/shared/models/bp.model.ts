@@ -69,7 +69,8 @@ export class ProcStepModel {
   id: string;
   createdAt: string;
   name: string;
-  process: ProcessModel;
+  admstrProcedSector: AdmstrProcedSectorModel;
+  admstrProced: AdmstrProcedModel;
   baseStep: BaseStepModel;
   handlingTime: number;
   upcExpWarningTime: number;
@@ -91,5 +92,23 @@ export class ActionProcStepModel {
 }
 //#endregion
 
+//#region Liên kết bước tổng hợp
+export class SaveProcStepsLinkModel {
+  "name": string;
+  "sourceId": string;
+  "targetId": string;
+}
 
+export class ProcStepsLinkModel {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  admstrProcedSector: AdmstrProcedSectorModel;
+  admstrProced: AdmstrProcedModel;
+  source: ProcStepModel;
+  target: ProcStepModel;
+  name: string;
+}
+
+//#endregion
 

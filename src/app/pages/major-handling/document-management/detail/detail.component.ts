@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-detail',
@@ -8,7 +9,10 @@ import { Component, OnInit } from '@angular/core';
 export class DetailComponent implements OnInit {
   activeTab: string;
 
-  constructor() {
+  constructor(
+    private routerService: Router,
+    
+  ) {
 
    }
 
@@ -16,6 +20,10 @@ export class DetailComponent implements OnInit {
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
+  }
+  back() {
+    this.routerService.navigate(['major-handling/document-management'], { queryParams: {} });
+    
   }
 
 }

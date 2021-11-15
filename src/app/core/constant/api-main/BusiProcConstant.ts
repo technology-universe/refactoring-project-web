@@ -20,6 +20,10 @@ export const BusiProcConstant = {
     LIST_PROC_STEP: 'PBProcStep?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}',
     LIST_PAGING_PROC_STEP: 'PBProcStep/listPaging?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP: 'PBProcStep/{id}',
+    // Liên kế bước tổng hợp
+    LIST_PROC_STEP_LINK: 'PBProcStepLink?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&searchKey={searchKey}',
+    LIST_PAGING_PROC_STEP_LINK: 'PBProcStepLink/listPaging?admstrProcedSectorId={admstrProcedSectorId}&admstrProcedId={admstrProcedId}&pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    SAVE_PROC_STEP_LINK: 'PBProcStepLink/save',
     // Cấu hình nhóm quyền nhận hồ sơ trong bước tổng hợp của quy trình nghiệp vụ
     LIST_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup?searchKey={searchKey}',
     LIST_PAGING_PROC_STEP_RCPT_PERM_GROUP: 'PBProcStepRcptPermGroup/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
@@ -43,5 +47,9 @@ export const BusiProcConstant = {
     // Hồ sơ
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    CRUD_DOCUMENT: 'PBDocument/{id}'
+    CRUD_DOCUMENT: 'PBDocument/{id}',
+    GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    
+    GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}'
 }

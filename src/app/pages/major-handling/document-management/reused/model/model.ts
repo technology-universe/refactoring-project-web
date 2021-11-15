@@ -26,6 +26,7 @@ export class docDetail {
   constructor(){
 
   }
+  admstrProced: any;
   receivedDate: string;
   returnedDate: string;
   completedDate: string;
@@ -35,5 +36,6 @@ export class docDetail {
   orgName:string;
   actType:any;
   address:string;
-  formOfSubm:string;
+  formOfSubm: string;
+  currProcStep: any;
 }
