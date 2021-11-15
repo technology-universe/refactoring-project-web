@@ -11,6 +11,9 @@
                 <li class="breadcrumb-item"><a
                         routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/data-management/extended/Inspection">{{"sidebar-menu-data_management_extended-inspection" |
+                        translate}}</a></li>
                 <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
             </ol>
         </nav>
@@ -19,7 +22,7 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6 col-12 pl-2 pr-2">
-                    <div class="group-infor">
+                    <!-- <div class="group-infor">
                         <label class="group-label">Thông tin cơ bản</label>
                         <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
                             [config]="scrollbarConfig">
@@ -52,18 +55,118 @@
                                 </div>
                             </div>
                         </perfect-scrollbar>
+                    </div> -->
+                    <div class="group-infor">
+                        <label class="group-label">{{"global_basic_infor" | translate}}</label>
+                        <div class="group-content">
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"category-enterprise-code" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content"><b>{{baseEntData.code}}</b></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-supported_foreign_name" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content">{{baseEntData.name}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"global_address" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
+                                    <div class="content" *ngIf="!baseEntData.address"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <!-- <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"auth_phone" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="showingData.phoneNumber">{{showingData.phoneNumber}}</div>
+                                    <div class="content" *ngIf="!showingData.phoneNumber"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"auth_email" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="showingData.email">{{showingData.email}}</div>
+                                    <div class="content" *ngIf="!showingData.email"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"global_website" | translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="showingData.website">{{showingData.website}}</div>
+                                    <div class="content" *ngIf="!showingData.website"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div> 
+                            </div> -->
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-supported_foreign_type" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group-infor mt-3">
+                        <label class="group-label">{{"extended-management-info_inspection" | translate}}</label>
+                        <div class="group-content" *ngIf="inspectionInfo">
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-numEvaluate_inspection" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="inspectionInfo.count">
+                                        {{inspectionInfo.count}}
+                                    </div>
+                                    <div class="content" *ngIf="!inspectionInfo.count"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3">
+                                    <label class="title">{{"extended-management-latestTime_inspection" |
+                                        translate}}:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="content" *ngIf="inspectionInfo.latestTime">
+                                        {{formatDateTime(inspectionInfo.latestTime)}}</div>
+                                    <div class="content" *ngIf="!inspectionInfo.latestTime"><i
+                                            class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-12 pl-2 pr-2">
                     <div class="group-infor">
                         <div class="row">
                             <div class="col-9 pt-0 pb-0">
-                                <label class="group-label">Thông tin thanh tra - kiểm tra</label>
+                                <label class="group-label">{{'extended-management-info_detail' |
+                                    translate}}</label>
                             </div>
                             <div class="col-3 pt-0 pb-0">
                                 <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                    [title] = "curTime"
-                                    [data]="listTime" [title]="'extended-management-time-inspection-placeholder'"
+                                    [title]="formatDateTime(curTime)" [data]="listTime"
+                                    [title]="'extended-management-time-inspection-placeholder'"
                                     (onSelect)="onSelectTime($event)"></selectbox-w-search>
                             </div>
                         </div>
@@ -80,10 +183,10 @@
                             <div *ngIf="allFields" class="group-content">
                                 <div class="row" *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
                                     <ng-container *ngIf="item.key != 'Code'">
-                                        <div class="col-3">
+                                        <div class="col-4">
                                             <label class="title">{{item.value.name}}:</label>
                                         </div>
-                                        <div class="col-9">
+                                        <div class="col-8">
                                             <div class="content" *ngIf="item.value.type == 'string'" type="text">
                                                 {{item.value.value}}</div>
                                             <div class="content"
@@ -93,19 +196,10 @@
                                                 {{item.value.value}}
                                             </div>
                                             <div class="content" *ngIf="item.value.type == 'DateTime'" type="datetime">
-                                                {{item.value.value}}</div>
+                                                {{formatDateTime(item.value.value)}}</div>
                                             <div class="content"
                                                 *ngIf="item.value.type == 'ObjType' && item.value.value" type="text">
                                                 {{item.value.value.name}}</div>
-                                            <!-- <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
-                                                                    class="mb-2">
-                                                                    <selecbox-multi-choice
-                                                                        [searchId]="'searchForSelectMultiChoice'"
-                                                                        [apiUrl]="item.value.apiUrl"
-                                                                        [currentValue]="item.value.value"
-                                                                        (onSelect)="item.value.value = $event">
-                                                                    </selecbox-multi-choice>
-                                                                </div> -->
                                             <div class="content" *ngIf="!item.value.value"><i
                                                     class="not-found-content">{{'global_no-infor' |
                                                     translate}}</i></div>
