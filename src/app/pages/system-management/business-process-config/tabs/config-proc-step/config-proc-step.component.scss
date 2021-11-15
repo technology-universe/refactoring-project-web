@@ -10,6 +10,9 @@
   min-height: calc(100vh - 7rem - 170px);
   height: 100%!important;
 }
+.card-body {
+  padding: 0 !important;
+}
 
 .row-w-50 {
   width: 50% !important;

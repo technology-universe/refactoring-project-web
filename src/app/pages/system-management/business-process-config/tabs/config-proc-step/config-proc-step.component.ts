@@ -1,12 +1,12 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, SimpleChange, EventEmitter, ViewChild, Input } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ProcessModel, ProcStepModel, ActionProcStepModel, SelectionModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../shared/models/bp.model';
+import { ProcessModel, ProcStepModel, ActionProcStepModel, SelectionModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../../shared/models/bp.model';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { BPService } from '../shared/services/bp.service';
+import { BPService } from '../../shared/services/bp.service';
 import { CreateProcStepComponent } from './create-proc-step/create-proc-step.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 
@@ -16,6 +16,9 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
   styleUrls: ['./config-proc-step.component.scss']
 })
 export class ConfigProcStepComponent implements OnInit {
+  @Input() admstrProced: AdmstrProcedModel;
+  @Input() admstrProcedSector: AdmstrProcedSectorModel;
+
   selectedAdmstrProcedSector: AdmstrProcedSectorModel = new AdmstrProcedSectorModel;
   selectedAdmstrProced: AdmstrProcedModel = new AdmstrProcedModel;
   showingProcSteps: ProcStepModel[] = [];
@@ -42,13 +45,22 @@ export class ConfigProcStepComponent implements OnInit {
   constructor(public authService: AuthService, private bpService: BPService, public toast: ToastrService, public translate: TranslateService) { }
 
   ngOnInit(): void {
+    this.checkAndLoadData()
+  }
+
+  ngOnChanges(changes: SimpleChange) {
+    this.checkAndLoadData()
+  }
+
+  checkAndLoadData(){
+    this.page = 1;
+    this.searchKey = '';
+    if (this.admstrProced.id && this.admstrProcedSector.id) this.getListPagingProcSteps(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   subcribeOnSelectedToProcess(data: SelectionModel){
     this.selectedAdmstrProcedSector = data.admstrProcedSector;
     this.selectedAdmstrProced = data.admstrProced;
-    this.page = 1;
-    this.searchKey = '';
     this.getListPagingProcSteps(this.selectedAdmstrProcedSector.id, this.selectedAdmstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
