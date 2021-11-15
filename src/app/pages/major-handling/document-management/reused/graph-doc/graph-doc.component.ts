@@ -16,10 +16,14 @@ export class GraphDocComponent implements OnInit {
   @Input()
   get node(): any { return this._node; }
   set node(node: any) {
+    // debugger
     if (node != null) {
-      // console.log(node)
-      for (let i = 0; i < node.length; i++) {
-        let stringNodes = node[i].name;
+      let nodeInput = node.data;
+      for (let i = 0; i < nodeInput.length; i++) {
+        let IsCurrentStep = false;
+
+        if (node.currentStep!= null && node.currentStep == nodeInput[i].id) { IsCurrentStep = true; }
+        let stringNodes = nodeInput[i].name;
         var arr = stringNodes.split(" ");
         let arrLenght = arr.length;
         let arrNode1 = "";
@@ -35,10 +39,11 @@ export class GraphDocComponent implements OnInit {
           }
           newArr.push(arrNode2);
         }
-        newArr.push(node[i].label)
+        newArr.push(nodeInput[i].label)
         let nodes = {
-          id: node[i].id,
+          id: nodeInput[i].id,
           label: newArr,
+          active:IsCurrentStep
           // position: `x${i}`,
         }
         this.nodeProc.push(nodes);
@@ -100,11 +105,9 @@ export class GraphDocComponent implements OnInit {
   }
 
   showGraph() {
-    console.log(this.nodeProc, this.linkProc);
+    // console.log(this.nodeProc, this.linkProc);
     this.hierarchialGraph.nodes = this.nodeProc;
-    console.log(this.hierarchialGraph.nodes)
-
-
+    // console.log(this.hierarchialGraph.nodes)
     this.hierarchialGraph.links = this.linkProc;
   }
 

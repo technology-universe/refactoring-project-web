@@ -17,13 +17,23 @@
             </ng-template>
 
             <ng-template #nodeTemplate let-node>
+                <!-- <svg height="210" width="500">
+                    <polygon points="0 -5 10 10" style="fill:lime;stroke:purple;stroke-width:1" />
+                    Sorry, your browser does not support inline SVG.
+                  </svg> -->
                 <svg:g (click)="onNodeClick($event)" class="node" ngx-tooltip [tooltipPlacement]="'top'"
                     [tooltipType]="'tooltip'" [tooltipTitle]="node.label">
+                    <!-- <defs>
+                        <filter id="f1" x="0" y="0" width="200%" height="200%">
+                          <feOffset result="offOut" in="SourceAlpha" dx="20" dy="20" />
+                          <feGaussianBlur result="blurOut" in="offOut" stdDeviation="10" />
+                          <feBlend in="SourceGraphic" in2="blurOut" mode="normal" />
+                        </filter>
+                      </defs> -->
                     <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
-                        [attr.fill]="node.data.color" />
+                          rx="8" ry="8" class="test1 shadow" [ngClass]="node.active==true ? 'test':''" />
                     <svg:text alignment-baseline="central">
-                        <!-- <svg:tspan x="10" dy="1.5em" >{{node.label}}</svg:tspan> -->
-                        <svg:tspan x="10" dy="1.5em" *ngFor="let line of node.label">
+                        <svg:tspan x="10" dy="1.2em" *ngFor="let line of node.label" [ngClass]="node.active==true ? 'textColor':''">
                             {{line}}
                         </svg:tspan>
                     </svg:text>
@@ -31,11 +41,11 @@
             </ng-template>
 
             <ng-template #linkTemplate let-link>
-                <svg:g class="edge">
-                    <svg:path class="line" stroke-width="3" marker-end="url(#arrow)"></svg:path>
+                <svg:g class="edge" width="10px">
+                    <svg:path  class="line" stroke-width="3" marker-end="url(#arrow)"></svg:path>
                     <svg:text class="edge-label" text-anchor="middle">
                         <textPath class="text-path" [attr.href]="'#' + link.id"
-                            [style.dominant-baseline]="link.dominantBaseline" startOffset="50%">
+                            [style.dominant-baseline]="link.dominantBaseline"  startOffset="50%">
                             <!-- <svg:tspan x="10" dy="1.5em" *ngFor="let line of link.label">
                                 {{line}}
                             </svg:tspan> -->

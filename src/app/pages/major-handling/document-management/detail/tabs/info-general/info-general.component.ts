@@ -20,7 +20,7 @@ export class InfoGeneralComponent implements OnInit {
   admstrProced: string;
   node: any = null;
   link: any = null;
-  
+  currentStep: string=null;
 
 
   constructor(
@@ -90,6 +90,10 @@ export class InfoGeneralComponent implements OnInit {
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
+          if (this.documentDetail.currProcStep) {
+            this.currentStep = this.documentDetail.currProcStep.id;
+          }
+          
           this.getProcStepDocumentID();
           this.getProcStepDocumentLinkID();
           // console.log(this.documentDetail)
@@ -121,8 +125,8 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getProcStepByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
-          this.node = result.data;
+          console.log(result);
+          this.node = { data: result.data, currentStep:this.currentStep}
           // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -139,7 +143,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getProcStepLinkByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
+          console.log(result);
           this.link = result.data;
           // this.toast.success(result.message);
         } else {
