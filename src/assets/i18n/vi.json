@@ -1440,6 +1440,7 @@
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
     "indicator-report-addData": "Nhập báo cáo",
+    "indicator-report-editData": "Sửa báo cáo",
     "indicator-report-print": "In báo cáo",
     "indicator-report-export": "Xuất file Excel dữ liệu",
     "indicator-report-exportFull": "Xuất file Excel báo cáo",

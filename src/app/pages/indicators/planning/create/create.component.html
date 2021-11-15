@@ -23,8 +23,8 @@
                     <span *ngIf="isCreatePage">{{'indicator-plan-create' | translate}}</span>
                     <span *ngIf="!isCreatePage">{{'indicator-plan-update' | translate}}</span>
                 </div>
-
-                <form class="form" [formGroup]='actionFormGroup'>
+                
+                <form class="form" [formGroup]='actionFormGroup' (submit)="submit()">
                     <div class="pr-5 pl-5">
                         <input type="hidden" formControlName="id">
 
@@ -68,7 +68,7 @@
                                             </select>
                                         </td>
                                         <td>
-                                            <button style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
+                                            <button type="button" style="height: 33px; margin: 0px; margin-left: 3px;" class="btn btn-primary" (click)="openForecastModal()"><span class="mdi mdi-history"></span></button>
                                         </td>
                                     </tr>
                                 </table>
@@ -113,17 +113,17 @@
                             <label class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">{{'indicator-plan-target' | translate}}</label>
                             <div class="col-lg-8 col-md-8">
 
-                                <button class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
-                                <button class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
+                                <button type="button" class="btn btn-primary p-2" (click)="openTargetModal()"><span class="mdi mdi-plus"></span> {{'indicator-target-create' | translate}}</button>
+                                <button type="button" class="btn btn-primary p-2" (click)="openPlanModal()"><span class="mdi mdi-plus"></span> Nhập chỉ tiêu từ kế hoạch</button>
 
-                                <button class="btn btn-danger p-2" (click)="targetDeleteAll()"><span class="mdi mdi-delete"></span> Xóa tất cả chỉ tiêu</button>
+                                <button type="button" class="btn btn-danger p-2" (click)="targetDeleteAll()"><span class="mdi mdi-delete"></span> Xóa tất cả chỉ tiêu</button>
 
                             </div>
 
                             <div class="col-lg-2 col-md-1">
                                 <form class="app-search">
                                     <div class="position-relative">
-                                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                                        <searchbox [id]='"searchTarget"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                                     </div>
                                 </form>
                             </div>
@@ -185,9 +185,9 @@
                                         <td class="MainTable_RowData stripedRow1">{{rowData.amountUnitName}}</td>
                                         </ng-container>
                                         <td class="MainTable_RowData">
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                            <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="targetEdit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                            <button type="button" class="btn btn-action" title="{{'global_delete' | translate}}"
                                                 (click)="targetDelete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
                                         </td>
                                     </tr>
@@ -195,16 +195,17 @@
                             </p-treeTable>
                         </div>
                     </div>
-                </form>
-                <div class="pl-5 pr-5">
-                    <div class="row mb-3" style="margin-top: 0px !important; margin-bottom: 0px !important;">
-                        <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>
-                        <div class="col-lg-8 col-md-7">
-                            <button class="btn btn-success p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-                            <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+
+                    <div class="pl-5 pr-5">
+                        <div class="row mb-3" style="margin-top: 0px !important; margin-bottom: 0px !important;">
+                            <p class="col-form-p col-lg-2 col-md-3 font-weight-bold pt-2"></p>
+                            <div class="col-lg-8 col-md-7">
+                                <button type="submit" class="btn btn-success p-2" [disabled]="actionFormGroup.invalid" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+                                <button type="button" class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>
