@@ -60,8 +60,9 @@ export class InspectionComponent implements OnInit {
   create() {
     this.router.navigate([`data-management/extended/${this.layerCode}/create`]);
   }
-  detail(id: string) {
-    this.router.navigate([`data-management/extended/${this.layerCode}/detail/${id}`]);
+  detail(code: string, id: string = "") {
+    this.router.navigate([`data-management/extended/${this.layerCode}/detail/${code}`],
+      { queryParams: { id: id } });
   }
   update(id: string) {
     this.router.navigate([`data-management/extended/${this.layerCode}/update/${id}`]);
@@ -139,7 +140,17 @@ export class InspectionComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  formatDateTime(date: string){
+  formatDateTime(date: string) {
     return Basic.formatDateTime(date);
+  }
+  formatToDate(dateTime: string) {
+    const [date, time] = dateTime.split(' ');
+    const [year, month, day] = date.split('-');
+    return `${day}-${month}-${year}`;
+  }
+  formatToTime(dateTime: string) {
+    const [date, time] = dateTime.split(' ');
+    const [year, month, day] = date.split('-');
+    return `${time}`;
   }
 }

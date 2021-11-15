@@ -52,31 +52,48 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr>
-                                        <th scope="col" class="text-center">{{"category-enterprise-code" | translate}}
+                                        <th scope="col" class="text-left middle-vertical">
+                                            {{"category-enterprise-code" | translate}}
                                         </th>
                                         <!-- <th scope="col" class="text-center">Tên</th> -->
-                                        <th scope="col" class="text-center">{{"category-enterprise-name" | translate}}
+                                        <th scope="col" class="text-left middle-vertical">
+                                            {{"category-enterprise-name" | translate}}
                                         </th>
-                                        <th scope="col" class="text-center">
-                                            {{"extended-management-numEvaluate_inspection" | translate}}</th>
-                                        <th scope="col" class="text-center">
-                                            {{"extended-management-latestTime_inspection" | translate}}</th>
+                                        <th scope="col" class="text-center middle-vertical">
+                                            {{"extended-management-obj_class" | translate}}
+                                        </th>
+                                        <th scope="col" class="text-center middle-vertical">
+                                            {{"extended-management-field_inspection" | translate}}
+                                        </th>
+                                        <th scope="col" class="text-center middle-vertical">
+                                            {{"extended-management-numEvaluate_inspection" | translate}}
+                                        </th>
+                                        <th scope="col" class="text-center middle-vertical">
+                                            {{"extended-management-latestTime_inspection" | translate}}
+                                        </th>
                                         <!-- <th scope="col" class="text-center">{{'global_status' | translate}}</th> -->
                                         <!-- <th scope="col">{{'global_last-updated' | translate}}</th> -->
-                                        <th style="width: 100px" class="text-center">{{'global_action' | translate}}
+                                        <th style="width: 100px" class="text-center middle-vertical">{{'global_action' |
+                                            translate}}
                                         </th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of listData | slice: (page-1) * pageSize : page * pageSize">
-                                        <td *ngIf="item.code" class="text-center">{{item.code}}</td>
-                                        <td *ngIf="!item.code" class="text-center not-found-content">
+                                        <td *ngIf="item.code" class="text-left pl-3">{{item.code}}</td>
+                                        <td *ngIf="!item.code" class="text-left pl-3 not-found-content">
                                             <i>{{'global_no-infor' | translate}}</i>
                                         </td>
-                                        <!-- <td *ngIf="item.name" class="text-center">{{item.name}}</td>
-                                        <td *ngIf="!item.name" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
-                                        <td *ngIf="item.name" class="text-center">{{item.name}}</td>
-                                        <td *ngIf="!item.name" class="text-center not-found-content">
+                                        <td *ngIf="item.name" class="text-left pl-3">{{item.name}}</td>
+                                        <td *ngIf="!item.name" class="text-left pl-3 not-found-content">
+                                            <i>{{'global_no-infor' | translate}}</i>
+                                        </td>
+                                        <td *ngIf="item.objectClass" class="text-center">{{item.objectClass.name}}</td>
+                                        <td *ngIf="!item.objectClass" class="text-center not-found-content">
+                                            <i>{{'global_no-infor' | translate}}</i>
+                                        </td>
+                                        <td *ngIf="item.field" class="text-center">{{item.field.name}}</td>
+                                        <td *ngIf="!item.field" class="text-center not-found-content">
                                             <i>{{'global_no-infor' | translate}}</i>
                                         </td>
                                         <td *ngIf="item.count" class="text-center">{{item.count}}</td>
@@ -84,14 +101,15 @@
                                             <i>{{'global_no-infor' | translate}}</i>
                                         </td>
                                         <td *ngIf="item.latestTime" class="text-center">
-                                            {{formatDateTime(item.latestTime)}}</td>
+                                            {{formatToDate(item.latestTime)}}
+                                        </td>
                                         <td *ngIf="!item.latestTime" class="text-center not-found-content">
                                             <i>{{'global_no-infor' | translate}}</i>
                                         </td>
                                         <!-- <td>{{email.updatedAt}}</td> -->
                                         <td class="text-center" ngbDropdown display="static">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}"
-                                                (click)="detail(item.code)"><span
+                                                (click)="detail(item.code, item.latestId)"><span
                                                     class="mdi mdi-eye text-success"></span></button>
                                             <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}"
                                                 (click)="update(item.id)"><span

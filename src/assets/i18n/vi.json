@@ -502,7 +502,7 @@
     "extended-management-info_detail": "Thông tin chi tiết",
     "extended-management-menu_cleaner_prod": "Doanh nghiệp sản xuất sạch hơn",
     "extended-management-info_cleaner_prod": "Thông tin cơ sở sản xuất sạch hơn",
-    "extended-management-latestTime_cleaner_prod": "Cập nhật lần cuối",
+    "extended-management-latestTime_cleaner_prod": "Đánh giá lần cuối",
     "extended-management-numEvaluate_cleaner_prod": "Số lần đánh giá",
     "extended-management-menu_capacity_mng_foreign": "Công suất/Sản lượng nước ngoài (5 năm)",
     "extended-management-menu_capacity_mng_domestic": "Công suất/Sản lượng trong nước (5 năm)",
@@ -512,11 +512,16 @@
     "extended-management-menu_fairs_evt_domestic": "Hội chợ/sự kiện giao thương, xúc tiến thương mại trong nước",
     "extended-management-menu_inspection": "Thanh tra - Kiểm tra",
     "extended-management-info_inspection": "Thông tin thanh tra - kiểm tra",
-    "extended-management-latestTime_inspection": "Cập nhật lần cuối",
+    "extended-management-latestTime_inspection": "Thanh tra - kiểm tra lần cuối",
     "extended-management-numEvaluate_inspection": "Số lần tiến hành",
     "extended-management-select_time_placeholder": "--- Chọn thời gian ---",
     "extended-management-select_ent_placeholder": "--- Chọn doanh nghiệp/cơ sở ---",
     "extended-management-ent_participate": "Doanh nghiệp tham gia",
+    "extended-management-obj_class": "Loại hình doanh nghiệp",
+
+    "extended-management-field_inspection": "Lĩnh vực thanh tra kiểm tra",
+
+    "extended-management-product_cleaner_ent": "Sản phẩm ngành hàng",
 
     "extended-management-supported_foreign_name": "Tên doanh nghiệp - cơ sở",
     "extended-management-supported_foreign_type": "Loại hình",
