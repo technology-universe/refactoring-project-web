@@ -292,7 +292,7 @@ export class SidebarComponent implements OnInit {
           routerLink: "/zoning-management/stage",
         },
         {
-          name: "Kết quả thực hiện quy hoạch",
+          name: "Tổng hợp thực hiện quy hoạch",
           routerLink: "/zoning-management/planning-results",
         }]
       }, {
