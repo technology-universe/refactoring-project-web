@@ -11,7 +11,12 @@
                 <li class="breadcrumb-item"><a
                         routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
                         translate}}</a></li>
-                <li class="breadcrumb-item active">{{'global_detail' | translate}}</li>
+                <li class="breadcrumb-item"><a
+                        routerLink="/data-management/extended/Inspection">{{"sidebar-menu-data_management_extended-inspection"
+                        |
+                        translate}}</a></li>
+                <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
+                <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_edit' | translate}}</li>
             </ol>
         </nav>
     </div>

@@ -113,7 +113,22 @@ export class ExtendedManagementService {
     
     return this.http.get(url, {headers: headers});
   }
+  getListEnterprisesGroupCode(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.mainApiUrl.concat(LayerConstant.LAYER_GET_LIST_DATA_BY_GROUP_CODE)
+                              .replace("{layer_code}", layerCode)
+                              .replace("{code}", code)
+                              .replace("{searchKey}", searchKey);
+                              
+    if (layerSubCode) url = url.replace("{layer_subCode}", layerSubCode);
+    else url = url.replace("/{layer_subCode}", "");
 
+    return this.http.get(url, {headers: headers});
+  }
   //#endregion
 
   //#region CRUD Extend Layer
