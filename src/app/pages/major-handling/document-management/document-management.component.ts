@@ -70,7 +70,7 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -115,7 +115,7 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          console.log(rs)
+          // console.log(rs)
           this.changeUrl();
           if (data.content) this._listDocs = data.content as AdmstrDocModel[];
           this.totalDocs = data.totalElements;

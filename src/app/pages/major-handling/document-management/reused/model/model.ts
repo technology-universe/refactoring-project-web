@@ -26,6 +26,7 @@ export class docDetail {
   constructor(){
 
   }
+  admstrProced: any;
   receivedDate: string;
   returnedDate: string;
   completedDate: string;

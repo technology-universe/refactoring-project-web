@@ -457,12 +457,10 @@
     "place-issue":"Nơi cấp",
     "issued-date":"Ngày cấp",
     "birth-date":"Ngày sinh",
-    "gender":"Giới tính",
     "permanent-address":"Địa chỉ thường trú",
     "phone-number":"Điện thoại di động",
     "landline":"Điện thoại bàn",
-    "email":"Thư điện tử",
-    "contact-information":"Thông tin liên lạc", 
+    "submission-date":"Ngày nộp hồ sơ", 
 
 
     "schedule-work_title": "Cấu hình lịch làm việc",

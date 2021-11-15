@@ -13,9 +13,16 @@ import { DocumentService } from '../../../reused/service/service-document.servic
   styleUrls: ['./info-general.component.scss']
 })
 export class InfoGeneralComponent implements OnInit {
-  selectedDocumentId:string='';
+  selectedDocumentId: string = '';
   actionFormGroup: FormGroup;
   documentDetail: docDetail;
+  admstrProcedSectorId: string;
+  admstrProced: string;
+  node: any = null;
+  link: any = null;
+  
+
+
   constructor(
     public activatedRoute: ActivatedRoute,
     private documentService: DocumentService,
@@ -23,16 +30,16 @@ export class InfoGeneralComponent implements OnInit {
     public toast: ToastrService,
   ) {
     this.actionFormGroup = new FormGroup({
-      receiptNumber: new FormControl({value:'', disabled:true}),
-      fullName: new FormControl({value:'', disabled:true}),
-      organization: new FormControl({value:'', disabled:true}),
-      type: new FormControl({value:'', disabled:true}),
-      address: new FormControl({value:'', disabled:true}),
-      status: new FormControl({value:'', disabled:true}),
-      otherContent: new FormControl({value:'', disabled:true}),
-      dateReceipt: new FormControl({value:'', disabled:true}),
-      dateReturn: new FormControl({value:'', disabled:true}),
-      dateFinish: new FormControl({value:'', disabled:true}),
+      receiptNumber: new FormControl({ value: '', disabled: true }),
+      fullName: new FormControl({ value: '', disabled: true }),
+      organization: new FormControl({ value: '', disabled: true }),
+      type: new FormControl({ value: '', disabled: true }),
+      address: new FormControl({ value: '', disabled: true }),
+      status: new FormControl({ value: '', disabled: true }),
+      otherContent: new FormControl({ value: '', disabled: true }),
+      dateReceipt: new FormControl({ value: '', disabled: true }),
+      dateReturn: new FormControl({ value: '', disabled: true }),
+      dateFinish: new FormControl({ value: '', disabled: true }),
     });
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
@@ -42,7 +49,6 @@ export class InfoGeneralComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.selectedDocumentId);
-    this.getProcStepDocumentID(this.selectedDocumentId);
   }
   // get dateFinish() {
   //   return this.actionFormGroup.get('dateFinish');
@@ -74,25 +80,30 @@ export class InfoGeneralComponent implements OnInit {
   // get otherContent() {
   //   return this.actionFormGroup.get('otherContent');
   // }
-  getDocumentID(id){
+  getDocumentID(id) {
     try {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           console.log(result);
+
           this.documentDetail = result.data;
+          this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
+          this.admstrProced = this.documentDetail.admstrProced.id;
+          this.getProcStepDocumentID();
+          this.getProcStepDocumentLinkID();
           // console.log(this.documentDetail)
           this.actionFormGroup.setValue({
-            "receiptNumber":this.documentDetail.receiptNumber ?  this.documentDetail.receiptNumber : "",
-            "fullName":this.documentDetail.applicantName ? this.documentDetail.applicantName:"",
-            "organization":this.documentDetail.orgName ? this.documentDetail.orgName :"",
-            "type": this.documentDetail.actType.name ?this.documentDetail.actType.name :"",
-            "address": this.documentDetail.address ?this.documentDetail.address:"",
-            "status":this.documentDetail.status.name ?this.documentDetail.status.name:"",
-            "otherContent":"",
-            "dateReceipt":this.documentDetail.receivedDate ?this.documentDetail.receivedDate :"",
-            "dateReturn":this.documentDetail.returnedDate ? this.documentDetail.returnedDate:"",
-            "dateFinish":this.documentDetail.completedDate?this.documentDetail.completedDate:"",
+            "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
+            "fullName": this.documentDetail.applicantName ? this.documentDetail.applicantName : "",
+            "organization": this.documentDetail.orgName ? this.documentDetail.orgName : "",
+            "type": this.documentDetail.actType.name ? this.documentDetail.actType.name : "",
+            "address": this.documentDetail.address ? this.documentDetail.address : "",
+            "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
+            "otherContent": "",
+            "dateReceipt": this.documentDetail.receivedDate ? this.documentDetail.receivedDate : "",
+            "dateReturn": this.documentDetail.returnedDate ? this.documentDetail.returnedDate : "",
+            "dateFinish": this.documentDetail.completedDate ? this.documentDetail.completedDate : "",
           });
           this.toast.success(result.message);
         } else {
@@ -105,13 +116,32 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getProcStepDocumentID(id){
+  getProcStepDocumentID() {
     try {
-      this.documentService.getProcStepByID(id).subscribe(rs => {
+      this.documentService.getProcStepByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);         
-          this.toast.success(result.message);
+          // console.log(result);
+          this.node = result.data;
+          // this.toast.success(result.message);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getProcStepDocumentLinkID() {
+    try {
+      this.documentService.getProcStepLinkByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // console.log(result);
+          this.link = result.data;
+          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -6,14 +6,14 @@
                     translate}}</label>
                 <div class="col-lg-7 col-md-7 boxInput">
                     <input  type="text" class="form-control form-control-lg" id="applicant-name"
-                        formControlName="applicantName" placeholder="{{'global_no-infor' | translate}}">
+                        formControlName="fullName" placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="type-doc" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'type-doc' |
                     translate}}</label>
                 <div class="col-lg-7 col-md-7 boxInput">
-                    <input  type="text" class="form-control form-control-lg" id="type-doc" formControlName="typeDoc"
+                    <input  type="text" class="form-control form-control-lg" id="type-doc" formControlName="idDocType"
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>
@@ -44,6 +44,11 @@
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>
+
+
+        </div>
+        <div class="col-lg-6 col-md-12">
+
             <div class="row ">
                 <label for="birth-date" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'birth-date' |
                     translate}}
@@ -53,11 +58,7 @@
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>
-
-
-        </div>
-        <div class="col-lg-6 col-md-12">
-            <div class="row ">
+            <!-- <div class="row ">
                 <label for="gender" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'gender' |
                     translate}}
                 </label>
@@ -65,7 +66,7 @@
                     <input  type="text" class="form-control form-control-lg" id="gender" formControlName="gender"
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
-            </div>
+            </div> -->
             <div class="row">
                 <label for="permanent-address" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'permanent-address'
                     |
@@ -95,17 +96,17 @@
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>
-            <div class="row ">
+            <!-- <div class="row ">
                 <label for="email" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'email' | translate}}</label>
                 <div class="col-lg-7 col-md-7 boxInput">
                     <input  type="text" class="form-control form-control-lg" id="email" formControlName="email"
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
-            </div>
+            </div> -->
             <div class="row ">
-                <label for="contact-information" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'date-finish-document' | translate}}</label>
+                <label for="submission-date" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'submission-date' | translate}}</label>
                 <div class="col-lg-7 col-md-7 boxInput">
-                    <input  type="text" class="form-control form-control-lg" id="contact-information" formControlName="contactInformation"
+                    <input  type="text" class="form-control form-control-lg" id="submission-date" formControlName="submissionDate"
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>

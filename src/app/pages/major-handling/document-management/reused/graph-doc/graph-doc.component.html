@@ -1,0 +1,51 @@
+<perfect-scrollbar [config]="scrollbarConfig">
+    <div style="width: 200%; height:150px; padding-top: 20px;">
+        <ngx-graph class="chart-container" [links]="hierarchialGraph.links" [nodes]="hierarchialGraph.nodes" [legend]="false" [curve]="curve" [draggingEnabled]=false [panningEnabled]=false [enableZoom]=true [showMiniMap]=false [view]="undefined"  [autoCenter]="false">
+
+            <ng-template #defsTemplate>
+                <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4"
+                    orient="auto">
+                    <svg:path d="M0,-5L10,0L0,5" class="arrow-head" />
+                </svg:marker>
+            </ng-template>
+
+            <ng-template #clusterTemplate let-cluster>
+                <svg:g class="node cluster">
+                    <svg:rect rx="1" ry="20" [attr.width]="cluster.dimension.width"
+                        [attr.height]="cluster.dimension.height" [attr.fill]="cluster.data.color" />
+                </svg:g>
+            </ng-template>
+
+            <ng-template #nodeTemplate let-node>
+                <svg:g (click)="onNodeClick($event)" class="node" ngx-tooltip [tooltipPlacement]="'top'"
+                    [tooltipType]="'tooltip'" [tooltipTitle]="node.label">
+                    <svg:rect [attr.width]="node.dimension.width" [attr.height]="node.dimension.height"
+                        [attr.fill]="node.data.color" />
+                    <svg:text alignment-baseline="central">
+                        <!-- <svg:tspan x="10" dy="1.5em" >{{node.label}}</svg:tspan> -->
+                        <svg:tspan x="10" dy="1.5em" *ngFor="let line of node.label">
+                            {{line}}
+                        </svg:tspan>
+                    </svg:text>
+                </svg:g>
+            </ng-template>
+
+            <ng-template #linkTemplate let-link>
+                <svg:g class="edge">
+                    <svg:path class="line" stroke-width="3" marker-end="url(#arrow)"></svg:path>
+                    <svg:text class="edge-label" text-anchor="middle">
+                        <textPath class="text-path" [attr.href]="'#' + link.id"
+                            [style.dominant-baseline]="link.dominantBaseline" startOffset="50%">
+                            <!-- <svg:tspan x="10" dy="1.5em" *ngFor="let line of link.label">
+                                {{line}}
+                            </svg:tspan> -->
+                            <!-- {{link.label}} -->
+                        </textPath>
+                    </svg:text>
+                </svg:g>
+            </ng-template>
+
+        </ngx-graph>
+    </div>
+
+</perfect-scrollbar>
