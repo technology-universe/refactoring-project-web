@@ -9,6 +9,7 @@ import { SelecboxSingleChoiceComponent } from './reused/selecbox-single-choice/s
 import { SelecboxMultiChoiceComponent } from './reused/selecbox-multi-choice/selecbox-multi-choice.component';
 import { MapComponent } from './reused/map/map.component';
 import { PopupComponent } from './reused/map/popup/popup.component';
+import { SearchableSelectboxSingleChoiceComponent } from './reused/searchable-selectbox-single-choice/searchable-selectbox-single-choice.component';
 
 @NgModule({
   declarations: [
@@ -16,7 +17,8 @@ import { PopupComponent } from './reused/map/popup/popup.component';
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
     PopupComponent,
-    MapComponent
+    MapComponent,
+    SearchableSelectboxSingleChoiceComponent
   ],
   imports: [
     CommonModule,
@@ -27,6 +29,7 @@ import { PopupComponent } from './reused/map/popup/popup.component';
   exports: [
     SelecboxSingleChoiceComponent,
     SelecboxMultiChoiceComponent,
+    SearchableSelectboxSingleChoiceComponent
   ]
 })
 export class ExtendedModule { }

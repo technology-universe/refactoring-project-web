@@ -52,8 +52,9 @@ export class CleanerProdComponent implements OnInit {
   create() {
     this.router.navigate([`data-management/extended/${this.layerCode}/create`]);
   }
-  detail(id: string) {
-    this.router.navigate([`data-management/extended/${this.layerCode}/detail/${id}`]);
+  detail(code: string, id: string = "") {
+    this.router.navigate([`data-management/extended/${this.layerCode}/detail/${code}`],
+      { queryParams: { id: id } });
   }
   update(id: string) {
     this.router.navigate([`data-management/extended/${this.layerCode}/update/${id}`]);

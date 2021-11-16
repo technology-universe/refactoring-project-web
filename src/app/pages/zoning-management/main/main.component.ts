@@ -184,7 +184,7 @@ export class MainComponent implements AfterViewInit {
     // this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
       // console.log({ click_e: e });
-      if (e.geometry && e.attributes) {
+      if (e.geometry && e.attributes && e.attributes.name !== "draggablePoint") {
         let layer: FeatureLayer = e.layer;
         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
         this._objectId = e.attributes.OBJECTID;
@@ -192,7 +192,7 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-        console.log({clickObjClass: this.clickObjClass});
+        // console.log({clickObjClass: this.clickObjClass});
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
@@ -920,7 +920,7 @@ export class MainComponent implements AfterViewInit {
   //#region change type
   openZoningForm() {
     // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
-    this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
+    //this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
@@ -988,6 +988,8 @@ export class MainComponent implements AfterViewInit {
     } else {
       this.toast.warning(this.translate.instant("zoning-management-chose-many-layer"));
     }
+
+    this._editorWidget.cancelContinueAdding();
   }
 
   closeZonningForm() {
