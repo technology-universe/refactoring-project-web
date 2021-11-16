@@ -43,7 +43,7 @@
             </div>
             <div *ngIf="isContinueAdding" class="card note-box">
                 <div class="card-body content">
-                    <div class="mt-4 mb-4">
+                    <div *ngIf="selectedLayer" class="mt-4 mb-4">
                         {{"editor-widget-note_continue_adding" | translate}} 
                         <b>{{selectedLayer.name}}</b>
                     </div>

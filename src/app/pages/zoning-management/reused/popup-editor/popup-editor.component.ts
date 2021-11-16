@@ -65,9 +65,9 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
   isHiddenPopup: boolean = true;
-  // defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
   editedLongitude: string = "";
   editedLatitude: string = "";
+  planningType = 'MOI';
   //#endregion
 
   constructor(public translate: TranslateService, private layerListService: LayerListService,
@@ -113,6 +113,14 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
           this.editedLongitude = e[0];
           this.editedLatitude = e[1];
         });
+      }
+
+      if (this._data.type) {
+        this.planningType = this._data.type.code.split("_")[1];
+      } else if (this._data.typeDetail) {
+        this.planningType = this._data.typeDetail.code.split("_")[1];
+      } else {
+        this.planningType = 'MOI';
       }
     }
 
@@ -338,6 +346,7 @@ export class PopupEditorComponent implements OnInit, OnChanges, AfterViewChecked
   //#endregion show field
 
   closeAndRemoveGraphic() {
+    this.planningType = 'MOI';
     this.mapService.removeDragGraphic();
     this.isHiddenPopup = true;
     this.resetPopup();
