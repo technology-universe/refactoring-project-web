@@ -155,7 +155,7 @@ export class FairsEvtForeignModel {
     "objClass": string;
     "id": string;
   };
-  "participatbusinesses": BaseEntModel[];
+  "participatebusinesses": BaseEntModel[];
   "status": number;
   "subjectCode": string;
   "subjectName": string;
@@ -166,6 +166,6 @@ export class FairsEvtForeignModel {
   "numOfEntParticipate": string;
   "participateSupplier": string;
   "participatbusinessList": string[];
-  "participatbusinessesCodes": string;
+  "participatebusinessesCodes": string;
   "note": string;
 }
