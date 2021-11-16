@@ -34,10 +34,10 @@
                                 <thead class="table-light">
                                     <tr >
                                         <th class="text-left middle-vertical" style="width: 100px">{{renderTableNameByCode('Code')}}</th>                            
-                                        <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 25%">{{renderTableNameByCode('Name')}}</th>                            
                                         <!-- <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Address')}}</th> -->
                                         <th class="text-center middle-vertical" style="width: 30%">{{"user-contact" | translate}}</th>
-                                        <th class="text-center middle-vertical">{{renderTableNameByCode('EnterpriseType')}}</th>                                 
+                                        <!-- <th class="text-center middle-vertical">{{renderTableNameByCode('EnterpriseType')}}</th> -->
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('MainSector')}}</th>                  
                                         <th class="text-center middle-vertical">{{renderTableNameByCode('Group')}}</th>
                                         <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
@@ -57,11 +57,11 @@
                                             <p *ngIf="data.email" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-email-outline text-warning" title="{{renderTableNameByCode('Email')}}"></i> {{data.email}}</p>
                                         </td>
                                         <td *ngIf="!data.phoneNumber && !data.email && !data.address" class="text-left not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.enterpriseType" class="text-center">{{data.enterpriseType.name}}</td>
-                                        <td *ngIf="!data.enterpriseType" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.mainSector" class="text-center">{{data.mainSector.name}}</td>
+                                        <!-- <td *ngIf="data.enterpriseType" class="text-center">{{data.enterpriseType.name}}</td>
+                                        <td *ngIf="!data.enterpriseType" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
+                                        <td *ngIf="data.mainSector" class="text-left">{{data.mainSector.name}}</td>
                                         <td *ngIf="!data.mainSector" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.group" class="text-center">{{data.group.name}}</td>
+                                        <td *ngIf="data.group" class="text-left">{{data.group.name}}</td>
                                         <td *ngIf="!data.group" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>

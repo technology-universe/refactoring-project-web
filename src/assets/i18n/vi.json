@@ -559,6 +559,7 @@
     "extended-management-analytics_group_ent-title": "Chắc chắn phân nhóm tự động?",
     "extended-management-analytics_group_ent-subtitle": "Hệ thống sẽ tự động phân tích và phân bổ Doanh nghiệp vào Nhóm phù hợp với ngành nghề của Doanh nghiệp",
     "extended-management-analytics_group_ent-success": "Phân nhóm thành công cho {number} doanh nghiệp",
+    "extended-management-analytics_group_ent-no_ent": "Không có doanh nghiệp cần phân nhóm",
     "extended-management-economic_sectors-title": "Ngành nghề kinh tế của Doanh nghiệp",
     "extended-management-economic_sectors_code": "Mã ngành nghề",
     "extended-management-economic_sectors_name": "Tên ngành nghề",
