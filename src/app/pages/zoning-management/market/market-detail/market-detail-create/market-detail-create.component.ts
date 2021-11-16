@@ -155,6 +155,17 @@ export class MarketDetailCreateComponent implements OnInit {
             'code': this.typeMarket
         }
 
+        let planningType = '';
+        if (this.typeMarket == "CHO_MOI") {
+            planningType = 'DANGQUYHOACH';
+        } else if (this.typeMarket == "CHO_GIAITOA") {
+            planningType = 'DANGTHUCHIENGIAITOA';
+        } else if (this.typeMarket == "CHO_RAKHOIQUYHOACH") {
+            planningType = 'DADUARAKHOIQUYHOACH';
+        } else {
+            planningType = 'DANGQUYHOACH';
+        }
+
         let shape: any;
         // if (this.mapService.districtWard && this.mapService.districtWard !== null && this.mapService.districtWard.shape) {
         //     shape = this.mapService.districtWard.shape;
@@ -192,7 +203,7 @@ export class MarketDetailCreateComponent implements OnInit {
             shape: shape,
             marketsCode: form.marketPlanningCode ? form.marketPlanningCode : null,
             planningStatus: {
-                code: "DANGQUYHOACH"
+                code: planningType
             }
         }
         if (data.id.toString() === '' || data.id == null) {

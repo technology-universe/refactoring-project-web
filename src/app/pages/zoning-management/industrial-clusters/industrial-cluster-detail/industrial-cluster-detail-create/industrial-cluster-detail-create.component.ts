@@ -157,6 +157,17 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
         let typeValue = {
             'code': this.typeIndClt
         }
+        
+        let planningType = '';
+        if (this.typeIndClt == "CCN_MOI") {
+            planningType = 'DANGQUYHOACH';
+        } else if (this.typeIndClt == "CCN_MORONG") {
+            planningType = 'DANGTHUCHIENMORONG';
+        } else if (this.typeIndClt == "CCN_CHINHTRANG") {
+            planningType = 'DANGTHUCHIENCHINHTRANG';
+        } else {
+            planningType = 'DANGQUYHOACH';
+        }
 
         let shape: any;
         if (this.industrialClustersDetailService.districtWardCoord && this.industrialClustersDetailService.districtWardCoord !== null) {
@@ -186,7 +197,7 @@ export class IndustrialClusterDetailCreateComponent implements OnInit {
             type: data.industrialClustersDetailType ? typeValue : null,
             shape: shape,
             planningStatus: {
-                code: "DANGQUYHOACH"
+                code: planningType
             }
         }
         if (data.id.toString() === '' || data.id == null) {

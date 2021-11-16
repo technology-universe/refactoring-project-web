@@ -119,7 +119,7 @@
                                 <div
                                     *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'">
                                     <selecbox-single-choice [apiUrl]="item.value.apiUrl"
-                                        [currentValue]="item.value.value" (onSelect)="item.value.value = $event">
+                                        [currentValue]="item.value.value" [planningType]="planningType" (onSelect)="item.value.value = $event">
                                     </selecbox-single-choice>
                                 </div>
                                 <div
