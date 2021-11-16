@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { docDetail } from '../../../reused/model/model';
 import { DocumentService } from '../../../reused/service/service-document.service';
@@ -22,6 +23,7 @@ export class InfoGeneralComponent implements OnInit {
   link: any = null;
   currentStep: string=null;
 
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   constructor(
     public activatedRoute: ActivatedRoute,

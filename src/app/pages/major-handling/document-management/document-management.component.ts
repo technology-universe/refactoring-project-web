@@ -17,8 +17,8 @@ import { DocumentService } from './reused/service/service-document.service';
 })
 export class DocumentManagementComponent implements OnInit {
   isShowLoading: boolean = false;
-  selectStatus: string = '';
-  titleStatus: string = '';
+  // selectStatus: string = '';
+  // titleStatus: string = '';
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
   _objectData = [];
@@ -40,11 +40,12 @@ export class DocumentManagementComponent implements OnInit {
     public authService: AuthService,
     // private bpService: BPService,
     public toast: ToastrService,
+    private documentService: DocumentService,
+
     // public translate: TranslateService, 
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
-    private documentService: DocumentService
   ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -56,7 +57,8 @@ export class DocumentManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
-    this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+    // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey);
 
 
   }
@@ -70,7 +72,7 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          // console.log(this.layerFields)
+          console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -106,16 +108,21 @@ export class DocumentManagementComponent implements OnInit {
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
   }
+  submitSearch(e) {
+    console.log(e)
+    let url = this.documentService.checkDataCallApiRecordPBDoc(e);
+    console.log(url)
 
-  loadData(statusCode: string, page: number, sort: string, sortBy: string, searchKey: string) {
+  }
+  loadData(page: number, sort: string, sortBy: string, searchKey: string) {
     this.isShowLoading = true;
     try {
-      this.documentService.listPagingAdmstrDocs(statusCode, page, sort, sortBy, searchKey).subscribe(rs => {
+      this.documentService.listPagingAdmstrDocs( page, sort, sortBy, searchKey).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
-          console.log(rs)
+          // console.log(rs)
           this.changeUrl();
           if (data.content) this._listDocs = data.content as AdmstrDocModel[];
           this.totalDocs = data.totalElements;
@@ -136,13 +143,13 @@ export class DocumentManagementComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey);
   }
 
 

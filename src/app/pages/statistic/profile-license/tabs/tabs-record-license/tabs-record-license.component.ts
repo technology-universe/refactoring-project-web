@@ -106,7 +106,7 @@ export class TabsRecordLicenseComponent implements OnInit {
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
   genderDataHeader(cri,data){
-    debugger
+    // debugger
     for(let i=0; i<data.length;i++){
       let item = cri.filter(item => item.code === data[i].code);
       if(item.length >0){

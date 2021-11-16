@@ -17,8 +17,7 @@
     <div class="card full-height">
         <div class="card-body">
             <status-document></status-document>
-            <search-box></search-box>
-            <h4 class="titleStatus">{{titleStatus}}</h4>
+            <search-box (submit)="submitSearch($event)"></search-box>
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="table-responsive">

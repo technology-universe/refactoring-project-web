@@ -98,9 +98,9 @@
     </div>
 </form>
 <h4 class="mt-2">{{'document-processing-process' | translate}}</h4>
-<!-- <perfect-scrollbar [config]="scrollbarConfig"> -->
     <app-graph-doc [node]="node" [link]="link"></app-graph-doc>
-<!-- </perfect-scrollbar> -->
+<perfect-scrollbar [config]="scrollbarConfig">
+
 <table class="table table-hover fixed-width">
     <thead class="table-light">
         <tr>
@@ -142,3 +142,4 @@
     </tbody>
 </table>
 
+</perfect-scrollbar>
