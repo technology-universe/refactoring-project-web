@@ -66,7 +66,7 @@ export class StatisticComponent implements OnInit {
   // }
   selectStatistic(e){
     this.router.navigateByUrl('/statistic/create');
-    this.statisticService.shreStatistic(e.value);
+    // this.statisticService.shreStatistic(e.value);
   }
 
 }

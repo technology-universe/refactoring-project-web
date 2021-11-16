@@ -83,8 +83,9 @@ export class ListComponent implements OnInit {
           if (result.code == 0) {
             this.toast.success(result.message);
             this.loadData();
-            this.statistictService.shreData('change');
-            this.statistictService.shreStatistic('');
+            this.dataStatisticIn = null;
+            // this.statistictService.shreData('change');
+            // this.statistictService.shreStatistic('');
             this.deleteModal.close();
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -112,15 +113,18 @@ export class ListComponent implements OnInit {
   }
   onSelect(stats: any) {
     this.selectedStatsId = stats.id;
+    this.dataStatisticIn = null;
     try {
       this.statistictService.createReportCtrol(stats.data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          debugger
-          this.statistictService.shreData(result);
-          this.reportService.shreStatistic(stats.data);
-          this.dataStatisticIn = result.data;
-          this.data=stats.data;
+          // debugger
+          this.dataStatisticIn = {
+            dataStatistic: result.data,
+            dataAPI: stats.data
+          }
+          // this.statistictService.shreData(result);
+          // this.reportService.shreStatistic(stats.data);
 
           // console.log(stats.data);
           // console.log(result)
@@ -163,8 +167,9 @@ export class ListComponent implements OnInit {
   }
   back() {
     this.routerService.navigate(['statistic/data'], { queryParams: {} });
-    this.reportService.shreData('change');
-    this.reportService.shreStatistic('');
+    this.dataStatisticIn = null;
+    // this.reportService.shreData('change');
+    // this.reportService.shreStatistic('');
 
   }
 }
