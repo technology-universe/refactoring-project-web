@@ -55,17 +55,26 @@ export class CreateComponent implements OnInit {
   get target() {
     return this.actionFormGroup.get('target');
   }
- 
 
   clickLink(){
     let form = this.actionFormGroup.value;
-    form.name = Basic.trimAndRemoveDoubleSpace(form.name);
-    let returnData = {
-      action: this.actionType,
-      id: this.isCreateModal ? "" : this.editData.id,
-      data: form
+    if (form.target === form.source) {
+      this.toast.error(this.translate.instant("busi-proc-config-tabs_link_create-error"));
+    } else {
+      let name = Basic.trimAndRemoveDoubleSpace(form.name);
+      let source = this.getDataById(form.source);
+      let target = this.getDataById(form.target);
+      let returnData = {
+        action: this.actionType,
+        data: {
+          id: this.isCreateModal ? this.getUuid() : this.editData.id,
+          name: name,
+          source: source,
+          target: target
+        }
+      }
+      this.onClick.emit(returnData);
     }
-    this.onClick.emit(returnData);
   }
 
   open(data) {
@@ -141,6 +150,21 @@ export class CreateComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+
+  getDataById(id: string){
+    let data = new ProcStepModel;
+    for (let i of this.allProcSteps){
+      if (i.id === id) {
+        data = i;
+        break
+      }
+    }
+    return data;
+  }
+
+  getUuid(){
+    return Basic.uuidGenerator();
   }
 
 }

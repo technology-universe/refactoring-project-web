@@ -11,7 +11,9 @@ import { SearchBoxDocumentComponent } from './reused/search-box/search-box.compo
 import { InfoGeneralComponent } from './detail/tabs/info-general/info-general.component';
 import { InfoSubmittedComponent } from './detail/tabs/info-submitted/info-submitted.component';
 import { FileAttachComponent } from './detail/tabs/file-attach/file-attach.component';
-
+import { GraphDocComponent } from './reused/graph-doc/graph-doc.component';
+import { NgxGraphModule } from '@swimlane/ngx-graph';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 @NgModule({
   declarations: [
@@ -22,13 +24,16 @@ import { FileAttachComponent } from './detail/tabs/file-attach/file-attach.compo
     SearchBoxDocumentComponent,
     InfoGeneralComponent,
     InfoSubmittedComponent,
-    FileAttachComponent
+    FileAttachComponent,
+    GraphDocComponent
   ],
   imports: [
     CommonModule,
     DocumentManagementRoutingModule,
     SharedModule,
     ReusedModule,
+    NgxChartsModule,
+    NgxGraphModule,
   ]
 })
 export class DocumentManagementModule { }

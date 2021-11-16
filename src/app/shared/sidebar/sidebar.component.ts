@@ -260,6 +260,9 @@ export class SidebarComponent implements OnInit {
         }, {
           name: "Quản lý hồ sơ",
           routerLink: "/major-handling/document-management",
+        }, {
+          name: "Tiêu chí thẩm định",
+          routerLink: "/major-handling/criteria-management",
         }]
       }, {
         name: "Quản lý dữ liệu",

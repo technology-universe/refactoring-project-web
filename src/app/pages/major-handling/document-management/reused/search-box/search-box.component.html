@@ -2,11 +2,19 @@
 <form class="form" [formGroup]='actionFormGroup'>
     <div class="row">
         <div class="col-lg-6 col-md-12">
+            <!-- <div class="row" *ngFor="let item of data">
+                <label for="{{item.key}}" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'{{item.name}}' |
+                    translate}}</label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <input [type] = "item.type" class="form-control form-control-lg" id="{{item.key}}" formControlName="{{item.key}}"
+                        placeholder="{{'{{item.name}}' | translate}}">
+                </div>
+            </div> -->
             <div class="row ">
                 <label for="unit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'unit' |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="unit" formControlName="unit"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="unit" formControlName="unit"
                         placeholder="{{'unit' | translate}}">
                 </div>
             </div>
@@ -16,7 +24,7 @@
                     translate}}
                 </label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="sectors" formControlName="sectors"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="sectors" formControlName="sectors"
                         placeholder="{{'economic-sectors' | translate}}">
                 </div>
             </div>
@@ -25,7 +33,7 @@
                     translate}}
                 </label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="type" formControlName="type"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="type" formControlName="type"
                         placeholder="{{'document-type' | translate}}">
                 </div>
             </div>
@@ -34,23 +42,23 @@
                     |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="deparmant" formControlName="deparmant"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="deparmant" formControlName="deparmant"
                         placeholder="{{'deparmant' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="receiptNumber"
                     class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'receipt-number' |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="receiptNumber"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="receiptNumber"
                         formControlName="receiptNumber" placeholder="{{'receipt-number' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="fromDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'from-date'
                     |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="date" class="form-control form-control-lg" id="fromDate" formControlName="fromDate"
                         placeholder="{{'from-date' | translate}}">
@@ -62,24 +70,24 @@
                 <label for="district" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'district' |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="district"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="district"
                         formControlName="district" placeholder="{{'district' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="ward" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'ward' |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="ward" formControlName="ward"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="ward" formControlName="ward"
                         placeholder="{{'ward' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="namePersonSubmit"
                     class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-of-person-submit' |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="namePersonSubmit"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="namePersonSubmit"
                         formControlName="namePersonSubmit"
                         placeholder="{{'name-of-person-submit' | translate}}">
                 </div>
@@ -87,24 +95,24 @@
             <div class="row ">
                 <label for="organization"
                     class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-organization-unit' |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="organization"
-                        formControlName="organization" placeholder="{{'document-name-organization-unit' | translate}}">
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="organization"
+                        formControlName="organization" placeholder="{{'name-organization-unit' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="typeSubmit"
                     class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'type-submit' |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="typeSubmit" formControlName="typeSubmit"
+                    <input [type] = "typeInput" class="form-control form-control-lg" id="typeSubmit" formControlName="typeSubmit"
                         placeholder="{{'type-submit' | translate}}">
                 </div>
             </div>
             <div class="row ">
                 <label for="toDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'to-date' |
-                    translate}}:</label>
+                    translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="date" class="form-control form-control-lg" id="toDate" formControlName="toDate"
                         placeholder="{{'to-date' | translate}}">

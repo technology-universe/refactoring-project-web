@@ -87,3 +87,6 @@ label {
 //     bottom: 0px;
 //     right: 0px;
 // }
+:host ::ng-deep .test span.text-overflow{
+    padding-left: 0 !important; 
+}

@@ -47,5 +47,9 @@ export const BusiProcConstant = {
     // Hồ sơ
     LIST_DOCUMENT: 'PBDocument?searchKey={searchKey}',
     LIST_PAGING_DOCUMENT: 'PBDocument/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
-    CRUD_DOCUMENT: 'PBDocument/{id}'
+    CRUD_DOCUMENT: 'PBDocument/{id}',
+    GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
+    
+    GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}'
 }
