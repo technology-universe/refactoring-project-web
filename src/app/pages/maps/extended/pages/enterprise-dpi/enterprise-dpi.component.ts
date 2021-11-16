@@ -34,7 +34,8 @@ export class EnterpriseDpiComponent implements OnInit {
   sort: string = "desc";
   sortBy: string = "createdAt";
 
-  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  @ViewChild("confirmDeleteModal") _deleteModal: ConfirmModalComponent;
+  @ViewChild("confirmGroupingModal") _groupingModal: ConfirmModalComponent;
   title: string;
   subTitle: string;
   modalType: string;
@@ -98,7 +99,6 @@ export class EnterpriseDpiComponent implements OnInit {
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.showingData = data.content;
-          console.log(this.showingData)
           this.totalData = data.totalElements;
           this.changeUrl();
         } else {
@@ -158,8 +158,29 @@ export class EnterpriseDpiComponent implements OnInit {
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
   }
 
-  groupAnalysis(){
-    console.log("Phân tích Nhóm")
+  autoGrouping(){
+    this.title = "extended-management-analytics_group_ent-title"
+    this.subTitle = "extended-management-analytics_group_ent-subtitle"
+    this.modalType = "normal"
+    this._groupingModal.open("");
+  }
+
+  submitAutoGrouping(){
+    this._groupingModal.close();
+    try {
+      this.extendedDataService.autoGroupingForEnterpriseDpi().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("extended-management-analytics_group_ent-success").replace("{number}", result.data.totalAffected))
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 
   detail(id: string){

@@ -22,7 +22,7 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-primary" (click)="groupAnalysis()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
+                        <button class="btn btn-primary" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -66,7 +66,7 @@
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                            <!-- <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>     -->
                                         </td>
                                     </tr>
                                 </tbody> 
@@ -90,4 +90,5 @@
         </div>
     </div>
 </div>
-<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #confirmDeleteModal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<confirm-modal #confirmGroupingModal (onClick)="submitAutoGrouping()" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
