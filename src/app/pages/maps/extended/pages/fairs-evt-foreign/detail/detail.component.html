@@ -27,7 +27,7 @@
                                     </div>
                                     <div class="col-9">
                                         <div class="content" *ngIf="item.value && checkType(item.value) === 'string' && item.key === 'startingDate'">{{formatDateTime(item.value)}}</div>
-                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'string' && item.key !== 'startingDate'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number') && item.key !== 'startingDate'">{{item.value}}</div>
                                         <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{item.value.name}}</div>
                                         <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                     </div>  

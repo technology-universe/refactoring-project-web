@@ -1,0 +1,93 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title text-uppercase">
+            <!-- <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-email mdi-18px"></i></span>  -->
+            <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i class="mdi mdi-keyboard-backspace"></i></button>
+            {{'extended-management-menu_enterprise_dpi' | translate}}
+        </h3>
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" | translate}}</a></li>
+                <li class="breadcrumb-item active breadcrumb-overflow" title="{{'extended-management-menu_enterprise_dpi' | translate}}" aria-current="page">{{'extended-management-menu_enterprise_dpi' | translate}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="card full-height">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="group-right-items row">
+                        <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
+                        <form class="app-search mr-2">
+                            <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                        </form>
+                        <button class="btn btn-primary" (click)="groupAnalysis()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <perfect-scrollbar [config]="scrollbarConfig">
+                            <table class="table table-hover fixed-width">
+                                <thead class="table-light">
+                                    <tr >
+                                        <th class="text-left middle-vertical" style="width: 100px">{{renderTableNameByCode('Code')}}</th>                            
+                                        <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Name')}}</th>                            
+                                        <!-- <th class="text-left middle-vertical" style="width: 20%">{{renderTableNameByCode('Address')}}</th> -->
+                                        <th class="text-center middle-vertical" style="width: 30%">{{"user-contact" | translate}}</th>
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('EnterpriseType')}}</th>                                 
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('MainSector')}}</th>                  
+                                        <th class="text-center middle-vertical">{{renderTableNameByCode('Group')}}</th>
+                                        <th class="text-center middle-vertical" style="width: 100px">{{'global_action' | translate}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="showingData.length > 0">
+                                    <tr *ngFor="let data of showingData">
+                                        <td *ngIf="data.code" class="text-left pl-3">{{data.code}}</td>
+                                        <td *ngIf="!data.code" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.name" class="text-left pl-3">{{data.name}}</td>
+                                        <td *ngIf="!data.name" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <!-- <td *ngIf="data.address" class="text-left pl-3">{{data.address}}</td>
+                                        <td *ngIf="!data.address" class="text-left pl-3 not-found-content"><i>{{'global_no-infor' | translate}}</i></td> -->
+                                        <td *ngIf="data.phoneNumber || data.email || data.address" class="text-left">
+                                            <p *ngIf="data.address" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-home-map-marker text-primary" title="{{renderTableNameByCode('Address')}}"></i> {{data.address}}</p>
+                                            <p *ngIf="data.phoneNumber" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-phone text-success" title="{{renderTableNameByCode('PhoneNumber')}}"></i> {{data.phoneNumber}}</p>
+                                            <p *ngIf="data.email" class="mb-1" style="font-size: .8rem;"><i class="mdi mdi-email-outline text-warning" title="{{renderTableNameByCode('Email')}}"></i> {{data.email}}</p>
+                                        </td>
+                                        <td *ngIf="!data.phoneNumber && !data.email && !data.address" class="text-left not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.enterpriseType" class="text-center">{{data.enterpriseType.name}}</td>
+                                        <td *ngIf="!data.enterpriseType" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.mainSector" class="text-center">{{data.mainSector.name}}</td>
+                                        <td *ngIf="!data.mainSector" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.group" class="text-center">{{data.group.name}}</td>
+                                        <td *ngIf="!data.group" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>    
+                                        </td>
+                                    </tr>
+                                </tbody> 
+                            </table>
+                        </perfect-scrollbar>
+                        <div class="mt-2" *ngIf="totalData == 0">
+                            <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="mt-2" *ngIf="totalData > 0">
+                <ngb-pagination 
+                    [(page)]="page" (pageChange)="changePage($event)"
+                    [pageSize]="pageSize" [collectionSize]="totalData" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                    aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+                </ngb-pagination> 
+            </div>  
+        </div>
+    </div>
+</div>
+<confirm-modal (onClick)="submitDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
