@@ -16,7 +16,7 @@
     </div>
     <div class="card full-height">
         <div class="card-body">
-            <status-document ></status-document>
+            <status-document></status-document>
             <search-box></search-box>
             <h4 class="titleStatus">{{titleStatus}}</h4>
             <div class="row mt-4">
@@ -26,9 +26,9 @@
                             <table class="table table-hover fixed-width">
                                 <thead class="table-light">
                                     <tr>
-
-                                        <th class="text-center" style="min-width: 150px;" *ngFor="let item of _objectData"
-                                            >
+                                        <!-- style="min-width: 150px;" -->
+                                        <th class="text-center" *ngFor="let item of _objectData"
+                                            style="min-width: 150px;">
                                             {{item}}
                                         </th>
 
@@ -36,9 +36,40 @@
                                 </thead>
                                 <tbody *ngIf="totalDocs > 0">
                                     <tr *ngFor="let row of listDocs; let i=index;" (click)="selectCert(row.id,i)">
-                                        <td class="pl-3 text-center" style="min-width: 150px;"
-                                            *ngFor="let col of objectData" [ngClass]="col === 'id' ? 'hiden' : ''">
-                                            <p *ngIf="row[col]" class="mb-1">{{row[col]}}</p>
+                                        <td class="pl-3 text-center" *ngFor="let col of objectData"
+                                            [ngClass]="col === 'id' ? 'hiden' : ''" style="min-width: 150px;">
+                                            <p *ngIf="row[col]=='Đang xử lý'"
+                                                [ngClass]="row[col]=='Đang xử lý' ? 'badge backColor0' :''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Đang chờ bổ sung'"
+                                                [ngClass]="row[col]=='Đang chờ bổ sung' ? 'badge backColor1' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Chưa xử lý quá hạn'"
+                                                [ngClass]="row[col]=='Chưa xử lý quá hạn' ? 'badge backColor2' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Đã xử lý trước hạn'"
+                                                [ngClass]="row[col]=='Đã xử lý trước hạn' ? 'badge backColor3' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Đã xử lý đúng hạn'"
+                                                [ngClass]="row[col]=='Đã xử lý đúng hạn' ? 'badge backColor4' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Đã xử lý trễ hạn'"
+                                                [ngClass]="row[col]=='Đã xử lý trễ hạn' ? 'badge backColor5' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Hủy'"
+                                                [ngClass]="row[col]=='Hủy' ? 'badge backColor6' : ''" class="mb-1">
+                                                {{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Tồn'"
+                                                [ngClass]="row[col]=='Tồn' ? 'badge backColor7' : ''" class="mb-1">
+                                                {{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Chưa thanh toán'"
+                                                [ngClass]="row[col]=='Chưa thanh toán' ? 'badge backColor5' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col]=='Đã thanh toán'"
+                                                [ngClass]="row[col]=='Đã thanh toán' ? 'badge backColor0' : ''"
+                                                class="mb-1">{{row[col]}}</p>
+                                            <p *ngIf="row[col] != 'Đang xử lý' && row[col] != 'Đang chờ bổ sung' && row[col] != 'Chưa xử lý quá hạn' && row[col] != 'Đã xử lý trước hạn' && row[col] != 'Đã xử lý đúng hạn' && row[col] != 'Đã xử lý trễ hạn' && row[col] != 'Hủy' && row[col] != 'Tồn' && row[col] != 'Chưa thanh toán' && row[col] != 'Đã thanh toán'"
+                                                class="mb-1">{{row[col]}}</p>
                                             <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' |
                                                     translate}}</i></p>
                                         </td>

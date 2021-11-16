@@ -23,6 +23,7 @@
     "global_detail": "Chi tiết",
     "global_edit": "Chỉnh sửa",
     "global_more": "Khác",
+    "global_save": "Lưu",
     "global_delete": "Xóa",
     "global_delete-all": "Xóa tất cả lựa chọn",
     "global_toogle-select-all": "Chọn/Bỏ chọn tất cả",
@@ -102,7 +103,7 @@
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
     "footer_company-subname": "Thành viên của VNPT",
-    "footer_company-address": "Địa chỉ: 42 Phạm Ngọc Thạch, Phường 06, Quận 03, Thành phố Hồ Chí Minh",
+    "footer_company-address": "Địa chỉ: 42 Phạm Ngọc Thạch, Phường 06, Quận 03,  phố Hồ Chí Minh",
 
     "error_connection_notification_service": "Không thể kết nối đến Dịch vụ thông báo. Vui lòng liên hệ Quản trị viên để khắc phục!",
     "error_system": "Lỗi hệ thống. Vui lòng liên hệ Quản trị viên!",
@@ -412,6 +413,15 @@
     "busi-proc-config-procstep_base_step-placeholder": "--- Lựa chọn Bước cơ bản ---",
     "busi-proc-config-procstep_handling_time": "Thời gian xử lý (giờ)",
     "busi-proc-config-procstep_exp_warning_time": "Thời gian cảnh báo sắp trễ hạn (phút)",
+    "busi-proc-config-tabs_config": "Cấu hình",
+    "busi-proc-config-tabs_link": "Liên kết bước",
+    "busi-proc-config-tabs_link_name": "Tên liên kết",
+    "busi-proc-config-tabs_link_src_step": "Bước nguồn",
+    "busi-proc-config-tabs_link_target_step": "Bước đích",
+    "busi-proc-config-tabs_link_step-placeholder": "--- Lựa chọn Bước tổng hợp ---",
+    "busi-proc-config-tabs_link_not_found": "Không tìm thấy Liên kết bước phù hợp",
+    "busi-proc-config-tabs_link_create-title": "Tạo mới Bước liên kết",
+    "busi-proc-config-tabs_link_update-title": "Chỉnh sửa Bước liên kết",
 
     "process-management-title": "Quản lý quy trình",
     "process-management-name": "Tên quy trình",
@@ -425,7 +435,6 @@
 
     "doc-management-name": "Tên hồ sơ",
     "doc-management-code": "Mã hồ sơ",
-
     "document-management-title": "Quản lý hồ sơ",
     "doc-management-search-box":"Tra cứu hồ sơ",
     "unit": "Đơn vị",
@@ -452,6 +461,16 @@
     "date-return-document": "Ngày hẹn trả hồ sơ",
     "date-finish-document": "Ngày hoàn thành hồ sơ",
     "document-processing-process": "Quy trình xử lý hồ sơ",
+    "applicant-name":"Họ tên người nộp",
+    "type-doc":"Loại giấy tờ",
+    "id-number":"Số giấy tờ",
+    "place-issue":"Nơi cấp",
+    "issued-date":"Ngày cấp",
+    "birth-date":"Ngày sinh",
+    "permanent-address":"Địa chỉ thường trú",
+    "phone-number":"Điện thoại di động",
+    "landline":"Điện thoại bàn",
+    "submission-date":"Ngày nộp hồ sơ", 
 
 
     "schedule-work_title": "Cấu hình lịch làm việc",
@@ -646,6 +665,8 @@
     "validate-handling-time_invalid": "Thời gian xử lý không hợp lệ (Gợi ý: Thời gian phải là dạng số, giá trị tối đa 8760 giờ)",
     "validate-exp-warning-time_require": "Vui lòng nhập vào Thời gian cảnh báo sắp trễ hạn (Gợi ý: Thời gian phải là dạng số)",
     "validate-exp-warning-time_invalid": "Thời gian cảnh báo sắp trễ hạn không hợp lệ (Gợi ý: Thời gian phải là dạng số, giá trị tối đa 525600 phút)",
+    "validate-target_step_require": "Vui lòng chọn Bước đích",
+    "validate-source_step_require": "Vui lòng chọn Bước nguồn",
     "validate-longitude_require": "Vui lòng nhập vào Kinh độ",
     "validate-longitude_invalid": "Kinh độ không hợp lệ (Gợi ý: Kinh độ phải là dạng số)",
     "validate-latitude_require": "Vui lòng nhập vào Vĩ độ",
@@ -1433,6 +1454,7 @@
     "indicator-report": "Mẫu báo cáo",
     "indicator-report-name": "Mẫu báo cáo",
     "indicator-report-addData": "Nhập báo cáo",
+    "indicator-report-editData": "Sửa báo cáo",
     "indicator-report-print": "In báo cáo",
     "indicator-report-export": "Xuất file Excel dữ liệu",
     "indicator-report-exportFull": "Xuất file Excel báo cáo",
@@ -2139,7 +2161,7 @@
     "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	
 	"zoning-management-trade-sector-planning": "Phân bố quy hoạch ngành thương mại",
-	"zoning-management-trade-sector-det-code-required": "Vui lòng nhập mã dự án quy hoạch",
+	"zoning-management-trade-sector-det-code-required": "Vui lòng nhập mã ngành thương mại",
 	"zoning-management-trade-sector-det-quantity-invalid": "Sản lượng không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
 	"zoning-management-trade-sector-det-name-required": "Vui lòng nhập tên ngành thương mại",
 	"zoning-management-trade-sector-det-delete-success": "Xóa phân bố quy hoạch ngành thương mại thành công",
@@ -2365,11 +2387,20 @@
     "zoning-management-layer-title": "Danh sách lớp dữ liệu quy hoạch",
     "zoning-management-selection_recommend": "Vui lòng chọn Giai đoạn và Mã dự án quy hoạch để xem thông tin",
     "zoning-management-code": "Mã dự án quy hoạch",
-    "zoning-management-count": "Số lượng quy hoạch",
+    "zoning-management-count": "Tổng số",
     "zoning-management-count-planning": "Đang quy hoạch",
     "zoning-management-count-constructing": "Đang xây dựng",
     "zoning-management-count-constructed": "Đã xây dựng xong",
     "zoning-management-count-waituse": "Chờ đưa vào sử dụng",
-    "zoning-management-count-using": "Đang sử dụng"
-
+    "zoning-management-count-using": "Đã đưa vào sử dụng",
+    "zoning-management-count-upgrading": "Đang nâng cấp cải tạo",
+    "zoning-management-count-upgraded": "Đã nâng cấp cải tạo",
+    "zoning-management-count-canceled": "Đã đưa ra khỏi quy hoạch",
+    "zoning-management-count-dissoluting": "Đang thực hiện giải tỏa",
+    "zoning-management-count-dissoluted": "Đã giải tỏa",
+    "zoning-management-count-extending": "Đang thực hiện mở rộng",
+    "zoning-management-count-extended": "Đã mở rộng",
+    "zoning-management-count-repairing": "Đang thực hiện chỉnh trang",
+    "zoning-management-count-repaired": "Đã chỉnh trang"
+    
 }

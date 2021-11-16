@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BusiProcConstant } from '@core/constant/api-main/BusiProcConstant';
 import { CacheAll } from '@core/lib/cache';
-import { ActionProcessModel, ActionProcStepModel } from '../models/bp.model';
+import { ActionProcessModel, ActionProcStepModel, SaveProcStepsLinkModel } from '../models/bp.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
@@ -282,6 +282,55 @@ export class BPService {
     
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
+  }
+  //#endregion
+
+  //#region Liên kết Bước tổng hợp
+  listProcStepsLink(admstrProcedSectorId: string, admstrProcedId: string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PROC_STEP_LINK)
+                              .replace("{admstrProcedSectorId}", admstrProcedSectorId)
+                              .replace("{admstrProcedId}", admstrProcedId)
+                              .replace("{searchKey}", searchKey);
+    return this.http.get(url, {headers: headers});
+  }
+
+  listPagingProcStepsLink(admstrProcedSectorId: string, admstrProcedId: string, page: number, sort: string, sortBy:string, searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_PROC_STEP_LINK)
+                                .replace("{admstrProcedSectorId}", admstrProcedSectorId)
+                                .replace("{page}", "" + page)
+                                .replace("{sort}", sort)
+                                .replace("{sortBy}", sortBy)
+                                .replace("{searchKey}", searchKey);
+    if (admstrProcedId) url = url.replace("{admstrProcedId}", admstrProcedId);
+    else url = url.replace("&admstrProcedId={admstrProcedId}", "");
+    
+    return this.http.get(url, {headers: headers});
+  }
+
+  saveProcStepsLink(admstrProcedSectorId: string, admstrProcedId: string, data: SaveProcStepsLinkModel[]){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    let saveData = {
+      admstrProcedSectorId: admstrProcedSectorId,
+      admstrProcedId: admstrProcedId,
+      sourceTargets: data
+    }
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.SAVE_PROC_STEP_LINK);
+    return this.http.post(url, saveData, {headers: headers});
   }
   //#endregion
 
