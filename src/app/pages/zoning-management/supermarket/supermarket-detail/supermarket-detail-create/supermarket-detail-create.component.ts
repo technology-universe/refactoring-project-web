@@ -139,6 +139,17 @@ export class SupermarketDetailCreateComponent implements OnInit {
             'code': this.typeSupermarket
         }
 
+        let planningType = '';
+        if (this.typeSupermarket == "SIEUTHI_MOI") {
+            planningType = 'DANGQUYHOACH';
+        } else if (this.typeSupermarket == "SIEUTHI_GIAITOA") {
+            planningType = 'DANGTHUCHIENGIAITOA';
+        } else if (this.typeSupermarket == "SIEUTHI_RAKHOIQUYHOACH") {
+            planningType = 'DADUARAKHOIQUYHOACH';
+        } else {
+            planningType = 'DANGQUYHOACH';
+        }
+
         let shape: any;
         if (this.supermarketDetailService.districtWardCoord && this.supermarketDetailService.districtWardCoord !== null) {
             shape = {
@@ -170,7 +181,7 @@ export class SupermarketDetailCreateComponent implements OnInit {
             shape: shape,
             superMarketCode: form.supermarketPlanningCode ? form.supermarketPlanningCode : null,
             planningStatus: {
-                code: "DANGQUYHOACH"
+                code: planningType
             }
         }
         if (data.id.toString() === '' || data.id == null) {

@@ -1,3 +1,21 @@
+export class ObjFieldModel {
+  allowShare: number; ​​
+  allowStatistic?: number;
+  value?: any;
+  ​​​code: string;
+  createdAt: string;
+  dataType: string;​​
+  id: string;​​
+  name: string; ​​
+  nameEn: string;  ​​
+  objClassCode: string;  ​​
+  objClassSubCode: string;
+  apiURL: string;
+  componentUI: string;
+  seqNum: number;
+  required: number;
+}
+
 export class BaseEntModel {
     "code": string;
     "name": string;
@@ -155,7 +173,7 @@ export class FairsEvtForeignModel {
     "objClass": string;
     "id": string;
   };
-  "participatbusinesses": BaseEntModel[];
+  "participatebusinesses": BaseEntModel[];
   "status": number;
   "subjectCode": string;
   "subjectName": string;
@@ -166,6 +184,77 @@ export class FairsEvtForeignModel {
   "numOfEntParticipate": string;
   "participateSupplier": string;
   "participatbusinessList": string[];
-  "participatbusinessesCodes": string;
+  "participatebusinessesCodes": string;
   "note": string;
 }
+
+//#region Enterprise DPI
+export class EnterpriseDpiModel {
+  "createdAt": string;
+  "updatedAt": string;
+  "name": string;
+  "address": string;
+  "code": string;
+  "id": string;
+  "objectId": number;
+  "phoneNumber": string;
+  "phoneNumber2": string;
+  "email": string;
+  "note": string;
+  "status": string;
+  "statusUpdAt": string;
+  "statusName": string;
+  "economicSectors": EconomicSectorModel[];
+  "legalRep": string;
+  "abbrName": string;
+  "charterCapital": number;
+  "mainSector": MainSectorModel;
+  "enterpriseStatus": number;
+  "establishYear": string;
+  "registrationChange": string;
+  "group": MainSectorModel;
+  "type": TypeModel;
+  "enterpriseType": TypeModel;
+  "numberOfLabor": number;
+}
+
+export class MainSectorModel {
+  "id": string;
+  "createdAt": string;
+  "updatedAt": string;
+  "code": string;
+  "name": string;
+  "show": string;
+  "parentCode": string;
+  "parentId": string;
+  "level": string;
+  "lgspId": string;
+  "syncStatus": string;
+  "syncDate": string;
+  "parent": {
+    "id": string;
+    "createdAt": string;
+    "updatedAt": string;
+    "code": string;
+    "name": string;
+    "show": string;
+    "parentCode": string;
+    "parentId": string;
+    "level": string;
+    "lgspId": string;
+    "syncStatus": string;
+    "syncDate": string;
+    "childCount": number;
+  };
+  "childCount": number;
+}
+
+export class TypeModel {
+  "id": string;
+  "createdAt": string;
+  "updatedAt": string;
+  "code": string;
+  "name": string;
+  "objClass": string;
+}
+//#endregion
