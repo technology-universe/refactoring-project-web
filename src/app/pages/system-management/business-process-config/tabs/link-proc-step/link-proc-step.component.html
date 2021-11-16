@@ -1,0 +1,69 @@
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6 col-12 page-title">
+                <!-- <span>{{"busi-proc-config-procstep" | translate}}</span> -->
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="group-right-items row">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"searchForProcStepLink"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </form>
+                    <button class="btn btn-success" (click)="submitSaveLink()"><i class="mdi mdi-content-save"></i> {{"global_save" | translate}}</button>
+                    <button class="btn btn-primary" (click)="openCreateLinkModal()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover fixed-width">
+                        <thead class="table-light">
+                            <tr >
+                                <th class="row-w-50">{{'busi-proc-config-tabs_link_name' | translate}}</th>
+                                <th class="text-center">{{'busi-proc-config-tabs_link_src_step' | translate}}</th>
+                                <th class="text-center">{{'busi-proc-config-tabs_link_target_step' | translate}}</th>
+                                <th class="row-w-150 text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <perfect-scrollbar [config]="scrollbarConfig" style="width: 100%;">
+                            <tbody *ngIf="showingProcStepsLink.length > 0">
+                                <tr *ngFor="let link of showingProcStepsLink;">
+                                    <td>
+                                        <p class="font-weight-bold mb-0">{{link.name}}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p *ngIf="!link.handlingTime" class="not-found-content mb-0" >{{'global_no-infor' | translate}}</p>
+                                        <p *ngIf="link.handlingTime" class="mb-0">{{link.handlingTime}}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p *ngIf="!link.upcExpWarningTime" class="not-found-content mb-0" >{{'global_no-infor' | translate}}</p>
+                                        <p *ngIf="link.upcExpWarningTime" class="mb-0">{{link.upcExpWarningTime}}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateLinkModal(link)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteLinkModal(link)"><span class="mdi mdi-delete text-danger"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody> 
+                        </perfect-scrollbar>
+                    </table>
+                    <div class="mt-2" *ngIf="showingProcStepsLink.length == 0">
+                        <i class="not-found-content">{{'busi-proc-config-tabs_link_not_found' | translate}}</i>
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div *ngIf="allProcStepsLink > 0">
+            <ngb-pagination 
+                [(page)]="page" (pageChange)="changePage($event)"
+                [pageSize]="pageSize" [collectionSize]="allProcStepsLink" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+            </ngb-pagination>
+        </div>
+    </div>
+</div>
+<create-link [size]="'md'" (onClick)="onActionLink($event)"></create-link>

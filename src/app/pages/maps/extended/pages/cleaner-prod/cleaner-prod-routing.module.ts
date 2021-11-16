@@ -10,7 +10,7 @@ const routes: Routes = [
   { path: 'create', canActivate:[AuthGuard], component: CreateComponent },
   { path: 'createByCode/:code', canActivate:[AuthGuard], component: CreateComponent },
   { path: 'update/:id', canActivate:[AuthGuard], component: CreateComponent },
-  { path: 'detail/:id', canActivate:[AuthGuard], component: DetailComponent },
+  { path: 'detail/:code', canActivate:[AuthGuard], component: DetailComponent },
 ];
 
 @NgModule({

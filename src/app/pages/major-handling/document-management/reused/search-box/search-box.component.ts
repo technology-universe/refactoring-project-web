@@ -8,6 +8,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 })
 export class SearchBoxDocumentComponent implements OnInit {
   actionFormGroup: FormGroup;
+  typeInput: string = "text";
   constructor() {
     this.actionFormGroup = new FormGroup({
       unit: new FormControl(''),

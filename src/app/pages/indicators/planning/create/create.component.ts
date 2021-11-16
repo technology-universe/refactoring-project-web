@@ -102,7 +102,7 @@ export class CreateComponent implements OnInit {
         });
 
         this.initData();
-        this.loadNodes();
+        this.loadNodes(true);
     }
 
     ngAfterViewInit() {
@@ -165,8 +165,9 @@ export class CreateComponent implements OnInit {
     }
 
     search($event) {
-        this.searchKey = $event['search_string'];
-        this.loadNodes();
+        //this.searchKey = $event['search_string'];
+        this.searchKey = decodeURIComponent($event['search_string']);
+        this.loadNodes(false);
     }
 
     get id() {
@@ -298,6 +299,8 @@ export class CreateComponent implements OnInit {
 
                     this.report.disable();
                     this.reportId.disable();
+                    this.targetCreateModal.reportId = this.planDetail.reportId;
+                    this.targetCreateModal.loadIcon();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -443,12 +446,12 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes() {
+    loadNodes(showLoading: boolean) {
         if (!this.planId) return;
 
         try {
-            this.isLoading = true;
-
+            if(showLoading) { this.isLoading = true; }
+            
             this.targetService.getByPlanId(this.planId, this.searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -468,10 +471,10 @@ export class CreateComponent implements OnInit {
                 } else {
                     this.toast.error(result.message);
                 }
-                this.isLoading = false;
+                if(showLoading) { this.isLoading = false; }
             }, error => {
                 this.toast.error(error.statusText);
-                this.isLoading = false;
+                if(showLoading) { this.isLoading = false; }
             })
         } catch (error) {
             this.toast.error(error.statusText);
@@ -492,7 +495,7 @@ export class CreateComponent implements OnInit {
     }
 
     closeTargetModal() {
-        this.loadNodes();
+        this.loadNodes(true);
     }
 
     targetEdit(id: string) {
@@ -520,7 +523,7 @@ export class CreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
-                    this.loadNodes();
+                    this.loadNodes(true);
                 } else {
                     this.toast.error(result.message);
                 }
@@ -553,6 +556,9 @@ export class CreateComponent implements OnInit {
     }
 
     async submitPlanSelect($event) {
+        this.confirmPlanSelectModal.close();
+        this.isLoading = true;
+
         try {
             const result = <ApiReturnModel>await this.targetService.getByPlanId($event, '').toPromise();
             if (result.code == 0) {
@@ -595,8 +601,8 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.confirmPlanSelectModal.close();
-        this.loadNodes();
+        this.isLoading = false;
+        this.loadNodes(true);
     }
 
     targetDeleteAll() {
@@ -607,6 +613,9 @@ export class CreateComponent implements OnInit {
     }
 
     async submitTargetDeleteAll() {
+        this.deleteAllModal.close();
+        this.isLoading = true;
+
         try {
             let hasError: boolean = false;
             for (let i = 0; i < this.targets.length; ++i) {
@@ -626,8 +635,8 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteAllModal.close();
-        this.loadNodes();
+        this.isLoading = false;
+        this.loadNodes(true);
     }
 
     openForecastModal() {

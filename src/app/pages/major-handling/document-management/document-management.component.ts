@@ -70,7 +70,7 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -148,7 +148,7 @@ export class DocumentManagementComponent implements OnInit {
 
 
   selectCert(id, idx) {
-    console.log(id)
+    // console.log(id)
     this.routerService.navigate(['major-handling/document-management/detail', id], { queryParams: {} });
   }
 
@@ -158,8 +158,8 @@ export class DocumentManagementComponent implements OnInit {
     this.objectData = [];
     if (this.totalDocs > 0) {
       this.objectData = Object.keys(this._listDocs[0]);
-      const valueToRemove = ["objectId"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "receivedDate", "createdAt","ReturnedDate"]
+      const valueToRemove = ["objectId","currProcStep","admstrProced","code","reprName","email", "createdAt","statusUpdAt", "updatedAt","district","ward","name"];
+      const dateFormat = [ "receivedDate",,"returnedDate","completedDate"]
       // "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"
       for (let a = 0; a < valueToRemove.length; a++) {
         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);

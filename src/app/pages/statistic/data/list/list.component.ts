@@ -19,7 +19,9 @@ export class ListComponent implements OnInit {
   showingData: any[] = [];
   allData: any[] = [];
   dataStatistic: any[] = [];
+  dataStatisticIn: any;
   filterData: any[] = [];
+  data: any;
   //pagination
   // page: number = 1;
   // pageSize: number = 10;
@@ -114,8 +116,12 @@ export class ListComponent implements OnInit {
       this.statistictService.createReportCtrol(stats.data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          debugger
           this.statistictService.shreData(result);
           this.reportService.shreStatistic(stats.data);
+          this.dataStatisticIn = result.data;
+          this.data=stats.data;
+
           // console.log(stats.data);
           // console.log(result)
           // this.toast.success(result.message);
