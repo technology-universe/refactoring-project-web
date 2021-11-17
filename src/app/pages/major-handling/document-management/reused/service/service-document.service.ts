@@ -36,17 +36,19 @@ export class DocumentService {
 
     return this.http.post(url, data, { headers: headers });
   }
-  listPagingAdmstrDocs(page: number, sort: string, sortBy: string, searchKey: string) {
+  listPagingAdmstrDocs(page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT}`
+    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT}${urlJoint}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey);
+    url = url.replace(/&+/g, '&')
+    console.log(url);
     return this.http.get(url, { headers: headers });
   }
   // &statuses=${statusCode}
@@ -151,36 +153,47 @@ export class DocumentService {
     return this.http.get<any>(url, { headers: headers })
   }
   checkDataCallApiRecordPBDoc(data) {
+    // debugger
     var url = "";
-    if (data.departmentCode != 'all') {
-      url = `departmentCode=${data.departmentCode}`;
+    if (data.deparmant != '' && data.deparmant != undefined) {
+      url = `&departmentCode=${data.deparmant}`;
     }
-    if (data.admstrProcedCode != 'all') {
-      url = url + `&admstrProcedCode=${data.admstrProcedCode}`;
+    if (data.district != '') {
+      // url = url + `&admstrProcedCode=${data.district}`;
     }
-    if (data.criteriaCode != null) {
+    if (data.fromDate != "") {
+      url = url + `&fromDate=${data.fromDate}`;
+    }
+    if (data.namePersonSubmit != null) {
       // url = url + `&statuses=${}`;
     }
-    url = this.checkTime(data, url)
+    if (data.organization != null) {
+      // url = url + `&statuses=${}`;
+    }
+    if (data.receiptNumber != null) {
+      // url = url + `&statuses=${}`;
+    }
+    if (data.sectors != null) {
+      // url = url + `&statuses=${}`;
+    }
+    if (data.toDate != "") {
+      url = url + `&toDate=${data.toDate}`;
+    }
+    if (data.type != "") {
+      url = url + `&actTypeCodes=${data.type}`;
+    }
+    if (data.typeSubmit != null) {
+      // url = url + `&statuses=${}`;
+    }
+    if (data.unit != null) {
+      // url = url + `&statuses=${}`;
+    }
+    if (data.ward != null) {
+      // url = url + `&statuses=${}`;
+    }
+
     return url
   }
 
-  checkTime(data, url) {
-    if (data.year != null) {
-      url = url + `&year=${data.year}`;
-    }
-    if (data.month != null) {
-      url = url + `&month=${data.month}`;
-    }
-    if (data.quarter != null) {
-      url = url + `&quarter=${data.quarter}`;
-    }
-    if (data.fromDate != null) {
-      url = url + `&fromDate=${data.fromDate}`;
-    }
-    if (data.toDate != null) {
-      url = url + `&toDate=${data.toDate}`;
-    }
-    return url
-  }
+
 }

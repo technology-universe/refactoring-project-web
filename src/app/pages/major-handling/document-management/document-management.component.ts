@@ -30,6 +30,7 @@ export class DocumentManagementComponent implements OnInit {
   layerFields: any;
   //search
   searchKey: string = "";
+  url: string="";
   //sort
   sort: string = "asc";
   sortBy: string = "code";
@@ -58,7 +59,7 @@ export class DocumentManagementComponent implements OnInit {
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
     // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
 
 
   }
@@ -72,7 +73,7 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -109,15 +110,19 @@ export class DocumentManagementComponent implements OnInit {
     this.basicService.replaceUrlParams(currentUrl, data);
   }
   submitSearch(e) {
-    console.log(e)
+    // debugger
+    // console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
-    console.log(url)
+    this.url = url;
+    // console.log(url)
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+
 
   }
-  loadData(page: number, sort: string, sortBy: string, searchKey: string) {
+  loadData(page: number, sort: string, sortBy: string, searchKey: string,url:string) {
     this.isShowLoading = true;
     try {
-      this.documentService.listPagingAdmstrDocs( page, sort, sortBy, searchKey).subscribe(rs => {
+      this.documentService.listPagingAdmstrDocs( page, sort, sortBy, searchKey,url).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -143,13 +148,13 @@ export class DocumentManagementComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
   }
 
 

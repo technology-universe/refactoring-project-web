@@ -5,6 +5,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
+import { department } from '../model/model';
 import { DocumentService } from '../service/service-document.service';
 
 @Component({
@@ -16,8 +17,8 @@ export class SearchBoxDocumentComponent implements OnInit {
   actionFormGroup: FormGroup;
   districtName: any[] = [];
   wardNames: any[] = [];
-  department: any[] = [];
-  selectionDistrict: string = 'all';;
+  department: department[] = [];
+  selectionDistrict: string = '';;
   selectionWard: string = null;
   selectionDepartmant: string;
   selectionFromDate: string = null;
@@ -34,7 +35,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
 
 
-  @Output() submit = new EventEmitter<object>();
+  @Output() submitDataOut = new EventEmitter<object>();
 
   selectboxTitle: string = "search-widget-selectbox_title-department";
 
@@ -119,9 +120,9 @@ export class SearchBoxDocumentComponent implements OnInit {
   get typeSubmit() {
     return this.actionFormGroup.get('typeSubmit');
   }
-  get deparmant() {
-    return this.actionFormGroup.get('deparmant');
-  }
+  // get deparmant() {
+  //   return this.actionFormGroup.get('deparmant');
+  // }
   get receiptNumber() {
     return this.actionFormGroup.get('receiptNumber');
   }
@@ -155,7 +156,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   }
   clickLink() {
     let form = this.actionFormGroup.value;
-    console.log(form)
+    // console.log(form)
     // debugger
     if (form.fromDate != '' && form.toDate == '') {
       this.validTo.require = true;
@@ -179,15 +180,22 @@ export class SearchBoxDocumentComponent implements OnInit {
         return
       }
     }
-
-    this.submit.emit(form);
+    form.deparmant = this.selectionDepartmant;
+    this.submitDataOut.emit(form);
   }
   getListDepartment() {
     try {
       this.documentService.getListDepartment().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.department = result.data;
+          // debugger
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Chọn phòng ban ---",
+            code: ""
+          }
+          newArr.unshift(dataNull);
+          this.department = newArr;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -243,7 +251,7 @@ export class SearchBoxDocumentComponent implements OnInit {
 
   onChangeWard(event) {
     this.selectionWard = event.target.value;
-    console.log(this.selectionWard)
+    // console.log(this.selectionWard)
     if (this.selectionWard == 'null') {
       this.selectionWard = null;
     }
@@ -255,6 +263,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   //   return true
   // }
   onChangeDepartment($event) {
+    // debugger
     this.selectionDepartmant = $event.data.code;
     // this.selectionDepartmantName = $event.data.name;
     // if(this.typeLicense =='GP'){
