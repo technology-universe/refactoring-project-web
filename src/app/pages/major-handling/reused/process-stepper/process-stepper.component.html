@@ -1,0 +1,17 @@
+<ng-stepper #cdkStepper>
+ 
+    <cdk-step [optional]="true">
+      <ng-template cdkStepLabel>
+        <div class="step-bullet">1</div>
+        <div class="step-title">Personal Details <span class="required">*</span></div>
+      </ng-template>
+    </cdk-step>
+    
+    <cdk-step [optional]="true">
+      <ng-template cdkStepLabel>
+        <div class="step-bullet">2</div>
+        <div class="step-title">Address</div>
+      </ng-template>
+    </cdk-step>
+
+ </ng-stepper>

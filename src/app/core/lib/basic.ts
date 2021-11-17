@@ -260,7 +260,8 @@ export class Basic {
     public static formatDateTime(dateTime: string){
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
-        return `${time} ${day}-${month}-${year}`;
+        if (time) return `${time} ${day}-${month}-${year}`;
+        else return `${day}-${month}-${year}`;
     }
 
     public static formatFileSize(size: number, type: FileSizeType) :number{
