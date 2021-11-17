@@ -168,6 +168,9 @@ export class SupermarketCreateComponent implements OnInit {
     }
 
     initFormGroup() {
+        let defautlActive = false;
+        if (this.isCreatePage) defautlActive = true;
+        else defautlActive = false;
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -180,7 +183,7 @@ export class SupermarketCreateComponent implements OnInit {
             requiredArea: new FormControl('', [Validator.FloatValidator]),
             costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalSupMarkPln: new FormControl('', [Validator.IntegerValidator]),
-            isActive: new FormControl('1'),
+            isActive: new FormControl(defautlActive),
         });
     }
 
@@ -214,6 +217,7 @@ export class SupermarketCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.supermarketId = result.data.id;
                         this.open();
+                        this.isDisabledButton = false;
                         this.toast.success(this.translate.instant("create-success"));
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -249,13 +253,14 @@ export class SupermarketCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.initFormGroup();
         this.getStage();
         if (this.supermarketId !== "") {
             this.isCreatePage = false;
+            this.initFormGroup();
             this.loadData();
         } else {
             this.isCreatePage = true;
+            this.initFormGroup();
             this.isDisabledButton = true;
             this.actionFormGroup.patchValue({
                 stageCode: this.passStageCode
@@ -310,7 +315,7 @@ export class SupermarketCreateComponent implements OnInit {
 
     closeSupermarketDetail() {
         this.isShowSupermarketDetail = false;
-		this.loadData();
+        this.loadData();
     }
     //#endregion
 

@@ -243,6 +243,9 @@ export class TradeSectorCreateComponent implements OnInit {
   }
 
   initFormGroup() {
+    let defautlActive = false;
+    if (this.isCreatePage) defautlActive = true;
+    else defautlActive = false;
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -254,7 +257,7 @@ export class TradeSectorCreateComponent implements OnInit {
       revOfExp: new FormControl('', [Validator.FloatValidator]),
       revOfImp: new FormControl('', [Validator.FloatValidator]),
       note: new FormControl(''),
-      isActive: new FormControl('1', [Validators.required]),
+      isActive: new FormControl(defautlActive),
       // createdAt: new FormControl(''),
       // updatedAt: new FormControl(''),
       devByZone: new FormControl(''),
@@ -319,6 +322,7 @@ export class TradeSectorCreateComponent implements OnInit {
           if (result.code == 0) {
             this.marketId = result.data.id;
             this.open();
+            this.isDisabledButton = false;
             this.toast.success(this.translate.instant("create-success"));
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -355,13 +359,15 @@ export class TradeSectorCreateComponent implements OnInit {
   open() {
     this.service.marketDetailId = this.marketId
     this.isHidden = false;
-    this.initFormGroup();
+
     this.getStage()
     if (this.marketId !== "") {
       this.isCreatePage = false;
+      this.initFormGroup();
       this.loadData();
     } else {
       this.isCreatePage = true;
+      this.initFormGroup();
       this.isDisabledButton = true;
       this.actionFormGroup.patchValue({
         stageCode: this.passStageCode
@@ -410,7 +416,7 @@ export class TradeSectorCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowDet = false;
-	this.loadData();
+    this.loadData();
   }
   //#endregion
 

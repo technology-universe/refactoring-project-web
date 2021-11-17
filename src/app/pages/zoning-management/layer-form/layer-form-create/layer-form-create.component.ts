@@ -167,6 +167,9 @@ export class LayerFormCreateComponent implements OnInit {
   }
 
   initFormGroup() {
+    let defautlActive = false;
+    if (this.isCreatePage) defautlActive = true;
+    else defautlActive = false;
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
       code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -179,7 +182,7 @@ export class LayerFormCreateComponent implements OnInit {
       requiredArea: new FormControl('', [Validator.FloatValidator]),
       costPlanning: new FormControl('', [Validator.FloatValidator]),
       totalMarkPln: new FormControl('', [Validator.IntegerValidator]),
-      isActive: new FormControl('1'),
+      isActive: new FormControl(defautlActive),
     });
   }
 
@@ -213,6 +216,7 @@ export class LayerFormCreateComponent implements OnInit {
           if (result.code == 0) {
             this.marketId = result.data.id;
             this.open();
+            this.isDisabledButton = false;
             this.toast.success(this.translate.instant("create-success"));
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -248,13 +252,14 @@ export class LayerFormCreateComponent implements OnInit {
   //#region event emitter
   open() {
     this.isHidden = false;
-    this.initFormGroup();
     this.getStage();
     if (this.marketId !== "") {
       this.isCreatePage = false;
+      this.initFormGroup();
       this.loadData();
     } else {
       this.isCreatePage = true;
+      this.initFormGroup();
       this.isDisabledButton = true;
       this.actionFormGroup.patchValue({
         stageCode: this.passStageCode
@@ -309,7 +314,7 @@ export class LayerFormCreateComponent implements OnInit {
 
   closeMarketDetail() {
     this.isShowMarketDetail = false;
-	this.loadData();
+    this.loadData();
   }
   //#endregion
 

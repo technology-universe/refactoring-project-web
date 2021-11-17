@@ -207,6 +207,9 @@ export class IndustrialParkCreateComponent implements OnInit {
     }
 
     initFormGroup() {
+        let defautlActive = false;
+        if (this.isCreatePage) defautlActive = true;
+        else defautlActive = false;
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -225,7 +228,7 @@ export class IndustrialParkCreateComponent implements OnInit {
             infIvmCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
             upgIndParkCost: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('1', [Validators.required]),
+            isActive: new FormControl(defautlActive),
         });
     }
 
@@ -266,6 +269,7 @@ export class IndustrialParkCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.indParkId = result.data.id;
                         this.open();
+                        this.isDisabledButton = false;
                         this.toast.success(this.translate.instant("create-success"));
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -302,16 +306,17 @@ export class IndustrialParkCreateComponent implements OnInit {
     open() {
         this.selectedCareer = []
         this.isHidden = false;
-        this.initFormGroup();
         // ngành nghề
         this.getCareers()
         // this.loadNodes();
         this.getStage()
         if (this.indParkId !== "") {
             this.isCreatePage = false;
+            this.initFormGroup();
             this.loadData();
         } else {
             this.isCreatePage = true;
+            this.initFormGroup();
             this.isDisabledButton = true;
             this.actionFormGroup.patchValue({
                 stageCode: this.passStageCode
