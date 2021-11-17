@@ -1,0 +1,179 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
+import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { MapService } from '@core/map/services/map.service';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { ApiReturnModel } from '@shared/models/global.model';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { PopupConfig } from '@reused/shared/config/popup.config';
+import { Basic } from '@app/core/lib/basic';
+import { AuthService } from '@core/services/auth/auth.service';
+
+@Component({
+  selector: 'link-table-mng',
+  templateUrl: './link-table-mng.component.html',
+  styleUrls: ['./link-table-mng.component.scss']
+})
+export class LinkTableMngComponent implements OnInit {
+
+  // @Output() onClick = new EventEmitter<string>();
+  // @Input() type:string;
+  // @Input() title:string;
+  // @Input() content:string;
+  @Input() centerPage:boolean;
+  @Input() size: string;
+  @ViewChild('linkTableMngModal') modal: any;
+
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
+  closeResult: string;
+  modalReference: NgbModalRef;
+  confirmData: any;
+
+  parentData: any;
+  childData: ChildTableModel = new ChildTableModel;
+  childLayer: LayerListModel = new LayerListModel;
+  childFields: LayerFieldsModel[] = [];
+
+  showingData: any = [];
+  page: number = 1;
+  pageSize: number = 5;
+
+  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
+    private authService: AuthService, private mapService: MapService) { }
+
+  ngOnInit(): void {
+    if (!this.centerPage) this.centerPage = false;
+    if (!this.size) this.size = 'lg'; //size: sm, md, lg
+  }
+
+  clickLink(){
+    // this.onClick.emit(this.confirmData);
+  }
+
+  open(data: ChildTableModel, parentData: any) {
+    this.modalReference = this.modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title', 
+      centered: this.centerPage,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+    this.parentData = parentData;
+    this.childData = data;
+    this.loadData(this.childData.code, this.parentData.code);
+    this.getCurrentObjClass(this.childData.code, this.childData.subCode);
+    console.log(this.childData)
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return  `with: ${reason}`;
+    }
+  }
+
+  close(){
+    this.modalReference.close();
+  }
+
+  getLayerFields(layerCode, layerSubCode){
+    try {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.childFields = result.data as LayerFieldsModel[];
+          console.log(this.childFields)
+          // this.checkNotSharingFields(layerFields);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getCurrentObjClass(layerCode, layerSubCode) {
+    try {
+      this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as LayerListModel[];
+          for (let oc of data) {
+            if (oc.code.toLowerCase() === layerCode.toLowerCase()) {
+              this.childLayer = oc;
+              break;
+            }
+          }
+          console.log(this.childLayer)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadData(childCode, parentCode) {
+    try {
+      this.mapService.getLinkTableByCode(childCode, parentCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.showingData = result.data;
+          this.getLayerFields(this.childData.code, this.childData.subCode);
+
+          console.log(this.showingData)
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  processToShowingData(key: string){
+    for (let data of this.showingData){
+
+    }
+  }
+
+  returnFieldData(objField: LayerFieldsModel, data){
+    let returnData;
+    let returnVal = "";
+    for (const [key, value] of Object.entries(data)) {
+      if (key.toLowerCase() === objField.code.toLowerCase()) returnData = value;
+    } 
+    if (returnData) {
+      let checkTypeReturnString = ["string", "double", "int", "number"];
+
+      if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
+      if ((objField.dataType === "ObjType" || objField.dataType === "EconomicSector") && objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
+      if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.lenght;
+      if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
+      if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
+
+      if (returnVal) return returnVal;
+      else return null;  
+    } else {
+      return null;
+    }
+  }
+}

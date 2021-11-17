@@ -119,3 +119,8 @@ export class ObjTypeModel {
     name: string;
     objClass: string;
 }
+
+export class ChildTableModel {
+    code: string;
+    subCode: string;
+}

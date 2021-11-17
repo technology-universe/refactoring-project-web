@@ -7,7 +7,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { PopupExtendComponent } from './popup-extend/popup-extend.component';
 import { PubSubService } from '@core/services/pub-sub/pub-sub.service';
 import { FieldsService } from '@core/services/fields/fields.service';
-import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerEditorModel, LayerListModel, PopupDataModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { PopupConfig } from '@reused/shared/config/popup.config';
@@ -16,6 +16,7 @@ import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { LinkTableMngComponent } from './link-table-mng/link-table-mng.component';
 
 @Component({
   selector: 'popup-data',
@@ -45,6 +46,7 @@ export class PopupDataComponent implements OnInit {
   _permissionDeleteType: PermissionType = PermissionType.delete;
   listLayers: LayerListModel[] = [];
   currentLayer: LayerListModel;
+  linkTable: ChildTableModel[] = [];
   //popup
   _data: any = {};
   _title: string = "";
@@ -73,6 +75,8 @@ export class PopupDataComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
+  //link mng
+  @ViewChild(LinkTableMngComponent) _linkTableModal: LinkTableMngComponent;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
   content: string = "";
@@ -156,6 +160,12 @@ export class PopupDataComponent implements OnInit {
     this.getLayerFields(this._layerCode, this._layerSubCode);
 
     this.currentLayer = this.getCurrentLayerForPopup(this._layerCode, this._layerSubCode);
+    this.linkTable = [];
+    if (Basic.checkValidJSONString(this.currentLayer.extra)) {
+      let extraData = JSON.parse(this.currentLayer.extra)
+      if (extraData.childs) this.linkTable = extraData.childs;
+    }
+    console.log(this._data)
   }
 
   close(){
@@ -351,6 +361,12 @@ export class PopupDataComponent implements OnInit {
   headerClick(){
     if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
   }
+
+  //#region Link Table
+  openLinkTableModal(child: ChildTableModel) {
+    this._linkTableModal.open(child, this._data);
+  }
+  //#endregion
 }
 
 
