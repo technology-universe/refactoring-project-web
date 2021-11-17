@@ -87,7 +87,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
 
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
@@ -127,7 +127,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getProcStepByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           this.node = { data: result.data, currentStep:this.currentStep}
           // this.toast.success(result.message);
         } else {
@@ -145,7 +145,7 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getProcStepLinkByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           this.link = result.data;
           // this.toast.success(result.message);
         } else {
