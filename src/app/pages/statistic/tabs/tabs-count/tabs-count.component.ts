@@ -45,17 +45,89 @@ export class TabsCountComponent implements OnInit {
 
   scrollbarBody: PerfectScrollbarConfigInterface = {};
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  
+
   @Input()
-  get selectItemInput(): any { return this._selectItemInput; }
-  set selectItemInput(data: any) {
+  get data(): any { return this._data; }
+  set data(data: any) {
+    // debugger
     if (data != null) {
-      this.selectItem(data.item, data.id)
+      // this.selectItem(data.item, data.id);
       this.currentSelect = data.id;
+      this.titleStatictis = [];
+      this.typeLocation = '';
+      this.title = '';
+      this.statistic = data.dataStatistic.statistic;
+      this.location = data.dataStatistic.structure.districts;
+      this.cri = data.dataStatistic.structure.criteria;
+      this.times = data.dataStatistic.structure.times;
+      this.objectClass = data.dataStatistic.structure.objClass.name;
+      this.show = true;
+      // console.log(res);
+
+      if (this.cri != null && this.location != null && this.times != null) {
+        // this.show = true;
+        this.modelCode = 4;
+        this.titleStatictis = this.times;
+        this.checkDisOrWard(this.location);
+        this.getObjectKey(this.cri);
+        this.selectItem(data.item, data.id);
+
+        // this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
+      }
+      if (this.cri == null && this.location != null && this.times != null) {
+        // this.show = true;
+        this.modelCode = 3;
+        this.titleStatictis = data.dataStatistic.structure.times;
+        this.checkDisOrWard(this.location);
+        this.getObjectKey(this.cri);
+        this.selectItem(data.item, data.id);
+
+        // this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
+      }
+      if (this.cri != null && this.location == null && this.times != null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.getObjectKey(this.cri);
+        this.generateData2();
+      }
+      if (this.cri != null && this.location != null && this.times == null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.checkDisOrWard(this.location);
+        this.getObjectKey(this.cri);
+        this.generateData21();
+      }
+      if (this.cri == null && this.location == null && this.times != null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.getObjectKey(this.cri);
+        this.generateData21();
+      }
+      if (this.cri == null && this.location != null && this.times == null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.checkDisOrWard(this.location);
+        this.getObjectKey(this.cri);
+        this.generateData21();
+      }
+      if (this.cri != null && this.location == null && this.times == null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.getObjectKey(this.cri);
+        this.generateData21();
+      }
+      this.generateTitle();
+    }
+    if (data == null) {
+      this.title = '';
+      this.titleStatictis = [];
+      this.objectData = [];
+      this.show = false;
+      this.dataTableGenerateAll = [];
     }
   }
-  private _selectItemInput: any = null;
-  
+  private _data: any = null;
+
   constructor(private reported: ReportService,
     public toast: ToastrService,
     public basicService: BasicService
@@ -65,84 +137,84 @@ export class TabsCountComponent implements OnInit {
 
 
   public ngOnInit() {
-    this.reported.statisticOb.subscribe((res: any) => {
-      if (res != '') {
-        this.dataStatistic = res;
-      }
-    })
-    this.reported.dataTableOb.subscribe((res: any) => {
-      if (res == 'change') {
-        this.title = '';
-        this.titleStatictis = [];
-        this.objectData = [];
-        this.show = false;
-        this.dataTableGenerateAll = [];
-        return;
-      }
-      if (res != '' && res != 'change') {
-        this.titleStatictis = [];
-        this.typeLocation = '';
-        this.title = '';
-        this.statistic = res.data.statistic;
-        this.location = res.data.structure.districts;
-        this.cri = res.data.structure.criteria;
-        this.times = res.data.structure.times;
-        this.objectClass = res.data.structure.objClass.name;
-        this.show = true;
-        // console.log(res);
+    // this.reported.statisticOb.subscribe((res: any) => {
+    //   if (res != '') {
+    //     this.dataStatistic = res;
+    //   }
+    // })
+    // this.reported.dataTableOb.subscribe((res: any) => {
+    //   if (res == 'change') {
+    //     this.title = '';
+    //     this.titleStatictis = [];
+    //     this.objectData = [];
+    //     this.show = false;
+    //     this.dataTableGenerateAll = [];
+    //     return;
+    //   }
+    //   if (res != '' && res != 'change') {
+    //     this.titleStatictis = [];
+    //     this.typeLocation = '';
+    //     this.title = '';
+    //     this.statistic = res.data.statistic;
+    //     this.location = res.data.structure.districts;
+    //     this.cri = res.data.structure.criteria;
+    //     this.times = res.data.structure.times;
+    //     this.objectClass = res.data.structure.objClass.name;
+    //     this.show = true;
+    //     // console.log(res);
 
-        if (this.cri != null && this.location != null && this.times != null) {
-          // this.show = true;
-          this.modelCode = 4;
-          this.titleStatictis = this.times;
-          this.checkDisOrWard(this.location);
-          this.getObjectKey(this.cri);
-          this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
-        }
-        if (this.cri == null && this.location != null && this.times != null) {
-          // this.show = true;
-          this.modelCode = 3;
-          this.titleStatictis = res.data.structure.times;
-          this.checkDisOrWard(this.location);
-          this.getObjectKey(this.cri);
-          this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
-        }
-        if (this.cri != null && this.location == null && this.times != null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.getObjectKey(this.cri);
-          this.generateData2();
-        }
-        if (this.cri != null && this.location != null && this.times == null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.checkDisOrWard(this.location);
-          this.getObjectKey(this.cri);
-          this.generateData21();
-        }
-        if (this.cri == null && this.location == null && this.times != null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.getObjectKey(this.cri);
-          this.generateData21();
-        }
-        if (this.cri == null && this.location != null && this.times == null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.checkDisOrWard(this.location);
-          this.getObjectKey(this.cri);
-          this.generateData21();
-        }
-        if (this.cri != null && this.location == null && this.times == null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.getObjectKey(this.cri);
-          this.generateData21();
-        }
-        this.generateTitle();
+    //     if (this.cri != null && this.location != null && this.times != null) {
+    //       // this.show = true;
+    //       this.modelCode = 4;
+    //       this.titleStatictis = this.times;
+    //       this.checkDisOrWard(this.location);
+    //       this.getObjectKey(this.cri);
+    //       this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
+    //     }
+    //     if (this.cri == null && this.location != null && this.times != null) {
+    //       // this.show = true;
+    //       this.modelCode = 3;
+    //       this.titleStatictis = res.data.structure.times;
+    //       this.checkDisOrWard(this.location);
+    //       this.getObjectKey(this.cri);
+    //       this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect);
+    //     }
+    //     if (this.cri != null && this.location == null && this.times != null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.getObjectKey(this.cri);
+    //       this.generateData2();
+    //     }
+    //     if (this.cri != null && this.location != null && this.times == null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.checkDisOrWard(this.location);
+    //       this.getObjectKey(this.cri);
+    //       this.generateData21();
+    //     }
+    //     if (this.cri == null && this.location == null && this.times != null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.getObjectKey(this.cri);
+    //       this.generateData21();
+    //     }
+    //     if (this.cri == null && this.location != null && this.times == null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.checkDisOrWard(this.location);
+    //       this.getObjectKey(this.cri);
+    //       this.generateData21();
+    //     }
+    //     if (this.cri != null && this.location == null && this.times == null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.getObjectKey(this.cri);
+    //       this.generateData21();
+    //     }
+    //     this.generateTitle();
 
-      }
-    });
+    //   }
+    // });
 
   }
   generateTitle() {
@@ -159,7 +231,7 @@ export class TabsCountComponent implements OnInit {
     this.checkTitleArea();
   }
   checkTitleArea() {
-  
+
     if (this.typeLocation == 'district') {
       this.title = this.title + ' thuộc địa bàn tỉnh Bình Dương';
       this.checkTitleTime();
@@ -333,14 +405,14 @@ export class TabsCountComponent implements OnInit {
 
     this.itemClicked = -1;
     if (this.modelCode == 3) {
- 
+
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
       this.generateData3(time.code)
 
     }
     if (this.modelCode == 4) {
-  
+
       if (this.itemClicked === idx) { this.itemClicked = -1; }
       else { this.itemClicked = idx; }
       this.generateData(time.code)

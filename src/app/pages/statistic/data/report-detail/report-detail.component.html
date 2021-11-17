@@ -13,7 +13,7 @@
             <i class="mdi mdi-table-large text-info ml-2 colorrecord"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <stats-tabs-record [statistic]= "statisticData"></stats-tabs-record>
+            <stats-tabs-record [statistic]= "statisticAPI"></stats-tabs-record>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="countData">
@@ -22,7 +22,7 @@
             <i class="mdi mdi-chart-line-variant text-danger ml-2 colorCount"></i>
         </ng-template>
         <ng-template ngbTabContent >
-            <stats-tabs-count [selectItemInput]= "outData"></stats-tabs-count>
+            <stats-tabs-count [data]= "outData"></stats-tabs-count>
         </ng-template>
     </ngb-tab>
     <ngb-tab id="chart">
@@ -31,7 +31,7 @@
             <i class="mdi mdi-chart-bar text-success ml-2"></i>
         </ng-template>
         <ng-template ngbTabContent>
-            <stats-tabs-chart [selectItemInput]= "outData"></stats-tabs-chart>
+            <stats-tabs-chart [data]= "outData"></stats-tabs-chart>
         </ng-template>
     </ngb-tab>
 </ngb-tabset>

@@ -53,17 +53,18 @@ export class TabsRecordComponent implements OnInit {
   @Input()
   get statistic(): any { return this._statistic; }
   set statistic(data: any) {
+    // debugger
     if (data != null) {
-      this.url = this.reported.checkDataCallApiRecord(data.data);
-      this.objClassCode = data.data.objClassCode;
+      this.url = this.reported.checkDataCallApiRecord(data);
+      this.objClassCode = data.objClassCode;
       this.objClassSubCode = '';
       let subCode='';
-      if (data.data.objClassSubCode != null) {
-        this.objClassSubCode = `/${data.data.objClassSubCode}`;
-        subCode = data.data.objClassSubCode;
+      if (data.objClassSubCode != null) {
+        this.objClassSubCode = `/${data.objClassSubCode}`;
+        subCode = data.objClassSubCode;
       }
       try {
-        this.reported.getDataTable(data.data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
+        this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             // console.log(result.data)
@@ -71,7 +72,7 @@ export class TabsRecordComponent implements OnInit {
             // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
             this.allDataTable = result.data;
             this.dataTableFilter = result.data;
-            this.getLayerFields(data.data.objClassCode, subCode);
+            this.getLayerFields(data.objClassCode, subCode);
             this.show = true;
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

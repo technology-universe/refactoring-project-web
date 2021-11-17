@@ -1,17 +1,24 @@
-<ng-stepper #cdkStepper>
- 
-    <cdk-step [optional]="true">
-      <ng-template cdkStepLabel>
-        <div class="step-bullet">1</div>
-        <div class="step-title">Personal Details <span class="required">*</span></div>
-      </ng-template>
-    </cdk-step>
-    
-    <cdk-step [optional]="true">
-      <ng-template cdkStepLabel>
-        <div class="step-bullet">2</div>
-        <div class="step-title">Address</div>
-      </ng-template>
-    </cdk-step>
+<!-- <ng-stepper>
+  <cdk-step *ngFor="let item of listBaseStepCode" [completed]="true">
+    <ng-template cdkStepLabel>
+      <div class="step-bullet">{{item.seqNum}}</div>
+      <div class="step-title" [ngClass]="baseStepCode === item.code ? 'green':''">{{item.name}}</div>
+    </ng-template>
+  </cdk-step>
 
- </ng-stepper>
+
+</ng-stepper> -->
+
+<div>
+  <ul class="stepHeader">
+    <li class="step" *ngFor="let item of listBaseStepCode; let i = index">
+      <div class="bullet" [ngClass]="{'green' : baseStepCode === item.code, 'complete' : indexStep > item.seqNum}">
+        {{item.seqNum}}
+      </div>
+      <hr id="{{ 'item-' + i }}"  [ngClass]="{ 'completeLine' : indexStep >= item.seqNum}">
+      <div class="step-title">
+        {{item.name}}
+      </div>
+    </li>
+  </ul>
+</div>
