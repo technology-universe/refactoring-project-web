@@ -45,7 +45,6 @@ export class ConfigProcStepComponent implements OnInit {
   constructor(public authService: AuthService, private bpService: BPService, public toast: ToastrService, public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.checkAndLoadData()
   }
 
   ngOnChanges(changes: SimpleChange) {

@@ -6,7 +6,7 @@
             </div>
             <div class="col-md-6 col-12">
                 <div class="group-right-items row">
-                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary mt-2"></span>
                     <form class="app-search mr-2">
                         <searchbox [id]='"searchForProcStep"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                     </form>

@@ -125,7 +125,7 @@ export class Basic {
     }
 
     public static replaceOrAddObjectToArrayById(target_arr, object) {
-        if (this.isArrayIncludesObject(target_arr, object)) {
+        if (this.isArrayObjIncludesObject(target_arr, object)) {
             target_arr = target_arr.map(a => {
                 if (a.id === object.id) return object
                 else return a;
@@ -134,6 +134,12 @@ export class Basic {
             target_arr.push(object);
         }
         return target_arr;
+    }
+
+    public static isArrayObjIncludesObject(arr, object){
+        return arr.some(function(el) {
+            return el.id === object.id;
+        }); 
     }
 
     public static isArrayIncludesObject(arr: string[], object){

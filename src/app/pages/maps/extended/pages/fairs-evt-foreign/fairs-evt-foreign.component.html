@@ -56,8 +56,8 @@
                                         <td *ngIf="!data.subject" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.numStalls" class="text-center">{{data.numStalls}}</td>
                                         <td *ngIf="!data.numStalls" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
-                                        <td *ngIf="data.participatbusinesses" class="text-center">{{data.participatbusinesses.length}}</td>
-                                        <td *ngIf="!data.participatbusinesses" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
+                                        <td *ngIf="data.participatebusinesses" class="text-center">{{data.participatebusinesses.length}}</td>
+                                        <td *ngIf="!data.participatebusinesses" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.participateSupplier" class="text-center">{{data.participateSupplier}}</td>
                                         <td *ngIf="!data.participateSupplier" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td *ngIf="data.startingDate" class="text-center">{{formatDateTime(data.startingDate)}}</td>

@@ -99,6 +99,13 @@ export class SaveProcStepsLinkModel {
   "targetId": string;
 }
 
+export class ActionProcStepsLinkModel {
+  source: ProcStepModel;
+  target: ProcStepModel;
+  name: string;
+  id: string;
+}
+
 export class ProcStepsLinkModel {
   id: string;
   createdAt: string;
