@@ -37,6 +37,7 @@ export class LinkTableMngComponent implements OnInit {
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
+  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"]
 
   showingData: any = [];
   page: number = 1;
@@ -55,6 +56,10 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   open(data: ChildTableModel, parentData: any) {
+    this.childData = new ChildTableModel;
+    this.childLayer = new LayerListModel;
+    this.childFields = [];
+    this.parentData = null;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: this.centerPage,
@@ -91,6 +96,10 @@ export class LinkTableMngComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
+          for (let field of this.childFields){
+            if (this.notShowingFields.includes(field.code.toLowerCase())) this.childFields = Basic.removeObj(this.childFields, field);
+          }
+          console.log(this.childFields)
           // this.checkNotSharingFields(layerFields);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -141,12 +150,6 @@ export class LinkTableMngComponent implements OnInit {
       })
     } catch (error) {
       this.toast.error(error.statusText);
-    }
-  }
-
-  processToShowingData(key: string){
-    for (let data of this.showingData){
-
     }
   }
 
