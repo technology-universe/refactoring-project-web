@@ -267,10 +267,12 @@ export class IndustrialParkCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.indParkId = result.data.id;
-                        this.open();
-                        this.isDisabledButton = false;
                         this.toast.success(this.translate.instant("create-success"));
+
+                        this.indParkId = result.data.id;
+                        this.modeView = "edit";
+                        this.isDisabledButton = false;
+                        this.open();                        
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
