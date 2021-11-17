@@ -69,7 +69,6 @@ export class LinkTableMngComponent implements OnInit {
     this.childData = data;
     this.loadData(this.childData.code, this.parentData.code);
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
-    console.log(this.childData)
   }
 
   private getDismissReason(reason: any): string {
@@ -92,7 +91,6 @@ export class LinkTableMngComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.childFields = result.data as LayerFieldsModel[];
-          console.log(this.childFields)
           // this.checkNotSharingFields(layerFields);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -117,7 +115,6 @@ export class LinkTableMngComponent implements OnInit {
               break;
             }
           }
-          console.log(this.childLayer)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -136,8 +133,6 @@ export class LinkTableMngComponent implements OnInit {
         if (result.code == 0) {
           this.showingData = result.data;
           this.getLayerFields(this.childData.code, this.childData.subCode);
-
-          console.log(this.showingData)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
