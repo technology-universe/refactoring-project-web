@@ -323,6 +323,10 @@ export class SidebarComponent implements OnInit {
           {
             name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators_icon"),
+            routerLink: "/indicators/icon",
           }
         ]
       }, {

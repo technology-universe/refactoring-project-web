@@ -13,6 +13,7 @@ import { IconService } from '../shared/services/icon.service';
 import { IconCreateModalComponent } from './icon-create-modal/icon-create-modal.component';
 import { ReportModel } from '../shared/models/report.model';
 import { ReportService } from '../shared/services/report.service';
+import { IconSelectModalComponent } from './icon-select-modal/icon-select-modal.component';
 
 @Component({
 	selector: 'app-icon',
@@ -44,6 +45,7 @@ export class IconComponent implements OnInit {
 	isLoading: boolean;
 
 	@ViewChild(IconCreateModalComponent) private iconCreateModalComponent: IconCreateModalComponent
+	@ViewChild(IconSelectModalComponent) private iconSelectModalComponent: IconSelectModalComponent
 
 	constructor(private iconService: IconService,
 		private reportService: ReportService
@@ -63,10 +65,23 @@ export class IconComponent implements OnInit {
 			this.closeIconModal();
 		})
 
+		this.iconSelectModalComponent.passEntry.subscribe(() => {
+			this.closeReportModal();
+		})
 	}
 
 	changeTab($event) {
 		this.active = $event.nextId;
+	}
+
+	onTypeChange(id: string) {
+		this.type = id;
+		this.loadIcon();
+	}
+
+	onReportIdChange(id: string) {
+		this.reportId = id;
+		this.loadIcon();
 	}
 
 	loadData() {
@@ -159,16 +174,13 @@ export class IconComponent implements OnInit {
 	}
 
 	editReport(id: string) {
+		this.iconSelectModalComponent.report = this.reports.find(x => x.id == id);
 		
+		this.iconSelectModalComponent.loadIcon();
+		this.iconSelectModalComponent.open();
 	}
 
-	onTypeChange(id: string) {
-		this.type = id;
-		this.loadIcon();
-	}
-
-	onReportIdChange(id: string) {
-		this.reportId = id;
-		this.loadIcon();
+	closeReportModal() {
+		this.loadReport();
 	}
 }

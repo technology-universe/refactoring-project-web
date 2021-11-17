@@ -32,7 +32,13 @@ export class ReportService {
     }
 
     getDetail(id: string) {
-        return this.reports.filter(x => x.id == id)[0];
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.apiUrl.concat(Constant.INDICATOR_REPORT_DETAIL).replace('{id}', id);
+        return this.http.get(url, { headers: headers });
     }
 
     search(sortBy: string, sortOrder: string, searchKey: string) {
