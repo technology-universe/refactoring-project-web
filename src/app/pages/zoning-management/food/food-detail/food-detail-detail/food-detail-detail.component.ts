@@ -97,8 +97,8 @@ export class FoodDetailDetailComponent implements OnInit {
   }
 
   delete() {
-    this.title = "zoning-management-electricity-energy-confirm-delete_titl";
-    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
+    this.title = "zoning-management-food-confirm-delete_title";
+    this.subTitle = "zoning-management-food-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();
   }

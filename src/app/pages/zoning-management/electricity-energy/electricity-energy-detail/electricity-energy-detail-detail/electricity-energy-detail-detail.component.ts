@@ -83,7 +83,7 @@ export class ElectricityEnergyDetailDetailComponent implements OnInit {
   }
 
   delete() {
-    this.title = "zoning-management-electricity-energy-confirm-delete_titl";
+    this.title = "zoning-management-electricity-energy-confirm-delete_title";
     this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();

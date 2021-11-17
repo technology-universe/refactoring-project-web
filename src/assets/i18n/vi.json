@@ -2190,6 +2190,8 @@
 	"zoning-management-trade-sector-det-district": "Huyện/thị xã/thành phố",
 	"zoning-management-trade-sector-det-ward": "Phường/xã/thị trấn",
 	"zoning-management-trade-sector-det-address": "Địa chỉ",
+    "zoning-management-trade-sector-confirm-delete_title": "Chắc chắn xóa thông tin quy hoạch ngành thương mại?",
+	"zoning-management-trade-sector-confirm_delete_subtitle": "Sau khi xóa thành công, thông tin quy hoạch ngành thương mại sẽ xóa vĩnh viễn và không thể khôi phục.",
 	
 	"zoning-management-electricity-energy": "Quy hoạch điện lực và năng lượng",
 	"zoning-management-electricity-energy-id": "Id",
