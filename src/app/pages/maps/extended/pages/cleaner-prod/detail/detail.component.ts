@@ -1,0 +1,337 @@
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+
+import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { SelectboxWSearchComponent } from '@reused/selectbox-w-search/selectbox-w-search.component';
+import { Basic } from '@core/lib/basic';
+import { LayerListModel, LayerFieldsModel, LayerEditorModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { PopupConfig } from '@reused/shared/config/popup.config';
+import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { BasicService } from '@core/services/basic/basic.service';
+
+import { ToastrService } from 'ngx-toastr';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+
+import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
+import { BaseEntModel } from '../../../shared/models/extended-data.model';
+@Component({
+  selector: 'app-detail',
+  templateUrl: './detail.component.html',
+  styleUrls: ['./detail.component.scss']
+})
+export class DetailComponent implements OnInit {
+  @ViewChild("selectboxTimeId") _selectboxTime: SelectboxWSearchComponent;
+  @ViewChild(ConfirmModalComponent) deleteModal;
+  constructor(private router: Router,
+    private activatedRoute: ActivatedRoute,
+    private extMgntService: ExtendedManagementService,
+    private authService: AuthService,
+    private toast: ToastrService,
+    private layerListService: LayerListService,
+    private translate: TranslateService,
+    private basicService: BasicService) {
+    this.activatedRoute.paramMap.subscribe(params => {
+      this.enterpriseCode = params.get('code');
+      this.getEnterprisesByCode(this.enterpriseCode);
+      this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+      this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
+    })
+  }
+  scrollbarConfig: PerfectScrollbarConfigInterface = {};
+
+  // Delete Modal
+  public title: string;
+  public subTitle: string;
+  public modalType: string;
+
+  public layerCode: string = "CleanerProdEnt";
+  public layerSubCode: string = "";
+  public enterpriseCode: string = "";
+  public enterpriseInfo: any = {};
+  public dictExtendInfoData: any = {};
+  public listTime: any = [];
+  public _returnData: object = {};
+  public _returnDataEnt: object = {};
+  public allFields: LayerFieldsModel[] = [];
+  public allFieldEnts: LayerFieldsModel[] = [];
+  public baseEntData: BaseEntModel = new BaseEntModel;
+  public codeField: LayerFieldsModel = new LayerFieldsModel;
+  public curId: string = "";
+  public curTime: string = "";
+  public selectionLinkTime: boolean = false;
+  public cleanerProdEntInfo: any;
+  private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
+  private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.curId = params.id ? params.id : null;
+      if (this.curTime != null && Object.keys(this.dictExtendInfoData).length != 0) {
+        this.selectionLinkTime = true;
+        this.curTime = this.dictExtendInfoData[this.curId]['time'];
+        this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
+      }
+    })
+  }
+  ngAfterViewInit(): void {
+  }
+  back() {
+    this.router.navigate([`data-management/extended/${this.layerCode}`]);
+  }
+  //#region Function UI
+  onSelectTime($event) {
+    let selctionItem = $event.data;
+    this.selectionLinkTime = true;
+    this.curId = selctionItem.id;
+    this.curTime = this.dictExtendInfoData[selctionItem.id]['time'];
+    this.changeUrl()
+    this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[selctionItem.id]);
+  }
+  orderBySeqNumber = (old, nw) => {
+    if (old.value.seqNumber > nw.value.seqNumber) {
+      return 1
+    } else {
+      return -1
+    }
+  }
+  createLink() {
+    this.router.navigate([`data-management/extended/${this.layerCode}/createByCode/${this.enterpriseCode}`]);
+  }
+  updateLink() {
+    this.router.navigate([`data-management/extended/${this.layerCode}/update/${this.curId}`]);
+  }
+  deleteLink() {
+    this.title = "extended-management-delete-title";
+    this.subTitle = "extended-management-delete-confirm";
+    this.modalType = "delete";
+    this.deleteModal.open(this.curId);
+  }
+  submit(event) {
+    this.deleteModal.close();
+    try {
+      this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  formatDate(date: string){
+    return Basic.formatDateTime(date);
+  }
+  changeUrl() {
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "id",
+      value: this.curId
+    }] as ChangeURLModel[];
+    this.basicService.replaceUrlParams(currentUrl, data);
+  }
+  renderTableNameByCode(code: string) {
+    let objField = new LayerFieldsModel;
+    for (let field of this.allFieldEnts){
+      if (field.code.toLowerCase() === code.toLowerCase()) {
+        objField = field;
+        break;
+      }
+    }
+    if (objField.name) return objField.name;
+    else return code;
+  }
+  //#endregion
+  //#region Function Data
+  getEnterprisesByCode(code: string) {
+    try {
+      this.extMgntService.getBaseEntByCode(code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.enterpriseInfo = result.data;
+          this.baseEntData = result.data as BaseEntModel;
+          this.getLayerFields(
+            this.enterpriseInfo.objClass.code,
+            this.enterpriseInfo.objClass.subCode,
+            false);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getExtendLayerByCode(layerCode: string, layerSubCode: string, code: string) {
+    this.listTime = [];
+    this.dictExtendInfoData = {};
+    try {
+      this.extMgntService.getExtendLayerByCode(layerCode, layerSubCode, code).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // this.listExtendInfoData = result.data;
+          for (let item of result.data) {
+            this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+            this.dictExtendInfoData[`${item.id}`] = item;
+            this.getLayerFields(this.layerCode, this.layerSubCode, true);
+          }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getLayerFields(layerCode, layerSubCode, flag) {
+    if (flag) {
+      this.allFields = [];
+      this._returnData = {};
+    } else {
+      this.allFieldEnts = [];
+      this._returnDataEnt = {}
+    }
+    try {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          if (flag) {
+            this.allFields = result.data as LayerFieldsModel[];
+            this.getCodeField();
+            if (this.curId != null) {
+              this.selectionLinkTime = true;
+              this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
+              this.curTime = this.dictExtendInfoData[this.curId]['time'];
+            }
+          } else {
+            this.allFieldEnts = result.data as LayerFieldsModel[];
+            this._returnDataEnt = this.filterNotInputFields(this.allFieldEnts, this.enterpriseInfo);
+          }
+          // this.filterNotInputFields();
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getCodeField() {
+    this.codeField = new LayerFieldsModel;
+    for (let flds of this.allFields) {
+      if (flds.code === "Code") this.codeField = flds;
+    }
+  }
+  getListData(layerCode: string, layerSubCode: string, searchKey: string, code: string) {
+    try {
+      this.extMgntService.getListEnterprisesGroupCode(layerCode, layerSubCode, searchKey, code)
+        .subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            this.cleanerProdEntInfo = result.data[0];
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+          }
+        }, error => {
+          this.toast.error(error.statusText);
+        })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  checkShowingField(field: string) {
+    if (this._notShowingExtendedFields.includes(field.toLowerCase())) return false;
+    else return true;
+  }
+  filterNotInputFields(allFields, dictData) {
+    let returnData: object = {};
+    for (let field of allFields) {
+      if (this.checkShowingField(field.code)) {
+        if (field.dataType === "string") returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          seqNumber: field.seqNum,
+          value: dictData[Basic.lowercaseFirstLetter(field.code)], // "this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)]",
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
+        } as PopupEditorInputModel;
+
+        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
+          // let value;
+          let value = dictData[Basic.lowercaseFirstLetter(field.code)];
+
+          returnData[field.code] = {
+            type: field.dataType,
+            name: field.name,
+            seqNumber: field.seqNum,
+            value: value,
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
+          } as PopupEditorInputModel;
+        }
+
+        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
+          let value;
+          let currentValue = dictData[Basic.lowercaseFirstLetter(field.code)];
+          if (currentValue) {
+            value = [];
+            for (let item of currentValue) {
+              value.push(item.code)
+            }
+          } else {
+            value = null;
+          }
+          returnData[field.code] = {
+            type: "ArrayObjType",
+            name: field.name,
+            seqNumber: field.seqNum,
+            value: value,//dạng string[]
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
+          } as PopupEditorInputModel;
+        }
+
+        if (field.dataType === "double" || field.dataType === "int") returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          seqNumber: field.seqNum,
+          value: dictData[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
+        } as PopupEditorInputModel;
+        if (field.dataType === "Date" || field.dataType === "DateTime") returnData[field.code] = {
+          type: field.dataType,
+          name: field.name,
+          seqNumber: field.seqNum,
+          value: dictData[Basic.lowercaseFirstLetter(field.code)],
+          apiUrl: field.apiURL ? field.apiURL : "",
+          componentUi: field.componentUI ? field.componentUI : "",
+          required: field.required ? field.required : 0
+        } as PopupEditorInputModel;
+      }
+    }
+    return returnData;
+  }
+  formatDateTime(date: string){
+    return Basic.formatDateTime(date);
+  }
+  //#endregion
+}

@@ -1,6 +1,5 @@
-import { Component, OnInit, ViewChild, Input, Output } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
-import { NavigationEnd, Router, ActivatedRoute } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -82,12 +81,8 @@ export class CreateComponent implements OnInit {
         this.activatedRoute.params.subscribe(params => {
             this.planId = params.id;
         })
-        this.routerService.events.subscribe((val) => {
-            if (val instanceof NavigationEnd) {
-                if (val.url.includes("/create")) this.isCreatePage = true;
-                else this.isCreatePage = false;
-            }
-        })
+
+        this.checkUrl();
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
     }
@@ -96,7 +91,8 @@ export class CreateComponent implements OnInit {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
-            report: new FormControl('', [Validators.required]),
+            reportId: new FormControl('', [Validators.required]),
+            report: new FormControl(''),
             year: new FormControl('', [Validators.required]),
             origin: new FormControl(''),
             forecast: new FormControl(''),
@@ -106,7 +102,7 @@ export class CreateComponent implements OnInit {
         });
 
         this.initData();
-        this.loadNodes();
+        this.loadNodes(true);
     }
 
     ngAfterViewInit() {
@@ -122,7 +118,14 @@ export class CreateComponent implements OnInit {
             this.closeForecastModal();
         })
 
-        this.scrollHeight = (window.innerHeight - 515).toString() + "px";
+        //this.scrollHeight = (window.innerHeight - 505).toString() + "px";
+        this.scrollHeight = (window.innerHeight - 520).toString() + "px"; 
+    }
+
+    checkUrl(){
+        let activeUrl = this.routerService.url;
+        if (activeUrl.includes("/create")) this.isCreatePage = true;
+        else this.isCreatePage = false;
     }
 
     async initData() {
@@ -146,16 +149,25 @@ export class CreateComponent implements OnInit {
     }
 
     onReportChange(reportId: string) {
-        if (this.isCreatePage) {
+        let currentName = this.name.value;
+        let checkName = this.reports.find(x => x.name == currentName);
+        let selReport = this.reports.find(x => x.reportId == reportId);
+        
+        if (this.isCreatePage && checkName) {
             this.actionFormGroup.patchValue({
-                "name": this.reports.find(x => x.id == reportId).name
+                "name": selReport.name,
             });
         }
+
+        this.actionFormGroup.patchValue({
+            "report": selReport.type
+        });
     }
 
     search($event) {
-        this.searchKey = $event['search_string'];
-        this.loadNodes();
+        //this.searchKey = $event['search_string'];
+        this.searchKey = decodeURIComponent($event['search_string']);
+        this.loadNodes(false);
     }
 
     get id() {
@@ -168,6 +180,10 @@ export class CreateComponent implements OnInit {
 
     get report() {
         return this.actionFormGroup.get('report');
+    }
+
+    get reportId() {
+        return this.actionFormGroup.get('reportId');
     }
 
     get year() {
@@ -204,7 +220,8 @@ export class CreateComponent implements OnInit {
             if (result.code == 0) {
                 this.reports = result.data;
                 this.actionFormGroup.patchValue({
-                    "report": this.reports[0].type
+                    "report": this.reports[0].type,
+                    "reportId": this.reports[0].reportId
                 });
             } else {
                 this.toast.error(result.message);
@@ -270,6 +287,7 @@ export class CreateComponent implements OnInit {
                     this.actionFormGroup.setValue({
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
+                        "reportId": this.planDetail.reportId,
                         "report": this.planDetail.report,
                         "year": this.planDetail.year,
                         "origin": this.planDetail.origin,
@@ -280,6 +298,9 @@ export class CreateComponent implements OnInit {
                     });
 
                     this.report.disable();
+                    this.reportId.disable();
+                    this.targetCreateModal.reportId = this.planDetail.reportId;
+                    this.targetCreateModal.loadIcon();
                 } else {
                     this.toast.error(result.message);
                 }
@@ -310,8 +331,11 @@ export class CreateComponent implements OnInit {
         if (data.id.toString() === '') {
             // Tạo mới
             try {
+                data.report = this.reports.find(x => x.reportId == data.reportId).type;
+
                 const reqObjectData = {
                     "name": data.name,
+                    "reportId": data.reportId,
                     "report": data.report,
                     "year": data.year.toString(),
                     "origin": data.report == '1' ? data.origin.toString() : '',
@@ -356,6 +380,9 @@ export class CreateComponent implements OnInit {
             // Cập nhật
             try {
                 this.isLoading = true;
+
+                data.report = null;
+                data.reportId = null;
 
                 const result1 = <ApiReturnModel>await this.service.update(data).toPromise();
                 if (result1.code == 0) {
@@ -419,12 +446,12 @@ export class CreateComponent implements OnInit {
         return newNode;
     }
 
-    loadNodes() {
+    loadNodes(showLoading: boolean) {
         if (!this.planId) return;
 
         try {
-            this.isLoading = true;
-
+            if(showLoading) { this.isLoading = true; }
+            
             this.targetService.getByPlanId(this.planId, this.searchKey).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
@@ -444,10 +471,10 @@ export class CreateComponent implements OnInit {
                 } else {
                     this.toast.error(result.message);
                 }
-                this.isLoading = false;
+                if(showLoading) { this.isLoading = false; }
             }, error => {
                 this.toast.error(error.statusText);
-                this.isLoading = false;
+                if(showLoading) { this.isLoading = false; }
             })
         } catch (error) {
             this.toast.error(error.statusText);
@@ -458,6 +485,7 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.isCreatePage = true;
         this.targetCreateModal.targetId = undefined;
         this.targetCreateModal.planId = this.planId;
+        this.targetCreateModal.reportId = this.planDetail.reportId;
         this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.resetForm();
@@ -467,7 +495,7 @@ export class CreateComponent implements OnInit {
     }
 
     closeTargetModal() {
-        this.loadNodes();
+        this.loadNodes(true);
     }
 
     targetEdit(id: string) {
@@ -495,7 +523,7 @@ export class CreateComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("delete-success"));
-                    this.loadNodes();
+                    this.loadNodes(true);
                 } else {
                     this.toast.error(result.message);
                 }
@@ -511,6 +539,7 @@ export class CreateComponent implements OnInit {
 
     openPlanModal() {
         this.planningSelectModal.planId = this.planId;
+        this.planningSelectModal.selectedPlanId = null;
 
         this.planningSelectModal.loadData();
         this.planningSelectModal.open();
@@ -527,6 +556,9 @@ export class CreateComponent implements OnInit {
     }
 
     async submitPlanSelect($event) {
+        this.confirmPlanSelectModal.close();
+        this.isLoading = true;
+
         try {
             const result = <ApiReturnModel>await this.targetService.getByPlanId($event, '').toPromise();
             if (result.code == 0) {
@@ -569,8 +601,8 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.confirmPlanSelectModal.close();
-        this.loadNodes();
+        this.isLoading = false;
+        this.loadNodes(true);
     }
 
     targetDeleteAll() {
@@ -581,6 +613,9 @@ export class CreateComponent implements OnInit {
     }
 
     async submitTargetDeleteAll() {
+        this.deleteAllModal.close();
+        this.isLoading = true;
+
         try {
             let hasError: boolean = false;
             for (let i = 0; i < this.targets.length; ++i) {
@@ -600,14 +635,16 @@ export class CreateComponent implements OnInit {
             this.toast.error(error.statusText);
         }
 
-        this.deleteAllModal.close();
-        this.loadNodes();
+        this.isLoading = false;
+        this.loadNodes(true);
     }
 
     openForecastModal() {
         this.planningForecastModal.planId = this.planId;
 
-        this.planningForecastModal.loadData();
+        if(this.planId) {
+            this.planningForecastModal.loadData();
+        }
         this.planningForecastModal.open();
     }
 

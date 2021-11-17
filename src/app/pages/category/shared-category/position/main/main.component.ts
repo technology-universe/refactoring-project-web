@@ -37,44 +37,47 @@ export class MainComponent implements OnInit {
   title: string;
   subTitle: string;
   modalType: string;
-  
-  constructor(public authService: AuthService, private router: Router, private service: PositionService, public toast: ToastrService, 
-    private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService, 
+
+  constructor(public authService: AuthService, private router: Router, private service: PositionService, public toast: ToastrService,
+    private routerService: Router, public translate: TranslateService, private hideCateSvc: HideCategoryService,
     private userPermService: UserPermissionService) { }
 
   ngOnInit(): void {
     this.loadData(this.sortBy, this.sortOrder, this.searchKey);
-    this.getCurrentObjClass();
+    // this.getCurrentObjClass();
   }
 
-  checkPermission(objClass: ObjClassModel, type: PermissionType){
-    if (!objClass.id) return false;
-    return this.userPermService.checkPermission(objClass, type)
+  isAdmin() {
+    return this.userPermService.isAdmin()
   }
+  // checkPermission(objClass: ObjClassModel, type: PermissionType){
+  //   if (!objClass.id) return false;
+  //   return this.userPermService.checkPermission(objClass, type)
+  // }
 
-  getCurrentObjClass(){
-    try {
-      this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ObjClassModel[];
-          for (let oc of data) {
-            if (oc.code.toLowerCase() === this.objClass.toLowerCase())  {
-              this.currentObjClass = oc;
-              break;
-            }
-          }
-          if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+  // getCurrentObjClass(){
+  //   try {
+  //     this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         let data = result.data as ObjClassModel[];
+  //         for (let oc of data) {
+  //           if (oc.code.toLowerCase() === this.objClass.toLowerCase())  {
+  //             this.currentObjClass = oc;
+  //             break;
+  //           }
+  //         }
+  //         if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
 
   loadData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
@@ -82,6 +85,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.positions = result.data;
+          // this.getCurrentObjClass();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -96,7 +100,7 @@ export class MainComponent implements OnInit {
   search($event) {
     this.page = 1
     this.searchKey = $event['search_string']
-    
+
     this.loadData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
@@ -108,34 +112,34 @@ export class MainComponent implements OnInit {
     this.routerService.navigate(['category/shared/8/update', id], { queryParams: {} });
   }
 
-  delete(id: string){
+  delete(id: string) {
     this.title = "category-position-confirmdelete_title";
     this.subTitle = "category-position-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
 
-  submit($event){
+  submit($event) {
     try {
       this.service.delete($event).subscribe(rs => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-              this.toast.success(this.translate.instant("delete-success"));
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("delete-success"));
 
-              this.loadData(this.sortBy, this.sortOrder, this.searchKey);
-          } else {
-              if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-          }
+          this.loadData(this.sortBy, this.sortOrder, this.searchKey);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
       }, error => {
-          this.toast.error(error.statusText);
+        this.toast.error(error.statusText);
       })
-  } catch (error) {
+    } catch (error) {
       this.toast.error(error.statusText);
+    }
+
+    this.deleteModal.close();
   }
 
-  this.deleteModal.close();
-  }
-  
   hide() {
     this.routerService.navigate(['category/shared/8/hide'], { queryParams: {} });
   }

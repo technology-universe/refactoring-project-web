@@ -16,7 +16,7 @@ export class PlanTargetService {
     constructor(private http: HttpClient) {
         this.token = CacheAll.getCookie("token")
     }
-
+    
     getDetail(id: string) {
         const headers = new HttpHeaders({
           'Content-Type': 'application/json',
@@ -27,16 +27,6 @@ export class PlanTargetService {
         return this.http.get(url, {headers: headers});
     }
     
-    getByPlanId(plandId: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        
-        const url = this.apiUrl.concat(Constant.INDICATOR_PLANTARGET_PLANID).replace('{id}', plandId);
-        return this.http.get(url, {headers: headers});
-    }
-
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

@@ -60,7 +60,7 @@ export class PetrolDetailCreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
@@ -217,7 +217,10 @@ export class PetrolDetailCreateComponent implements OnInit {
             note: data.note ? data.note : null,
             typeDetail: form.petrolDetailType ? typeDetailValue : null,
             shape: shape,
-            petrolsCode: form.petrolPlanningCode ? form.petrolPlanningCode : null
+            petrolsCode: form.petrolPlanningCode ? form.petrolPlanningCode : null,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -298,7 +301,8 @@ export class PetrolDetailCreateComponent implements OnInit {
             petrolPlanningCode: '',
             petrolDetailType: '',
 
-        })
+        });
+        this.petrolDetailService.districtWardCoord = null;
         this.listWardCodes = [];
         this.listDistrictCodes = [];
         this.listDetail = null;

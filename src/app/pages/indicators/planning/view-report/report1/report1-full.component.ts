@@ -162,7 +162,13 @@ export class Report1FullComponent implements OnInit {
     var printWindow = window.open('', 'PRINT', 'height=400,width=600');
     printWindow.document.write('<html><head><title>' + document.title + '</title>');
 
-    printWindow.document.write(`<style>table, h2, h3, h4 {
+    printWindow.document.write(`<style>
+      @media print {
+        @page { margin: 0; }
+        body { margin: 1.6cm; }
+      }
+      
+      table, h2, h3, h4 {
           font-family: 'Times New Roman', Times, serif !important;
       }
       

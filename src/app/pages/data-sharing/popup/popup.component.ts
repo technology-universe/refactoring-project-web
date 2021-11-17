@@ -106,6 +106,7 @@ export class PopupComponent implements OnInit {
 
     this._title = "" + title;
     this._data = data;
+    delete this._data["id"];
     this._layerCode = code;
     this._layerSubCode = subCode;
 

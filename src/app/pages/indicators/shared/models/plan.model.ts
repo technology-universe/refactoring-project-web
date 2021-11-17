@@ -1,6 +1,7 @@
 export class PlanModel {
     id: string;
     name: string
+    reportId: string
     report: string
     year: string
     origin: string

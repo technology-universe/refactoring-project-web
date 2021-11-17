@@ -10,7 +10,7 @@ import { CacheConst } from '@app/core/constant/AnyConstant';
     providedIn: 'root'
 })
 export class HideCategoryService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
     userId: string
 
@@ -25,7 +25,7 @@ export class HideCategoryService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.apiUrl.concat(Constant.HIDE_CATEGORY_LIST).replace("{sortBy}", sortBy)
+        const url = this.mainApiUrl.concat(Constant.HIDE_CATEGORY_LIST).replace("{sortBy}", sortBy)
                                                     .replace("{sortOrder}", sortOrder)
                                                     .replace("{searchKey}", searchKey)
         return this.http.get(url, { headers: headers });
@@ -37,7 +37,7 @@ export class HideCategoryService {
             'Authorization': 'Bearer ' + this.token
           });
       
-          const url = this.apiUrl.concat(Constant.HIDE_CATEGORY_CREATE);
+          const url = this.mainApiUrl.concat(Constant.HIDE_CATEGORY_CREATE);
           return this.http.post(url, data, {headers: headers});  
     }
 
@@ -47,7 +47,7 @@ export class HideCategoryService {
             'Authorization': 'Bearer ' + this.token
           });
           
-          const url = this.apiUrl.concat(Constant.HIDE_CATEGORY_UPDATE).replace('{id}', data.id);
+          const url = this.mainApiUrl.concat(Constant.HIDE_CATEGORY_UPDATE).replace('{id}', data.id);
           return this.http.put(url, data, {headers: headers});
     }
 
@@ -57,7 +57,7 @@ export class HideCategoryService {
             'Authorization': 'Bearer ' + this.token 
         });
 
-        const url = this.apiUrl.concat(Constant.HIDE_CATEGORY_DELETE).replace('{id}', userId).replace('{objClass}', objClass)
+        const url = this.mainApiUrl.concat(Constant.HIDE_CATEGORY_DELETE).replace('{id}', userId).replace('{objClass}', objClass)
         return this.http.delete(url, {headers: headers})
     }
 }

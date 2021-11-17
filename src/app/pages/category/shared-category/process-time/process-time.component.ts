@@ -7,6 +7,7 @@ import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { BasicService } from '@core/services/basic/basic.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
 
 @Component({
   selector: 'app-process-time',
@@ -25,7 +26,8 @@ export class ProcessTimeComponent implements OnInit {
   differ: any
 
   constructor(public authService: AuthService, private router: Router, private service: ProcessTimeService, public toast: ToastrService,
-    private basicService: BasicService, public activatedRoute: ActivatedRoute) {
+    private basicService: BasicService, public activatedRoute: ActivatedRoute,
+    private userPermService: UserPermissionService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : "";
@@ -36,6 +38,10 @@ export class ProcessTimeComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData(this.sortOrder, this.sortBy, this.searchKey);
+  }
+
+  isAdmin() {
+    return this.userPermService.isAdmin()
   }
 
   getList(sortBy: string, sortOrder: string, searchKey: string) {

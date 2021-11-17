@@ -1,0 +1,69 @@
+<div class="card">
+    <div class="card-body pt-0">
+        <div class="row">
+            <div class="col-md-6 col-12 page-title">
+                <!-- <span>{{"busi-proc-config-procstep" | translate}}</span> -->
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="group-right-items row">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+                    <form class="app-search mr-2">
+                        <searchbox [id]='"searchForProcStep"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    </form>
+                    <button class="btn btn-primary" (click)="openCreateProcStepModal()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover fixed-width">
+                        <thead class="table-light">
+                            <tr >
+                                <th class="row-w-50">{{'global_name' | translate}}</th>
+                                <th class="text-center">{{'busi-proc-config-procstep_handling_time' | translate}}</th>
+                                <th class="text-center">{{'busi-proc-config-procstep_exp_warning_time' | translate}}</th>
+                                <th class="row-w-150 text-center">{{'global_action' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <!-- <perfect-scrollbar [config]="scrollbarConfig" style="height: 100%;"> -->
+                            <tbody *ngIf="showingProcSteps.length > 0">
+                                <tr *ngFor="let procstep of showingProcSteps;">
+                                    <td>
+                                        <p class="font-weight-bold mb-0">{{procstep.name}}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p *ngIf="!procstep.handlingTime" class="not-found-content mb-0" >{{'global_no-infor' | translate}}</p>
+                                        <p *ngIf="procstep.handlingTime" class="mb-0">{{procstep.handlingTime}}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p *ngIf="!procstep.upcExpWarningTime" class="not-found-content mb-0" >{{'global_no-infor' | translate}}</p>
+                                        <p *ngIf="procstep.upcExpWarningTime" class="mb-0">{{procstep.upcExpWarningTime}}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="openUpdateProcStepModal(procstep)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                        <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="openDeleteProcStepModal(procstep)"><span class="mdi mdi-delete text-danger"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody> 
+                        <!-- </perfect-scrollbar> -->
+                    </table>
+                    <div class="mt-2" *ngIf="showingProcSteps.length == 0">
+                        <i class="not-found-content">{{'busi-proc-config-procstep_not_found' | translate}}</i>
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div *ngIf="allProcSteps > 0">
+            <ngb-pagination 
+                [(page)]="page" (pageChange)="changePage($event)"
+                [pageSize]="pageSize" [collectionSize]="allProcSteps" [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [ellipses]="false"
+                aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end">
+            </ngb-pagination>
+        </div>
+    </div>
+</div>
+<create-proc-step [size]="'md'" (onClick)="submitActionProcStep($event)"></create-proc-step>
+<confirm-modal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

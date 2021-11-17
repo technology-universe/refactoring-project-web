@@ -59,7 +59,7 @@ export class LpgDetailCreateComponent implements OnInit {
     ngOnInit(): void {
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
             name: new FormControl('', [Validators.required]),
             districtCode: new FormControl(''),
             wardCode: new FormControl(''),
@@ -158,6 +158,9 @@ export class LpgDetailCreateComponent implements OnInit {
             typeDetail: typeDetailValue,
             shape: shape,
             businessLPGCode: form.planningCode ? form.planningCode : null,
+            planningStatus: {
+                code: "DANGQUYHOACH"
+            }
         }
         if (data.id.toString() === '' || data.id == null) {
             // Tạo mới
@@ -166,7 +169,7 @@ export class LpgDetailCreateComponent implements OnInit {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -300,7 +303,8 @@ export class LpgDetailCreateComponent implements OnInit {
             updatedAt: '',
             planningCode: '',
             lpgType: '',
-        })
+        });
+        this.lpgDetailService.districtWardCoord = null;
         this.listWardCodes = [];
         this.listDistrictCodes = [];
         this.listDetail = null;

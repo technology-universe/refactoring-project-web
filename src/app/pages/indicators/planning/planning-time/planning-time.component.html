@@ -30,22 +30,29 @@
                         <div *ngIf="allowEdit" class="group-right-items row">
                             <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"indicator-report-addData" | translate}}</button>
                         </div>
-                    </div>  
+                    </div>
 
+                    <br>
+                    
 
 
         <div class="table-responsive">
+            
+            <div class="title">
+                <span>{{planDetail.name}}</span>
+            </div>
+            
             <table class="table table-hover fixed-width">
-                <thead>
+                <!-- <thead>
                     <tr>
                         <th>{{'indicator-time' | translate}}</th>
                         <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                     </tr>
-                </thead>
+                </thead> -->
                 <tbody>
                     <tr *ngFor="let time of times | slice: (page-1) * pageSize : page * pageSize">
                         <td>{{time.name}}</td>
-                        <td class="text-center">
+                        <td class="text-center" style="width: 10%">
                             <button class="btn btn-action" title="{{'indicator-plan_buttonViewData' | translate}}"
                                 (click)="viewReport(time.id)"><span class="mdi mdi-format-list-bulleted
                                 mdi mdi-format-list-bulleted text-primary"></span></button>
@@ -57,7 +64,6 @@
                             <button *ngIf="allowEdit" class="btn btn-action" title="{{'global_delete' | translate}}"
                                 (click)="delete(time.id)"><span class="mdi mdi-delete text-danger"></span></button>
                         </td>
-                        <td class="text-center"></td>
                     </tr>
                 </tbody>
             </table>

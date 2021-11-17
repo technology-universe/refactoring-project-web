@@ -9,8 +9,11 @@ import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
 import { environment } from '@env/environment';
+import { Constant } from '@app/core/constant/api-main/Constant';
+import { CacheAll } from '@core/lib/cache';
+import { CacheConst } from '@app/core/constant/AnyConstant';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
 import { TargetModel } from '../../shared/models/target.model';
 import { TargetService } from '../../shared/services/target.service';
 import { PlanTargetModel } from '../../shared/models/plan-target.model';
@@ -26,16 +29,17 @@ import { IconService } from '../../shared/services/icon.service';
 	styleUrls: ['./target-create-modal.component.scss']
 })
 export class TargetCreateModalComponent implements OnInit {
-	apiUrl = environment.SYSTEM_API_URL.slice(0, -1);
+	apiUrl = environment.MAIN_API_URL;
+	folder = Constant.INDICATOR_ICON_DOWNLOAD.replace("{id}", "");
 
-	@ViewChild(FileUploadComponent) uploadFileModal;
-	@ViewChild('modal') private modalContent: TemplateRef<TargetCreateModalComponent>
+	@ViewChild('targetCreateModal') private modalContent: TemplateRef<TargetCreateModalComponent>
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
 	targetId: string;
 	planId: string;
-	report: string
+	reportId: string;
+	report: string;
 
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
@@ -56,21 +60,26 @@ export class TargetCreateModalComponent implements OnInit {
 	valueUnitName: string;
 	amountUnitName: string;
 
+	file: File;
+	isUpload: boolean;
+
 	constructor(public service: TargetService
 		, private planTargetService: PlanTargetService
 		, private unitService: UnitService
 		, private iconService: IconService
 
+		, private http: HttpClient
 		, private modalService: NgbModal
 		, public toast: ToastrService
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {
 		this.loadUnit();
-		this.loadIcon();
+		//this.loadIcon();
 		this.resetForm();
 		this.hideTree = true;
 		this.hideIcon = true;
+		this.isUpload = false;
 	}
 
 	resetForm() {
@@ -101,6 +110,8 @@ export class TargetCreateModalComponent implements OnInit {
 
 		this.hideTree = true;
 		this.hideIcon = true;
+		this.file = null;
+		this.isUpload = false;
 	}
 
 	open() {
@@ -134,6 +145,10 @@ export class TargetCreateModalComponent implements OnInit {
 		return this.actionFormGroup.get('parentText');
 	}
 
+	get iconId() {
+		return this.actionFormGroup.get('iconId');
+	}
+
 	get actionFormGroupComtrol() {
 		return this.actionFormGroup.controls;
 	}
@@ -153,7 +168,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	async loadIcon() {
 		try {
-			const result = <ApiReturnModel>await this.iconService.getList().toPromise();
+			const result = <ApiReturnModel>await this.iconService.search("2", this.reportId ? this.reportId : "description", "asc", "", "").toPromise();
 			if (result.code == 0) {
 				this.icons = result.data.filter(x => x.show == "1");
 			} else {
@@ -212,20 +227,52 @@ export class TargetCreateModalComponent implements OnInit {
 
 		data.parentId = (data.parentId == '' ? null : data.parentId);
 		data.iconId = (data.iconId == '' ? null : data.iconId);
+		data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
 		data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
 		data.planId = this.planId;
 		data.type = "1";
 
-		if (!data.valueUnitId) {
-			this.toast.error("Bạn chưa chọn đơn vị tính của trị giá");
+		if (!data.name || data.name == '') {
+			this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
 			return;
+		}
+
+		if (!data.valueUnitId) {
+			this.toast.error("Đơn vị tính là bắt buộc!");
+			return;
+		}
+
+		// Tạo icom mới
+		if(this.isUpload) {
+			const reqIconData = {
+				"type": "2",
+				"reportId": this.reportId,
+				"description": data.name,
+				"fileName": this.file.name,
+				"fileContentType": this.file.type,
+				"path": "",
+				"show": "1",
+			}
+			const resultIcon = <ApiReturnModel>await this.iconService.create(reqIconData).toPromise();
+			if (resultIcon.code == 0) {
+				let iconDetail : IconModel = resultIcon.data;
+				data.iconId = iconDetail.id;
+				this.uploadFile(iconDetail.id);
+			} else {
+				this.toast.error(resultIcon.message);
+			}
 		}
 
 		if (data.id.toString() === '') {
 			// Tạo mới
 			try {
 				const reqPlanTargetData = {
+					"reportId": this.reportId,
 					"report": this.report,
+					"type": data.type,
+					"name": data.name,
+					"description": data.description,
+					"parentId": data.parentId ? this.targets.find(x => x.id == data.parentId).planTargetId : null
 				}
 
 				const result = <ApiReturnModel>await this.planTargetService.create(reqPlanTargetData).toPromise();
@@ -272,6 +319,8 @@ export class TargetCreateModalComponent implements OnInit {
 		} else {
 			// Cập nhật
 			try {
+				data.planTargetId = null;
+
 				this.service.update(data).subscribe(rs => {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
@@ -312,18 +361,18 @@ export class TargetCreateModalComponent implements OnInit {
 			this.service.getByPlanId(this.planId, '').subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
-					let targets: TargetModel[] = result.data;
-
+					this.targets = result.data;
+					
 					// Loại bỏ chính Target khỏi danh sách Cha-Con
 					if(!this.isCreatePage) {
-						let exitsTarget = targets.find(x => x.id == this.targetDetail.id);
-						targets.splice(targets.indexOf(exitsTarget), 1);
+						let exitsTarget = this.targets.find(x => x.id == this.targetDetail.id);
+						this.targets.splice(this.targets.indexOf(exitsTarget), 1);
 					}
 
 					this.treeService = new TreeService();
 					this.treeService.showOrphan = false;
 					this.treeService.expandAll = false;
-					targets.forEach(x => {
+					this.targets.forEach(x => {
 						let treeNode = this.json2TreeNode(x);
 						let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
 						this.treeService.nodeArray.push(treeNodeItem);
@@ -410,32 +459,37 @@ export class TargetCreateModalComponent implements OnInit {
 		this.hideIcon = true;
 	}
 
-	openUploadFileModal() {
-		this.uploadFileModal.open();
+	onFileClick($event){
+		$event.target.value = '';
 	}
 
-	async submitUploadFile($event) {
-		if ($event) {
-			let a = document.createElement('a');
-			a.href = $event;
-			let uploadPath = a.href.replace(a.origin, "");
+	onFileSelected($event) {
+		this.file = $event.target.files[0] as File;
+		this.isUpload = true;
+	}
 
-			// Tạo IconModel
-			const reqObjectData = {
-				"description": uploadPath,
-				"path": uploadPath,
-				"show": "1",
-			}
+	onFileDelete(){
+		this.file = null;
+		this.isUpload = false;
+	}
 
-			const result = <ApiReturnModel>await this.iconService.create(reqObjectData).toPromise();
-			if (result.code == 0) {
-				let icon: IconModel = result.data;
+	uploadFile(iconId: string) {
+		if (this.isUpload && iconId) {
+			let token = CacheAll.getCookie(CacheConst.USER_TOKEN);
+			let mainApiUrl = environment.MAIN_API_URL;
 
-				this.actionFormGroup.patchValue({
-					"iconId": icon.id,
-					"iconImage": icon.description
-				});
-			}
+			const headers = new HttpHeaders({
+				'Authorization': 'Bearer ' + token
+			});
+			const formData = new FormData();
+			formData.append('file', this.file);
+
+			const url = mainApiUrl.concat(Constant.INDICATOR_ICON_UPLOAD).replace('{id}', iconId);
+			this.http.post(url, formData, { headers: headers }).subscribe(rs => {
+				this.toast.success(this.translate.instant("indicator-icon-upload-success"));
+			}, error => {
+				this.toast.error(this.translate.instant("indicator-icon-upload-fail"));
+			})
 		}
 	}
 }

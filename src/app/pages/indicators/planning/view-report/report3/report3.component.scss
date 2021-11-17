@@ -11,6 +11,11 @@
     width: 10% !important;
 }
 
+img.targetIcon {
+    height: 38px;
+    width: 38px;
+}
+
 :host ::ng-deep {
     .p-treetable-scrollable-body {
         margin-right: -8px !important;

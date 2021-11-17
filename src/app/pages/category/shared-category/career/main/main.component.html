@@ -29,7 +29,7 @@
                             *ngFor="let career of listCareer | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 45px;">{{career.code}}</td>
                             <td>{{career.name}}</td>
-                            <td class="text-center">
+                            <td *ngIf="checkPermission(currentObjClass, _permissionUpdateType) || checkPermission(currentObjClass, _permissionDeleteType)" class="text-center">
                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionUpdateType)" title="{{'global_edit' | translate}}"
                                     (click)="edit(career.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" *ngIf="checkPermission(currentObjClass, _permissionDeleteType)" title="{{'global_delete' | translate}}"

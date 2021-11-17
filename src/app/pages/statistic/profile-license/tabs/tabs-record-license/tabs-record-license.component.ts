@@ -6,6 +6,7 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-tabs-record-license',
@@ -23,6 +24,7 @@ export class TabsRecordLicenseComponent implements OnInit {
   objectData = [];
   newData = [];
   titleStatictis=[];
+  cri=[];
   type:string;
   static:any;
   layerFields: LayerFieldsModel[];
@@ -34,11 +36,13 @@ export class TabsRecordLicenseComponent implements OnInit {
   get dataRecord(): any { return this._dataRecord; }
   set dataRecord(dataRecord: any) {
     if (dataRecord != null) {
+      // debugger
       this.show=true;
-      this.titleStatictis = dataRecord.cri;
+      this.cri = dataRecord.cri;
       this.type=dataRecord.type;
       this.static= dataRecord.static;
       this.title= dataRecord.title;
+      this.genderDataHeader(this.cri,dataRecord.count);
       if (dataRecord.type == 'GP') {
         this.getLayerFields("PBCertificate", "");
         // this.selectItem(dataRecord.cri[0],0);
@@ -101,8 +105,18 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.dataTable = this.dataTableFilter.map((user, i) => ({ id: i + 1, ...user }))
       .slice((this.page - 1) * this.pageSize, (this.page - 1) * this.pageSize + this.pageSize);
   }
-
-  selectItem(item,id){
+  genderDataHeader(cri,data){
+    debugger
+    for(let i=0; i<data.length;i++){
+      let item = cri.filter(item => item.code === data[i].code);
+      if(item.length >0){
+        data[i].name = item[0].name;
+      }
+    }
+    this.titleStatictis= data;
+  }
+  selectItem(item, id) {
+    // debugger
     this.itemClicked =-1;
     if(this.type == 'GP'){
       this.getdataPBCert(item);
@@ -137,7 +151,8 @@ export class TabsRecordLicenseComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  async getdataPBDoc(item){
+  async getdataPBDoc(item) {
+    // debugger
     let url = await this.statistictService.checkDataCallApiRecordPBDoc(this.static,item.code);
     try {
       this.statistictService.createStatisticPBDocRecord("code", "asc", "", url).subscribe(rs => {
@@ -203,7 +218,13 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (obj instanceof Object) {
             this.allDataTable[i][key] = obj.name;
           }
-          _dataDetail[b[0].name] = this.allDataTable[i][key]
+          if (b.length == 0) {
+            _dataDetail[key] = this.allDataTable[i][key];
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this.allDataTable[i][key];
+          }
+          // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
         this.newData.push(_dataDetail);
       }
@@ -261,5 +282,8 @@ export class TabsRecordLicenseComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  saveExcel1(){
+    
   }
 }

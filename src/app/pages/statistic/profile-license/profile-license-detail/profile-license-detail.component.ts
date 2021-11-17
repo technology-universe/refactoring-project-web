@@ -27,11 +27,12 @@ export class ProfileLicenseDetailComponent implements OnInit {
   @Input()
   get data(): dataPBDoc { return this._data; }
   set data(data: dataPBDoc) {
+    debugger
     if (data != null) {
-      this.criteria = data.structure.criteria.values;
-      this.time = data.structure.times;
-      this.statistic = data.statistic;
-      this.department = data.structure.departments;
+      this.criteria = data.data.structure.criteria.values;
+      this.time = data.data.structure.times;
+      this.statistic = data.data.statistic;
+      this.department = data.data.structure.departments;
       this.type=data.type;
       this.title=data.title;
       this.loadAll(data);
@@ -39,7 +40,8 @@ export class ProfileLicenseDetailComponent implements OnInit {
         cri: data.cri,
         static: data.static,
         title:this.title,
-        type: this.type
+        type: this.type,
+        count: data.data.statistic
       }
     }
     if(data == null){

@@ -48,43 +48,45 @@ export class MainComponent implements OnInit {
     _permissionCreateType: PermissionType = PermissionType.create;
 
     constructor(public authService: AuthService, public service: DepartmentService, public toast: ToastrService, private routerService: Router,
-        public translate: TranslateService, private treeService: TreeService, private hideCateSvc: HideCategoryService, 
+        public translate: TranslateService, private treeService: TreeService, private hideCateSvc: HideCategoryService,
         private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
         this.loadTreeTable();
-        this.getCurrentObjClass();
+        // this.getCurrentObjClass();
     }
 
-    
-  checkPermission(objClass: ObjClassModel, type: PermissionType){
-    if (!objClass.id) return false;
-    return this.userPermService.checkPermission(objClass, type)
-  }
-
-  getCurrentObjClass(){
-    try {
-      this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ObjClassModel[];
-          for (let oc of data) {
-            if (oc.code.toLowerCase() === this.objClass.toLowerCase())  {
-              this.currentObjClass = oc;
-              break;
-            }
-          }
-          if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
+    isAdmin() {
+        return this.userPermService.isAdmin()
     }
-  }
+    // checkPermission(objClass: ObjClassModel, type: PermissionType) {
+    //     if (!objClass.id) return false;
+    //     return this.userPermService.checkPermission(objClass, type)
+    // }
+
+    // getCurrentObjClass() {
+    //     try {
+    //         this.userPermService.getObjClassByCode(this.objClass, "").subscribe(rs => {
+    //             let result = rs as ApiReturnModel;
+    //             if (result.code == 0) {
+    //                 let data = result.data as ObjClassModel[];
+    //                 for (let oc of data) {
+    //                     if (oc.code.toLowerCase() === this.objClass.toLowerCase()) {
+    //                         this.currentObjClass = oc;
+    //                         break;
+    //                     }
+    //                 }
+    //                 if (!this.currentObjClass.code) this.toast.error(this.translate.instant("permission-user_perm_obj_class_fail"));
+    //             } else {
+    //                 if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+    //             }
+    //         }, error => {
+    //             this.toast.error(error.statusText);
+    //         })
+    //     } catch (error) {
+    //         this.toast.error(error.statusText);
+    //     }
+    // }
 
     // json => tree
     json2TreeNode(jsonNode: any): TreeNode {
@@ -128,6 +130,7 @@ export class MainComponent implements OnInit {
                     this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
                     this.treeService.nodeArray = []
 
+                    //this.getCurrentObjClass();
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -147,7 +150,7 @@ export class MainComponent implements OnInit {
 
     search($event) {
         this.searchKey = $event['search_string'];
-        
+
         this.loadTreeTable();
     }
 

@@ -192,7 +192,7 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-
+        console.log({clickObjClass: this.clickObjClass});
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
@@ -311,24 +311,27 @@ export class MainComponent implements AfterViewInit {
 
   getClickData(e) {
     try {
-      this.mapService.getDataOnMapClick(this._objectId, [this.clickObjClass]).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let data = result.data as ClickResultModel;
-          if (data.data) {
-            for (let layer of this._layerlist.getAllLayers()) {
-              if (layer.code === data.objClass.code) {
-                this.selectedLayerToEditor = layer;
+      this.mapService.clearDraw();
+      if (this._objectId) {
+        this.mapService.getDataOnMapClick(this._objectId, [this.clickObjClass]).subscribe(rs => {
+          let result = rs as ApiReturnModel;
+          if (result.code == 0) {
+            let data = result.data as ClickResultModel;
+            if (data.data) {
+              for (let layer of this._layerlist.getAllLayers()) {
+                if (layer.code === data.objClass.code) {
+                  this.selectedLayerToEditor = layer;
+                }
               }
+              this._popup.open(data.objClass.name, data.data, data.objClass.code, data.objClass.subCode);
             }
-            this._popup.open(data.objClass.name, data.data, data.objClass.code, data.objClass.subCode);
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+        }, error => {
+          this.toast.error(error.statusText);
+        });
+      }
     } catch (error) {
       this.toast.error(error.statusText);
     }
@@ -844,7 +847,7 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode: string, layerSubCode: string, featureId: string, data: object) {
     let obj = this.dataProcessingForActionObj(data) as any;
-    // console.log({ objUpdate: obj });
+    console.log({ objUpdate: obj });
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;

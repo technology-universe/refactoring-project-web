@@ -9,6 +9,14 @@
   line-height: 1.3;
 }
 
+.breadcrumb-overflow{
+  white-space: nowrap;
+  width: 200px!important;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: inline-block;
+}
+
 .text-recommend {
   font-size: .8rem;
   color: #aaa;
@@ -262,6 +270,10 @@ button:disabled {
 
 .custom-select.edit-form:-moz-read-only {
   text-indent: -2px !important;
+}
+
+.custom-select:disabled {
+  cursor: not-allowed!important;
 }
 
 .middle-vertical {

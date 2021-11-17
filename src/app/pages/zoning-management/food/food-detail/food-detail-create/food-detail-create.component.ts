@@ -65,7 +65,7 @@ export class FoodDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -154,6 +154,9 @@ export class FoodDetailCreateComponent implements OnInit {
       careers: this.selectedCareer != [] ? this.selectedCareer : null,
       shape: shape,
       foodCode: data.foodCode ? data.foodCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -275,9 +278,10 @@ export class FoodDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       foodCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
-    this.listDistrictCodes = []
+    this.listDistrictCodes = [];
     this.listDetail = null;
     this.onClose.emit();
   }

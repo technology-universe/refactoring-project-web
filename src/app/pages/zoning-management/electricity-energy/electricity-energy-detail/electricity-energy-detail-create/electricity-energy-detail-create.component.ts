@@ -64,7 +64,7 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
   ngOnInit(): void {
     this.actionFormGroup = new FormGroup({
       id: new FormControl(''),
-      code: new FormControl('', [Validators.required]),
+      code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
       name: new FormControl('', [Validators.required]),
       districtCode: new FormControl(''),
       wardCode: new FormControl(''),
@@ -164,6 +164,9 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       typeOfEnergy: data.typeOfEnergy ? typeOfEnergyValue : null,
       shape: shape,
       electricityAndEnergyCode: data.electricityAndEnergyCode ? data.electricityAndEnergyCode : null,
+      planningStatus: {
+        code: "DANGQUYHOACH"
+      }
     }
     if (data.id.toString() === '' || data.id == null) {
       // Tạo mới
@@ -288,7 +291,8 @@ export class ElectricityEnergyDetailCreateComponent implements OnInit {
       createdAt: '',
       updatedAt: '',
       electricityAndEnergyCode: '',
-    })
+    });
+    this.service.districtWardCoord = null;
     this.listWardCodes = [];
     this.listDistrictCodes = []
     this.listDetail = null;

@@ -36,6 +36,9 @@
                                     <div *ngIf="actionFormGroupControl.code.errors.required">
                                         {{'zoning-management-ind-cluster-code-required' | translate}}
                                     </div>
+                                    <div *ngIf="actionFormGroupControl.code.errors?.minlength || actionFormGroupControl.code.errors?.maxlength" >
+                                        {{'zoning-management-code-length-invalid' | translate}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -173,7 +176,7 @@
                             <div class="col-lg-6 col-md-6">
                                 <input type="number" class="form-control form-control-lg" id="accOfIndClt"
                                     formControlName="accOfIndClt"
-                                    placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrical-cluster-land-area' | translate}}">
+                                    placeholder="{{'zoning-management-ind-cluster-accumulation-of-industrial-clusters' | translate}}">
                                 <div *ngIf="accOfIndClt.value && accOfIndClt.invalid" class="error-status">
                                     {{'zoning-management-ind-cluster-accOfIndClt-invalid' |
                                     translate}}

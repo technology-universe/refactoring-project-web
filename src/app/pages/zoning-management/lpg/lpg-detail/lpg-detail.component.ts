@@ -7,11 +7,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-import { LpgCreateComponent } from '../lpg-create/lpg-create.component';
+// import { LpgCreateComponent } from '../lpg-create/lpg-create.component';
 import { LpgDetailCreateComponent } from '../lpg-detail/lpg-detail-create/lpg-detail-create.component'
 import { LpgDetailModel } from '../../shared/models/lpg.model';
 import { LpgDetailService } from '../../shared/services/lpg-detail.service';
 import { LpgDetailDetailComponent } from './lpg-detail-detail/lpg-detail-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'lpg-detail',
@@ -59,7 +60,7 @@ export class LpgDetailComponent implements OnInit {
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
-    public activatedRoute: ActivatedRoute,
+    public activatedRoute: ActivatedRoute, private authService: AuthService,
     private lpgDetailService: LpgDetailService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
@@ -81,9 +82,9 @@ export class LpgDetailComponent implements OnInit {
         if (result.code == 0) {
           this.listLpgDetail = result.data;
           this.listLpgDetail = this.listLpgDetail.filter(item => item.typeDetail.code === type
-                                                            && item.businessLPGCode == this.lpgCode);
+            && item.businessLPGCode == this.lpgCode);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -117,10 +118,10 @@ export class LpgDetailComponent implements OnInit {
       this.lpgDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-lpg-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-lpg-det-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -148,7 +149,7 @@ export class LpgDetailComponent implements OnInit {
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   choseLocation() {
@@ -193,18 +194,18 @@ export class LpgDetailComponent implements OnInit {
   }
 
   closeLPGDetailCreate() {
-    this.typeLpg = this._lpgDetailCreate.typeLpg
-    this.lpgCode = this._lpgDetailCreate.lpgCode
+    this.typeLpg = this._lpgDetailCreate.typeLpg;
+    this.lpgCode = this._lpgDetailCreate.lpgCode;
 
     this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeLpg);
     this.isShowLpgDetailCreate = false;
   }
-  
+
   openDetailComponent(id: string) {
-    this._detailComponent.lpgDetailId = id
-    this._detailComponent.lpgCode = this.lpgCode
+    this._detailComponent.lpgDetailId = id;
+    this._detailComponent.lpgCode = this.lpgCode;
     this._detailComponent.typeLpg = this.typeLpg;
-    this._detailComponent.open()    
+    this._detailComponent.open();
   }
 
   closeDetailComponent() {

@@ -14,7 +14,7 @@ import { CacheAll } from '@core/lib/cache';
     providedIn: 'root'
 })
 export class ProcessTimeService {
-    apiUrl = environment.MAIN_API_URL;
+    mainApiUrl = environment.MAIN_API_URL;
     token: string
 
     constructor(private http: HttpClient, public translate: TranslateService) { 
@@ -22,7 +22,7 @@ export class ProcessTimeService {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.PROCESS_TIME_GET_LIST).replace("{searchKey}", searchKey)
+        const url = this.mainApiUrl.concat(Constant.PROCESS_TIME_GET_LIST).replace("{searchKey}", searchKey)
                                                                 .replace("{sortBy}", sortBy)
                                                                 .replace("{sortOrder}", sortOrder)
         const headers = new HttpHeaders({
@@ -34,7 +34,7 @@ export class ProcessTimeService {
     }
 
     getById(id: string){
-        const url = this.apiUrl.concat(Constant.PROCESS_TIME_GET_BY_ID).replace('{id}', id)
+        const url = this.mainApiUrl.concat(Constant.PROCESS_TIME_GET_BY_ID).replace('{id}', id)
         
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -50,7 +50,7 @@ export class ProcessTimeService {
           'Authorization': 'Bearer ' + this.token
         });
         
-        const url = this.apiUrl.concat(Constant.PROCESS_TIME_LIST_PAGING)
+        const url = this.mainApiUrl.concat(Constant.PROCESS_TIME_LIST_PAGING)
                                     .replace("{page}", "" + page)
                                     .replace("{sort}", sort)
                                     .replace("{sortBy}", sortBy)

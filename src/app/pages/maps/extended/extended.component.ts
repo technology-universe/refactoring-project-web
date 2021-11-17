@@ -1,0 +1,44 @@
+import { Component, OnInit } from '@angular/core';
+import { LayerListModel } from '@shared/models/layerlist.model';
+import { Router } from "@angular/router";
+import { ApiReturnModel } from '@shared/models/global.model';
+import { AuthService } from '@app/core/services/auth/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { LayerListService } from '@core/services/layerlist/layerlist.service';
+
+@Component({
+  selector: 'app-extended',
+  templateUrl: './extended.component.html',
+  styleUrls: ['./extended.component.scss']
+})
+export class ExtendedComponent implements OnInit {
+  listLayers: LayerListModel[] = [];
+
+  constructor(private authService: AuthService, private router: Router, private layerListService:LayerListService, public toast: ToastrService) {
+  }
+
+  ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData(){
+    try {
+      this.layerListService.getListByFuncCode("FMITDE", "asc", "name", "").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.listLayers = result.data as LayerListModel[];
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  viewDetail(layer: LayerListModel){
+    this.router.navigate(['data-management/extended/' + layer.code], {queryParams: {}});
+  }
+}
