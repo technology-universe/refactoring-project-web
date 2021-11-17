@@ -11,6 +11,7 @@ import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.compo
 import { PopupConfig } from '@reused/shared/config/popup.config';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
+import { CreateComponent } from './create/create.component';
 
 @Component({
   selector: 'link-table-mng',
@@ -26,6 +27,7 @@ export class LinkTableMngComponent implements OnInit {
   @Input() centerPage:boolean;
   @Input() size: string;
   @ViewChild('linkTableMngModal') modal: any;
+  @ViewChild(CreateComponent) _actionModal: CreateComponent;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -42,6 +44,9 @@ export class LinkTableMngComponent implements OnInit {
   showingData: any = [];
   page: number = 1;
   pageSize: number = 5;
+  searchKey: string = "";
+
+  isShowLoading: boolean = false;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { }
@@ -136,9 +141,11 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   loadData(childCode, parentCode) {
+    this.isShowLoading = true;
     try {
       this.mapService.getLinkTableByCode(childCode, parentCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
+        this.isShowLoading = false;
         if (result.code == 0) {
           this.showingData = result.data;
           this.getLayerFields(this.childData.code, this.childData.subCode);
@@ -146,9 +153,11 @@ export class LinkTableMngComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
+        this.isShowLoading = false;
         this.toast.error(error.statusText);
       })
     } catch (error) {
+      this.isShowLoading = false;
       this.toast.error(error.statusText);
     }
   }
@@ -173,5 +182,27 @@ export class LinkTableMngComponent implements OnInit {
     } else {
       return null;
     }
+  }
+
+  search($event){
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    //this.loadData(this.childData.code, this.parentData.code, this.searchKey);
+  }
+
+  create() {
+    this._actionModal.open(this.childData, "create", null, this.parentData.code);
+  }
+
+  update(data){
+    this._actionModal.open(this.childData, "update", data, this.parentData.code);
+  }
+
+  delete(data){
+    // this._actionModal.open(this.childData, "update", data, this.parentData.code);
+  }
+
+  onActionSuccess(){
+    this.loadData(this.childData.code, this.parentData.code);
   }
 }

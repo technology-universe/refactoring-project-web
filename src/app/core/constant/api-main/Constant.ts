@@ -437,6 +437,7 @@ export const Constant = {
 
     //INDICATOR
     INDICATOR_REPORT_LIST: 'IndicatorReport',
+    INDICATOR_REPORT_DETAIL: 'IndicatorReport/{id}',
     INDICATOR_REPORT_UPDATE: 'IndicatorReport/{id}',
 
     INDICATOR_PLAN_LIST: 'IndicatorPlan',

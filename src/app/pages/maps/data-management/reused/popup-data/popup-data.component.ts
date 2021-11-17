@@ -163,9 +163,12 @@ export class PopupDataComponent implements OnInit {
     this.linkTable = [];
     if (Basic.checkValidJSONString(this.currentLayer.extra)) {
       let extraData = JSON.parse(this.currentLayer.extra)
-      if (extraData.childs) this.linkTable = extraData.childs;
+      if (extraData.childs) {
+        for (let item of extraData.childs) {
+          this.linkTable.push(this.processAndRenderColorAndIcon(item))
+        }
+      }
     }
-    console.log(this._data)
   }
 
   close(){
@@ -365,6 +368,50 @@ export class PopupDataComponent implements OnInit {
   //#region Link Table
   openLinkTableModal(child: ChildTableModel) {
     this._linkTableModal.open(child, this._data);
+  }
+
+  processAndRenderColorAndIcon(child: ChildTableModel){
+    let icon = "mdi mdi-file-table-box";
+    let color = "success";
+
+    if (child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-alert-outline";
+      color = "warning";
+    }
+
+    if (child.name.toLowerCase().includes("sản lượng")) {
+      icon = "mdi mdi-weight-kilogram";
+      color = "primary";
+    }
+
+    if (child.name.toLowerCase().includes("thiết bị") && child.name.toLowerCase().includes("sự cố")) {
+      icon = "mdi mdi-fire-extinguisher";
+      color = "danger";
+    }
+
+    if (child.name.toLowerCase().includes("chi tiết")) {
+      icon = "mdi mdi-order-alphabetical-ascending";//mdi-information-outline
+      color = "info";
+    }
+
+    if (child.name.toLowerCase().includes("doanh thu")) {
+      icon = "mdi mdi-currency-usd";
+      color = "warning";
+    }
+
+    child["iconCode"] = icon;
+    child["btnColor"] = color;
+
+    console.log(child)
+
+    return child;
+  }
+
+  formatLinkTableData(){
+    for (let child of this.linkTable) {
+      child = this.processAndRenderColorAndIcon(child);
+    }
+    console.log(this.linkTable)
   }
   //#endregion
 }
