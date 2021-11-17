@@ -99,31 +99,31 @@ export class MallCreateComponent implements OnInit {
     }
 
     get numOfMallsCanPln() {
-        return this.actionFormGroup.get('numOfMallsCanPln')
+        return this.actionFormGroup.get('numOfMallsCanPln');
     }
 
     get numOfUpgMalls() {
-        return this.actionFormGroup.get('numOfUpgMalls')
+        return this.actionFormGroup.get('numOfUpgMalls');
     }
 
     get numOfDslMalls() {
-        return this.actionFormGroup.get('numOfDslMalls')
+        return this.actionFormGroup.get('numOfDslMalls');
     }
 
     get requiredArea() {
-        return this.actionFormGroup.get('requiredArea')
+        return this.actionFormGroup.get('requiredArea');
     }
 
     get costPlanning() {
-        return this.actionFormGroup.get('costPlanning')
+        return this.actionFormGroup.get('costPlanning');
     }
 
     get totalMallsPln() {
-        return this.actionFormGroup.get('totalMallsPln')
+        return this.actionFormGroup.get('totalMallsPln');
     }
 
     get isActive() {
-        return this.actionFormGroup.get('isActive')
+        return this.actionFormGroup.get('isActive');
     }
 
     get actionFormGroupControl() {
@@ -168,6 +168,9 @@ export class MallCreateComponent implements OnInit {
     }
 
     initFormGroup() {
+        let defautlActive = false;
+        if (this.isCreatePage) defautlActive = true;
+        else defautlActive = false;
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -180,12 +183,12 @@ export class MallCreateComponent implements OnInit {
             requiredArea: new FormControl('', [Validator.FloatValidator]),
             costPlanning: new FormControl('', [Validator.FloatValidator]),
             totalMallsPln: new FormControl('', [Validator.IntegerValidator]),
-            isActive: new FormControl('1'),
+            isActive: new FormControl(defautlActive),
         });
     }
 
     back() {
-        this.close()
+        this.close();
     }
 
     submit() {
@@ -212,9 +215,12 @@ export class MallCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.mallId = result.data.id;
-                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
+
+                        this.mallId = result.data.id;
+                        this.modeView = "edit";
+                        this.isDisabledButton = false;
+                        this.open();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -232,7 +238,7 @@ export class MallCreateComponent implements OnInit {
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
 
-                        this.close()
+                        this.close();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -249,25 +255,26 @@ export class MallCreateComponent implements OnInit {
     //#region event emitter
     open() {
         this.isHidden = false;
-        this.initFormGroup();
-        this.getStage()
+        this.getStage();
         if (this.mallId !== "") {
             this.isCreatePage = false;
+            this.initFormGroup();
             this.loadData();
         } else {
             this.isCreatePage = true;
+            this.initFormGroup();
             this.isDisabledButton = true;
             this.actionFormGroup.patchValue({
                 stageCode: this.passStageCode
-            })
+            });
         }
     }
 
     close() {
         this.isHidden = true;
         // reset value
-        this.mallDetail = null
-        this.liststageCodes = []
+        this.mallDetail = null;
+        this.liststageCodes = [];
         this.isDisabledButton = false;
         //
         this.onClose.emit();

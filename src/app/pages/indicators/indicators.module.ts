@@ -9,9 +9,10 @@ import { YearCreateModalComponent } from './year/year-create-modal/year-create-m
 import { OriginCreateModalComponent } from './year/origin-create-modal/origin-create-modal.component';
 import { IconComponent } from './icon/icon.component';
 import { IconCreateModalComponent } from './icon/icon-create-modal/icon-create-modal.component';
+import { IconSelectModalComponent } from './icon/icon-select-modal/icon-select-modal.component';
 
 @NgModule({
-  declarations: [YearComponent, YearCreateModalComponent, OriginCreateModalComponent, IconComponent, IconCreateModalComponent],
+  declarations: [YearComponent, YearCreateModalComponent, OriginCreateModalComponent, IconComponent, IconCreateModalComponent, IconSelectModalComponent],
   imports: [
     CommonModule,
     SharedModule,

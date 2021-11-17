@@ -119,3 +119,11 @@ export class ObjTypeModel {
     name: string;
     objClass: string;
 }
+
+export class ChildTableModel {
+    code: string;
+    subCode: string;
+    name: string;
+    iconCode?: string;
+    btnColor?: string;
+}

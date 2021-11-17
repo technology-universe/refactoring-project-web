@@ -144,4 +144,19 @@ export class LayerListService {
     const url = this.systemApiUrl.concat(Constant.FUNC_MODULE_CRUD).replace("{id}", id);    
     return this.http.put(url, data, {headers: headers});
   }
+
+  getObjClassByCodeAndSubCode(layerCode: string, layerSubCode: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_LIST_BY_CODE)
+                              .replace("{code}", layerCode);
+
+    if (layerSubCode) url = url.replace("{subCode}", layerSubCode)
+    else url = url.replace("&subCode={subCode}", "")
+    
+    return this.http.get(url, {headers: headers});
+  }
 }
