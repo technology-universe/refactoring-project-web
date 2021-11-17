@@ -33,8 +33,8 @@ export const BusiProcConstant = {
     LIST_PAGING_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/{id}',
     // Tiêu chí thẩm định
-    LIST_CRITERIA: 'PBCriteria?searchKey={searchKey}',
-    LIST_PAGING_CRITERIA: 'PBCriteria​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
+    LIST_CRITERIA: 'PBCriteria?admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}&searchKey={searchKey}',
+    LIST_PAGING_CRITERIA: 'PBCriteria​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}',
     CRUD_CRITERIA: 'PBCriteria/{id}',
     // Loại tiêu chí thẩm định
     LIST_CRITERIA_TYPE: 'PBCriteriaType?searchKey={searchKey}',
@@ -51,5 +51,7 @@ export const BusiProcConstant = {
     GET_PROC_STEP_BY_ID: 'PBProcStep?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     GET_PROC_STEP_LINK_BY_ID: 'PBProcStepLink?admstrProcedId={admstrProcedId}&admstrProcedSectorId={admstrProcedSectorId}',
     
-    GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}'
+    GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
+
+    OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
 }

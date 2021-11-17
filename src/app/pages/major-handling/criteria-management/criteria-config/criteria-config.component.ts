@@ -13,10 +13,15 @@ import { BasicService } from '@core/services/basic/basic.service';
 })
 export class CriteriaConfigComponent implements OnInit {
   // Các component con tạo bên trong thư mục criteria-config để dễ quản lý
+  admstrProcedData: any
   constructor( private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { }
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
+      this.admstrProcedData = this.routerService.getCurrentNavigation().extras.state.returnData;
+      console.log(this.routerService.getCurrentNavigation().extras.state)
+    }
 
   ngOnInit(): void {
+    
   }
 
   back(){
