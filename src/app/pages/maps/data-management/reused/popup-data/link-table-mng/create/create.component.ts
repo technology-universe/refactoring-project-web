@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import {NgbModal, ModalDismissReasons, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LayerFieldsModel, LayerListModel, ChildTableModel } from '@shared/models/layerlist.model';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { MapService } from '@core/map/services/map.service';
@@ -10,6 +10,7 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { AutoFormProcess } from "@core/lib/auto-form-process";
 
 @Component({
   selector: 'action-link-table',
@@ -32,7 +33,7 @@ export class CreateComponent implements OnInit {
   childLayer: LayerListModel = new LayerListModel;
   childFields: LayerFieldsModel[] = [];
   parentCode: string = "";
-  notShowingFields: string[] = ["id", "createdat", "updatedat", "statusupdat", "shape"];
+  notShowingFields: string[] = ["id", "createdat", "code", "updatedat", "statusupdat", "shape"];
 
   showingData: any;
   updateDataId: string = "";
@@ -71,6 +72,7 @@ export class CreateComponent implements OnInit {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
     this.showingData = actionData;
+    console.log(this.showingData)
     this.childData = data;
     this.actionType = actionType;
     this.parentCode = parentCode;
@@ -159,130 +161,15 @@ export class CreateComponent implements OnInit {
     }
   }
 
-  checkShowingField(field: string){
-    let allowFields = ["id","code", "createdat", "updatedat", "statusupdat", "shape"]
-    if (allowFields.includes(field.toLowerCase())) return false;
-    else return true;
-  }
-
   filterNotInputFields() {
-    this._returnData = {};
-    for (let field of this.childFields){
-      if (this.checkShowingField(field.code)) {
-        if (field.dataType === "string") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this.isCreateModal ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-
-        if ((field.dataType === "ObjType" || field.dataType === "EconomicSector") && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this.isCreateModal) value = null
-          else value = this.showingData[Basic.lowercaseFirstLetter(field.code)] ? this.showingData[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
-          this._returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if (field.componentUI == "Combobox(MultiChoice)") {
-          let value;
-          if (this.isCreateModal)  {
-            value = null
-          } else {
-            let currentValue = this.showingData[Basic.lowercaseFirstLetter(field.code)] ? this.showingData[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue){
-              value = [];
-              for (let item of currentValue){
-                value.push(item.code)
-              }
-            } else {
-              value = null;
-            }
-          } 
-          this._returnData[field.code] = {
-            type: "ArrayObjType",
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: this.isCreateModal ? null : value,//dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-        
-        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value:  this.isCreateModal ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
-
-        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value:  this.isCreateModal ? null : this.showingData[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
-      }
-    }
-    console.log(this._returnData);
+    this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
+    console.log(this._returnData)
   }
   //#endregion
 
   //#region submit data
-  dataProcessingForActionObj(data){
-    let obj = {}
-    for (const [key, value] of Object.entries(data)) {
-      let _value = value as any
-      if ((_value.type == "ObjType" || _value.type == "EconomicSector") && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] = {
-            code: _value.value
-          }
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
-        if (_value.value) {
-          let stringArr = _value.value as string[];
-          let arr = [];
-          for (let i of stringArr) {
-            arr.push({
-              code: i
-            })
-          }
-          obj[key] = arr;
-        } else {
-          obj[key] = null
-        }
-      } else if (_value.type == "string"){
-        obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
-      } else {
-        obj[key] = _value.value;
-      }
-    }
-    return obj;
-  }
-
   submit(){
-    let data = this.dataProcessingForActionObj(this._returnData);
+    let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data["Code"] = this.parentCode;
     console.log(data)
     if (this.isCreateModal) this.create(data)

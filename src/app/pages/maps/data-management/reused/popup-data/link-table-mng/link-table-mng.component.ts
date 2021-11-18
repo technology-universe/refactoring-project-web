@@ -28,6 +28,10 @@ export class LinkTableMngComponent implements OnInit {
   @Input() size: string;
   @ViewChild('linkTableMngModal') modal: any;
   @ViewChild(CreateComponent) _actionModal: CreateComponent;
+  @ViewChild(ConfirmModalComponent) _deleteModal: ConfirmModalComponent;
+  title: string = "global_delete_title";
+  subTitle: string = "global_delete_subtitle";
+  modalType: string = "delete";
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -169,11 +173,18 @@ export class LinkTableMngComponent implements OnInit {
       if (key.toLowerCase() === objField.code.toLowerCase()) returnData = value;
     } 
     if (returnData) {
-      let checkTypeReturnString = ["string", "double", "int", "number"];
-
+      let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
       if ((objField.dataType === "ObjType" || objField.dataType === "EconomicSector") && objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
-      if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.lenght;
+      if (objField.componentUI == "Combobox(MultiChoice)") {
+        if (returnData && returnData.length > 0) {
+          returnVal = ""
+          for (let data of returnData) {
+            if (returnVal == "") returnVal = returnVal.concat(data.name);
+            else returnVal = returnVal.concat(";" + data.name);
+          }
+        }
+      } 
       if (objField.dataType === "Date") returnVal = Basic.formatDate(returnData);
       if (objField.dataType === "DateTime") returnVal = Basic.formatDateTime(returnData);
 
@@ -199,10 +210,30 @@ export class LinkTableMngComponent implements OnInit {
   }
 
   delete(data){
-    // this._actionModal.open(this.childData, "update", data, this.parentData.code);
+    this._deleteModal.open(data.id)
   }
 
   onActionSuccess(){
     this.loadData(this.childData.code, this.parentData.code);
+  }
+
+  deleteData($event){
+    let id = $event;
+    this._deleteModal.close();
+    try {
+      this.mapService.deleteFeatureFromLayer(this.childData.code, this.childData.subCode, id).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.toast.success(this.translate.instant("global_delete_success"));
+          this.loadData(this.childData.code, this.parentData.code);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 }
