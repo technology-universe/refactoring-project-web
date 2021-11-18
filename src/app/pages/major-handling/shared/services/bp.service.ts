@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BusiProcConstant } from '@core/constant/api-main/BusiProcConstant';
 import { CacheAll } from '@core/lib/cache';
-import { ActionProcessModel, ActionProcStepModel, UpdateProcessModel } from '../models/bp.model';
+import { ActionProcessModel, ActionProcStepModel, CriteriaModel, UpdateProcessModel } from '../models/bp.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
@@ -361,6 +361,87 @@ export class BPService {
     
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_BASE_STEP).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
+  }
+  //#endregion
+
+  //#region Tiêu chí thẩm định
+  listCriterias(searchKey: string, procedSectorId: string, parentId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_CRITERIA).replace("{searchKey}", searchKey)
+      .replace("{admstrProcedSectorId}", procedSectorId)
+      .replace("{parentId}", parentId)
+    
+    return this.http.get(url, { headers: headers });
+  }
+
+  listPagingCriterias(page: number, sort: string, sortBy: string, searchKey: string, procedSector: string, parentId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_CRITERIA)
+      .replace("{page}", "" + page)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey)
+      .replace("{admstrProcedSectorId}", procedSector)
+      .replace("{parentId}", parentId)
+    return this.http.get(url, { headers: headers });
+  }
+
+  createCriteria(data: CriteriaModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("/{id}","");
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  readCriteria(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
+    return this.http.get(url, {headers: headers});
+  }
+
+  updateCriteria(id: string, data: CriteriaModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  deleteCriteria(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_CRITERIA).replace("{id}", id);
+    return this.http.delete(url, {headers: headers});
+  }
+
+  readObjType(objClass: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.OBJTYPE_BY_OBJCLASS).replace("{objClass}", objClass);
+    return this.http.get(url, {headers: headers});
   }
   //#endregion
 }

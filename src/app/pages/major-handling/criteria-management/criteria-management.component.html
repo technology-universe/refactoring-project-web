@@ -14,8 +14,16 @@
             </ol>
         </nav>
     </div>
-    <!-- <div class="card full-height">
-        
-    </div> -->
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+            <proced-sector-selection (onSelectedProcedSector)="onSelectedProcedSector($event)" class="w-100"></proced-sector-selection>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 p-1 stretch-card">
+            <main-criteria-selection (onSelectedCriteria)="onSelectedCriteria($event)" class="w-100"></main-criteria-selection>
+        </div>
+        <div class="col-lg-4 col-md-12 col-12 p-1 stretch-card">
+            <sub-criteria-list class="w-100"></sub-criteria-list>
+        </div>
+    </div>
 </div>
 <!-- Thêm mới/chỉnh sửa tiêu chí thẩm định (cha - con) sử dụng 01 modal ở CreateComp -->
