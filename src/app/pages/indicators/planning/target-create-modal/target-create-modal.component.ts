@@ -230,7 +230,7 @@ export class TargetCreateModalComponent implements OnInit {
 		data.valueUnitId = data.valueUnitId == '' ? null : data.valueUnitId;
 		data.amountUnitId = data.amountUnitId == '' ? null : data.amountUnitId;
 		data.planId = this.planId;
-		data.type = "1";
+		data.type = "2";
 
 		if (!data.name || data.name == '') {
 			this.toast.error("Tên chỉ tiêu là bắt buộc. Có độ dài từ 1 đến 1024 ký tự!");
@@ -340,8 +340,7 @@ export class TargetCreateModalComponent implements OnInit {
 	}
 
 
-
-
+	
 	json2TreeNode(jsonNode: any): TreeNode {
 		let newNode: TreeNode = {
 			leaf: jsonNode.childCount == 0,

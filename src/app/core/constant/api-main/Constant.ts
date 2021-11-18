@@ -442,8 +442,7 @@ export const Constant = {
 
     INDICATOR_PLAN_LIST: 'IndicatorPlan',
     INDICATOR_PLAN_DETAIL: 'IndicatorPlan/{id}',
-    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    INDICATOR_PLAN_SEARCH_BYYEAR: "IndicatorPlan/GetListByYear?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}",
+    INDICATOR_PLAN_SEARCH: "IndicatorPlan?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&year={year}",
     INDICATOR_PLAN_CREATE: 'IndicatorPlan',
     INDICATOR_PLAN_UPDATE: 'IndicatorPlan/{id}',
     INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
@@ -454,7 +453,9 @@ export const Constant = {
     INDICATOR_PLANFORECAST_UPDATE: 'IndicatorPlanForecast/{id}',
     INDICATOR_PLANFORECAST_DELETE: "IndicatorPlanForecast/{id}",
 
+    INDICATOR_PLANTARGET_LIST: 'IndicatorPlanTarget',
     INDICATOR_PLANTARGET_DETAIL: 'IndicatorPlanTarget/{id}',
+    INDICATOR_PLANTARGET_SEARCH: "IndicatorPlanTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     INDICATOR_PLANTARGET_CREATE: 'IndicatorPlanTarget',
     INDICATOR_PLANTARGET_UPDATE: 'IndicatorPlanTarget/{id}',
     INDICATOR_PLANTARGET_DELETE: "IndicatorPlanTarget/{id}",
