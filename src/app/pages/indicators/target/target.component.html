@@ -36,8 +36,8 @@
                                     </div>
                                 </form>
 
-                                <p-treeTable [scrollable]="true" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
-                                    selectionMode="checkbox" [(selection)]="treeService.selectedNode"
+                                <p-treeTable [scrollable]="true" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                    selectionMode="checkbox"
                                     styleClass="p-treetable-sm">
                                     <ng-template pTemplate="header">
                                         <tr>
@@ -80,7 +80,7 @@
                                 </div>
 
                                 <div class="table-responsive">
-                                    <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+                                    <p-treeTable [value]="treeNodeTargets" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
                                         <ng-template pTemplate="header">
                                             <tr>
                                                 <th>{{'indicator-target-name' | translate}}</th>
@@ -107,11 +107,6 @@
                                             </tr>
                                         </ng-template>
                                     </p-treeTable>
-                                    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
-                                    [boundaryLinks]="true" aria-label="Default pagination"
-                                    class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-                                    [ellipses]="false"
-                                    (pageChange)="onPageChange()"></ngb-pagination>
                                 </div>
                             </ng-template>
                         </ngb-tab>

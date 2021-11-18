@@ -22,6 +22,7 @@ import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
 import { IconModel } from '../../shared/models/icon.model';
 import { IconService } from '../../shared/services/icon.service';
+import { ReportModel } from '../../shared/models/report.model';
 
 @Component({
 	selector: 'app-target-create-modal',
@@ -38,9 +39,8 @@ export class TargetCreateModalComponent implements OnInit {
 
 	targetId: string;
 	planId: string;
-	reportId: string;
-	report: string;
-
+	report: ReportModel;
+	
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
 	targetDetail: TargetModel;
@@ -168,7 +168,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	async loadIcon() {
 		try {
-			const result = <ApiReturnModel>await this.iconService.search("2", this.reportId ? this.reportId : "description", "asc", "", "").toPromise();
+			const result = <ApiReturnModel>await this.iconService.search("2", this.report.reportId ? this.report.reportId : "description", "asc", "", "").toPromise();
 			if (result.code == 0) {
 				this.icons = result.data.filter(x => x.show == "1");
 			} else {
@@ -246,7 +246,7 @@ export class TargetCreateModalComponent implements OnInit {
 		if(this.isUpload) {
 			const reqIconData = {
 				"type": "2",
-				"reportId": this.reportId,
+				"reportId": this.report.reportId,
 				"description": data.name,
 				"fileName": this.file.name,
 				"fileContentType": this.file.type,
@@ -267,8 +267,7 @@ export class TargetCreateModalComponent implements OnInit {
 			// Tạo mới
 			try {
 				const reqPlanTargetData = {
-					"reportId": this.reportId,
-					"report": this.report,
+					"reportId": this.report.reportId,
 					"type": data.type,
 					"name": data.name,
 					"description": data.description,

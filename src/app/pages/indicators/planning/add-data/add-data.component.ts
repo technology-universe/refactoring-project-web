@@ -206,9 +206,9 @@ export class AddDataComponent implements OnInit {
                     }
                 }
 
-                if(this.planDetail.report == "1") {
+                if(this.planDetail.report.reportType == "1") {
                     this.scrollHeight = (window.innerHeight - 350).toString() + "px";
-                } else if(this.planDetail.report == "2") {
+                } else if(this.planDetail.report.reportType == "2") {
                     this.scrollHeight = (window.innerHeight - 430).toString() + "px";
                 } else {
                     this.scrollHeight = (window.innerHeight - 410).toString() + "px";

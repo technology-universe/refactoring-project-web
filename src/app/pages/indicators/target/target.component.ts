@@ -22,6 +22,7 @@ import { ReportService } from '../shared/services/report.service';
 })
 export class TargetComponent implements OnInit {
 	targets: TargetModel[] = [];
+	planTargets: PlanTargetModel[] = [];
 
 	page: number = 1;
 	pageSize: number = 10;
@@ -31,14 +32,14 @@ export class TargetComponent implements OnInit {
 	sortOrder: string = '';
 
 	loading: boolean;
-	treeNodes: TreeNode[] = [];
-	trees: TreeNode[] = [];
-
+	
 	reportId: string;
 	reports: ReportModel[] = [];
 
 	treeNodePlanTargets: TreeNode[] = [];
-    treeService: TreeService;
+	treeNodeTargets: TreeNode[] = [];
+    treeServicePlanTarget: TreeService;
+	treeServiceTarget: TreeService;
 
 	//delete modal
 	@ViewChild(ConfirmModalComponent) deleteModal;
@@ -57,13 +58,15 @@ export class TargetComponent implements OnInit {
 		, public toast: ToastrService
 		, private routerService: Router
 		, public translate: TranslateService) {	
-		this.treeService = new TreeService();
-		this.treeService.expandAll = true;
+			this.treeServicePlanTarget = new TreeService();
+			this.treeServicePlanTarget.expandAll = true;
+			this.treeServiceTarget = new TreeService();
+			this.treeServiceTarget.expandAll = true;
 	}
 
 	ngOnInit(): void {
 		this.loadReport();
-		//this.loadPlanTarget();
+		this.loadPlanTarget();
 		//this.loadTargets();
 	}
 
@@ -125,8 +128,8 @@ export class TargetComponent implements OnInit {
 						treeNodes.push(this.json2TreeNode(target));
 					}
 
-					this.trees = treeNodes
-					this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
+					//this.trees = treeNodes
+					//this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
 				} else {
 					this.toast.error(result.message);
 				}
@@ -142,21 +145,21 @@ export class TargetComponent implements OnInit {
 
 	loadPlanTarget() {
         try {            
-            this.planTargetService.getList().subscribe(rs => {
+            this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId)).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
-                    this.targets = result.data;
+                    this.planTargets = result.data;
 
-                    this.treeService = new TreeService();
-                    this.treeService.expandAll = true;
-                    this.targets.forEach(x => {
+                    this.treeServicePlanTarget = new TreeService();
+                    this.treeServicePlanTarget.expandAll = true;
+                    this.planTargets.forEach(x => {
                         let treeNode = this.json2TreeNode(x);
                         let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
+                        this.treeServicePlanTarget.nodeArray.push(treeNodeItem);
                     });
-                    this.treeService.buildTree();
+                    this.treeServicePlanTarget.buildTree();
 
-                    this.treeNodePlanTargets = this.treeService.treeNodes;
+                    this.treeNodePlanTargets = this.treeServicePlanTarget.treeNodes;
 
                 } else {
                     this.toast.error(result.message);
@@ -170,7 +173,7 @@ export class TargetComponent implements OnInit {
     }
 
 	onPageChange() {
-		this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+		//this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
 	}
 
 	onNodeExpand(event) {
@@ -188,7 +191,7 @@ export class TargetComponent implements OnInit {
 						node.children.push(this.json2TreeNode(department));
 					}
 
-					this.treeNodes = [...this.treeNodes];
+					//this.treeNodes = [...this.treeNodes];
 				} else {
 					this.toast.error(result.message);
 				}
