@@ -109,63 +109,63 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     get accOfIndClt() {
-        return this.actionFormGroup.get('accOfIndClt')
+        return this.actionFormGroup.get('accOfIndClt');
     }
 
     get accOfIndCltLandArea() {
-        return this.actionFormGroup.get('accOfIndCltLandArea')
+        return this.actionFormGroup.get('accOfIndCltLandArea');
     }
 
     get fillRate() {
-        return this.actionFormGroup.get('fillRate')
+        return this.actionFormGroup.get('fillRate');
     }
 
     get economicSectors() {
-        return this.actionFormGroup.get('economicSectors')
+        return this.actionFormGroup.get('economicSectors');
     }
 
     get maxArea() {
-        return this.actionFormGroup.get('maxArea')
+        return this.actionFormGroup.get('maxArea');
     }
 
     get maxAreaAftExp() {
-        return this.actionFormGroup.get('maxAreaAftExp')
+        return this.actionFormGroup.get('maxAreaAftExp');
     }
 
     get numOfNewIndCltExp() {
-        return this.actionFormGroup.get('numOfNewIndCltExp')
+        return this.actionFormGroup.get('numOfNewIndCltExp');
     }
 
     get numOfUpgIndClt() {
-        return this.actionFormGroup.get('numOfUpgIndClt')
+        return this.actionFormGroup.get('numOfUpgIndClt');
     }
 
     get siteCpstCost() {
-        return this.actionFormGroup.get('siteCpstCost')
+        return this.actionFormGroup.get('siteCpstCost');
     }
 
     get infIvmCost() {
-        return this.actionFormGroup.get('infIvmCost')
+        return this.actionFormGroup.get('infIvmCost');
     }
 
     get infIvmCostOutSide() {
-        return this.actionFormGroup.get('infIvmCostOutSide')
+        return this.actionFormGroup.get('infIvmCostOutSide');
     }
 
     get upgIndCltCost() {
-        return this.actionFormGroup.get('upgIndCltCost')
+        return this.actionFormGroup.get('upgIndCltCost');
     }
 
     get isActive() {
-        return this.actionFormGroup.get('isActive')
+        return this.actionFormGroup.get('isActive');
     }
 
     get createdAt() {
-        return this.actionFormGroup.get('createdAt')
+        return this.actionFormGroup.get('createdAt');
     }
 
     get updatedAt() {
-        return this.actionFormGroup.get('updatedAt')
+        return this.actionFormGroup.get('updatedAt');
     }
 
     get actionFormGroupControl() {
@@ -218,6 +218,9 @@ export class IndustrialClustersCreateComponent implements OnInit {
     }
 
     initFormGroup() {
+        let defautlActive = false;
+        if (this.isCreatePage) defautlActive = true;
+        else defautlActive = false;
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -236,7 +239,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
             infIvmCost: new FormControl('', [Validator.FloatValidator]),
             infIvmCostOutSide: new FormControl('', [Validator.FloatValidator]),
             upgIndCltCost: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('1', [Validators.required]),
+            isActive: new FormControl(defautlActive),
             createdAt: new FormControl(''),
             updatedAt: new FormControl('')
         });
@@ -277,9 +280,12 @@ export class IndustrialClustersCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.indCltId = result.data.id;
-                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
+
+                        this.indCltId = result.data.id;
+                        this.modeView = "edit";
+                        this.isDisabledButton = false;
+                        this.open();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -316,16 +322,17 @@ export class IndustrialClustersCreateComponent implements OnInit {
         this.service.indCltId = this.indCltId
         this.selectedCareer = [];
         this.isHidden = false;
-        this.initFormGroup();
         // ngành nghề
         this.getCareers();
         // this.loadNodes();
         this.getStage()
         if (this.indCltId !== "") {
             this.isCreatePage = false;
+            this.initFormGroup();
             this.loadData();
         } else {
             this.isCreatePage = true;
+            this.initFormGroup();
             this.isDisabledButton = true;
             this.actionFormGroup.patchValue({
                 stageCode: this.passStageCode
@@ -378,7 +385,7 @@ export class IndustrialClustersCreateComponent implements OnInit {
 
     closeIndustrialClusterDetail() {
         this.isShowIndCltDet = false;
-		this.loadData();
+        this.loadData();
     }
     //#endregion
 

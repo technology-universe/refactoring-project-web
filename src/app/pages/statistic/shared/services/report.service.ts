@@ -25,11 +25,11 @@ export class ReportService {
 
     sortBy = 'asdasdas';
 
-    private dataTable = new BehaviorSubject<any>('');
-    dataTableOb = this.dataTable.asObservable();
+    // private dataTable = new BehaviorSubject<any>('');
+    // dataTableOb = this.dataTable.asObservable();
 
-    private statistic = new BehaviorSubject<any>('');
-    statisticOb = this.statistic.asObservable();
+    // private statistic = new BehaviorSubject<any>('');
+    // statisticOb = this.statistic.asObservable();
 
     // private refesStatistic = new BehaviorSubject<any>('');
     // refesStatisticObservable = this.refesStatistic.asObservable();
@@ -44,13 +44,13 @@ export class ReportService {
     }
 
 
-    shreData(data) {
-        this.dataTable.next(data);
-    }
+    // shreData(data) {
+    //     this.dataTable.next(data);
+    // }
 
-    shreStatistic(statistic) {
-        this.statistic.next(statistic);
-    }
+    // shreStatistic(statistic) {
+    //     this.statistic.next(statistic);
+    // }
 
     // sharerefesStatistic(data) {
     //     this.refesStatistic.next(data);

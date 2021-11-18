@@ -29,7 +29,7 @@
             <div class="btn-group me-2" role="group" aria-label="First group">
                 <app-selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="listStage" [title]="selectboxTitle" (onSelect)="onSelectStage($event)"></app-selectbox-w-search>
             </div>
-            <button class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
+            <button *ngIf="showBtnLayerList" class="btn btn-action" (click)="openLayerlist()" title="{{'map-layer_list' | translate}}">
                 <i class="mdi mdi-layers mdi-18px"></i>
             </button>
             <button class="btn btn-action" (click)="openZoningForm()" title="{{'map-layer_changetype' | translate}}">

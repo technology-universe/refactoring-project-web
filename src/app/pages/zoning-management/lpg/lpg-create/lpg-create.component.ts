@@ -280,6 +280,9 @@ export class LpgCreateComponent implements OnInit {
     }
 
     initFormGroup() {
+        let defautlActive = false;
+        if (this.isCreatePage) defautlActive = true;
+        else defautlActive = false;
         this.actionFormGroup = new FormGroup({
             id: new FormControl(''),
             code: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]),
@@ -317,7 +320,7 @@ export class LpgCreateComponent implements OnInit {
             gsNumOfDestroy: new FormControl('', [Validator.IntegerValidator]),
             gsNumOfPlanning: new FormControl('', [Validator.IntegerValidator]),
             safeDistance: new FormControl('', [Validator.FloatValidator]),
-            isActive: new FormControl('1'),
+            isActive: new FormControl(defautlActive),
         });
     }
 
@@ -374,9 +377,12 @@ export class LpgCreateComponent implements OnInit {
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
-                        this.lpgId = result.data.id;
-                        this.open();
                         this.toast.success(this.translate.instant("create-success"));
+
+                        this.lpgId = result.data.id;
+                        this.modeView = "edit";
+                        this.isDisabledButton = false;
+                        this.open();                        
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -412,15 +418,16 @@ export class LpgCreateComponent implements OnInit {
     open() {
         window.scroll(0, 0);
         this.isHidden = false;
-        this.initFormGroup();
         // ngành nghề
         this.getStage()
         if (this.lpgId !== "") {
             this.isCreatePage = false;
+            this.initFormGroup();
             this.loadData();
         } else {
             this.isCreatePage = true;
             this.isDisabledButton = true;
+            this.initFormGroup();
             this.actionFormGroup.patchValue({
                 stageCode: this.passStageCode
             })
@@ -481,7 +488,7 @@ export class LpgCreateComponent implements OnInit {
 
     closeLPGDetail() {
         this.isShowLpgDet = false;
-		this.loadData();
+        this.loadData();
     }
     //#endregion
 

@@ -77,17 +77,17 @@ export class CreatStatisticComponent implements OnInit {
       name: new FormControl('', [Validators.required]),
       datepicker: new FormControl('', [Validators.required])
     });
-    this.statistictService.statisticOb.subscribe(res => {
-      if (res != '') {
-        this.statistics = res;
-        this.onChangeDistrict1(this.statistics.zoneDistrict);
-        this.model = {
-          start: new Date(this.statistics.datepicker.start),
-          end: new Date(this.statistics.datepicker.end)
-        }
-        this.statistictService.shreData(res);
-      }
-    })
+    // this.statistictService.statisticOb.subscribe(res => {
+    //   if (res != '') {
+    //     this.statistics = res;
+    //     this.onChangeDistrict1(this.statistics.zoneDistrict);
+    //     this.model = {
+    //       start: new Date(this.statistics.datepicker.start),
+    //       end: new Date(this.statistics.datepicker.end)
+    //     }
+    //     this.statistictService.shreData(res);
+    //   }
+    // })
 
   }
   saveStatistic() {
@@ -104,7 +104,7 @@ export class CreatStatisticComponent implements OnInit {
       datepicker: form.datepicker,
     }
 
-    this.statistictService.shreData(data);
+    // this.statistictService.shreData(data);
     console.log(data)
 
   }
@@ -148,7 +148,7 @@ export class CreatStatisticComponent implements OnInit {
       datepicker: form.datepicker,
     }
 
-    this.statistictService.shreData(data);
+    // this.statistictService.shreData(data);
     console.log(data)
   }
   ngAfterViewInit(): void {

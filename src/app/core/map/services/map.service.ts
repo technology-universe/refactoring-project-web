@@ -153,6 +153,8 @@ export class MapService {
 
       this.allImageLayers = new MapImageLayer({
         url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl,
+        imageMaxHeight: 256,
+        imageMaxWidth: 256,
         sublayers: sublayersConfig
       });
       this.map.add(this.allImageLayers); 

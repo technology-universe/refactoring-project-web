@@ -39,3 +39,7 @@ export class docDetail {
   formOfSubm: string;
   currProcStep: any;
 }
+export class department{
+  code: string;
+  name: string;
+}

@@ -161,4 +161,15 @@ export class ExtendedDataService {
     
     return this.http.get(url, {headers: headers});
   }
+
+  public autoGroupingForEnterpriseDpi() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    let url = this.mainApiUrl.concat(LayerConstant.ENTERPRISE_DPI_AUTO_GROUPING);
+    
+    return this.http.get(url, {headers: headers});
+  }
 }
