@@ -36,6 +36,7 @@ export class LayerListComponent implements OnInit {
   selectedLayers: string[] = [];
   isCollapseDataLayer: boolean = false;
   isCollapseZoningLayer: boolean = false;
+  currentUri: string = window.location.origin;
   
   constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private userPermService: UserPermissionService) { 
