@@ -1,0 +1,40 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'busi-proc-criteria-proced-sector-title' | translate}}</span>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"CriteriaObjClassSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover">
+                    <tbody *ngIf="listProcedSectors.length > 0">
+                        <tr *ngFor="let procedSector of listProcedSectors | slice: (page-1) * pageSize : page * pageSize"
+                            [ngClass]="{ 'active-row' : checkActiveProcedSector(procedSector)}" 
+                            style="cursor: pointer;" 
+                            (click)="onSelect(procedSector)">
+                            <td>
+                                <p class="title text-overflow" title="{{procedSector.name}}">{{procedSector.name}}</p>
+                                <p class="sub-title">{{procedSector.code}}</p>
+                            </td>
+                            <td class="middle-right" style="width: 50px;">
+                                <button class="btn btn-action hover-show" (click)="openSelectionModal(procedSector)" title="{{'busi-proc-criteria-selection-modal-admstr-proced-tips' | translate}}"><i class="mdi mdi-cog mdi-24px"></i></button>    
+                            </td>
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="listProcedSectors.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" *ngIf="listProcedSectors.length">
+        <ngb-pagination 
+            [(page)]="page" (pageChange)="changePage($event)" [pageSize]="pageSize" [collectionSize]="listProcedSectors.length" 
+            [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+    </div>
+</div>
+<admstr-proced-selection-modal></admstr-proced-selection-modal>
