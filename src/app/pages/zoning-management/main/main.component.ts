@@ -121,6 +121,7 @@ export class MainComponent implements AfterViewInit {
   isShowMiningMineral: boolean = false;
   isShowChemistryExplosive: boolean = false;
   isShowMechMetal: boolean = false;
+  showBtnLayerList: boolean = true;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
@@ -155,6 +156,7 @@ export class MainComponent implements AfterViewInit {
   mapImageLayers: any;
   listLayers: LayerListModel[] = [];
   //listFeatureLayers: ListFeatureLayersModal[] = [];
+  
   //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
@@ -1000,6 +1002,8 @@ export class MainComponent implements AfterViewInit {
   //#region popup data ward
   choseLocation($event) {
     this._popupDataWard.open($event.widget);
+    this._layerlist.close();
+    this.showBtnLayerList = false;
   }
 
   closePopupWard() {
@@ -1017,6 +1021,8 @@ export class MainComponent implements AfterViewInit {
   }
 
   onActionDataWard($event) {
+    this.showBtnLayerList = true;
+
     if ($event.type === "submit") {
       // this.removeAllVisibleLayer();
       this.mapService.resetDraw();

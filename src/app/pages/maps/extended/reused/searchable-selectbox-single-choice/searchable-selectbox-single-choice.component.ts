@@ -28,6 +28,7 @@ export class SearchableSelectboxSingleChoiceComponent implements OnInit {
 
   ngOnInit(): void {
     if (typeof this.disabled != "boolean") this.disabled = false;
+    if (!this.title) this.title = "global_selectbox-title";
     if (typeof this.searchId != "string") this.searchId = "SearchableSelectbox";
     this.firstTitle = this.title;
     this.loadData(this.searchKey);

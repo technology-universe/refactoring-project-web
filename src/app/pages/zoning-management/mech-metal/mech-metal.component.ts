@@ -100,8 +100,8 @@ export class MechMetalComponent implements OnInit {
   }
 
   delete(id: string) {
-    this.title = "zoning-management-electricity-energy-confirm-delete_title";
-    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
+    this.title = "zoning-management-mechanical-metallurgical-confirm-delete_title";
+    this.subTitle = "zoning-management-mechanical-metallurgical-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }

@@ -31,8 +31,8 @@ export class EnterpriseDpiComponent implements OnInit {
   //search
   searchKey: string = "";
   //sort
-  sort: string = "desc";
-  sortBy: string = "createdAt";
+  sort: string = "asc";
+  sortBy: string = "code";
 
   @ViewChild("confirmDeleteModal") _deleteModal: ConfirmModalComponent;
   @ViewChild("confirmGroupingModal") _groupingModal: ConfirmModalComponent;
@@ -45,8 +45,8 @@ export class EnterpriseDpiComponent implements OnInit {
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
-        this.sort = data.sort ? data.sort : "desc";
-        this.sortBy = data.sortBy ? data.sortBy : "createdAt";
+        this.sort = data.sort ? data.sort : "asc";
+        this.sortBy = data.sortBy ? data.sortBy : "code";
       })
     }
 
@@ -171,7 +171,12 @@ export class EnterpriseDpiComponent implements OnInit {
       this.extendedDataService.autoGroupingForEnterpriseDpi().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("extended-management-analytics_group_ent-success").replace("{number}", result.data.totalAffected))
+          if (result.data.totalAffected > 0) {
+            this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+            this.toast.success(this.translate.instant("extended-management-analytics_group_ent-success").replace("{number}", result.data.totalAffected));
+          } else {
+            this.toast.info(this.translate.instant("extended-management-analytics_group_ent-no_ent"));
+          }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

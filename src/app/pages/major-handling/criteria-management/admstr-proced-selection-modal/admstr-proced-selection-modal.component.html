@@ -1,0 +1,31 @@
+<ng-template #admstrProcedModal let-modal>
+    <div class="modal-header bg-white">
+        <h5 class="modal-title">{{'busi-proc-criteria-selection-modal-admstr-proced-tips' | translate}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body bg-white">
+            <div class="row mb-1 pt-0 pb-0">
+                <label class="col-form-p col-lg-3 col-md-4 mt-2 pt-2">{{'busi-proc-criteria-admstr-proced-sector' |
+                    translate}}: </label>
+                <label class="col-form-p col-lg-9 col-md-8 mt-2 pt-2">{{admstrProcedSector.name}}</label>
+            </div>
+            <div class="row mb-1 pt-0 pb-0">
+                <label class="col-form-p col-lg-3 col-md-4 mt-2 pt-2">{{'busi-proc-criteria-admstr-proced' |
+                    translate}}<required-notify></required-notify>:</label>
+                <div class="col-form-p col-lg-9 col-md- mt-2 pt-2">
+                    <selectbox-w-search #select [data]="listAdmstrProced" 
+                        [searchId]="'selectedAdmstrProcedId'" 
+                        [title]="'busi-proc-criteria-admstr-proced-select'"
+                        (onSelect)="onSelect($event)"></selectbox-w-search>
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-success mr-2 p-2" (click)="clickLink()" [disabled]="!selectedAdmstrProced">{{'global_submit' |
+            translate}}</button>
+        <button type="button" class="btn btn-secondary p-2" (click)="modal.close('Save click')">{{'global_cancel' |
+            translate}}</button>
+    </div>
+</ng-template>
