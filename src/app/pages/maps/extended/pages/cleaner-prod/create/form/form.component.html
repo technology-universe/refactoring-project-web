@@ -1,21 +1,64 @@
 <div class="card stretch-card popup-data full-height">
-    <div class="card-header pr-1">
+    <!-- <div class="card-header pr-1">
         <div class="row p-0 pl-3 pr-3">
             <div class="col-md-10 col-9 pt-1">
                 <p class="mb-0 pb-0"><b>{{'global-infor' | translate}} {{selectionExtendedLayer.name}}</b></p>
                 <p class="mb-0"><span class="popup-subtitle">{{'extended-management-enterprise-title' | translate}}:
-                        {{selectionEnterprise.name}}</span></p>
-                <p class="mb-0"><span class="popup-subtitle">{{codeField.name}}: {{selectionEnterprise.code}}</span></p>
+                        {{baseEntData.name}}</span></p>
+                <p class="mb-0"><span class="popup-subtitle">{{codeField.name}}: {{baseEntData.code}}</span></p>
             </div>
             <div class="col-md-2 col-3 text-right pr-2">
-                <!-- <button class="btn btn-primary btn-round" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewInMap()"><i class="mdi mdi-earth mdi-18px"></i></button> -->
                 <button class="btn btn-success btn-round" title="{{'global_submit' | translate}}" (click)="submit()"><i
                         class="mdi mdi-content-save mdi-18px"></i></button>
             </div>
         </div>
-    </div>
-    <div class="card-body pr-0">
-        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);" [config]="scrollbarConfig">
+    </div> -->
+    <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);" [config]="scrollbarConfig">
+        <div class="card-header pr-1">
+            <div class="group-infor">
+                <label class="group-label">{{"global_basic_infor" | translate}}</label>
+                <div class="group-content">
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"category-enterprise-code" | translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content"><b>{{baseEntData.code}}</b></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"extended-management-supported_foreign_name" |
+                                translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content">{{baseEntData.name}}</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"global_address" | translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content" *ngIf="baseEntData.address">{{baseEntData.address}}</div>
+                            <div class="content" *ngIf="!baseEntData.address"><i
+                                    class="not-found-content">{{'global_no-infor' | translate}}</i></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="title">{{"extended-management-supported_foreign_type" |
+                                translate}}:</label>
+                        </div>
+                        <div class="col-9">
+                            <div class="content" *ngIf="baseEntData.objClass">{{baseEntData.objClass.name}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body pr-0">
             <div *ngIf="allFields" class="popup-content">
                 <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
                     <div *ngIf="_isCreateExtened || (!_isCreateExtened && item.key != 'Code')"
@@ -50,6 +93,14 @@
                     </div>
                 </div>
             </div>
-        </perfect-scrollbar>
+        </div>
+    </perfect-scrollbar>
+    <div class="card-footer text-right" style="height: 4rem;">
+        <button *ngIf="_isCreateExtened" class="btn btn-success p-2" (click)="submit()"><span
+                class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+        <button *ngIf="!_isCreateExtened" class="btn btn-warning p-2" (click)="submit()"><span
+                class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+            {{'global_cancel' | translate}}</button>
     </div>
 </div>
