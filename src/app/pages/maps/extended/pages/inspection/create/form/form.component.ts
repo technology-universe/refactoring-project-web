@@ -33,28 +33,31 @@ export class FormComponent implements OnInit {
   _basicInforData: object;
   _detailInforData: object;
 
-  _isCreateExtened: boolean = false
+  _isCreateExtened: boolean = false;
+  _iscreateByCode: boolean = false;
 
   selectionExtendedLayer: LayerListModel = new LayerListModel;
   selectionDataLayer: LayerListModel = new LayerListModel;
-  selectionEnterprise: any = {};
+  baseEntData: any = {};
   publishData: FormSubscribedModel = new FormSubscribedModel;
 
   allFields: LayerFieldsModel[] = [];
   codeField: LayerFieldsModel = new LayerFieldsModel;
 
-  constructor(public translate: TranslateService, private pubSubService: PubSubService, 
+  constructor(public translate: TranslateService, private pubSubService: PubSubService,
     private fieldsDicService: FieldsService, private router: Router, private activatedRoute: ActivatedRoute,
-    private mapService: MapService, private toast: ToastrService, 
-    private layerListService: LayerListService, private authService: AuthService) { }
+    private mapService: MapService, private toast: ToastrService,
+    private layerListService: LayerListService, private authService: AuthService) {
+    this._iscreateByCode = this.router.url.includes("/createByCode")
+  }
 
   ngOnInit(): void {
   }
 
-  subscribedFromSelectionEnterprise(data: FormSubscribedModel){
+  subscribedFromSelectionEnterprise(data: FormSubscribedModel) {
     this.selectionExtendedLayer = data.extendedLayer;
     this.selectionDataLayer = data.dataLayer;
-    this.selectionEnterprise = data.enterprise;
+    this.baseEntData = data.enterprise;
     this.publishData = data;
     this._isCreateExtened = data.isCreatePage;
     this._data = data.extendData;
@@ -66,20 +69,20 @@ export class FormComponent implements OnInit {
   //   this.onMapView.emit(this.publishData);
   // }
 
-  getCodeField(){
+  getCodeField() {
     this.codeField = new LayerFieldsModel;
-    for (let flds of this.allFields){
+    for (let flds of this.allFields) {
       if (flds.code === "Code") this.codeField = flds;
     }
   }
 
-  checkShowingField(field: string){
+  checkShowingField(field: string) {
     if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
     else return true;
   }
 
   filterNotInputFields() {
-    for (let field of this.allFields){
+    for (let field of this.allFields) {
       if (this.checkShowingField(field.code)) {
         if (field.dataType === "string") this._returnData[field.code] = {
           type: field.dataType,
@@ -95,7 +98,7 @@ export class FormComponent implements OnInit {
           let value;
           if (this._isCreateExtened) value = null
           else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
+
           this._returnData[field.code] = {
             type: field.dataType,
             name: field.name,
@@ -109,19 +112,19 @@ export class FormComponent implements OnInit {
 
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
-          if (this._isCreateExtened)  {
+          if (this._isCreateExtened) {
             value = null
           } else {
             let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue){
+            if (currentValue) {
               value = [];
-              for (let item of currentValue){
+              for (let item of currentValue) {
                 value.push(item.code)
               }
             } else {
               value = null;
             }
-          } 
+          }
           this._returnData[field.code] = {
             type: "ArrayObjType",
             name: field.name,
@@ -132,56 +135,56 @@ export class FormComponent implements OnInit {
             required: field.required ? field.required : 0
           } as PopupEditorInputModel;
         }
-        
+
         if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value:  this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
+          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
+        } as PopupEditorInputModel;
 
         if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value:  this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
+          value: this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
+        } as PopupEditorInputModel;
       }
     }
   }
 
-  formatDateTime(dateTime: string){
+  formatDateTime(dateTime: string) {
     const [date, time] = dateTime.split(' ');
     const [year, month, day] = date.split('-');
     const [hour, minutes, second] = time.split(':')
     return `${year}-${month}-${day}T${hour}:${minutes}`;
   }
-  convertFormatDateTime(dateTime: string){
+  convertFormatDateTime(dateTime: string) {
     const [date, time] = dateTime.trim().split('T');
     const [year, month, day] = date.split('-');
     // const [hour, minutes, second] = time.split(':')
     return `${year}-${month}-${day} ${time}:00`;
   }
 
-  checkType(value){
+  checkType(value) {
     return typeof value;
   }
 
   orderBySeqNumber = (old, nw) => {
-    if( old.value.seqNumber > nw.value.seqNumber){
+    if (old.value.seqNumber > nw.value.seqNumber) {
       return 1
     } else {
       return -1
     }
   }
 
-  dataProcessingForActionObj(data){
+  dataProcessingForActionObj(data) {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
@@ -212,17 +215,17 @@ export class FormComponent implements OnInit {
         obj[key] = _value.value;
       }
       //edit coordinates/district/ward
-      if (key === "district"|| key === "shape") {
+      if (key === "district" || key === "shape") {
         obj["district"] = {
           code: _value.code
         };
       }
-      if ( key === "ward") {
+      if (key === "ward") {
         obj["ward"] = {
           code: _value.code
         };
       }
-      if ( key === "shape") {
+      if (key === "shape") {
         obj["shape"] = _value;
       }
     }
@@ -231,7 +234,7 @@ export class FormComponent implements OnInit {
   }
   //#endregion
 
-  getLayerFields(layerCode, layerSubCode){
+  getLayerFields(layerCode, layerSubCode) {
     this.allFields = [];
     this._returnData = {};
     try {
@@ -252,7 +255,7 @@ export class FormComponent implements OnInit {
     }
   }
 
-  getDataFromExtendedByCode(code, layerCode, layerSubCode){
+  getDataFromExtendedByCode(code, layerCode, layerSubCode) {
     try {
       this.mapService.getFeatureOfLayerByCode(code, layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -275,7 +278,7 @@ export class FormComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string){
+  getDataFromExtendedById(id: string, layerCode: string, layerSubCode: string) {
     try {
       this.mapService.getFeatureOfLayerById(id, layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -298,15 +301,15 @@ export class FormComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  submit(){
+  submit() {
     let data = this.dataProcessingForActionObj(this._returnData);
-    data["Code"] = this.selectionEnterprise.code;
-    data["Name"] = this.selectionEnterprise.name;
+    data["Code"] = this.baseEntData.code;
+    data["Name"] = this.baseEntData.name;
     if (this._isCreateExtened) this.createExtend(data);
     else this.updateExtend(this._data.id, data);
   }
 
-  createExtend(data){
+  createExtend(data) {
     try {
       this.mapService.addFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -323,7 +326,7 @@ export class FormComponent implements OnInit {
     }
   }
 
-  updateExtend(id: string, data){
+  updateExtend(id: string, data) {
     try {
       this.mapService.updateFeatureToLayer(this.selectionExtendedLayer.code, this.selectionExtendedLayer.subCode, id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -338,5 +341,12 @@ export class FormComponent implements OnInit {
     } catch (error) {
       this.toast.error(this.translate.instant("global_system_error"));
     }
+  }
+
+  back() {
+    if (this._iscreateByCode) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.baseEntData.code]);
+    else if (this._isCreateExtened) this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}`]);
+    else this.router.navigate([`data-management/extended/${this.selectionExtendedLayer.code}/detail`, this.baseEntData.code],
+      { queryParams: { id: this._data.id } });
   }
 }

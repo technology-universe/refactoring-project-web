@@ -22,40 +22,6 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6 col-12 pl-2 pr-2">
-                    <!-- <div class="group-infor">
-                        <label class="group-label">Thông tin cơ bản</label>
-                        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem - 7rem);"
-                            [config]="scrollbarConfig">
-                            <div *ngIf="allFieldEnts" class="group-content">
-                                <div class="row" *ngFor="let item of _returnDataEnt | keyvalue: orderBySeqNumber">
-                                    <ng-container *ngIf="item.key != 'Code'">
-                                        <div class="col-3">
-                                            <label class="title">{{item.value.name}}:</label>
-                                        </div>
-                                        <div class="col-9">
-                                            <div class="content" *ngIf="item.value.type == 'string'">
-                                                {{item.value.value}}</div>
-                                            <div class="content"
-                                                *ngIf="item.value.type == 'double' || item.value.type == 'int'">
-                                                {{item.value.value}}
-                                            </div>
-                                            <div class="content" *ngIf="item.value.type == 'Date'">
-                                                {{item.value.value}}
-                                            </div>
-                                            <div class="content" *ngIf="item.value.type == 'DateTime'">
-                                                {{item.value.value}}</div>
-                                            <div class="content"
-                                                *ngIf="item.value.type == 'ObjType' && item.value.value">
-                                                {{item.value.value.name}}</div>
-                                            <div class="content" *ngIf="!item.value.value"><i
-                                                    class="not-found-content">{{'global_no-infor' |
-                                                    translate}}</i></div>
-                                        </div>
-                                    </ng-container>
-                                </div>
-                            </div>
-                        </perfect-scrollbar>
-                    </div> -->
                     <div class="group-infor">
                         <label class="group-label">{{"global_basic_infor" | translate}}</label>
                         <div class="group-content">

@@ -8,13 +8,16 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
                         class="cursor-disabled">{{"sidebar-menu-data_management" | translate}}</a></li>
-                <li class="breadcrumb-item"><a
-                        routerLink="/data-management/extended">{{"sidebar-menu-data_management_extended" |
-                        translate}}</a></li>
-                <li class="breadcrumb-item"><a
-                        routerLink="/data-management/extended/Inspection">{{"sidebar-menu-data_management_extended-inspection"
-                        |
-                        translate}}</a></li>
+                <li class="breadcrumb-item">
+                    <a routerLink="/data-management/extended">
+                        {{"sidebar-menu-data_management_extended" | translate}}
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a routerLink="/data-management/extended/Inspection">
+                        {{"sidebar-menu-data_management_extended-inspection"| translate}}
+                    </a>
+                </li>
                 <li *ngIf="isCreatePage" class="breadcrumb-item active">{{'global_create' | translate}}</li>
                 <li *ngIf="!isCreatePage" class="breadcrumb-item active">{{'global_edit' | translate}}</li>
             </ol>
