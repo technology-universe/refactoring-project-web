@@ -64,9 +64,9 @@ export class TargetComponent implements OnInit {
 			this.treeServiceTarget.expandAll = true;
 	}
 
-	ngOnInit(): void {
-		this.loadReport();
-		this.loadPlanTarget();
+	async ngOnInit() {
+		await this.loadReport();
+		await this.loadPlanTarget();
 		//this.loadTargets();
 	}
 
@@ -84,18 +84,15 @@ export class TargetComponent implements OnInit {
 		this.loadPlanTarget();
 	}
 
-	loadReport() {
+	async loadReport() {
 		try {
-			this.reportService.getList().subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.reports = result.data;
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
+			const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+            if (result.code == 0) {
+				this.reports = result.data;
+				this.reportId = this.reports[0].reportId;	
+            } else {
+                this.toast.error(result.message);
+            }
 		} catch (error) {
 			this.toast.error(error.statusText);
 		}
@@ -143,30 +140,38 @@ export class TargetComponent implements OnInit {
 		this.loading = false;
 	}
 
-	loadPlanTarget() {
-        try {            
-            this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId)).subscribe(rs => {
-                let result = rs as ApiReturnModel;
-                if (result.code == 0) {
-                    this.planTargets = result.data;
+	json2TreeNodePlanTarget(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: jsonNode.childCount == 0,
+            data: {
+                id: jsonNode.id,
+                name: jsonNode.name,
+                description: jsonNode.description,
+				parentId: jsonNode.parentId
+            }
+        }
+        return newNode;
+	}
 
-                    this.treeServicePlanTarget = new TreeService();
-                    this.treeServicePlanTarget.expandAll = true;
-                    this.planTargets.forEach(x => {
-                        let treeNode = this.json2TreeNode(x);
-                        let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
-                        this.treeServicePlanTarget.nodeArray.push(treeNodeItem);
-                    });
-                    this.treeServicePlanTarget.buildTree();
+	async loadPlanTarget() {
+        try {           
+			const result = <ApiReturnModel>await this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId)).toPromise();
+            if (result.code == 0) {
+				this.planTargets = result.data;
 
-                    this.treeNodePlanTargets = this.treeServicePlanTarget.treeNodes;
+				this.treeServicePlanTarget = new TreeService();
+				this.treeServicePlanTarget.expandAll = true;
+				this.planTargets.forEach(x => {
+					let treeNode = this.json2TreeNodePlanTarget(x);
+					let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+					this.treeServicePlanTarget.nodeArray.push(treeNodeItem);
+				});
+				this.treeServicePlanTarget.buildTree();
 
-                } else {
-                    this.toast.error(result.message);
-                }
-            }, error => {
-                this.toast.error(error.statusText);
-            })
+				this.treeNodePlanTargets = this.treeServicePlanTarget.treeNodes;
+            } else {
+                this.toast.error(result.message);
+            }
         } catch (error) {
             this.toast.error(error.statusText);
         }
