@@ -24,7 +24,7 @@ import { BaseEntModel } from '../../../shared/models/extended-data.model';
   templateUrl: './detail.component.html',
   styleUrls: ['./detail.component.scss']
 })
-export class DetailComponent implements OnInit {
+export class DetailComponent implements OnInit, OnDestroy {
   @ViewChild("selectboxTimeId") _selectboxTime: SelectboxWSearchComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   constructor(private router: Router,
