@@ -260,7 +260,18 @@ export class SidebarComponent implements OnInit {
         }, {
           name: "Quản lý hồ sơ",
           routerLink: "/major-handling/document-management",
-        }]
+        }, {
+          name: "Tiêu chí thẩm định",
+          routerLink: "/major-handling/criteria-management",
+        }, {
+          name: "Phân công thụ lý hồ sơ",
+          routerLink: "/major-handling/doc-assign",
+          },
+          {
+            name: "approve",
+            routerLink: "/major-handling/doc-approve",
+            }
+        ]
       }, {
         name: "Quản lý dữ liệu",
         routerLink: "/data-management",
@@ -317,6 +328,10 @@ export class SidebarComponent implements OnInit {
           {
             name: this.translate.instant("sidebar-menu-indicators_year"),
             routerLink: "/indicators/year",
+          },
+          {
+            name: this.translate.instant("sidebar-menu-indicators_icon"),
+            routerLink: "/indicators/icon",
           }
         ]
       }, {

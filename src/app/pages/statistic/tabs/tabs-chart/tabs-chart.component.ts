@@ -87,14 +87,84 @@ export class TabsChartComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @Input()
-  get selectItemInput(): any { return this._selectItemInput; }
-  set selectItemInput(data: any) {
+  get data(): any { return this._data; }
+  set data(data: any) {
+    // debugger
     if (data != null) {
-      this.selectItem(data.item, data.id)
+      this.cri = data.dataStatistic.structure.criteria;
+      this.location = data.dataStatistic.structure.districts;
+      this.statistic = data.dataStatistic.statistic;
+      this.time = data.dataStatistic.structure.times;
+      this.objectClass = data.dataStatistic.structure.objClass.name
+      this.typeLocation = '';
+      this.title = '';
+      this.titleStatictis = [];
+      this.barChartData = [];
+      this.barChartLabels = [];
+      this.show = true;
       this.indexSelectTab = data.id;
+      if (this.cri != null && this.location != null && this.time != null) {
+        // this.show = true;
+        this.modelCode = 4;
+        this.titleStatictis = data.dataStatistic.structure.times;
+        this.checkDisOrWard(this.location);
+        this.selectItem(data.item, data.id)
+
+        // this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab);
+      }
+      if (this.cri == null && this.location != null && this.time != null) {
+        // this.show = true;
+        this.modelCode = 3;
+        this.titleStatictis = data.dataStatistic.structure.times;
+        this.checkDisOrWard(this.location);
+        this.selectItem(data.item, data.id)
+
+        // this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
+      }
+      if (this.cri != null && this.location == null && this.time != null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.getBarChartLabel();
+        this.loadDataChart2();
+      }
+      if (this.cri != null && this.location != null && this.time == null) {
+        // this.show = true;
+        this.modelCode = 2;
+        this.getBarChartLabel();
+        this.loadDataChart2();
+      }
+      if (this.cri == null && this.location == null && this.time != null) {
+        // this.show = true;
+        this.modelCode = 1;
+        this.getBarChartLabel();
+        this.loadChartData1();
+      }
+      if (this.cri == null && this.location != null && this.time == null) {
+        // this.show = true;
+        this.modelCode = 1;
+        this.getBarChartLabel();
+        this.loadChartData1();
+      }
+      if (this.cri != null && this.location == null && this.time == null) {
+        // this.show = true;
+        this.modelCode = 1;
+        this.getBarChartLabel();
+        this.loadChartData1();
+      }
+      this.generateTitle();
+      // debugger
+
+    }
+    if (data == null) {
+      this.titleStatictis = [];
+      this.show = false;
+      this.title = '';
+      if (this.myCharts != undefined) {
+        this.myCharts.destroy();
+      }
     }
   }
-  private _selectItemInput: any = null;
+  private _data: any = null;
 
   constructor(
     private reported: ReportService,
@@ -102,75 +172,75 @@ export class TabsChartComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.reported.dataTableOb.subscribe((res: any) => {
-      if (res == 'change') {
-        this.titleStatictis = [];
-        this.show = false;
-        this.title = '';
-        if (this.myCharts != undefined) {
-          this.myCharts.destroy();
-        }
-      }
-      if (res != '' && res != 'change') {
-        this.cri = res.data.structure.criteria;
-        this.location = res.data.structure.districts;
-        this.statistic = res.data.statistic;
-        this.time = res.data.structure.times;
-        this.objectClass = res.data.structure.objClass.name
-        this.typeLocation = '';
-        this.title = '';
-        this.titleStatictis = [];
-        this.barChartData = [];
-        this.barChartLabels = [];
-        this.show = true;
+    // this.reported.dataTableOb.subscribe((res: any) => {
+    //   if (res == 'change') {
+    //     this.titleStatictis = [];
+    //     this.show = false;
+    //     this.title = '';
+    //     if (this.myCharts != undefined) {
+    //       this.myCharts.destroy();
+    //     }
+    //   }
+    //   if (res != '' && res != 'change') {
+    //     this.cri = res.data.structure.criteria;
+    //     this.location = res.data.structure.districts;
+    //     this.statistic = res.data.statistic;
+    //     this.time = res.data.structure.times;
+    //     this.objectClass = res.data.structure.objClass.name
+    //     this.typeLocation = '';
+    //     this.title = '';
+    //     this.titleStatictis = [];
+    //     this.barChartData = [];
+    //     this.barChartLabels = [];
+    //     this.show = true;
 
-        if (this.cri != null && this.location != null && this.time != null) {
-          // this.show = true;
-          this.modelCode = 4;
-          this.titleStatictis = res.data.structure.times;
-          this.checkDisOrWard(this.location);
-          this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
-        }
-        if (this.cri == null && this.location != null && this.time != null) {
-          // this.show = true;
-          this.modelCode = 3;
-          this.titleStatictis = res.data.structure.times;
-          this.checkDisOrWard(this.location);
-          this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
-        }
-        if (this.cri != null && this.location == null && this.time != null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.getBarChartLabel();
-          this.loadDataChart2();
-        }
-        if (this.cri != null && this.location != null && this.time == null) {
-          // this.show = true;
-          this.modelCode = 2;
-          this.getBarChartLabel();
-          this.loadDataChart2();
-        }
-        if (this.cri == null && this.location == null && this.time != null) {
-          // this.show = true;
-          this.modelCode = 1;
-          this.getBarChartLabel();
-          this.loadChartData1();
-        }
-        if (this.cri == null && this.location != null && this.time == null) {
-          // this.show = true;
-          this.modelCode = 1;
-          this.getBarChartLabel();
-          this.loadChartData1();
-        }
-        if (this.cri != null && this.location == null && this.time == null) {
-          // this.show = true;
-          this.modelCode = 1;
-          this.getBarChartLabel();
-          this.loadChartData1();
-        }
-        this.generateTitle();
-      }
-    })
+    //     if (this.cri != null && this.location != null && this.time != null) {
+    //       // this.show = true;
+    //       this.modelCode = 4;
+    //       this.titleStatictis = res.data.structure.times;
+    //       this.checkDisOrWard(this.location);
+    //       this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
+    //     }
+    //     if (this.cri == null && this.location != null && this.time != null) {
+    //       // this.show = true;
+    //       this.modelCode = 3;
+    //       this.titleStatictis = res.data.structure.times;
+    //       this.checkDisOrWard(this.location);
+    //       this.selectItem(this.time[this.indexSelectTab], this.indexSelectTab)
+    //     }
+    //     if (this.cri != null && this.location == null && this.time != null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.getBarChartLabel();
+    //       this.loadDataChart2();
+    //     }
+    //     if (this.cri != null && this.location != null && this.time == null) {
+    //       // this.show = true;
+    //       this.modelCode = 2;
+    //       this.getBarChartLabel();
+    //       this.loadDataChart2();
+    //     }
+    //     if (this.cri == null && this.location == null && this.time != null) {
+    //       // this.show = true;
+    //       this.modelCode = 1;
+    //       this.getBarChartLabel();
+    //       this.loadChartData1();
+    //     }
+    //     if (this.cri == null && this.location != null && this.time == null) {
+    //       // this.show = true;
+    //       this.modelCode = 1;
+    //       this.getBarChartLabel();
+    //       this.loadChartData1();
+    //     }
+    //     if (this.cri != null && this.location == null && this.time == null) {
+    //       // this.show = true;
+    //       this.modelCode = 1;
+    //       this.getBarChartLabel();
+    //       this.loadChartData1();
+    //     }
+    //     this.generateTitle();
+    //   }
+    // })
 
   }
   generateTitle() {

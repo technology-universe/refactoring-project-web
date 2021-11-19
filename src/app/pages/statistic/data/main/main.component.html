@@ -23,7 +23,7 @@
                         <div class="ml-2 mt-3">
                             <h5>{{"statistic-data" | translate }}<span class="valid"> *</span></h5>
                             <selectbox-w-search  [searchId]="'searchWidgetAttributesId'" [data]="layer"
-                                [title]="selectboxTitle" (onSelect)="onSelectLayer($event)" class="test">
+                                [title]="selectboxTitle" (onSelect)="onSelectLayer($event)" class="boxwidth">
                             </selectbox-w-search>
                         </div>
                         <div class="ml-2 mt-3">
@@ -221,7 +221,7 @@
             <div class="card report-detail">
                 <!-- <div class="bodycard"> -->
                 <div class="card-body">
-                    <report-detail [data]="dataStatistic" [statisticAPI]="data"></report-detail>
+                    <report-detail [data]="dataStatistic" ></report-detail>
                 </div>
                 <!-- <div class="card-body"> -->
                 <!-- <perfect-scrollbar [config]="scrollbarConfig"> -->

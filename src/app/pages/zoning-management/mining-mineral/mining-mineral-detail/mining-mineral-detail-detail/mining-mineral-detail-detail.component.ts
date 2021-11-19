@@ -84,8 +84,8 @@ export class MiningMineralDetailDetailComponent implements OnInit {
   }
 
   delete() {
-    this.title = "zoning-management-electricity-energy-confirm-delete_titl";
-    this.subTitle = "zoning-management-electricity-energy-confirm_delete_subtitle";
+    this.title = "zoning-management-mining-mineral-confirm-delete_title";
+    this.subTitle = "zoning-management-mining-mineral-confirm_delete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open();
   }

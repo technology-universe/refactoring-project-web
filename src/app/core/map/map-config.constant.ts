@@ -38,7 +38,7 @@ export const MapDefaultConfig = {
         centerLat: 11.168971,
         centerLon: 106.669006,
         zoomLevel: 10,
-        basemapId: BasemapId.topoVector,
+        basemapId: BasemapId.topo,
         widgets: {
             basemapToggle: {
                 position: WidgetPosition.topRight,

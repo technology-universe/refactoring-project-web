@@ -4,9 +4,12 @@ import { AuthGuard } from '@core/guard/auth.guard';
 import { MajorHandlingComponent } from './major-handling.component';
 
 const routes: Routes = [
-  { path: '', canActivate: [AuthGuard], component: MajorHandlingComponent },
+  { path: '', redirectTo:'process-management', pathMatch: 'full' },
   { path: 'process-management', canLoad:[AuthGuard], loadChildren: () => import('./process-management/process-management.module').then(m => m.ProcessManagementModule) },
   { path: 'document-management', canLoad:[AuthGuard], loadChildren: () => import('./document-management/document-management.module').then(m => m.DocumentManagementModule) },
+  { path: 'criteria-management', canLoad:[AuthGuard], loadChildren: () => import('./criteria-management/criteria-management.module').then(m => m.CriteriaManagementModule) },
+  { path: 'doc-assign', canLoad: [AuthGuard], loadChildren: () => import('./business-process/doc-assign/doc-assign.module').then(m => m.DocAssignModule) },
+  { path: 'doc-approve', canLoad:[AuthGuard], loadChildren: () => import('./business-process/doc-approve/doc-approve.module').then(m => m.DocApproveModule) },
 ];
 
 @NgModule({

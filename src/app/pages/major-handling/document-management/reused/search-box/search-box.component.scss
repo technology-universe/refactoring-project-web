@@ -16,6 +16,8 @@ form{
         border-radius: 5px;
         font-size: 0.8rem !important;
         font-weight: 500 !important;
+        height: 33px;
+
     }
     .boxInput{
         padding: 0 0 0.5rem 0 !important;
@@ -23,8 +25,36 @@ form{
 
         input{
             background-color: #f9f9f9;
-            height: 33px;
+            // height: 33px;
         }
     }
+    .selectbox{
+        height: 33.94px;
+        padding: 0;
+    }
+    .form-control-lg{
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+
+    }
     
+}
+.modal-footer{
+    justify-content: center !important;
+}
+button.btn{
+    width: 100px;
+}
+.valid{
+    color: red;
+    font-size: 0.8rem;
+    // margin-left: 80px;
+}
+.validAll{
+    color: red;
+    font-size: 0.8rem;
+    margin-left: 80px;
+}
+:host ::ng-deep .boxwidth span.text-overflow{
+    padding-left: 0 !important; 
 }

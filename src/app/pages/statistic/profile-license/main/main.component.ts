@@ -503,6 +503,7 @@ export class MainComponent implements OnInit {
         if (result.code == 0) {
           // debugger
           this.typeObjCert = result.data;
+
           // console.log(this.typeObjCert)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -530,6 +531,7 @@ export class MainComponent implements OnInit {
           if (result.code == 0) {
             // debugger
             this.listCriterion = result.data;
+            // console.log(this.listCriterion)
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }

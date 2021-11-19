@@ -11,7 +11,7 @@
 
 .breadcrumb-overflow{
   white-space: nowrap;
-  width: 200px!important;
+  max-width: 200px!important;
   text-overflow: ellipsis;
   overflow: hidden;
   display: inline-block;

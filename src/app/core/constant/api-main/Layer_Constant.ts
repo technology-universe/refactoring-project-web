@@ -2,7 +2,7 @@ export const LayerConstant = {
     LAYER_GET_LIST_DATA: '{layer_code}/{layer_subCode}?searchKey={searchKey}',
     LAYER_GET_LIST_DATA_BY_CODE: '{layer_code}/{layer_subCode}?code={code}',
     LAYER_GET_LIST_DATA_BY_GROUP_CODE: '{layer_code}/{layer_subCode}/groupByCode?code={code}&searchKey={searchKey}',
-    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=1',
+    LAYER_GET_LIST_PAGING_DATA: '{layer_code}/{layer_subCode}/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&es=99',
     LAYER_DETAIL_DATA: '{layer_code}/{layer_subCode}/{data_id}',
     LAYER_CREATE_DATA: '{layer_code}/{layer_subCode}',
     LAYER_UPDATE_DATA: '{layer_code}/{layer_subCode}/{data_id}',
@@ -13,6 +13,7 @@ export const LayerConstant = {
     LINK_TABLE_GET_LIST_BY_CODE: '{table_code}/byCode/{code}',
     ENTERPRISE_DPI_GET_DETAIL_BY_CODE: 'EnterprisesDPI/byCode/{code}',
     ENTERPRISE_DPI_GET_DETAIL_BY_ID: 'EnterprisesDPI/{id}',
+    ENTERPRISE_DPI_AUTO_GROUPING: 'EnterprisesDPI/Grouping',
 
     FIELDS_GET_DROPDOWN: '{code}/{parent_id}',
 

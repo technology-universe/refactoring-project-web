@@ -121,6 +121,7 @@ export class MainComponent implements AfterViewInit {
   isShowMiningMineral: boolean = false;
   isShowChemistryExplosive: boolean = false;
   isShowMechMetal: boolean = false;
+  showBtnLayerList: boolean = true;
   selectedFeatureLayer: SelectedLayers[] = [];
   selectedLayersObjClass: LayerEditorModel[] = [];
   selectedLayerToEditor: LayerListModel;
@@ -155,6 +156,7 @@ export class MainComponent implements AfterViewInit {
   mapImageLayers: any;
   listLayers: LayerListModel[] = [];
   //listFeatureLayers: ListFeatureLayersModal[] = [];
+  
   //#endregion
 
   constructor(readonly mapService: MapService, public layerListService: LayerListService, public pubSubService: PubSubService,
@@ -184,7 +186,7 @@ export class MainComponent implements AfterViewInit {
     // this.cdRef.detectChanges();
     this.mapService.onClick((e) => {
       // console.log({ click_e: e });
-      if (e.geometry && e.attributes) {
+      if (e.geometry && e.attributes && e.attributes.name !== "draggablePoint") {
         let layer: FeatureLayer = e.layer;
         this.clickLayer = this.selectedFeatureLayer.filter(x => x.layer == layer)[0];
         this._objectId = e.attributes.OBJECTID;
@@ -192,7 +194,7 @@ export class MainComponent implements AfterViewInit {
         if (this.clickLayer) {
           this.clickObjClass = this.selectedLayersObjClass.filter(x => x.code == this.clickLayer.code)[0];
         }
-        console.log({clickObjClass: this.clickObjClass});
+        // console.log({clickObjClass: this.clickObjClass});
         this.getClickData(e.attributes);
         const shape = new ShapeModel();
         shape.type = e.geometry.type;
@@ -920,7 +922,7 @@ export class MainComponent implements AfterViewInit {
   //#region change type
   openZoningForm() {
     // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
-    this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
+    //this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
       switch (this.selectedFeatureLayer[0].code) {
         case "ITPIndustrialClusterDetail":
@@ -988,6 +990,8 @@ export class MainComponent implements AfterViewInit {
     } else {
       this.toast.warning(this.translate.instant("zoning-management-chose-many-layer"));
     }
+
+    this._editorWidget.cancelContinueAdding();
   }
 
   closeZonningForm() {
@@ -998,6 +1002,8 @@ export class MainComponent implements AfterViewInit {
   //#region popup data ward
   choseLocation($event) {
     this._popupDataWard.open($event.widget);
+    this._layerlist.close();
+    this.showBtnLayerList = false;
   }
 
   closePopupWard() {
@@ -1015,6 +1021,8 @@ export class MainComponent implements AfterViewInit {
   }
 
   onActionDataWard($event) {
+    this.showBtnLayerList = true;
+
     if ($event.type === "submit") {
       // this.removeAllVisibleLayer();
       this.mapService.resetDraw();

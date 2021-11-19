@@ -98,6 +98,7 @@ export class GraphDocComponent implements OnInit {
   private _link: any = null;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
+
   public ngOnInit(): void {
     var app = this;
     setTimeout(function(){ app.showGraph(); }, 1000);

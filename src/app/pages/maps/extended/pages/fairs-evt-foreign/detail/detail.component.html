@@ -27,7 +27,7 @@
                                     </div>
                                     <div class="col-9">
                                         <div class="content" *ngIf="item.value && checkType(item.value) === 'string' && item.key === 'startingDate'">{{formatDateTime(item.value)}}</div>
-                                        <div class="content" *ngIf="item.value && checkType(item.value) === 'string' && item.key !== 'startingDate'">{{item.value}}</div>
+                                        <div class="content" *ngIf="item.value && (checkType(item.value) === 'string' || checkType(item.value) === 'number') && item.key !== 'startingDate'">{{item.value}}</div>
                                         <div class="content" *ngIf="item.value && checkType(item.value) === 'object'">{{item.value.name}}</div>
                                         <div class="content" *ngIf="!item.value"><i class="not-found-content">{{'global_no-infor' | translate}}</i></div>
                                     </div>  
@@ -40,17 +40,17 @@
                     <div class="group-infor mt-3">
                         <label class="group-label">{{"global-infor" | translate}} {{'extended-management-ent_participate' | translate}}</label>
                         <div class="group-content">
-                            <div *ngIf="showingData.participatbusinesses && showingData.participatbusinesses.length > 0">
+                            <div *ngIf="showingData.participatebusinesses && showingData.participatebusinesses.length > 0">
                                 <div class="row">
                                     <div class="col-12">
                                         <label class="title">{{renderTableNameByCode("NumOfEntParticipate")}}:</label>
-                                        <label class="pl-2 content">{{showingData.participatbusinesses.length}}</label>
+                                        <label class="pl-2 content">{{showingData.participatebusinesses.length}}</label>
                                     </div>
                                     
                                 </div>
                                 <div class="row">
                                     <div class="col-12">
-                                        <label class="title">{{renderTableNameByCode("participatbusinesses")}}:</label>
+                                        <label class="title">{{renderTableNameByCode("participatebusinesses")}}:</label>
                                     </div>
                                     <div class="col-12 pl-2 pr-2" >
                                         <table class="table">
@@ -61,7 +61,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr *ngFor="let data of showingData.participatbusinesses">
+                                                <tr *ngFor="let data of showingData.participatebusinesses">
                                                     <td style="height: 40px;">{{data.code}}</td>
                                                     <td *ngIf="data.name" class="p-1">{{data.name}}</td>
                                                 </tr>
@@ -70,7 +70,7 @@
                                     </div>  
                                 </div>
                             </div>
-                            <div *ngIf="!showingData.participatbusinesses || (showingData.participatbusinesses && showingData.participatbusinesses.length == 0)">
+                            <div *ngIf="!showingData.participatebusinesses || (showingData.participatebusinesses && showingData.participatebusinesses.length == 0)">
                                 <i class="not-found-content">{{'global_no-infor' | translate}}</i>
                             </div>
                         </div>

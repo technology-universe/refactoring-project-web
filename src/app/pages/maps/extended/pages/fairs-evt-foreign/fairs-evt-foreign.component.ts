@@ -99,7 +99,6 @@ export class FairsEvtForeignComponent implements OnInit {
         if (result.code == 0) {
           let data = result.data as ListPagingModel;
           this.showingData = data.content;
-          console.log(this.showingData)
           this.totalData = data.totalElements;
           this.changeUrl();
         } else {
