@@ -32,7 +32,7 @@ export class LinkProcStepComponent implements OnInit {
   searchKey: string = "";
   //sort
   sort: string = "asc";
-  sortBy: string = "name";
+  sortBy: string = "seqNum";
 
   @ViewChild(CreateComponent) _actionLinkModal: CreateComponent;
 
