@@ -11,7 +11,7 @@
             <div class="card-body p-0 pt-3">
                 <div class="detail-page">
                     <div class="pr-5 pl-5">
-                        <perfect-scrollbar class="scrollView" style="height: calc(100vh - 20rem);" [config]="scrollbarConfig">
+                        <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 16rem);" [config]="scrollbarConfig">
                             <div *ngIf="childFields" class="popup-content">
                                 <div *ngFor="let item of _returnData | keyvalue: orderBySeqNumber">
                                     <div *ngIf="isCreateModal || (!isCreateModal && item.key != 'Code')" class="row popup-row align-items-center">
@@ -35,6 +35,15 @@
                                         </div>
                                     </div> 
                                 </div>
+                                <div class="row" *ngIf="isShowMap">
+                                    <div class="col-5 p-1">
+                                        <span class="popup-content-title">{{"global_coordinates" | translate}}</span><span class="text-danger"> *</span>:
+                                    </div>
+                                    <div class="col-7 p-1">
+                                        <input type="text" [(ngModel)]="coords" placeholder="{{'popup-info-link_map_input-placeholder' | translate}}" [attr.disabled]="true" class="form-control mb-2">
+                                    </div>
+                                </div>
+                                <selection-on-map [shape]="mapShape" [linkData]="childData" [isDetail]="false" (onMapClicked)="onMapClicked($event)" *ngIf="isShowMap"></selection-on-map>
                             </div>
                         </perfect-scrollbar>
                     </div>
