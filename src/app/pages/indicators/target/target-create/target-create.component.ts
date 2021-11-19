@@ -16,11 +16,11 @@ import { UnitModel } from '../../../category/shared/models/unit.model';
 import { UnitService } from '../../../category/shared/services/unit.service';
 
 @Component({
-    selector: 'app-create',
-    templateUrl: './create.component.html',
-    styleUrls: ['./create.component.scss']
+    selector: 'app-target-create',
+    templateUrl: './target-create.component.html',
+    styleUrls: ['./target-create.component.scss']
 })
-export class CreateComponent implements OnInit {
+export class TargetCreateComponent implements OnInit {
 
     targetId: string;
     activeUrl: string = "";

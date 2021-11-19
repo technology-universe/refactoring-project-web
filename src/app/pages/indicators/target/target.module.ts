@@ -10,11 +10,12 @@ import { TreeNode } from 'primeng/api';
 
 import { TargetRoutingModule } from './target-routing.module';
 import { TargetComponent } from './target.component';
-import { CreateComponent } from './create/create.component';
+import { TargetCreateComponent } from './target-create/target-create.component';
+import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
 
 
 @NgModule({
-  declarations: [TargetComponent, CreateComponent],
+  declarations: [TargetComponent, TargetCreateComponent, PlanTargetCreateComponent],
   imports: [
     CommonModule,
 
