@@ -388,7 +388,7 @@ export class PopupDataComponent implements OnInit {
 
   //#region Link Table
   openLinkTableModal(child: ChildTableModel) {
-    this._linkTableModal.open(child, this._data);
+    this._linkTableModal.open(child, this._data, this.currentLayer);
   }
 
   processAndRenderColorAndIcon(child: ChildTableModel){
