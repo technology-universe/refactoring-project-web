@@ -13,7 +13,7 @@
             </form> -->
             <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
         </div>
-        <perfect-scrollbar class="scrollView" style="width: 100%;" [config]="scrollbarConfig">
+        <perfect-scrollbar class="scrollView" style="width: 100%; height: calc(100vh - 20rem);" [config]="scrollbarConfig">
             <div class="table-responsive mt-2">
                 <table class="table table-borderless table-hover">
                      <thead class="table-light">
@@ -53,3 +53,4 @@
     </div>
   </ng-template>
   <action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
+  <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
