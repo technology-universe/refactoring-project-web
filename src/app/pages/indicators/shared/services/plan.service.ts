@@ -40,22 +40,11 @@ export class PlanService {
         return this.http.get(url, {headers: headers});
     }
 
-    search(sortBy: string, sortOrder: string, searchKey: string) {
+    search(sortBy: string, sortOrder: string, searchKey: string, reportId: string, year: string) {
         const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-    
-        return this.http.get(url, {headers: headers})
-    }
-
-    searchByYear(sortBy: string, sortOrder: string, searchKey: string, year: string) {
-        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_SEARCH_BYYEAR).replace("{sortBy}", sortBy)
-                                                        .replace("{sortOrder}", sortOrder)
-                                                        .replace("{searchKey}", searchKey)
+                                                        .replace("{reportId}", reportId)
                                                         .replace("{year}", year)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

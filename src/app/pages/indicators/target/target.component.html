@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -12,69 +14,103 @@
         </nav>
     </div>
     <div class="row">
-        <div class="col-12 stretch-card">
+        <div class="col-12 p-1 stretch-card">
             <div class="card">
                 <div class="card-body">
-                        
 
+                    <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
+                        <ngb-tab id="planTarget">
+                            <ng-template ngbTabTitle>
+                                PlanTarget
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <form class="form pl-5 pr-5">                      
+                                    <div class="row">
+                                        <label for="reportId" class="align-self-center col-form-p col-lg-2 col-md-3 font-weight-bold pt-2">Báo cáo:</label>
+                                        <div class="col-lg-8 col-md-7">
+                                            <select class="form-control custom-select" style="padding-right: 1.375rem !important; padding-left: 1.375rem !important;" (change)="onReportIdChange($event.target.value)">
+                                                <option value="">(Tất cả)</option>
+                                                <option *ngFor="let report of reports" [value]="report.reportId">{{report.name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
 
+                                <p-treeTable [scrollable]="true" [value]="treeNodePlanTargets" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
+                                    selectionMode="checkbox"
+                                    styleClass="p-treetable-sm">
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th>{{'indicator-target-name' | translate}}</th>
+                                            <th>{{'indicator-target-description' | translate}}</th>
+                                            <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                        <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                                            <td>
+                                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                {{rowData.name}}
+                                            </td>
+                                            <td>{{rowData.description}}</td>
+                                            <td>
+                                                <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                    (click)="editPlanTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                <button type="button" class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                    (click)="deletePlanTarget(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                </p-treeTable>
+                            </ng-template>
+                        </ngb-tab>
 
-<div class="row">
-    <div class="col-12">
-        <div class="group-right-items row">
-            <form class="app-search mr-2">
-                <div class="position-relative">
-                    <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
-                </div>
-            </form>
-            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
-        </div>
-    </div>
-</div>
+                        <ngb-tab id="target">
+                            <ng-template ngbTabTitle>
+                                Target
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <div class="title mb-3">
+                                    <span>&nbsp;</span>
+            
+                                    <div class="group-right-items row">
+                                        <button class="btn btn-primary" (click)="createTarget()"><i class="mdi mdi-plus"></i> {{"global_create" | translate}}</button>
+                                        <searchbox [id]='"search"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                                    </div>
+                                </div>
 
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="table-responsive">
-            <p-treeTable [value]="treeNodes" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th>{{'indicator-target-name' | translate}}</th>
-                        <th>{{'indicator-target-description' | translate}}</th>
-                        <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
-                        <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
-                    <tr>
-                        <td style="white-space: nowrap;">
-                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                            {{rowData.name}}
-                        </td>
-                        <td>{{rowData.description}}</td>
-                        <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
-                        <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
-                        <td class="text-center">
-                            <button class="btn btn-action" title="{{'global_edit' | translate}}"
-                                (click)="edit(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                            <button class="btn btn-action" title="{{'global_delete' | translate}}"
-                                (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
-                        </td>
-                    </tr>
-                </ng-template>
-            </p-treeTable>
-            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="trees.length"
-            [boundaryLinks]="true" aria-label="Default pagination"
-            class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
-            [ellipses]="false"
-            (pageChange)="onPageChange()"></ngb-pagination>
-        </div>
-    </div>
-</div>
-<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
-
-
-
-
+                                <div class="table-responsive">
+                                    <p-treeTable [value]="treeNodeTargets" [lazy]="true" [loading]="loading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand" (onNodeExpand)="onNodeExpand($event)" styleClass="p-treetable-sm">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th>{{'indicator-target-name' | translate}}</th>
+                                                <th>{{'indicator-target-description' | translate}}</th>
+                                                <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
+                                                <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                                            <tr>
+                                                <td style="white-space: nowrap;">
+                                                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                                    {{rowData.name}}
+                                                </td>
+                                                <td>{{rowData.description}}</td>
+                                                <td class="text-center" *ngIf="rowData.show == 0"><span class="mdi mdi-eye-off text-primary"></span></td>
+                                                <td class="text-center" *ngIf="rowData.show == 1"><span class="mdi mdi-eye text-primary"></span></td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-action" title="{{'global_edit' | translate}}"
+                                                        (click)="editTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                    <button class="btn btn-action" title="{{'global_delete' | translate}}"
+                                                        (click)="deleteTarget(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-treeTable>
+                                </div>
+                            </ng-template>
+                        </ngb-tab>
+                    </ngb-tabset>
 
                 </div>
             </div>
@@ -82,4 +118,4 @@
     </div>
 </div>
 
-
+<confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

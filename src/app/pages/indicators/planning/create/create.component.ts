@@ -62,6 +62,7 @@ export class CreateComponent implements OnInit {
 
     isLoading: boolean;
     scrollHeight: string;
+    showOrigin: boolean;
 
     searchKey: string = "";
 
@@ -85,6 +86,7 @@ export class CreateComponent implements OnInit {
         this.checkUrl();
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
+        this.showOrigin = false;
     }
 
     ngOnInit() {
@@ -92,7 +94,6 @@ export class CreateComponent implements OnInit {
             id: new FormControl(''),
             name: new FormControl('', [Validators.required]),
             reportId: new FormControl('', [Validators.required]),
-            report: new FormControl(''),
             year: new FormControl('', [Validators.required]),
             origin: new FormControl(''),
             forecast: new FormControl(''),
@@ -159,14 +160,12 @@ export class CreateComponent implements OnInit {
             });
         }
 
-        this.actionFormGroup.patchValue({
-            "report": selReport.type
-        });
+        if(selReport.reportType == "1")  this.showOrigin = true; else this.showOrigin = false;
     }
 
     search($event) {
-        //this.searchKey = $event['search_string'];
-        this.searchKey = decodeURIComponent($event['search_string']);
+        this.searchKey = $event['search_string'];
+        //this.searchKey = decodeURIComponent($event['search_string']);
         this.loadNodes(false);
     }
 
@@ -176,10 +175,6 @@ export class CreateComponent implements OnInit {
 
     get name() {
         return this.actionFormGroup.get('name');
-    }
-
-    get report() {
-        return this.actionFormGroup.get('report');
     }
 
     get reportId() {
@@ -220,7 +215,6 @@ export class CreateComponent implements OnInit {
             if (result.code == 0) {
                 this.reports = result.data;
                 this.actionFormGroup.patchValue({
-                    "report": this.reports[0].type,
                     "reportId": this.reports[0].reportId
                 });
             } else {
@@ -288,7 +282,6 @@ export class CreateComponent implements OnInit {
                         "id": this.planDetail.id,
                         "name": this.planDetail.name,
                         "reportId": this.planDetail.reportId,
-                        "report": this.planDetail.report,
                         "year": this.planDetail.year,
                         "origin": this.planDetail.origin,
                         "forecast": this.planDetail.forecast ? this.planDetail.forecast : null,
@@ -297,9 +290,9 @@ export class CreateComponent implements OnInit {
                         "growthRateUnitId": this.planDetail.growthRateUnitId ? this.planDetail.growthRateUnitId : null
                     });
 
-                    this.report.disable();
+                    if(this.planDetail.report.reportType == "1") this.showOrigin = true; else this.showOrigin = false;
                     this.reportId.disable();
-                    this.targetCreateModal.reportId = this.planDetail.reportId;
+                    this.targetCreateModal.report = this.planDetail.report;
                     this.targetCreateModal.loadIcon();
                 } else {
                     this.toast.error(result.message);
@@ -331,20 +324,19 @@ export class CreateComponent implements OnInit {
         if (data.id.toString() === '') {
             // Tạo mới
             try {
-                data.report = this.reports.find(x => x.reportId == data.reportId).type;
+                let r = this.reports.find(x => x.reportId == data.reportId);
 
                 const reqObjectData = {
                     "name": data.name,
                     "reportId": data.reportId,
-                    "report": data.report,
                     "year": data.year.toString(),
-                    "origin": data.report == '1' ? data.origin.toString() : '',
+                    "origin": r.reportType == '1' ? data.origin.toString() : '',
                     "forecast": data.forecast,
                     "forecastUnitId": data.forecastUnitId,
                     "growthRate": data.growthRate,
                     "growthRateUnitId": data.growthRateUnitId,
                 }
-
+                
                 this.isLoading = true;
 
                 const result1 = <ApiReturnModel>await this.service.create(reqObjectData).toPromise();
@@ -381,9 +373,8 @@ export class CreateComponent implements OnInit {
             try {
                 this.isLoading = true;
 
-                data.report = null;
                 data.reportId = null;
-
+                
                 const result1 = <ApiReturnModel>await this.service.update(data).toPromise();
                 if (result1.code == 0) {
                     if (data.forecast != this.planDetail.forecast || data.forecastUnitId != this.planDetail.forecastUnitId) {
@@ -485,7 +476,6 @@ export class CreateComponent implements OnInit {
         this.targetCreateModal.isCreatePage = true;
         this.targetCreateModal.targetId = undefined;
         this.targetCreateModal.planId = this.planId;
-        this.targetCreateModal.reportId = this.planDetail.reportId;
         this.targetCreateModal.report = this.planDetail.report;
 
         this.targetCreateModal.resetForm();

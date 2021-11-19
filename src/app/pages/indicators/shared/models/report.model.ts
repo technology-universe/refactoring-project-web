@@ -5,7 +5,7 @@ export class ReportModel {
     name: string
     iconId: string
     reportId: string
-    type: string
+    reportType: string
     show: string
     order: string
     
