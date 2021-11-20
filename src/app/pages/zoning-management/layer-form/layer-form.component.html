@@ -55,7 +55,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngFor="let item of listMarket | slice: (page-1) * pageSize : page * pageSize">
+                                    <tr *ngFor="let item of listPlanning | slice: (page-1) * pageSize : page * pageSize">
                                         <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
@@ -72,10 +72,10 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-2" *ngIf="listMarket.length == 0">
+                            <div class="mt-2" *ngIf="listPlanning.length == 0">
                                 <i class="not-found-content">{{'global_not-found' | translate}}</i>
                             </div>
-                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listMarket.length"
+                            <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="listPlanning.length"
                                 [boundaryLinks]="true" aria-label="Default pagination"
                                 class="pt-1 pagination-rounded d-flex justify-content-end" [maxSize]="5" [rotate]="true"
                                 [ellipses]="false"></ngb-pagination>
@@ -83,8 +83,6 @@
                     </div>
                 </div>
             </div>
-            <!-- <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType">
-            </confirm-modal> -->
         </perfect-scrollbar>
     </div>
     <div class="card-footer text-right">

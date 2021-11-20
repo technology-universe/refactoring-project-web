@@ -206,9 +206,9 @@ export class AddDataComponent implements OnInit {
                     }
                 }
 
-                if(this.planDetail.report == "1") {
+                if(this.planDetail.report.reportType == "1") {
                     this.scrollHeight = (window.innerHeight - 350).toString() + "px";
-                } else if(this.planDetail.report == "2") {
+                } else if(this.planDetail.report.reportType == "2") {
                     this.scrollHeight = (window.innerHeight - 430).toString() + "px";
                 } else {
                     this.scrollHeight = (window.innerHeight - 410).toString() + "px";
@@ -409,40 +409,32 @@ export class AddDataComponent implements OnInit {
         }
     }
 
-    async submit() {
+    async submit(isRedirect: boolean) {
         try{
             this.isLoading = true;
             if(this.valueTargetListTargets.length == 0) {
                 this.toast.error("Chưa khởi tạo chỉ tiêu.");
             } else {
                 await this.saveData();
-                this.toast.success(this.translate.instant("update-success"));
-                this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+
+                if(this.isCreatePage) {
+                    this.toast.success(this.translate.instant("create-success"));
+                } else {
+                    this.toast.success(this.translate.instant("update-success"));
+                }
+                
+                if(isRedirect) {
+                    this.routerService.navigate(['/indicators/planning/time', this.planId], { queryParams: { Module: this.module } });
+                } else {
+                    this.routerService.navigated = false;
+                    this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });  
+                }                
             }
             this.isLoading = false;
         } catch (error) {
             this.toast.error(error);
             this.isLoading = false;
         }    
-    }
-
-    async createNew() {
-        try{
-            this.isLoading = true;
-            if(this.valueTargetListTargets.length == 0) {
-                this.toast.error("Chưa khởi tạo chỉ tiêu.");
-            } else {
-                await this.saveData();
-                this.toast.success(this.translate.instant("update-success"));
-                
-                this.routerService.navigated = false;
-                this.routerService.navigate(['indicators/planning/add-data', this.planId], { queryParams: { Module: this.module } });  
-            }
-            this.isLoading = false;
-        } catch (error) {
-            this.isLoading = false;
-            this.toast.error(error);
-        } 
     }
 
     async onTimeIdChange(id: string) {
