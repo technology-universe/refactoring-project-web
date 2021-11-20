@@ -2200,6 +2200,7 @@
     "zoning-management-trade-avg-grow-of-exp-invalid": "Tăng trưởng bình quân kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-trade-rev-of-exp-invalid": "Doanh thu kim ngạch xuất khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
     "zoning-management-trade-rev-of-imp-invalid": "Doanh thu kim ngạch nhập khẩu không hợp lệ (Gợi ý: Định dạng số thập phân không âm)",
+    "zoning-management-trade-sector-delete-success": "Xóa thông tin quy hoạch ngành thương mại thành công",
 	
 	"zoning-management-trade-sector-planning": "Phân bố quy hoạch ngành thương mại",
 	"zoning-management-trade-sector-det-code-required": "Vui lòng nhập mã ngành thương mại",
@@ -2243,6 +2244,7 @@
 	"zoning-management-electricity-energy-confirm_delete_subtitle": "Sau khi xóa thành công, thông tin quy hoạch điện lực và năng lượng sẽ xóa vĩnh viễn và không thể khôi phục.",
 	"zoning-management-electricity-energy-detail": "Thông tin chi tiết quy hoạch điện lực và năng lượng",
 	"zoning-management-electricity-energy-planning": "Phân bố quy hoạch điện lực và năng lượng",
+    "zoning-management-electricity-energy-delete-success": "Xóa thông tin quy hoạch điện lực và năng lượng thành công",
 	"zoning-management-electricity-energy-det-code-required": "Vui lòng nhập mã dự án quy hoạch",
 	"zoning-management-electricity-energy-det-type-of-station-select": "---Chọn loại trạm điện---",
 	"zoning-management-electricity-energy-det-type-of-energy-select": "---Chọn loại năng lượng---",
