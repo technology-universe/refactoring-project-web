@@ -1,0 +1,23 @@
+.red {
+    color: red;
+}
+.modal-title {
+    font-weight: bold;
+    text-align: center;
+}
+.boxInput {
+    margin: auto;
+    // padding: 0 0 0.5rem 0 !important;
+    input {
+        background-color: #f9f9f9;
+        // height: 33px;
+    }
+}
+p {
+    line-height: 20px;
+    margin: 0;
+}
+label {
+    line-height: 20px;
+    margin: auto 0;
+}

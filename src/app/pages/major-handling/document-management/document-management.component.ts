@@ -73,7 +73,7 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          // console.log(this.layerFields)
+          console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -111,7 +111,7 @@ export class DocumentManagementComponent implements OnInit {
   }
   submitSearch(e) {
     // debugger
-    // console.log(e)
+    console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
     // console.log(url)

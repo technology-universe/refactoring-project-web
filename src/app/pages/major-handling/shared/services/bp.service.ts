@@ -443,5 +443,17 @@ export class BPService {
     const url = this.mainApiUrl.concat(BusiProcConstant.OBJTYPE_BY_OBJCLASS).replace("{objClass}", objClass);
     return this.http.get(url, {headers: headers});
   }
+  getProcStepLinkByID(idAdmstrProced: string, admstrProcedSectorId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
+      .replace("{admstrProcedId}", idAdmstrProced)
+      .replace("{admstrProcedSectorId}", admstrProcedSectorId);
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
   //#endregion
 }

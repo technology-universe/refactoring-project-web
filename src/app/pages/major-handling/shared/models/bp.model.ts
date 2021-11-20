@@ -112,3 +112,4 @@ export class ProcedSectorEvent {
 export class CriteriaEvent {
   criteria: CriteriaModel;
 }
+
