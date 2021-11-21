@@ -225,7 +225,7 @@ export class BPService {
   }
   //#endregion
 
-  //#region Bước tổng hợp trong quy trình nghiệp vụ
+  //#region Bước tổng hợp + Liên kết bước trong quy trình nghiệp vụ
   listProcSteps(admstrProcedSectorId: string, admstrProcedId: string, searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -295,6 +295,20 @@ export class BPService {
     
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_PROC_STEP).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
+  }
+
+
+  getProcStepLinkByID(idAdmstrProced: string, admstrProcedSectorId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
+      .replace("{admstrProcedId}", idAdmstrProced)
+      .replace("{admstrProcedSectorId}", admstrProcedSectorId);
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
   }
   //#endregion
 
@@ -437,16 +451,9 @@ export class BPService {
     return this.http.delete(url, {headers: headers});
   }
 
-  readObjType(objClass: string){
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token
-    });
-    
-    const url = this.mainApiUrl.concat(BusiProcConstant.OBJTYPE_BY_OBJCLASS).replace("{objClass}", objClass);
-    return this.http.get(url, {headers: headers});
-  }
+  //#endregion
 
+  //#region Tiêu chí thẩm định của thủ tục hành chính
   listAdmstrProcedCriterias(sortBy: string, sortOrder: string,searchKey: string, admstrProcedId: string, criteriaId: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -518,5 +525,14 @@ export class BPService {
     return this.http.delete(url, {headers: headers});
   }
   //#endregion
-  
+
+  readObjType(objClass: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.OBJTYPE_BY_OBJCLASS).replace("{objClass}", objClass);
+    return this.http.get(url, {headers: headers});
+  }
 }

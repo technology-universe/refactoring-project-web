@@ -19,7 +19,7 @@ import { Subscription } from 'rxjs';
 export class DetailComponent implements OnInit {
   selectedProcess: AdmstrProcedModel = new AdmstrProcedModel;
   selectedProcessId: string = "";
-
+  link: any;
   listProcSteps: ProcStepModel[] = [];
   isShowLoading: boolean = false;
   history: string[] = [];
@@ -52,6 +52,7 @@ export class DetailComponent implements OnInit {
         if (result.code == 0) {
           this.selectedProcess = result.data as AdmstrProcedModel;
           this.getProcStep(this.selectedProcess);
+          this.getProcStepDocumentLinkID(this.selectedProcess);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -69,6 +70,7 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listProcSteps = result.data as ProcStepModel[];
+          console.log(this.listProcSteps)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -85,6 +87,24 @@ export class DetailComponent implements OnInit {
       this.location.back();
     } else {
       this.routerService.navigate(['major-handling/process-management'], {queryParams: {}});
+    }
+  }
+  getProcStepDocumentLinkID(proc: AdmstrProcedModel) {
+    try {
+      this.bpService.getProcStepLinkByID( proc.id,proc.admstrProcedSectorId).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // console.log(result);
+          this.link = result.data;
+          // this.toast.success(result.message);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
     }
   }
 

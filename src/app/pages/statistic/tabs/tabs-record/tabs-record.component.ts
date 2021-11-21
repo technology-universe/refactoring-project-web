@@ -55,6 +55,7 @@ export class TabsRecordComponent implements OnInit {
   set statistic(data: any) {
     // debugger
     if (data != null) {
+      this.newData = [];
       this.url = this.reported.checkDataCallApiRecord(data);
       this.objClassCode = data.objClassCode;
       this.objClassSubCode = '';
@@ -67,7 +68,7 @@ export class TabsRecordComponent implements OnInit {
         this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            // console.log(result.data)
+            console.log(result.data)
             this.allDataTable = [];
             // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
             this.allDataTable = result.data;
@@ -231,7 +232,7 @@ export class TabsRecordComponent implements OnInit {
       // this.collectionSize = this.allDataTable.length;
       this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
-      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"]
+      const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","time","endingDate","startingDate","startingDate","year"]
       for (let a = 0; a < valueToRemove.length; a++) {
         this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
       }
