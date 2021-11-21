@@ -21,7 +21,7 @@
         <perfect-scrollbar class="scrollView" [config]="scrollbarConfig">
             <div *ngIf="_data" class="popup-content">
                 <div>
-                    <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_basic' | translate}}
+                    <p class="title-group-data bg-title-basic p-2"> {{'popup-data-title_zoning' | translate}}
                         <button class="btn btn-action" (click)="toggleBasicInfor()">
                             <i *ngIf="_isShowBasicInfor" class="mdi mdi-chevron-down"></i>
                             <i *ngIf="!_isShowBasicInfor" class="mdi mdi-chevron-left"></i>
@@ -120,7 +120,7 @@
                 </div>
                 
                 <div>
-                    <p class="title-group-data bg-title-zoning p-2"> {{'popup-data-title_zoning' | translate}}
+                    <p class="title-group-data bg-title-zoning p-2"> {{'popup-data-title_zoning_decision' | translate}}
                         <button class="btn btn-action" (click)="toggleZoningInfor()">
                             <i *ngIf="_isShowZoningInfor" class="mdi mdi-chevron-down"></i>
                             <i *ngIf="!_isShowZoningInfor" class="mdi mdi-chevron-left"></i>
