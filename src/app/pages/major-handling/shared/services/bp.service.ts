@@ -447,6 +447,20 @@ export class BPService {
     return this.http.get(url, {headers: headers});
   }
 
+  getProcStepLinkByID(idAdmstrProced: string, admstrProcedSectorId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP_LINK_BY_ID}`
+      .replace("{admstrProcedId}", idAdmstrProced)
+      .replace("{admstrProcedSectorId}", admstrProcedSectorId);
+    // console.log(url)
+    return this.http.get(url, { headers: headers });
+  }
+  //#endregion
+  
   listAdmstrProcedCriterias(sortBy: string, sortOrder: string,searchKey: string, admstrProcedId: string, criteriaId: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -517,6 +531,4 @@ export class BPService {
     const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
     return this.http.delete(url, {headers: headers});
   }
-  //#endregion
-  
 }

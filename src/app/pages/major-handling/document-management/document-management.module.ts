@@ -34,6 +34,13 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     ReusedModule,
     NgxChartsModule,
     NgxGraphModule,
+  ],
+  exports: [
+    InfoGeneralComponent,
+    InfoSubmittedComponent,
+    FileAttachComponent,
+    DetailComponent, 
+
   ]
 })
 export class DocumentManagementModule { }
