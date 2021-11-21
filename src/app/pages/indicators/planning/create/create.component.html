@@ -97,7 +97,7 @@
                                 </select>
                             </div>
 
-                            <ng-container *ngIf="actionFormGroupComtrol.report.value == '1'">
+                            <ng-container *ngIf="showOrigin">
                             <div class="col-lg-1 col-md-1"></div>
 
                             <label for="origin" class="align-self-center col-form-p col-lg-1 col-md-1 font-weight-bold pt-2">{{'indicator-plan-origin' | translate}}: <span style="color: red;">*</span></label>
@@ -131,13 +131,13 @@
                     </div>
 
 
-                    <div class="{{planDetail && planDetail.report == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId">
+                    <div class="{{planDetail && planDetail.report.reportType == '2' ? 'pl-5 pr-0' : 'pl-5 pr-5'}}" *ngIf="planId">
                         <div class="row mb-3">
                             <p-treeTable [scrollable]="true" [scrollHeight]="scrollHeight" [value]="treeNodes" [lazy]="true" [loading]="isLoading" [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                                 selectionMode="checkbox" [(selection)]="treeService.selectedNode"
                                 styleClass="p-treetable-sm">
                                 <ng-template pTemplate="header">
-                                    <tr *ngIf="planDetail && planDetail.report != '2'">
+                                    <tr *ngIf="planDetail && planDetail.report.reportType != '2'">
                                         <th>{{'indicator-target-name' | translate}}</th>
 
                                         <th class="MainTable_RowHeader">{{'indicator-target-targetValue' | translate}}</th>
@@ -146,13 +146,13 @@
 
                                         <th class="MainTable_RowHeader">{{'global_action' | translate}}</th>
                                     </tr>
-                                    <tr *ngIf="planDetail && planDetail.report == '2'">
+                                    <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
                                         <th rowspan="2">{{'indicator-target-name' | translate}}</th>
                                         <th colspan="3" class="MainTable_RowHeader2">Trị giá</th>
                                         <th colspan="3" class="MainTable_RowHeader2">Số lượng</th>
                                         <th rowspan="2" class="MainTable_RowHeader">{{'global_action' | translate}}</th>
                                     </tr>
-                                    <tr *ngIf="planDetail && planDetail.report == '2'">
+                                    <tr *ngIf="planDetail && planDetail.report.reportType == '2'">
                                         <th class="MainTable_RowHeader">{{'indicator-target-targetValue' | translate}}</th>
                                         <th class="MainTable_RowHeader">{{'indicator-target-forecast' | translate}}</th>
                                         <th class="MainTable_RowHeader">{{'indicator-target-unit_short' | translate}}</th>
@@ -169,13 +169,13 @@
                                             {{rowData.name}}
                                         </td>
 
-                                        <ng-container *ngIf="planDetail && planDetail.report != '2'">
+                                        <ng-container *ngIf="planDetail && planDetail.report.reportType != '2'">
                                         <td class="MainTable_RowData">{{rowData.valueTarget}}</td>
                                         <td class="MainTable_RowData">{{rowData.valueForecast}}</td>
                                         <td class="MainTable_RowData">{{rowData.valueUnitName}}</td>
                                         </ng-container>
 
-                                        <ng-container *ngIf="planDetail && planDetail.report == '2'">
+                                        <ng-container *ngIf="planDetail && planDetail.report.reportType == '2'">
                                         <td class="MainTable_RowData stripedRow0">{{rowData.valueTarget}}</td>
                                         <td class="MainTable_RowData stripedRow0">{{rowData.valueForecast}}</td>
                                         <td class="MainTable_RowData stripedRow0">{{rowData.valueUnitName}}</td>

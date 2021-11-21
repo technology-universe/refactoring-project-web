@@ -56,8 +56,8 @@ export class PopupDataComponent implements OnInit {
   _layerSubCode: string = "";
   _basicInforFields: string[] = PopupConfig.basicInforFields;
   _notShowingFields: string[] = PopupConfig.notShowingFields;
-  _basicInforData: object;
-  _detailInforData: object;
+  _basicInforData: object = {};
+  _detailInforData: object = {};
   
   _isShowBasicInfor: boolean = true;
   _isShowDetailInfor: boolean = true;
@@ -95,16 +95,13 @@ export class PopupDataComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position)) this.position = 'top-left';
   }
-
+  //#region getLayer and check perm
   loadData(){
     try {
       this.layerListService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLayers = result.data as LayerListModel[];
-          // for (let layer of this.listLayers) {
-          //   if (!this.checkPermission(layer, this._permissionType)) this.listLayers = Basic.removeObj(this.listLayers, layer);
-          // }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -125,6 +122,7 @@ export class PopupDataComponent implements OnInit {
   checkPermission(objClass: LayerListModel, type: PermissionType){
     return this.userPermService.checkPermission(objClass, type)
   }
+  //#endregion
 
   //#region sort original when show data
 
@@ -141,10 +139,8 @@ export class PopupDataComponent implements OnInit {
   }
   
   //#endregion
-  // hướng phân quyền
-  // get list objclass
-  // lọc ra theo Code và SubCode -> lấy objClass hiện tại
-  // thực hiện phân quyền 
+
+  //#region open & close popup
   open(title: string, data: object, code: string, subCode: string){
     this._popupExtend.close();
     this.isHiddenPopup = false;
@@ -177,7 +173,29 @@ export class PopupDataComponent implements OnInit {
     this._popupExtend.close();
     this.onClose.emit();
   }
+  
+  openInfoModal(title: string, data: any){
+    this._popupExtend.open(title, data);
+  }
 
+  toggleBasicInfor(){
+    this._isShowBasicInfor = !this._isShowBasicInfor;
+  }
+
+  toggleDetailInfor(){
+    this._isShowDetailInfor = !this._isShowDetailInfor;
+  }
+
+  tooglePopupSize(){
+    this._isMinimizePopup = !this._isMinimizePopup;
+  }
+
+  headerClick(){
+    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
+  }
+  //#endregion
+
+  //#region Format to show data
   getLayerFields(layerCode, layerSubCode){
     try {
       this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
@@ -197,45 +215,64 @@ export class PopupDataComponent implements OnInit {
   }
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
-     //create basic data and detail data
-     this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
-     this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
-    //format data to accept null layerfields
-    for (const [key, value] of Object.entries(this._basicInforData)) {
-      this._basicInforData[key] = {
-        value: value,
-        name: key
-      }
-      for (let field of layerFields){ 
-        if (key.toLowerCase() == field.code.toLowerCase()) {
-          this._basicInforData[key] = {
-            value: value,
-            name: field.name,
-            seqNumber: field.seqNum,
-            dataType: field.dataType
-          }
+    //showing all layerfields & check basic || detail data
+    for (let field of layerFields){
+      if (this._basicInforFields.includes(field.code.toLowerCase())) {
+        this._basicInforData[Basic.lowercaseFirstLetter(field.code)] = {
+          value: this._data[Basic.lowercaseFirstLetter(field.code)],
+          name: field.name,
+          seqNumber: field.seqNum,
+          dataType: field.dataType
         }
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
+        if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._basicInforData[Basic.lowercaseFirstLetter(field.code)];
+      }
+      else {
+        this._detailInforData[Basic.lowercaseFirstLetter(field.code)] = {
+          value: this._data[Basic.lowercaseFirstLetter(field.code)],
+          name: field.name,
+          seqNumber: field.seqNum,
+          dataType: field.dataType
+        }
+        if (field.allowShare === 0 && this._currentRole === "LGSP") delete this._detailInforData[Basic.lowercaseFirstLetter(field.code)];
       }
     }
-
-    for (const [key, value] of Object.entries(this._detailInforData)) {
-      this._detailInforData[key] = {
-        value: value,
-        name: key
-      }
-      for (let field of layerFields){ 
-        if (key.toLowerCase() == field.code.toLowerCase()) {
-          this._detailInforData[key] = {
-            value: value,
-            name: field.name,
-            seqNumber: field.seqNum,
-            dataType: field.dataType
-          }
-        }
-        if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
-      }
-    }
+    ////////////////////////////////////////// OLD METHOD SHOW ONLY FIELD IS HAVING VALUE //////////////////////////////////////////////
+    // this._basicInforData = Basic.sortObjectByArray(this._data, this._basicInforFields);
+    // this._detailInforData = Basic.diffenceBetweenObjects(this._data, this._basicInforData);
+    // for (const [key, value] of Object.entries(this._basicInforData)) {
+    //   this._basicInforData[key] = {
+    //     value: value,
+    //     name: key
+    //   }
+    //   for (let field of layerFields){ 
+    //     if (key.toLowerCase() == field.code.toLowerCase()) {
+    //       this._basicInforData[key] = {
+    //         value: value,
+    //         name: field.name,
+    //         seqNumber: field.seqNum,
+    //         dataType: field.dataType
+    //       }
+    //     }
+    //     if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._basicInforData[key];
+    //   }
+    // }
+    // for (const [key, value] of Object.entries(this._detailInforData)) {
+    //   this._detailInforData[key] = {
+    //     value: value,
+    //     name: key
+    //   }
+    //   for (let field of layerFields){ 
+    //     if (key.toLowerCase() == field.code.toLowerCase()) {
+    //       this._detailInforData[key] = {
+    //         value: value,
+    //         name: field.name,
+    //         seqNumber: field.seqNum,
+    //         dataType: field.dataType
+    //       }
+    //     }
+    //     if (key.toLowerCase() == field.code.toLowerCase() && field.allowShare === 0 && this._currentRole === "LGSP")  delete this._detailInforData[key];
+    //   }
+    // }
   } 
 
   checkAndFormatValue(data: PopupDataModel, value: string){
@@ -245,7 +282,8 @@ export class PopupDataComponent implements OnInit {
     } else if (data.dataType == "DateTime") {
       const [date, time] = value.split(' ');
       const [year, month, day] = date.split('-');
-      return `${time} ${day}-${month}-${year}`;
+      if (time) return `${time} ${day}-${month}-${year}`;
+      else return `${day}-${month}-${year}`;
     } else {
       return value;
     }
@@ -260,10 +298,6 @@ export class PopupDataComponent implements OnInit {
     return typeof value;
   }
 
-  openInfoModal(title: string, data: any){
-    this._popupExtend.open(title, data);
-  }
-
   openLinkTable(title: string, tableCode: string, layerCode: string){
     this._popupExtend.openByUrl(title, tableCode, layerCode);
   }
@@ -272,7 +306,9 @@ export class PopupDataComponent implements OnInit {
     if (this._notShowingFields.includes(field)) return false;
     else return true;
   }
+  //#endregion
 
+  //#region CRUD
   openDeleteModal(){
     this.title = "popup-info-modal-confirm_delete_title";
     this.subTitle = "popup-info-modal-confirm_delete_subtitle";
@@ -348,26 +384,11 @@ export class PopupDataComponent implements OnInit {
     //   this.toast.error(error.statusText);
     // }  
   }
-
-  toggleBasicInfor(){
-    this._isShowBasicInfor = !this._isShowBasicInfor;
-  }
-
-  toggleDetailInfor(){
-    this._isShowDetailInfor = !this._isShowDetailInfor;
-  }
-
-  tooglePopupSize(){
-    this._isMinimizePopup = !this._isMinimizePopup;
-  }
-
-  headerClick(){
-    if (this._isMinimizePopup) this._isMinimizePopup = !this._isMinimizePopup;
-  }
+  //#endregion
 
   //#region Link Table
   openLinkTableModal(child: ChildTableModel) {
-    this._linkTableModal.open(child, this._data);
+    this._linkTableModal.open(child, this._data, this.currentLayer);
   }
 
   processAndRenderColorAndIcon(child: ChildTableModel){
@@ -402,16 +423,7 @@ export class PopupDataComponent implements OnInit {
     child["iconCode"] = icon;
     child["btnColor"] = color;
 
-    console.log(child)
-
     return child;
-  }
-
-  formatLinkTableData(){
-    for (let child of this.linkTable) {
-      child = this.processAndRenderColorAndIcon(child);
-    }
-    console.log(this.linkTable)
   }
   //#endregion
 }

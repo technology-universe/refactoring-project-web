@@ -143,9 +143,9 @@ export class PlanningTimeComponent implements OnInit {
       Module: this.module
     }
 
-    if (this.planDetail.report == "1") {
+    if (this.planDetail.report.reportType == "1") {
       this.routerService.navigate(['indicators/planning/view-report/report1'], { queryParams });
-    } else if (this.planDetail.report == "2") {
+    } else if (this.planDetail.report.reportType == "2") {
       this.routerService.navigate(['indicators/planning/view-report/report2'], { queryParams });
     } else {
       this.routerService.navigate(['indicators/planning/view-report/report3'], { queryParams });
@@ -160,9 +160,9 @@ export class PlanningTimeComponent implements OnInit {
       Module: this.module
     }
 
-    if (this.planDetail.report == "1") {
+    if (this.planDetail.report.reportType == "1") {
       this.routerService.navigate(['indicators/planning/view-report/report1full'], { queryParams });
-    } else if (this.planDetail.report == "2") {
+    } else if (this.planDetail.report.reportType == "2") {
       this.routerService.navigate(['indicators/planning/view-report/report2full'], { queryParams });
     } else {
       this.routerService.navigate(['indicators/planning/view-report/report3full'], { queryParams });
