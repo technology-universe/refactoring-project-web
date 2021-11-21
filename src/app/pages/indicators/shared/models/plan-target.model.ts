@@ -7,6 +7,7 @@ export class PlanTargetModel {
     name: string
     description: string
     parentId: string
+    createdAt: string
 
     report: ReportModel
 }
