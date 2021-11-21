@@ -3,7 +3,7 @@ import { environment } from '@env/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BusiProcConstant } from '@core/constant/api-main/BusiProcConstant';
 import { CacheAll } from '@core/lib/cache';
-import { ActionProcessModel, ActionProcStepModel, CriteriaModel, UpdateProcessModel } from '../models/bp.model';
+import { ActionProcessModel, ActionProcStepModel, AdmstrProcedCriteriaModel, CriteriaModel, UpdateProcessModel } from '../models/bp.model';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 
 @Injectable({
@@ -365,13 +365,16 @@ export class BPService {
   //#endregion
 
   //#region Tiêu chí thẩm định
-  listCriterias(searchKey: string, procedSectorId: string, parentId: string) {
+  listCriterias(sortBy: string, sortOrder: string, searchKey: string, procedSectorId: string, parentId: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_CRITERIA).replace("{searchKey}", searchKey)
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_CRITERIA)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+      .replace("{searchKey}", searchKey)
       .replace("{admstrProcedSectorId}", procedSectorId)
       .replace("{parentId}", parentId)
     
@@ -443,5 +446,77 @@ export class BPService {
     const url = this.mainApiUrl.concat(BusiProcConstant.OBJTYPE_BY_OBJCLASS).replace("{objClass}", objClass);
     return this.http.get(url, {headers: headers});
   }
+
+  listAdmstrProcedCriterias(sortBy: string, sortOrder: string,searchKey: string, admstrProcedId: string, criteriaId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_ADMSTR_PROCED_CRITERIA)
+      .replace("{sortBy}", sortBy)
+      .replace("{sortOrder}", sortOrder)
+      .replace("{searchKey}", searchKey)
+      .replace("{admstrProcedId}", admstrProcedId)
+      .replace("{criteriaId}", criteriaId)
+
+    return this.http.get(url, { headers: headers });
+  }
+
+  listPagingAdmstrProcedCriterias(page: number, sort: string, sortBy: string, searchKey: string, admstrProcedId: string, criteriaId: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_PAGING_ADMSTR_PROCED_CRITERIA)
+      .replace("{page}", "" + page)
+      .replace("{sort}", sort)
+      .replace("{sortBy}", sortBy)
+      .replace("{searchKey}", searchKey)
+      .replace("{admstrProcedId}", admstrProcedId)
+      .replace("{criteriaId}", criteriaId)
+    return this.http.get(url, { headers: headers });
+  }
+
+  createAdmstrProcedCriteria(data: AdmstrProcedCriteriaModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("/{id}","");
+    return this.http.post(url, data, {headers: headers});
+  }
+
+  readAdmstrProcedCriteria(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
+    return this.http.get(url, {headers: headers});
+  }
+
+  updateAdmstrProcedCriteria(id: string, data: AdmstrProcedCriteriaModel){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
+    return this.http.put(url, data, {headers: headers});
+  }
+
+  deleteAdmstrProcedCriteria(id: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_ADMSTR_PROCED_CRITERIA).replace("{id}", id);
+    return this.http.delete(url, {headers: headers});
+  }
   //#endregion
+  
 }

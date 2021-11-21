@@ -33,7 +33,7 @@ export const BusiProcConstant = {
     LIST_PAGING_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}',
     CRUD_PROC_STEP_RCPT_USER: 'PBProcStepRcptUser/{id}',
     // Tiêu chí thẩm định
-    LIST_CRITERIA: 'PBCriteria?admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}&searchKey={searchKey}',
+    LIST_CRITERIA: 'PBCriteria?admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     LIST_PAGING_CRITERIA: 'PBCriteria​/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedSectorId={admstrProcedSectorId}&parentId={parentId}',
     CRUD_CRITERIA: 'PBCriteria/{id}',
     // Loại tiêu chí thẩm định
@@ -53,4 +53,8 @@ export const BusiProcConstant = {
     GET_OBJTYPE_BY_OBJCLASS:'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
     OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
+    // Tiêu chí thẩm định của thủ tục hành chính
+    LIST_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria?admstrProcedId={admstrProcedId}&criteriaId={criteriaId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
+    LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',
+    CRUD_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/{id}',
 }
