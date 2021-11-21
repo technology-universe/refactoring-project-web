@@ -1,164 +1,256 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { TargetModel } from '../shared/models/target.model';
-import { TargetService } from '../shared/services/target.service';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
+import { TreeNodeItem } from '@core/services/tree/tree-node-item';
+import { TreeService } from '@core/services/tree/tree.service';
+
+import { PlanTargetModel } from '../shared/models/plan-target.model';
+import { PlanTargetService } from '../shared/services/plan-target.service';
+import { TargetModel } from '../shared/models/target.model';
+import { TargetService } from '../shared/services/target.service';
+import { ReportModel } from '../shared/models/report.model';
+import { ReportService } from '../shared/services/report.service';
 
 @Component({
-  selector: 'app-target',
-  templateUrl: './target.component.html',
-  styleUrls: ['./target.component.scss']
+	selector: 'app-target',
+	templateUrl: './target.component.html',
+	styleUrls: ['./target.component.scss']
 })
 export class TargetComponent implements OnInit {
-  targets: TargetModel[] = [];
+	targets: TargetModel[] = [];
+	planTargets: PlanTargetModel[] = [];
 
-  page: number = 1;
-  pageSize: number = 10;
+	page: number = 1;
+	pageSize: number = 10;
 
-  searchKey: string = "";
-  sortBy: string = '';
-  sortOrder: string = '';
+	searchKey: string = "";
+	sortBy: string = '';
+	sortOrder: string = '';
 
-  loading: boolean;
-  treeNodes: TreeNode[] = [];
-  trees: TreeNode[] = []
+	loading: boolean;
+	
+	reportId: string;
+	reports: ReportModel[] = [];
 
-  //delete modal
-  @ViewChild(ConfirmModalComponent) deleteModal;
-  title: string;
-  subTitle: string;
-  modalType: string;
+	treeNodePlanTargets: TreeNode[] = [];
+	treeNodeTargets: TreeNode[] = [];
+    treeServicePlanTarget: TreeService;
+	treeServiceTarget: TreeService;
 
-  constructor(private router: Router, private service: TargetService, public toast: ToastrService, private routerService: Router, public translate: TranslateService) { }
+	//delete modal
+	@ViewChild(ConfirmModalComponent) deleteModal;
+	title: string;
+	subTitle: string;
+	modalType: string;
 
-  ngOnInit(): void {
-    this.loadNodes();
-  }
+	active: string;
+	isLoading: boolean;
 
-  searchData(sortOrder: string, sortBy: string, searchKey: string) {
+	constructor(private planTargetService: PlanTargetService
+		, private targetService: TargetService
+		, private reportService: ReportService
 
-  }
+		, private router: Router		
+		, public toast: ToastrService
+		, private routerService: Router
+		, public translate: TranslateService) {	
+			this.treeServicePlanTarget = new TreeService();
+			this.treeServicePlanTarget.expandAll = true;
+			this.treeServiceTarget = new TreeService();
+			this.treeServiceTarget.expandAll = true;
+	}
 
-  search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
-    this.searchData(this.sortOrder, this.sortBy, this.searchKey);
-  }
+	async ngOnInit() {
+		await this.loadReport();
+		await this.loadPlanTarget();
+		//this.loadTargets();
+	}
 
-  create() {
-    this.routerService.navigate(['indicators/target/create'], { queryParams: {} });
-  }
+	changeTab($event) {
+		this.active = $event.nextId;
+	}
 
-  edit(id: string) {
-    this.routerService.navigate(['indicators/target/update', id], { queryParams: {} });
-  }
+	search($event) {
+		this.page = 1
+		this.searchKey = $event['search_string']
+	}
 
-  delete(id: string) {
-    this.title = "indicator-target-confirmdelete_title";
-    this.subTitle = "indicator-target-confirmdelete_subtitle";
-    this.modalType = "delete";
-    this.deleteModal.open(id);
-  }
+	onReportIdChange(id: string) {
+		this.reportId = id;
+		this.loadPlanTarget();
+	}
 
-  submit($event) {
-    try {
-      this.service.delete($event).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("delete-success"));
+	async loadReport() {
+		try {
+			const result = <ApiReturnModel>await this.reportService.getList().toPromise();
+            if (result.code == 0) {
+				this.reports = result.data;
+				this.reportId = this.reports[0].reportId;	
+            } else {
+                this.toast.error(result.message);
+            }
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
 
-          this.loadNodes();
-        } else {
-          this.toast.error(result.message);
+	json2TreeNode(jsonNode: any): TreeNode {
+		let newNode: TreeNode = {
+			leaf: jsonNode.childCount == 0,
+			data: {
+				id: jsonNode.id,
+				name: jsonNode.name,
+				description: jsonNode.description,
+				show: jsonNode.show,
+			}
+		}
+		return newNode;
+	}
+
+	loadTargets() {
+		this.loading = true;
+
+		try {
+			this.targetService.getByParentId("0").subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					let treeNodes: TreeNode[] = [];
+					let targets: TargetComponent[] = result.data;
+
+					for (let target of targets) {
+						treeNodes.push(this.json2TreeNode(target));
+					}
+
+					//this.trees = treeNodes
+					//this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+		this.loading = false;
+	}
+
+	json2TreeNodePlanTarget(jsonNode: any): TreeNode {
+        let newNode: TreeNode = {
+            leaf: jsonNode.childCount == 0,
+            data: {
+                id: jsonNode.id,
+                name: jsonNode.name,
+                description: jsonNode.description,
+				parentId: jsonNode.parentId
+            }
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
+        return newNode;
+	}
 
-    this.deleteModal.close();
-  }
+	async loadPlanTarget() {
+        try {           
+			const result = <ApiReturnModel>await this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId)).toPromise();
+            if (result.code == 0) {
+				this.planTargets = result.data;
 
+				this.treeServicePlanTarget = new TreeService();
+				this.treeServicePlanTarget.expandAll = true;
+				this.planTargets.forEach(x => {
+					let treeNode = this.json2TreeNodePlanTarget(x);
+					let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+					this.treeServicePlanTarget.nodeArray.push(treeNodeItem);
+				});
+				this.treeServicePlanTarget.buildTree();
 
-  json2TreeNode(jsonNode: any): TreeNode {
-    let newNode: TreeNode = {
-      leaf: jsonNode.childCount == 0,
-      data: {
-        id: jsonNode.id,
-        name: jsonNode.name,
-        description: jsonNode.description,
-        show: jsonNode.show,
-      }
-    }
-    return newNode;
-  }
-
-  loadNodes() {
-    this.loading = true;
-
-    try {
-      this.service.getByParentId("0").subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          let treeNodes: TreeNode[] = [];
-          let targets: TargetComponent[] = result.data;
-
-          for (let target of targets) {
-            treeNodes.push(this.json2TreeNode(target));
-          }
-
-          this.trees = treeNodes
-          this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
-        } else {
-          this.toast.error(result.message);
+				this.treeNodePlanTargets = this.treeServicePlanTarget.treeNodes;
+            } else {
+                this.toast.error(result.message);
+            }
+        } catch (error) {
+            this.toast.error(error.statusText);
         }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-
-    } catch (error) {
-      this.toast.error(error.statusText);
     }
-    this.loading = false;
-  }
 
-  onPageChange(){
-    this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
-  }
-  
-  onNodeExpand(event) {
-    this.loading = true;
-    const node = event.node;
+	onPageChange() {
+		//this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+	}
 
-    try {
-      this.service.getByParentId(node.data.id).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          node.children = [];
-          let departments: TargetModel[] = result.data;
+	onNodeExpand(event) {
+		this.loading = true;
+		const node = event.node;
 
-          for (let department of departments) {
-            node.children.push(this.json2TreeNode(department));
-          }
+		try {
+			this.targetService.getByParentId(node.data.id).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					node.children = [];
+					let departments: TargetModel[] = result.data;
 
-          this.treeNodes = [...this.treeNodes];
-        } else {
-          this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
+					for (let department of departments) {
+						node.children.push(this.json2TreeNode(department));
+					}
 
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-    this.loading = false;
-  }
+					//this.treeNodes = [...this.treeNodes];
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
 
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+		this.loading = false;
+	}
+
+	editPlanTarget(id: string) {
+
+	}
+
+	deletePlanTarget(id: string) {
+
+	}
+
+	createTarget() {
+		this.routerService.navigate(['indicators/target/create'], { queryParams: {} });
+	}
+
+	editTarget(id: string) {
+		this.routerService.navigate(['indicators/target/update', id], { queryParams: {} });
+	}
+
+	deleteTarget(id: string) {
+		this.title = "indicator-target-confirmdelete_title";
+		this.subTitle = "indicator-target-confirmdelete_subtitle";
+		this.modalType = "delete";
+		this.deleteModal.open(id);
+	}
+
+	submit($event) {
+		try {
+			this.targetService.delete($event).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("delete-success"));
+
+					this.loadTargets();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+
+		this.deleteModal.close();
+	}
 }

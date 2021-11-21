@@ -19,20 +19,39 @@ export class ReportDetailComponent implements OnInit {
   title: string = '';
   outData: any = null;
   currentSelect: number = 0;
-  statisticData: any = null;
+  statisticAPI: any = null;
+  _statisticAPI: any = null;
   _statisticData: any = null;
+
+
+  // @Input()
+  // get statisticAPI(): any { return this._statisticAPI; }
+  // set statisticAPI(data: any) {
+  //   if (data != null) {
+  //     this._statisticData = data;
+  //     this.statisticData = { data: data };
+
+  //   }
+  //   if (data == null) {
+  //     this.statisticData = null;
+  //   }
+  // }
+  // private _statisticAPI: any = null;
 
   @Input()
   get data(): any { return this._data; }
   set data(data: any) {
     if (data != null) {
+      this.statisticAPI = data.dataAPI;
+      this._statisticAPI = data.dataAPI;
+      this._statisticData = data.dataStatistic;
       this.titleStatictis = [];
       this.currentSelect = 0;
-      this.statistic = data.statistic;
-      this.location = data.structure.districts;
-      this.cri = data.structure.criteria;
-      this.times = data.structure.times;
-      this.objectClass = data.structure.objClass.name;
+      this.statistic = data.dataStatistic.statistic;
+      this.location = data.dataStatistic.structure.districts;
+      this.cri = data.dataStatistic.structure.criteria;
+      this.times = data.dataStatistic.structure.times;
+      this.objectClass = data.dataStatistic.structure.objClass.name;
       this.checkDisOrWard(this.location);
       this.generateTitle();
       if (this.cri != null && this.location != null && this.times != null || this.cri == null && this.location != null && this.times != null) {
@@ -41,29 +60,26 @@ export class ReportDetailComponent implements OnInit {
 
         // console.log(this.titleStatictis);
         this.selectItem(this.titleStatictis[this.currentSelect], this.currentSelect)
+      } 
+      else {
+        this.outData = {
+          item: this.currentSelect,
+          id: this.currentSelect,
+          dataStatistic: this._statisticData
+        }
       }
     }
     if (data == null) {
       this.titleStatictis = [];
       this.typeLocation = '';
       this.title = '';
+      this.statisticAPI = null;
+      this.outData = null;
     }
   }
   private _data: any = null;
 
-  @Input()
-  get statisticAPI(): any { return this._statisticAPI; }
-  set statisticAPI(data: any) {
-    if (data != null) {
-      this._statisticData = data;
-      this.statisticData = { data: data };
 
-    }
-    if (data == null) {
-      this.statisticData = null;
-    }
-  }
-  private _statisticAPI: any = null;
   constructor() { }
 
   ngOnInit(): void {
@@ -86,22 +102,48 @@ export class ReportDetailComponent implements OnInit {
     this.checkCurrentSelect();
     this.outData = {
       item: time,
-      id: idx
+      id: idx,
+      dataStatistic: this._statisticData
     }
     if (this.itemClicked === idx) { this.itemClicked = -1; }
     else { this.itemClicked = idx; }
   }
   checkCurrentSelect() {
     if (this.titleStatictis.length > 1) {
-      if (this._statisticData.timeType == "Quarter") {
-        this._statisticData.quarter = this.currentSelect + 1;
-        this.statisticData = { data: this._statisticData };
+      if (this._statisticAPI.timeType == "Quarter") {
+
+        const data = {
+          objClassCode: this._statisticAPI.objClassCode,
+          objClassSubCode: this._statisticAPI.objClassSubCode,
+          timeType: this._statisticAPI.timeType,
+          year: this._statisticAPI.year,
+          quarter: this.currentSelect + 1,
+          month: this._statisticAPI.month,
+          fromDate: this._statisticAPI.fromDate,
+          toDate: this._statisticAPI.toDate,
+          districtCode: this._statisticAPI.districtCode,
+          wardCode: this._statisticAPI.wardCode,
+          criteriaCode: this._statisticAPI.criteriaCode
+        }
+        this.statisticAPI = data;
       }
-      if (this._statisticData.timeType == "Month") {
-        this._statisticData.month = this.currentSelect + 1;
-        this.statisticData = { data: this._statisticData };
+      if (this._statisticAPI.timeType == "Month") {
+        const data = {
+          objClassCode: this._statisticAPI.objClassCode,
+          objClassSubCode: this._statisticAPI.objClassSubCode,
+          timeType: this._statisticAPI.timeType,
+          year: this._statisticAPI.year,
+          quarter: this._statisticAPI.quarter,
+          month: this.currentSelect + 1,
+          fromDate: this._statisticAPI.fromDate,
+          toDate: this._statisticAPI.toDate,
+          districtCode: this._statisticAPI.districtCode,
+          wardCode: this._statisticAPI.wardCode,
+          criteriaCode: this._statisticAPI.criteriaCode
+        }
+        this.statisticAPI = data;
       }
-      if (this._statisticData.timeType == "Year") {
+      if (this._statisticAPI.timeType == "Year") {
 
       }
     }

@@ -11,6 +11,7 @@ import { MallDetailCreateComponent } from './mall-detail-create/mall-detail-crea
 import { MallDetailService } from '../../shared/services/mall-detail.service';
 import { MallDetailModel } from '../../shared/models/mall.model';
 import { MallDetailDetailComponent } from './mall-detail-detail/mall-detail-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
 
 @Component({
   selector: 'mall-detail',
@@ -59,7 +60,7 @@ export class MallDetailComponent implements OnInit {
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
     public activatedRoute: ActivatedRoute,
-    private mallDetailService: MallDetailService) {
+    private mallDetailService: MallDetailService, private authService: AuthService) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
       // this.searchKey = data.searchKey ? data.searchKey : this.mallCode;
@@ -84,10 +85,9 @@ export class MallDetailComponent implements OnInit {
           //   type: type,
           //   mallCode: this.mallCode
           // });
-          this.listMallDetail = this.listMallDetail.filter(item => item.typeDetail.code === type
-            && item.mallCode == this.mallCode);
+          this.listMallDetail = this.listMallDetail.filter(item => item.typeDetail.code === type && item.mallCode == this.mallCode);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -119,7 +119,7 @@ export class MallDetailComponent implements OnInit {
           this.toast.success(this.translate.instant('zoning-management-mall-det-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMall);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);

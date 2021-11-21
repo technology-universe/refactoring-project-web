@@ -1,0 +1,125 @@
+import { Basic } from '@core/lib/basic';
+import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
+
+export class AutoFormProcess {
+    public static FormatToShowing (data: any, isCreateForm: boolean, objFields: LayerFieldsModel[], notShowingFields: string[]) {
+        let returnData = {}
+        for (let field of objFields){
+            if (checkShowingField(field.code, notShowingFields)) {
+              if (field.dataType === "string") returnData[field.code] = {
+                type: field.dataType,
+                name: field.name,
+                seqNumber: field.seqNum,
+                value: isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
+                apiUrl: field.apiURL ? field.apiURL : "",
+                componentUi: field.componentUI ? field.componentUI : "",
+                required: field.required ? field.required : 0
+              } as PopupEditorInputModel;
+      
+              if ((field.dataType === "ObjType" || field.dataType === "EconomicSector") && field.componentUI == "Combobox(SingleChoice)") {
+                let value;
+                if (isCreateForm) value = null
+                else value = data[Basic.lowercaseFirstLetter(field.code)] ? data[Basic.lowercaseFirstLetter(field.code)].code : null;
+                
+                returnData[field.code] = {
+                  type: field.dataType,
+                  name: field.name,
+                  seqNumber: field.seqNum,
+                  value: value,
+                  apiUrl: field.apiURL ? field.apiURL : "",
+                  componentUi: field.componentUI ? field.componentUI : "",
+                  required: field.required ? field.required : 0
+                } as PopupEditorInputModel;
+              }
+      
+              if (field.componentUI == "Combobox(MultiChoice)") {
+                let value;
+                if (isCreateForm)  {
+                  value = null
+                } else {
+                  let currentValue = data[Basic.lowercaseFirstLetter(field.code)] ? data[Basic.lowercaseFirstLetter(field.code)] : null;
+                  if (currentValue){
+                    value = [];
+                    for (let item of currentValue){
+                      value.push(item.code)
+                    }
+                  } else {
+                    value = null;
+                  }
+                } 
+                returnData[field.code] = {
+                  type: "ArrayObjType",
+                  name: field.name,
+                  seqNumber: field.seqNum,
+                  value: isCreateForm ? null : value,//dạng string[]
+                  apiUrl: field.apiURL ? field.apiURL : "",
+                  componentUi: field.componentUI ? field.componentUI : "",
+                  required: field.required ? field.required : 0
+                } as PopupEditorInputModel;
+              }
+              
+              if (field.dataType === "double" || field.dataType === "int" || field.dataType === "float") returnData[field.code] = {
+                type: field.dataType,
+                name: field.name,
+                seqNumber: field.seqNum,
+                value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
+                apiUrl: field.apiURL ? field.apiURL : "",
+                componentUi: field.componentUI ? field.componentUI : "",
+                required: field.required ? field.required : 0
+              } as PopupEditorInputModel; 
+      
+              if (field.dataType === "Date" || field.dataType === "DateTime") returnData[field.code] = {
+                type: field.dataType,
+                name: field.name,
+                seqNumber: field.seqNum,
+                value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
+                apiUrl: field.apiURL ? field.apiURL : "",
+                componentUi: field.componentUI ? field.componentUI : "",
+                required: field.required ? field.required : 0
+              } as PopupEditorInputModel; 
+            }
+        }
+        return returnData;
+
+        function checkShowingField(field: string, notShowingFields: string[]){
+            if (notShowingFields.includes(field.toLowerCase())) return false;
+            else return true;
+        }
+    }
+
+    public static ProcessingDataToObject(data){
+        let obj = {}
+        for (const [key, value] of Object.entries(data)) {
+          let _value = value as any
+          if ((_value.type == "ObjType" || _value.type == "EconomicSector") && _value.componentUi == "Combobox(SingleChoice)") {
+            if (_value.value) {
+              obj[key] = {
+                code: _value.value
+              }
+            } else {
+              obj[key] = null
+            }
+          } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
+            if (_value.value) {
+              let stringArr = _value.value as string[];
+              let arr = [];
+              for (let i of stringArr) {
+                arr.push({
+                  code: i
+                })
+              }
+              obj[key] = arr;
+            } else {
+              obj[key] = null
+            }
+          } else if (_value.type == "string"){
+            obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+          } else {
+            obj[key] = _value.value;
+          }
+        }
+        return obj;
+    }
+}
+

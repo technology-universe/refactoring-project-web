@@ -3,7 +3,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ProcStepsLinkModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../../shared/models/bp.model';
+import { ProcStepsLinkModel, ActionProcStepsLinkModel, SaveProcStepsLinkModel, AdmstrProcedSectorModel, AdmstrProcedModel } from '../../shared/models/bp.model';
 import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BPService } from '../../shared/services/bp.service';
@@ -32,10 +32,18 @@ export class LinkProcStepComponent implements OnInit {
   searchKey: string = "";
   //sort
   sort: string = "asc";
-  sortBy: string = "name";
+  sortBy: string = "seqNum";
 
   @ViewChild(CreateComponent) _actionLinkModal: CreateComponent;
 
+  actionData: ActionProcStepsLinkModel[] = [];
+  havingSomeActions: boolean = false;
+
+  //delete modal
+  @ViewChild(ConfirmModalComponent) _confirmSubmitModal: ConfirmModalComponent;
+  title: string = "busi-proc-config-tabs_link_save-title";
+  subTitle: string = "busi-proc-config-tabs_link_save-subtitle";
+  modalType: string = "insert";
 
   constructor(public authService: AuthService, private bpService: BPService, public toast: ToastrService, public translate: TranslateService) { }
 
@@ -73,6 +81,7 @@ export class LinkProcStepComponent implements OnInit {
           let data = result.data as ListPagingModel;
           if (data.content) {
             this.showingProcStepsLink = data.content as ProcStepsLinkModel[];
+            this.actionData = data.content as ActionProcStepsLinkModel[]; 
             this.allProcStepsLink = data.numOfElements;
           }
         } else {
@@ -95,7 +104,6 @@ export class LinkProcStepComponent implements OnInit {
       admstrProcedSector: this.admstrProcedSector,
       admstrProced: this.admstrProced
     }
-    console.log(data)
     this._actionLinkModal.open(data)
   }
 
@@ -110,14 +118,46 @@ export class LinkProcStepComponent implements OnInit {
   }
 
   openDeleteLinkModal(link: ProcStepsLinkModel) {
-
+    this.havingSomeActions = true;
+    this.actionData = Basic.removeObjByKey(this.actionData, link, "id");
   }
 
   onActionLink($event){
-    console.log($event)
+    this.havingSomeActions = true;
+    let data = $event.data as ActionProcStepsLinkModel;
+    this.actionData = Basic.replaceOrAddObjectToArrayById(this.actionData, data);
+    this._actionLinkModal.close();
   }
 
-  submitSaveLink(){
+  onConfirmSave(){
+    this._confirmSubmitModal.open("");
+  }
 
+  submit(){
+    let submitData = [] as SaveProcStepsLinkModel[];
+    for (let data of this.actionData) {
+      submitData.push({
+        name: data.name,
+        sourceId: data.source.id,
+        targetId: data.target.id
+      })
+    }
+    try {
+      this.bpService.saveProcStepsLink(this.admstrProcedSector.id, this.admstrProced.id, submitData).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this._confirmSubmitModal.close();
+          this.havingSomeActions = false;
+          this.toast.success(this.translate.instant("busi-proc-config-tabs_link_save-success"));
+          this.loadData(this.admstrProcedSector.id, this.admstrProced.id, this.page, this.sort, this.sortBy, this.searchKey);
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
 }

@@ -33,7 +33,7 @@
                                         <input *ngIf="item.value.type == 'string'" type="text" [(ngModel)]="item.value.value" class="form-control mb-2">
                                         <input *ngIf="item.value.type == 'double' || item.value.type == 'int'" [(ngModel)]="item.value.value" type="number" class="form-control mb-2">
                                         <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date" class="form-control mb-2">
-                                        <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime" class="form-control mb-2">
+                                        <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value" type="datetime-local" class="form-control mb-2">
                                         <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'" class="mb-2"> 
                                             <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value" (onSelect)="item.value.value = $event"></selecbox-single-choice>
                                         </div>

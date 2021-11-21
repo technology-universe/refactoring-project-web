@@ -158,6 +158,17 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             'code': this.typeIndPark
         }
 
+        let planningType = '';
+        if (this.typeIndPark == "KCN_MOI") {
+            planningType = 'DANGQUYHOACH';
+        } else if (this.typeIndPark == "KCN_MORONG") {
+            planningType = 'DANGTHUCHIENMORONG';
+        } else if (this.typeIndPark == "KCN_CHINHTRANG") {
+            planningType = 'DANGTHUCHIENCHINHTRANG';
+        } else {
+            planningType = 'DANGQUYHOACH';
+        }
+
         let shape: any;
         if (this.industrialParksDetailService.districtWardCoord && this.industrialParksDetailService.districtWardCoord !== null) {
             shape = {
@@ -186,7 +197,7 @@ export class IndustrialParkDetailCreateComponent implements OnInit {
             type: data.industrialParksDetailType ? typeValue : null,
             shape: shape,
             planningStatus: {
-                code: "DANGQUYHOACH"
+                code: planningType
             }
         }
         if (data.id.toString() === '' || data.id == null) {

@@ -19,6 +19,7 @@ export class LayerListModel {
 export class LayerFieldsModel {
     allowShare: number; ​​
     allowStatistic?: number;
+    value?: any;
     ​​​code: string;
     createdAt: string;
     dataType: string;​​
@@ -118,4 +119,12 @@ export class ObjTypeModel {
     code: string;
     name: string;
     objClass: string;
+}
+
+export class ChildTableModel {
+    code: string;
+    subCode: string;
+    name: string;
+    iconCode?: string;
+    btnColor?: string;
 }

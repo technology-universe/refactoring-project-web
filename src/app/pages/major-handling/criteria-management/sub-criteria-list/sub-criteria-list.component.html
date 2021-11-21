@@ -1,0 +1,45 @@
+<div class="card full-height">
+    <div class="card-body">
+        <div class="detail-page">
+            <div class="title">
+                <span>{{'busi-proc-criteria-children-title' | translate}}</span>
+                <div class="group-right-items">
+                    <span *ngIf="isShowLoading" class="spinner-border spinner-border-sm text-primary"></span>
+                    <button [disabled]="!parentCriteria" class="btn btn-primary" (click)="openCreateModal()" title="{{'global_create' | translate}}"><i class="mdi mdi-plus"></i></button>
+                </div>
+            </div> 
+            <div class="mb-2">
+                <searchbox [id]='"CriteriaObjTypeSearchId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover">
+                    <tbody *ngIf="listCriteriaChildren.length > 0">
+                        <tr *ngFor="let criteria of listCriteriaChildren | slice: (page-1) * pageSize : page * pageSize" 
+                            style="cursor: pointer;">
+                            <td>
+                                <p class="title">{{criteria.name}}</p>
+                                <p class="sub-title">{{criteria.appraisalType.name}}</p>
+                            </td> 
+                            <td class="middle-right" style="width: 50px;">
+                                <button class="btn btn-action hover-show" title="{{'global_edit' | translate}}" (click)="openUpdateModal(criteria.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                <button class="btn btn-action hover-show" title="{{'global_delete' | translate}}" (click)="openDeleteModal(criteria.id)" ><span class="mdi mdi-delete text-danger"></span></button>
+                            </td>                                    
+                        </tr>
+                    </tbody> 
+                </table>
+                <div class="mt-2" *ngIf="listCriteriaChildren.length == 0">
+                    <i *ngIf="!parentCriteria" class="not-found-content">{{'busi-proc-criteria-selected-main-criteria-tips' | translate}}</i>
+                    <i *ngIf="parentCriteria" class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" *ngIf="listCriteriaChildren.length">
+        <ngb-pagination 
+            [(page)]="page" [pageSize]="pageSize" [collectionSize]="listCriteriaChildren.length" 
+            [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+            aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"></ngb-pagination>
+    </div>
+</div>
+<confirm-modal (onClick)="delete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<create-criteria (onActionCompleted)="onActionCompleted()"></create-criteria>

@@ -139,8 +139,9 @@ export class MainComponent implements OnInit {
     this.years = this.getyear();
     this.loadListLayer();
     this.loadListDistrict();
-    this.statistictService.shreData('change');
-    this.statistictService.shreStatistic('');
+    this.dataStatistic = null;
+    // this.statistictService.shreData('change');
+    // this.statistictService.shreStatistic('');
 
   }
   
@@ -230,6 +231,7 @@ export class MainComponent implements OnInit {
   }
 
   saveStatistic(e) {
+    // debugger
     let name = e.trim();
     name = name.replace(/\s+/g, ' ')
     let data = {
@@ -281,7 +283,7 @@ export class MainComponent implements OnInit {
     this.check();
     this.checkArea();
     this.checkCriterion();
-    let data = {
+    const data = {
       objClassCode: this.selectionDataId,
       objClassSubCode: this.selectionDataSub,
       timeType: this.statisticByTimeId,
@@ -309,13 +311,17 @@ export class MainComponent implements OnInit {
       this.statistictService.createReportCtrol(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
-          this.dataStatistic = result.data;
-          this.statistictService.shreData(result);
+          this.data = data;
+          console.log(this.data)
+          // this.dataStatistic = result.data;
+          this.dataStatistic = {
+            dataStatistic: result.data,
+            dataAPI: data
+          }
+          // this.statistictService.shreData(result);
           this.toast.success(result.message);
           this.showOrHiden = true;
-          this.statistictService.shreStatistic(this.data);
-          this.data=data;
+          // this.statistictService.shreStatistic(this.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
 
@@ -415,7 +421,8 @@ export class MainComponent implements OnInit {
     this.validTo.format = false;
     this.validAll = false;
     this.data=null;
-    this.statistictService.shreData('change');
+    // this.statistictService.shreData('change');
+    this.dataStatistic = null;
     this.showOrHiden = false;
     this.dataStatistic=null;
     if(this.selectionDataSub== ''){ 
@@ -576,10 +583,10 @@ export class MainComponent implements OnInit {
     this.selectionCriterionId = null;
     this._selectbox.refresh();
     this.selectionDataId = null;
-    this.statistictService.shreData('change');
-    this.statistictService.shreStatistic('');
     this.dataStatistic = null;
-    this.data=null;
+    // this.statistictService.shreData('change');
+    // this.statistictService.shreStatistic('');
+    this.dataStatistic = null;
   }
 
 }

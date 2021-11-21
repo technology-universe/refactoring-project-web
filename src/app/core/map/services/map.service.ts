@@ -54,6 +54,7 @@ export class MapService {
   highlightLayer?: Graphic;
   _dragGraphic?: Graphic;
   _maskGraphic?: Graphic;
+  _pointMarkerGraphic?: Graphic;
   _dragEvent: any;
   resultOfClickData: any;
   beginScale: any;
@@ -153,6 +154,8 @@ export class MapService {
 
       this.allImageLayers = new MapImageLayer({
         url: MapDefaultConfig.arcgisServerSettings.imageLayerUrl,
+        imageMaxHeight: 256,
+        imageMaxWidth: 256,
         sublayers: sublayersConfig
       });
       this.map.add(this.allImageLayers); 
@@ -280,6 +283,17 @@ export class MapService {
     //#endregion
     
     //#region Map Event
+    public onClickGetCoord(callback){
+      let view = this.mapView;
+      let spatialRef = this.spatialReferenceVn2000BDG();
+      view.on("click", function(evt){
+        var screenPoint = evt.screenPoint;
+        this.transformProjectionPoint([evt.mapPoint.longitude, evt.mapPoint.latitude], SpatialReference.WGS84, spatialRef, (coord) => {
+          callback(coord);
+        })
+      }.bind(this))
+    }
+
     public onClick(callback){
       let view = this.mapView;
       view.on("click", function(evt){
@@ -1136,6 +1150,37 @@ export class MapService {
       return returnCoord;
     }
     //#endregion
+
+    public addPointMarker(shape: ShapeModel, iconUrl?: string){
+
+      if (this._pointMarkerGraphic) this.mapView.graphics.remove(this._pointMarkerGraphic);
+
+      let coordinates = shape.coordinates;
+      const point = {
+        type: 'point',
+        x: coordinates[0],
+        y: coordinates[1],
+        spatialReference: this.spatialReferenceVn2000BDG()
+      };
+
+      let symb;
+      if (iconUrl) {
+        symb = new PictureMarkerSymbol({
+          url: iconUrl,
+          height: 30,
+          width: 30
+        });
+      } else {
+        symb = MapDefaultConfig.drawGraphic.point;
+      }
+       
+      this._pointMarkerGraphic = new Graphic({
+        geometry: point,
+        symbol: symb
+      }); 
+
+      this.mapView.graphics.add(this._pointMarkerGraphic);
+    }
   //#endregion
 
   //#region API Services

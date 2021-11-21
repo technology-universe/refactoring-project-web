@@ -1,4 +1,6 @@
-<div class="content-wrapper">
+<app-spinner *ngIf="isLoading"></app-spinner>
+
+<div *ngIf="!isLoading" class="content-wrapper">
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i class="mdi mdi-gauge mdi-18px"></i></span>
@@ -20,7 +22,7 @@
 <div class="row">
     <div class="col" style="display: flex">
         <label style="white-space: nowrap; padding: 7px; margin-left: 20px; margin-right: 10px;">{{'indicator-plan-year' | translate}}</label>
-        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData()">
+        <select style="width: 40%;" [(ngModel)]="year" class="form-control custom-select edit-form" (change)="loadData(true)">
             <option value="0">(Tất cả)</option>
             <option *ngFor="let year of years">{{year.year}}</option>
         </select>

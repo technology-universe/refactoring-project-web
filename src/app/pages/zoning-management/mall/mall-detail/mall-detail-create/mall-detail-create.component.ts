@@ -143,6 +143,17 @@ export class MallDetailCreateComponent implements OnInit {
             'code': this.typeMall
         }
 
+        let planningType = '';
+        if (this.typeMall == "TTTM_MOI") {
+            planningType = 'DANGQUYHOACH';
+        } else if (this.typeMall == "TTTM_GIAITOA") {
+            planningType = 'DANGTHUCHIENGIAITOA';
+        } else if (this.typeMall == "TTTM_RAKHOIQUYHOACH") {
+            planningType = 'DADUARAKHOIQUYHOACH';
+        } else {
+            planningType = 'DANGQUYHOACH';
+        }
+
         let shape: any;
         if (this.mallDetailService.districtWardCoord && this.mallDetailService.districtWardCoord !== null) {
             shape = {
@@ -172,7 +183,7 @@ export class MallDetailCreateComponent implements OnInit {
             shape: shape,
             mallCode: form.mallPlanningCode ? form.mallPlanningCode : null,
             planningStatus: {
-                code: "DANGQUYHOACH"
+                code: planningType
             }
         }
         if (data.id.toString() === '' || data.id == null) {

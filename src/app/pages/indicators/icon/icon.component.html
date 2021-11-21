@@ -9,7 +9,7 @@
         <nav class="breadcrumb-nav" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;" class="cursor-disabled">{{'sidebar-menu-indicators' | translate}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Cấu hình biểu tượng</li>
+                <li class="breadcrumb-item active" aria-current="page">{{'sidebar-menu-indicators_icon' | translate}}</li>
             </ol>
         </nav>
     </div>
@@ -18,52 +18,16 @@
             <div class="card">
                 <div class="card-body">
                     <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
-                        <ngb-tab id="formality">
+                        <ngb-tab id="iconTab">
                             <ng-template ngbTabTitle>
-                                Icon báo cáo
-                            </ng-template>
-                            <ng-template ngbTabContent>
-                                <div class="title">
-                                    <span>&nbsp;</span>
-                                </div>
-
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Icon</th>
-                                                <th>Báo cáo</th>
-                                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr *ngFor="let report of reports">
-                                                <td><img *ngIf="report.icon" src="{{apiUrl + report.icon.path}}"></td>
-                                                <td>{{report.name}}</td>
-                                                <td class="text-center">
-                                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editReport(report.id)"><span class="mdi mdi-pencil text-primary"></span></button>
-                                                </td>
-                                                <td class="text-center"></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                    <div class="mt-2" *ngIf="icons.length == 0">
-                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
-                                    </div>
-                                </div>
-
-                            </ng-template>
-                        </ngb-tab>
-                        <ngb-tab id="sector">
-                            <ng-template ngbTabTitle>
-                                Danh sách icon
+                                Danh sách biểu tượng
                             </ng-template>
                             <ng-template ngbTabContent>
                                 <div class="title mb-3">
                                     <span>&nbsp;</span>
             
                                     <div class="group-right-items row">
-                                        <button class="btn btn-primary" (click)="createIcon()"><i class="mdi mdi-plus"></i> Thêm icon</button>
+                                        <button class="btn btn-primary" (click)="createIcon()"><i class="mdi mdi-plus"></i> Thêm biểu tượng</button>
                                     </div>
                                 </div>
 
@@ -94,7 +58,7 @@
                                     <table class="table table-hover">
                                         <thead>
                                             <tr>
-                                                <th>Icon</th>
+                                                <th>Biểu tượng</th>
                                                 <th>Mô tả</th>                                                
                                                 <th style="width: 5%" class="text-center">{{'hide-show' | translate}}</th>
                                                 <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th>
@@ -127,6 +91,42 @@
                                 </div>
                             </ng-template>
                         </ngb-tab>
+                        <ngb-tab id="iconReportTab">
+                            <ng-template ngbTabTitle>
+                                Biểu tượng báo cáo
+                            </ng-template>
+                            <ng-template ngbTabContent>
+                                <div class="title">
+                                    <span>&nbsp;</span>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Biểu tượng</th>
+                                                <th>Báo cáo</th>
+                                                <th style="width: 15%" class="text-center">{{'global_action' | translate}}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let report of reports">
+                                                <td><img *ngIf="report.icon" src="{{apiUrl + folder + report.iconId}}"></td>
+                                                <td>{{report.name}}</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="editReport(report.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                                </td>
+                                                <td class="text-center"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="mt-2" *ngIf="icons.length == 0">
+                                        <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                                    </div>
+                                </div>
+
+                            </ng-template>
+                        </ngb-tab>
                     </ngb-tabset>
 
 
@@ -137,4 +137,5 @@
 </div>
 
 <app-icon-create-modal></app-icon-create-modal>
+<app-icon-select-modal></app-icon-select-modal>
 <confirm-modal (onClick)="submitIconDelete($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

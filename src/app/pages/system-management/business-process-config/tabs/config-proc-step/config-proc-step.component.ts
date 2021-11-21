@@ -33,7 +33,7 @@ export class ConfigProcStepComponent implements OnInit {
   searchKey: string = "";
   //sort
   sort: string = "asc";
-  sortBy: string = "name";
+  sortBy: string = "seqNum";
 
   @ViewChild(CreateProcStepComponent) _createProcStepComponent: CreateProcStepComponent;
   //delete modal
@@ -45,7 +45,6 @@ export class ConfigProcStepComponent implements OnInit {
   constructor(public authService: AuthService, private bpService: BPService, public toast: ToastrService, public translate: TranslateService) { }
 
   ngOnInit(): void {
-    this.checkAndLoadData()
   }
 
   ngOnChanges(changes: SimpleChange) {
