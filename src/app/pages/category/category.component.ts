@@ -149,6 +149,15 @@ export class CategoryComponent implements OnInit {
         this.categorySubTitle = "category-career-create"
         this.activeUrl = "/category/shared/15"
         break;
+      case "/category/shared/16": 
+        this.categoryTitle = "category-legal-document-title"; 
+        this.categorySubTitle = "";
+        break;
+      case "/category/shared/16/create":
+        this.categoryTitle = "category-legal-document-title";
+        this.categorySubTitle = "category-legal-document-create"
+        this.activeUrl = "/category/shared/16"
+        break;
 
       case "/category/industry-and-trade/1":
         this.categoryTitle = "category-economic-sector_category_title";
@@ -460,6 +469,11 @@ export class CategoryComponent implements OnInit {
       this.categoryTitle = "category-career_title";
       this.categorySubTitle = "category-career-update"
       this.activeUrl = "/category/shared/8"
+    }
+    else if (this.activeUrl.includes("/category/shared/16/update/")) {
+      this.categoryTitle = "category-legal-document-title";
+      this.categorySubTitle = "category-legal-document-update"
+      this.activeUrl = "/category/shared/16"
     }
     else if (this.activeUrl.includes("/category/industry-and-trade/1/update/")) {
       this.categoryTitle = "category-economic-sector_category_title";
