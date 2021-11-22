@@ -1,0 +1,62 @@
+@mixin color($i) {
+    @if $i == 0 {
+        background-color: rgba(21, 58, 221, 0.8);
+    }
+    @else if $i == 1 {
+        background-color: #d6ba1a;
+    }
+    @else if $i == 2 {
+        background-color: #ff9f40cc;
+    }
+    @else if $i == 3 {
+        background-color: #00bdd6;
+    }
+    @else if $i == 4 {
+        background-color: #08cc08;
+    }
+    @else if $i == 5 {
+        background-color: #d91f1fcc;
+    }
+    @else if $i == 6 {
+        background-color: #817778;
+    }
+    @else{
+        background-color: #b9afb0;
+    }
+}
+.border {
+    border-radius: 15px;
+    width: 12%;
+    // min-width: 150px;
+    margin: auto;
+    text-align: center;
+    font-size: .8rem;
+    padding: .3rem .1rem;
+    box-shadow: 3px 3px 5px #aaaaaa;
+    opacity: .9;
+    background-color: #dcedfc;
+    border: 1px solid #cbe4fb !important;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    .title {
+        color: #306391;
+        font-size: 0.8rem;
+        margin-bottom: 0;
+        font-weight: bold;
+    }
+    label {
+        color: #fff;
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+}
+@for $i from 0 through 7 {
+    #item-#{$i} {
+        @include color($i);
+        padding: .2rem 1rem;
+        border-radius: 15px;
+        font-size: .7rem;
+    }
+}
+
