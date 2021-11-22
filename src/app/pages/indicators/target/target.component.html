@@ -42,7 +42,7 @@
                                         <tr>
                                             <th>{{'indicator-target-name' | translate}}</th>
                                             <th>{{'indicator-target-description' | translate}}</th>
-                                            <th style="width: 10%" class="text-center">{{'global_created-date' | translate}}</th>
+                                            <th style="width: 15%" class="text-center">{{'global_created-date' | translate}}</th>
                                             <th style="width: 10%" class="text-center">{{'global_action' | translate}}</th>
                                         </tr>
                                     </ng-template>
@@ -53,7 +53,7 @@
                                                 {{rowData.name}}
                                             </td>
                                             <td>{{rowData.description}}</td>
-                                            <td style="width: 10%" class="text-center">{{rowData.createdAt}}</td>
+                                            <td style="width: 15%" class="text-center">{{rowData.createdAt}}</td>
                                             <td style="width: 10%" class="text-center">
                                                 <button type="button" class="btn btn-action" title="{{'global_edit' | translate}}"
                                                     (click)="editPlanTarget(rowData.id)"><span class="mdi mdi-pencil text-primary"></span></button>
@@ -118,6 +118,8 @@
         </div>
     </div>
 </div>
+
+<app-plan-target-create></app-plan-target-create>
 
 <confirm-modal #confirmPlanTargetDeleteModal (onClick)="submitDeletePlanTarget($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <confirm-modal #confirmTargetDeleteModal (onClick)="submitDeleteTarget($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>

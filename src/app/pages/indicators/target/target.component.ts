@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
+import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
 
 import { PlanTargetModel } from '../shared/models/plan-target.model';
 import { PlanTargetService } from '../shared/services/plan-target.service';
@@ -47,6 +48,8 @@ export class TargetComponent implements OnInit {
 	subTitle: string;
 	modalType: string;
 
+	@ViewChild(PlanTargetCreateComponent) private planTargetCreateComponent: PlanTargetCreateComponent
+
 	active: string;
 	isLoading: boolean;
 
@@ -68,6 +71,12 @@ export class TargetComponent implements OnInit {
 		await this.loadReport();
 		//await this.loadPlanTarget();
 		//this.loadTargets();
+	}
+
+	ngAfterViewInit() {
+		this.planTargetCreateComponent.passEntry.subscribe(() => {
+			this.closePlanTarget();
+		})
 	}
 
 	changeTab($event) {
@@ -213,8 +222,16 @@ export class TargetComponent implements OnInit {
 		this.loading = false;
 	}
 
-	editPlanTarget(id: string) {
+	closePlanTarget() {
+		this.loadPlanTarget();
+	}
 
+	editPlanTarget(id: string) {
+		this.planTargetCreateComponent.isCreatePage = false;
+		this.planTargetCreateComponent.planTargetId = id;
+
+		this.planTargetCreateComponent.loadData();
+		this.planTargetCreateComponent.open();
 	}
 
 	deletePlanTarget(id: string) {
