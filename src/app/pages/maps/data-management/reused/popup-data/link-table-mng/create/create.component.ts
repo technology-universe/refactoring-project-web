@@ -6,7 +6,7 @@ import { MapService } from '@core/map/services/map.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ApiReturnModel } from '@shared/models/global.model';
+import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@core/services/auth/auth.service';
 import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
@@ -27,7 +27,6 @@ export class CreateComponent implements OnInit {
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
   closeResult: string;
   modalReference: NgbModalRef;
-  confirmData: any;
 
   childData: ChildTableModel = new ChildTableModel;
   childLayer: LayerListModel = new LayerListModel;
@@ -36,12 +35,17 @@ export class CreateComponent implements OnInit {
   notShowingFields: string[] = ["id", "createdat", "code", "updatedat", "statusupdat", "shape"];
 
   showingData: any;
+  parentLayer: LayerListModel = new LayerListModel;
   updateDataId: string = "";
 
   actionType: string = "create";
   isCreateModal: boolean = true;
   isShowLoading: boolean = false;
+  isShowMap: boolean = false;
+  mapShape: ShapeModel = new ShapeModel;
 
+  coords: string = "";
+  mapClickedShape: ShapeModel = new ShapeModel;
   _returnData: object = {};
   
 
@@ -53,29 +57,19 @@ export class CreateComponent implements OnInit {
     if (!this.size) this.size = 'lg'; //size: sm, md, lg
   }
 
-  clickLink(){
-    // this.onClick.emit(this.confirmData);
-  }
-
-  open(data: ChildTableModel, actionType: string, actionData: any, parentCode: string) {
+  open(data: ChildTableModel, actionType: string, actionData: any, parentCode: string, parentLayer: LayerListModel) {
+    //reset data
     this.childData = new ChildTableModel;
     this.childLayer = new LayerListModel;
     this.childFields = [];
-    this.modalReference = this.modalService.open(this.modal, {
-      ariaLabelledBy: 'modal-basic-title', 
-      centered: this.centerPage,
-      size: this.size
-    });
-    this.modalReference.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+    this.mapShape = new ShapeModel;
+    this.coords = "";
+
     this.showingData = actionData;
-    console.log(this.showingData)
     this.childData = data;
     this.actionType = actionType;
     this.parentCode = parentCode;
+    this.parentLayer = parentLayer;
     this.checkActionType(this.actionType)
   }
 
@@ -87,6 +81,19 @@ export class CreateComponent implements OnInit {
     } else {
       return  `with: ${reason}`;
     }
+  }
+
+  openModal(){
+    this.modalReference = this.modalService.open(this.modal, {
+      ariaLabelledBy: 'modal-basic-title', 
+      centered: this.centerPage,
+      size: this.size
+    });
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
   }
 
   close(){
@@ -106,25 +113,7 @@ export class CreateComponent implements OnInit {
     this.getCurrentObjClass(this.childData.code, this.childData.subCode);
     this.getLayerFields(this.childData.code, this.childData.subCode);
   }
-
-  getLayerFields(layerCode, layerSubCode){
-    try {
-      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.childFields = result.data as LayerFieldsModel[];
-          this.filterNotInputFields();
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        this.toast.error(error.statusText);
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-
+  
   getCurrentObjClass(layerCode, layerSubCode) {
     try {
       this.layerListService.getObjClassByCodeAndSubCode(layerCode, layerSubCode).subscribe(rs => {
@@ -137,6 +126,38 @@ export class CreateComponent implements OnInit {
               break;
             }
           }
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  getLayerFields(layerCode, layerSubCode){
+    try {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.childFields = result.data as LayerFieldsModel[];
+          for (let field of this.childFields){
+            if (field.code.toLowerCase() === "shape") {
+              this.isShowMap = true;
+              break;
+            }
+          }
+          if (this.isShowMap) {
+            if (this.isCreateModal) this.mapShape = new ShapeModel;
+            else {
+              this.mapShape = this.showingData ? this.showingData.shape : new ShapeModel;
+              if (this.mapShape.coordinates) this.coords = this.mapShape.coordinates[0] + "," + this.mapShape.coordinates[1];
+            }
+          }
+          this.openModal();
+          this.filterNotInputFields();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -163,7 +184,6 @@ export class CreateComponent implements OnInit {
 
   filterNotInputFields() {
     this._returnData = AutoFormProcess.FormatToShowing(this.showingData, this.isCreateModal, this.childFields, this.notShowingFields);
-    console.log(this._returnData)
   }
   //#endregion
 
@@ -171,14 +191,30 @@ export class CreateComponent implements OnInit {
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
     data["Code"] = this.parentCode;
-    console.log(data)
-    if (this.isCreateModal) this.create(data)
-    else this.update(this.updateDataId, data);
+    if (this.coords) {
+      let lnglatArr = this.coords.split(",");
+      data["Shape"] = {
+        type: "Point",
+        coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
+      }
+    }
+    // console.log(data)
+    if (this.isCreateModal) {
+      this.create(data)
+    }
+    else {
+      if (data["Year"] && (data["Year"] == this.showingData.year)) {
+        delete data["Year"];
+      }
+      this.update(this.updateDataId, data);
+    }
   }
 
   create(data){
     try {
-      this.mapService.addFeatureToLayer(this.childData.code, this.childData.subCode, data).subscribe(rs => {
+      let code = this.childData.code;
+      if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
+      this.mapService.addFeatureToLayer(code, this.childData.subCode, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_create_success"));
@@ -197,7 +233,9 @@ export class CreateComponent implements OnInit {
 
   update(id: string, data){
     try {
-      this.mapService.updateFeatureToLayer(this.childData.code, this.childData.subCode, id, data).subscribe(rs => {
+      let code = this.childData.code;
+      if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
+      this.mapService.updateFeatureToLayer(code, this.childData.subCode, id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_update_success"));
@@ -215,4 +253,8 @@ export class CreateComponent implements OnInit {
   }
   //#endregion
 
+  onMapClicked($event: ShapeModel){
+    this.mapClickedShape = $event;
+    this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+  }
 }

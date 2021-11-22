@@ -11,6 +11,7 @@ import { MainCriteriaSelectionComponent } from './main-criteria-selection/main-c
 import { SubCriteriaListComponent } from './sub-criteria-list/sub-criteria-list.component';
 import { AdmstrProcedSelectionModalComponent } from './admstr-proced-selection-modal/admstr-proced-selection-modal.component';
 import { HeaderComponent } from './criteria-config/header/header.component';
+import { TreeTableModule } from 'primeng/treetable';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { HeaderComponent } from './criteria-config/header/header.component';
     CommonModule,
     CriteriaManagementRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    TreeTableModule
   ]
 })
 export class CriteriaManagementModule { }

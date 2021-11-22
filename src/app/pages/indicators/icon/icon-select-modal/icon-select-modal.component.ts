@@ -2,13 +2,10 @@ import { Component, Output, OnInit, TemplateRef, ViewChild, EventEmitter } from 
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap'
 import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from '@env/environment';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Constant } from '@core/constant/api-main/Constant';
-import { CacheAll } from '@core/lib/cache';
-import { CacheConst } from '@app/core/constant/AnyConstant';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
@@ -46,7 +43,6 @@ export class IconSelectModalComponent implements OnInit {
 		, private iconService: IconService
 		, public reportService: ReportService
 
-		, private http: HttpClient
 		, public toast: ToastrService
 		, public translate: TranslateService) { }
 

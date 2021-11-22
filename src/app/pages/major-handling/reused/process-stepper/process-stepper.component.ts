@@ -15,7 +15,7 @@ import { BPService } from '../../shared/services/bp.service';
 })
 export class ProcessStepperComponent implements OnInit {
   listBaseStepCode: BaseStepModel[] = [];
-  currentBaseStep: BaseStepModel;
+  // currentBaseStep: BaseStepModel;
   baseStepCode: string = "";
   indexStep: number;
   constructor(
@@ -49,19 +49,19 @@ export class ProcessStepperComponent implements OnInit {
     let arr = url.split('?');
 
     this.baseStepCode = arr[0].toUpperCase();
-    console.log(this.baseStepCode)
+    // console.log(this.baseStepCode)
   }
   getListBaseStep(){
     try {
       this.bpService.listBaseSteps("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
+          // console.log(result.data)
           this.listBaseStepCode = result.data
           for (let step of result.data) {
             if (step.code === this.baseStepCode) this.indexStep = step.seqNum;
           }
-          console.log(this.currentBaseStep)
+          // console.log(this.currentBaseStep)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

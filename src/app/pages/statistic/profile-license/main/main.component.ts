@@ -9,7 +9,6 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { statisticPBCert, statisticPBDoc } from '../../shared/sharemodles/models';
-import * as XLSX from 'xlsx';
 
 
 const moment = _moment;
