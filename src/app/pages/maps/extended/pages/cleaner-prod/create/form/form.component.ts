@@ -149,7 +149,7 @@ export class FormComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
+          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
@@ -160,11 +160,6 @@ export class FormComponent implements OnInit {
 
   formatDateTime(date: string) {
     return Basic.formatDate(date);
-  }
-  convertFormatDateTime(date: string) {
-    const [year, month, day] = date.trim().split('-');
-    // const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day}`;
   }
   checkType(value) {
     return typeof value;
@@ -203,8 +198,6 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
-      } else if (_value.type == "DateTime") {
-        obj[key] = this.convertFormatDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }
