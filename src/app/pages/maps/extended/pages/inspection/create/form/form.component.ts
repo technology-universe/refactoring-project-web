@@ -200,7 +200,7 @@ export class FormComponent implements OnInit {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
-      if ((_value.type == "ObjType" || _value.type == "BaseStatus" ) && _value.componentUi == "Combobox(SingleChoice)") {
+      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
         if (_value.value) {
           obj[key] = {
             code: _value.value
@@ -213,6 +213,12 @@ export class FormComponent implements OnInit {
           obj[key] = {
             code: _value.value
           }
+        } else {
+          obj[key] = null
+        }
+      } else if (_value.type == "BaseStatus" && _value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] =  Number(_value.value)
         } else {
           obj[key] = null
         }
