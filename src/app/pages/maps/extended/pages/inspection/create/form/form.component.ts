@@ -166,7 +166,7 @@ export class FormComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
+          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
@@ -208,6 +208,14 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
+      } else if (_value.type == "AdmstrProcedSector" && _value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = {
+            code: _value.value
+          }
+        } else {
+          obj[key] = null
+        }
       } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -221,8 +229,6 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
-      } else if (_value.type == "DateTime") {
-        obj[key] = this.convertFormatDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }

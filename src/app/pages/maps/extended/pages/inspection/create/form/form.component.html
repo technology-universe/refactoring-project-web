@@ -76,7 +76,7 @@
                             <input *ngIf="item.value.type == 'Date'" [(ngModel)]="item.value.value" type="date"
                                 class="form-control mb-2">
                             <input *ngIf="item.value.type == 'DateTime'" [(ngModel)]="item.value.value"
-                                type="datetime" class="form-control mb-2">
+                                type="datetime-local" class="form-control mb-2">
                             <div *ngIf="item.value.type == 'ObjType' && item.value.componentUi == 'Combobox(SingleChoice)'"
                                 class="mb-2">
                                 <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
@@ -103,8 +103,11 @@
         </div>
     </perfect-scrollbar>
     <div class="card-footer text-right" style="height: 4rem;">
-        <button *ngIf="_isCreateExtened" class="btn btn-success p-2" (click)="submit()"><span class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
-        <button *ngIf="!_isCreateExtened" class="btn btn-warning p-2" (click)="submit()"><span class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
-        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span> {{'global_cancel' | translate}}</button>
+        <button *ngIf="_isCreateExtened" class="btn btn-success p-2" (click)="submit()"><span
+                class="mdi mdi-content-save"></span> {{'global_submit' | translate}}</button>
+        <button *ngIf="!_isCreateExtened" class="btn btn-warning p-2" (click)="submit()"><span
+                class="mdi mdi-check"></span> {{'global_update' | translate}}</button>
+        <button class="btn btn-secondary p-2 ml-2" (click)="back()"><span class="mdi mdi-cancel"></span>
+            {{'global_cancel' | translate}}</button>
     </div>
 </div>
