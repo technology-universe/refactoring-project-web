@@ -29,7 +29,7 @@ export class FormComponent implements OnInit {
   _layerData: LayerEditorModel;
   _returnData: object = {};
   _basicInforFields: string[] = PopupConfig.basicInforFields;
-  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFields;
+  _notShowingEditorFields: string[] = ["id", "code", "name", "statusupdat", "updatedat", "createdat"];
   _basicInforData: object;
   _detailInforData: object;
 
@@ -110,7 +110,7 @@ export class FormComponent implements OnInit {
           } as PopupEditorInputModel;
         }
 
-        if (field.dataType === "AdmstrProcedSector" && field.componentUI == "Combobox(SingleChoice)") {
+        if ((field.dataType === "AdmstrProcedSector" || field.dataType === "BaseStatus") && field.componentUI == "Combobox(SingleChoice)") {
           let value;
           if (this._isCreateExtened) value = null
           else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
@@ -200,7 +200,7 @@ export class FormComponent implements OnInit {
     let obj = {}
     for (const [key, value] of Object.entries(data)) {
       let _value = value as any
-      if (_value.type == "ObjType" && _value.componentUi == "Combobox(SingleChoice)") {
+      if ((_value.type == "ObjType" || _value.type == "BaseStatus" ) && _value.componentUi == "Combobox(SingleChoice)") {
         if (_value.value) {
           obj[key] = {
             code: _value.value
