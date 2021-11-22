@@ -193,14 +193,14 @@
                             </select> -->
                                 <selectbox-w-search class="selectbox 1" [searchId]="'searchWidgetAttributesIddepartment'" [data]="department"
                                     [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
-                                    [disabled]="isDisabledDepartment()">
+                                    [disabled]="isDisabledDepartment()" id="searchWidgetAttributesIddepartment">
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
                                 <h5>{{"statistic-procedure" | translate }}</h5>
                                 <selectbox-w-search class="selectbox 2" [searchId]="'searchWidgetAttributesIdprocedure'" [data]="procedure"
                                     [title]="selectboxTitleProcedure" (onSelect)="onChangeProcedure($event)"
-                                    [disabled]="isDisabledProcedure()">
+                                    [disabled]="isDisabledProcedure()" id="searchWidgetAttributesIdprocedure">
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">

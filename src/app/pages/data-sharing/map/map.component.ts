@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import MapImageLayer from '@arcgis/core/layers/MapImageLayer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'data-sharing-maps',
@@ -35,7 +36,7 @@ export class MapComponent implements AfterViewInit {
   clickData: object = {};
   clickLayerName: string = "";
 
-  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService) {
+  constructor(public authService: AuthService, readonly mapService: MapService, public layerListService:LayerListService, private toast:ToastrService, public translate: TranslateService) {
     this._crs_BDG = this.mapService.spatialReferenceVn2000BDG(); 
   }
 
@@ -84,7 +85,8 @@ export class MapComponent implements AfterViewInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
-import { DocumentService } from '@app/pages/major-handling/document-management/reused/service/service-document.service';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { statisticPBDoc } from '../model/model';
+import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
 import { DocAssignService } from '../service/service-doc-assign.service';
 
 @Component({

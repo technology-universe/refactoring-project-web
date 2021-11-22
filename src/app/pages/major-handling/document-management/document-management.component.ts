@@ -7,8 +7,8 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../shared/services/bp.service';
-import { AdmstrDocModel, statisticPBDoc } from './reused/model/model';
-import { DocumentService } from './reused/service/service-document.service';
+import { AdmstrDocModel, statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '../shared/services/document.service';
 
 @Component({
   selector: 'app-document-management',
@@ -26,8 +26,8 @@ export class DocumentManagementComponent implements OnInit {
   objectData = [];
   //pagination
   page: number;
-  pageSize: number = 10;
-  layerFields: any;
+  pageSize: number = 5;
+  layerFields: any[]=[];
   //search
   searchKey: string = "";
   url: string="";
@@ -59,7 +59,7 @@ export class DocumentManagementComponent implements OnInit {
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
     // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey,this.url);
 
 
   }
@@ -115,14 +115,14 @@ export class DocumentManagementComponent implements OnInit {
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
     // console.log(url)
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey,this.url);
 
 
   }
-  loadData(page: number, sort: string, sortBy: string, searchKey: string,url:string) {
+  loadData(pageSize:number,page: number, sort: string, sortBy: string, searchKey: string,url:string) {
     this.isShowLoading = true;
     try {
-      this.documentService.listPagingAdmstrDocs( page, sort, sortBy, searchKey,url).subscribe(rs => {
+      this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey,url).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -148,13 +148,13 @@ export class DocumentManagementComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey,this.url);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData( this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData( this.pageSize,this.page, this.sort, this.sortBy, this.searchKey,this.url);
   }
 
 
