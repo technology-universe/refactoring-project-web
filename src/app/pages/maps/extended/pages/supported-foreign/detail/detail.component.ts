@@ -56,7 +56,6 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
-          console.log(this.showingData)
           this.getBaseEntByCode(this.showingData.code);
           this.getListLinkDataByCode(this.linkCode, this.showingData.code);
           this.loadObjFieldsData();
