@@ -38,36 +38,27 @@ export class ValueTargetComponent implements OnInit {
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {
-		this.loadYear();
-
+		this.year = (new Date()).getFullYear().toString();
 		this.sortBy = "name";
 		this.sortOrder = "asc";
 
-		this.loadData(true);
+		this.loadYear();		
 	}
 
-	loadYear() {
+	async loadYear() {
 		try {
-			this.yearService.getList().subscribe(rs => {
-				let result = rs as ApiReturnModel;
-				if (result.code == 0) {
-					this.years = result.data;
+			const result = <ApiReturnModel>await this.yearService.search("", "desc", "").toPromise();
+			if (result.code == 0) {
+				this.years = result.data.filter(x => x.show == '1');
 
-					let currentYearString: String = (new Date()).getFullYear().toString();
-					let currentYearModel = this.years.find(x => x.year == currentYearString);
-					if (currentYearModel) {
-						this.year = currentYearModel.year;
-					} else {
-						this.year = "0"
-					}
-					this.loadData(true);
+				let currentYearString: String = (new Date()).getFullYear().toString();
+				let currentYearModel: YearModel = this.years.find(x => x.year == currentYearString);
+				this.year = currentYearModel ? currentYearModel.year : '0';
 
-				} else {
-					this.toast.error(result.message);
-				}
-			}, error => {
-				this.toast.error(error.statusText);
-			})
+				this.loadData(true);
+			} else {
+				this.toast.error(result.message);
+			}
 		} catch (error) {
 			this.toast.error(error.statusText);
 		}
