@@ -29,7 +29,7 @@ export class FormComponent implements OnInit {
   _layerData: LayerEditorModel;
   _returnData: object = {};
   _basicInforFields: string[] = PopupConfig.basicInforFields;
-  _notShowingEditorFields: string[] = ["id", "code", "name", "statusupdat", "updatedat", "createdat"];
+  _notShowingEditorFields: string[] = PopupConfig.notShowingExtendedFields;
   _basicInforData: object;
   _detailInforData: object;
 
@@ -217,11 +217,7 @@ export class FormComponent implements OnInit {
           obj[key] = null
         }
       } else if (_value.type == "BaseStatus" && _value.componentUi == "Combobox(SingleChoice)") {
-        if (_value.value) {
-          obj[key] =  Number(_value.value)
-        } else {
-          obj[key] = null
-        }
+        obj[key] =  1;
       } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -253,7 +249,7 @@ export class FormComponent implements OnInit {
         obj["shape"] = _value;
       }
     }
-
+    obj["status"] =  1;
     return obj;
   }
   //#endregion

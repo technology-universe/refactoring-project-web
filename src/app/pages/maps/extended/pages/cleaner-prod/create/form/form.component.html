@@ -82,11 +82,11 @@
                                 <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
                                     (onSelect)="item.value.value = $event"></selecbox-single-choice>
                             </div>
-                            <div *ngIf="item.value.type == 'BaseStatus' && item.value.componentUi == 'Combobox(SingleChoice)'"
+                            <!-- <div *ngIf="item.value.type == 'BaseStatus' && item.value.componentUi == 'Combobox(SingleChoice)'"
                                 class="mb-2">
                                 <selecbox-single-choice [apiUrl]="item.value.apiUrl" [currentValue]="item.value.value"
                                     (onSelect)="item.value.value = $event"></selecbox-single-choice>
-                            </div>
+                            </div> -->
                             <div *ngIf="item.value.type == 'ArrayObjType' && item.value.componentUi == 'Combobox(MultiChoice)'"
                                 class="mb-2">
                                 <selecbox-multi-choice [searchId]="'searchForSelectMultiChoice'"
