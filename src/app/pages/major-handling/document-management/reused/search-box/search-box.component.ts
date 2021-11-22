@@ -24,6 +24,7 @@ export class SearchBoxDocumentComponent implements OnInit {
   selectionFromDate: string = null;
   selectionToDate: string = null;
   actTypeCode: any[] = [];
+  admProcedSector: any[] = [];
   validAll: boolean = false;
   validFrom = {
     require : false,
@@ -66,6 +67,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     this.loadListDistrict();
     this.getListDepartment();
     this.getListObjType();
+    this.getListAdmPrcedSector();
   }
   ngDoCheck() {
     let form = this.actionFormGroup.value;
@@ -248,7 +250,24 @@ export class SearchBoxDocumentComponent implements OnInit {
     }
   }
 
-
+  getListAdmPrcedSector() {
+    try {
+      this.documentService.getListAdmProcedSector().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          // console.log(result.data);
+          this.admProcedSector = result.data;
+          // this.wardNames = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   onChangeWard(event) {
     this.selectionWard = event.target.value;
     // console.log(this.selectionWard)

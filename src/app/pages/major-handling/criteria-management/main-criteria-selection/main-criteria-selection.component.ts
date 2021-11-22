@@ -25,6 +25,8 @@ export class MainCriteriaSelectionComponent implements OnInit {
   pageSize: number = 10;
   //search
   searchKey: string = "";
+  sortBy: string = "name"
+  sortOrder: string = "asc";
 
   @ViewChild(ConfirmModalComponent) deleteModal;
   title: string;
@@ -50,7 +52,7 @@ export class MainCriteriaSelectionComponent implements OnInit {
   loadData(searchKey: string, procedSectorId: string, parentId: string){
     try {
       this.isShowLoading = true;
-      this.bpService.listCriterias(searchKey, procedSectorId, parentId).subscribe(rs => {
+      this.bpService.listCriterias(this.sortBy, this.sortOrder, searchKey, procedSectorId, parentId).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -105,8 +107,8 @@ export class MainCriteriaSelectionComponent implements OnInit {
   }
 
   openDeleteModal(id: string){
-    this.title = "busi-proc-criteria-title";
-    this.subTitle = "busi-proc-criteria-subtitle";
+    this.title = "busi-proc-criteria-delete-title";
+    this.subTitle = "busi-proc-criteria-delete-subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -117,7 +119,7 @@ export class MainCriteriaSelectionComponent implements OnInit {
       this.bpService.deleteCriteria(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("busi-proc-criteria-success"));
+          this.toast.success(this.translate.instant("busi-proc-criteria-delete-success"));
           this.deleteModal.close();
           this.loadData(this.searchKey, this.selectedProcedSector.id, "")
         } else {

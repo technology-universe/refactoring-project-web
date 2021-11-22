@@ -109,7 +109,7 @@ export class MainComponent implements OnInit {
     require : false,
     format : false
   }
-
+  showZone: boolean = true;
 
 
   isHiddenEditorWidget: boolean = true;
@@ -177,7 +177,7 @@ export class MainComponent implements OnInit {
   }
   loadListLayer() {
     try {
-      this.LayerListService.getList("").subscribe(rs => {
+      this.statistictService.getList("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layer = result.data;
@@ -312,7 +312,7 @@ export class MainComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.data = data;
-          console.log(this.data)
+          // console.log(result)
           // this.dataStatistic = result.data;
           this.dataStatistic = {
             dataStatistic: result.data,
@@ -408,6 +408,11 @@ export class MainComponent implements OnInit {
   onSelectLayer($event) {
     this.selectionDataId = $event.data.code;
     this.selectionDataSub = $event.data.subCode;
+    this.showZone = true;
+    if (this.selectionDataId == 'FairsEventsTradePromoDomestic'|| this.selectionDataId == 'FairsEventsTradePromoForeign'|| this.selectionDataId == 'EnterprisesDPI') {
+      this.showZone = false;
+    }
+
     this.statisticByTimeId = null;
     this.selectionDistrict = null;
     this.selectionWard = null;
