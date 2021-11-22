@@ -110,6 +110,22 @@ export class FormComponent implements OnInit {
           } as PopupEditorInputModel;
         }
 
+        if (field.dataType === "AdmstrProcedSector" && field.componentUI == "Combobox(SingleChoice)") {
+          let value;
+          if (this._isCreateExtened) value = null
+          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
+
+          this._returnData[field.code] = {
+            type: field.dataType,
+            name: field.name,
+            seqNumber: field.seqNum,
+            value: value,
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
+          } as PopupEditorInputModel;
+        }
+        
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
           if (this._isCreateExtened) {
