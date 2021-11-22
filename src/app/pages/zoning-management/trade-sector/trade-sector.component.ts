@@ -107,7 +107,7 @@ export class TradeSectorComponent implements OnInit {
       this.tradeSectorService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-ind-cluster-delete-success'));
+          this.toast.success(this.translate.instant('zoning-management-trade-sector-delete-success'));
           this.searchData(this.sortBy, this.sortOrder, this.searchKey);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
