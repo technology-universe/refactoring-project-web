@@ -45,9 +45,9 @@ export class StatusDocumentComponent implements OnInit {
       month: null,
       fromDate: null,
       toDate: null,
-      departmentCode: "all",
+      departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: "all"
+      admstrProcedCode: null,
     }
     this.getAPIDoc(data);
 

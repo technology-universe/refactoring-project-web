@@ -47,9 +47,9 @@ export class StatusDocComponent implements OnInit {
       month: null,
       fromDate: null,
       toDate: null,
-      departmentCode: "all",
+      departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: "all"
+      admstrProcedCode: null,
     }
     this.getAPIDoc(data);
 
@@ -62,7 +62,7 @@ export class StatusDocComponent implements OnInit {
       this.docAssignServie.createStatisticPBDoc(data).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
+          console.log(result);
           let cri = result.data.structure.criteria.values;
           let data = result.data.statistic;
           this.genderDataHeader(cri, data);

@@ -20,19 +20,18 @@
             <div class="clear">
                 <app-status-doc></app-status-doc>
             </div>
-            <div class="d-flex flex-wrap">
-                <h4 class="mt-2 tab" [ngClass]="{'active': currentTab=='unassigned'}" (click)="unassigned()">{{'document-unassigned' | translate}}</h4>
-                <h4 class="mt-2 ml-3 tab" [ngClass]="{'active': currentTab=='assigned'}" (click)="assigned()">{{'document-assigned' | translate}}</h4>
+            <div class="d-flex flex-wrap mt-4">
+                <h4 class="mt-2 tab" [ngClass]="{'activeTab': currentTab=='unassigned'}" (click)="unassigned()">{{'document-unassigned' | translate}}</h4>
+                <h4 class="mt-2 ml-3 tab" [ngClass]="{'activeTab': currentTab=='assigned'}" (click)="assigned()">{{'document-assigned' | translate}}</h4>
             </div>
 
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="table-responsive">
                         <perfect-scrollbar [config]="scrollbarConfig">
-                            <table class="table table-hover fixed-width">
+                            <table class="table table-hover fixed-width" *ngIf="totalDocs>0">
                                 <thead class="table-light">
                                     <tr>
-                                        <!-- style="min-width: 150px;" -->
                                         <th class="text-center" *ngFor="let item of _objectData">
                                             {{item}}
                                         </th>
@@ -79,7 +78,9 @@
                                         </td>
                                         <td class="text-center" *ngIf="currentTab=='unassigned'">
                                             <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(row.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="assignDoc(row)"><span class="mdi mdi-arrow-right-drop-circle text-primary"></span></button>
+                                            <button class="btn btn-action" title="{{'document_return' | translate}}" (click)="returnDoc(row)"><span class="mdi mdi-arrow-left-drop-circle text-alert"></span></button>
+                                            <button class="btn btn-action" title="{{'document_assign' | translate}}" (click)="assignDoc(row)"><span class="mdi mdi-arrow-right-drop-circle text-primary"></span></button>
+
                                         </td>
                                     </tr>
                                 </tbody>

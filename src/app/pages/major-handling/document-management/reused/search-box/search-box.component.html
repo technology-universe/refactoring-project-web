@@ -1,4 +1,3 @@
-<h4 class="mt-4">{{'doc-management-search-box' | translate}}</h4>
 <form class="form" [formGroup]='actionFormGroup'>
     <div class="row">
         <div class="col-lg-6 col-md-12">
@@ -72,7 +71,15 @@
                         formControlName="receiptNumber" placeholder="{{'receipt-number' | translate}}">
                 </div>
             </div>
-            
+            <div class="row ">
+                <label for="organization"
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-organization-unit' |
+                    translate}}</label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <input type="text" class="form-control form-control-lg" id="organization"
+                        formControlName="organization" placeholder="{{'name-organization-unit' | translate}}">
+                </div>
+            </div>
         </div>
         <div class="col-lg-6 col-md-12">
             <div class="row ">
@@ -110,15 +117,7 @@
                         formControlName="namePersonSubmit" placeholder="{{'name-of-person-submit' | translate}}">
                 </div>
             </div>
-            <div class="row ">
-                <label for="organization"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-organization-unit' |
-                    translate}}</label>
-                <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="organization"
-                        formControlName="organization" placeholder="{{'name-organization-unit' | translate}}">
-                </div>
-            </div>
+
             <div class="row ">
                 <label for="typeSubmit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'type-submit' |
                     translate}}</label>

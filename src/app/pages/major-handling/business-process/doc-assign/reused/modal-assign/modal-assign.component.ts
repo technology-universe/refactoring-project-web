@@ -19,6 +19,7 @@ export class ModalAssignComponent implements OnInit {
   moverName: string;
   dateAssign: Date;
   baseStep: BaseStepModel[] = [];
+  title:string=""
   @Output() onClick = new EventEmitter<object>();
   @Input() size: string;
 
@@ -83,9 +84,10 @@ export class ModalAssignComponent implements OnInit {
 
 
 
-  open(code, name) {
+  open(type, name) {
     // this.actionFormGroup.reset();
-
+    debugger
+    this.title = type;
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',
       centered: false,

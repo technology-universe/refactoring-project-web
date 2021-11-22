@@ -164,7 +164,7 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.documentService.getFormOfSubm().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-            console.log(result)
+            // console.log(result)
             this.formOfSubm =result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -252,7 +252,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     if (this.selectionDistrict == 'null') {
       this.selectionDistrict = null;
     }
-    if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
+    if (this.selectionDistrict != null && this.selectionDistrict != '') {
       try {
         this.documentService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
           let result = rs as ApiReturnModel;

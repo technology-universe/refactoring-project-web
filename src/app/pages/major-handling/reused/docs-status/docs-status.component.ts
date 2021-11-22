@@ -11,10 +11,10 @@ import { DocumentService } from '../../shared/services/document.service';
   styleUrls: ['./docs-status.component.scss']
 })
 export class DocsStatusComponent implements OnInit {
-  header:any;
+  header: any;
 
-  constructor( public authService: AuthService, public toast: ToastrService, private documentService: DocumentService ) { 
-    
+  constructor(public authService: AuthService, public toast: ToastrService, private documentService: DocumentService) {
+
   }
 
   ngOnInit() {
@@ -25,9 +25,9 @@ export class DocsStatusComponent implements OnInit {
       month: null,
       fromDate: null,
       toDate: null,
-      departmentCode: "all",
+      departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: "all"
+      admstrProcedCode: null, 
     }
     this.getAPIDoc(data);
 

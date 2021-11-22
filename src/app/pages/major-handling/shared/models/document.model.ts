@@ -7,7 +7,7 @@ export interface statisticPBDoc {
   toDate: string,
   departmentCode: string,
   criteriaCode: string,
-  admstrProcedCode: string
+  admstrProcedCode: string,
 }
 export class AdmstrDocModel {
   code: string;
