@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { DocumentService } from '../../../reused/service/service-document.service';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 
 @Component({
   selector: 'info-submitted',

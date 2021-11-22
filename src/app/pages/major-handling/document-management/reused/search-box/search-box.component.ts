@@ -5,8 +5,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
-import { department, formOfSubm } from '../model/model';
-import { DocumentService } from '../service/service-document.service';
+import { department, formOfSubm } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 
 @Component({
   selector: 'search-box',

@@ -7,8 +7,8 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../shared/services/bp.service';
-import { AdmstrDocModel, statisticPBDoc } from './reused/model/model';
-import { DocumentService } from './reused/service/service-document.service';
+import { AdmstrDocModel, statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '../shared/services/document.service';
 
 @Component({
   selector: 'app-document-management',

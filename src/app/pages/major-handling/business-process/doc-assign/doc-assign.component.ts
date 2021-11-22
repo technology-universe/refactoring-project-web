@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../../shared/services/bp.service';
 import { BaseStepModel } from '../../shared/models/bp.model';
-import { AdmstrDocModel } from './reused/model/model';
+import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocAssignService } from './reused/service/service-doc-assign.service';
 import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 
