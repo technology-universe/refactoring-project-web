@@ -23,7 +23,7 @@
     <app-header [data]="admstrProcedData"></app-header>
 
     <div class="row">
-        <div class="col-5 p-1 stretch-card">
+        <div class="col-5 p-1 stretch-card set-height">
             <div class="w-100">
                 <div class="card full-height">
                     <div class="card-body">
@@ -33,7 +33,7 @@
                             [resizableColumns]="true" [autoLayout]="true" columnResizeMode="expand"
                             selectionMode="checkbox" [(selection)]="selectedCriterias"
                             styleClass="p-treetable-sm" [scrollable]="true"
-                            [scrollHeight]="scrollHeight">
+                            scrollHeight="calc(100vh - 17rem)">
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 300px !important">
@@ -44,13 +44,18 @@
                                     </td>
                                 </tr>
                             </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
+                                </tr>
+                            </ng-template>
                         </p-treeTable>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-2 p-1 stretch-card">
+        <div class="col-2 p-1 stretch-card set-height">
             <div class="w-100 text-center text align-self-center">
                 <div class="mt-2">
                     <button type="button" class="btn btn-light direction shadow-sm bg-white rounded hover"(click)="toLeft()">
@@ -71,7 +76,7 @@
             </div>
         </div>
 
-        <div class="col-5 p-1 stretch-card">
+        <div class="col-5 p-1 stretch-card set-height">
             <div class="w-100">
                 <div class="card full-height">
                     <div class="card-body">
@@ -83,7 +88,7 @@
                             columnResizeMode="expand" 
                             selectionMode="checkbox" [(selection)]="selectedAdmstrProcedCriterias"
                             styleClass="p-treetable-sm"
-                            [scrollable]="true" [scrollHeight]="scrollHeight">
+                            [scrollable]="true" scrollHeight="calc(100vh - 18rem)">
                             <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
                                 <tr>
                                     <td style="width: 300px !important">
@@ -92,6 +97,11 @@
                                     <td class="text-center">
                                         <p-treeTableCheckbox [value]="rowNode" (click)="chooseNodeRight(rowNode)"></p-treeTableCheckbox>
                                     </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td><i class="not-found-content">{{'global_not-found' | translate}}</i></td>
                                 </tr>
                             </ng-template>
                         </p-treeTable>

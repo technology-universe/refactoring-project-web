@@ -1,6 +1,6 @@
 .direction {
     width: 70px;
-    height: 30px;
+    padding: .2rem .5rem;
 }
 
 .btn-icon {
@@ -16,4 +16,8 @@
 .title {
     font-size: 1rem;
     font-weight: bold;
+}
+
+.set-height {
+    height: calc(100vh - 14rem)
 }
