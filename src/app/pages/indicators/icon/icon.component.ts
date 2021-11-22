@@ -4,7 +4,6 @@ import { ApiReturnModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { Location } from '@angular/common';
 import { environment } from '@env/environment';
 import { Constant } from '@app/core/constant/api-main/Constant';
 
@@ -28,7 +27,7 @@ export class IconComponent implements OnInit {
 	reports: ReportModel[] = [];
 
 	type: string ="";
-	reportId = "";
+	reportId: string = "";
 	searchKey: string = "";
 	sortBy: string = "createdAt";
 	sortOrder: string = "asc";
@@ -47,13 +46,10 @@ export class IconComponent implements OnInit {
 	@ViewChild(IconCreateModalComponent) private iconCreateModalComponent: IconCreateModalComponent
 	@ViewChild(IconSelectModalComponent) private iconSelectModalComponent: IconSelectModalComponent
 
-	constructor(private iconService: IconService,
-		private reportService: ReportService
+	constructor(private iconService: IconService
+		, private reportService: ReportService
 
-		, private location: Location
-		, private router: Router
 		, public toast: ToastrService
-		, private routerService: Router
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {

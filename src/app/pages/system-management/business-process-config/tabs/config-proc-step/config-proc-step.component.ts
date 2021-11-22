@@ -33,7 +33,7 @@ export class ConfigProcStepComponent implements OnInit {
   searchKey: string = "";
   //sort
   sort: string = "asc";
-  sortBy: string = "name";
+  sortBy: string = "seqNum";
 
   @ViewChild(CreateProcStepComponent) _createProcStepComponent: CreateProcStepComponent;
   //delete modal
