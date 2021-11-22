@@ -158,17 +158,13 @@ export class FormComponent implements OnInit {
     }
   }
 
-  formatDateTime(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
-    const [year, month, day] = date.split('-');
-    const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day}T${hour}:${minutes}`;
+  formatDateTime(date: string) {
+    return Basic.formatDate(date);
   }
-  convertFormatDateTime(dateTime: string) {
-    const [date, time] = dateTime.trim().split('T');
-    const [year, month, day] = date.split('-');
+  convertFormatDateTime(date: string) {
+    const [year, month, day] = date.trim().split('-');
     // const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day} ${time}:00`;
+    return `${year}-${month}-${day}`;
   }
   checkType(value) {
     return typeof value;
