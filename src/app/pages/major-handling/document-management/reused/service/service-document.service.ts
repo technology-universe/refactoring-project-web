@@ -48,7 +48,7 @@ export class DocumentService {
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey);
     url = url.replace(/&+/g, '&')
-    console.log(url);
+    // console.log(url);
     return this.http.get(url, { headers: headers });
   }
   // &statuses=${statusCode}
@@ -143,6 +143,15 @@ export class DocumentService {
 
     return this.http.get<any>(url, { headers: headers })
   }
+  getListAdmProcedSector() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
+    return this.http.get<any>(url, { headers: headers })
+  }
+  
   getListObjType() {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

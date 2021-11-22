@@ -169,8 +169,9 @@
                                     </div>
                                 </div>
                             </div>
+
                             <!-- Range By Zone -->
-                            <div class="pl-2" style="margin-bottom: 0.63rem !important;">
+                            <div class="pl-2" style="margin-bottom: 0.63rem !important;" *ngIf="showZone" >
                                 <h6>{{"statistic-range_by_zone" | translate }}</h6>
                                 <select style="margin-bottom: 0.63rem;" class="form-control custom-select"
                                     (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict"

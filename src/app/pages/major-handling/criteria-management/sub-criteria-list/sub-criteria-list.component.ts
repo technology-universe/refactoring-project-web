@@ -25,7 +25,7 @@ export class SubCriteriaListComponent implements OnInit {
   //search
   searchKey: string = "";
   //sort
-  sort: string = "asc";
+  sortOrder: string = "asc";
   sortBy: string = "name";
   //delete modal
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -56,7 +56,7 @@ export class SubCriteriaListComponent implements OnInit {
   loadData(data: CriteriaEvent, searchKey: string){
     try {
       this.isShowLoading = true;
-      this.bpService.listCriterias(searchKey, data.criteria.admstrProcedSector.id, data.criteria.id).subscribe(rs => {
+      this.bpService.listCriterias(this.sortBy, this.sortOrder, searchKey, data.criteria.admstrProcedSector.id, data.criteria.id).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -96,8 +96,8 @@ export class SubCriteriaListComponent implements OnInit {
   }
 
   openDeleteModal(id: string){
-    this.title = "busi-proc-criteria-title";
-    this.subTitle = "busi-proc-criteria-subtitle";
+    this.title = "busi-proc-criteria-delete-title";
+    this.subTitle = "busi-proc-criteria-delete-subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -108,7 +108,7 @@ export class SubCriteriaListComponent implements OnInit {
       this.bpService.deleteCriteria(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant("busi-proc-criteria-success"));
+          this.toast.success(this.translate.instant("busi-proc-criteria-delete-success"));
           this.deleteModal.close();
           this.loadData(this.parentCriteria, this.searchKey)
         } else {

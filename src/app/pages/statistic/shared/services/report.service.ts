@@ -16,6 +16,7 @@ import { jsPDF } from 'jspdf';
 import { CacheConst } from '@app/core/constant/AnyConstant';
 import { statisticPBCert, statisticPBDoc } from '../sharemodles/models';
 import * as moment from 'moment';
+import { LayerConstant } from '@app/core/constant/api-main/Layer_Constant';
 
 
 @Injectable()
@@ -59,7 +60,9 @@ export class ReportService {
     // systemApiUrl = environment.SYSTEM_API_URL;
     mainApiUrl = environment.MAIN_API_URL;
     reportAPI = environment.REPORT_API_URL;
+    systemApiUrl = environment.SYSTEM_API_URL;
 
+    
     getListDepartment(sortBy: string = 'code', sortOrder: string = 'asc', searchKey: string = '') {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
@@ -167,7 +170,15 @@ export class ReportService {
 
         return this.http.post(url, data, { headers: headers });
     }
-
+    getList(searchKey:string){
+        const headers = new HttpHeaders({
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + this.token
+        });
+        
+        const url = this.systemApiUrl.concat(LayerConstant.LAYER_LIST_GET_ALL).replace("{searchKey}", searchKey).replace("{funcCode}", "FMITDA,FMITDE");
+        return this.http.get(url, {headers: headers});
+      }
     saveReportCtrol(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

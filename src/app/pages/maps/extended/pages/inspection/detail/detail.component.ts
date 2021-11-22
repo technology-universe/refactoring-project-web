@@ -1,5 +1,6 @@
-import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
+import { Subject, zip } from 'rxjs';
 
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -23,7 +24,7 @@ import { BaseEntModel } from '../../../shared/models/extended-data.model';
   templateUrl: './detail.component.html',
   styleUrls: ['./detail.component.scss']
 })
-export class DetailComponent implements OnInit {
+export class DetailComponent implements OnInit, OnDestroy {
   @ViewChild("selectboxTimeId") _selectboxTime: SelectboxWSearchComponent;
   @ViewChild(ConfirmModalComponent) deleteModal;
   constructor(private router: Router,
@@ -36,9 +37,10 @@ export class DetailComponent implements OnInit {
     private basicService: BasicService) {
     this.activatedRoute.paramMap.subscribe(params => {
       this.enterpriseCode = params.get('code');
+      this.getDetail(this.enterpriseCode);
       this.getEnterprisesByCode(this.enterpriseCode);
-      this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
-      this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
+      // this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
+      // this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
   }
   scrollbarConfig: PerfectScrollbarConfigInterface = {};
@@ -60,15 +62,16 @@ export class DetailComponent implements OnInit {
   public allFields: LayerFieldsModel[] = [];
   public allFieldEnts: LayerFieldsModel[] = [];
   public codeField: LayerFieldsModel = new LayerFieldsModel;
-  public curId: string = "";
+  public curId: string = null;
   public curTime: string = "";
   public inspectionInfo: any;
   public selectionLinkTime: boolean = false;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
+  private getDetail$: any;
   ngOnInit(): void {
     this.activatedRoute.queryParams.subscribe(params => {
-      this.curId = params.id? params.id : null;
+      this.curId = params.id ? params.id : this.curId;
       if(this.curTime != null && Object.keys(this.dictExtendInfoData).length != 0){
         this.selectionLinkTime = true;
         this.curTime = this.dictExtendInfoData[this.curId]['time'];
@@ -78,13 +81,68 @@ export class DetailComponent implements OnInit {
   }
   ngAfterViewInit(): void {
   }
+  ngOnDestroy() {
+    this.getDetail$.unsubscribe()
+  }
+  private getDetail(enterpriseCode: string) {
+    try {
+      this.getDetail$ = zip(
+        this.activatedRoute.queryParams,
+        this.extMgntService.getExtendLayerByCode(this.layerCode, this.layerSubCode, enterpriseCode),
+        this.layerListService.getLayerFields(this.layerCode, this.layerSubCode),
+        this.extMgntService.getListEnterprisesGroupCode(this.layerCode, this.layerSubCode, "", enterpriseCode)
+      ).subscribe(values => {
+        const listTime: any = [];
+        const dictExtendInfoData: any = {};
+        const inspectionList = values[1] as ApiReturnModel;
+        if (inspectionList.code == 0) {
+          for (let item of inspectionList.data) {
+            listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+            dictExtendInfoData[`${item.id}`] = item;
+          }
+          this.listTime = listTime;
+          this.dictExtendInfoData = dictExtendInfoData;
+        } else {
+          if (!this.authService.checkInvalidResponse(inspectionList)) this.toast.error(inspectionList.message);
+        }
+
+        const inspectionFields = values[2] as ApiReturnModel;
+        if (inspectionFields.code == 0) {
+          this.allFields = inspectionFields.data as LayerFieldsModel[];
+          this.getCodeField();
+        } else {
+          if (!this.authService.checkInvalidResponse(inspectionFields)) this.toast.error(inspectionFields.message);
+        }
+
+        const inspectionInfo = values[3] as ApiReturnModel;
+        if (inspectionInfo.code == 0) {
+          this.inspectionInfo = inspectionInfo.data[0];
+        } else {
+          if (!this.authService.checkInvalidResponse(inspectionInfo)) this.toast.error(inspectionInfo.message);
+        }
+
+        const currentId = values[0].id ? values[0].id : inspectionInfo.data[0].latestId;
+        if (currentId != null) {
+          this.selectionLinkTime = true;
+          this.curId = currentId;
+          this._returnData = this.filterNotInputFields(inspectionFields.data, dictExtendInfoData[currentId]);
+          this.curTime = dictExtendInfoData[currentId]['time'];
+        }
+      }), error => {
+        this.toast.error(error.statusText);
+      };
+      // this.getDetail$.unsubscribe();
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
   back() {
     this.router.navigate(["data-management/extended/Inspection"]);
   }
   //#region Function UI
   renderTableNameByCode(code: string) {
     let objField = new LayerFieldsModel;
-    for (let field of this.allFieldEnts){
+    for (let field of this.allFieldEnts) {
       if (field.code.toLowerCase() === code.toLowerCase()) {
         objField = field;
         break;
@@ -141,11 +199,11 @@ export class DetailComponent implements OnInit {
   changeUrl() {
     let currentUrl = window.location.pathname;
     let data = [{
-        key: "id",
-        value: this.curId
+      key: "id",
+      value: this.curId
     }] as ChangeURLModel[];
     this.basicService.replaceUrlParams(currentUrl, data);
-}
+  }
   //#endregion
   //#region Function Data
   getEnterprisesByCode(code: string) {
@@ -180,8 +238,8 @@ export class DetailComponent implements OnInit {
           for (let item of result.data) {
             this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
             this.dictExtendInfoData[`${item.id}`] = item;
-            this.getLayerFields(this.layerCode, this.layerSubCode, true);
           }
+          this.getLayerFields(this.layerCode, this.layerSubCode, true);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -207,7 +265,7 @@ export class DetailComponent implements OnInit {
           if (flag) {
             this.allFields = result.data as LayerFieldsModel[];
             this.getCodeField();
-            if(this.curId != null) {
+            if (this.curId != null) {
               this.selectionLinkTime = true;
               this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
               this.curTime = this.dictExtendInfoData[this.curId]['time'];
@@ -240,6 +298,7 @@ export class DetailComponent implements OnInit {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
             this.inspectionInfo = result.data[0];
+            this.curId = this.inspectionInfo.latestId;
           } else {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
@@ -328,7 +387,7 @@ export class DetailComponent implements OnInit {
     }
     return returnData;
   }
-  formatDateTime(date: string){
+  formatDateTime(date: string) {
     return Basic.formatDateTime(date);
   }
   //#endregion

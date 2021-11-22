@@ -191,21 +191,21 @@
                                     {{item.name}}</option>
 
                             </select> -->
-                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="department"
+                                <selectbox-w-search class="selectbox 1" [searchId]="'searchWidgetAttributesIddepartment'" [data]="department"
                                     [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
                                     [disabled]="isDisabledDepartment()">
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
                                 <h5>{{"statistic-procedure" | translate }}</h5>
-                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="procedure"
+                                <selectbox-w-search class="selectbox 2" [searchId]="'searchWidgetAttributesIdprocedure'" [data]="procedure"
                                     [title]="selectboxTitleProcedure" (onSelect)="onChangeProcedure($event)"
                                     [disabled]="isDisabledProcedure()">
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
                                 <h5>{{"statistic-type-object-certificate" | translate }}</h5>
-                                <selectbox-w-search class="selectbox" [searchId]="'searchWidgetAttributesId'" [data]="typeObjCert"
+                                <selectbox-w-search class="selectbox 3" [searchId]="'searchWidgetAttributesIdtypeObjCert'" [data]="typeObjCert"
                                     [title]="selectboxTitleTypeObjCert" (onSelect)="onChangeTypeObjCert($event)"
                                     [disabled]="isDisabledTypeObjCert()">
                                 </selectbox-w-search>

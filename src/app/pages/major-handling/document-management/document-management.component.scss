@@ -1,3 +1,23 @@
+
+.titleStatus{
+    font-weight: bold;
+}
+// th,td{
+
+//     p{
+//         font-size: 0.875rem;
+
+//     }
+// }
+table.table thead th{
+    font-size: 0.8rem;
+    vertical-align: middle !important;
+    p{
+        font-size: 0.8rem;
+
+    }
+
+}
 @mixin color($i) {
     @if $i == 0 {
         background-color: #49cc90;
@@ -23,25 +43,6 @@
     @else{
         background-color: #b9afb0;
     }
-}
-.titleStatus{
-    font-weight: bold;
-}
-// th,td{
-
-//     p{
-//         font-size: 0.875rem;
-
-//     }
-// }
-table.table thead th{
-    font-size: 0.8rem;
-    vertical-align: middle !important;
-    p{
-        font-size: 0.8rem;
-
-    }
-
 }
 th.hiden, td.hiden {
     display: none;

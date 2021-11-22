@@ -18,6 +18,8 @@ import { SelecboxSingleChoiceComponent } from './reused/popup-editor/selecbox-si
 import { SelecboxMultiChoiceComponent } from './reused/popup-editor/selecbox-multi-choice/selecbox-multi-choice.component';
 import { LinkTableMngComponent } from './reused/popup-data/link-table-mng/link-table-mng.component';
 import { CreateComponent } from './reused/popup-data/link-table-mng/create/create.component';
+import { SelectionOnMapComponent } from './reused/popup-data/link-table-mng/create/selection-on-map/selection-on-map.component';
+import { MapModalComponent } from './reused/popup-data/link-table-mng/map-modal/map-modal.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +33,7 @@ import { CreateComponent } from './reused/popup-data/link-table-mng/create/creat
     PopupExtendComponent, 
     PopupEditorComponent, 
     SelecboxSingleChoiceComponent, 
-    SelecboxMultiChoiceComponent, LinkTableMngComponent, CreateComponent, 
+    SelecboxMultiChoiceComponent, LinkTableMngComponent, CreateComponent, SelectionOnMapComponent, MapModalComponent, 
   ],
   imports: [
     CommonModule,

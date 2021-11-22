@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
@@ -9,6 +9,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../../shared/services/bp.service';
 import { BaseStepModel } from '../../shared/models/bp.model';
+import { AdmstrDocModel } from './reused/model/model';
+import { DocAssignService } from './reused/service/service-doc-assign.service';
+import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 
 @Component({
   selector: 'app-doc-assign',
@@ -17,26 +20,84 @@ import { BaseStepModel } from '../../shared/models/bp.model';
 })
 export class DocAssignComponent implements OnInit {
   baseStepCode: string = "DOC_ASSIGN";
-  currentBaseStep: BaseStepModel = new BaseStepModel;
+  // currentBaseStep: BaseStepModel = new BaseStepModel;
+  currentTab: string = "unassigned";
 
-  constructor(public authService: AuthService,private bpService: BPService, public toast: ToastrService, public translate: TranslateService, 
-    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { }
+  isShowLoading: boolean = false;
+  // selectStatus: string = '';
+  // titleStatus: string = '';
+  _listDocs: AdmstrDocModel[] = [];
+  listDocs: AdmstrDocModel[] = [];
+  _objectData = [];
+  totalDocs: number = 0;
+  objectData = [];
+  //pagination
+  page: number;
+  pageSize: number = 5;
+  layerFields: any=[];
+  //search
+  searchKey: string = "";
+  url: string = "";
+  //sort
+  sort: string = "asc";
+  sortBy: string = "code";
+  scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
-  ngOnInit(): void {
-    this.getListBaseStep();
+  @ViewChild(ModalAssignComponent) ModalAssign;
+  constructor(
+    public authService: AuthService,
+    private bpService: BPService,
+    public toast: ToastrService,
+    public translate: TranslateService,
+    private routerService: Router,
+    public activatedRoute: ActivatedRoute,
+    public basicService: BasicService,
+    public docAssignServie: DocAssignService
+  ) {
+    this.activatedRoute.queryParams.subscribe(data => {
+      this.page = data.page ? parseInt(data.page) : 1;
+      this.searchKey = data.searchKey ? data.searchKey : "";
+      this.sort = data.sort ? data.sort : "asc";
+      this.sortBy = data.sortBy ? data.sortBy : "code";
+    })
   }
 
-  getListBaseStep(){
+  ngOnInit() {
+    // this.getListBaseStep();
+    this.getLayerFields("PBDocument", "");
+    // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url ,this.pageSize);
+  }
+
+  // getListBaseStep() {
+  //   try {
+  //     this.bpService.listBaseSteps("").subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+  //         console.log(result.data)
+
+  //         for (let step of result.data) {
+  //           if (step.code === this.baseStepCode) this.currentBaseStep = step;
+  //         }
+  //         console.log(this.currentBaseStep)
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+
+  getLayerFields(layerCode, layerSubCode) {
     try {
-      this.bpService.listBaseSteps("").subscribe(rs => {
+      this.docAssignServie.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result.data)
-
-          for (let step of result.data) {
-            if (step.code === this.baseStepCode) this.currentBaseStep = step;
-          }
-          console.log(this.currentBaseStep)
+          this.layerFields = result.data as LayerFieldsModel[];
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -47,5 +108,130 @@ export class DocAssignComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  changeUrl() {
+    let currentUrl = window.location.pathname;
+    let data = [{
+      key: "page",
+      value: this.page
+    }, {
+      key: "sort",
+      value: this.sort
+    }, {
+      key: "sortBy",
+      value: this.sortBy
+    }, {
+      key: "searchKey",
+      value: this.searchKey
+    }] as ChangeURLModel[];
+    this.basicService.replaceUrlParams(currentUrl, data);
+  }
 
+  loadData(page: number, sort: string, sortBy: string, searchKey: string, url: string,pageSize:number) {
+    this.isShowLoading = true;
+    try {
+      this.docAssignServie.listPagingAdmstrDocs(page, sort, sortBy, searchKey, url,pageSize).subscribe(rs => {
+        this.isShowLoading = false;
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          let data = result.data as ListPagingModel;
+          // console.log(rs)
+          this.changeUrl();
+          if (data.content) this._listDocs = data.content as AdmstrDocModel[];
+          this.totalDocs = data.totalElements;
+          this.getData();
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.isShowLoading = false;
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.isShowLoading = false;
+      this.toast.error(error.statusText);
+    }
+  }
+
+  changePage($event) {
+    this.page = $event as number;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url,this.pageSize);
+  }
+
+  search($event) {
+    this.page = 1;
+    this.searchKey = $event.search_string;
+    this.loadData(this.page, this.sort, this.sortBy, this.searchKey, this.url,this.pageSize);
+  }
+
+  getData() {
+
+    this._objectData = [];
+    this.objectData = [];
+    if (this.totalDocs > 0) {
+      this.objectData = Object.keys(this._listDocs[0]);
+      const valueToRemove = ["objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name","phoneNumber","address","formOfSubm"];
+      const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
+      for (let a = 0; a < valueToRemove.length; a++) {
+        this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+      }
+      this.genderHeadTable();
+      for (let i = 0; i < this._listDocs.length; i++) {
+        for (let key of this.objectData) {
+          // debugger
+          const obj = this._listDocs[i][key];
+          let a = dateFormat.filter(item => item == key)
+          if (a.length > 0) {
+            this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
+          }
+          if (obj instanceof Object) {
+            this._listDocs[i][key] = obj.name;
+          }
+
+        }
+      }
+      this.listDocs = this._listDocs;
+    }
+
+
+  }
+  genderHeadTable() {
+    this._objectData = [];
+    for (let key of this.objectData) {
+      let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+      if (b.length > 0) {
+        this._objectData.push(b[0].name);
+      }
+    }
+    this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
+  }
+  FormatDateToDDMMYYY(date) {
+    let newDate = "";
+    let spliTime = date.split(" ");
+
+    let arr = spliTime[0].split("-");
+    newDate = `${arr[2]}-${arr[1]}-${arr[0]}`;
+    return newDate
+  }
+  assignDoc(e) {
+    this.ModalAssign.open();
+  }
+  detail(id) {
+    console.log(id)
+    this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
+  }
+  unassigned() {
+    this.currentTab = 'unassigned';
+  }
+  assigned() {
+    this.currentTab = 'assigned';
+    
+  }
+  saveAssign(e) {
+    
+  }
+  // selectCert(id, idx) {
+  //   // console.log(id)
+  //   this.routerService.navigate(['major-handling/document-management/detail', id], { queryParams: {} });
+  // }
 }

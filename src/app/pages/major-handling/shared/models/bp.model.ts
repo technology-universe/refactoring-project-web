@@ -112,3 +112,9 @@ export class ProcedSectorEvent {
 export class CriteriaEvent {
   criteria: CriteriaModel;
 }
+
+export class AdmstrProcedCriteriaModel {
+  id: string
+  admstrProced: AdmstrProcedModel
+  criteria: CriteriaModel
+}

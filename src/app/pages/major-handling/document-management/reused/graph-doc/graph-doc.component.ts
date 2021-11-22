@@ -62,28 +62,28 @@ export class GraphDocComponent implements OnInit {
       // console.log(link)
 
       for (let i = 0; i < link.length; i++) {
-        // let stringLinks = link[i].name;
-        // var arr = stringLinks.split(" ");
-        // let arrLenght = arr.length;
-        // let arrLink1 = "";
-        // let arrLink2 = "";
-        // let newArr = [];
-        // if (arrLenght > 3) {
-        //   arrLink1 = arr[0] + " " + arr[1] + " " + arr[2];
-        //   newArr.push(arrLink1);
-        //   let u = 3;
-        //   while (u < arrLenght) {
-        //     arrLink2 = arrLink2+ " " + arr[u];
-        //     u++;
-        //   }
-        //   newArr.push(arrLink2);
-        // }
+        let stringLinks = link[i].name;
+        var arr = stringLinks.split(" ");
+        let arrLenght = arr.length;
+        let arrLink1 = "";
+        let arrLink2 = "";
+        let newArr = [];
+        if (arrLenght > 3) {
+          arrLink1 = arr[0] + " " + arr[1] + " " + arr[2];
+          newArr.push(arrLink1);
+          let u = 3;
+          while (u < arrLenght) {
+            arrLink2 = arrLink2+ " " + arr[u];
+            u++;
+          }
+          newArr.push(arrLink2);
+        }
 
         let links = {
           source: link[i].source.id,
           target: link[i].target.id,
-          // label: newArr,
-          label: link[i].name,
+          label: newArr,
+          // label: link[i].name,
 
         }
         this.linkProc.push(links);
