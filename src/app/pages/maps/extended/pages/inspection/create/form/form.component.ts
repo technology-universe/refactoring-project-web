@@ -110,6 +110,22 @@ export class FormComponent implements OnInit {
           } as PopupEditorInputModel;
         }
 
+        if ((field.dataType === "AdmstrProcedSector" || field.dataType === "BaseStatus") && field.componentUI == "Combobox(SingleChoice)") {
+          let value;
+          if (this._isCreateExtened) value = null
+          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
+
+          this._returnData[field.code] = {
+            type: field.dataType,
+            name: field.name,
+            seqNumber: field.seqNum,
+            value: value,
+            apiUrl: field.apiURL ? field.apiURL : "",
+            componentUi: field.componentUI ? field.componentUI : "",
+            required: field.required ? field.required : 0
+          } as PopupEditorInputModel;
+        }
+        
         if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
           let value;
           if (this._isCreateExtened) {
@@ -150,7 +166,7 @@ export class FormComponent implements OnInit {
           type: field.dataType,
           name: field.name,
           seqNumber: field.seqNum,
-          value: this._isCreateExtened ? null : this.formatDateTime(this._data[Basic.lowercaseFirstLetter(field.code)]),
+          value: this._isCreateExtened ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
           apiUrl: field.apiURL ? field.apiURL : "",
           componentUi: field.componentUI ? field.componentUI : "",
           required: field.required ? field.required : 0
@@ -159,17 +175,13 @@ export class FormComponent implements OnInit {
     }
   }
 
-  formatDateTime(dateTime: string) {
-    const [date, time] = dateTime.split(' ');
-    const [year, month, day] = date.split('-');
-    const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day}T${hour}:${minutes}`;
+  formatDateTime(date: string) {
+    return Basic.formatDate(date);
   }
-  convertFormatDateTime(dateTime: string) {
-    const [date, time] = dateTime.trim().split('T');
-    const [year, month, day] = date.split('-');
+  convertFormatDateTime(date: string) {
+    const [year, month, day] = date.trim().split('-');
     // const [hour, minutes, second] = time.split(':')
-    return `${year}-${month}-${day} ${time}:00`;
+    return `${year}-${month}-${day}`;
   }
 
   checkType(value) {
@@ -196,6 +208,16 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
+      } else if (_value.type == "AdmstrProcedSector" && _value.componentUi == "Combobox(SingleChoice)") {
+        if (_value.value) {
+          obj[key] = {
+            code: _value.value
+          }
+        } else {
+          obj[key] = null
+        }
+      } else if (_value.type == "BaseStatus" && _value.componentUi == "Combobox(SingleChoice)") {
+        obj[key] =  1;
       } else if (_value.type == "ArrayObjType" && _value.componentUi == "Combobox(MultiChoice)") {
         if (_value.value) {
           let stringArr = _value.value as string[];
@@ -209,8 +231,6 @@ export class FormComponent implements OnInit {
         } else {
           obj[key] = null
         }
-      } else if (_value.type == "DateTime") {
-        obj[key] = this.convertFormatDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }
@@ -229,7 +249,7 @@ export class FormComponent implements OnInit {
         obj["shape"] = _value;
       }
     }
-
+    obj["status"] =  1;
     return obj;
   }
   //#endregion
