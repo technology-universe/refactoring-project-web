@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { statisticPBDoc } from '../model/model';
-import { DocumentService } from '../service/service-document.service';
+import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
 
 @Component({
   selector: 'status-document',
