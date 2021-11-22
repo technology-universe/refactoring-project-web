@@ -94,6 +94,11 @@ export const Constant = {
     LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
 
+    //LEGALDOC CATEGORY
+    PROMUGATE_AGENCY_LIST: "PromugateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    PROMUGATE_AGENCY_LIST_PAGING: "PromugateAgency/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
+    PROMUGATE_AGENCY_CRUD: 'PromugateAgency/{id}',
+
     // PRODUCT SECTOR CATEGORY
     PRODUCTSECTOR_LIST: "ProductSector",
     PRODUCTSECTOR_LIST_PAGING: "ProductSector/listPaging",

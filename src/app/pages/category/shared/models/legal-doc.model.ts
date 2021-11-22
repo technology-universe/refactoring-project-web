@@ -5,7 +5,7 @@ export class LegalDocModel {
     id: string;
     code: string
     abstract: string
-    promugateAgency: string
+    promugateAgency: PromugateAgencyModel
     promugateDate: string
     effectDate: string
     legalDocType: LegalDocumentTypeModel
@@ -13,4 +13,9 @@ export class LegalDocModel {
     effect: string
     admstrProcedSector: SectorModel
     note: string
+}
+
+export class PromugateAgencyModel {
+    id: string
+    name: string
 }

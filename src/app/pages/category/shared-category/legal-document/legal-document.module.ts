@@ -6,9 +6,10 @@ import { TreeTableModule } from 'primeng/treetable';
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
 import { LegalDocRoutingModule } from './legal-document-routing.module';
+import { DetailComponent } from './detail/detail.component';
 
 @NgModule({
-  declarations: [MainComponent, CreateComponent],
+  declarations: [MainComponent, CreateComponent, DetailComponent],
   imports: [
     CommonModule,
     SharedModule,

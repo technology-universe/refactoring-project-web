@@ -4,12 +4,13 @@ import { AuthGuard } from '@core/guard/auth.guard';
 
 import { MainComponent } from './main/main.component';
 import { CreateComponent } from './create/create.component';
-import { AdminGuard } from '@app/core/guard/admin.guard';
+import { DetailComponent } from './detail/detail.component';
 
 const routes: Routes = [
   { path: '', canActivate: [AuthGuard], component: MainComponent },
-  { path: 'create', canActivate: [AdminGuard], component: CreateComponent },
-  { path: 'update/:id', canActivate: [AdminGuard], component: CreateComponent },
+  { path: 'create', canActivate: [AuthGuard], component: CreateComponent },
+  { path: 'update/:id', canActivate: [AuthGuard], component: CreateComponent },
+  { path: 'detail/:id', canActivate: [AuthGuard], component: DetailComponent },
 ];
 
 @NgModule({

@@ -48,7 +48,7 @@ export class LegalDocService {
         return this.http.get(url, { headers: headers });
     }
 
-    create(data: LegalDocModel) {
+    create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
