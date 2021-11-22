@@ -68,7 +68,8 @@ export class TabsRecordComponent implements OnInit {
         this.reported.getDataTable(data.objClassCode, this.objClassSubCode, "code", "asc", "", this.url).subscribe(rs => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
-            console.log(result.data)
+            // console.log(result.data);
+            this.page=1;
             this.allDataTable = [];
             // if (res.data.modelCode == 1 || res.data.modelCode == 2) {
             this.allDataTable = result.data;

@@ -30,11 +30,11 @@
                                             style="min-width: 150px;">
                                             {{item}}
                                         </th>
-
+                                        <th class="text-center row-w-100">{{'global_action' | translate}}</th>
                                     </tr>
                                 </thead>
                                 <tbody *ngIf="totalDocs > 0">
-                                    <tr *ngFor="let row of listDocs; let i=index;" (click)="selectCert(row.id,i)">
+                                    <tr *ngFor="let row of listDocs; let i=index;">
                                         <td class="pl-3 text-center" *ngFor="let col of objectData"
                                             [ngClass]="col === 'id' ? 'hiden' : ''" style="min-width: 150px;">
                                             <p *ngIf="row[col]=='Đang xử lý'"
@@ -71,6 +71,10 @@
                                                 class="mb-1">{{row[col]}}</p>
                                             <p *ngIf="!row[col]" class="not-found-content mb-1"><i>{{'global_no-infor' |
                                                     translate}}</i></p>
+                                        </td>
+                                        <td class="text-center">
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="selectCert(row.id,i)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(proc)"><span class="mdi mdi-pencil text-primary"></span></button> -->
                                         </td>
                                     </tr>
                                 </tbody>
