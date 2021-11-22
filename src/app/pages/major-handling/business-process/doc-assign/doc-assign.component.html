@@ -18,7 +18,7 @@
             <h4 class="mt-2 mb-2">{{'document-processing-process' | translate}}</h4>
             <process-stepper ></process-stepper>
             <div class="clear">
-                <app-status-doc></app-status-doc>
+                <status-doc-id></status-doc-id>
             </div>
             <div class="d-flex flex-wrap mt-4">
                 <h4 class="mt-2 tab" [ngClass]="{'activeTab': currentTab=='unassigned'}" (click)="unassigned()">{{'document-unassigned' | translate}}</h4>

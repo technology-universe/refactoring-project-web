@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { StatusDocComponent } from './status-doc.component';
+import { StatusDocIdComponent as StatusDocIdComponent } from './status-doc.component';
 
 describe('StatusDocComponent', () => {
-  let component: StatusDocComponent;
-  let fixture: ComponentFixture<StatusDocComponent>;
+  let component: StatusDocIdComponent;
+  let fixture: ComponentFixture<StatusDocIdComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ StatusDocComponent ]
+      declarations: [ StatusDocIdComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(StatusDocComponent);
+    fixture = TestBed.createComponent(StatusDocIdComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
