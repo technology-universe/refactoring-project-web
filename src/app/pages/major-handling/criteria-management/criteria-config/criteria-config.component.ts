@@ -51,42 +51,8 @@ export class CriteriaConfigComponent implements OnInit {
         this.admstrProcedId = localStorage.getItem('admstrProcedId');
         this.admstrProcedName = localStorage.getItem('admstrProcedName');
 
-        // this.activatedRoute.params.subscribe(params => {
-        //     this.admstrProcedId = params.admstrProcedId;
-        //     this.admstrProcedName = params.admstrProcedName;
-        //     this.admstrProcedSectorId = params.admstrProcedSectorId;
-        //     this.admstrProcedSectorName = params.admstrProcedSectorName;
-
-        // })
-        // this.admstrProcedData = {
-        //     admstrProcedSector: {
-        //         code: "LVVLN",
-        //         id: "d3885fc7-da18-4879-173c-08d95566f30e",
-        //         lgspId: "40",
-        //         name: "Vật liệu nổ công nghiệp, tiền chất thuốc nổ",
-        //         syncDate: "8/2/2021 12:00:00 AM",
-        //         syncStatus: "1",
-        //     },
-        //     admstrProced: {
-        //         data: {
-        //             admstrProcedSectorId: "b9d2ad86-493e-47c1-173f-08d95566f30e",
-        //             admstrSectorLgspId: "157",
-        //             code: "1494",
-        //             departmentCode: "QLTM",
-        //             id: "4a26bf9a-4601-4004-c4a1-08d9558b89ba",
-        //             lgspId: "1494",
-        //             name: "Cấp giấy phép mua bán nguyên liệu thuốc lá",
-        //             resolvedDate: "10",
-        //             sectorName: "Công nghiệp tiêu dùng",
-        //             syncDate: "10/12/2021 10:54:37 AM",
-        //             syncStatus: "1"
-        //         },
-        //         id: "4a26bf9a-4601-4004-c4a1-08d9558b89ba"
-        //     }
-        // }
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
-        this.scrollHeight = window.innerHeight.toString() + "px";
     }
 
     async ngOnInit(): Promise<void> {
