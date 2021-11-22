@@ -14,6 +14,7 @@ import { FileAttachComponent } from './detail/tabs/file-attach/file-attach.compo
 import { GraphDocComponent } from './reused/graph-doc/graph-doc.component';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { MajorHandlingModule } from '../major-handling.module';
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     ReusedModule,
     NgxChartsModule,
     NgxGraphModule,
+    MajorHandlingModule
   ],
   exports: [
     InfoGeneralComponent,
