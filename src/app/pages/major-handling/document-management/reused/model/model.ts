@@ -23,23 +23,29 @@ export class AdmstrDocModel {
   id: string;
 }
 export class docDetail {
-  constructor(){
+  constructor() {
 
   }
   admstrProced: any;
   receivedDate: string;
   returnedDate: string;
   completedDate: string;
-  status:any;
-  applicantName :string;
-  receiptNumber:string;
-  orgName:string;
-  actType:any;
-  address:string;
+  status: any;
+  applicantName: string;
+  receiptNumber: string;
+  orgName: string;
+  actType: any;
+  address: string;
   formOfSubm: string;
   currProcStep: any;
 }
-export class department{
+export class department {
   code: string;
   name: string;
+}
+export class formOfSubm {
+  code: string;
+  id: string;
+  name: string;
+  objClass: string;
 }

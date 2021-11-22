@@ -116,6 +116,7 @@ export class TabsRecordLicenseComponent implements OnInit {
     this.titleStatictis= data;
   }
   selectItem(item, id) {
+    this.page=1;
     // debugger
     this.itemClicked =-1;
     if(this.type == 'GP'){
