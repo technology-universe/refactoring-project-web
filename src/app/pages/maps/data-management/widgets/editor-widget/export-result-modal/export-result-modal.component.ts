@@ -27,7 +27,10 @@ export class ExportResultModalComponent implements OnInit {
 
   excelData: any = [];
   resultData: any = [];
+
   showingData: any = [];
+  page: number = 1;
+  pageSize: number = 5;
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { 
@@ -56,7 +59,6 @@ export class ExportResultModalComponent implements OnInit {
         result: resultData.data[i-1]
       })
     }
-    console.log(this.showingData)
   }
 
   private getDismissReason(reason: any): string {

@@ -6,6 +6,34 @@
         </button>
       </div>
     <div class="modal-body bg-white">
-        
+      <table class="table table-borderless table-hover">
+        <thead class="table-light">
+            <tr>
+                <th style="width: 30%;">{{'global_name' | translate}}</th>   
+                <th style="width: 20%;">{{'global_result' | translate}}</th>                         
+                <th style="width: 50%;">{{'global_detail' | translate}}</th>
+            </tr>
+        </thead>
+        <tbody *ngIf="showingData.length > 0">
+            <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
+                <td style="height: 40px;">{{data.name | translate}}</td>
+                <td *ngIf="data.result.code === 0" class="p-1 text-center"><label class="badge badge-pill badge-bg-success">{{'global_success' | translate}}</label></td>
+                <td *ngIf="data.result.code !== 0" class="p-1 text-center"><label class="badge badge-pill badge-bg-danger">{{'global_fail' | translate}}</label></td>
+                <td class="p-1"><i>{{data.result.message}}</i></td>
+            </tr>
+        </tbody> 
+      </table>
+      <div class="mt-2" *ngIf="showingData.length == 0">
+          <i class="not-found-content">{{'global_not-found' | translate}}</i>
+      </div>   
     </div>
+    <div class="modal-footer bg-white text-right">
+      <div *ngIf="showingData.length">
+          <ngb-pagination 
+              [(page)]="page" 
+              [pageSize]="pageSize" [collectionSize]="showingData.length" [boundaryLinks]="false" [maxSize]="3" [rotate]="true" [ellipses]="false"
+              aria-label="Default pagination" class="pt-3 pagination-rounded d-flex justify-content-end"  
+          ></ngb-pagination>
+      </div> 
+  </div>
 </ng-template>

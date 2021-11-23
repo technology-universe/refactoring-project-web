@@ -218,6 +218,8 @@ export class PopupDataComponent implements OnInit {
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     //showing all layerfields & check basic || detail data
+    this._basicInforData = [];
+    this._detailInforData = [];
     for (let field of layerFields){
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         this._basicInforData[Basic.lowercaseFirstLetter(field.code)] = {

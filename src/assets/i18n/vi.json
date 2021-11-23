@@ -21,6 +21,7 @@
     "global_action": "Thao tác",
     "global_update" : "Cập nhật",
     "global_detail": "Chi tiết",
+    "global_result": "Kết quả",
     "global_edit": "Chỉnh sửa",
     "global_more": "Khác",
     "global_save": "Lưu",
@@ -101,6 +102,8 @@
     "global_delete_success": "Xóa thành công",
     "global_delete_title": "Chắc chắn xóa dữ liệu?",
     "global_delete_subtitle": "Sau khi xóa thành công, dữ liệu sẽ mất vĩnh viễn và không thể phục hồi lại được!",
+    "global_success": "Thành công",
+    "global_fail": "Thất bại",
 
     "footer_copyright": "Bản quyền bởi",
     "footer_company-name": "Trung tâm Công nghệ thông tin VNPT - Khu vực 2",
