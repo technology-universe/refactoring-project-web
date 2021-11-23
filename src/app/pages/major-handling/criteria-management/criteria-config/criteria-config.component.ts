@@ -43,6 +43,9 @@ export class CriteriaConfigComponent implements OnInit {
     searchKey: string = ""
 
     current: Observable<any>;
+    
+    isChoosingAll: boolean = true;
+
     constructor(private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
         public toast: ToastrService, public basicService: BasicService, public translate: TranslateService,
         private treeService: TreeService, private bpService: BPService) {
@@ -126,13 +129,16 @@ export class CriteriaConfigComponent implements OnInit {
                         this.treeService.nodeArray.push(treeNodeItem);
                     }
                     this.treeService.buildTree();
+                    this.isChoosingAll = false;
                     this.treeAdmstrProcedCriteria = this.treeService.treeNodes;
                 } else {
+                    this.isChoosingAll = false;
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
                 this.isLoadingRight = false;
             })
         } catch (error) {
+            this.isChoosingAll = false;
             this.toast.error(error.statusText);
             this.isLoadingRight = false;
         }
@@ -162,10 +168,7 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toLeft() {
-        if (this.selectedCriterias.length == 0) {
-
-        }
-        else {
+        if (this.selectedCriterias.length > 0) {
             for (let i = 0; i < this.selectedCriterias.length; i++) {
                 let data = {
                     id: null,
@@ -183,10 +186,8 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toLeftAll() {
-        if (this.treeCriterias.length == 0) {
-
-        }
-        else {
+        if (this.treeCriterias.length > 0) {
+            this.isChoosingAll = true;
             for (let i = 0; i < this.treeCriterias.length; i++) {
                 if (!this.treeCriterias[i].children) {
                     let data = {
@@ -232,10 +233,7 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toRight() {
-        if (this.selectedAdmstrProcedCriterias.length == 0) {
-
-        }
-        else {
+        if (this.selectedAdmstrProcedCriterias.length > 0){
             for (let i = 0; i < this.selectedAdmstrProcedCriterias.length; i++) {
                 await this.delete(this.selectedAdmstrProcedCriterias[i].data.id);
             }
@@ -245,10 +243,8 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toRightAll() {
-        if (this.treeAdmstrProcedCriteria.length == 0) {
-
-        }
-        else {
+        if (this.treeAdmstrProcedCriteria.length > 0) {
+            this.isChoosingAll = true;
             for (let i = 0; i < this.treeAdmstrProcedCriteria.length; i++) {
                 if (!this.treeAdmstrProcedCriteria[i].children) {
                     await this.delete(this.treeAdmstrProcedCriteria[i].data.id);

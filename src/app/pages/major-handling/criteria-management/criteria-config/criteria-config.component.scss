@@ -18,6 +18,6 @@
     font-weight: bold;
 }
 
-.set-height {
-    height: calc(100vh - 14rem)
+.card.full-height {
+    min-height: calc(100vh - 14rem)!important;
 }

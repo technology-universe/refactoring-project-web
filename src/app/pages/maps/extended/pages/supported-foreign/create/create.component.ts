@@ -10,9 +10,7 @@ import { ExtendedDataService } from '../../../shared/services/extended-data.serv
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BasicService } from '@core/services/basic/basic.service';
 import { BaseEntModel, SupportedForeignModel } from '../../../shared/models/extended-data.model';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { Basic } from '@app/core/lib/basic';
 import { AutoFormProcess } from "@core/lib/auto-form-process";
 
 @Component({
@@ -167,7 +165,7 @@ export class CreateComponent implements OnInit {
   //#region submit data
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["status"] = 1;
+    data["status"] = "1";
     data["code"] = this.isCreatePage ? this._selectedCodeForCreate : this._codeFieldValue;
     
     if (this.isCreatePage) {
