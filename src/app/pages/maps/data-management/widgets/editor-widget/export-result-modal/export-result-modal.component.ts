@@ -1,13 +1,5 @@
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { LayerFieldsModel, ChildTableModel } from '@shared/models/layerlist.model';
-import { LayerListService } from '@core/services/layerlist/layerlist.service';
-import { MapService } from '@core/map/services/map.service';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateService } from '@ngx-translate/core';
-import { ApiReturnModel, ShapeModel } from '@shared/models/global.model';
-import { Basic } from '@app/core/lib/basic';
-import { AuthService } from '@core/services/auth/auth.service';
 import { ImportExcelResultModel } from '../../../shared/models/map.model';
 
 @Component({
@@ -32,8 +24,7 @@ export class ExportResultModalComponent implements OnInit {
   page: number = 1;
   pageSize: number = 5;
 
-  constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
-    private authService: AuthService, private mapService: MapService) { 
+  constructor(private modalService: NgbModal) { 
     if (!this.centerPage) this.centerPage = false;
     if (!this.size) this.size = 'md'; //size: sm, md, lg
   }
@@ -45,8 +36,6 @@ export class ExportResultModalComponent implements OnInit {
   open(excelData: any, resultData: ImportExcelResultModel) {
     this.excelData = excelData;
     this.resultData = resultData;
-    console.log(this.excelData)
-    console.log(this.resultData)
     this.processData(excelData, resultData);
     this.openModal();
   }
@@ -86,6 +75,11 @@ export class ExportResultModalComponent implements OnInit {
 
   close(){
     this.modalReference.close();
+  }
+
+  getPercentage(input: number){
+    let perc = Math.round(input * 100) / this.resultData.totalElements;
+    return perc + "%";
   }
 
 }

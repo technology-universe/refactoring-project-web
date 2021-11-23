@@ -89,6 +89,7 @@
     "global-to": "Đến",
     "global-for": "Để",
     "global-infor": "Thông tin",
+    "global-infor_detail": "Thông tin chi tiết",
     "global-incident": "Sự cố",
     "global-time": "Thời gian",
     "global-not_allow": "Không được phép",
@@ -915,6 +916,8 @@
     "editor-widget-error_import_file_miss_coord": "Dữ liệu tải lên không tồn tại thông tin tọa độ. Vui lòng kiểm tra lại!",
     "editor-widget-error_polygon_complex": "Vùng muốn thêm mới có dạng hình học phức tạp. Vui lòng kiểm tra lại!",
     "editor-widget-import_excel_result": "Kết quả tải lên tệp Excel",
+    "editor-widget-import_excel_num_of_success": "Số lượng tải lên thành công",
+    "editor-widget-import_excel_num_of_fail": "Số lượng tải lên thất bại",
 
     "map-layer_changetype": "Quản lý quy hoạch dạng danh sách",
     "map-layer_list": "Danh sách lớp bản đồ",
