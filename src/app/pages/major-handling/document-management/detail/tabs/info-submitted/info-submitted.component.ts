@@ -5,6 +5,7 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'info-submitted',
@@ -20,6 +21,8 @@ export class InfoSubmittedComponent implements OnInit {
     private documentService: DocumentService,
     public authService: AuthService,
     public toast: ToastrService,
+    public translate: TranslateService, 
+
   ) {
     this.actionFormGroup = new FormGroup({
       fullName: new FormControl({value:'', disabled:true}),
@@ -73,7 +76,11 @@ export class InfoSubmittedComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -13,6 +13,7 @@ import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { Basic } from '@app/core/lib/basic';
 import { PopupConfig } from '@app/reused/shared/config/popup.config';
 import { data } from 'jquery';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'stats-tabs-record',
@@ -80,7 +81,11 @@ export class TabsRecordComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          if(error.statusText && error.statusText =="Unknown Error"){
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
+          
         })
       } catch (error) {
         this.toast.error(error.statusText);
@@ -102,7 +107,9 @@ export class TabsRecordComponent implements OnInit {
     public toast: ToastrService,
     public basicService: BasicService,
     public authService: AuthService,
-    private layerListService: LayerListService
+    private layerListService: LayerListService,
+    public translate: TranslateService,
+
   ) {
 
   }
@@ -198,7 +205,11 @@ export class TabsRecordComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

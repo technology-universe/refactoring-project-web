@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { DocAssignService } from '../../business-process/doc-assign/reused/service/service-doc-assign.service';
 import { Router } from '@angular/router';
 import { BPService } from '@app/pages/major-handling/shared/services/bp.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'status-doc-id',
@@ -34,7 +35,7 @@ export class StatusDocIdComponent implements OnInit {
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
-    // public translate: TranslateService, 
+    public translate: TranslateService, 
     private routerService: Router,
     // public activatedRoute: ActivatedRoute,
     // public basicService: BasicService,
@@ -73,7 +74,11 @@ export class StatusDocIdComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -97,7 +102,11 @@ export class StatusDocIdComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -114,7 +123,11 @@ export class StatusDocIdComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
+import { TranslateService } from '@ngx-translate/core';
 
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
@@ -46,7 +46,8 @@ export class SampleDetailComponent implements OnInit {
     public toast: ToastrService,
     public basicService: BasicService,
     private authService: AuthService,
-    private sanitizer: DomSanitizer
+    public translate: TranslateService,
+
   ) { }
 
   public ngOnInit() {
@@ -72,7 +73,11 @@ export class SampleDetailComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(res)) this.toast.error(res.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     }
     catch (error) {
