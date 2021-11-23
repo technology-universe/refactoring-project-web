@@ -84,7 +84,7 @@ export class StatusDocIdComponent implements OnInit {
       this.bpService.listBaseSteps("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result)
+          // console.log(result)
           for (let step of result.data) {
             // debugger
             if (step.code === this.baseStepCode) {
@@ -108,7 +108,7 @@ export class StatusDocIdComponent implements OnInit {
       this.docAssignServie.getStatusDoc().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result);
+          // console.log(result);
           this.genderDataHeader(result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

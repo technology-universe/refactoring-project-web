@@ -245,7 +245,7 @@ export class DocAssignComponent implements OnInit {
       this.bpService.listBaseSteps("").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          console.log(result)
+          // console.log(result)
           for (let step of result.data) {
             // debugger
             if (step.code === this.baseStepCode) {
