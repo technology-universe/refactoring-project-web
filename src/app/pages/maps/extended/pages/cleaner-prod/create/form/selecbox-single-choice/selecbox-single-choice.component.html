@@ -1,8 +1,0 @@
-<div class="form-group optionbox mb-0">
-    <select class="form-control custom-select pl-125" (change)="onChange($event)">
-        <option class="title" value="">{{ title | translate}}</option>  
-        <option *ngFor="let item of dropdownData" [value]="item.code" [selected]="currentValue == item.code"> 
-            {{item.name}}
-        </option>                        
-    </select>
-</div>
