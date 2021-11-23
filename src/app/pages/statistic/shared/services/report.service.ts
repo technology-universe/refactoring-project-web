@@ -483,7 +483,7 @@ export class ReportService {
         return _url
     }
     checkDataCallApiRecordPBDoc(data,code) {
-        debugger
+        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;
@@ -498,7 +498,7 @@ export class ReportService {
         return url
     }
     checkDataCallApiRecordPBCert(data,code) {
-        debugger
+        // debugger
         var url = "";
         if(data.departmentCode != null){
             url = `departmentCode=${data.departmentCode}`;

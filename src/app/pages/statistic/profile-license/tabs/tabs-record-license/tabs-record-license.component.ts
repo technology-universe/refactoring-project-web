@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class TabsRecordLicenseComponent implements OnInit {
   page: number = 1;
-  pageSize: number = 6;
+  pageSize: number = 100;
   collectionSize = 0;
   itemClicked :number = -1;
   dataTable = [];
@@ -139,7 +139,7 @@ export class TabsRecordLicenseComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.allDataTable = result.data;
-          // console.log(this.allDataTable);
+          console.log(this.allDataTable);
           this.getData();
 
           return
