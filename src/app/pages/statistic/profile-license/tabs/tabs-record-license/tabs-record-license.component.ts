@@ -7,6 +7,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportService } from '../../../shared/services/report.service';
 import * as XLSX from 'xlsx';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-tabs-record-license',
@@ -69,7 +70,8 @@ export class TabsRecordLicenseComponent implements OnInit {
     public statistictService: ReportService,
     public toast: ToastrService,
     private authService: AuthService,
-    private layerListService: LayerListService
+    private layerListService: LayerListService,
+    public translate: TranslateService,
 
   ) { }
 
@@ -146,7 +148,11 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -167,7 +173,11 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -186,7 +196,11 @@ export class TabsRecordLicenseComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

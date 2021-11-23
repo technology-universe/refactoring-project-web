@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../shared/services/bp.service';
 import { AdmstrDocModel, statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '../shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-document-management',
@@ -43,7 +44,7 @@ export class DocumentManagementComponent implements OnInit {
     public toast: ToastrService,
     private documentService: DocumentService,
 
-    // public translate: TranslateService, 
+    public translate: TranslateService, 
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
@@ -77,8 +78,12 @@ export class DocumentManagementComponent implements OnInit {
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, error => {
-        this.toast.error(error.statusText);
+      },error => {
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -139,7 +144,12 @@ export class DocumentManagementComponent implements OnInit {
         }
       }, error => {
         this.isShowLoading = false;
-        this.toast.error(error.statusText);
+
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.isShowLoading = false;
