@@ -22,21 +22,22 @@ export class DocumentManagementComponent implements OnInit {
   // titleStatus: string = '';
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
-  _objectData = [];
+  newData: any[] = [];
+  // _objectData = [];
   totalDocs: number = 0;
   objectData = [];
   //pagination
   page: number;
   pageSize: number = 5;
-  layerFields: any[]=[];
+  layerFields: any[] = [];
   //search
   searchKey: string = "";
-  url: string="";
+  url: string = "";
   //sort
   sort: string = "asc";
   sortBy: string = "code";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-  showOrHiden:boolean=false;
+  showOrHiden: boolean = false;
   dataHeader: any;
   constructor(
     public authService: AuthService,
@@ -44,7 +45,7 @@ export class DocumentManagementComponent implements OnInit {
     public toast: ToastrService,
     private documentService: DocumentService,
 
-    public translate: TranslateService, 
+    public translate: TranslateService,
     private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public basicService: BasicService,
@@ -60,7 +61,6 @@ export class DocumentManagementComponent implements OnInit {
   ngOnInit(): void {
     this.getLayerFields("PBDocument", "");
     // this.loadData(this.selectStatus, this.page, this.sort, this.sortBy, this.searchKey);
-    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey,this.url);
 
 
   }
@@ -74,16 +74,18 @@ export class DocumentManagementComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
-          console.log(this.layerFields)
+          this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
+
+          // console.log(this.layerFields)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      },error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -116,18 +118,18 @@ export class DocumentManagementComponent implements OnInit {
   }
   submitSearch(e) {
     // debugger
-    console.log(e)
+    // console.log(e)
     let url = this.documentService.checkDataCallApiRecordPBDoc(e);
     this.url = url;
     // console.log(url)
-    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
 
 
   }
-  loadData(pageSize:number,page: number, sort: string, sortBy: string, searchKey: string,url:string) {
+  loadData(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, url: string) {
     this.isShowLoading = true;
     try {
-      this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey,url).subscribe(rs => {
+      this.documentService.listPagingAdmstrDocs(pageSize, page, sort, sortBy, searchKey, url).subscribe(rs => {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
@@ -135,7 +137,7 @@ export class DocumentManagementComponent implements OnInit {
           let data = result.data as ListPagingModel;
           // console.log(rs)
           this.changeUrl();
-          if (data.content) {this._listDocs = data.content as AdmstrDocModel[];}
+          if (data.content) { this._listDocs = data.content as AdmstrDocModel[]; }
           this.totalDocs = data.totalElements;
           this.getData();
 
@@ -145,11 +147,11 @@ export class DocumentManagementComponent implements OnInit {
       }, error => {
         this.isShowLoading = false;
 
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.isShowLoading = false;
@@ -159,13 +161,13 @@ export class DocumentManagementComponent implements OnInit {
 
   changePage($event) {
     this.page = $event as number;
-    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
   search($event) {
     this.page = 1;
     this.searchKey = $event.search_string;
-    this.loadData( this.pageSize,this.page, this.sort, this.sortBy, this.searchKey,this.url);
+    this.loadData(this.pageSize, this.page, this.sort, this.sortBy, this.searchKey, this.url);
   }
 
 
@@ -176,64 +178,66 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   getData() {
-
-    this._objectData = [];
+    this.newData = [];
+    // this._objectData = [];
     this.objectData = [];
-    if (this.totalDocs > 0) {
-      this.objectData = Object.keys(this._listDocs[0]);
-      const valueToRemove = ["objectId","currProcStep","admstrProced","code","reprName","email", "createdAt","statusUpdAt", "updatedAt","district","ward","name"];
-      const dateFormat = [ "receivedDate",,"returnedDate","completedDate"]
-      // "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate"
+    if (this._listDocs.length > 0) {
+      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name"];
+      const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
-        this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.genderHeadTable();
+      this.layerFields.forEach(item => this.objectData.push(item.name));
+      // this.genderHeadTable();
       for (let i = 0; i < this._listDocs.length; i++) {
+        let objectData = Object.keys(this._listDocs[i]);
         // let _data=[];
-        // let _dataDetail = {}
-        for (let key of this.objectData) {
+        let _dataDetail = {};
+        for (let key of objectData) {
           // debugger
-          // let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
           // key= b[0].name;
-          let a = dateFormat.filter(item => item == key)
+          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
           }
           if (obj instanceof Object) {
             this._listDocs[i][key] = obj.name;
           }
-          // if (b.length == 0) {
-          //   _dataDetail[key] = this._listDocs[i][key];
-          //   this._objectData.push(b[0].name);
-          // }
-          // if (b.length > 0) {
-          //   _dataDetail[key] = this._listDocs[i][key];
-          //   this._objectData.push(b[0].name);
+          if (b.length == 0) {
+            _dataDetail[key] = this._listDocs[i][key];
+            // _dataDetail[key] = this._listDocs[i][key];
+            // this._objectData.push(b[0].name);
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this._listDocs[i][key];
+            // _dataDetail[key] = this._listDocs[i][key];
+            // this._objectData.push(b[0].name);
 
-          // }
+          }
           // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
-        // newData.push(_dataDetail);
+        this.newData.push(_dataDetail);
+
       }
       // console.log(this.newData)
-      this.listDocs = this._listDocs;
-      // this.objectData = Object.keys(this.listDocs[0]);
+
+      this.listDocs = this.newData;
     }
 
-    // this.changePage();
 
   }
-  genderHeadTable() {
-    this._objectData = [];
-    for (let key of this.objectData) {
-      let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-      if (b.length > 0) {
-        this._objectData.push(b[0].name);
-      }
-    }
-    this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
-  }
+  // genderHeadTable() {
+  //   this._objectData = [];
+  //   for (let key of this.objectData) {
+  //     let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //     if (b.length > 0) {
+  //       this._objectData.push(b[0].name);
+  //     }
+  //   }
+  //   this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
+  // }
   FormatDateToDDMMYYY(date) {
     let newDate = "";
     let spliTime = date.split(" ");
