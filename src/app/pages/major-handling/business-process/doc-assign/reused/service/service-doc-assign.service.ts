@@ -8,8 +8,7 @@ import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
-import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
-import { Constant } from '@core/constant/api-map/Constant';
+import { Constant } from '@app/core/constant/api-system/Constant';
 
 
 @Injectable({
@@ -28,15 +27,7 @@ export class DocAssignService {
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
 
-  createStatisticPBDoc(data: statisticPBDoc) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + this.token,
-    });
-    const url = this.reportAPI.concat(ConstantReport.STATISTIC_GET_CREATEREPORTPBDOC);
 
-    return this.http.post(url, data, { headers: headers });
-  }
   getLayerFields(layerCode, layerSubCode) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -46,6 +37,15 @@ export class DocAssignService {
 
     const url = this.systemApiUrl.concat(LayerConstant.LAYER_GET_FIELDS).replace("{layer_code}", layerCode)
       .replace("{layer_subCode}", layerSubCode);
+    return this.http.get(url, { headers: headers });
+  }
+  getStatusDoc() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = this.systemApiUrl.concat(Constant.GET_STATUS_OF_DOC);
     return this.http.get(url, { headers: headers });
   }
   listPagingAdmstrDocs(page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string, pageSize: number) {
@@ -59,10 +59,23 @@ export class DocAssignService {
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
       .replace("{searchKey}", searchKey)
-      .replace("{pageSize}", ""+pageSize);
+      .replace("{pageSize}", "" + pageSize);
 
     url = url.replace(/&+/g, '&')
-    // console.log(url);
+    console.log(url);
+    return this.http.get(url, { headers: headers });
+  }
+  listAdmstrDocs(searchKey: string , urlJoint: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_DOCUMENT}${urlJoint}`
+      .replace("{searchKey}", searchKey)
+
+    url = url.replace(/&+/g, '&')
+    console.log(url);
     return this.http.get(url, { headers: headers });
   }
 

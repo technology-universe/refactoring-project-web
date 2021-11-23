@@ -35,7 +35,7 @@ export class DocumentManagementComponent implements OnInit {
   sort: string = "asc";
   sortBy: string = "code";
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
-
+  showOrHiden:boolean=false;
   dataHeader: any;
   constructor(
     public authService: AuthService,
@@ -126,10 +126,11 @@ export class DocumentManagementComponent implements OnInit {
         this.isShowLoading = false;
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
+          // debugger
           let data = result.data as ListPagingModel;
           // console.log(rs)
           this.changeUrl();
-          if (data.content) this._listDocs = data.content as AdmstrDocModel[];
+          if (data.content) {this._listDocs = data.content as AdmstrDocModel[];}
           this.totalDocs = data.totalElements;
           this.getData();
 

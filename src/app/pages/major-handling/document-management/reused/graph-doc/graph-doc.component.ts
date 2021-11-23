@@ -82,8 +82,8 @@ export class GraphDocComponent implements OnInit {
         let links = {
           source: link[i].source.id,
           target: link[i].target.id,
-          label: newArr,
-          // label: link[i].name,
+          // label: newArr,
+          label: link[i].name,
 
         }
         this.linkProc.push(links);

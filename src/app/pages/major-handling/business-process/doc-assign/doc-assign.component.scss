@@ -1,12 +1,13 @@
 h4{
-    font-size: large;
+    font-size: 1rem;
+    font-weight: bold;
 }
 .clear{
     clear: both;
     margin-top: 60px;
 }
 
-.active{
+.activeTab{
     color: #349cf5;
     padding-bottom: 5px;
     border-bottom: #349cf5 solid 3px;
@@ -65,4 +66,7 @@ table.table thead.table-light {
     color: #fff;
     border-color: #eff2f7;
     background-color: #2d91f5;
+}
+.text-alert{
+    color: rgb(238, 84, 84) !important;
 }

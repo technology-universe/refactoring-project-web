@@ -191,23 +191,23 @@
                                     {{item.name}}</option>
 
                             </select> -->
-                                <selectbox-w-search class="selectbox 1" [searchId]="'searchWidgetAttributesIddepartment'" [data]="department"
+                                <selectbox-w-search class="selectbox 1 boxwidth" [searchId]="'searchWidgetAttributesIddepartment'" [data]="department"
                                     [title]="selectboxTitle" (onSelect)="onChangeDepartment($event)"
-                                    [disabled]="isDisabledDepartment()" id="searchWidgetAttributesIddepartment">
+                                    [disabled]="isDisabledDepartment()" #searchWidgetAttributesIddepartment>
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'HS'">
                                 <h5>{{"statistic-procedure" | translate }}</h5>
-                                <selectbox-w-search class="selectbox 2" [searchId]="'searchWidgetAttributesIdprocedure'" [data]="procedure"
+                                <selectbox-w-search class="selectbox 2 boxwidth" [searchId]="'searchWidgetAttributesIdprocedure'" [data]="procedure"
                                     [title]="selectboxTitleProcedure" (onSelect)="onChangeProcedure($event)"
-                                    [disabled]="isDisabledProcedure()" id="searchWidgetAttributesIdprocedure">
+                                    [disabled]="isDisabledProcedure()" #searchWidgetAttributesIdprocedure>
                                 </selectbox-w-search>
                             </div>
                             <div class="ml-2 mt-3" *ngIf="typeLicense === 'GP'">
                                 <h5>{{"statistic-type-object-certificate" | translate }}</h5>
-                                <selectbox-w-search class="selectbox 3" [searchId]="'searchWidgetAttributesIdtypeObjCert'" [data]="typeObjCert"
+                                <selectbox-w-search class="selectbox 3 boxwidth" [searchId]="'searchWidgetAttributesIdtypeObjCert'" [data]="typeObjCert"
                                     [title]="selectboxTitleTypeObjCert" (onSelect)="onChangeTypeObjCert($event)"
-                                    [disabled]="isDisabledTypeObjCert()">
+                                    [disabled]="isDisabledTypeObjCert()" #searchWidgetAttributesIdtypeObjCert>
                                 </selectbox-w-search>
                             </div>
                         </div>

@@ -54,7 +54,7 @@ export class MainComponent implements OnInit {
   years: any[] = [];
   department: any[] = [];
   typeLicense: string = 'null';
-  title:string;
+  title: string;
 
   procedure: any[] = [];
   selectionCriterionId: string = null;
@@ -65,16 +65,16 @@ export class MainComponent implements OnInit {
   selectionQuarter: number = null;
   selectionYear: number = null;
   selectionProcedureId: string = null;
-  selectionDepartmant: string = 'all';
+  selectionDepartmant: string = null;
   selectionTyprOrStituation: string = 'type';
-  selectionDepartmantName:string=null;
-  selectObjClassCode : string = 'all';
-  selectObjClassSubCode:string=null;
+  selectionDepartmantName: string = null;
+  selectObjClassCode: string = null;
+  selectObjClassSubCode: string = null;
 
   listCriterion = [];
 
   data: any;
-  typeObjCert=[];
+  typeObjCert = [];
   showOrHiden: boolean;
   // valid
   validAll: boolean = false;
@@ -92,7 +92,12 @@ export class MainComponent implements OnInit {
   selectboxTitleProcedure: string = "statistic-select-procedure";
   selectboxTitleTypeObjCert: string = "statistic-select-type-object-certificate";
 
-  @ViewChild(SelectboxWSearchComponent) _selectbox;
+  // @ViewChild(SelectboxWSearchComponent) _selectbox;
+  @ViewChild('searchWidgetAttributesIdprocedure') _selectboxProcedure: SelectboxWSearchComponent;
+  @ViewChild('searchWidgetAttributesIddepartment') _selectboxDepartment: SelectboxWSearchComponent;
+  @ViewChild('searchWidgetAttributesIdtypeObjCert') _selectboxTypeObjCert: SelectboxWSearchComponent;
+
+
 
   constructor(
     public baseService: BasicService,
@@ -137,12 +142,23 @@ export class MainComponent implements OnInit {
     years.sort(function (a, b) { return b - a });
     return years;
   }
-  getProcedure(code){
+  getProcedure(code) {
     try {
-      this.statistictService.getListProcedure("code", "asc", "",code).subscribe(rs => {
+      this.statistictService.getListProcedure("code", "asc", "", code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.procedure = result.data;
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Chọn thủ tục ---",
+            code: null
+          }
+          let dataAll= {
+            name: "Tất cả thủ tục",
+            code: "all"
+          }
+          newArr.unshift(dataAll);
+          newArr.unshift(dataNull);
+          this.procedure = newArr;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -203,7 +219,18 @@ export class MainComponent implements OnInit {
       this.statistictService.getListDepartment().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.department = result.data;
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Chọn phòng ban ---",
+            code: null
+          }
+          let dataAll = {
+            name: "Tất cả phòng ban",
+            code: "all"
+          }
+          newArr.unshift(dataAll);
+          newArr.unshift(dataNull);
+          this.department = newArr;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -214,11 +241,11 @@ export class MainComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  isDisabledProcedure(){
-    if(this.selectionDepartmant == 'all'){
-      return true
+  isDisabledProcedure() {
+    if (this.selectionDepartmant != null) {
+      return false
     }
-    return false
+    return true
   }
   isDisabledTime() {
     if (this.typeLicense == 'null') {
@@ -238,12 +265,15 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-    this._selectbox.refresh();
+    this._selectboxDepartment.refresh();
+    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
+    if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
+
     this.typeLicense = 'null';
-    this.selectionDepartmant = 'all';
+    this.selectionDepartmant = null;
     this.data = null;
-    this.selectionProcedureId ='all';
-    this.selectObjClassCode = 'all';
+    this.selectionProcedureId = null;
+    this.selectObjClassCode = null;
     this.selectObjClassSubCode = null;
 
 
@@ -285,10 +315,10 @@ export class MainComponent implements OnInit {
         toDate: this.selectionToDate,
         departmentCode: this.selectionDepartmant,
         criteriaCode: this.selectionCriterionId,
-        objClassCode:this.selectObjClassCode,
+        objClassCode: this.selectObjClassCode,
         objClassSubCode: this.selectObjClassSubCode
       }
-      console.log(data);
+      // console.log(data);
       this.getAPICert(data);
       return
     }
@@ -304,7 +334,7 @@ export class MainComponent implements OnInit {
         criteriaCode: "status",
         admstrProcedCode: this.selectionProcedureId
       }
-      console.log(data);
+      // console.log(data);
 
       this.getAPIDoc(data);
       return
@@ -324,12 +354,12 @@ export class MainComponent implements OnInit {
           this.data = {
             title: this.title,
             cri: result.data.structure.criteria.values,
-            static : data,
+            static: data,
             type: "GP",
-            data:result.data
+            data: result.data
           }
           // this.data.title = this.title
-          console.log(result)
+          // console.log(result)
           this.toast.success(result.message);
 
         } else {
@@ -343,11 +373,11 @@ export class MainComponent implements OnInit {
     }
   }
   generateTitle() {
-    if(this.typeLicense == 'HS'){
-      this.title= this.title+ ' hồ sơ';
+    if (this.typeLicense == 'HS') {
+      this.title = this.title + ' hồ sơ';
     }
-    if(this.typeLicense == 'GP'){
-      this.title= this.title+ ' giấy phép';
+    if (this.typeLicense == 'GP') {
+      this.title = this.title + ' giấy phép';
     }
     if (this.selectionDepartmantName != null) {
       this.title = this.title + ' thuộc ' + this.selectionDepartmantName.toLowerCase();
@@ -356,44 +386,44 @@ export class MainComponent implements OnInit {
     else { this.checkTitleTime(); }
   }
   checkTitleTime() {
-    if(this.statisticByTimeId =='Date2Date'){
-      let fromdate= this.FormatDateToDDMMYYY(this.selectionFromDate);
-      let todate =this.FormatDateToDDMMYYY(this.selectionToDate);
-      if(this.selectionFromDate == this.selectionToDate){
+    if (this.statisticByTimeId == 'Date2Date') {
+      let fromdate = this.FormatDateToDDMMYYY(this.selectionFromDate);
+      let todate = this.FormatDateToDDMMYYY(this.selectionToDate);
+      if (this.selectionFromDate == this.selectionToDate) {
         this.title = this.title + ' ngày ' + fromdate;
         return
       }
       else {
-        this.title = this.title + ' từ ngày ' + fromdate + ' tới ngày '+ todate;
+        this.title = this.title + ' từ ngày ' + fromdate + ' tới ngày ' + todate;
         return
       }
     }
-    if(this.statisticByTimeId =='Month'){
-      if(this.selectionMonth == 0){
+    if (this.statisticByTimeId == 'Month') {
+      if (this.selectionMonth == 0) {
         this.title = this.title + ' năm ' + this.selectionYear;
         return
       }
-      else{
-        this.title = this.title + ' tháng ' + this.selectionMonth+ ' năm ' + this.selectionYear;
+      else {
+        this.title = this.title + ' tháng ' + this.selectionMonth + ' năm ' + this.selectionYear;
         return
       }
     }
-    if(this.statisticByTimeId =='Quarter'){
-      if(this.selectionQuarter == 0){
+    if (this.statisticByTimeId == 'Quarter') {
+      if (this.selectionQuarter == 0) {
         this.title = this.title + ' năm ' + this.selectionYear;
         return
       }
-      else{
-        this.title = this.title + ' quý ' + this.selectionQuarter+ ' năm ' + this.selectionYear;
+      else {
+        this.title = this.title + ' quý ' + this.selectionQuarter + ' năm ' + this.selectionYear;
         return
       }
     }
-    if(this.statisticByTimeId =='Year'){
-      if(this.selectionYear == 0){
+    if (this.statisticByTimeId == 'Year') {
+      if (this.selectionYear == 0) {
         this.title = this.title + ' tất cả các năm';
         return
       }
-      else{
+      else {
         this.title = this.title + ' năm ' + this.selectionYear;
         return
       }
@@ -424,14 +454,14 @@ export class MainComponent implements OnInit {
           this.data = {
             title: this.title,
             cri: result.data.structure.criteria.values,
-            static : data,
+            static: data,
             type: "HS",
-            data:result.data
+            data: result.data
           }
           // this.data.title = this.title
           // let url = this.statistictService.checkDataCallApiRecordPBDoc(data, result.data.structure.criteria.values);
 
-          console.log(result);
+          // console.log(result);
           this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -484,10 +514,13 @@ export class MainComponent implements OnInit {
   onChangeDepartment($event) {
     this.selectionDepartmant = $event.data.code;
     this.selectionDepartmantName = $event.data.name;
-    if(this.typeLicense =='GP'){
+    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
+    if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
+
+    if (this.typeLicense == 'GP') {
       this.getTypeObjCert($event.data.code);
     }
-    if(this.typeLicense =='HS'){
+    if (this.typeLicense == 'HS') {
       this.getProcedure($event.data.code);
 
     }
@@ -495,15 +528,26 @@ export class MainComponent implements OnInit {
 
     // console.log($event.target.value)
   }
-  getTypeObjCert(code){
+  getTypeObjCert(code) {
     try {
       this.statistictService.getListTypeObjCert(code).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // debugger
-          this.typeObjCert = result.data;
+          let newArr = result.data;
+          let dataNull = {
+            name: "--- Chọn đối tượng cấp phép ---",
+            code: null
+          }
+          let dataAll= {
+            name: "Tất cả đối tượng cấp phép",
+            code: "all"
+          }
+          newArr.unshift(dataAll);
+          newArr.unshift(dataNull);
+          this.typeObjCert = newArr;
 
-          // console.log(this.typeObjCert)
+          console.log(this.typeObjCert)
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -552,27 +596,30 @@ export class MainComponent implements OnInit {
     this.validFrom.format = false;
     this.validTo.format = false;
     this.validAll = false;
-    this._selectbox.refresh();
-    this.selectionDepartmant = 'all';
+    this._selectboxDepartment.refresh();
+    if (this._selectboxProcedure != undefined) { this._selectboxProcedure.refresh(); }
+    if (this._selectboxTypeObjCert != undefined) { this._selectboxTypeObjCert.refresh(); }
+
+    this.selectionDepartmant = null;
     this.data = null;
-    this.selectionProcedureId ='all';
-    this.selectObjClassCode = 'all';
+    this.selectionProcedureId = null;
+    this.selectObjClassCode = null;
     this.selectObjClassSubCode = null;
   }
   changeTypeOrStituation(e) {
     this.selectionTyprOrStituation = e.target.value;
     // console.log(this.selectionTyprOrStituation);
   }
-  isDisabledTypeObjCert(){
-    if (this.selectionDepartmant == 'all') {
-      return true
+  isDisabledTypeObjCert() {
+    if (this.selectionDepartmant != null) {
+      return false
     }
-    return false;
+    return true;
   }
-  onChangeTypeObjCert(event){
+  onChangeTypeObjCert(event) {
     this.selectObjClassCode = event.data.code;
     this.selectObjClassSubCode = event.data.subCode;
-    if(this.selectObjClassSubCode=="") this.selectObjClassSubCode = null;
+    if (this.selectObjClassSubCode == "") this.selectObjClassSubCode = null;
 
   }
 }
