@@ -274,7 +274,7 @@ export class CreateComponent implements OnInit {
 
   submit(){
     let data = this.dataProcessingForActionObj(this._returnData);
-    data["status"] = 1;
+    data["status"] = "1";
     data["code"] = this.isCreatePage ? this._selectedCodeForCreate : this._codeFieldValue;
     
     if (this.isCreatePage) this.create(data)
