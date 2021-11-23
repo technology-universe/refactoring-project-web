@@ -22,3 +22,9 @@ export class AdmstrDocModel {
   attachedFile: any;
   id: string;
 }
+export class BaseStepModel {
+  code: string;
+  id: string;
+  name: string;
+  seqNum: number;
+}

@@ -62,7 +62,7 @@ export class DocAssignService {
       .replace("{pageSize}", "" + pageSize);
 
     url = url.replace(/&+/g, '&')
-    console.log(url);
+    // console.log(url);
     return this.http.get(url, { headers: headers });
   }
   listAdmstrDocs(searchKey: string , urlJoint: string) {
@@ -75,7 +75,7 @@ export class DocAssignService {
       .replace("{searchKey}", searchKey)
 
     url = url.replace(/&+/g, '&')
-    console.log(url);
+    // console.log(url);
     return this.http.get(url, { headers: headers });
   }
 
