@@ -62,6 +62,7 @@ export class CreateComponent implements OnInit {
     this.childFields = [];
     this.mapShape = new ShapeModel;
     this.coords = "";
+    this.isShowMap = false;
 
     this.showingData = actionData;
     this.childData = data;

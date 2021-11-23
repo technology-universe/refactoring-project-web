@@ -17,9 +17,16 @@
             <input type="hidden" formControlName="id">
 
             <div class="row ml-2">
-                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">Biểu tượng:</label>
+                <label for="name" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-name' | translate}}:</label>
                 <div class="col-lg-8 col-md-7">
-
+                    <input type="text" class="form-control" id="name" formControlName="name">
+                </div>
+            </div>
+            
+            <div class="row ml-2">
+                <label for="description" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-3">{{'indicator-target-description' | translate}}:</label>
+                <div class="col-lg-8 col-md-7">
+                    <input type="text" class="form-control" id="description" formControlName="description">
                 </div>
             </div>
             

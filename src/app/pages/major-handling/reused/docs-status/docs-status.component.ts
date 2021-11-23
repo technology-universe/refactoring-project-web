@@ -12,10 +12,10 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./docs-status.component.scss']
 })
 export class DocsStatusComponent implements OnInit {
-  header:any;
+  header: any;
 
   constructor( public authService: AuthService, public toast: ToastrService, private documentService: DocumentService, public translate: TranslateService ) { 
-    
+
   }
 
   ngOnInit() {
@@ -26,9 +26,9 @@ export class DocsStatusComponent implements OnInit {
       month: null,
       fromDate: null,
       toDate: null,
-      departmentCode: "all",
+      departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: "all"
+      admstrProcedCode: null, 
     }
     this.getAPIDoc(data);
 

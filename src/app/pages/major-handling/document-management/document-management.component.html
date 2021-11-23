@@ -18,7 +18,13 @@
         <div class="card-body">
             <!-- <status-document></status-document> -->
             <docs-status></docs-status>
-            <search-box (submitDataOut)="submitSearch($event)"></search-box>
+            <!-- <h4 class="mt-4">{{'doc-management-search-box' | translate}}</h4> -->
+            <div class="poButSear">
+                <button class="btn btn-success mt-3" (click)="showOrHiden = !showOrHiden">
+                    <span class="mdi mdi-magnify"></span> {{'doc-management-search-box' | translate}}</button>
+            </div>
+           
+            <search-box class="searbox" (submitDataOut)="submitSearch($event)" *ngIf="showOrHiden"></search-box>
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="table-responsive">
@@ -74,7 +80,9 @@
                                                     translate}}</i></p>
                                         </td>
                                         <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="selectCert(row.id,i)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" title="{{'global_detail' | translate}}"
+                                                (click)="selectCert(row.id,i)"><span
+                                                    class="mdi mdi-eye text-success"></span></button>
                                             <!-- <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(proc)"><span class="mdi mdi-pencil text-primary"></span></button> -->
                                         </td>
                                     </tr>

@@ -7,6 +7,7 @@ import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
 import { department, formOfSubm } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'search-box',
@@ -47,6 +48,8 @@ export class SearchBoxDocumentComponent implements OnInit {
     // private bpService: BPService,
     public toast: ToastrService,
     private documentService: DocumentService,
+    public translate: TranslateService, 
+
     
   ) {
     this.actionFormGroup = new FormGroup({
@@ -153,7 +156,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -164,13 +171,17 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.documentService.getFormOfSubm().subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-            console.log(result)
+            // console.log(result)
             this.formOfSubm =result.data;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -222,7 +233,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -239,7 +254,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -252,7 +271,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     if (this.selectionDistrict == 'null') {
       this.selectionDistrict = null;
     }
-    if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
+    if (this.selectionDistrict != null && this.selectionDistrict != '') {
       try {
         this.documentService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
           let result = rs as ApiReturnModel;
@@ -262,7 +281,11 @@ export class SearchBoxDocumentComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          if(error.statusText && error.statusText =="Unknown Error"){
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
+          
         })
       } catch (error) {
         this.toast.error(error.statusText);
@@ -282,7 +305,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

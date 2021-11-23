@@ -6,9 +6,10 @@ import { MajorHandlingRoutingModule } from './major-handling-routing.module';
 import { MajorHandlingComponent } from './major-handling.component';
 import { ProcessStepperComponent } from './reused/process-stepper/process-stepper.component';
 import { DocsStatusComponent } from './reused/docs-status/docs-status.component';
+import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.component';
 
 @NgModule({
-  declarations: [MajorHandlingComponent, ProcessStepperComponent, DocsStatusComponent],
+  declarations: [MajorHandlingComponent, ProcessStepperComponent, DocsStatusComponent,StatusDocIdComponent],
   imports: [
     CommonModule,
     MajorHandlingRoutingModule,
@@ -17,7 +18,8 @@ import { DocsStatusComponent } from './reused/docs-status/docs-status.component'
   ],
   exports: [
     ProcessStepperComponent,
-    DocsStatusComponent
+    DocsStatusComponent,
+    StatusDocIdComponent
   ]
 })
 export class MajorHandlingModule { }

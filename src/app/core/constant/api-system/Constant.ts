@@ -90,5 +90,7 @@ export const Constant = {
     OBJECT_TYPE_DETAIL: 'objType/{id}',
     OBJECT_TYPE_UPDATE: 'objType/{id}',
     OBJECT_TYPE_DELETE: 'objType/{id}',
-    OBJECT_TYPE_CREATE: 'objType'
+    OBJECT_TYPE_CREATE: 'objType',
+    //DOCUMENT
+    GET_STATUS_OF_DOC:'SysStatus/byObjClass/PBDocument',
 }

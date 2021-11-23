@@ -14,7 +14,7 @@ import { UserPermissionService } from '@core/services/permission/services/user-p
 import { PermissionType } from '@core/services/permission/enums/permission.enum';
 import * as XLSX from 'xlsx';
 import { AuthService } from '@core/services/auth/auth.service';
-import { MapLib } from '@core/lib/map';
+import { ExportResultModalComponent } from './export-result-modal/export-result-modal.component';
 
 @Component({
   selector: 'editor-widget',
@@ -55,6 +55,9 @@ export class EditorWidgetComponent implements OnInit {
    fileUpload: any;
    excelFileData: any;
    isDisabledSubmitImport: boolean = true;
+
+   isAddingDataByExcel: boolean = false;
+   @ViewChild(ExportResultModalComponent) _resultModal: ExportResultModalComponent;
 
    constructor(public authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private mapService:MapService, private userPermService: UserPermissionService) { 
@@ -313,19 +316,24 @@ export class EditorWidgetComponent implements OnInit {
   }
 
   submitImportExcel(){
+    this.isAddingDataByExcel = true;
     try {
       this.mapService.importFeatureByExcelToLayer(this.selectedLayer.code, this.selectedLayer.subCode, this.fileUpload).subscribe(rs => {
+        this.isAddingDataByExcel = false;
         let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          this.toast.success(this.translate.instant("editor-widget-import_file_success"));
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
+        this._resultModal.open(this.excelFileData, result.data);
+        // if (result.code == 0) {
+        //   this.toast.success(this.translate.instant("editor-widget-import_file_success"));
+        // } else {
+        //   if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        // }
       }, error => {
+        this.isAddingDataByExcel = false;
         if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
         else this.toast.error(error.statusText);
       })
     } catch (error) {
+      this.isAddingDataByExcel = false;
       this.toast.error(error.statusText);
     }
   }
