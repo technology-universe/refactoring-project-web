@@ -10,11 +10,11 @@ import { Basic } from '@core/lib/basic';
 import { ToastrService } from 'ngx-toastr';
 import { ApiReturnModel } from '@shared/models/global.model';
 import { PopupConfig } from '@reused/shared/config/popup.config';
-import { PopupEditorInputModel } from "@reused/shared/models/popup.model";
 import { MapService } from '@core/map/services/map.service';
 import { AuthService } from '@core/services/auth/auth.service';
 import { ConfirmInputModalComponent } from '@app/reused/confirm-input-modal/confirm-input-modal.component';
 import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.component';
+import { AutoFormProcess } from "@core/lib/auto-form-process";
 
 @Component({
   selector: 'popup-editor',
@@ -273,11 +273,6 @@ export class PopupEditorComponent implements OnInit {
     }
   }
 
-  checkShowingField(field: string){
-    if (this._notShowingEditorFields.includes(field.toLowerCase())) return false;
-    else return true;
-  }
-
   resetPopup() {
     this._data = null;
     this._title = "";
@@ -287,81 +282,7 @@ export class PopupEditorComponent implements OnInit {
   }
 
   filterNotInputFields() {
-    for (let field of this.layerFields){
-      if (this.checkShowingField(field.code)) {
-        if (field.dataType === "string") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value: this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel;
-
-        if (field.dataType === "ObjType" && field.componentUI == "Combobox(SingleChoice)") {
-          let value;
-          if (this._isCreatePopup)  value = null
-          else value = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)].code : null;
-          
-          this._returnData[field.code] = {
-            type: field.dataType,
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: value,
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-
-        if (field.dataType.includes("List") && field.componentUI == "Combobox(MultiChoice)") {
-          let value;
-          if (this._isCreatePopup)  {
-            value = null
-          } else {
-            let currentValue = this._data[Basic.lowercaseFirstLetter(field.code)] ? this._data[Basic.lowercaseFirstLetter(field.code)] : null;
-            if (currentValue){
-              value = [];
-              for (let item of currentValue){
-                value.push(item.code)
-              }
-            } else {
-              value = null;
-            }
-          } 
-          this._returnData[field.code] = {
-            type: "ArrayObjType",
-            name: field.name,
-            seqNumber: field.seqNum,
-            value: this._isCreatePopup ? null : value,//dạng string[]
-            apiUrl: field.apiURL ? field.apiURL : "",
-            componentUi: field.componentUI ? field.componentUI : "",
-            required: field.required ? field.required : 0
-          } as PopupEditorInputModel;
-        }
-        
-        if (field.dataType === "double" || field.dataType === "int") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
-
-        if (field.dataType === "Date" || field.dataType === "DateTime") this._returnData[field.code] = {
-          type: field.dataType,
-          name: field.name,
-          seqNumber: field.seqNum,
-          value:  this._isCreatePopup ? null : this._data[Basic.lowercaseFirstLetter(field.code)],
-          apiUrl: field.apiURL ? field.apiURL : "",
-          componentUi: field.componentUI ? field.componentUI : "",
-          required: field.required ? field.required : 0
-        } as PopupEditorInputModel; 
-      }
-    }
+    this._returnData = AutoFormProcess.FormatToShowing(this._data, this._isCreatePopup, this.layerFields, this._notShowingEditorFields);
     this._basicInforData = Basic.sortObjectByArray(this._returnData, this._basicInforFields);
     this._detailInforData = Basic.diffenceBetweenObjects(this._returnData, this._basicInforData);
   }
