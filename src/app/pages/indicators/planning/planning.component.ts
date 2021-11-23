@@ -46,23 +46,31 @@ export class PlanningComponent implements OnInit {
 		, private routerService: Router
 		, public translate: TranslateService) { }
 
-	async ngOnInit() {
+	ngOnInit() {
 		this.year = (new Date()).getFullYear().toString();
-
-		const result = <ApiReturnModel>await this.yearService.getList().toPromise();
-		if (result.code == 0) {
-			this.years = result.data.filter(x => x.show == '1');
-			const currentYearString = (new Date()).getFullYear().toString();
-			let currentYear: YearModel = this.years.find(x => x.year == currentYearString)
-			this.year = currentYear ? currentYear.year : '0'
-		} else {
-			this.toast.error(result.message);
-		}
-
 		this.sortBy = "name";
 		this.sortOrder = "asc";
 
-		this.loadData(true);
+		this.loadYear();	
+	}
+
+	async loadYear(){
+		try{
+			const result = <ApiReturnModel>await this.yearService.search("", "desc", "").toPromise();
+			if (result.code == 0) {
+				this.years = result.data.filter(x => x.show == '1');
+
+				let currentYearString = (new Date()).getFullYear().toString();
+				let currentYearModel: YearModel = this.years.find(x => x.year == currentYearString)
+				this.year = currentYearModel ? currentYearModel.year : '0';
+
+				this.loadData(true);
+			} else {
+				this.toast.error(result.message);
+			}
+		} catch (error) {
+
+		}
 	}
 
 	async loadData(showLoading: boolean) {

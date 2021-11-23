@@ -38,6 +38,19 @@ export class YearService {
         return this.http.get(url, { headers: headers });
     }
 
+    search(sortBy: string, sortOrder: string, searchKey: string) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_YEAR_SEARCH).replace("{sortBy}", sortBy)
+                                                        .replace("{sortOrder}", sortOrder)
+                                                        .replace("{searchKey}", searchKey)
+
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+    
+        return this.http.get(url, {headers: headers})
+    }
+
     create(data: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',

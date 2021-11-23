@@ -26,11 +26,11 @@ export class PlanTargetCreateComponent implements OnInit {
 	private modalRef: NgbModalRef
 	@Output() passEntry: EventEmitter<any> = new EventEmitter();
 
-	planTargetId: string;
-
 	isCreatePage: boolean;
 	actionFormGroup: FormGroup;
-	planTarget: PlanTargetModel;
+	
+	planTargetId: string;
+	planTargetDetail: PlanTargetModel;
 
 	constructor(private modalService: NgbModal
 		, private planTargetService: PlanTargetService
@@ -40,14 +40,63 @@ export class PlanTargetCreateComponent implements OnInit {
 		, public translate: TranslateService) { }
 
 	ngOnInit(): void {
+		this.actionFormGroup = new FormGroup({
+			id: new FormControl(''),
+			name: new FormControl(''),
+			description: new FormControl(''),
+			parentId: new FormControl(''),
+		});
 	}
 
-	submit() {
-
+	open() {
+		this.modalRef = this.modalService.open(this.modalContent)
+		this.modalRef.result.then()
 	}
 
 	close() {
-
+		this.modalRef.close();
+		this.passEntry.emit();
 	}
 
+	async loadData() {
+		try {
+			const result = <ApiReturnModel>await this.planTargetService.getDetail(this.planTargetId).toPromise();
+			if (result.code == 0) {
+				this.planTargetDetail = result.data;
+
+				this.actionFormGroup.setValue({
+					"id": this.planTargetDetail.id,
+					"name": this.planTargetDetail.name,
+					"description": this.planTargetDetail.description,
+					"parentId": this.planTargetDetail.parentId
+				});
+			} else {
+				this.toast.error(result.message);
+			}
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+
+	submit() {
+		try {
+			const form = this.actionFormGroup.value;
+			let data = form as PlanTargetModel;
+
+			this.planTargetService.update(data).subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.toast.success(this.translate.instant("update-success"));
+					this.close();
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+	
 }

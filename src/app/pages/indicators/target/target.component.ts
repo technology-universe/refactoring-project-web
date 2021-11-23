@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'primeng/api';
 import { TreeNodeItem } from '@core/services/tree/tree-node-item';
 import { TreeService } from '@core/services/tree/tree.service';
+import { PlanTargetCreateComponent } from './plan-target-create/plan-target-create.component';
 
 import { PlanTargetModel } from '../shared/models/plan-target.model';
 import { PlanTargetService } from '../shared/services/plan-target.service';
@@ -41,11 +42,13 @@ export class TargetComponent implements OnInit {
     treeServicePlanTarget: TreeService;
 	treeServiceTarget: TreeService;
 
-	//delete modal
-	@ViewChild(ConfirmModalComponent) deleteModal;
+	@ViewChild('confirmPlanTargetDeleteModal') confirmPlanTargetDeleteModal;
+	@ViewChild('confirmTargetDeleteModal') confirmTargetDeleteModal;
 	title: string;
 	subTitle: string;
 	modalType: string;
+
+	@ViewChild(PlanTargetCreateComponent) private planTargetCreateComponent: PlanTargetCreateComponent
 
 	active: string;
 	isLoading: boolean;
@@ -66,8 +69,14 @@ export class TargetComponent implements OnInit {
 
 	async ngOnInit() {
 		await this.loadReport();
-		await this.loadPlanTarget();
+		//await this.loadPlanTarget();
 		//this.loadTargets();
+	}
+
+	ngAfterViewInit() {
+		this.planTargetCreateComponent.passEntry.subscribe(() => {
+			this.closePlanTarget();
+		})
 	}
 
 	changeTab($event) {
@@ -89,7 +98,9 @@ export class TargetComponent implements OnInit {
 			const result = <ApiReturnModel>await this.reportService.getList().toPromise();
             if (result.code == 0) {
 				this.reports = result.data;
-				this.reportId = this.reports[0].reportId;	
+				this.reportId = this.reports[0].reportId;
+
+				this.loadPlanTarget();
             } else {
                 this.toast.error(result.message);
             }
@@ -147,7 +158,8 @@ export class TargetComponent implements OnInit {
                 id: jsonNode.id,
                 name: jsonNode.name,
                 description: jsonNode.description,
-				parentId: jsonNode.parentId
+				parentId: jsonNode.parentId,
+				createdAt: jsonNode.createdAt
             }
         }
         return newNode;
@@ -155,7 +167,7 @@ export class TargetComponent implements OnInit {
 
 	async loadPlanTarget() {
         try {           
-			const result = <ApiReturnModel>await this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId)).toPromise();
+			const result = <ApiReturnModel>await this.planTargetService.search("", "", "", (!this.reportId || this.reportId == "0" ? "" : this.reportId), "").toPromise();
             if (result.code == 0) {
 				this.planTargets = result.data;
 
@@ -210,12 +222,43 @@ export class TargetComponent implements OnInit {
 		this.loading = false;
 	}
 
-	editPlanTarget(id: string) {
+	closePlanTarget() {
+		this.loadPlanTarget();
+	}
 
+	editPlanTarget(id: string) {
+		this.planTargetCreateComponent.isCreatePage = false;
+		this.planTargetCreateComponent.planTargetId = id;
+
+		this.planTargetCreateComponent.loadData();
+		this.planTargetCreateComponent.open();
 	}
 
 	deletePlanTarget(id: string) {
+		this.title = "indicator-target-confirmdelete_title";
+		this.subTitle = "indicator-target-confirmdelete_subtitle";
+		this.modalType = "delete";
+		this.confirmPlanTargetDeleteModal.open(id);
+	}
 
+	submitDeletePlanTarget($event) {
+		try {
+            this.planTargetService.delete($event).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.toast.success(this.translate.instant("delete-success"));
+                    this.loadPlanTarget();
+                } else {
+                    this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
+
+        this.confirmPlanTargetDeleteModal.close();
 	}
 
 	createTarget() {
@@ -230,10 +273,10 @@ export class TargetComponent implements OnInit {
 		this.title = "indicator-target-confirmdelete_title";
 		this.subTitle = "indicator-target-confirmdelete_subtitle";
 		this.modalType = "delete";
-		this.deleteModal.open(id);
+		this.confirmTargetDeleteModal.open(id);
 	}
 
-	submit($event) {
+	submitDeleteTarget($event) {
 		try {
 			this.targetService.delete($event).subscribe(rs => {
 				let result = rs as ApiReturnModel;
@@ -251,6 +294,6 @@ export class TargetComponent implements OnInit {
 			this.toast.error(error.statusText);
 		}
 
-		this.deleteModal.close();
+		this.confirmTargetDeleteModal.close();
 	}
 }

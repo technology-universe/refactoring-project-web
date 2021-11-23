@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CriteriaEvent, CriteriaModel } from '../../shared/models/criteria-config.model';
 import { LayerListModel } from '@shared/models/layerlist.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
-
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'criteria-selection',
   templateUrl: './criteria-selection.component.html',
@@ -27,7 +27,7 @@ export class CriteriaSelectionComponent implements OnInit {
   sortBy: string = "name";
 
   isShowLoading: boolean = false;
-  constructor(public authService: AuthService, public toast: ToastrService, private criteriaConfigService: CriteriaConfigService) { }
+  constructor(public authService: AuthService, public toast: ToastrService, private criteriaConfigService: CriteriaConfigService, public translate: TranslateService) { }
 
   ngOnInit(): void {
   }
@@ -50,7 +50,8 @@ export class CriteriaSelectionComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
