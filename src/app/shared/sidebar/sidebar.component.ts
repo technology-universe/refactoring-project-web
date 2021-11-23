@@ -161,7 +161,8 @@ export class SidebarComponent implements OnInit {
         this.toast.error(result.message);
       }
     }, error => {
-      this.toast.error(error.statusText);
+      if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
     })
     CacheAll.deleteCookie(CacheConst.USER_TOKEN);
     CacheAll.deleteCookie(CacheConst.USER_ID);

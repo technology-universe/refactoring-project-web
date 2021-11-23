@@ -565,7 +565,9 @@ export class CreateComponent implements OnInit {
                         target.planId = this.planId;
 
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-                        map[oldId] = result2.data.id;
+                        if (result2.code == 0) {
+                            map[oldId] = result2.data.id;
+                        }
                     }
                 }
 
@@ -580,7 +582,9 @@ export class CreateComponent implements OnInit {
                         target.parentId = map[target.parentId];
 
                         const result2 = <ApiReturnModel>await this.targetService.create(target).toPromise();
-                        map[oldId] = result2.data.id;
+                        if (result2.code == 0) {
+                            map[oldId] = result2.data.id;
+                        }
                     }
                 }
 

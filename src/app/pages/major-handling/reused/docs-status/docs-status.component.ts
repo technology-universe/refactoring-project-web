@@ -4,6 +4,7 @@ import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
 import { statisticPBDoc } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'docs-status',
@@ -13,7 +14,7 @@ import { DocumentService } from '../../shared/services/document.service';
 export class DocsStatusComponent implements OnInit {
   header: any;
 
-  constructor(public authService: AuthService, public toast: ToastrService, private documentService: DocumentService) {
+  constructor( public authService: AuthService, public toast: ToastrService, private documentService: DocumentService, public translate: TranslateService ) { 
 
   }
 
@@ -45,7 +46,8 @@ export class DocsStatusComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
