@@ -165,7 +165,7 @@ export class CreateComponent implements OnInit {
   //#region submit data
   submit(){
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
-    data["status"] = 1;
+    data["status"] = "1";
     data["code"] = this.isCreatePage ? this._selectedCodeForCreate : this._codeFieldValue;
     
     if (this.isCreatePage) {
