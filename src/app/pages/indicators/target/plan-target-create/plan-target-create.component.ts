@@ -31,6 +31,13 @@ export class PlanTargetCreateComponent implements OnInit {
 	
 	planTargetId: string;
 	planTargetDetail: PlanTargetModel;
+	reportId: string;
+
+	treeNodes: TreeNode[] = [];
+	treeService: TreeService;
+	hideTree: boolean;
+	selectedNode: TreeNode;
+	planTargets: PlanTargetModel[] = [];
 
 	constructor(private modalService: NgbModal
 		, private planTargetService: PlanTargetService
@@ -45,6 +52,7 @@ export class PlanTargetCreateComponent implements OnInit {
 			name: new FormControl(''),
 			description: new FormControl(''),
 			parentId: new FormControl(''),
+			parentText: new FormControl(''),
 		});
 	}
 
@@ -58,6 +66,14 @@ export class PlanTargetCreateComponent implements OnInit {
 		this.passEntry.emit();
 	}
 
+	get parentId() {
+		return this.actionFormGroup.get('parentId');
+	}
+
+	get parentText() {
+		return this.actionFormGroup.get('parentText');
+	}
+	 
 	async loadData() {
 		try {
 			const result = <ApiReturnModel>await this.planTargetService.getDetail(this.planTargetId).toPromise();
@@ -68,7 +84,8 @@ export class PlanTargetCreateComponent implements OnInit {
 					"id": this.planTargetDetail.id,
 					"name": this.planTargetDetail.name,
 					"description": this.planTargetDetail.description,
-					"parentId": this.planTargetDetail.parentId
+					"parentId": this.planTargetDetail.parentId,
+					"parentText": this.planTargetDetail.parentId ? this.planTargetDetail.parent.name : "",
 				});
 			} else {
 				this.toast.error(result.message);
@@ -99,4 +116,78 @@ export class PlanTargetCreateComponent implements OnInit {
 		}
 	}
 	
+		
+	json2TreeNode(jsonNode: any): TreeNode {
+		let newNode: TreeNode = {
+			leaf: jsonNode.childCount == 0,
+			data: {
+				id: jsonNode.id,
+				name: jsonNode.name,
+				description: '',
+				valueUnitId: jsonNode.valueUnitId,
+				amountUnitId: jsonNode.amountUnitId
+			}
+		}
+		return newNode;
+	}
+
+	loadNodes() {
+		try {
+			this.planTargetService.search("", "", "", this.reportId, "").subscribe(rs => {
+				let result = rs as ApiReturnModel;
+				if (result.code == 0) {
+					this.planTargets = result.data;
+					
+					// Loại bỏ chính Target khỏi danh sách Cha-Con
+					if(!this.isCreatePage) {
+						let exitsTarget = this.planTargets.find(x => x.id == this.planTargetId);
+						this.planTargets.splice(this.planTargets.indexOf(exitsTarget), 1);
+					}
+
+					this.treeService = new TreeService();
+					this.treeService.showOrphan = false;
+					this.treeService.expandAll = false;
+					this.planTargets.forEach(x => {
+						let treeNode = this.json2TreeNode(x);
+						let treeNodeItem = new TreeNodeItem(x.id, x.parentId, treeNode);
+						this.treeService.nodeArray.push(treeNodeItem);
+					});
+					this.treeService.buildTree();
+
+					this.treeNodes = this.treeService.treeNodes;
+				} else {
+					this.toast.error(result.message);
+				}
+			}, error => {
+				this.toast.error(error.statusText);
+			})
+
+		} catch (error) {
+			this.toast.error(error.statusText);
+		}
+	}
+
+	// Dropdown ParentText
+	onNodeSelect(event) {
+		this.actionFormGroup.patchValue({
+			"parentId": event.node.data.id,
+			"parentText": event.node.data.name
+		});
+
+		this.hideTree = true;
+		this.selectedNode = null;
+	}
+
+	onNodeUnselect(event) {
+		this.deleteNodeSelect();
+	}
+
+	deleteNodeSelect() {
+		this.actionFormGroup.patchValue({
+			"parentId": "",
+			"parentText": ""
+		});
+		this.hideTree = true;
+		this.selectedNode = null;
+	}
 }
