@@ -5,8 +5,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { docDetail } from '../../../reused/model/model';
-import { DocumentService } from '../../../reused/service/service-document.service';
+import { docDetail } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '../../../../shared/services/document.service';
 
 @Component({
   selector: 'info-general',
@@ -87,11 +87,12 @@ export class InfoGeneralComponent implements OnInit {
       this.documentService.getDocsByID(id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          // console.log(result);
 
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
+          console.log(result);
+
           if (this.documentDetail.currProcStep) {
             this.currentStep = this.documentDetail.currProcStep.id;
           }

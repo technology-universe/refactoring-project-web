@@ -7,7 +7,7 @@ import { ConstantReport } from '@app/core/constant/api-report/Constant';
 import { CacheAll } from '@app/core/lib/cache';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { statisticPBDoc } from '../model/model';
+import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
 
@@ -36,19 +36,20 @@ export class DocumentService {
 
     return this.http.post(url, data, { headers: headers });
   }
-  listPagingAdmstrDocs(page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
+  listPagingAdmstrDocs(pageSize: number, page: number, sort: string, sortBy: string, searchKey: string, urlJoint: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + this.token
     });
 
-    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT}${urlJoint}`
+    var url = `${this.mainApiUrl}${BusiProcConstant.LIST_PAGING_DOCUMENT_SIZE}${urlJoint}`
       .replace("{page}", "" + page)
       .replace("{sort}", sort)
       .replace("{sortBy}", sortBy)
-      .replace("{searchKey}", searchKey);
+      .replace("{searchKey}", searchKey)
+      .replace("{pageSize}", "" + pageSize);
     url = url.replace(/&+/g, '&')
-    console.log(url);
+    // console.log(url);
     return this.http.get(url, { headers: headers });
   }
   // &statuses=${statusCode}
@@ -60,6 +61,15 @@ export class DocumentService {
 
     const url = `${this.mainApiUrl}${BusiProcConstant.CRUD_DOCUMENT}`
       .replace("{id}", id);
+    return this.http.get(url, { headers: headers });
+  }
+  getFormOfSubm() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
     return this.http.get(url, { headers: headers });
   }
   getProcStepByID(idAdmstrProced: string, admstrProcedSectorId: string) {
@@ -143,6 +153,15 @@ export class DocumentService {
 
     return this.http.get<any>(url, { headers: headers })
   }
+  getListAdmProcedSector() {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_LIST_ADMPROCEDSECTOR}`
+    return this.http.get<any>(url, { headers: headers })
+  }
+
   getListObjType() {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -158,23 +177,23 @@ export class DocumentService {
     if (data.deparmant != '' && data.deparmant != undefined) {
       url = `&departmentCode=${data.deparmant}`;
     }
-    if (data.district != '') {
-      // url = url + `&admstrProcedCode=${data.district}`;
+    if (data.district != "") {
+      url = url + `&districtCode=${data.district}`;
     }
     if (data.fromDate != "") {
       url = url + `&fromDate=${data.fromDate}`;
     }
-    if (data.namePersonSubmit != null) {
-      // url = url + `&statuses=${}`;
+    if (data.namePersonSubmit != "") {
+      url = url + `&applicantName=${data.namePersonSubmit}`;
     }
-    if (data.organization != null) {
-      // url = url + `&statuses=${}`;
+    if (data.organization != "") {
+      url = url + `&orgName=${data.organization}`;
     }
-    if (data.receiptNumber != null) {
-      // url = url + `&statuses=${}`;
+    if (data.receiptNumber != "") {
+      url = url + `&receiptNumber=${data.receiptNumber}`;
     }
-    if (data.sectors != null) {
-      // url = url + `&statuses=${}`;
+    if (data.sectors != "") {
+      url = url + `&admstrProcedSectorId=${data.sectors}`;
     }
     if (data.toDate != "") {
       url = url + `&toDate=${data.toDate}`;
@@ -182,14 +201,14 @@ export class DocumentService {
     if (data.type != "") {
       url = url + `&actTypeCodes=${data.type}`;
     }
-    if (data.typeSubmit != null) {
-      // url = url + `&statuses=${}`;
+    if (data.typeSubmit != "") {
+      url = url + `&formOfSubmCode=${data.typeSubmit}`;
     }
     if (data.unit != null) {
       // url = url + `&statuses=${}`;
     }
     if (data.ward != null) {
-      // url = url + `&statuses=${}`;
+      url = url + `&wardCode=${data.ward}`;
     }
 
     return url

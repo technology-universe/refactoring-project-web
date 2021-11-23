@@ -29,6 +29,7 @@
                                 <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
                             </td>
                             <td class="text-center">
+                                <button class="btn btn-action" *ngIf="childData.code ==='ChemicalDepot'" title="{{'extended-management-view_on_map-title' | translate}}" (click)="viewMap(data)"><span class="mdi mdi-earth text-info"></span></button>
                                 <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="update(data)"><span class="mdi mdi-pencil text-primary"></span></button>
                                 <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data)"><span class="mdi mdi-delete text-danger"></span></button>    
                             </td>
@@ -54,3 +55,4 @@
   </ng-template>
   <action-link-table (onActionSuccess)="onActionSuccess()"></action-link-table>
   <confirm-modal (onClick)="deleteData($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+  <map-modal></map-modal>

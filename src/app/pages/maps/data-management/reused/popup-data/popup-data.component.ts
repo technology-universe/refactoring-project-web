@@ -106,7 +106,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -207,7 +208,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -334,7 +336,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -378,7 +381,8 @@ export class PopupDataComponent implements OnInit {
     //             link.remove();
     //         }, 100);
     //   }, error => {
-    //     this.toast.error(error.statusText);
+    //     if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+    //     else this.toast.error(error.statusText);
     //   })
     // } catch (error) {
     //   this.toast.error(error.statusText);
@@ -388,7 +392,7 @@ export class PopupDataComponent implements OnInit {
 
   //#region Link Table
   openLinkTableModal(child: ChildTableModel) {
-    this._linkTableModal.open(child, this._data);
+    this._linkTableModal.open(child, this._data, this.currentLayer);
   }
 
   processAndRenderColorAndIcon(child: ChildTableModel){
