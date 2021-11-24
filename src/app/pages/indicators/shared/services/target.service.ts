@@ -40,31 +40,12 @@ export class TargetService {
           return this.http.get(url, {headers: headers});
     }
 
-    getByParentId(parentId: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        
-        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_PARENTID).replace('{id}', parentId);
-        return this.http.get(url, {headers: headers});
-    }
-    
-    getByPlanId(planId: string, searchKey: string){
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-        
-        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_PLANID).replace('{id}', planId)
-            .replace('{searchKey}', searchKey);
-        return this.http.get(url, {headers: headers});
-    }
-
-    search(sortBy: string, sortOrder: string, searchKey: string) {
-        const url = this.apiUrl.concat(Constant.DEPARTMENT_LIST).replace("{sortBy}", sortBy)
+    search(sortBy: string, sortOrder: string, searchKey: string, parentId: string, planId: string) {
+        const url = this.apiUrl.concat(Constant.INDICATOR_TARGET_SEARCH).replace("{sortBy}", sortBy)
                                                         .replace("{sortOrder}", sortOrder)
                                                         .replace("{searchKey}", searchKey)
+                                                        .replace("{parentId}", parentId)
+                                                        .replace("{planId}", planId)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token

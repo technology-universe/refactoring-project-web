@@ -448,7 +448,7 @@ export const Constant = {
     INDICATOR_PLAN_DELETE: "IndicatorPlan/{id}",
 
     INDICATOR_PLANFORECAST_DETAIL: 'IndicatorPlanForecast/{id}',
-    INDICATOR_PLANFORECAST_PLANID: "IndicatorPlanForecast/PlanId/{id}",
+    INDICATOR_PLANFORECAST_SEARCH: "IndicatorPlanForecast?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&planId={planId}",
     INDICATOR_PLANFORECAST_CREATE: 'IndicatorPlanForecast',
     INDICATOR_PLANFORECAST_UPDATE: 'IndicatorPlanForecast/{id}',
     INDICATOR_PLANFORECAST_DELETE: "IndicatorPlanForecast/{id}",
@@ -462,9 +462,7 @@ export const Constant = {
 
     INDICATOR_TARGET_LIST: 'IndicatorTarget',
     INDICATOR_TARGET_DETAIL: 'IndicatorTarget/{id}',
-    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
-    INDICATOR_TARGET_PARENTID: "IndicatorTarget/of/{id}",
-    INDICATOR_TARGET_PLANID: "IndicatorTarget/PlanId/{id}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
+    INDICATOR_TARGET_SEARCH: "IndicatorTarget?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&parentId={parentId}&planId={planId}",
     INDICATOR_TARGET_CREATE: 'IndicatorTarget',
     INDICATOR_TARGET_UPDATE: 'IndicatorTarget/{id}',
     INDICATOR_TARGET_DELETE: "IndicatorTarget/{id}",

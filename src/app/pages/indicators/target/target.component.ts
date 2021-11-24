@@ -126,7 +126,7 @@ export class TargetComponent implements OnInit {
 		this.loading = true;
 
 		try {
-			this.targetService.getByParentId("0").subscribe(rs => {
+			this.targetService.search("", "", "", "", "").subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					let treeNodes: TreeNode[] = [];
@@ -196,9 +196,10 @@ export class TargetComponent implements OnInit {
 	onNodeExpand(event) {
 		this.loading = true;
 		const node = event.node;
+		let ParentId = node.data.id;
 
 		try {
-			this.targetService.getByParentId(node.data.id).subscribe(rs => {
+			this.targetService.search("", "", "", ParentId, "").subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					node.children = [];

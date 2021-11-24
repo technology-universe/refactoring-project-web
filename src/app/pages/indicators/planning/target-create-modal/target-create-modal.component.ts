@@ -63,7 +63,7 @@ export class TargetCreateModalComponent implements OnInit {
 	file: File;
 	isUpload: boolean;
 
-	constructor(public service: TargetService
+	constructor(public targetService: TargetService
 		, private planTargetService: PlanTargetService
 		, private unitService: UnitService
 		, private iconService: IconService
@@ -181,7 +181,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	async loadData() {
 		try {
-			const result = <ApiReturnModel>await this.service.getDetail(this.targetId).toPromise();
+			const result = <ApiReturnModel>await this.targetService.getDetail(this.targetId).toPromise();
 			if (result.code == 0) {
 				this.targetDetail = result.data;
 
@@ -199,10 +199,9 @@ export class TargetCreateModalComponent implements OnInit {
 					"amountForecast": this.targetDetail.amountForecast,
 
 					"iconId": this.targetDetail.iconId ? this.targetDetail.iconId : null,
-					"iconImage": this.targetDetail.iconId ? this.targetDetail.iconDescription : null,
+					"iconImage": this.targetDetail.icon ? this.targetDetail.icon.description : null,
 					"parentId": this.targetDetail.parentId ? this.targetDetail.parentId : null,
-					//"parentText": this.targetDetail.parent == null ? "" : this.targetDetail.parent.name,
-					"parentText": this.targetDetail.parentId ? this.targetDetail.parentName : "",
+					"parentText": this.targetDetail.parent ? this.targetDetail.parent.name : "",
 					"planId": this.targetDetail.planId
 				});
 
@@ -297,7 +296,7 @@ export class TargetCreateModalComponent implements OnInit {
 						"planId": this.planId
 					}
 
-					this.service.create(reqObjectData).subscribe(rs => {
+					this.targetService.create(reqObjectData).subscribe(rs => {
 						let result = rs as ApiReturnModel;
 						if (result.code == 0) {
 							this.toast.success(this.translate.instant("create-success"));
@@ -320,7 +319,7 @@ export class TargetCreateModalComponent implements OnInit {
 			try {
 				data.planTargetId = null;
 
-				this.service.update(data).subscribe(rs => {
+				this.targetService.update(data).subscribe(rs => {
 					let result = rs as ApiReturnModel;
 					if (result.code == 0) {
 						this.toast.success(this.translate.instant("update-success"));
@@ -356,7 +355,7 @@ export class TargetCreateModalComponent implements OnInit {
 
 	loadNodes() {
 		try {
-			this.service.getByPlanId(this.planId, '').subscribe(rs => {
+			this.targetService.search("", "", "", "", this.planId).subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					this.targets = result.data;

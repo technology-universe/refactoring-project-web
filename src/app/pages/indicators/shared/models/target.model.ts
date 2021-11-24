@@ -1,5 +1,6 @@
 import { UnitModel } from "@app/pages/category/shared/models/unit.model"
 import { PlanModel } from "./plan.model"
+import { IconModel } from "./icon.model"
 
 export class TargetModel {
     id: string
@@ -12,21 +13,22 @@ export class TargetModel {
     parentId: string 
     sourceId: string
     iconId: string
-    iconPath: string
-    iconDescription: string
-
-    parentName: string
-
+    
     valueUnitId: string
     valueTarget: string
     valueForecast: string
 
     amountUnitId: string
     amountTarget: string
-    amountForecast: string 
+    amountForecast: string
+    
+    createdAt: string
+    updatedAt: string
 
-    unit: UnitModel
+    valueUnit: UnitModel
+    amountUnit: UnitModel
     parent: TargetModel
     plan: PlanModel
-    childCount: number   
+    icon: IconModel
+    childCount: number
 }
