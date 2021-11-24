@@ -241,17 +241,17 @@ export class TabsRecordComponent implements OnInit {
     // this.dataTableFilter = data;
 
     if (this.allDataTable.length > 0) {
-      // this.collectionSize = this.allDataTable.length;
-      this.objectData = Object.keys(this.allDataTable[0]);
       const valueToRemove = ["shape", "objectId", "status", "id"];
       const dateFormat = ["statusUpdAt", "updatedAt", "createdAt", "certExpDate", "certIssuedDate", "certExpDate", "certIssuedDate","time","endingDate","startingDate","startingDate","year"]
       for (let a = 0; a < valueToRemove.length; a++) {
-        this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
+      this.layerFields.forEach(item => this.objectData.push(item.name));
       for (let i = 0; i < this.allDataTable.length; i++) {
         // let _data=[];
+        let objectData = Object.keys(this.allDataTable[i]);
         let _dataDetail = {}
-        for (let key of this.objectData) {
+        for (let key of objectData) {
           let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this.allDataTable[i][key];
           // key= b[0].name;
@@ -281,7 +281,6 @@ export class TabsRecordComponent implements OnInit {
       }
       // console.log(this.newData)
       this.dataTableFilter = this.newData;
-      this.objectData = Object.keys(this.dataTableFilter[0]);
     }
 
     this.changePage();
