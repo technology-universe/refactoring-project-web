@@ -1,0 +1,40 @@
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title font-weight-bold">
+                <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
+                        class="mdi mdi-keyboard-backspace"></i></button>
+                {{"category-legal-document-assign-admstr-proced" | translate}}
+        </h3>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <tbody>
+                        <tr>
+                            <td style="width: 85%; height: 45px"><b>{{'global_all' | translate}}</b></td>
+                            <td class="text-center">
+                                <input type="checkbox" 
+                                    id="select-all"
+                                    [checked]="assign_checkboxAll()"
+                                    (change)="onCheckAll($event)"></td>
+                        </tr>
+                        <tr
+                            *ngFor="let item of listAdmstrProced">
+                            <td style="height: 45px;">{{item.name}}</td>
+                            <td class="text-center">
+                                <input type="checkbox" id="checkItem"
+                                    [checked]="assign_checkbox(item.id)"
+                                    (change)="onCheck($event, item)">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-2" *ngIf="listAdmstrProced.length == 0">
+                    <i class="not-found-content">{{'global_not-found' | translate}}</i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
