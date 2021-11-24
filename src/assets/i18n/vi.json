@@ -496,13 +496,16 @@
     "file-attach":"Hồ sơ đính kèm",
     "infomation-document":"Thông tin hồ sơ",
     "full-name":"Họ tên",
+    "document_detail_information":"Chi tiết hồ sơ",
     "status":"Tình trạng",
     "registered-address": "Địa chỉ đăng ký",
     "other-content": "Nội dung khác",
-    "date-receipt-document": "Ngày nhận hồ sơ",
+    "date-receipt-document": "Ngày nhận",
     "date-return-document": "Ngày hẹn trả hồ sơ",
-    "date-finish-document": "Ngày hoàn thành hồ sơ",
+    "date-finish-document": "Ngày hoàn thành",
     "document-processing-process": "Quy trình xử lý hồ sơ",
+    "document-processing-process_id": "Quy trình",
+
     "applicant-name":"Họ tên người nộp",
     "type-doc":"Loại giấy tờ",
     "id-number":"Số giấy tờ",
@@ -523,6 +526,8 @@
     "document-handle-assignment":"Phân công thụ lý hồ sơ",
     "document-range_form_of_submit":"---Chọn hình thức nộp---",
     "document_assign":"Phân công hồ sơ",
+    "document_assign_1":"Phân công",
+
     "document_return":"Trả hồ sơ",
 
 

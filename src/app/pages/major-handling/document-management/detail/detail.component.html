@@ -2,14 +2,15 @@
     <div class="page-header">
         <h3 class="page-title text-uppercase">
             <button class="btn btn-exit" title="{{'global_back' | translate}}" (click)="back()"><i
-                    class="mdi mdi-keyboard-backspace"></i></button>
+                    class="mdi mdi-keyboard-backspace"></i> </button> {{'document_detail_information' |
+            translate}}
         </h3>
         <!-- <h3 class="page-title text-uppercase">
             <span class="page-title-icon bg-primary text-white mr-2"><i
                     class="mdi mdi-file-document-multiple mdi-18px"></i></span>
             {{"sidebar-menu-major_handling_document_management" | translate}}
         </h3> -->
-        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+        <nav class="breadcrumb-nav" aria-p="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="javascript:;"
                         class="cursor-disabled">{{'sidebar-menu-major_handling' | translate}}</a></li>
@@ -27,6 +28,67 @@
     <div class="card full-height">
         <div class="card-body">
             <status-document></status-document>
+            <!-- <h4> {{documentDetail?.receiptNumber}}-{{documentDetail?.name}}</h4> -->
+            <!-- <div class="row">
+                <div class="col-lg-6 col-md-12">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'economic-sectors' |
+                                    translate}}</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'document_assign_1' |
+                                    translate}}</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p
+                                    class="col-form-p col-lg-4 col-md-4  ">{{'document-processing-process_id'
+                                    |
+                                    translate}}</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail.currProcStep.name}}</p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-md-12">
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'date-receipt-document'
+                                    |
+                                    translate}}</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail.receivedDate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'date-finish-document' |
+                                    translate}}</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail.completedDate}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p class="col-form-p col-lg-4 col-md-4  ">{{'status' |
+                                    translate}}</p>
+                                <div class="col-lg-7 col-md-7 boxInput">
+                                    <p>{{documentDetail.status.name}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 col-md-12">
+                    a
+                </div>
+            </div> -->
             <div class="mt-4">
                 <ngb-tabset #tabset="ngbTabset" (tabChange)="changeTab($event)">
                     <ngb-tab id="general-information">

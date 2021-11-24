@@ -48,7 +48,6 @@ export class InfoGeneralComponent implements OnInit {
     });
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
-      // console.log(this.selectedDocumentId);
     })
   }
 
