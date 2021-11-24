@@ -7,16 +7,17 @@ import { CreateComponent } from './create/create.component';
 import { LegalDocRoutingModule } from './legal-document-routing.module';
 import { DetailComponent } from './detail/detail.component';
 import { AssignAdmstrProcedComponent } from './assign-admstr-proced/assign-admstr-proced.component';
-import { TableModule } from 'primeng/table';
+import { ViewFileComponent } from './view-file/view-file.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
 @NgModule({
-  declarations: [MainComponent, CreateComponent, DetailComponent, AssignAdmstrProcedComponent],
+  declarations: [MainComponent, CreateComponent, DetailComponent, AssignAdmstrProcedComponent, ViewFileComponent],
   imports: [
     CommonModule,
     SharedModule,
     ReusedModule,
     LegalDocRoutingModule,
-    TableModule
+    NgxDocViewerModule
   ]
 })
 export class LegalDocModule { }

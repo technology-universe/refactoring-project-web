@@ -58,7 +58,11 @@
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-attached-file' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <a *ngIf="legalDocDetail.attachedFile" href="{{legalDocDetail.attachedFile}}">{{legalDocDetail.attachedFile}}</a>
+                                    <div class="row">
+                                        <a class="col-10" *ngIf="legalDocDetail.attachedFile" href="{{legalDocDetail.attachedFile}}">{{legalDocDetail.attachedFile}}</a>
+                                        <button class="col-1 btn btn-action" *ngIf="legalDocDetail.attachedFile" title="{{'view-file-title' | translate}}" (click)="viewFile()"><span
+                                            class="mdi mdi-eye"></span></button>    
+                                    </div>
                                     <span *ngIf="!legalDocDetail.attachedFile"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>
@@ -99,3 +103,4 @@
     </div>
 </div>
 <confirm-modal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+<app-view-file [srcUrl]="downloadFileURI"></app-view-file>

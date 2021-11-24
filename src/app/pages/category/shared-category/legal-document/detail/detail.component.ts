@@ -7,6 +7,7 @@ import { ConfirmModalComponent } from '@app/reused/confirm-modal/confirm-modal.c
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { ViewFileComponent } from '../view-file/view-file.component';
 
 @Component({
     selector: 'app-detail',
@@ -14,6 +15,8 @@ import { ToastrService } from 'ngx-toastr';
     styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent implements OnInit {
+    @ViewChild(ViewFileComponent) viewFileModal;
+
     //delete modal
     @ViewChild(ConfirmModalComponent) deleteModal;
     title: string;
@@ -22,7 +25,7 @@ export class DetailComponent implements OnInit {
 
     legalDocId: string
     legalDocDetail: LegalDocModel
-
+    downloadFileURI: string
     constructor(public authService: AuthService, public toast: ToastrService,
         private routerService: Router, public translate: TranslateService,
         private service: LegalDocService, private activatedRoute: ActivatedRoute) {
@@ -84,5 +87,12 @@ export class DetailComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.deleteModal.close();
+    }
+
+    viewFile() {
+        if (this.legalDocDetail.attachedFile) {
+            this.downloadFileURI = this.legalDocDetail.attachedFile
+            this.viewFileModal.open(this.legalDocDetail.code)
+        }
     }
 }

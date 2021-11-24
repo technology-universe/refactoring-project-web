@@ -21,7 +21,7 @@ export class FileUploadComponent implements OnInit {
   @Output() onClick = new EventEmitter<object>();
   @Input() centerPage:boolean;
   @Input() size: string;
-  
+  @Input() type: string = ""
   @ViewChild('uploadFileModal') modal: any;
   
   closeResult: string;
@@ -62,12 +62,6 @@ export class FileUploadComponent implements OnInit {
         //convert new file
         let blob = file.slice(0, size, type);
         this.fileUpload = new File([blob], fileName, { type: type });
-        //review avatar
-        const reader = new FileReader();
-        reader.onload = e => this.imgUrl = reader.result;
-        reader.readAsDataURL(this.fileUpload);
-
-        console.log(this.fileUpload)
       }
       else this.toast.error(this.translate.instant("file-upload_avatar-invalid-size"));
     }
@@ -94,6 +88,8 @@ export class FileUploadComponent implements OnInit {
   }
 
   open() {
+    // let input = document.querySelector("input")
+    // input.setAttribute("accept", this.type)
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title', 
       centered: this.centerPage,

@@ -16,6 +16,7 @@ import { FileSizeType } from '@app/shared/enums/fileSizeType';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { ViewFileComponent } from '../view-file/view-file.component';
 
 @Component({
     selector: 'app-create',
@@ -24,6 +25,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class CreateComponent implements OnInit {
     @ViewChild(FileUploadComponent) uploadFileModal;
+    @ViewChild(ViewFileComponent) viewFileModal;
 
     _id: string;
     _detail: LegalDocModel;
@@ -310,6 +312,7 @@ export class CreateComponent implements OnInit {
     }
 
     openUploadFileModal() {
+        this.uploadFileModal.type = "application/pdf"
         this.uploadFileModal.open();
     }
 
@@ -329,6 +332,15 @@ export class CreateComponent implements OnInit {
         }
     }
 
+    viewFile() {
+        if (this.actionFormGroupControl.attachedFile.value == '' || this.actionFormGroupControl.attachedFile.value == null) {
+            this.toast.error(this.translate.instant('file-download-invalid'));
+        }
+        else {
+            this.downloadFileURI = this.actionFormGroupControl.attachedFile.value
+            this.viewFileModal.open(this._detail.code)
+        }
+    }
     formatDate(date: string){
         const [day, month, year] = date.split('/');
         return `${year}-${month}-${day}`;
