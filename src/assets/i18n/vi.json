@@ -740,7 +740,7 @@
     "validate-latitude_require": "Vui lòng nhập vào Vĩ độ",
     "validate-latitude_invalid": "Vĩ độ không hợp lệ (Gợi ý: Vĩ độ phải là dạng số)",
     "validate-seq_numnber_require": "Vui lòng nhập vào Thứ tự hiển thị",
-    "validate-seq_numnber_invalid": "Thứ tự hiển thị không hợp lệ (Gợi ý: Thứ tự hiển thị phải là dạng số)",
+    "validate-seq_numnber_invalid": "Thứ tự hiển thị không hợp lệ (Gợi ý: Thứ tự hiển thị phải là dạng số, giá trị từ 1-99)",
     "validate-required_require": "Vui lòng chọn Ràng buộc dữ liệu",
     "validate-url_invalid": "Đường dẫn không hợp lệ",
     "validate-start_date_require": "Vui lòng chọn ngày bắt đầu",
