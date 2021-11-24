@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { ActivatedRoute, Router } from "@angular/router";
 import { ApiReturnModel } from '@shared/models/global.model';
 import { AuthService } from '@app/core/services/auth/auth.service';
@@ -11,6 +11,8 @@ import { BasicService } from '@core/services/basic/basic.service';
 import { CapacityManagDomesticModel, BaseEntModel, SupportedDomesticModel } from '../../../shared/models/extended-data.model';
 import { CreateLinkDataComponent } from './create-link-data/create-link-data.component';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'app-detail',
@@ -25,8 +27,9 @@ export class DetailComponent implements OnInit {
   extendedCode: string = "";
 
   linkCode: string = "CapacityManagDomestic";
+  linkLayer: LayerListModel = new LayerListModel;
   listLinkData: CapacityManagDomesticModel[] = [];
-  selectionLinkYear: number = 0;
+  selectionLinkYear: number = null;
   selectionLinkData: CapacityManagDomesticModel = new CapacityManagDomesticModel;
   linkObjFields: LayerFieldsModel[] = [];
   @ViewChild(CreateLinkDataComponent) _actionLink: CreateLinkDataComponent;
@@ -37,8 +40,13 @@ export class DetailComponent implements OnInit {
 
   isShowLoading: boolean = false;
 
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+
   constructor(private extendedDataService: ExtendedDataService, private extendedManagementService: ExtendedManagementService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
     this.activatedRoute.params.subscribe(params => {
       this.dataId = params.id;
       this.extendedCode = window.location.pathname.replace("/data-management/extended/", "").replace("/detail/"+this.dataId, "");
@@ -49,6 +57,10 @@ export class DetailComponent implements OnInit {
     this.loadData(this.extendedCode, this.dataId);
   }
 
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
+
   loadData(layerCode: string, id: string) {
     try {
       this.extendedDataService.getDetailById(layerCode, id).subscribe(rs => {
@@ -56,8 +68,8 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.showingData = result.data;
+          this.loadObjClassData();
           this.getBaseEntByCode(this.showingData.code);
-          this.getListLinkDataByCode(this.linkCode, this.showingData.code);
           this.loadObjFieldsData();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -79,6 +91,25 @@ export class DetailComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.baseEntData = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  loadObjClassData(){
+    try {
+      this.extendedDataService.getExtendedObjClassByCode(this.linkCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.linkLayer = result.data[0] as LayerListModel;
+          if (this.checkPermission(this.linkLayer, this._permissionViewType)) this.getListLinkDataByCode(this.linkCode, this.showingData.code);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -160,7 +191,7 @@ export class DetailComponent implements OnInit {
           this.listLinkData = result.data;
           if (this.listLinkData[0]) {
             this.selectionLinkData = this.listLinkData[0];
-            this.selectionLinkYear = this.selectionLinkData.year;
+            this.selectionLinkYear = this.selectionLinkData.year ? this.selectionLinkData.year : null;
           }
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);

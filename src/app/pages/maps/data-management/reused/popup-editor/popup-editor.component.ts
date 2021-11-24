@@ -80,6 +80,8 @@ export class PopupEditorComponent implements OnInit {
   defaultTypes = ["string", "double", "int", "ObjType", "ArrayObjType"];
   editedLongitude: string = "";
   editedLatitude: string = "";
+
+  appliedFields: string[] = [];
    
   constructor(private authService: AuthService, public translate: TranslateService, private pubSubService: PubSubService, private layerListService: LayerListService, 
     private toast:ToastrService, private mapService: MapService) { 
@@ -125,6 +127,7 @@ export class PopupEditorComponent implements OnInit {
 
   saveUpdate(){
     let editResult = {...this._basicInforData, ...this._detailInforData};
+    editResult["appliedFields"] = this.appliedFields;
     //delete fields code when update
     delete editResult["Code"]; 
     Object.keys(editResult).map(function(key, index) {
@@ -185,6 +188,14 @@ export class PopupEditorComponent implements OnInit {
     } else {
       return -1
     }
+  }
+
+  renderAppliedFields(objFields: LayerFieldsModel[]) {
+    let applyFields = [];
+    for (let field of objFields) {
+      if (field.required != 1 && field.required != 3) applyFields.push(field.code);
+    }
+    return applyFields;
   }
   //#endregion
  
@@ -261,6 +272,7 @@ export class PopupEditorComponent implements OnInit {
         if (result.code == 0) {
           this.layerFields = result.data as LayerFieldsModel[];
           this.filterNotInputFields();
+          this.appliedFields = this.renderAppliedFields(this.layerFields);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

@@ -13,7 +13,7 @@ import { CacheAll } from '@core/lib/cache';
 @Injectable({
     providedIn: 'root'
 })
-export class FormalityService {
+export class AdmstrProcedService {
     mainApiUrl = environment.MAIN_API_URL;
     token: string
 
@@ -21,7 +21,7 @@ export class FormalityService {
         this.token = CacheAll.getCache("token")
     }
 
-    getFormality(sortBy: string, sortOrder: string, searchKey: string) {
+    getAdmstrProced(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.mainApiUrl.concat(Constant.AF_GET_LIST).replace("{searchKey}", searchKey)
                                                                 .replace("{sortBy}", sortBy)
                                                                 .replace("{sortOrder}", sortOrder)
@@ -70,5 +70,18 @@ export class FormalityService {
         let url = this.mainApiUrl.concat(Constant.AF_GET_BY_ID).replace('{id}', id);
         return this.http.get(url, {headers: headers})
 
+    }
+
+    getAdmstrProcedByAdmstrProcedSector(admstrProcedSectorId: string, sortBy: string, sortOrder: string, searchKey: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        const url = this.mainApiUrl.concat(Constant.LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID)
+            .replace("{admstrProcedSectorId}", admstrProcedSectorId)
+            .replace("{searchKey}", searchKey)
+            .replace("{sortBy}", sortBy)
+            .replace("{sortOrder}", sortOrder)
+        return this.http.get(url, {headers: headers})
     }
 }

@@ -6,6 +6,8 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { LayerListService } from '@core/services/layerlist/layerlist.service';
 import { TranslateService } from '@ngx-translate/core';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'app-extended',
@@ -15,11 +17,18 @@ import { TranslateService } from '@ngx-translate/core';
 export class ExtendedComponent implements OnInit {
   listLayers: LayerListModel[] = [];
 
-  constructor(private authService: AuthService, private router: Router, private layerListService:LayerListService, public toast: ToastrService, public translate: TranslateService) {
+  _permissionViewType: PermissionType = PermissionType.view;
+
+  constructor(private authService: AuthService, private router: Router, private layerListService:LayerListService, public toast: ToastrService, 
+    public translate: TranslateService, private userPermService: UserPermissionService) {
   }
 
   ngOnInit(): void {
     this.loadData();
+  }
+
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   loadData(){

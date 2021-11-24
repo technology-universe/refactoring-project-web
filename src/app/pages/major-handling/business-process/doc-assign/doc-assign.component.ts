@@ -27,9 +27,9 @@ export class DocAssignComponent implements OnInit {
   // titleStatus: string = '';
   _listDocs: AdmstrDocModel[] = [];
   listDocs: AdmstrDocModel[] = [];
-  _objectData = [];
   totalDocs: number = 0;
   objectData = [];
+  newData: any[] = [];
   //pagination
   page: number;
   pageSize: number = 5;
@@ -174,46 +174,66 @@ export class DocAssignComponent implements OnInit {
   }
 
   getData() {
-
-    this._objectData = [];
+    this.newData = [];
+    // this._objectData = [];
     this.objectData = [];
-    if (this.totalDocs > 0) {
-      this.objectData = Object.keys(this._listDocs[0]);
-      const valueToRemove = ["objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name", "phoneNumber", "address", "formOfSubm"];
+    if (this._listDocs.length > 0) {
+      const valueToRemove = ["id", "objectId", "currProcStep", "admstrProced", "code", "reprName", "email", "createdAt", "statusUpdAt", "updatedAt", "district", "ward", "name"];
       const dateFormat = ["receivedDate", , "returnedDate", "completedDate"]
       for (let a = 0; a < valueToRemove.length; a++) {
-        this.objectData = this.objectData.filter(item => item !== valueToRemove[a]);
+        this.layerFields = this.layerFields.filter(item => item.code.toLowerCase() !== valueToRemove[a].toLowerCase());
       }
-      this.genderHeadTable();
+      this.layerFields.forEach(item => this.objectData.push(item.name));
+      // this.genderHeadTable();
       for (let i = 0; i < this._listDocs.length; i++) {
-        for (let key of this.objectData) {
+        let objectData = Object.keys(this._listDocs[i]);
+        // let _data=[];
+        let _dataDetail = {};
+        for (let key of objectData) {
           // debugger
+          let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
           const obj = this._listDocs[i][key];
-          let a = dateFormat.filter(item => item == key)
+          // key= b[0].name;
+          let a = dateFormat.filter(item => item.toLowerCase() == key.toLowerCase())
           if (a.length > 0) {
             this._listDocs[i][key] = this.FormatDateToDDMMYYY(this._listDocs[i][key])
           }
           if (obj instanceof Object) {
             this._listDocs[i][key] = obj.name;
           }
+          if (b.length == 0) {
+            _dataDetail[key] = this._listDocs[i][key];
+            // _dataDetail[key] = this._listDocs[i][key];
+            // this._objectData.push(b[0].name);
+          }
+          if (b.length > 0) {
+            _dataDetail[b[0].name] = this._listDocs[i][key];
+            // _dataDetail[key] = this._listDocs[i][key];
+            // this._objectData.push(b[0].name);
 
+          }
+          // _dataDetail[b[0].name] = this.allDataTable[i][key]
         }
+        this.newData.push(_dataDetail);
+
       }
-      this.listDocs = this._listDocs;
+      // console.log(this.newData)
+
+      this.listDocs = this.newData;
     }
 
 
   }
-  genderHeadTable() {
-    this._objectData = [];
-    for (let key of this.objectData) {
-      let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
-      if (b.length > 0) {
-        this._objectData.push(b[0].name);
-      }
-    }
-    this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
-  }
+  // genderHeadTable() {
+  //   this._objectData = [];
+  //   for (let key of this.objectData) {
+  //     let b = this.layerFields.filter(item => item.code.toLowerCase() == key.toLowerCase());
+  //     if (b.length > 0) {
+  //       this._objectData.push(b[0].name);
+  //     }
+  //   }
+  //   this._objectData = this._objectData.filter(item => item !== 'Id hồ sơ');
+  // }
   FormatDateToDDMMYYY(date) {
     let newDate = "";
     let spliTime = date.split(" ");

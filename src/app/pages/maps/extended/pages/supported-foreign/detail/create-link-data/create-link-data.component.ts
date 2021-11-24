@@ -136,6 +136,7 @@ export class CreateLinkDataComponent implements OnInit {
   }
 
   update(id: string, data){
+    // if (this.data.year === data["year"]) delete data["year"];
     try {
       this.extendedDataService.updateData(this.linkCode, id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;

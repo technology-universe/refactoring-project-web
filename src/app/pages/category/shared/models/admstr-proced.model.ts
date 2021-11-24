@@ -1,4 +1,4 @@
-export class FormalityModel {
+export class AdmstrProcedModel {
     id: string;
     code: string
     name: string
