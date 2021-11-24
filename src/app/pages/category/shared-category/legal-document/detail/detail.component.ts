@@ -57,7 +57,7 @@ export class DetailComponent implements OnInit {
     }
 
     edit() {
-
+        this.routerService.navigate(['category/shared/16/update', this.legalDocDetail.id], { queryParams: {} });
     }
 
     delete() {

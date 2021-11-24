@@ -119,6 +119,10 @@ export class MainComponent implements OnInit {
         this.router.navigate(['category/shared/16/detail', id], { queryParams: {} });
     }
 
+    assign(id: string) {
+        this.router.navigate(['category/shared/16/assign', id], { queryParams: {} });
+    }
+
     delete(id: string) {
         this.title = "category-legal-document-confirmdelete_title";
         this.subTitle = "category-legal-document-confirmdelete_subtitle";
@@ -132,6 +136,7 @@ export class MainComponent implements OnInit {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.toast.success(this.translate.instant("category-legal-document-delete-success"));
+                    this.deleteAssignAdmstrProced($event)
                     this.getListLegalDocs(this.sortBy, this.sortOrder, this.searchKey);
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -143,5 +148,22 @@ export class MainComponent implements OnInit {
             this.toast.error(error.statusText);
         }
         this.deleteModal.close();
+    }
+
+    deleteAssignAdmstrProced(legalDocId: string) {
+        try {
+            this.service.assign_deleteAll(legalDocId).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
 }

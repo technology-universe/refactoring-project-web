@@ -1,9 +1,6 @@
 import { Component, OnInit, ViewChild, Input, SimpleChange } from '@angular/core';
-import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { ApiReturnModel, ChangeURLModel } from '@shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { SectorService } from '../../../shared/services/sector.service'
-import { SectorModel } from '../../../shared/models/sector.model'
 import { BasicService } from '@core/services/basic/basic.service';
 import { Router, ActivatedRoute } from '@angular/router'
 import { LgspService } from '@app/pages/category/shared/services/lgsp.service';
@@ -13,6 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ConfirmSyncModalComponent } from '@app/reused/confirm-sync-modal/confirm-sync-modal.component';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { UserPermissionService } from '@app/core/services/permission/services/user-permission.service';
+import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
+import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
 
 @Component({
     selector: 'app-sector',
@@ -38,8 +37,8 @@ export class SectorComponent implements OnInit {
     modalType: string;
 
     lgspList: LgspAdmstrProcedSectorModel[] = []
-    listSector: SectorModel[] = []
-    listSectorSync: SectorModel[] = []
+    listSector: AdmstrProcedSectorModel[] = []
+    listSectorSync: AdmstrProcedSectorModel[] = []
     searchKey: string = "";
 
     sortBy: string = 'code'
@@ -47,7 +46,7 @@ export class SectorComponent implements OnInit {
     isHide: boolean
     isLoading: boolean;
     isSearch: boolean = false;
-    constructor(public authService: AuthService, private router: Router, private service: SectorService, public toast: ToastrService,
+    constructor(public authService: AuthService, private router: Router, private service: AdmstrProcedSectorService, public toast: ToastrService,
         private basicService: BasicService, public activatedRoute: ActivatedRoute,
         private lgspService: LgspService, public translate: TranslateService,
         private userPermService: UserPermissionService) {
@@ -72,7 +71,7 @@ export class SectorComponent implements OnInit {
     }
 
     getList(sortBy: string, sortOrder: string, searchKey: string) {
-        this.service.getSector(sortBy, sortOrder, searchKey).subscribe(data => {
+        this.service.getAdmstrProcedSector(sortBy, sortOrder, searchKey).subscribe(data => {
             let result = data as ApiReturnModel
             if (result.code === 0) {
                 this.listSector = result['data']
@@ -171,7 +170,7 @@ export class SectorComponent implements OnInit {
                 'lgspId': lgsp.LinhVucID.toString(),
                 'syncStatus': '1',
                 'syncDate': formatDate(new Date(), 'yyyy/MM/dd HH:mm:ss', 'en-US')
-            } as SectorModel
+            } as AdmstrProcedSectorModel
             if (this.listSectorSync.length == 0){
                 await this.service.create(data).then(rs =>{
                     if (rs['code'] == 0){

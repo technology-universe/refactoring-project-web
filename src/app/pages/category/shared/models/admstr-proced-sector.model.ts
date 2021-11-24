@@ -1,4 +1,4 @@
-export class SectorModel {
+export class AdmstrProcedSectorModel {
     id: string;
     code: string
     name: string

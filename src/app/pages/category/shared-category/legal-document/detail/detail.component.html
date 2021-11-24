@@ -58,7 +58,7 @@
                             <div class="row mb-1">
                                 <p class="col-form-p col-lg-3 col-md-4 font-weight-bold">{{'category-legal-document-attached-file' | translate}}:</p>
                                 <div class="col-lg-9 col-md-8">
-                                    <span *ngIf="legalDocDetail.attachedFile">{{legalDocDetail.attachedFile}}</span>
+                                    <a *ngIf="legalDocDetail.attachedFile" href="{{legalDocDetail.attachedFile}}">{{legalDocDetail.attachedFile}}</a>
                                     <span *ngIf="!legalDocDetail.attachedFile"><i>{{'global_no-infor' | translate}}</i></span>
                                 </div>
                             </div>

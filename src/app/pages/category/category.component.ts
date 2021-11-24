@@ -480,6 +480,11 @@ export class CategoryComponent implements OnInit {
       this.categorySubTitle = "category-legal-document-detail"
       this.activeUrl = "/category/shared/16"
     }
+    else if (this.activeUrl.includes("/category/shared/16/assign/")) {
+      this.categoryTitle = "category-legal-document-title";
+      this.categorySubTitle = "category-legal-document-assign-admstr-proced"
+      this.activeUrl = "/category/shared/16"
+    }
     else if (this.activeUrl.includes("/category/industry-and-trade/1/update/")) {
       this.categoryTitle = "category-economic-sector_category_title";
       this.categorySubTitle = "category-economic-sector-update"

@@ -1,15 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { AdmstrProcedSectorModel } from '@app/pages/category/shared/models/admstr-proced-sector.model';
 import { LegalDocModel, PromugateAgencyModel } from '@app/pages/category/shared/models/legal-doc.model';
 import { LegalDocumentTypeModel } from '@app/pages/category/shared/models/legal-document-type';
-import { SectorModel } from '@app/pages/category/shared/models/sector.model';
+import { AdmstrProcedSectorService } from '@app/pages/category/shared/services/admstr-proced-sector.service';
 import { LegalDocService } from '@app/pages/category/shared/services/legal-doc.service';
 import { LegalDocumentTypeService } from '@app/pages/category/shared/services/legal-document-type-category.service';
 import { PromugateAgencyService } from '@app/pages/category/shared/services/promugate-agency.service';
-import { SectorService } from '@app/pages/category/shared/services/sector.service';
+import { FileUploadService } from '@app/pages/zoning-management/shared/services/file-upload.service';
+import { FileUploadComponent } from '@app/reused/file-upload/file-upload.component';
+import { FileSizeType } from '@app/shared/enums/fileSizeType';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
@@ -20,27 +23,37 @@ import { ToastrService } from 'ngx-toastr';
     styleUrls: ['./create.component.scss']
 })
 export class CreateComponent implements OnInit {
+    @ViewChild(FileUploadComponent) uploadFileModal;
 
     _id: string;
     _detail: LegalDocModel;
     activeUrl: string = "";
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
+    defaultEffect: boolean
 
     listLegalDocTypes: LegalDocumentTypeModel[] = []
-    listAdmstrProcedSectors: SectorModel[] = []
+    listAdmstrProcedSectors: AdmstrProcedSectorModel[] = []
     listPromugateAgencys: PromugateAgencyModel[] = []
 
     titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
     titleLegalDocType = 'category-legal-document-legal-doc-type-select'
     titlePromugateAgency = 'category-legal-document-promugate-agency-select'
+
+    selectedLegalDocType: any
+    selectedPromugateAgency: any
+    selectedAdmstrProcedSector: any
+
+    fileUpload: any;
+    downloadFileURI: string
     constructor(public authService: AuthService, public service: LegalDocService, public toast: ToastrService
         , private routerService: Router
         , public activatedRoute: ActivatedRoute
         , public translate: TranslateService
         , private legalDocTypeSvc: LegalDocumentTypeService
-        , private admstrProcedSectorSvc: SectorService
-        , private promugateAgencySvc: PromugateAgencyService) {
+        , private admstrProcedSectorSvc: AdmstrProcedSectorService
+        , private promugateAgencySvc: PromugateAgencyService
+        , private fileUploadService: FileUploadService) {
         this.activatedRoute.params.subscribe(params => {
             this._id = params.id;
         })
@@ -54,16 +67,6 @@ export class CreateComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.actionFormGroup = new FormGroup({
-            id: new FormControl(''),
-            code: new FormControl('', [Validators.required]),
-            abstract: new FormControl('', [Validators.required]),
-            promugateDate: new FormControl('', [Validators.required]),
-            effectDate: new FormControl('', [Validators.required]),
-            effect: new FormControl(true, [Validators.required]),
-            attachedFile: new FormControl(''),
-            note: new FormControl('')
-        });
         this.getAdmstrProcedSectors()
         this.getLegalDocTypes()
         this.getPromugateAgencys()
@@ -72,10 +75,21 @@ export class CreateComponent implements OnInit {
             this.loadData();
         }
         else {
+            this.defaultEffect = true
             this.titleAdmstrProcedSector = 'category-legal-document-admstr-proced-sector-select'
             this.titleLegalDocType = 'category-legal-document-legal-doc-type-select'
             this.titlePromugateAgency = 'category-legal-document-promugate-agency-select'
         }
+        this.actionFormGroup = new FormGroup({
+            id: new FormControl(''),
+            code: new FormControl('', [Validators.required]),
+            abstract: new FormControl('', [Validators.required]),
+            promugateDate: new FormControl('', [Validators.required]),
+            effectDate: new FormControl('', [Validators.required]),
+            effect: new FormControl(this.defaultEffect, [Validators.required]),
+            attachedFile: new FormControl(''),
+            note: new FormControl('')
+        });
     }
 
     get id() {
@@ -83,7 +97,7 @@ export class CreateComponent implements OnInit {
     }
 
     get code() {
-        return this.actionFormGroup.get('name');
+        return this.actionFormGroup.get('code');
     }
 
     get abstract() {
@@ -158,20 +172,31 @@ export class CreateComponent implements OnInit {
     submit() {
         const form = this.actionFormGroup.value;
         let data = form as LegalDocModel;
-        data.code = Basic.trimAndRemoveDoubleSpace(data.code);
-        data.abstract = Basic.trimAndRemoveDoubleSpace(data.abstract)
         if (data.id.toString() === '') {
             // Tạo mới
             try {
-                const reqObjectData = {
-                    "code": data.code,
-                    "abstract": data.abstract,
+                let reqObjectData = {
+                    "code": Basic.trimAndRemoveDoubleSpace(data.code),
+                    "abstract": Basic.trimAndRemoveDoubleSpace(data.abstract),
+                    "promugateAgency": {
+                        id: this.selectedPromugateAgency.id
+                    },
+                    "promugateDate": data.promugateDate,
+                    "effectDate": data.effectDate,
+                    "admstrProcedSector": {
+                        id: this.selectedAdmstrProcedSector.id
+                    },
+                    "legalDocType": {
+                        id: this.selectedLegalDocType.id
+                    },
+                    "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
+                    "effect": form.effect == true ? '1' : '0',
+                    "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
                 }
                 this.service.create(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("create-success"));
-
                         this.back();
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -185,12 +210,30 @@ export class CreateComponent implements OnInit {
         } else {
             // Cập nhật
             try {
-                this.service.update(data).subscribe(rs => {
+                let reqObjectData = {
+                    "id": data.id,
+                    "code": data.code ? Basic.trimAndRemoveDoubleSpace(data.code) : null,
+                    "abstract": data.abstract ? Basic.trimAndRemoveDoubleSpace(data.abstract) : null,
+                    "promugateAgency": {
+                        id: this.selectedPromugateAgency ? this.selectedPromugateAgency.id : null
+                    },
+                    "promugateDate": data.promugateDate,
+                    "effectDate": data.effectDate,
+                    "admstrProcedSector": {
+                        id: this.selectedAdmstrProcedSector ? this.selectedAdmstrProcedSector.id : null
+                    },
+                    "legalDocType": {
+                        id: this.selectedLegalDocType ? this.selectedLegalDocType.id : null
+                    },
+                    "attachedFile": data.attachedFile ? Basic.trimAndRemoveDoubleSpace(data.attachedFile) : null,
+                    "effect": form.effect == true ? '1' : '0',
+                    "note": data.note ? Basic.trimAndRemoveDoubleSpace(data.note) : null,
+                }
+                this.service.update(reqObjectData).subscribe(rs => {
                     let result = rs as ApiReturnModel;
                     if (result.code == 0) {
                         this.toast.success(this.translate.instant("update-success"));
-
-                        this.routerService.navigate(['/category/shared/15'], {});
+                        this.back()
                     } else {
                         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                     }
@@ -222,7 +265,7 @@ export class CreateComponent implements OnInit {
 
     getAdmstrProcedSectors() {
         try {
-            this.admstrProcedSectorSvc.getSector("name", "asc", "").subscribe(rs => {
+            this.admstrProcedSectorSvc.getAdmstrProcedSector("name", "asc", "").subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listAdmstrProcedSectors = result.data;
@@ -255,11 +298,35 @@ export class CreateComponent implements OnInit {
     }
 
     onSelectType(event) {
-        console.log(event)
+        this.selectedLegalDocType = event
     }
 
     onSelectAdmstrProcedSector(event) {
-        console.log(event)
+        this.selectedAdmstrProcedSector = event
+    }
+
+    onSelectAgency(event) {
+        this.selectedPromugateAgency = event
+    }
+
+    openUploadFileModal() {
+        this.uploadFileModal.open();
+    }
+
+    submitUploadFile($event) {
+        if ($event) {
+            this.actionFormGroupControl.attachedFile.setValue($event);
+        }
+        this.uploadFileModal.close();
+    }
+
+    downloadFile() {
+        if (this.actionFormGroupControl.attachedFile.value == '' || this.actionFormGroupControl.attachedFile.value == null) {
+            this.toast.error(this.translate.instant('file-download-invalid'));
+        }
+        else {
+            window.open(this.actionFormGroupControl.attachedFile.value);
+        }
     }
 
     formatDate(date: string){

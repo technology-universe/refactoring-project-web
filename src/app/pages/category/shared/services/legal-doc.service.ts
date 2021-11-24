@@ -64,7 +64,7 @@ export class LegalDocService {
             'Authorization': 'Bearer ' + this.token
         });
 
-        const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", "");
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", data.id);
         return this.http.put(url, data, { headers: headers });
     }
 
@@ -85,6 +85,57 @@ export class LegalDocService {
         });
 
         const url = this.mainApiUrl.concat(Constant.LEGALDOC_CRUD).replace("{id}", id);
+        return this.http.delete(url, { headers: headers });
+    }
+
+    assign_list(legalDocId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_LIST).replace('{legalDocId}', legalDocId)
+        return this.http.get(url, { headers: headers });
+    }
+
+    assign_create(data: any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_CRUD).replace('/{id}', "")
+        return this.http.post(url, data, { headers: headers });
+    }
+
+    assign_update(data: any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_CRUD).replace('{id}', data.id)
+        return this.http.put(url, data, { headers: headers });
+    }
+
+    assign_delete(id: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_CRUD).replace("{id}", id);
+        return this.http.delete(url, { headers: headers });
+    }
+
+    assign_deleteAll(legalDocId: string) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+
+        const url = this.mainApiUrl.concat(Constant.LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC)
+            .replace("legalDocId", legalDocId)
         return this.http.delete(url, { headers: headers });
     }
 }

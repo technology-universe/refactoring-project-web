@@ -67,6 +67,7 @@ export const Constant = {
     AF_GET_BY_ID: "AdmstrProced/{id}",
     ADMSTRPROCED_CREATE: "AdmstrProced",
     ADMSTRPROCED_UPDATE: "AdmstrProced/{id}",
+    LIST_ADMSTR_PROCED_BY_ADMSTR_PROCED_SECTOR_ID: 'AdmstrProced?admstrProcedSectorId={admstrProcedSectorId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
 
     // ADMSTRPROCED SECTOR
     AS_GET_LIST: "AdmstrProcedSector?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
@@ -93,6 +94,9 @@ export const Constant = {
     LEGALDOC_LIST: "LegalDoc?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
     LEGALDOC_LIST_PAGING: "LegalDoc/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}",
     LEGALDOC_CRUD: 'LegalDoc/{id}',
+    LEGALDOC_ADMSTRPROCED_CRUD: "LegalDocAdmstrproced/{id}",
+    LEGALDOC_ADMSTRPROCED_LIST: "LegalDocAdmstrproced?legalDocId={legalDocId}",
+    LEGALDOC_ADMSTRPROCED_DELETE_LEGAL_DOC: "LegalDocAdmstrproced/legalDoc/{legalDocId}",
 
     //LEGALDOC CATEGORY
     PROMUGATE_AGENCY_LIST: "PromugateAgency?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",

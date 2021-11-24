@@ -68,7 +68,7 @@
                                 <selectbox-w-search [data]="listPromugateAgencys"
                                     [searchId]="'selectedLegalDocTypeId'"
                                     [title]="titlePromugateAgency"
-                                    (onSelect)="onSelectType($event)"></selectbox-w-search>
+                                    (onSelect)="onSelectAgency($event)"></selectbox-w-search>
                             </div>
                         </div>
                         <div class="row mb-3">
@@ -116,9 +116,20 @@
                                 class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2-weight-bold pt-2">{{'category-legal-document-attached-file'
                                 | translate}}:</label>
                             <div class="col-lg-8 col-md-7">
-                                <input type="text" class="form-control form-control-lg" id="attachedFile"
-                                    formControlName="attachedFile"
-                                    placeholder="{{'category-legal-document-attached-file' | translate}}">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg" id="attachedFile" formControlName="attachedFile" placeholder="{{'category-legal-document-attached-file' | translate}}" disabled>
+                                    <div class="input-group-append">
+                                        <button *ngIf="isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-success ml-2" title="{{'upload-file-title' | translate}}"
+                                            (click)="openUploadFileModal()">
+                                            <i class="mdi mdi-upload"></i></button>
+                                        <button *ngIf="!isCreatePage" class="btn btn-warning ml-2" title="{{'file-download-title' | translate}}"
+                                            (click)="downloadFile()">
+                                            <i class="mdi mdi-download"></i></button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row mb-3">
@@ -149,3 +160,4 @@
         </div>
     </div>
 </div>
+<app-file-upload (onClick)="submitUploadFile($event)"></app-file-upload>

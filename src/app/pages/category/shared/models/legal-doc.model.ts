@@ -1,5 +1,6 @@
 import { LegalDocumentTypeModel } from "./legal-document-type";
-import { SectorModel } from "./sector.model";
+import { AdmstrProcedSectorModel } from "./admstr-proced-sector.model";
+import { AdmstrProcedModel } from "./admstr-proced.model";
 
 export class LegalDocModel {
     id: string;
@@ -11,11 +12,17 @@ export class LegalDocModel {
     legalDocType: LegalDocumentTypeModel
     attachedFile: string
     effect: string
-    admstrProcedSector: SectorModel
+    admstrProcedSector: AdmstrProcedSectorModel
     note: string
 }
 
 export class PromugateAgencyModel {
     id: string
     name: string
+}
+
+export class LegalDocAdmstrProced {
+    id: string
+    legalDoc: LegalDocModel
+    admstrProced: AdmstrProcedModel
 }
