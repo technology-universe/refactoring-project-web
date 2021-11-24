@@ -117,29 +117,17 @@
                                         </div> 
                                   </div>
                                 </div> 
-                            </div>
-                            <div class="col-lg-6 col-md-12">
                                 <div class="row mb-3">
-                                  <label for="address" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-address' | translate}}</label>
-                                  <div class="col-lg-8 col-md-6">
-                                      <input type="text" class="form-control form-control-lg" id="address" formControlName="address" placeholder="{{'user-address' | translate}}">
-                                      <div *ngIf="address.value && address.invalid" class="error-status">
-                                            {{'validate-address_invalid' | translate}}
-                                      </div> 
-                                  </div>
-                                </div>
-                                <div class="row mb-3">
-                                    <label for="avatarUrl" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-avatar_url' | translate}}</label>
+                                    <label for="address" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-address' | translate}}</label>
                                     <div class="col-lg-8 col-md-6">
-                                        <input type="text" class="form-control form-control-lg" id="avatarUrl" [attr.disabled]="true" (click)="openChangeAvtModal()" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
-                                        <div *ngIf="avatarUrl.value && avatarUrl.invalid" class="error-status">
-                                            {{'validate-avatar_url_invalid' | translate}}
+                                        <input type="text" class="form-control form-control-lg" id="address" formControlName="address" placeholder="{{'user-address' | translate}}">
+                                        <div *ngIf="address.value && address.invalid" class="error-status">
+                                              {{'validate-address_invalid' | translate}}
                                         </div> 
                                     </div>
-                                    <div class="col-1">
-                                        <button class="btn btn-icon text-info" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload"></i></button>
-                                    </div>
                                 </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
                                 <div class="row mb-3">
                                     <label for="birthday" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-birthday' | translate}}</label>
                                     <div class="col-lg-8 col-md-6">
@@ -201,6 +189,22 @@
                                                 {{position.name}}
                                             </option>                        
                                         </select> 
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <label for="avatarUrl" class="col-form-p col-lg-3 col-md-4 font-weight-bold pt-2">{{'user-avatar_url' | translate}}</label>
+                                    <div class="col-lg-8 col-md-6 text-center">
+                                        <img (click)="openChangeAvtModal()" title="{{'user-change_avatar-btn_title' | translate}}" *ngIf="avatarUrl.value" src="{{avatarUrl.value}}" class="rounded-circle cursor-pointer" alt="" width="120" height="120">
+                                        <img (click)="openChangeAvtModal()" title="{{'user-change_avatar-btn_title' | translate}}" *ngIf="!avatarUrl.value" src="assets/images/icons/unknown_user.jpg" class="rounded-circle cursor-pointer" alt="" width="120" height="120">
+                                        <div [hidden]="true">
+                                            <input type="text" class="form-control form-control-lg" id="avatarUrl" [attr.disabled]="true" (click)="openChangeAvtModal()" formControlName="avatarUrl" placeholder="{{'user-avatar_url' | translate}}">
+                                            <div *ngIf="avatarUrl.value && avatarUrl.invalid" class="error-status">
+                                                {{'validate-avatar_url_invalid' | translate}}
+                                            </div> 
+                                        </div>
+                                    </div>
+                                    <div class="col-1">
+                                        <button class="btn btn-icon text-info" title="{{'user-change_avatar-btn_title' | translate}}" (click)="openChangeAvtModal()"><i class="mdi mdi-upload"></i></button>
                                     </div>
                                 </div>
                             </div>
