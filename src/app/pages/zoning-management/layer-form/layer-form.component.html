@@ -59,7 +59,7 @@
                                         <td *ngFor="let data of listDataShow" class="text-center">{{item[data]}}</td>
                                         <td class="text-center">
                                             <button class="btn btn-action" title="{{'global_view-detail' | translate}}"
-                                                (click)="openDetailComponent(item.id)">
+                                                (click)="openDetailComponent(item)">
                                                 <span class="mdi mdi-eye text-success"></span>
                                             </button>
                                             <button class="btn btn-action" title="{{'global_edit' | translate}}"

@@ -75,7 +75,7 @@ export class IndustrialClusterDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.industrialClustersDetailService.getList(sortBy, sortOrder, searchKey, '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listIndustrialClustersDetail = result.data;

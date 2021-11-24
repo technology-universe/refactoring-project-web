@@ -77,7 +77,7 @@ export class LpgDetailComponent implements OnInit {
   searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
     try {
       // lấy danh sách phân bổ quy hoạch ở đây
-      this.lpgDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.lpgDetailService.getList(sortBy, sortOrder, searchKey, '', '').subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.listLpgDetail = result.data;

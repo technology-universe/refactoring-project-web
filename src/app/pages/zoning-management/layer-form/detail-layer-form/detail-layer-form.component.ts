@@ -10,6 +10,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LayerFieldsModel } from '@shared/models/layerlist.model';
 import { PopupConfig } from '@app/pages/zoning-management/reused/popup-data/poup-data.config';
 import { Basic } from '@core/lib/basic';
+import { LayerFormDetailService } from '@app/pages/zoning-management/shared/services/layer-form-detail.service';
+
 
 @Component({
     selector: 'detail-layer-form',
@@ -17,22 +19,26 @@ import { Basic } from '@core/lib/basic';
     styleUrls: ['./detail-layer-form.component.scss']
 })
 export class DetailLayerFormComponent implements OnInit {
-    @Input() marketId: string;
     @Output() onClose = new EventEmitter<object>();
     @ViewChild(LayerFormCreateComponent) _create;
     @ViewChild(ConfirmModalComponent) _deleteModal;
-    @ViewChild(LayerFormDetailComponent) _detailComponent;
+    @ViewChild(LayerFormDetailComponent) _detailList;
     @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
     dataDetail: any; // = this.service.sample;
     isHidden: boolean = true;
 
     title: string;
-    subTitle: string;
+    titleDelete: string;
+    subTitleDelete: string;
     modalType: string;
+    objType: string;
+    listTypes: any[] = [];
+    layerCode: string;
 
     listCareer: string;
     planningId: string;
+    planningCode: string;
     service: any;
     layerFields: LayerFieldsModel[] = [];
     listLeft: any[] = [];
@@ -42,7 +48,7 @@ export class DetailLayerFormComponent implements OnInit {
 
     constructor(public toast: ToastrService,
         public activatedRoute: ActivatedRoute, public translate: TranslateService,
-        private authService: AuthService) {
+        private authService: AuthService, private layerFormDetailService: LayerFormDetailService) {
     }
     ngOnInit(): void {
     }
@@ -52,17 +58,25 @@ export class DetailLayerFormComponent implements OnInit {
         this.close();
     }
 
-    open(planningId, service, layerFields) {
+    open(data) {
         this.isHidden = false;
         this.layerFields = [];
         this.listLeft = [];
         this.listRight = [];
         // this.service.marketId = this.marketId;
-        this.planningId = planningId;
-        this.service = service;
-        this.layerFields = layerFields;
+        console.log({ datatransfer: data });
+        this.planningId = data.planningId;
+        this.planningCode = data.planningCode;
+        this.service = data.service;
+        this.layerFields = data.layerFields;
+        this.titleDelete = data.titleDetele;
+        this.subTitleDelete = data.subTitleDelete;
+        this.title = data.titleDetail;
+        this.objType = data.objType;
+        this.layerCode = data.layerCode;
         this.separateFields();
         this.getDetail();
+        this.getObjTypeByObjClass(this.objType);
     }
 
     close() {
@@ -105,16 +119,27 @@ export class DetailLayerFormComponent implements OnInit {
         }
         return res;
     }
+
+    getValuePlanning(field) {
+        let res = '';
+        for (let check of this._showDetailPlanning) {
+            if (check.field.toLowerCase() == field.toLowerCase()) {
+                res = check.value;
+                break;
+            }
+        }
+        return res;
+    }
     //#endregion event form
 
     //#region get data & exec event
     getDetail() {
         try {
-            this.service.getDetail(this.marketId).subscribe(rs => {
+            this.service.getDetail(this.planningId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.dataDetail = result.data;
-                    console.log({ dataDetail: this.dataDetail });
+                    // console.log({ dataDetail: this.dataDetail });
                     for (const [key, value] of Object.entries(this.dataDetail)) {
                         for (let field of this.listLeft) {
                             if (key.toLowerCase() == field.code.toLowerCase()) {
@@ -141,20 +166,18 @@ export class DetailLayerFormComponent implements OnInit {
     }
 
     edit() {
-        this._create.marketId = this.marketId;
+        this._create.marketId = this.planningId;
         this._create.open();
     }
 
     closeCreateComponent() {
-        this.marketId = this.service.marketId;
+        this.planningId = this.service.marketId;
         this.getDetail();
     }
 
     delete() {
-        this.title = "zoning-management-market-confirmdelete_title";
-        this.subTitle = "zoning-management-market-confirmdelete_subtitle";
         this.modalType = "delete";
-        this._deleteModal.open(this.marketId);
+        this._deleteModal.open(this.planningId);
     }
 
     submit() {
@@ -189,26 +212,28 @@ export class DetailLayerFormComponent implements OnInit {
 
     //#region planning detail form
     openPlanningDetail(type: string) {
-        if (type == 'CHO_MOI') {
-            this._detailComponent.numOfdataDetail = this.dataDetail.numOfEtlMark;
-        }
-        else if (type == 'CHO_GIAITOA') {
-            this._detailComponent.numOfdataDetail = this.dataDetail.numOfDslMark;
-        }
-        else if (type == 'CHO_NANGCAP') {
-            this._detailComponent.numOfdataDetail = this.dataDetail.numOfUpgMark;
-        }
-        else if (type == 'CHO_DUAKHOIQH') {
-            this._detailComponent.numOfdataDetail = this.dataDetail.numOfMarkCanPln;
-        }
-        else { }
-        this._detailComponent.marketCode = this.dataDetail.code;
-        this._detailComponent.typeMarket = type;
-        this._detailComponent.open();
+        console.log({codeSelect: type});
+        // if (type == 'CHO_MOI') {
+        //     this._detailList.numOfdataDetail = this.dataDetail.numOfEtlMark;
+        // }
+        // else if (type == 'CHO_GIAITOA') {
+        //     this._detailList.numOfdataDetail = this.dataDetail.numOfDslMark;
+        // }
+        // else if (type == 'CHO_NANGCAP') {
+        //     this._detailList.numOfdataDetail = this.dataDetail.numOfUpgMark;
+        // }
+        // else if (type == 'CHO_DUAKHOIQH') {
+        //     this._detailList.numOfdataDetail = this.dataDetail.numOfMarkCanPln;
+        // }
+        // else { }
+        // this._detailList.marketCode = this.dataDetail.code;
+        // this._detailList.typeMarket = type;
+        this._detailList.open(type, this.planningCode, this.layerCode);
+
     }
 
     closeDetail() {
-        this.marketId = this.service.marketId;
+        this.planningId = this.service.marketId;
         this.getDetail();
     }
 
@@ -219,7 +244,39 @@ export class DetailLayerFormComponent implements OnInit {
 
     unHide() {
         this.isHidden = false;
-        this._detailComponent.unHide();
+        this._detailList.unHide();
+    }
+
+    getObjTypeByObjClass(type: string) {
+        try {
+            this.layerFormDetailService.getDetailTypeByObjClass(type).subscribe(rs => {
+                let result = rs as ApiReturnModel;
+                if (result.code == 0) {
+                    this.listTypes = result.data;
+                    let type1 = Object.assign({}, ...this.listTypes).name;
+
+                    // console.log(type1);
+
+                    //   if (this.marketId == "" || this.marketId === undefined) {
+                    //     this.actionFormGroup.patchValue({
+                    //       foodCode: this.marketCode,
+                    //       marketDetailType: type1
+                    //     })
+                    //     this.isCreatePage = true
+                    //   }
+                    //   else {
+                    //     // this.loadData(this.marketId);
+                    //     // this.isCreatePage = false;
+                    //   }
+                } else {
+                    if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+                }
+            }, error => {
+                this.toast.error(error.statusText);
+            })
+        } catch (error) {
+            this.toast.error(error.statusText);
+        }
     }
     //#endregion planning detail form
 

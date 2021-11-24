@@ -39,7 +39,7 @@ export class LogisticDetailService {
         this.token = CacheAll.getCookie("token");
     }
 
-    getList(sortBy: string, sortOrder: string, searchKey: string) {
+    getList(sortBy: string, sortOrder: string, searchKey: string, planningCode: string, planningType: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
@@ -48,6 +48,8 @@ export class LogisticDetailService {
         const url = this.apiUrl.concat(Constant.ITP_LOGISTIC_DET_LIST).replace("{searchKey}", searchKey)
             .replace("{sortBy}", sortBy)
             .replace("{sortOrder}", sortOrder)
+			.replace("{planningCode}", planningCode)
+            .replace("{planningType}", planningType)
         return this.http.get(url, { headers: headers });
     }
 

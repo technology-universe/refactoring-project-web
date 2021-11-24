@@ -185,14 +185,14 @@ export class LayerFormDetailService {
         return this.http.get(url, { headers: headers });
     }
 
-    getMarketDetailTypeByObjClass(type: string) {
+    getDetailTypeByObjClass(type: string) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token
         });
 
         const url = this.apiUrl.concat(Constant.OBJ_TYPE_OBJ_CLASS)
-            .replace('{objClass}', type)
+            .replace('{objClass}', type);
         return this.http.get(url, { headers: headers });
     }
 

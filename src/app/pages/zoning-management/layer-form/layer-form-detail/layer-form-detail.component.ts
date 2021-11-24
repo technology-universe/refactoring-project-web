@@ -7,14 +7,26 @@ import { TranslateService } from '@ngx-translate/core';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { FormGroup } from '@angular/forms';
 import { StageService } from '@app/pages/zoning-management/shared/services/stage.service';
-//import { IndustrialClusterDetailModel } from '../../shared/models/industrial-clusters-detail.model';
-//import { MarketCreateComponent } from '../market-create/market-create.component';
-//import { MarketDetailCreateComponent } from './market-detail-create/market-detail-create.component';
 import { LayerFormDetailCreateComponent } from './layer-form-detail-create/layer-form-detail-create.component';
-import { MarketDetailService } from '../../shared/services/market-detail.service';
-import { MarketDetailModel } from '../../shared/models/market.model';
-//import { MarketDetailDetailComponent } from './market-detail-detail/market-detail-detail.component';
+import { ChemistryExplosiveDetailService } from '@app/pages/zoning-management/shared/services/chemistry-explosive-detail.service';
+import { ElecEnergyDetailService } from '@app/pages/zoning-management/shared/services/elec-energy-detail.service';
+import { FoodDetailService } from '@app/pages/zoning-management/shared/services/food-detail.service';
+import { IndustrialClustersDetailService } from '@app/pages/zoning-management/shared/services/industrial-clusters-detail.service';
+import { IndustrialParkDetailService } from '@app/pages/zoning-management/shared/services/industrial-park-detail.service';
+import { LogisticDetailService } from '@app/pages/zoning-management/shared/services/logistic-detail.service';
+import { LpgDetailService } from '@app/pages/zoning-management/shared/services/lpg-detail.service';
+import { MallDetailService } from '@app/pages/zoning-management/shared/services/mall-detail.service';
+import { MarketDetailService } from '@app/pages/zoning-management/shared/services/market-detail.service';
+import { MechMetalDetailService } from '@app/pages/zoning-management/shared/services/mech-metal-detail.service';
+import { MiningMineralDetailService } from '@app/pages/zoning-management/shared/services/mining-mineral-detail.service';
+import { PetrolDetailService } from '@app/pages/zoning-management/shared/services/petrol-detail.service';
+import { SupermarketDetailService } from '@app/pages/zoning-management/shared/services/supermarket-detail.service';
+import { TradeSectorDetailService } from '@app/pages/zoning-management/shared/services/trade-sector-detail.service';
 import { LayerFormDetailDetailComponent } from './layer-form-detail-detail/layer-form-detail-detail.component';
+import { AuthService } from '@core/services/auth/auth.service';
+import { LayerFieldsModel } from '@shared/models/layerlist.model';
+import { LayerListService } from '@app/pages/zoning-management/shared/services/layerlist.service';
+import { Basic } from '@core/lib/basic';
 
 @Component({
   selector: 'layer-form-detail',
@@ -22,23 +34,21 @@ import { LayerFormDetailDetailComponent } from './layer-form-detail-detail/layer
   styleUrls: ['./layer-form-detail.component.scss']
 })
 export class LayerFormDetailComponent implements OnInit {
-
-  
-  /********************************
-  **Component hiển thị giao diện**
-  ********************************/
-  @ViewChild(LayerFormDetailCreateComponent) _marketDetailCreate;
+  /***************************************************
+  **Component hiển thị giao diện danh sách quy hoạch**
+  ****************************************************/
+  @ViewChild(LayerFormDetailCreateComponent) _detailCreate;
   @ViewChild(ConfirmModalComponent) deleteModal;
   @ViewChild(LayerFormDetailDetailComponent) _detailComponent
 
-  @Input() marketCode: string;
-  @Input() typeMarket: string;
   @Input() numOfMarketDetail: string;
   @Output() onClose = new EventEmitter<object>();
   @Output() choseLocationIndCltDet = new EventEmitter<object>();
 
   //#region variable constant
-  listMarketDetail: MarketDetailModel[] = [];
+  listPlanningDetail: any[] = [];
+  planningType: string;
+  planningCode: string;
 
   page: number = 1;
   pageSize: number = 10;
@@ -53,21 +63,43 @@ export class LayerFormDetailComponent implements OnInit {
   isShowDetail: boolean = false;
   isShowIndCltDetailCreate: boolean = false;
   actionFormGroup: FormGroup;
-
   title: string;
-  subTitle: string;
+  titleDelete: string;
+  subTitleDelete: string;
+  notifyDeteleSuccess: string;
   modalType: string;
+  objType: string;
+  services: any;
+  layerCode: string;
 
   marketId: string;
   isCreatePage: boolean;
+  layerFields: LayerFieldsModel[] = [];
+  listHeader: any;
+  listDataShow: any[] = [];
   //#endregion
 
   constructor(public toast: ToastrService, public translate: TranslateService, public stageService: StageService,
-    public activatedRoute: ActivatedRoute,
-    private marketDetailService: MarketDetailService) {
+    public activatedRoute: ActivatedRoute, private authService: AuthService,
+    private chemistryExplosiveDetailService: ChemistryExplosiveDetailService,
+    private elecEnergyDetailService: ElecEnergyDetailService,
+    private foodDetailService: FoodDetailService,
+    private industrialClustersDetailService: IndustrialClustersDetailService,
+    private industrialParkDetailService: IndustrialParkDetailService,
+    private logisticDetailService: LogisticDetailService,
+    private lpgDetailService: LpgDetailService,
+    private mallDetailService: MallDetailService,
+    private marketDetailService: MarketDetailService,
+    private mechMetalDetailService: MechMetalDetailService,
+    private miningMineralDetailService: MiningMineralDetailService,
+    private petrolDetailService: PetrolDetailService,
+    private supermarketDetailService: SupermarketDetailService,
+    private tradeSectorDetailService: TradeSectorDetailService,
+    private layerListService: LayerListService
+  ) {
     this.activatedRoute.queryParams.subscribe(data => {
       this.page = data.page ? parseInt(data.page) : 1;
-      // this.searchKey = data.searchKey ? data.searchKey : this.marketCode;
+      // this.searchKey = data.searchKey ? data.searchKey : this.planningCode;
       this.sortOrder = data.sort ? data.sort : "asc";
       this.sortBy = data.sortBy ? data.sortBy : "code";
     })
@@ -77,17 +109,18 @@ export class LayerFormDetailComponent implements OnInit {
   }
 
   //#region load data & crud data
-  searchData(sortBy: string, sortOrder: string, searchKey: string, type?: string) {
+  searchData(sortBy: string, sortOrder: string, searchKey: string) {
     try {
-      // lấy danh sách phân bổ quy hoạch ở đây
-      this.marketDetailService.getList(sortBy, sortOrder, searchKey).subscribe(rs => {
+      this.listPlanningDetail = [];
+      this.services.getList(sortBy, sortOrder, searchKey, this.planningCode, this.planningType).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.listMarketDetail = result.data;
-          this.listMarketDetail = this.listMarketDetail.filter(item => item.typeDetail.code === type
-                                               && item.marketsCode == this.marketCode);
+          this.listPlanningDetail = result.data;
+          console.log({ listPlanningDetail: this.listPlanningDetail, planningCode: this.planningCode, planningType: this.planningType });
+          // this.listPlanningDetail = this.listPlanningDetail.filter(item => item.typeDetail.code === type); //&& item.marketsCode == this.planningCode
+          this.getLayerFields(this.layerCode, '');
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -98,14 +131,12 @@ export class LayerFormDetailComponent implements OnInit {
   }
 
   search($event) {
-    this.page = 1
-    this.searchKey = $event['search_string']
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+    this.page = 1;
+    this.searchKey = $event['search_string'];
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
 
   delete(id: string) {
-    this.title = "zoning-management-market-det-confirmdelete_title";
-    this.subTitle = "zoning-management-market-det-confirmdelete_subtitle";
     this.modalType = "delete";
     this.deleteModal.open(id);
   }
@@ -116,10 +147,10 @@ export class LayerFormDetailComponent implements OnInit {
       this.marketDetailService.delete($event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('zoning-management-market-det-delete-success'));
-          this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+          this.toast.success(this.notifyDeteleSuccess);
+          this.searchData(this.sortBy, this.sortOrder, this.searchKey);
         } else {
-          this.toast.error(result.message);
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.toast.error(error.statusText);
@@ -131,11 +162,14 @@ export class LayerFormDetailComponent implements OnInit {
   //#endregion
 
   //#region event emitter
-  open() {
+  open(planningType: string, planningCode: string, layerCode: string) {
     this.isHidden = false;
-    if (this.marketCode !== "") {
+    this.planningType = planningType;
+    this.planningCode = planningCode;
+    this.setTitle(layerCode);
+    if (this.planningCode !== "") {
       this.isCreatePage = false;
-      this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+      this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     } else {
       this.isCreatePage = true;
     }
@@ -143,11 +177,12 @@ export class LayerFormDetailComponent implements OnInit {
 
   close() {
     this.isHidden = true;
+    this.listDataShow = [];
     this.onClose.emit();
   }
 
   back() {
-    this.close()
+    this.close();
   }
 
   choseLocation() {
@@ -157,15 +192,15 @@ export class LayerFormDetailComponent implements OnInit {
 
   unHide() {
     this.isHidden = false;
-    this._marketDetailCreate.unHide();
+    this._detailCreate.unHide();
   }
   //#endregion
 
-  //#region industrial cluster detail create
+  //#region planning detail create
   openMarketDetailCreate(marketDetId: string, isEdit: number) {
     if (marketDetId == '' && isEdit == 1) {
-      let parent = this.numOfMarketDetail
-      let child = this.listMarketDetail.length
+      let parent = this.numOfMarketDetail;
+      let child = this.listPlanningDetail.length;
       if (parent == null || parent == '') {
         // DO NOTHING
       }
@@ -180,34 +215,260 @@ export class LayerFormDetailComponent implements OnInit {
       }
     }
     if (!this.isShowIndCltDetailCreate) {
-      this._marketDetailCreate.marketCode = this.marketCode;
-      this._marketDetailCreate.typeMarket = this.typeMarket;
+      this._detailCreate.planningCode = this.planningCode;
+      this._detailCreate.planningType = this.planningType;
 
       this.marketId = marketDetId;
-      this._marketDetailCreate.marketId = this.marketId;
-      this._marketDetailCreate.open();
+      this._detailCreate.marketId = this.marketId;
+      this._detailCreate.open();
       this.isShowIndCltDetailCreate = !this.isShowIndCltDetailCreate;
     }
-    else this._marketDetailCreate.close();
+    else this._detailCreate.close();
   }
 
   closeMarketDetailCreate() {
-    this.typeMarket = this._marketDetailCreate.typeMarket
-    this.marketCode = this._marketDetailCreate.marketCode
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+    this.planningType = this._detailCreate.planningType;
+    this.planningCode = this._detailCreate.planningCode;
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
     this.isShowIndCltDetailCreate = false;
   }
-  //#endregion
 
   openDetailComponent(id: string) {
-    this._detailComponent.marketDetailId = id
-    this._detailComponent.marketCode = this.marketCode
-    this._detailComponent.typeMarket = this.typeMarket;
-    this._detailComponent.open()    
+    this._detailComponent.marketDetailId = id;
+    this._detailComponent.planningCode = this.planningCode;
+    this._detailComponent.planningType = this.planningType;
+    this._detailComponent.open();
   }
 
   closeDetailComponent() {
-    this.searchData(this.sortBy, this.sortOrder, this.searchKey, this.typeMarket);
+    this.searchData(this.sortBy, this.sortOrder, this.searchKey);
   }
+
+  getLayerFields(layerCode, layerSubCode) {
+    this.listDataShow = [];
+    this.layerFields = [];
+    try {
+      this.layerListService.getLayerFields(layerCode, layerSubCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.layerFields = result.data as LayerFieldsModel[];
+          this.layerFields = result.data.filter(item => item.allowShare === 1);
+          this.listHeader = this.layerFields.filter(item => item.required === 3);
+          for (let i = 0; i < this.listHeader.length; i++) {
+            let code = Basic.lowercaseFirstLetter(this.listHeader[i].code);
+            this.listDataShow.push(code);
+          }
+          //console.log({ layerFields: this.layerFields, listHeader: this.listHeader, listDataShow: this.listDataShow });
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+
+  setTitle(layerCode: string) {
+    this.layerCode = layerCode;
+    console.log({ typePlannning: this.planningType });
+
+    switch (this.planningType) {
+      case "CHO_MOI":
+        this.title = this.translate.instant('zoning-management-market-det-est');
+        break;
+      case "CHO_GIAITOA":
+        this.title = this.translate.instant('zoning-management-market-det-dis');
+        break;
+      case "CHO_NANGCAP":
+        this.title = this.translate.instant('zoning-management-market-det-upg');
+        break;
+      case "CHO_DUAKHOIQH":
+        this.title = this.translate.instant('zoning-management-market-det-can');
+        break;
+      case "CCN_MOI":
+        this.title = this.translate.instant('zoning-management-ind-clt-det-new');
+        break;
+      case "CCN_CHINHTRANG":
+        this.title = this.translate.instant('zoning-management-ind-clt-det-upgrade');
+        break;
+      case "CCN_MORONG":
+        this.title = this.translate.instant('zoning-management-ind-clt-det-expand');
+        break;
+      case "KCN_MOI":
+        this.title = this.translate.instant('zoning-management-ind-park-det-new');
+        break;
+      case "KCN_CHINHTRANG":
+        this.title = this.translate.instant('zoning-management-ind-park-det-upgrade');
+        break;
+      case "KCN_MORONG":
+        this.title = this.translate.instant('zoning-management-ind-park-det-expand');
+        break;
+      case "LPG_KHOMOI":
+        this.title = this.translate.instant('zoning-management-lpg-det-warehouse');
+        break;
+      case "LPG_TRAMCHIETNAPMOI":
+        this.title = this.translate.instant('zoning-management-lpg-det-filling');
+        break;
+      case "LPG_KHOTHANHPHAMMOI":
+        this.title = this.translate.instant('zoning-management-lpg-det-finish-product');
+        break;
+      case "LPG_TRAMDUONGONGMOI":
+        this.title = this.translate.instant('zoning-management-lpg-det-pipeline');
+        break;
+      case "LPG_TRAMOTOMOI":
+        this.title = this.translate.instant('zoning-management-lpg-det-car-station');
+        break;
+      case "LPG_CUAHANGMOI":
+        this.title = this.translate.instant('zoning-management-lpg-det-gas-station');
+        break;
+      case "TTTM_MOI":
+        this.title = this.translate.instant('zoning-management-mall-det-est');
+        break;
+      case "TTTM_GIAITOA":
+        this.title = this.translate.instant('zoning-management-mall-det-dis');
+        break;
+      case "TTTM_NANGCAP":
+        this.title = this.translate.instant('zoning-management-mall-det-upg');
+        break;
+      case "TTTM_DUAKHOIQH":
+        this.title = this.translate.instant('zoning-management-mall-det-can');
+        break;
+      case "PETROL_CUAHANGMOI":
+        this.title = this.translate.instant('zoning-management-petrol-det-store');
+        break;
+      case "PETROL_KHOMOI":
+        this.title = this.translate.instant('zoning-management-petrol-det-storage');
+        break;
+      case "SIEUTHI_MOI":
+        this.title = this.translate.instant('zoning-management-supermarket-det-est');
+        break;
+      case "SIEUTHI_GIAITOA":
+        this.title = this.translate.instant('zoning-management-supermarket-det-dis');
+        break;
+      case "SIEUTHI_NANGCAP":
+        this.title = this.translate.instant('zoning-management-supermarket-det-upg');
+        break;
+      case "SIEUTHI_DUAKHOIQH":
+        this.title = this.translate.instant('zoning-management-supermarket-det-can');
+        break;
+
+      default:
+        break;
+    }
+    switch (layerCode) {
+      case "ITPIndustrialClusterDetail":
+        this.services = this.industrialClustersDetailService;
+        this.titleDelete = "zoning-managementind-ind-cluster-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-ind-cluster-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-cluster-delete-success');
+        this.objType = 'IndustrialClustersType';
+        break;
+      case "ITPIndustrialParkDetail":
+        this.services = this.industrialParkDetailService;
+        this.titleDelete = "zoning-management-ind-park-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-ind-park-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-ind-park-delete-success');
+        this.objType = 'IndustrialParksType';
+        break;
+      case "ITPMarketDetail":
+        this.services = this.marketDetailService;
+        this.titleDelete = "zoning-management-market-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-market-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-market-delete-success');
+        this.objType = 'MarketTypeDetail';
+        break;
+      case "ITPSuperMarketDetail":
+        this.services = this.supermarketDetailService;
+        this.titleDelete = "zoning-management-supermarket-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-supermarket-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-supermarket-delete-success');
+        this.objType = 'SuperMarketTypeDetail';
+        break;
+      case "ITPMallDetail":
+        this.services = this.mallDetailService;
+        this.titleDelete = "zoning-management-mall-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-mall-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-mall-delete-success');
+        this.objType = 'MallType';
+        break;
+      case "ITPBusinessLPGDetail":
+        this.services = this.lpgDetailService;
+        this.titleDelete = "zoning-management-lpg-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-lpg-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-lpg-delete-success');
+        this.objType = '';
+        break;
+      case "ITPPetrolDetail":
+        this.services = this.petrolDetailService;
+        this.titleDelete = "zoning-management-petrol-confirmdelete_title";
+        this.subTitleDelete = "zoning-management-petrol-confirmdelete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-petrol-delete-success');
+        this.objType = 'PetrolTypeDetail';
+        break;
+      case "ITPTradeSectorDetail":
+        this.title = this.translate.instant('zoning-management-trade-sector-planning');
+        this.services = this.tradeSectorDetailService;
+        this.titleDelete = "zoning-management-trade-sector-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-trade-sector-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-trade-sector-delete-success');
+        this.objType = '';
+        break;
+      case "ITPElectricityEnergyDetail":
+        this.title = this.translate.instant('zoning-management-electricity-energy-planning');
+        this.services = this.elecEnergyDetailService;
+        this.titleDelete = "zoning-management-electricity-energ-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-electricity-energ-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-electricity-energy-delete-success');
+        this.objType = '';
+        break;
+      case "ITPLogisticsServiceDetail":
+        this.title = this.translate.instant('zoning-management-logistics-service-planning');
+        this.services = this.logisticDetailService;
+        this.titleDelete = "zoning-management-logistics-service-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-logistics-service-delete-success');
+        this.objType = '';
+        break;
+      case "ITPMechMetalDetail":
+        this.title = this.translate.instant('zoning-management-mechanical-metallurgical-planning');
+        this.services = this.mechMetalDetailService;
+        this.titleDelete = "zoning-management-logistics-service-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-logistics-service-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-mechanical-metallurgical-delete-success');
+        this.objType = '';
+        break;
+      case "ITPFoodDetail":
+        this.title = this.translate.instant('zoning-management-food-planning');
+        this.services = this.foodDetailService;
+        this.titleDelete = "zoning-management-food-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-food-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-food-delete-success');
+        this.objType = '';
+        break;
+      case "ITPMiningMineralDetail":
+        this.title = this.translate.instant('zoning-management-mining-mineral-planning');
+        this.services = this.miningMineralDetailService;
+        this.titleDelete = "zoning-management-mining-mineral-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-mining-mineral-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-mining-mineral-delete-success');
+        this.objType = '';
+        break;
+      case "ITPChemistryExplosivesDetail":
+        this.title = this.translate.instant('zoning-management-chemistry-explosives-planning');
+        this.services = this.chemistryExplosiveDetailService;
+        this.titleDelete = "zoning-management-chemistry-explosives-confirm-delete_title";
+        this.subTitleDelete = "zoning-management-chemistry-explosives-confirm_delete_subtitle";
+        this.notifyDeteleSuccess = this.translate.instant('zoning-management-chemistry-explosives-delete-success');
+        this.objType = '';
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  //#endregion
 
 }

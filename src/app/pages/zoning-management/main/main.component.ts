@@ -924,67 +924,81 @@ export class MainComponent implements AfterViewInit {
     // this._layerlist.listLayers = this._layerlist.getSelectedLayers().filter((element, index, array) => array.indexOf(element) !== index);
     //this._layerlist.getSelectedLayers().filter((item, index) => this._layerlist.getSelectedLayers().indexOf(item) !== index);
     if (this._layerlist.getSelectedLayers().length === 1) {
-      switch (this.selectedFeatureLayer[0].code) {
-        case "ITPIndustrialClusterDetail":
-          this.openIndustrialCluster();
-          this.closeOtherWidgets("industrial-cluster");
-          break;
-        case "ITPIndustrialParkDetail":
-          this.openIndustrialPark();
-          this.closeOtherWidgets("industrial-park");
-          break;
-        case "ITPMarketDetail":
-          this.openMarket();
-          this.closeOtherWidgets("market");
-          break;
-        case "ITPSuperMarketDetail":
-          this.openSuperMarket();
-          this.closeOtherWidgets("supermarket");
-          break;
-        case "ITPMallDetail":
-          this.openMall();
-          this.closeOtherWidgets("mall");
-          break;
-        case "ITPPetrolDetail":
-          this.openPetrol();
-          this.closeOtherWidgets("petrol");
-          break;
-        case "ITPBusinessLPGDetail":
-          this.openLpg();
-          this.closeOtherWidgets("lpg");
-          break;
-        case "ITPTradeSectorDetail":
-          this.openTradeSector();
-          this.closeOtherWidgets("tradesector");
-          break;
-        case "ITPElectricityEnergyDetail":
-          // this.openLayerForm('ITPElectricityAndEnergyDetail');
-          this.openElectricityEnergy();
-          this.closeOtherWidgets("electricityenergy");
-          break;
-        case "ITPLogisticDetail":
-          this.openLogistic();
-          this.closeOtherWidgets("tradesector");
-          break;
-        case "ITPFoodDetail":
-          this.openFood();
-          this.closeOtherWidgets("food");
-          break;
-        case "ITPMiningMineralDetail":
-          this.openMiningMineral();
-          this.closeOtherWidgets("mining-mineral");
-          break;
-        case "ITPChemistryExplosiveDetail":
-          this.openChemistryExplosive();
-          this.closeOtherWidgets("chemistry-explosive");
-          break;
-        case "ITPMechMetalDetail":
-          this.openMechMetal();
-          this.closeOtherWidgets("mech-metal");
-          break;
-        default:
-          break;
-      }
+      this.openLayerForm(this.selectedFeatureLayer[0].code);
+      // switch (this.selectedFeatureLayer[0].code) {
+      //   case "ITPIndustrialClusterDetail":
+      //     this.openLayerForm('ITPIndustrialClusterDetail');
+      //     this.openIndustrialCluster();
+      //     this.closeOtherWidgets("industrial-cluster");
+      //     break;
+      //   case "ITPIndustrialParkDetail":
+      //     this.openLayerForm('ITPIndustrialParkDetail');
+      //     // this.openIndustrialPark();
+      //     this.closeOtherWidgets("industrial-park");
+      //     break;
+      //   case "ITPMarketDetail":
+      //     this.openLayerForm('ITPMarketDetail');
+      //     this.openMarket();
+      //     this.closeOtherWidgets("market");
+      //     break;
+      //   case "ITPSuperMarketDetail":
+      //     this.openLayerForm('');
+      //     this.openSuperMarket();
+      //     this.closeOtherWidgets("supermarket");
+      //     break;
+      //   case "ITPMallDetail":
+      //     this.openLayerForm('ITPMallDetail');
+      //     // this.openMall();
+      //     this.closeOtherWidgets("mall");
+      //     break;
+      //   case "ITPPetrolDetail":
+      //     this.openLayerForm('');
+      //     // this.openPetrol();
+      //     this.closeOtherWidgets("petrol");
+      //     break;
+      //   case "ITPBusinessLPGDetail":
+      //     this.openLayerForm('');
+      //     // this.openLpg();
+      //     this.closeOtherWidgets("lpg");
+      //     break;
+      //   case "ITPTradeSectorDetail":
+      //     this.openLayerForm('');
+      //     // this.openTradeSector();
+      //     this.closeOtherWidgets("tradesector");
+      //     break;
+      //   case "ITPElectricityEnergyDetail":
+      //     this.openLayerForm('ITPElectricityAndEnergyDetail');
+      //     // this.openElectricityEnergy();
+      //     this.closeOtherWidgets("electricityenergy");
+      //     break;
+      //   case "ITPLogisticDetail":
+      //     this.openLayerForm('');
+      //     this.openLogistic();
+      //     this.closeOtherWidgets("tradesector");
+      //     break;
+      //   case "ITPFoodDetail":
+      //     this.openLayerForm('');
+      //     this.openFood();
+      //     this.closeOtherWidgets("food");
+      //     break;
+      //   case "ITPMiningMineralDetail":
+      //     this.openMiningMineral();
+      //     this.openLayerForm('');
+      //     this.closeOtherWidgets("mining-mineral");
+      //     break;
+      //   case "ITPChemistryExplosiveDetail":
+      //     this.openChemistryExplosive();
+      //     this.openLayerForm('');
+      //     this.closeOtherWidgets("chemistry-explosive");
+      //     break;
+      //   case "ITPMechMetalDetail":
+      //     // this.openMechMetal();
+      //     this.openLayerForm('');
+      //     this.closeOtherWidgets("mech-metal");
+      //     break;
+      //   default:
+      //     break;
+      // }
     } else if (this._layerlist.getSelectedLayers().length === 0) {
       this.toast.warning(this.translate.instant("zoning-management-chose-no-layer"));
     } else {
@@ -1463,7 +1477,7 @@ export class MainComponent implements AfterViewInit {
   // get industrical park by stage planning
   loadDataIndustrialPark(stage?: StageModel, layer?) {
     try {
-      this.industrialParkDetailService.getList("", "", "").subscribe(rs => {
+      this.industrialParkDetailService.getList("", "", "", "", "").subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           if (stage && stage.code !== "") {
