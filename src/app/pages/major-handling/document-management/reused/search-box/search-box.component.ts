@@ -1,5 +1,5 @@
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -12,7 +12,8 @@ import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'search-box',
   templateUrl: './search-box.component.html',
-  styleUrls: ['./search-box.component.scss']
+  styleUrls: ['./search-box.component.scss'],
+
 })
 export class SearchBoxDocumentComponent implements OnInit {
   actionFormGroup: FormGroup;
@@ -28,6 +29,8 @@ export class SearchBoxDocumentComponent implements OnInit {
   admProcedSector: any[] = [];
   formOfSubm:formOfSubm[]=[];
 
+  isHidden: boolean ;
+
   validAll: boolean = false;
   validFrom = {
     require : false,
@@ -40,6 +43,7 @@ export class SearchBoxDocumentComponent implements OnInit {
 
 
   @Output() submitDataOut = new EventEmitter<object>();
+
 
   selectboxTitle: string = "search-widget-selectbox_title-department";
 
@@ -74,6 +78,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     this.getListObjType();
     this.getListAdmPrcedSector();
     this.getListFormOfSub();
+
   }
   ngDoCheck() {
     let form = this.actionFormGroup.value;

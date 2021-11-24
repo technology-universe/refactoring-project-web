@@ -20,11 +20,12 @@
             <docs-status></docs-status>
             <!-- <h4 class="mt-4">{{'doc-management-search-box' | translate}}</h4> -->
             <div class="poButSear">
-                <button class="btn btn-success mt-3" (click)="showOrHiden = !showOrHiden">
+                <button class="btn btn-success mt-3" (click)="showOrHiden =!showOrHiden">
                     <span class="mdi mdi-magnify"></span> {{'doc-management-search-box' | translate}}</button>
             </div>
-
-            <search-box class="searbox" (submitDataOut)="submitSearch($event)" *ngIf="showOrHiden"></search-box>
+            <div *ngIf="showOrHiden" @enterExitRight>
+                <search-box class="searbox" (submitDataOut)="submitSearch($event)"></search-box>
+            </div>
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="table-responsive">

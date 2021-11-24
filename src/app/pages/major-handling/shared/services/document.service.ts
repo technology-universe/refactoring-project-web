@@ -10,12 +10,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { statisticPBDoc } from '../models/document.model';
 import { Constant as ContantDepartment } from '@app/core/constant/api-main/Constant';
 import { Constant } from '@core/constant/api-map/Constant';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DocumentService {
   token: string;
+
+
 
   constructor(private http: HttpClient,
     public translate: TranslateService
@@ -25,6 +28,9 @@ export class DocumentService {
   systemApiUrl = environment.SYSTEM_API_URL;
   mainApiUrl = environment.MAIN_API_URL;
   reportAPI = environment.REPORT_API_URL;
+
+
+
   createStatisticPBDoc(data: statisticPBDoc) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -210,4 +216,5 @@ export class DocumentService {
     }
 
     return url
-  }}
+  }
+}
