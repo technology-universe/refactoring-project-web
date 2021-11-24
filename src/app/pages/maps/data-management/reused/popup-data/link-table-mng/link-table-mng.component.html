@@ -25,7 +25,7 @@
                     <tbody *ngIf="showingData.length > 0">
                         <tr *ngFor="let data of showingData | slice: (page-1) * pageSize : page * pageSize">
                             <td style="height: 40px; font-size: .8rem;" *ngFor="let field of childFields" class="text-center">
-                                <span *ngIf="returnFieldData(field, data)"> {{returnFieldData(field, data)}} </span>
+                                <span *ngIf="returnFieldData(field, data)" [innerHTML]="returnFieldData(field, data)"></span>
                                 <i class="not-found-content" *ngIf="!returnFieldData(field, data)"> {{'global_no-infor'| translate}} </i>    
                             </td>
                             <td class="text-center">

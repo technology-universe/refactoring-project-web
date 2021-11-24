@@ -43,6 +43,9 @@ export class CriteriaConfigComponent implements OnInit {
     searchKey: string = ""
 
     current: Observable<any>;
+    
+    isChoosingAll: boolean = true;
+
     constructor(private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute,
         public toast: ToastrService, public basicService: BasicService, public translate: TranslateService,
         private treeService: TreeService, private bpService: BPService) {
@@ -51,42 +54,8 @@ export class CriteriaConfigComponent implements OnInit {
         this.admstrProcedId = localStorage.getItem('admstrProcedId');
         this.admstrProcedName = localStorage.getItem('admstrProcedName');
 
-        // this.activatedRoute.params.subscribe(params => {
-        //     this.admstrProcedId = params.admstrProcedId;
-        //     this.admstrProcedName = params.admstrProcedName;
-        //     this.admstrProcedSectorId = params.admstrProcedSectorId;
-        //     this.admstrProcedSectorName = params.admstrProcedSectorName;
-
-        // })
-        // this.admstrProcedData = {
-        //     admstrProcedSector: {
-        //         code: "LVVLN",
-        //         id: "d3885fc7-da18-4879-173c-08d95566f30e",
-        //         lgspId: "40",
-        //         name: "Vật liệu nổ công nghiệp, tiền chất thuốc nổ",
-        //         syncDate: "8/2/2021 12:00:00 AM",
-        //         syncStatus: "1",
-        //     },
-        //     admstrProced: {
-        //         data: {
-        //             admstrProcedSectorId: "b9d2ad86-493e-47c1-173f-08d95566f30e",
-        //             admstrSectorLgspId: "157",
-        //             code: "1494",
-        //             departmentCode: "QLTM",
-        //             id: "4a26bf9a-4601-4004-c4a1-08d9558b89ba",
-        //             lgspId: "1494",
-        //             name: "Cấp giấy phép mua bán nguyên liệu thuốc lá",
-        //             resolvedDate: "10",
-        //             sectorName: "Công nghiệp tiêu dùng",
-        //             syncDate: "10/12/2021 10:54:37 AM",
-        //             syncStatus: "1"
-        //         },
-        //         id: "4a26bf9a-4601-4004-c4a1-08d9558b89ba"
-        //     }
-        // }
         this.treeService = new TreeService();
         this.treeService.expandAll = true;
-        this.scrollHeight = window.innerHeight.toString() + "px";
     }
 
     async ngOnInit(): Promise<void> {
@@ -160,13 +129,16 @@ export class CriteriaConfigComponent implements OnInit {
                         this.treeService.nodeArray.push(treeNodeItem);
                     }
                     this.treeService.buildTree();
+                    this.isChoosingAll = false;
                     this.treeAdmstrProcedCriteria = this.treeService.treeNodes;
                 } else {
+                    this.isChoosingAll = false;
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
                 this.isLoadingRight = false;
             })
         } catch (error) {
+            this.isChoosingAll = false;
             this.toast.error(error.statusText);
             this.isLoadingRight = false;
         }
@@ -196,10 +168,7 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toLeft() {
-        if (this.selectedCriterias.length == 0) {
-
-        }
-        else {
+        if (this.selectedCriterias.length > 0) {
             for (let i = 0; i < this.selectedCriterias.length; i++) {
                 let data = {
                     id: null,
@@ -217,10 +186,8 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toLeftAll() {
-        if (this.treeCriterias.length == 0) {
-
-        }
-        else {
+        if (this.treeCriterias.length > 0) {
+            this.isChoosingAll = true;
             for (let i = 0; i < this.treeCriterias.length; i++) {
                 if (!this.treeCriterias[i].children) {
                     let data = {
@@ -266,10 +233,7 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toRight() {
-        if (this.selectedAdmstrProcedCriterias.length == 0) {
-
-        }
-        else {
+        if (this.selectedAdmstrProcedCriterias.length > 0){
             for (let i = 0; i < this.selectedAdmstrProcedCriterias.length; i++) {
                 await this.delete(this.selectedAdmstrProcedCriterias[i].data.id);
             }
@@ -279,10 +243,8 @@ export class CriteriaConfigComponent implements OnInit {
     }
 
     async toRightAll() {
-        if (this.treeAdmstrProcedCriteria.length == 0) {
-
-        }
-        else {
+        if (this.treeAdmstrProcedCriteria.length > 0) {
+            this.isChoosingAll = true;
             for (let i = 0; i < this.treeAdmstrProcedCriteria.length; i++) {
                 if (!this.treeAdmstrProcedCriteria[i].children) {
                     await this.delete(this.treeAdmstrProcedCriteria[i].data.id);

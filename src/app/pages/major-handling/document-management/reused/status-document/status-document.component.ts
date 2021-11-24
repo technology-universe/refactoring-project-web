@@ -2,8 +2,9 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { ToastrService } from 'ngx-toastr';
-import { statisticPBDoc } from '../model/model';
-import { DocumentService } from '../service/service-document.service';
+import { statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'status-document',
@@ -30,7 +31,7 @@ export class StatusDocumentComponent implements OnInit {
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
-    // public translate: TranslateService, 
+    public translate: TranslateService, 
     // private routerService: Router,
     // public activatedRoute: ActivatedRoute,
     // public basicService: BasicService,
@@ -45,9 +46,9 @@ export class StatusDocumentComponent implements OnInit {
       month: null,
       fromDate: null,
       toDate: null,
-      departmentCode: "all",
+      departmentCode: null,
       criteriaCode: "status",
-      admstrProcedCode: "all"
+      admstrProcedCode: null,
     }
     this.getAPIDoc(data);
 
@@ -69,7 +70,11 @@ export class StatusDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

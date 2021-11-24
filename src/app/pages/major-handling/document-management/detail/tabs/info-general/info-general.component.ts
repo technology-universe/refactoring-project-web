@@ -5,8 +5,9 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { docDetail } from '../../../reused/model/model';
-import { DocumentService } from '../../../reused/service/service-document.service';
+import { docDetail } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '../../../../shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'info-general',
@@ -30,6 +31,8 @@ export class InfoGeneralComponent implements OnInit {
     private documentService: DocumentService,
     public authService: AuthService,
     public toast: ToastrService,
+    public translate: TranslateService, 
+
   ) {
     this.actionFormGroup = new FormGroup({
       receiptNumber: new FormControl({ value: '', disabled: true }),
@@ -45,7 +48,6 @@ export class InfoGeneralComponent implements OnInit {
     });
     this.activatedRoute.params.subscribe(params => {
       this.selectedDocumentId = params.id;
-      // console.log(this.selectedDocumentId);
     })
   }
 
@@ -117,7 +119,11 @@ export class InfoGeneralComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -135,7 +141,11 @@ export class InfoGeneralComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -153,7 +163,11 @@ export class InfoGeneralComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -127,7 +127,8 @@ export class CreateLinkDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -135,6 +136,7 @@ export class CreateLinkDataComponent implements OnInit {
   }
 
   update(id: string, data){
+    // if (this.data.year === data["year"]) delete data["year"];
     try {
       this.extendedDataService.updateData(this.linkCode, id, data).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -146,7 +148,8 @@ export class CreateLinkDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

@@ -106,7 +106,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -207,7 +208,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -216,6 +218,8 @@ export class PopupDataComponent implements OnInit {
 
   checkNotSharingFields(layerFields: LayerFieldsModel[]) {
     //showing all layerfields & check basic || detail data
+    this._basicInforData = [];
+    this._detailInforData = [];
     for (let field of layerFields){
       if (this._basicInforFields.includes(field.code.toLowerCase())) {
         this._basicInforData[Basic.lowercaseFirstLetter(field.code)] = {
@@ -334,7 +338,8 @@ export class PopupDataComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -378,7 +383,8 @@ export class PopupDataComponent implements OnInit {
     //             link.remove();
     //         }, 100);
     //   }, error => {
-    //     this.toast.error(error.statusText);
+    //     if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+    //     else this.toast.error(error.statusText);
     //   })
     // } catch (error) {
     //   this.toast.error(error.statusText);

@@ -1,39 +1,27 @@
-<h4 class="mt-2">{{'doc-management-search-box' | translate}}</h4>
 <form class="form" [formGroup]='actionFormGroup'>
     <div class="row">
         <div class="col-lg-6 col-md-12">
-            <!-- <div class="row" *ngFor="let item of data">
-                <label for="{{item.key}}" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'{{item.name}}' |
-                    translate}}</label>
-                <div class="col-lg-8 col-md-7 boxInput">
-                    <input [type] = "item.type" class="form-control form-control-lg" id="{{item.key}}" formControlName="{{item.key}}"
-                        placeholder="{{'{{item.name}}' | translate}}">
-                </div>
-            </div> -->
+
             <div class="row ">
                 <label for="unit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'unit' |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="unit" formControlName="unit"
-                        placeholder="{{'unit' | translate}}">
+                        placeholder="{{'unit' | translate}}" >
                 </div>
             </div>
             <div class="row ">
                 <label for="sectors" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'economic-sectors' |
                     translate}}
                 </label>
-                <!-- <div class="col-lg-8 col-md-7 boxInput"> -->
                 <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3"
                     formControlName="sectors">
                     <option class="title" value="">---{{'economic-sectors' | translate}}---
                     </option>
-                    <!-- <option value="all">{{'statistic-range-all' | translate}}</option> -->
-                    <option *ngFor="let item of admProcedSector " value="{{item.code}}">{{item.name}}
+                    <option *ngFor="let item of admProcedSector " value="{{item.id}}">{{item.name}}
                     </option>
                 </select>
-                <!-- <input type="text" class="form-control form-control-lg" id="sectors" formControlName="sectors"
-                        placeholder="{{'economic-sectors' | translate}}"> -->
-                <!-- </div> -->
+
             </div>
             <div class="row ">
                 <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-type' |
@@ -73,22 +61,13 @@
                 </div>
             </div>
             <div class="row ">
-                <label for="fromDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'from-date'
-                    |
+                <label for="organization"
+                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-organization-unit' |
                     translate}}</label>
                 <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="date" class="form-control form-control-lg" id="fromDate" formControlName="fromDate"
-                        (ngModelChange)="onModelChangeForm($event)"
-                        [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
-                    <div *ngIf="validFrom.require" class="valid mt-1">
-                        {{'validate-start_date_require' |
-                        translate}}</div>
-                    <div *ngIf="validFrom.format" class="valid mt-1">
-                        {{'validate-format-start_date_require' |
-                        translate}}
-                    </div>
+                    <input type="text" class="form-control form-control-lg" id="organization"
+                        formControlName="organization" placeholder="{{'name-organization-unit' | translate}}">
                 </div>
-
             </div>
         </div>
         <div class="col-lg-6 col-md-12">
@@ -99,14 +78,9 @@
                     (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict" formControlName="district">
                     <option class="title" value="">{{'statistic-range_by_zone-district' | translate}}
                     </option>
-                    <!-- <option value="all">{{'statistic-range-all' | translate}}</option> -->
                     <option *ngFor="let item of districtName " value="{{item.code}}">{{item.name}}
                     </option>
                 </select>
-                <!-- <div class="col-lg-8 col-md-7 boxInput">
-                    <input type = "text" class="form-control form-control-lg" id="district"
-                        formControlName="district" placeholder="{{'district' | translate}}">
-                </div> -->
             </div>
             <div class="row ">
                 <label for="ward" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'ward' |
@@ -132,22 +106,38 @@
                         formControlName="namePersonSubmit" placeholder="{{'name-of-person-submit' | translate}}">
                 </div>
             </div>
-            <div class="row ">
-                <label for="organization"
-                    class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'name-organization-unit' |
-                    translate}}</label>
-                <div class="col-lg-8 col-md-7 boxInput">
-                    <input type="text" class="form-control form-control-lg" id="organization"
-                        formControlName="organization" placeholder="{{'name-organization-unit' | translate}}">
-                </div>
-            </div>
+
             <div class="row ">
                 <label for="typeSubmit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'type-submit' |
                     translate}}</label>
-                <div class="col-lg-8 col-md-7 boxInput">
+                <select class="custom-select form-control mb-0 col-lg-8 col-md-7 pl-3"
+                     formControlName="typeSubmit">
+                    <!-- <option class="title" value=null>{{'statistic-range_by_zone-ward' | translate}}</option> -->
+                    <option value="">{{'document-range_form_of_submit' | translate}}</option>
+                    <option *ngFor="let item of formOfSubm" value="{{item.code}}">{{item.name}}</option>
+                </select>
+                <!-- <div class="col-lg-8 col-md-7 boxInput">
                     <input type="text" class="form-control form-control-lg" id="typeSubmit" formControlName="typeSubmit"
                         placeholder="{{'type-submit' | translate}}">
+                </div> -->
+            </div>
+            <div class="row ">
+                <label for="fromDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'from-date'
+                    |
+                    translate}}</label>
+                <div class="col-lg-8 col-md-7 boxInput">
+                    <input type="date" class="form-control form-control-lg" id="fromDate" formControlName="fromDate"
+                        (ngModelChange)="onModelChangeForm($event)"
+                        [ngClass]="validFrom.require || validFrom.format ||validAll ? 'red' : ''">
+                    <div *ngIf="validFrom.require" class="valid mt-1">
+                        {{'validate-start_date_require' |
+                        translate}}</div>
+                    <div *ngIf="validFrom.format" class="valid mt-1">
+                        {{'validate-format-start_date_require' |
+                        translate}}
+                    </div>
                 </div>
+
             </div>
             <div class="row ">
                 <label for="toDate" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'to-date' |

@@ -54,6 +54,8 @@ export const BusiProcConstant = {
     GET_OBJTYPE_BY_OBJCLASS:'ObjType/byObjClass/PBActType',
     GET_APPLICANT_BY_ID: 'PBDocApplicant?documentId={id}',
     OBJTYPE_BY_OBJCLASS: 'ObjType/byObjClass/{objClass}',
+    GET_FORM_OF_SUBM: 'ObjType/byObjClass/PBFormOfSubm',
+
     // Tiêu chí thẩm định của thủ tục hành chính
     LIST_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria?admstrProcedId={admstrProcedId}&criteriaId={criteriaId}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}',
     LIST_PAGING_ADMSTR_PROCED_CRITERIA: 'PBAdmstrProcedCriteria/listPaging?pageIndex={page}&sortOrder={sort}&sortBy={sortBy}&searchKey={searchKey}&admstrProcedId={admstrProcedId}&criteriaId={criteriaId}',

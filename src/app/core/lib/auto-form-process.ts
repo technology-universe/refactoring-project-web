@@ -69,11 +69,21 @@ export class AutoFormProcess {
                 required: field.required ? field.required : 0
               } as PopupEditorInputModel; 
       
-              if (field.dataType === "Date" || field.dataType === "DateTime") returnData[field.code] = {
+              if (field.dataType === "Date") returnData[field.code] = {
                 type: field.dataType,
                 name: field.name,
                 seqNumber: field.seqNum,
                 value:  isCreateForm ? null : data[Basic.lowercaseFirstLetter(field.code)],
+                apiUrl: field.apiURL ? field.apiURL : "",
+                componentUi: field.componentUI ? field.componentUI : "",
+                required: field.required ? field.required : 0
+              } as PopupEditorInputModel; 
+
+              if (field.dataType === "DateTime") returnData[field.code] = {
+                type: field.dataType,
+                name: field.name,
+                seqNumber: field.seqNum,
+                value:  isCreateForm ? null : Basic.DateTimeToDateTimeLocal(data[Basic.lowercaseFirstLetter(field.code)]),
                 apiUrl: field.apiURL ? field.apiURL : "",
                 componentUi: field.componentUI ? field.componentUI : "",
                 required: field.required ? field.required : 0
@@ -115,6 +125,8 @@ export class AutoFormProcess {
             }
           } else if (_value.type == "string"){
             obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+          } else if (_value.type == "DateTime"){
+            obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
           } else {
             obj[key] = _value.value;
           }

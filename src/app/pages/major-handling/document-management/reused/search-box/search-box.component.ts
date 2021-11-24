@@ -1,17 +1,19 @@
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
-import { department } from '../model/model';
-import { DocumentService } from '../service/service-document.service';
+import { department, formOfSubm } from '@app/pages/major-handling/shared/models/document.model';
+import { DocumentService } from '@app/pages/major-handling/shared/services/document.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'search-box',
   templateUrl: './search-box.component.html',
-  styleUrls: ['./search-box.component.scss']
+  styleUrls: ['./search-box.component.scss'],
+
 })
 export class SearchBoxDocumentComponent implements OnInit {
   actionFormGroup: FormGroup;
@@ -25,6 +27,10 @@ export class SearchBoxDocumentComponent implements OnInit {
   selectionToDate: string = null;
   actTypeCode: any[] = [];
   admProcedSector: any[] = [];
+  formOfSubm:formOfSubm[]=[];
+
+  isHidden: boolean ;
+
   validAll: boolean = false;
   validFrom = {
     require : false,
@@ -38,6 +44,7 @@ export class SearchBoxDocumentComponent implements OnInit {
 
   @Output() submitDataOut = new EventEmitter<object>();
 
+
   selectboxTitle: string = "search-widget-selectbox_title-department";
 
   constructor(
@@ -45,10 +52,12 @@ export class SearchBoxDocumentComponent implements OnInit {
     // private bpService: BPService,
     public toast: ToastrService,
     private documentService: DocumentService,
+    public translate: TranslateService, 
+
     
   ) {
     this.actionFormGroup = new FormGroup({
-      unit: new FormControl(''),
+      unit: new FormControl({value: 'Sở công thương', disabled: true}),
       sectors: new FormControl(''),
       type: new FormControl(''),
       deparmant: new FormControl(''),
@@ -68,6 +77,8 @@ export class SearchBoxDocumentComponent implements OnInit {
     this.getListDepartment();
     this.getListObjType();
     this.getListAdmPrcedSector();
+    this.getListFormOfSub();
+
   }
   ngDoCheck() {
     let form = this.actionFormGroup.value;
@@ -150,7 +161,32 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getListFormOfSub() {
+    try {
+      this.documentService.getFormOfSubm().subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+            // console.log(result)
+            this.formOfSubm =result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -202,7 +238,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -219,7 +259,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -232,7 +276,7 @@ export class SearchBoxDocumentComponent implements OnInit {
     if (this.selectionDistrict == 'null') {
       this.selectionDistrict = null;
     }
-    if (this.selectionDistrict != null && this.selectionDistrict != 'all') {
+    if (this.selectionDistrict != null && this.selectionDistrict != '') {
       try {
         this.documentService.getListWardOfDistrictCode(this.selectionDistrict).subscribe(rs => {
           let result = rs as ApiReturnModel;
@@ -242,7 +286,11 @@ export class SearchBoxDocumentComponent implements OnInit {
             if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
           }
         }, error => {
-          this.toast.error(error.statusText);
+          if(error.statusText && error.statusText =="Unknown Error"){
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
+          
         })
       } catch (error) {
         this.toast.error(error.statusText);
@@ -262,7 +310,11 @@ export class SearchBoxDocumentComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if(error.statusText && error.statusText =="Unknown Error"){
+          this.toast.error(this.translate.instant("globle_system_error"))
+        }
+        else this.toast.error(error.statusText);
+        
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -275,26 +327,12 @@ export class SearchBoxDocumentComponent implements OnInit {
       this.selectionWard = null;
     }
   }
-  // isDisabledZone() {
-  //   if (this.selectionDataId != null) {
-  //     return false
-  //   }
-  //   return true
+  // onChangeFormObSubm(e){
+
   // }
   onChangeDepartment($event) {
-    // debugger
+
     this.selectionDepartmant = $event.data.code;
-    // this.selectionDepartmantName = $event.data.name;
-    // if(this.typeLicense =='GP'){
-    //   this.getTypeObjCert($event.data.code);
-    // }
-    // if(this.typeLicense =='HS'){
-    //   this.getProcedure($event.data.code);
 
-    // }
-
-    // this.actionFormGroup.setValue({
-    //   "deparmant":this.selectionDepartmant ?  this.selectionDepartmant : "",      
-    // });
   }
 }

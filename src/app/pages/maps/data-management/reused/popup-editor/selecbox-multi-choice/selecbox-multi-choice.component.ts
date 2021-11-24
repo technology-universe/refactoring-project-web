@@ -47,14 +47,6 @@ export class SelecboxMultiChoiceComponent implements OnInit {
     else return false;
   }
 
-  selectedRow(data){
-    this.title = data.name;
-    this.onSelect.emit({
-      id: data.id,
-      data: data
-    })
-  }
-
   onCheck(data, isCheck: boolean){
     if (isCheck) {
       this.returnData.push(data.code)

@@ -119,7 +119,8 @@ export class LinkTableMngComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -142,7 +143,8 @@ export class LinkTableMngComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -158,13 +160,15 @@ export class LinkTableMngComponent implements OnInit {
         this.isShowLoading = false;
         if (result.code == 0) {
           this.showingData = result.data;
+          console.log(this.showingData)
           this.getLayerFields(this.childData.code, this.childData.subCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
         this.isShowLoading = false;
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.isShowLoading = false;
@@ -181,13 +185,13 @@ export class LinkTableMngComponent implements OnInit {
     if (returnData) {
       let checkTypeReturnString = ["string", "double", "int", "number", "float"];
       if (checkTypeReturnString.includes(objField.dataType))  returnVal = returnData;
-      if ((objField.dataType === "ObjType" || objField.dataType === "EconomicSector") && objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
+      if (objField.componentUI == "Combobox(SingleChoice)") returnVal = returnData.name;
       if (objField.componentUI == "Combobox(MultiChoice)") {
         if (returnData && returnData.length > 0) {
           returnVal = ""
           for (let data of returnData) {
             if (returnVal == "") returnVal = returnVal.concat(data.name);
-            else returnVal = returnVal.concat(";" + data.name);
+            else returnVal = returnVal.concat("<br>" + data.name);
           }
         }
       } 
@@ -226,8 +230,10 @@ export class LinkTableMngComponent implements OnInit {
   deleteData($event){
     let id = $event;
     this._deleteModal.close();
+    let code = this.childData.code;
+    if (this.parentLayer.subCode) code = code + "/" + this.parentLayer.subCode;
     try {
-      this.mapService.deleteFeatureFromLayer(this.childData.code, this.childData.subCode, id).subscribe(rs => {
+      this.mapService.deleteFeatureFromLayer(code, this.childData.subCode, id).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("global_delete_success"));
@@ -236,7 +242,8 @@ export class LinkTableMngComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        this.toast.error(error.statusText);
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

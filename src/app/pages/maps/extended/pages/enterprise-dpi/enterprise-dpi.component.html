@@ -22,7 +22,7 @@
                         <form class="app-search mr-2">
                             <searchbox [id]='"searchFairsEvtDomesticId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
                         </form>
-                        <button class="btn btn-primary" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
+                        <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" (click)="autoGrouping()"><i class="mdi mdi-group"></i> {{"extended-management-analytics_group_ent" | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -64,8 +64,8 @@
                                         <td *ngIf="data.group" class="text-left">{{data.group.name}}</td>
                                         <td *ngIf="!data.group" class="text-center not-found-content"><i>{{'global_no-infor' | translate}}</i></td>
                                         <td class="text-center">
-                                            <button class="btn btn-action" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
-                                            <button class="btn btn-action" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionViewType)" title="{{'global_detail' | translate}}" (click)="detail(data.id)"><span class="mdi mdi-eye text-success"></span></button>
+                                            <button class="btn btn-action" *ngIf="checkPermission(currentLayer, _permissionUpdateType)" title="{{'global_edit' | translate}}" (click)="edit(data.id)"><span class="mdi mdi-pencil text-primary"></span></button>
                                             <!-- <button class="btn btn-action" title="{{'global_delete' | translate}}" (click)="delete(data.id)"><span class="mdi mdi-delete text-danger"></span></button>     -->
                                         </td>
                                     </tr>
