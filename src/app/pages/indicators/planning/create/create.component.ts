@@ -17,7 +17,6 @@ import { PlanService } from '../../shared/services/plan.service';
 import { ReportModel } from '../../shared/models/report.model';
 import { ReportService } from '../../shared/services/report.service';
 import { TargetModel } from '../../shared/models/target.model';
-import { TargetModelListTarget } from '../../shared/models/target-listtarget.model';
 import { TargetService } from '../../shared/services/target.service';
 import { TimeService } from '../../shared/services/time.service';
 import { YearModel } from '../../shared/models/year.model';
@@ -39,7 +38,7 @@ export class CreateComponent implements OnInit {
     isCreatePage: boolean;
     actionFormGroup: FormGroup;
     planDetail: PlanModel;
-    targets: TargetModelListTarget[];
+    targets: TargetModel[];
 
     treeNodes: TreeNode[] = [];
     treeService: TreeService;
@@ -66,7 +65,7 @@ export class CreateComponent implements OnInit {
 
     searchKey: string = "";
 
-    constructor(public service: PlanService
+    constructor(public planService: PlanService
         , public reportService: ReportService
         , public targetService: TargetService
         , public timeService: TimeService
@@ -273,7 +272,7 @@ export class CreateComponent implements OnInit {
     loadData() {
         this.isLoading = true;
         try {
-            this.service.getDetail(this.planId).subscribe(rs => {
+            this.planService.getDetail(this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.planDetail = result.data;
@@ -339,7 +338,7 @@ export class CreateComponent implements OnInit {
                 
                 this.isLoading = true;
 
-                const result1 = <ApiReturnModel>await this.service.create(reqObjectData).toPromise();
+                const result1 = <ApiReturnModel>await this.planService.create(reqObjectData).toPromise();
                 if (result1.code == 0) {
                     this.planId = result1.data.id;
 
@@ -375,7 +374,7 @@ export class CreateComponent implements OnInit {
 
                 data.reportId = null;
                 
-                const result1 = <ApiReturnModel>await this.service.update(data).toPromise();
+                const result1 = <ApiReturnModel>await this.planService.update(data).toPromise();
                 if (result1.code == 0) {
                     if (data.forecast != this.planDetail.forecast || data.forecastUnitId != this.planDetail.forecastUnitId) {
                         const reqObjectData2 = {
@@ -443,7 +442,7 @@ export class CreateComponent implements OnInit {
         try {
             if(showLoading) { this.isLoading = true; }
             
-            this.targetService.getByPlanId(this.planId, this.searchKey).subscribe(rs => {
+            this.targetService.search("", "", this.searchKey, "", this.planId).subscribe(rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.targets = result.data;
@@ -550,7 +549,7 @@ export class CreateComponent implements OnInit {
         this.isLoading = true;
 
         try {
-            const result = <ApiReturnModel>await this.targetService.getByPlanId($event, '').toPromise();
+            const result = <ApiReturnModel>await this.targetService.search("", "", "", "", $event).toPromise();
             if (result.code == 0) {
                 let targets: TargetModel[] = result.data;
 

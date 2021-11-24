@@ -198,7 +198,7 @@ export class AddDataComponent implements OnInit {
                 this.planDetail = result.data;
 
                 // PlanForecast
-                const result2 = <ApiReturnModel>await this.planForecastService.getByPlanId(this.planId).toPromise();
+                const result2 = <ApiReturnModel>await this.planForecastService.search("", "" , "", this.planId).toPromise();
                 if(result2.code == 0) {
                     let planForecastModels: PlanForecastModel[] = result2.data;
                     if(planForecastModels.length > 0) {
