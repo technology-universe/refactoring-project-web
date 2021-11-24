@@ -136,8 +136,6 @@ export class TargetComponent implements OnInit {
 						treeNodes.push(this.json2TreeNode(target));
 					}
 
-					//this.trees = treeNodes
-					//this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
 				} else {
 					this.toast.error(result.message);
 				}
@@ -209,7 +207,6 @@ export class TargetComponent implements OnInit {
 						node.children.push(this.json2TreeNode(department));
 					}
 
-					//this.treeNodes = [...this.treeNodes];
 				} else {
 					this.toast.error(result.message);
 				}
@@ -232,6 +229,7 @@ export class TargetComponent implements OnInit {
 		this.planTargetCreateComponent.planTargetId = id;
 		this.planTargetCreateComponent.reportId = this.reportId;
 
+		this.planTargetCreateComponent.resetView();
 		this.planTargetCreateComponent.loadNodes();
 		this.planTargetCreateComponent.loadData();		
 		this.planTargetCreateComponent.open();

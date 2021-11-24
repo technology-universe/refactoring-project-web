@@ -55,6 +55,10 @@ export class PlanTargetCreateComponent implements OnInit {
 			parentText: new FormControl(''),
 		});
 	}
+	
+	resetView() {
+		this.hideTree = true;
+	}
 
 	open() {
 		this.modalRef = this.modalService.open(this.modalContent)
@@ -84,8 +88,8 @@ export class PlanTargetCreateComponent implements OnInit {
 					"id": this.planTargetDetail.id,
 					"name": this.planTargetDetail.name,
 					"description": this.planTargetDetail.description,
-					"parentId": this.planTargetDetail.parentId,
-					"parentText": this.planTargetDetail.parentId ? this.planTargetDetail.parent.name : "",
+					"parentId": this.planTargetDetail.parentId ? this.planTargetDetail.parentId : null,
+					"parentText": this.planTargetDetail.parent ? this.planTargetDetail.parent.name : "",
 				});
 			} else {
 				this.toast.error(result.message);
