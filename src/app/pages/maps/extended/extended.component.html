@@ -12,14 +12,8 @@
         </nav>
     </div>
     <div class="row">
-        <!-- <div class="col-lg-3 col-md-4 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
-            <selection-extended (onSelectedExtendedClass)="onSelectedExtendedObjClass($event)" class="w-100"></selection-extended>
-        </div>
-        <div class="col-lg-9 col-md-8 col-12 pr-1 pl-1 pt-0 pb-0 stretch-card">
-            <datalist-extended [hidden]="!isShowDataList" class="w-100"></datalist-extended>
-        </div> -->
         <ng-container *ngFor="let layer of listLayers">
-            <div class="col-4 p-2 stretch-card">
+            <div class="col-4 p-2 stretch-card" *ngIf="checkPermission(layer, _permissionViewType)">
                 <div class="card">
                     <div class="card-body">
                         <div class="row">
