@@ -11,6 +11,8 @@ import { FairsEvtDomesticModel } from '../../shared/models/extended-data.model';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { Basic } from '@app/core/lib/basic';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
 
 @Component({
   selector: 'app-fairs-evt-domestic',
@@ -40,8 +42,13 @@ export class FairsEvtDomesticComponent implements OnInit {
   subTitle: string;
   modalType: string;
 
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+
   constructor(private extendedDataService: ExtendedDataService, private authService: AuthService, private routerService: Router, private activatedRoute: ActivatedRoute, 
-    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService) { 
+    public toast: ToastrService, public basicService: BasicService, public translate: TranslateService, private userPermService: UserPermissionService) { 
       this.activatedRoute.queryParams.subscribe(data => {
         this.page = data.page ? parseInt(data.page) : 1;
         this.searchKey = data.searchKey ? data.searchKey : "";
@@ -54,6 +61,10 @@ export class FairsEvtDomesticComponent implements OnInit {
     this.loadObjClassData();
     this.loadObjFieldsData();
     this.loadData(this.extendedCode, this.page, this.sort, this.sortBy, this.searchKey);
+  }
+
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
 
   loadObjClassData(){
