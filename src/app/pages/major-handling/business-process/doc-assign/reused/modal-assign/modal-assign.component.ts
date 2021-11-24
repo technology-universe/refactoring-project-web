@@ -87,16 +87,8 @@ export class ModalAssignComponent implements OnInit {
         if (result.code == 0) {
           // console.log(result.data)
           this.baseStep = result.data;
-          for (let step of result.data) {
-            // debugger
-            if (step.code === this.baseStepCode) {
-              let seqNum = step.seqNum + 1;
-              let filteProcess = this.baseStep.filter(item =>  item.seqNum === seqNum )
-              if(filteProcess.length>0){
-                this.selectProcessing = filteProcess[0].code;
-              }
-            }
-          }
+          this.checkStep();
+
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -111,7 +103,18 @@ export class ModalAssignComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-
+  checkStep(){
+    for (let step of this.baseStep) {
+      // debugger
+      if (step.code === this.baseStepCode) {
+        let seqNum = step.seqNum + 1;
+        let filteProcess = this.baseStep.filter(item =>  item.seqNum === seqNum )
+        if(filteProcess.length>0){
+          this.selectProcessing = filteProcess[0].code;
+        }
+      }
+    }
+  }
 
 
 
@@ -120,13 +123,16 @@ export class ModalAssignComponent implements OnInit {
     // debugger
     if (type == 'Return') {
       this.title = 'document_return';
-      this.isDisabledProcess =true;
-      this.getListBaseStep();
+      this.selectProcessing = "";
+      this.isDisabledProcess =false;
+      
     }
     if (type == 'Assign') {
       this.title = 'document_assign';
-      this.selectProcessing = "";
-      this.isDisabledProcess =false;
+      this.checkStep();
+      this.isDisabledProcess =true;
+
+
     }
     this.modalReference = this.modalService.open(this.modal, {
       ariaLabelledBy: 'modal-basic-title',

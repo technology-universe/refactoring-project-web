@@ -6,15 +6,43 @@ import { ApiReturnModel, ChangeURLModel, ListPagingModel } from '@app/shared/mod
 import { LayerFieldsModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { BPService } from '../shared/services/bp.service';
 import { AdmstrDocModel, statisticPBDoc } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
+import { animate, style, transition, trigger } from '@angular/animations';
+
 
 @Component({
   selector: 'app-document-management',
   templateUrl: './document-management.component.html',
-  styleUrls: ['./document-management.component.scss']
+  styleUrls: ['./document-management.component.scss'],
+  animations:[
+    trigger('enterExitRight', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateX(200px)' }),
+        animate(
+          '500ms ease-in',
+          style({ opacity: 1, transform: 'translateX(0)' })
+        ),
+      ]),
+      transition(':leave', [
+        animate(
+          '500ms ease-in',
+          style({ opacity: 0, transform: 'translateX(200px)' })
+        ),
+      ]),
+    ]),
+    // trigger('fadeSlideInOut', [
+    //   transition(':enter', [
+    //     style({ opacity: 0, transform: 'translateY(10px)' }),
+    //     animate('500ms', style({ opacity: 1, transform: 'translateY(0)' })),
+    //   ]),
+    //   transition(':leave', [
+    //     animate('500ms', style({ opacity: 0, transform: 'translateY(10px)' })),
+    //   ]),
+    // ]),
+  ]
+  
 })
 export class DocumentManagementComponent implements OnInit {
   isShowLoading: boolean = false;

@@ -1,14 +1,7 @@
 <form class="form" [formGroup]='actionFormGroup'>
     <div class="row">
         <div class="col-lg-6 col-md-12">
-            <!-- <div class="row" *ngFor="let item of data">
-                <label for="{{item.key}}" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'{{item.name}}' |
-                    translate}}</label>
-                <div class="col-lg-8 col-md-7 boxInput">
-                    <input [type] = "item.type" class="form-control form-control-lg" id="{{item.key}}" formControlName="{{item.key}}"
-                        placeholder="{{'{{item.name}}' | translate}}">
-                </div>
-            </div> -->
+
             <div class="row ">
                 <label for="unit" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'unit' |
                     translate}}</label>
@@ -21,18 +14,14 @@
                 <label for="sectors" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'economic-sectors' |
                     translate}}
                 </label>
-                <!-- <div class="col-lg-8 col-md-7 boxInput"> -->
                 <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3"
                     formControlName="sectors">
                     <option class="title" value="">---{{'economic-sectors' | translate}}---
                     </option>
-                    <!-- <option value="all">{{'statistic-range-all' | translate}}</option> -->
                     <option *ngFor="let item of admProcedSector " value="{{item.id}}">{{item.name}}
                     </option>
                 </select>
-                <!-- <input type="text" class="form-control form-control-lg" id="sectors" formControlName="sectors"
-                        placeholder="{{'economic-sectors' | translate}}"> -->
-                <!-- </div> -->
+
             </div>
             <div class="row ">
                 <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-type' |
