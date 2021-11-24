@@ -564,7 +564,6 @@ export class MainComponent implements AfterViewInit {
 
   updateFeature(layerCode:string, layerSubCode: string, featureId: string, data: object){
     let obj = this.dataProcessingForActionObj(data) as any;
-    console.log(obj)
     try {
       this.mapService.updateFeatureToLayer(layerCode, layerSubCode, featureId, obj).subscribe(rs => {
         let result = rs as ApiReturnModel;
@@ -620,6 +619,8 @@ export class MainComponent implements AfterViewInit {
         }
       } else if (_value.type == "string"){
         obj[key] = Basic.trimAndRemoveDoubleSpace(_value.value);
+      } else if (_value.type == "DateTime"){
+        obj[key] = Basic.DateTimeLocalToDateTime(_value.value);
       } else {
         obj[key] = _value.value;
       }
