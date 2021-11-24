@@ -46,6 +46,27 @@ export class Basic {
         return retVal;
     }
 
+    public static DateTimeLocalToDateTime(datetimeLocal: string) {
+        if (datetimeLocal) {
+            let returnData = "";
+            let arr = datetimeLocal.split("T");
+            returnData = arr[0] + " " + arr[1] + ":00"
+            return returnData;
+        } 
+        else return null;
+    }
+
+    public static DateTimeToDateTimeLocal(datetime: string) {
+        if (datetime) {
+            let returnData = "";
+            let arr = datetime.split(" ");
+            if (arr[1]) returnData = arr[0] + "T" + arr[1].replace(":00", "")
+            else returnData = arr[0] + "T00:00"
+            return returnData;
+        } 
+        else return null;
+    }
+
     public static maskPassword(password) {
         return Array(password.length + 1).join("*");
     }
