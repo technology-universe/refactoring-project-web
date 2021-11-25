@@ -59,6 +59,7 @@ export class DetailDocumentComponent implements OnInit {
           this.admstrProced = this.documentDetail.admstrProced.id;
           // console.log(result);
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
+          // debugger
           if (this.documentDetail.currProcStep) {
             this.currentStep = this.documentDetail.currProcStep.name;
           }
