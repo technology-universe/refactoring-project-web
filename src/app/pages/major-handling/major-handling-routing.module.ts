@@ -10,6 +10,9 @@ const routes: Routes = [
   { path: 'criteria-management', canLoad:[AuthGuard], loadChildren: () => import('./criteria-management/criteria-management.module').then(m => m.CriteriaManagementModule) },
   { path: 'doc-assign', canLoad: [AuthGuard], loadChildren: () => import('./business-process/doc-assign/doc-assign.module').then(m => m.DocAssignModule) },
   { path: 'doc-approve', canLoad:[AuthGuard], loadChildren: () => import('./business-process/doc-approve/doc-approve.module').then(m => m.DocApproveModule) },
+  { path: 'doc-handle', canLoad: [AuthGuard], loadChildren: () => import('./business-process/doc-handle/doc-handle.module').then(m => m.DocHandleModule) },
+  { path: 'doc-check', canLoad:[AuthGuard], loadChildren: () => import('./business-process/doc-check/doc-check.module').then(m => m.DocCheckModule) },
+  { path: 'doc-return', canLoad: [AuthGuard], loadChildren: () => import('./business-process/doc-return/doc-return.module').then(m => m.DocReturnModule) },
 ];
 
 @NgModule({

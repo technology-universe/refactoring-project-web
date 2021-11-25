@@ -45,7 +45,6 @@ export class DetailComponent implements OnInit {
 
     let arr = url.split('?');
 
-    // this.baseStepCode = arr[0].toUpperCase();
   }
   back() {
     window.history.back();
