@@ -7,19 +7,36 @@ import { MajorHandlingComponent } from './major-handling.component';
 import { ProcessStepperComponent } from './reused/process-stepper/process-stepper.component';
 import { DocsStatusComponent } from './reused/docs-status/docs-status.component';
 import { StatusDocIdComponent } from './reused/status-doc-id/status-doc.component';
+import { GraphDocComponent } from './reused/graph-doc/graph-doc.component';
+import { SearchBoxDocumentComponent } from './reused/search-box/search-box.component';
+import { StatusDocumentComponent } from './reused/status-document/status-document.component';
+import { NgxGraphModule } from '@swimlane/ngx-graph';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 @NgModule({
-  declarations: [MajorHandlingComponent, ProcessStepperComponent, DocsStatusComponent,StatusDocIdComponent],
+  declarations: [MajorHandlingComponent, 
+    ProcessStepperComponent, 
+    DocsStatusComponent,
+    StatusDocIdComponent,
+    GraphDocComponent,
+    SearchBoxDocumentComponent,
+    StatusDocumentComponent,
+  ],
   imports: [
     CommonModule,
     MajorHandlingRoutingModule,
     SharedModule,
-    ReusedModule
+    ReusedModule,
+    NgxChartsModule,
+    NgxGraphModule,
   ],
   exports: [
     ProcessStepperComponent,
     DocsStatusComponent,
-    StatusDocIdComponent
+    StatusDocIdComponent,
+    GraphDocComponent,
+    SearchBoxDocumentComponent,
+    StatusDocumentComponent,
   ]
 })
 export class MajorHandlingModule { }

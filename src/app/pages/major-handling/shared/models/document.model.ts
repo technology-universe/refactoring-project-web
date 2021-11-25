@@ -50,3 +50,7 @@ export class formOfSubm {
   name: string;
   objClass: string;
 }
+export class admstrProcedSector{
+  code:string;
+  name:string;
+}
