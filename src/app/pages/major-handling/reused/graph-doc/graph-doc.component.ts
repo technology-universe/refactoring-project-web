@@ -22,7 +22,7 @@ export class GraphDocComponent implements OnInit {
       for (let i = 0; i < nodeInput.length; i++) {
         let IsCurrentStep = false;
 
-        if (node.currentStep!= null && node.currentStep == nodeInput[i].id) { IsCurrentStep = true; }
+        if (node.currentStep!= null && node.currentStep == nodeInput[i].name) { IsCurrentStep = true; }
         let stringNodes = nodeInput[i].name;
         var arr = stringNodes.split(" ");
         let arrLenght = arr.length;

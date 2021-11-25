@@ -493,9 +493,11 @@
     "type-submit": "Hình thức nộp",
     "to-date": "Đến ngày",
     "general-information":"Thông tin chung",
-    "information-submitted":"Thông tin người nộp", 
+    "information-attach":"Thông tin đính kèm", 
     "file-attach":"Hồ sơ đính kèm",
     "infomation-document":"Thông tin hồ sơ",
+    "infomation-person-submit":"Thông tin người nộp",
+
     "full-name":"Họ tên",
     "document_detail_information":"Chi tiết hồ sơ",
     "status":"Tình trạng",
@@ -505,9 +507,11 @@
     "date-return-document": "Ngày hẹn trả hồ sơ",
     "date-finish-document": "Ngày hoàn thành",
     "document-processing-process": "Quy trình xử lý hồ sơ",
+    "document-processing-process-status": "Tình trạng xử lý",
+    "document-processing-process-status-finish":"Hoàn thành",
     "document-processing-process_id": "Quy trình",
     "document-export-report": "Xuất báo cáo",
-
+    "document-result":"Kết quả",
 
     "applicant-name":"Họ tên người nộp",
     "type-doc":"Loại giấy tờ",
@@ -530,9 +534,10 @@
     "document-range_form_of_submit":"---Chọn hình thức nộp---",
     "document_assign":"Phân công hồ sơ",
     "document_assign_1":"Phân công",
-
     "document_return":"Trả hồ sơ",
-
+    "document-file-appraisal":"Thẩm định hồ sơ",
+    "document-factual-appraisal":"Thẩm định thực tế",
+    "document-result-appraisal":"Kết quả thẩm định",
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",
