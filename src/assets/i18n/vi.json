@@ -535,9 +535,13 @@
     "document_assign":"Phân công hồ sơ",
     "document_assign_1":"Phân công",
     "document_return":"Trả hồ sơ",
+    "document_return_1":"Chuyển trả",
     "document-file-appraisal":"Thẩm định hồ sơ",
     "document-factual-appraisal":"Thẩm định thực tế",
     "document-result-appraisal":"Kết quả thẩm định",
+    "document-content-appraisal":"Nội dung thẩm định",
+    "document-appraisal":"Hồ sơ thẩm định",
+
 
     "schedule-work_title": "Cấu hình lịch làm việc",
     "schedule-day_off_title": "Cấu hình lịch nghỉ",

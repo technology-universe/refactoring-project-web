@@ -76,7 +76,7 @@ export class InfoSubmittedComponent implements OnInit {
             "submissionDate": this.applicantDetail?.submissionDate ? this.datePipe.transform(this.applicantDetail?.submissionDate) : "",
 
           });
-          this.toast.success(result.message);
+          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

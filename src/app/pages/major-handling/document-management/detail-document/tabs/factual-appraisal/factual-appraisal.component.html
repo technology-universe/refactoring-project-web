@@ -1,1 +1,47 @@
-<p>factual-appraisal works!</p>
+<perfect-scrollbar [config]="scrollbarConfig">
+
+    <table class="table table-hover fixed-width">
+        <thead class="table-light">
+            <tr>
+                <th class="text-center" style="min-width: 150px;">
+                    {{'document-appraisal' | translate}}
+                </th>
+                <th class="text-center" style="max-width: 150px;">
+                    {{'document-result-appraisal' | translate}}
+
+                </th>
+                <th class="text-center" style="max-width: 200px;">
+                    {{'document-content-appraisal' | translate}}
+
+                </th>
+                <th class="text-center" style="max-width: 100px;">
+                    {{'global_action' | translate}}
+
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="pl-3 text-center" style="min-width: 150px;">
+                    Bản sao giấy chứng nhận đăng ký doanh nghiệp
+                </td>
+                <td class="pl-3 text-center" style="max-width: 150px;">
+                    <p [ngClass]="{'backColor0': true,'backColor5':true}">Đạt</p>
+                </td>
+                <td class="pl-3 text-center" style="max-width: 200px;">
+                    Văn bản chứng nhận đáp ứng các yêu cầu quy cách mẫu nội dung
+                </td>
+                <td class="pl-3 text-center" style="max-width: 100px;">
+                    <button class="btn btn-action" title="{{'global_detail' | translate}}"><span
+                            class="mdi mdi-eye text-success"></span></button>
+                    <button class="btn btn-action" title="{{'global_edit' | translate}}"><span
+                            class="mdi mdi-pencil text-primary"></span></button>
+                    <button class="btn btn-action" title="{{'global_edit_?' | translate}}"><span
+                            class="mdi mdi-file-document text-warning"></span></button>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+</perfect-scrollbar>

@@ -96,8 +96,11 @@
                 </div>
                 <div class="col-lg-6 col-md-6">
                     <div class="boxButton">
-                        <button class="btn btn-primary" (click)="openGraph()"><i class="mdi mdi-brightness-7"></i> {{"document-processing-process_id" | translate}}</button>
-                        <button class="btn btn-primary" ><i class="mdi mdi-file-export"></i> {{"document-export-report" | translate}}</button>
+                        <button class="btn btn-primary mb-2" (click)="openGraph()"><i class="mdi mdi-brightness-7"></i> {{"document-processing-process_id" | translate}}</button>
+                        <button class="btn btn-primary mb-2" ><i class="mdi mdi-file-export"></i> {{"document-export-report" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-chevron-double-left"></i> {{"document_return_1" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-chevron-double-right"></i> {{"document_assign_1" | translate}}</button>
+                        <button class="btn btn-primary mb-2" *ngIf="showTab"><i class="mdi mdi-pencil"></i> {{"global_update" | translate}}</button>
                     </div>
                     <div class="row">
                         <p class="col-form-p col-lg-4 col-md-4 mt-3 ">{{'document-result' |
