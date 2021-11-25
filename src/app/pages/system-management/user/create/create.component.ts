@@ -13,6 +13,7 @@ import { RoleInfoModalComponent } from '@reused/role-info-modal/role-info-modal.
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Constant } from '@app/core/constant/AnyConstant';
+import { BasicService } from '@core/services/basic/basic.service';
 
 @Component({
   selector: 'app-create',
@@ -41,7 +42,7 @@ export class CreateComponent implements OnInit {
    @ViewChild(RoleInfoModalComponent) roleInforModal;
 
   constructor(public authService: AuthService, public toast: ToastrService, public translate: TranslateService, private userService: UserService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) { 
+    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
     this.activatedRoute.params.subscribe(params => {
       this.userId = params.id
     })
@@ -188,7 +189,7 @@ export class CreateComponent implements OnInit {
   }
 
   back(){
-    this.routerService.navigate(['system-management/user'], {queryParams: {}});
+    this.basicService.backToPreviousPage('system-management/user');
   }
 
   submit(){
@@ -325,7 +326,7 @@ export class CreateComponent implements OnInit {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(this.translate.instant("user-edit-success"));
-          this.routerService.navigate(['system-management/user'], {queryParams: {}});
+          this.back();
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

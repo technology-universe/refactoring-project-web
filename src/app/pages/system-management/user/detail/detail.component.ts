@@ -9,6 +9,7 @@ import { UsersModel } from '../../shared/models/user.model';
 import { Constant } from '@core/constant/AnyConstant';
 import { Basic } from '@app/core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { BasicService } from '@core/services/basic/basic.service';
 
 @Component({
   selector: 'app-detail',
@@ -26,7 +27,7 @@ export class DetailComponent implements OnInit {
   modalType: string;
 
   constructor(public authService: AuthService, public userService: UserService, public toast: ToastrService, public translate: TranslateService,
-    private routerService: Router, public activatedRoute: ActivatedRoute) { 
+    private routerService: Router, public activatedRoute: ActivatedRoute, public basicService: BasicService) { 
       this.activatedRoute.params.subscribe(params => {
         this.userId = params.id;
       })
@@ -66,7 +67,7 @@ export class DetailComponent implements OnInit {
   }
 
   back(){
-    this.routerService.navigate(['system-management/user'], {queryParams: {}});
+    this.basicService.backToPreviousPage('system-management/user')
   }
 
   submit($event){

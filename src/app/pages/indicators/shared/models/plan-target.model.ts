@@ -10,4 +10,5 @@ export class PlanTargetModel {
     createdAt: string
 
     report: ReportModel
+    parent: PlanTargetModel
 }

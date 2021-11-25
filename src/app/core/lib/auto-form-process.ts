@@ -17,7 +17,7 @@ export class AutoFormProcess {
                 required: field.required ? field.required : 0
               } as PopupEditorInputModel;
       
-              if ((field.dataType === "ObjType" || field.dataType === "EconomicSector") && field.componentUI == "Combobox(SingleChoice)") {
+              if (field.componentUI == "Combobox(SingleChoice)") {
                 let value;
                 if (isCreateForm) value = null
                 else value = data[Basic.lowercaseFirstLetter(field.code)] ? data[Basic.lowercaseFirstLetter(field.code)].code : null;
@@ -101,8 +101,8 @@ export class AutoFormProcess {
     public static ProcessingDataToObject(data){
         let obj = {}
         for (const [key, value] of Object.entries(data)) {
-          let _value = value as any
-          if ((_value.type == "ObjType" || _value.type == "EconomicSector") && _value.componentUi == "Combobox(SingleChoice)") {
+          let _value = value as any;
+          if (_value.componentUi == "Combobox(SingleChoice)") {
             if (_value.value) {
               obj[key] = {
                 code: _value.value

@@ -126,7 +126,7 @@ export class TargetComponent implements OnInit {
 		this.loading = true;
 
 		try {
-			this.targetService.getByParentId("0").subscribe(rs => {
+			this.targetService.search("", "", "", "", "").subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					let treeNodes: TreeNode[] = [];
@@ -136,8 +136,6 @@ export class TargetComponent implements OnInit {
 						treeNodes.push(this.json2TreeNode(target));
 					}
 
-					//this.trees = treeNodes
-					//this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
 				} else {
 					this.toast.error(result.message);
 				}
@@ -196,9 +194,10 @@ export class TargetComponent implements OnInit {
 	onNodeExpand(event) {
 		this.loading = true;
 		const node = event.node;
+		let ParentId = node.data.id;
 
 		try {
-			this.targetService.getByParentId(node.data.id).subscribe(rs => {
+			this.targetService.search("", "", "", ParentId, "").subscribe(rs => {
 				let result = rs as ApiReturnModel;
 				if (result.code == 0) {
 					node.children = [];
@@ -208,7 +207,6 @@ export class TargetComponent implements OnInit {
 						node.children.push(this.json2TreeNode(department));
 					}
 
-					//this.treeNodes = [...this.treeNodes];
 				} else {
 					this.toast.error(result.message);
 				}
@@ -229,8 +227,11 @@ export class TargetComponent implements OnInit {
 	editPlanTarget(id: string) {
 		this.planTargetCreateComponent.isCreatePage = false;
 		this.planTargetCreateComponent.planTargetId = id;
+		this.planTargetCreateComponent.reportId = this.reportId;
 
-		this.planTargetCreateComponent.loadData();
+		this.planTargetCreateComponent.resetView();
+		this.planTargetCreateComponent.loadNodes();
+		this.planTargetCreateComponent.loadData();		
 		this.planTargetCreateComponent.open();
 	}
 

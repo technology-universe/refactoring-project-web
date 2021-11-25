@@ -9,7 +9,7 @@ import { CacheAll } from '@core/lib/cache';
 @Injectable({
     providedIn: 'root'
 })
-export class SectorService {
+export class AdmstrProcedSectorService {
     mainApiUrl = environment.MAIN_API_URL;
     token: string
 
@@ -17,7 +17,7 @@ export class SectorService {
         this.token = CacheAll.getCache("token")
     }
 
-    getSector(sortBy: string, sortOrder: string, searchKey: string) {
+    getAdmstrProcedSector(sortBy: string, sortOrder: string, searchKey: string) {
         const url = this.mainApiUrl.concat(Constant.AS_GET_LIST).replace("{searchKey}", searchKey)
                                                             .replace("{sortBy}", sortBy)
                                                             .replace("{sortOrder}", sortOrder)
