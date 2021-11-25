@@ -95,12 +95,7 @@ export class InfoGeneralComponent implements OnInit {
           this.admstrProced = this.documentDetail.admstrProced.id;
           console.log(result);
 
-          if (this.documentDetail.currProcStep) {
-            this.currentStep = this.documentDetail.currProcStep.id;
-          }
-          
-          this.getProcStepDocumentID();
-          this.getProcStepDocumentLinkID();
+
           // console.log(this.documentDetail)
           this.actionFormGroup.setValue({
             "receiptNumber": this.documentDetail.receiptNumber ? this.documentDetail.receiptNumber : "",
@@ -129,48 +124,5 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getProcStepDocumentID() {
-    try {
-      this.documentService.getProcStepByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // console.log(result);
-          this.node = { data: result.data, currentStep:this.currentStep}
-          // this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
-  getProcStepDocumentLinkID() {
-    try {
-      this.documentService.getProcStepLinkByID(this.admstrProced, this.admstrProcedSectorId).subscribe(rs => {
-        let result = rs as ApiReturnModel;
-        if (result.code == 0) {
-          // console.log(result);
-          this.link = result.data;
-          // this.toast.success(result.message);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
-        }
-      }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
-    } catch (error) {
-      this.toast.error(error.statusText);
-    }
-  }
+
 }
