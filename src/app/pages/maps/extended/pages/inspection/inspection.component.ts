@@ -10,7 +10,8 @@ import { Basic } from '@core/lib/basic';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
 import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
-
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 @Component({
   selector: 'app-inspection',
   templateUrl: './inspection.component.html',
@@ -24,8 +25,10 @@ export class InspectionComponent implements OnInit {
     private extendedDataService: ExtendedDataService,
     private authService: AuthService,
     private toast: ToastrService,
-    private translate: TranslateService) {
+    private translate: TranslateService,
+    private userPermService: UserPermissionService) {
     this.loadObjFieldsData();
+    this.loadObjClassData();
     this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
   }
 
@@ -44,7 +47,14 @@ export class InspectionComponent implements OnInit {
   public sortBy: string = "code";
   public searchKey: string = "";
   public listData: any = [];
-  public currentObjFields: LayerFieldsModel[] = [];
+  public currentObjFields: LayerFieldsModel[] = [];  
+  public currentLayer: LayerListModel = new LayerListModel;
+
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
+  
   ngOnInit(): void {
   }
   search($event) {
@@ -126,12 +136,32 @@ export class InspectionComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
   loadObjFieldsData() {
     try {
       this.extendedDataService.getListObjFieldsByCode(this.layerCode).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.currentObjFields = result.data;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  loadObjClassData(){
+    try {
+      this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentLayer = result.data[0] as LayerListModel;
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }

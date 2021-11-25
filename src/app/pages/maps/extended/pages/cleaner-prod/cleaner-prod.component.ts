@@ -2,12 +2,16 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
+import { LayerFieldsModel, LayerListModel } from '@shared/models/layerlist.model';
 import { NotifyModalComponent } from '@reused/notify-modal/notify-modal.component';
 import { ExtendedManagementService } from '../../shared/services/extended-management.service';
+import { ExtendedDataService } from '../../shared/services/extended-data.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { Basic } from '@core/lib/basic';
 import { ApiReturnModel, ListPagingModel } from '@shared/models/global.model';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 @Component({
   selector: 'app-cleaner-prod',
   templateUrl: './cleaner-prod.component.html',
@@ -20,8 +24,11 @@ export class CleanerProdComponent implements OnInit {
     private extMgntService: ExtendedManagementService,
     public authService: AuthService,
     private toast: ToastrService,
-    private translate: TranslateService) {
+    private translate: TranslateService,
+    private userPermService: UserPermissionService,
+    private extendedDataService: ExtendedDataService) {
     this.getListData(this.layerCode, this.layerSubCode, this.searchKey, "");
+    this.loadObjClassData();
   }
 
   // Delete Modal
@@ -40,6 +47,12 @@ export class CleanerProdComponent implements OnInit {
   public sortBy: string = "code";
   public searchKey: string = "";
   public listData: any = [];
+  public currentLayer: LayerListModel = new LayerListModel;
+
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
   ngOnInit(): void {
   }
   search($event) {
@@ -107,6 +120,26 @@ export class CleanerProdComponent implements OnInit {
           if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
           else this.toast.error(error.statusText);
         })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
+  }
+  loadObjClassData(){
+    try {
+      this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentLayer = result.data[0] as LayerListModel;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
     } catch (error) {
       this.toast.error(error.statusText);
     }
