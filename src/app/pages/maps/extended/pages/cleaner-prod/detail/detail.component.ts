@@ -110,6 +110,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         const dictExtendInfoData: any = {};
         const cleanerProdList = values[1] as ApiReturnModel;
         if (cleanerProdList.code == 0) {
+          if(cleanerProdList.data.length == 0){
+            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          }
           for (let item of cleanerProdList.data) {
             listTime.push({ id: item.id, name: this.formatDate(item.time) });
             dictExtendInfoData[`${item.id}`] = item;
@@ -251,6 +254,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // this.listExtendInfoData = result.data;
+          if(result.data.length == 0){
+            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          }
           for (let item of result.data) {
             this.listTime.push({ id: item.id, name: this.formatDate(item.time) });
             this.dictExtendInfoData[`${item.id}`] = item;

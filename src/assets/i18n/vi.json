@@ -561,6 +561,8 @@
     "schedule-day_off_invalid_input_start_stop": "Ngày bắt đầu và ngày kết thúc không hợp lệ (Gợi ý: Ngày kết thúc không thể diễn ra trước ngày bắt đầu)",
 
     "extended-management-info_detail": "Thông tin chi tiết",
+    "extended-management-info_detail-inspection": "Thông tin chi tiết thanh tra - kiểm tra",
+    "extended-management-info_detail-cleaner_ent": "Thông tin chi tiết cơ sở sản xuất sạch hơn",
     "extended-management-menu_cleaner_prod": "Doanh nghiệp sản xuất sạch hơn",
     "extended-management-info_cleaner_prod": "Thông tin cơ sở sản xuất sạch hơn",
     "extended-management-latestTime_cleaner_prod": "Đánh giá lần cuối",
