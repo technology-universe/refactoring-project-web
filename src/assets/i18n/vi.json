@@ -188,6 +188,11 @@
     "sidebar-menu-major_handling_process_management": "Quản lý quy trình",
     "sidebar-menu-major_handling_document_management": "Quản lý hồ sơ",
     "sidebar-menu-major_handling_document_information": "Thông tin hồ sơ",
+    "sidebar-menu-major_handling_doc_assign": "Phân công thụ lý hồ sơ",
+    "sidebar-menu-major_handling_doc_handle": "Thụ lý hồ sơ",
+    "sidebar-menu-major_handling_doc_check": "Lãnh Đạo Phòng kiểm tra",
+    "sidebar-menu-major_handling_doc_approve": "Ban Giám Đốc phê duyệt",
+    "sidebar-menu-major_handling_doc_return": "Chuyển trả hồ sơ",
 
     "sidebar-menu-zoning": "Quản lý Quy hoạch",
     "sidebar-menu-indicators": "Quản lý chỉ tiêu",
