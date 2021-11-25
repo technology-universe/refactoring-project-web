@@ -22,6 +22,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BaseEntModel } from '../../../shared/models/extended-data.model';
 import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+import { data } from 'jquery';
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -132,8 +133,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         } else {
           if (!this.authService.checkInvalidResponse(inspectionInfo)) this.toast.error(inspectionInfo.message);
         }
-
-        const currentId = values[0].id ? values[0].id : inspectionInfo.data[0].latestId;
+        let currentId = inspectionInfo.data[0].latestId;
+        if(values[0].id in dictExtendInfoData) currentId = values[0].id;
+        // const currentId = values[0].id ? values[0].id : inspectionInfo.data[0].latestId;
         if (currentId != null) {
           this.selectionLinkTime = true;
           this.curId = currentId;
@@ -183,9 +185,11 @@ export class DetailComponent implements OnInit, OnDestroy {
     this.router.navigate([`data-management/extended/Inspection/createByCode/${this.enterpriseCode}`]);
   }
   updateLink() {
+    if(this.listTime.length == 0) return;
     this.router.navigate([`data-management/extended/Inspection/update/${this.curId}`]);
   }
   deleteLink() {
+    if(this.listTime.length == 0) return;
     this.title = "extended-management-delete-title";
     this.subTitle = "extended-management-delete-confirm";
     this.modalType = "delete";
@@ -197,7 +201,9 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.toast.success(this.translate.instant('extended-management-delete-success'));
+          this.curTime = "";
+          this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
           this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -406,6 +412,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     return returnData;
   }
   formatDateTime(date: string) {
+    if(date === "") return "";
     return Basic.formatDateTime(date);
   }
   checkPermission(objClass: LayerListModel, type: PermissionType){

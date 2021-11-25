@@ -607,6 +607,7 @@
     "extended-management-no_infor": "Chưa có thông tin Quản lý dữ liệu mở rộng",
     "extended-management-delete-title": "Xác nhận xóa dữ liệu",
     "extended-management-delete-confirm": "Sau khi xác nhận, dữ liệu sẽ bị xóa khỏi hệ thống",
+    "extended-management-delete-success": "Xóa dữ liệu thành công",
     "extended-management-analytics_group_ent": "Phân nhóm doanh nghiệp",
     "extended-management-analytics_group_ent-title": "Chắc chắn phân nhóm tự động?",
     "extended-management-analytics_group_ent-subtitle": "Hệ thống sẽ tự động phân tích và phân bổ Doanh nghiệp vào Nhóm phù hợp với ngành nghề của Doanh nghiệp",
