@@ -182,7 +182,7 @@
         &:hover {
           &:not(.nav-category):not(.nav-profile) {
             > .nav-link {
-              color: $sidebar-menu-hover-color;
+              color: #0091FE;
             }
           }
         }
@@ -223,7 +223,7 @@
             background: transparent;
           }
           &:hover {
-            color: $sidebar-submenu-hover-color;
+            color: #0091FE; //$sidebar-submenu-hover-color;
           }
         }
         &:hover {
