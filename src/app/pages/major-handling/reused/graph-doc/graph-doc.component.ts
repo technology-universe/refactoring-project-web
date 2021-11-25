@@ -101,7 +101,7 @@ export class GraphDocComponent implements OnInit {
 
   public ngOnInit(): void {
     var app = this;
-    setTimeout(function(){ app.showGraph(); }, 1000);
+    setTimeout(function(){ app.showGraph(); }, 500);
 
   }
 
