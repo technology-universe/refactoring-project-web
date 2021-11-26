@@ -110,8 +110,11 @@ export class DetailComponent implements OnInit, OnDestroy {
         const dictExtendInfoData: any = {};
         const cleanerProdList = values[1] as ApiReturnModel;
         if (cleanerProdList.code == 0) {
+          if(cleanerProdList.data.length == 0){
+            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          }
           for (let item of cleanerProdList.data) {
-            listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+            listTime.push({ id: item.id, name: this.formatDate(item.time) });
             dictExtendInfoData[`${item.id}`] = item;
           }
           this.listTime = listTime;
@@ -135,7 +138,9 @@ export class DetailComponent implements OnInit, OnDestroy {
           if (!this.authService.checkInvalidResponse(cleanerProdInfo)) this.toast.error(cleanerProdInfo.message);
         }
 
-        const currentId = values[0].id ? values[0].id : cleanerProdInfo.data[0].latestId;
+        let currentId = cleanerProdInfo.data[0].latestId;
+        if(values[0].id in dictExtendInfoData) currentId = values[0].id;
+
         if (currentId != null) {
           this.selectionLinkTime = true;
           this.curId = currentId;
@@ -174,9 +179,11 @@ export class DetailComponent implements OnInit, OnDestroy {
     this.router.navigate([`data-management/extended/${this.layerCode}/createByCode/${this.enterpriseCode}`]);
   }
   updateLink() {
+    if(this.listTime.length == 0) return;
     this.router.navigate([`data-management/extended/${this.layerCode}/update/${this.curId}`]);
   }
   deleteLink() {
+    if(this.listTime.length == 0) return;
     this.title = "extended-management-delete-title";
     this.subTitle = "extended-management-delete-confirm";
     this.modalType = "delete";
@@ -188,7 +195,9 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.extMgntService.deleteData(this.layerCode, this.layerSubCode, event).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-          this.toast.success(this.translate.instant('mail-delete_success'));
+          this.toast.success(this.translate.instant('extended-management-delete-success'));
+          this.curTime = "";
+          this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
           this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
@@ -202,6 +211,7 @@ export class DetailComponent implements OnInit, OnDestroy {
     }
   }
   formatDate(date: string){
+    if(date === "") return "";
     return Basic.formatDateTime(date);
   }
   changeUrl(id: string = "") {
@@ -244,8 +254,11 @@ export class DetailComponent implements OnInit, OnDestroy {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           // this.listExtendInfoData = result.data;
+          if(result.data.length == 0){
+            this.basicService.backToPreviousPage(`data-management/extended/${this.layerSubCode}`);
+          }
           for (let item of result.data) {
-            this.listTime.push({ id: item.id, name: this.formatDateTime(item.time) });
+            this.listTime.push({ id: item.id, name: this.formatDate(item.time) });
             this.dictExtendInfoData[`${item.id}`] = item;
             this.getLayerFields(this.layerCode, this.layerSubCode, true);
           }
@@ -392,9 +405,6 @@ export class DetailComponent implements OnInit, OnDestroy {
       }
     }
     return returnData;
-  }
-  formatDateTime(date: string){
-    return Basic.formatDateTime(date);
   }
   loadObjClassData(){
     try {

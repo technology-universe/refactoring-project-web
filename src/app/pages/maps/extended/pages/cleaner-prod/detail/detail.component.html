@@ -120,7 +120,7 @@
                                 </div>
                                 <div class="col-9">
                                     <div class="content" *ngIf="cleanerProdEntInfo.latestTime">
-                                        {{formatDateTime(cleanerProdEntInfo.latestTime)}}
+                                        {{formatDate(cleanerProdEntInfo.latestTime)}}
                                     </div>
                                     <div class="content" *ngIf="!cleanerProdEntInfo.latestTime"><i
                                             class="not-found-content">{{'global_no-infor' | translate}}</i></div>
@@ -133,12 +133,12 @@
                     <div class="group-infor">
                         <div class="row">
                             <div class="col-9 pt-0 pb-0">
-                                <label class="group-label">{{'extended-management-info_detail' |
+                                <label class="group-label">{{'extended-management-info_detail-cleaner_ent' |
                                     translate}}</label>
                             </div>
                             <div class="col-3 pt-0 pb-0">
                                 <selectbox-w-search #selectboxTimeId [searchId]="'searchSelectboxTime'"
-                                    [title]="formatDateTime(curTime)" [data]="listTime"
+                                    [title]="formatDate(curTime)" [data]="listTime"
                                     [title]="'extended-management-time-inspection-placeholder'"
                                     (onSelect)="onSelectTime($event)"></selectbox-w-search>
                             </div>
@@ -169,7 +169,7 @@
                                                 {{item.value.value}}
                                             </div>
                                             <div class="content" *ngIf="item.value.type == 'DateTime'" type="datetime">
-                                                {{formatDateTime(item.value.value)}}</div>
+                                                {{formatDate(item.value.value)}}</div>
                                             <div class="content"
                                                 *ngIf="item.value.type == 'ObjType' && item.value.value" type="text">
                                                 {{item.value.value.name}}</div>
