@@ -44,7 +44,7 @@ export class JobCreateComponent implements OnInit {
             description: new FormControl('', [Validators.required]),
             objClass: new FormControl('', [Validators.required]),
             syncURL: new FormControl('', [Validators.required, Validator.UrlValidator]),
-            apiMain: new FormControl('', [Validators.required, Validator.UrlValidator])
+            // apiMain: new FormControl('', [Validators.required, Validator.UrlValidator])
         })
         this.checkUrl()
         if (!this.isCreatePage && this.jobId) this.loadData();
@@ -63,9 +63,9 @@ export class JobCreateComponent implements OnInit {
         return this.actionFormGroup.get('syncURL');
     }
 
-    get apiMain(){
-        return this.actionFormGroup.get('apiMain')
-    }
+    // get apiMain(){
+    //     return this.actionFormGroup.get('apiMain')
+    // }
 
     back() {
         this.routerService.navigate(['system-management/sync-config/job'], { queryParams: {} });
@@ -76,7 +76,7 @@ export class JobCreateComponent implements OnInit {
         form.name = form.name.trim().replace(/ +/g, ' ');
         form.description = form.description.trim().replace(/ +/g, ' ');
         form.syncURL = form.syncURL.trim().replace(/ +/g, ' ');
-        form.apiMain = form.apiMain.trim().replace(/ +/g, ' ');
+        // form.apiMain = form.apiMain.trim().replace(/ +/g, ' ');
 
         if (this.isCreatePage) {
             let data = {
@@ -84,7 +84,7 @@ export class JobCreateComponent implements OnInit {
                 description: form.description,
                 objClass: form.objClass,
                 syncURL: form.syncURL,
-                apiMain: form.apiMain
+                // apiMain: form.apiMain
             } as SyncJobModel;
             try {
                 this.jobService.create(data).subscribe(rs => {
@@ -109,7 +109,7 @@ export class JobCreateComponent implements OnInit {
                 description: form.description,
                 objClass: form.objClass,
                 syncURL: form.syncURL,
-                apiMain: form.apiMain
+                // apiMain: form.apiMain
             } as SyncJobModel;
             try {
                 this.jobService.update(data).subscribe(rs => {
@@ -150,7 +150,7 @@ export class JobCreateComponent implements OnInit {
                         description: this.jobDetail.description,
                         objClass: this.jobDetail.objClass,
                         syncURL: this.jobDetail.syncURL,
-                        apiMain: this.jobDetail.apiMain
+                        // apiMain: this.jobDetail.apiMain
                     })
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
