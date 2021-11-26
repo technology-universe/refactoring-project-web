@@ -45,7 +45,7 @@ export class CreateComponent implements OnInit {
   coords: string = "";
   mapClickedShape: ShapeModel = new ShapeModel;
   _returnData: object = {};
-  
+  basicDataType: string[] = ["string", "double", "int", "float", "Date", "DateTime", "ArrayObjType"]
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { }
