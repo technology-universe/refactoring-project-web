@@ -10,7 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { BPService } from '../../shared/services/bp.service';
 import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocAssignService } from './reused/service/service-doc-assign.service';
-import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
+import { ModalAssignComponent } from '../../reused/modal-assign/modal-assign.component';
 import { Basic } from '@app/core/lib/basic';
 
 @Component({
@@ -71,7 +71,7 @@ export class DocAssignComponent implements OnInit {
     this.getLayerFields("PBDocument", "");
   }
   onCheckAll() {
-    debugger
+    // debugger
     if (this.isCheckAll) {
       this.selectDoc = []
       for (let doc of this.listDocs){
@@ -89,7 +89,7 @@ export class DocAssignComponent implements OnInit {
     }
   }
   onCheck(data: AdmstrDocModel, $event: boolean) {
-    debugger
+    // debugger
     if ($event) {
       this.selectDoc = Basic.pushData(this.selectDoc, data.id);
     } else {
@@ -278,6 +278,19 @@ export class DocAssignComponent implements OnInit {
     let type = "Assign";
     this.ModalAssign.open(type);
   }
+  returnDoc(doc) {
+    let type = "Return";
+    this.ModalAssign.open(type);
+  }
+  assignDocAll() {
+    let type = "Assign";
+    this.ModalAssign.open(type);
+  }
+  returnDocAll() {
+
+    let type = "Return";
+    this.ModalAssign.open(type);
+  }
   detail(id) {
     // console.log(id)
     this.routerService.navigate(['major-handling/doc-assign/detail', id], { queryParams: {} });
@@ -330,12 +343,6 @@ export class DocAssignComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  returnDoc(doc) {
-    let type = "Return";
-    this.ModalAssign.open(type);
-  }
-  // selectCert(id, idx) {
-  //   // console.log(id)
-  //   this.routerService.navigate(['major-handling/document-management/detail', id], { queryParams: {} });
-  // }
+
+
 }

@@ -96,7 +96,7 @@
     <div class="col-lg-7 col-md-7 padRow">
         <h4 class="">{{'document-processing-process-status' | translate}}</h4>
         <div class="stepHeader">
-            <div class="step" *ngFor="let item of listBaseStepCode; let i = index">
+            <div class="step" *ngFor="let item of listStepDoc; let i = index">
                 <div class="verticalLine">
                 </div>
                 <div class="infoproces">
@@ -106,20 +106,24 @@
                         <div class="step-title">
                             {{item.name}}
                         </div>
-                        <div class="status ml-auto" >
-                            <p *ngIf="indexStep == item.seqNum" [ngClass]="{'backColor0': documentDetail?.status.name=='Đang xử lý' || documentDetail?.status.name=='Đã thanh toán','backColor1':documentDetail?.status.name=='Đang chờ bổ sung','backColor2':documentDetail?.status.name=='Chưa xử lý quá hạn','backColor3':documentDetail?.status.name=='Đã xử lý trước hạn','backColor4':documentDetail?.status.name=='Đã xử lý đúng hạn','backColor5':documentDetail?.status.name=='Đã xử lý trễ hạn' || documentDetail?.status.name=='Chưa thanh toán','backColor6':documentDetail?.status.name=='Hủy','backColor7':documentDetail?.status.name=='Tồn'}">{{documentDetail?.status.name}}</p>
-                            <p class="backColor0" *ngIf="indexStep != item.seqNum">{{'document-processing-process-status-finish' | translate}} </p>
+                        <div class="status ml-auto">
+                            <p 
+                                [ngClass]="{'backColor0': item?.dataLog?.status?.name=='Đang xử lý' || item?.dataLog?.status?.name=='Đã thanh toán','backColor1':item?.dataLog?.status?.name=='Đang chờ bổ sung','backColor2':item?.dataLog?.status?.name=='Chưa xử lý quá hạn','backColor3':item?.dataLog?.status?.name=='Đã xử lý trước hạn','backColor4':item?.dataLog?.status?.name=='Đã xử lý đúng hạn','backColor5':item?.dataLog?.status?.name=='Đã xử lý trễ hạn' || item?.dataLog?.status?.name=='Chưa thanh toán','backColor6':item?.dataLog?.status?.name=='Hủy','backColor7': item?.dataLog?.status?.name=='Tồn'}">
+                                {{item?.dataLog?.status?.name}}</p>
+                            <!-- <p class="backColor0" *ngIf="indexStep != item?.baseStep?.seqNum">
+                                {{'document-processing-process-status-finish' | translate}} </p> -->
                         </div>
                     </div>
                     <div class="content">
                         <li>
-                            Nộp hồ sơ trực tuyến. Thủ tục có thời hạn 8h cần xử lý trước 09h30 18/11/2021.
+                            {{item?.dataLog?.assignedAt | formatDate}}  {{item?.dataLog?.assigner?.firstName}} {{item?.dataLog?.assigner?.lastName}}  {{'document_assign_2' | translate}}
+                            {{item?.dataLog?.assignee?.firstName}} {{item?.dataLog?.assignee?.lastName}}
                         </li>
                         <li>
-                            Phân công tự động cho Trần Thanh Nam
+                            {{item?.dataLog?.completedAt | formatDate}}  {{item?.dataLog?.assignee?.firstName}} {{item?.dataLog?.assignee?.lastName}} {{'document_confirm-complete' | translate}}
                         </li>
                         <li>
-                            Trần Thanh Nam xác nhận hoàn thành, chuyển xử lý cho Bùi Hồ Duy Thái
+                            {{'document_handlingTime-proced' | translate}} {{item?.dataLog?.currProcStep?.handlingTime}}h.
                         </li>
                     </div>
                 </div>

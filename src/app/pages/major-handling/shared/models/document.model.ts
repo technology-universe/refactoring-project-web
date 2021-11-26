@@ -26,6 +26,7 @@ export class docDetail {
   constructor() {
 
   }
+  code: string;
   admstrProced: any;
   receivedDate: string;
   returnedDate: string;
@@ -38,7 +39,8 @@ export class docDetail {
   address: string;
   formOfSubm: string;
   currProcStep: any;
-  name:string;
+  name: string;
+  dataLog:any;
 }
 export class department {
   code: string;
@@ -50,7 +52,33 @@ export class formOfSubm {
   name: string;
   objClass: string;
 }
-export class admstrProcedSector{
-  code:string;
-  name:string;
+export class admstrProcedSector {
+  code: string;
+  name: string;
+}
+export class listStepDoc {
+  admstrProced: { code: string, name: string, };
+  admstrProcedSector: any;
+  baseStep: { code: string, name: string, seqNum: number, id: string };
+  handlingTime: number;
+  id: string;
+  name: string;
+  upcExpWarningTime: number;
+  dataLog:any;
+}
+export class listStepDocLog {
+  assignedAt: string
+  assignedNote: string
+  assignee: { firstName: string, lastName: string, username: string, email: string, id: string }
+  assigner: { firstName: string, lastName: string, username: string, email: string, id: string }
+  completedAt: string
+  createdAt: string
+  document: { code: string, name: string, id: string }
+  id: string
+  note: string
+  result: string
+  status: { code: string, name: string, objClass: string }
+  statusUpdAt: string
+  updatedAt: string
+  currProcStep:any;
 }

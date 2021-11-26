@@ -135,6 +135,7 @@ export class ReportService {
         return this.http.get<any>(url, { headers: headers })
     }
     callExcel(data: any) {
+        // console.log(data)
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + this.token,

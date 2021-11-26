@@ -67,6 +67,16 @@ export class DocumentService {
       .replace("{id}", id);
     return this.http.get(url, { headers: headers });
   }
+  getDocsStepByID(id: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.LIST_PROC_STEP_DOCID}`
+      .replace("{documentId}", id);
+    return this.http.get(url, { headers: headers });
+  }
   listBaseSteps(searchKey: string){
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -95,6 +105,16 @@ export class DocumentService {
     const url = `${this.mainApiUrl}${BusiProcConstant.GET_FORM_OF_SUBM}`;
     return this.http.get(url, { headers: headers });
   }
+  // getProcStep() {
+  //   const headers = new HttpHeaders({
+  //     'Content-Type': 'application/json',
+  //     'Authorization': 'Bearer ' + this.token
+  //   });
+
+  //   const url = `${this.mainApiUrl}${BusiProcConstant.GET_PROC_STEP}`
+  //   // console.log(url)
+  //   return this.http.get(url, { headers: headers });
+  // }
   getProcStepByID(idAdmstrProced: string, admstrProcedSectorId: string) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

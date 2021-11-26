@@ -15,18 +15,24 @@ form {
         border-radius: 5px;
         font-size: 0.8rem !important;
         font-weight: 500 !important;
-        height: 33px;
+        height: 25px !important;
+
     }
     .boxInput {
         padding: 0 0 0.5rem 0 !important;
-        // height: 25px;
+        height: 25px !important;
 
+        .form-control {
+            height: 25px !important;
+        }
         input {
             background-color: #fff;
-            // height: 33px;
+            height: 25px !important;
+
             &:disabled {
                 background-color: #e9ecef;
                 color: #6c757d;
+                height: 25px !important;
             }
         }
     }
@@ -58,6 +64,6 @@ button.btn {
 :host ::ng-deep .boxwidth span.text-overflow {
     padding-left: 0 !important;
 }
-button{
+button {
     cursor: pointer;
 }

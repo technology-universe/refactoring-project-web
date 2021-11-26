@@ -5,11 +5,10 @@ import { ReusedModule } from '@reused/reused.module';
 import { DocAssignRoutingModule } from './doc-assign-routing.module';
 import { DocAssignComponent } from './doc-assign.component';
 import { MajorHandlingModule } from '../../major-handling.module';
-import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
 import { DocumentManagementModule } from '../../document-management/document-management.module';
 
 @NgModule({
-  declarations: [DocAssignComponent, ModalAssignComponent],
+  declarations: [DocAssignComponent],
   imports: [
     CommonModule,
     SharedModule,

@@ -1,14 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
-import { docDetail } from '@app/pages/major-handling/shared/models/document.model';
+import { docDetail, listStepDoc, listStepDocLog } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '../../../../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
-import { BaseStepModel } from '@app/pages/major-handling/shared/models/bp.model';
 import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
 
 @Component({
@@ -23,15 +22,37 @@ export class InfoGeneralComponent implements OnInit {
   documentDetail: docDetail;
   admstrProcedSectorId: string;
   admstrProced: string;
-  node: any = null;
-  link: any = null;
+  // node: any = null;
+  // link: any = null;
   indexStep: number;
-  listBaseStepCode: BaseStepModel[] = [];
+  listStepDoc: listStepDoc[] = [];
+  listStepDocLog: listStepDocLog[] = [];
+
 
   currentStep: string = null;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
+  @Input()
+  get node() { return this._node }
+  set node(data: any) {
+    if (data != null) {
+      // debugger
+      data.data.sort(function (a, b) {
+        return a.baseStep.seqNum - b.baseStep.seqNum;
+      });
+      this.currentStep = data.currentStep;
+      let current = data.currentStep;
+      for (let step of data.data) {
+        if (step.id === current) this.indexStep = step.baseStep.seqNum;
+      }
+      this.listStepDoc = data.data.filter(item => item.baseStep.seqNum <= this.indexStep);
+      this.getListDocStep();
+      // console.log(this.listStepDoc)
+    }
+  }
+
+  private _node = null;
   constructor(
     public activatedRoute: ActivatedRoute,
     private documentService: DocumentService,
@@ -59,7 +80,7 @@ export class InfoGeneralComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.selectedDocumentId);
-    // this.getListBaseStep();
+
   }
   // get dateFinish() {
   //   return this.actionFormGroup.get('dateFinish');
@@ -101,11 +122,9 @@ export class InfoGeneralComponent implements OnInit {
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
           // console.log(result);
-          if (this.documentDetail.currProcStep) {
-            this.currentStep = this.documentDetail.currProcStep.name;
-            this.getListBaseStep();
-            // console.log(this.currentStep);
-          }
+          // if (this.documentDetail.currProcStep) {
+          //   this.currentStep = this.documentDetail.currProcStep.name;
+          // }
 
           // console.log(this.documentDetail)
           this.actionFormGroup.setValue({
@@ -118,9 +137,9 @@ export class InfoGeneralComponent implements OnInit {
             "otherContent": "",
             "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
             "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
-            "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate)  : "",
+            "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate) : "",
           });
-          this.toast.success(result.message);
+          // this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -135,21 +154,38 @@ export class InfoGeneralComponent implements OnInit {
       this.toast.error(error.statusText);
     }
   }
-  getListBaseStep() {
+  // getListBaseStep() {
+  //   try {
+  //     this.documentService.listBaseSteps("").subscribe(rs => {
+  //       let result = rs as ApiReturnModel;
+  //       if (result.code == 0) {
+
+  //         // this.listBaseStepCode = result.data;
+  //         // console.log(result);
+
+  //         for (let step of result.data) {
+  //           if (step.name === this.currentStep) this.indexStep = step.seqNum;
+  //         }
+  //         this.listBaseStepCode = result.data.filter(item => item.seqNum <= this.indexStep);
+  //         console.log(this.listBaseStepCode);
+
+  //       } else {
+  //         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+  //       }
+  //     }, error => {
+  //       if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+  //       else this.toast.error(error.statusText);
+  //     })
+  //   } catch (error) {
+  //     this.toast.error(error.statusText);
+  //   }
+  // }
+  getListDocStep() {
     try {
-      this.documentService.listBaseSteps("").subscribe(rs => {
+      this.documentService.getDocsStepByID(this.selectedDocumentId).subscribe(rs => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
-
-          // this.listBaseStepCode = result.data;
-          // console.log(result);
-
-          for (let step of result.data) {
-            if (step.name === this.currentStep) this.indexStep = step.seqNum;
-          }
-          this.listBaseStepCode = result.data.filter(item => item.seqNum <= this.indexStep);
-          console.log(this.listBaseStepCode);
-
+          this.checkLog(result.data);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -160,6 +196,19 @@ export class InfoGeneralComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.statusText);
     }
+  }
+  checkLog(data) {
+    // let i=0;i<this.listStepDoc.length; i++
+    for (let stepDoc of this.listStepDoc) {
+      for (let i = 0; i < data.length; i++) {
+        if (data[i]?.currProcStep) {
+          if (data[i].currProcStep.id == stepDoc.id) {
+            stepDoc.dataLog = data[i];
+          }
+        }
+      }
+    }
+    // console.log(this.listStepDoc)
   }
 
 }

@@ -539,6 +539,11 @@
     "document-range_form_of_submit":"---Chọn hình thức nộp---",
     "document_assign":"Phân công hồ sơ",
     "document_assign_1":"Phân công",
+    "document_assign_2":"Phân công cho",
+
+    "document_confirm-complete":"Xác nhận hoàn thành",
+    "document_handlingTime-proced":"Thủ tục có thời hạn",
+
     "document_return":"Trả hồ sơ",
     "document_return_1":"Chuyển trả",
     "document-file-appraisal":"Thẩm định hồ sơ",

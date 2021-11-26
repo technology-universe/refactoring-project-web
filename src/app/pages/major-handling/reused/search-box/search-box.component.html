@@ -14,7 +14,7 @@
                 <label for="sectors" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'economic-sectors' |
                     translate}}
                 </label>
-                <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3"
+                <select  class="form-control custom-select col-lg-8 col-md-7 pl-3"
                     formControlName="sectors">
                     <option class="title" value="">---{{'economic-sectors' | translate}}---
                     </option>
@@ -27,7 +27,7 @@
                 <label for="type" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'document-type' |
                     translate}}
                 </label>
-                <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3"
+                <select  class="form-control custom-select col-lg-8 col-md-7 pl-3"
                     formControlName="type">
                     <option class="title" value="">---{{'document-type' | translate}}---
                     </option>
@@ -74,7 +74,7 @@
             <div class="row ">
                 <label for="district" class="col-form-p col-lg-3 col-md-4 font-weight-bold ">{{'district' |
                     translate}}</label>
-                <select style="margin-bottom: 0.63rem;" class="form-control custom-select col-lg-8 col-md-7 pl-3"
+                <select  class="form-control custom-select col-lg-8 col-md-7 pl-3"
                     (change)="onChangeDistrict($event)" [(ngModel)]="selectionDistrict" formControlName="district">
                     <option class="title" value="">{{'statistic-range_by_zone-district' | translate}}
                     </option>
