@@ -32,6 +32,7 @@
                             <table class="table table-hover fixed-width" *ngIf="totalDocs>0">
                                 <thead class="table-light">
                                     <tr>
+                                        <th class="text-center" scope="col"><input type="checkbox" [(ngModel)]="isCheckAll" (change)="onCheckAll()" name="docAllCheckbox"/></th>
                                         <th class="text-center" *ngFor="let item of objectData">
                                             {{item}}
                                         </th>
@@ -40,6 +41,7 @@
                                 </thead>
                                 <tbody *ngIf="totalDocs > 0">
                                     <tr *ngFor="let row of listDocs; let i=index;" >
+                                        <th scope="col"><input type="checkbox" [checked]="checkBox(row)" #checkRow  (change)="onCheck(row, checkRow.checked)"  name="docCheckbox"/></th>
                                         <td class="pl-3 text-center" *ngFor="let col of objectData"
                                             [ngClass]="col === 'id' ? 'hiden' : ''" >
                                             <p *ngIf="row[col]"

@@ -1,3 +1,4 @@
+<h4>{{'infomation-person-submit' | translate}}</h4>
 <form class="form" [formGroup]='actionFormGroup'>
     <div class="row">
         <div class="col-lg-6 col-md-12">
@@ -96,13 +97,6 @@
                         placeholder="{{'global_no-infor' | translate}}">
                 </div>
             </div>
-            <!-- <div class="row ">
-                <label for="email" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'email' | translate}}</label>
-                <div class="col-lg-7 col-md-7 boxInput">
-                    <input  type="text" class="form-control form-control-lg" id="email" formControlName="email"
-                        placeholder="{{'global_no-infor' | translate}}">
-                </div>
-            </div> -->
             <div class="row ">
                 <label for="submission-date" class="col-form-p col-lg-4 col-md-4 font-weight-bold ">{{'submission-date' | translate}}</label>
                 <div class="col-lg-7 col-md-7 boxInput">
@@ -113,3 +107,47 @@
         </div>
     </div>
 </form>
+<perfect-scrollbar [config]="scrollbarConfig">
+
+<h4>{{'file-attach' | translate}}</h4>
+<table class="table table-hover fixed-width">
+    <thead class="table-light">
+        <tr>
+            <th class="text-center" style="min-width: 150px;" >
+                STT
+            </th>
+            <th class="text-center" style="min-width: 150px;" >
+                Tên hồ sơ
+            </th>
+            <th class="text-center" style="min-width: 150px;" >
+                Kiểu hố sơ
+            </th>
+            <th class="text-center" style="min-width: 150px;" >
+                Số lượng
+            </th>
+            <th class="text-center" style="min-width: 150px;" >
+                File đính kèm
+            </th>
+        </tr>
+    </thead>
+    <tbody >
+        <tr >
+            <td class="pl-3 text-center" style="min-width: 150px;">
+                1
+            </td>
+            <td class="pl-3 text-center" style="min-width: 150px;">
+                Hồ sơ cấp phép....
+            </td>
+            <td class="pl-3 text-center" style="min-width: 150px;">
+                Bản sao
+            </td>
+            <td class="pl-3 text-center" style="min-width: 150px;">
+                1
+            </td>
+            <td class="pl-3 text-center" style="min-width: 150px;">
+                //url/...
+            </td>
+        </tr>
+    </tbody>
+</table>
+</perfect-scrollbar>

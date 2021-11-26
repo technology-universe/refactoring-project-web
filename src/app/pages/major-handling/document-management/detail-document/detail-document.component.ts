@@ -1,12 +1,12 @@
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { admstrProcedSector, docDetail } from '../../shared/models/document.model';
 import { DocumentService } from '../../shared/services/document.service';
+import { ModuleGraphComponent } from './module/module-graph/module-graph.component';
 
 @Component({
   selector: 'app-detail-document',
@@ -21,10 +21,15 @@ export class DetailDocumentComponent implements OnInit {
   currentStep:string;
   admstrProcedSector:admstrProcedSector;
   admstrProced:string;
+  showTab:boolean=false;
   node: any = null;
   link: any = null;
+
+  @ViewChild(ModuleGraphComponent) ViewGraphModal;
+
+
   constructor(
-    // private routerService: Router,
+    private routerService: Router,
     public activatedRoute: ActivatedRoute,
     public authService: AuthService,
     public toast: ToastrService,
@@ -37,8 +42,8 @@ export class DetailDocumentComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.checkUrl();
     this.getDocumentID(this.selectedDocumentId);
-
   }
   changeTab($event) {
     this.activeTab = $event.nextId;
@@ -52,15 +57,14 @@ export class DetailDocumentComponent implements OnInit {
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
-          console.log(result);
+          // console.log(result);
           this.getAdmstrProcedSectorById(this.admstrProcedSectorId);
+          // debugger
           if (this.documentDetail.currProcStep) {
-            this.currentStep = this.documentDetail.currProcStep.id;
+            this.currentStep = this.documentDetail.currProcStep.name;
           }
-          
           this.getProcStepDocumentID();
           this.getProcStepDocumentLinkID();
-
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
@@ -143,5 +147,25 @@ export class DetailDocumentComponent implements OnInit {
   }
   back() {
     window.history.back();
+  }
+  openGraph(){
+    this.ViewGraphModal.open(this.node,this.link)
+  }
+  checkUrl() {
+    let url = this.routerService.url;
+    // console.log(url)
+
+    url = url.replace('/major-handling/', "");
+    // url = url.replace('/', "_");
+
+    let arr = url.split('/');
+    if(arr[0] == 'document-management'){
+      this.showTab=false;
+    }
+    else{
+      this.showTab=true;
+
+    }
+
   }
 }

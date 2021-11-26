@@ -62,3 +62,23 @@ export class LgspFileStatus {
   TENTRANGTHAI: string
   PHANLOAI: string
 }
+
+export class LgspLegalDocType {
+  MaLoaiVanBan: string
+  TenLoaiVanBan: string
+  QdBanHanhQdSuaDoi: string
+  CoQuanBanHanhQd: string
+  NgayBanHanhQd: string
+  GhiChu: string
+  PhanLoai: string
+}
+
+export class LgspAdmstrDocType {
+  MaLoaiVanBan: string
+  TenLoaiVanBan: string
+  ChuVietTat: string
+  QdBanHanhQdSuaDoi: string
+  NgayBanHanhQd: string
+  CoQuanBanHanhQd: string
+  PhanLoai: string
+}

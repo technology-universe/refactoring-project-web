@@ -1,15 +1,4 @@
-<!-- <ng-stepper>
-  <cdk-step *ngFor="let item of listBaseStepCode" [completed]="true">
-    <ng-template cdkStepLabel>
-      <div class="step-bullet">{{item.seqNum}}</div>
-      <div class="step-title" [ngClass]="baseStepCode === item.code ? 'green':''">{{item.name}}</div>
-    </ng-template>
-  </cdk-step>
-
-
-</ng-stepper> -->
-
-<div>
+<div class="process-stepper">
   <ul class="stepHeader">
     <li class="step" *ngFor="let item of listBaseStepCode; let i = index">
       <div class="bullet" [ngClass]="{'green' : baseStepCode === item.code, 'complete' : indexStep > item.seqNum}">
