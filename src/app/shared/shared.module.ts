@@ -22,7 +22,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [],
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslateModule.forChild(),
     NgbModule,
     FormsModule,
     ReactiveFormsModule,

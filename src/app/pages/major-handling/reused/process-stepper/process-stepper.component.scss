@@ -12,7 +12,8 @@
 .completeLine {
     border-top: 4px solid #32e67f !important;
 }
-div {
+div.process-stepper {
+    padding-bottom: 2.5rem;
     .stepHeader {
         width: 100%;
         list-style: none;

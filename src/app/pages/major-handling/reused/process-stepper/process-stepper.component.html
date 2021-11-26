@@ -1,6 +1,4 @@
-
-
-<div>
+<div class="process-stepper">
   <ul class="stepHeader">
     <li class="step" *ngFor="let item of listBaseStepCode; let i = index">
       <div class="bullet" [ngClass]="{'green' : baseStepCode === item.code, 'complete' : indexStep > item.seqNum}">
