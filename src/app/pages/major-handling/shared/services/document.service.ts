@@ -67,6 +67,25 @@ export class DocumentService {
       .replace("{id}", id);
     return this.http.get(url, { headers: headers });
   }
+  listBaseSteps(searchKey: string){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+    
+    const url = this.mainApiUrl.concat(BusiProcConstant.LIST_BASE_STEP).replace("{searchKey}", searchKey);
+    return this.http.get(url, {headers: headers});
+  }
+  getAdmstrProcedSectorById(id: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
+
+    const url = `${this.mainApiUrl}${BusiProcConstant.GET_ADMSTR_PROCEDSECTOR_ID}`
+      .replace("{id}", id);
+    return this.http.get(url, { headers: headers });
+  }
   getFormOfSubm() {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

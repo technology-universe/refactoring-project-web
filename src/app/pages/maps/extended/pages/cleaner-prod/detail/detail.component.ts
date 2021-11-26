@@ -14,12 +14,16 @@ import { PopupConfig } from '@reused/shared/config/popup.config';
 import { ConfirmModalComponent } from '@reused/confirm-modal/confirm-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { BasicService } from '@core/services/basic/basic.service';
+import { PermissionType } from '@core/services/permission/enums/permission.enum';
+import { UserPermissionService } from '@core/services/permission/services/user-permission.service';
 
 import { ToastrService } from 'ngx-toastr';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 
 import { ExtendedManagementService } from '../../../shared/services/extended-management.service';
 import { BaseEntModel } from '../../../shared/models/extended-data.model';
+import { ExtendedDataService } from '../../../shared/services/extended-data.service';
+
 @Component({
   selector: 'app-detail',
   templateUrl: './detail.component.html',
@@ -35,11 +39,14 @@ export class DetailComponent implements OnInit, OnDestroy {
     private toast: ToastrService,
     private layerListService: LayerListService,
     private translate: TranslateService,
-    private basicService: BasicService) {
+    private basicService: BasicService,
+    private userPermService: UserPermissionService,
+    private extendedDataService: ExtendedDataService) {
     this.activatedRoute.paramMap.subscribe(params => {
       this.enterpriseCode = params.get('code');
       this.getDetail(this.enterpriseCode);
       this.getEnterprisesByCode(this.enterpriseCode);
+      this.loadObjClassData();
       // this.getExtendLayerByCode(this.layerCode, this.layerSubCode, this.enterpriseCode);
       // this.getListData(this.layerCode, this.layerSubCode, "", this.enterpriseCode);
     })
@@ -67,6 +74,12 @@ export class DetailComponent implements OnInit, OnDestroy {
   public cleanerProdEntInfo: any;
   private _notShowingExtendedFields: string[] = PopupConfig.notShowingExtendedFields;
   private _notShowingEditorFields: string[] = PopupConfig.notShowingEditorFields;
+  public currentLayer: LayerListModel = new LayerListModel;
+
+  _permissionViewType: PermissionType = PermissionType.view;
+  _permissionUpdateType: PermissionType = PermissionType.update;
+  _permissionCreateType: PermissionType = PermissionType.create;
+  _permissionDeleteType: PermissionType = PermissionType.delete;
 
   private getDetail$: any;
   ngOnInit(): void {
@@ -78,6 +91,9 @@ export class DetailComponent implements OnInit, OnDestroy {
         this._returnData = this.filterNotInputFields(this.allFields, this.dictExtendInfoData[this.curId]);
       }
     })
+  }
+  checkPermission(objClass: LayerListModel, type: PermissionType){
+    return this.userPermService.checkPermission(objClass, type)
   }
   ngOnDestroy() {
     this.getDetail$.unsubscribe()
@@ -379,6 +395,23 @@ export class DetailComponent implements OnInit, OnDestroy {
   }
   formatDateTime(date: string){
     return Basic.formatDateTime(date);
+  }
+  loadObjClassData(){
+    try {
+      this.extendedDataService.getExtendedObjClassByCode(this.layerCode).subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+          this.currentLayer = result.data[0] as LayerListModel;
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
   }
   //#endregion
 }

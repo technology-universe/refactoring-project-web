@@ -38,7 +38,8 @@
                                         (onSearch)="search($event)"></searchbox>
                                 </div>
                             </form>
-                            <button class="btn btn-primary" (click)="create()"><i class="mdi mdi-plus"></i>
+                            <button class="btn btn-primary" *ngIf="checkPermission(currentLayer, _permissionCreateType)"
+                                (click)="create()"><i class="mdi mdi-plus"></i>
                                 {{"global_create" | translate}}</button>
                         </div>
                     </div>

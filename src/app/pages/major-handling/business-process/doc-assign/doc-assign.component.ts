@@ -11,6 +11,7 @@ import { BPService } from '../../shared/services/bp.service';
 import { AdmstrDocModel } from '@app/pages/major-handling/shared/models/document.model';
 import { DocAssignService } from './reused/service/service-doc-assign.service';
 import { ModalAssignComponent } from './reused/modal-assign/modal-assign.component';
+import { Basic } from '@app/core/lib/basic';
 
 @Component({
   selector: 'app-doc-assign',
@@ -40,6 +41,9 @@ export class DocAssignComponent implements OnInit {
   //sort
   sort: string = "asc";
   sortBy: string = "code";
+  //table
+  isCheckAll: boolean = false;
+  selectDoc :string[] = [];
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
   @ViewChild(ModalAssignComponent) ModalAssign;
@@ -66,7 +70,35 @@ export class DocAssignComponent implements OnInit {
 
     this.getLayerFields("PBDocument", "");
   }
+  onCheckAll() {
+    debugger
+    if (this.isCheckAll) {
+      this.selectDoc = []
+      for (let doc of this.listDocs){
+        this.selectDoc.push(doc.id);
+      }
+    } else {
+      this.selectDoc = []
+    }
+  }
+  checkBox(data: AdmstrDocModel) {
+    // debugger
+    if (this.isCheckAll) return this.isCheckAll;
+    else {
+      return Basic.isArrayIncludesObject(this.selectDoc, data);
+    }
+  }
+  onCheck(data: AdmstrDocModel, $event: boolean) {
+    debugger
+    if ($event) {
+      this.selectDoc = Basic.pushData(this.selectDoc, data.id);
+    } else {
+      this.selectDoc = Basic.removeData(this.selectDoc, data.id);
+    }
 
+    if (this.selectDoc.length === this.listDocs.length) this.isCheckAll = true;
+    else this.isCheckAll = false;
+  }
   // getListBaseStep() {
   //   try {
   //     this.bpService.listBaseSteps("").subscribe(rs => {
@@ -99,12 +131,12 @@ export class DocAssignComponent implements OnInit {
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      },error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
@@ -146,16 +178,16 @@ export class DocAssignComponent implements OnInit {
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
-      }, 
-      error => {
-        this.isShowLoading = false;
+      },
+        error => {
+          this.isShowLoading = false;
 
-        if(error.statusText && error.statusText =="Unknown Error"){
-          this.toast.error(this.translate.instant("globle_system_error"))
-        }
-        else this.toast.error(error.statusText);
-        
-      })
+          if (error.statusText && error.statusText == "Unknown Error") {
+            this.toast.error(this.translate.instant("globle_system_error"))
+          }
+          else this.toast.error(error.statusText);
+
+        })
     } catch (error) {
       this.isShowLoading = false;
       this.toast.error(error.statusText);
@@ -243,7 +275,7 @@ export class DocAssignComponent implements OnInit {
     return newDate
   }
   assignDoc(e) {
-    let type ="Assign";
+    let type = "Assign";
     this.ModalAssign.open(type);
   }
   detail(id) {
@@ -288,18 +320,18 @@ export class DocAssignComponent implements OnInit {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
       })
     } catch (error) {
       this.toast.error(error.statusText);
     }
   }
-  returnDoc(doc){
-    let type ="Return";
+  returnDoc(doc) {
+    let type = "Return";
     this.ModalAssign.open(type);
   }
   // selectCert(id, idx) {

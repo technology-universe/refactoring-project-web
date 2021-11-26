@@ -6,43 +6,42 @@ import { DocumentManagementRoutingModule } from './document-management-routing.m
 import { DocumentManagementComponent } from './document-management.component';
 import { DetailComponent } from './detail/detail.component';
 import { UpdateComponent } from './update/update.component';
-import { StatusDocumentComponent } from './reused/status-document/status-document.component';
-import { SearchBoxDocumentComponent } from './reused/search-box/search-box.component';
-import { InfoGeneralComponent } from './detail/tabs/info-general/info-general.component';
-import { InfoSubmittedComponent } from './detail/tabs/info-submitted/info-submitted.component';
-import { FileAttachComponent } from './detail/tabs/file-attach/file-attach.component';
-import { GraphDocComponent } from './reused/graph-doc/graph-doc.component';
-import { NgxGraphModule } from '@swimlane/ngx-graph';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { InfoGeneralComponent } from './detail-document/tabs/info-general/info-general.component';
+import { InfoSubmittedComponent } from './detail-document/tabs/info-submitted/info-submitted.component';
 import { MajorHandlingModule } from '../major-handling.module';
+import { DetailDocumentComponent } from './detail-document/detail-document.component';
+import { ModuleGraphComponent } from './detail-document/module/module-graph/module-graph.component';
+import { FactualAppraisalComponent } from './detail-document/tabs/factual-appraisal/factual-appraisal.component';
+import { ResultAppraisalComponent } from './detail-document/tabs/result-appraisal/result-appraisal.component';
+import { FileAppraisalComponent } from './detail-document/tabs/file-appraisal/file-appraisal.component';
 
 @NgModule({
   declarations: [
     DocumentManagementComponent, 
     DetailComponent, 
     UpdateComponent, 
-    StatusDocumentComponent,
-    SearchBoxDocumentComponent,
     InfoGeneralComponent,
     InfoSubmittedComponent,
-    FileAttachComponent,
-    GraphDocComponent
+    DetailDocumentComponent,
+    ModuleGraphComponent,
+    ResultAppraisalComponent,
+    FactualAppraisalComponent,
+    FileAppraisalComponent
   ],
   imports: [
     CommonModule,
     DocumentManagementRoutingModule,
     SharedModule,
     ReusedModule,
-    NgxChartsModule,
-    NgxGraphModule,
     MajorHandlingModule
   ],
   exports: [
     InfoGeneralComponent,
     InfoSubmittedComponent,
-    FileAttachComponent,
-    DetailComponent, 
-
+    DetailDocumentComponent,
+    ResultAppraisalComponent,
+    FactualAppraisalComponent,
+    FileAppraisalComponent
   ]
 })
 export class DocumentManagementModule { }
