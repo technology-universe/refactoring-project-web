@@ -45,7 +45,8 @@ export class CreateComponent implements OnInit {
   coords: string = "";
   mapClickedShape: ShapeModel = new ShapeModel;
   _returnData: object = {};
-  basicDataType: string[] = ["string", "double", "int", "float", "Date", "DateTime", "ArrayObjType"]
+  basicDataType: string[] = ["string", "double", "int", "float", "Date", "DateTime", "ArrayObjType"];
+  focusInput: string[] = ["string", "double", "int", "float"];
 
   constructor(private modalService: NgbModal, private toast: ToastrService, public translate: TranslateService, private layerListService: LayerListService, 
     private authService: AuthService, private mapService: MapService) { }
@@ -201,7 +202,6 @@ export class CreateComponent implements OnInit {
         }
       }
     }
-    // console.log(data)
     if (this.isCreateModal) {
       this.create(data)
     }
@@ -261,5 +261,17 @@ export class CreateComponent implements OnInit {
   onMapClicked($event: ShapeModel){
     this.mapClickedShape = $event;
     this.coords = this.mapClickedShape.coordinates[0] + "," + this.mapClickedShape.coordinates[1];
+  }
+
+  checkFirstInputKey(key: string){
+    let focusFieldKey = '';
+    for (const [key, value] of Object.entries(this._returnData)) {
+      if (this.focusInput.includes(value.type.toLowerCase())) {
+        focusFieldKey = key;
+        break;
+      }
+    }
+    if (focusFieldKey == key) return true;
+    else return false;
   }
 }
