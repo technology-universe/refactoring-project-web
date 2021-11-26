@@ -69,7 +69,7 @@ export class CreateComponent implements OnInit {
     this.actionType = actionType;
     this.parentCode = parentCode;
     this.parentLayer = parentLayer;
-    this.checkActionType(this.actionType)
+    this.checkActionType(this.actionType);
   }
 
   private getDismissReason(reason: any): string {
@@ -194,9 +194,11 @@ export class CreateComponent implements OnInit {
     data["Code"] = this.parentCode;
     if (this.coords) {
       let lnglatArr = this.coords.split(",");
-      data["Shape"] = {
-        type: "Point",
-        coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
+      if (this.mapShape.coordinates && (parseFloat(lnglatArr[0]) != this.mapShape.coordinates[0]) && (parseFloat(lnglatArr[1]) != this.mapShape.coordinates[1])) {
+        data["Shape"] = {
+          type: "Point",
+          coordinates: [parseFloat(lnglatArr[0]), parseFloat(lnglatArr[1])]
+        }
       }
     }
     // console.log(data)
