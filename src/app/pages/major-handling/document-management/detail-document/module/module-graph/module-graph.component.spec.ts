@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FileAttachComponent } from './file-attach.component';
+import { ModuleGraphComponent } from './module-graph.component';
 
-describe('FileAttachComponent', () => {
-  let component: FileAttachComponent;
-  let fixture: ComponentFixture<FileAttachComponent>;
+describe('ModuleGraphComponent', () => {
+  let component: ModuleGraphComponent;
+  let fixture: ComponentFixture<ModuleGraphComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FileAttachComponent ]
+      declarations: [ ModuleGraphComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(FileAttachComponent);
+    fixture = TestBed.createComponent(ModuleGraphComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

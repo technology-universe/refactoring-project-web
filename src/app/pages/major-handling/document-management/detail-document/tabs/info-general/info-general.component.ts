@@ -8,11 +8,14 @@ import { ToastrService } from 'ngx-toastr';
 import { docDetail } from '@app/pages/major-handling/shared/models/document.model';
 import { DocumentService } from '../../../../shared/services/document.service';
 import { TranslateService } from '@ngx-translate/core';
+import { BaseStepModel } from '@app/pages/major-handling/shared/models/bp.model';
+import { FormatDatePipe } from '@app/pages/major-handling/shared/services/format-date.pipe';
 
 @Component({
   selector: 'info-general',
   templateUrl: './info-general.component.html',
-  styleUrls: ['./info-general.component.scss']
+  styleUrls: ['./info-general.component.scss'],
+  providers: [FormatDatePipe]
 })
 export class InfoGeneralComponent implements OnInit {
   selectedDocumentId: string = '';
@@ -22,7 +25,10 @@ export class InfoGeneralComponent implements OnInit {
   admstrProced: string;
   node: any = null;
   link: any = null;
-  currentStep: string=null;
+  indexStep: number;
+  listBaseStepCode: BaseStepModel[] = [];
+
+  currentStep: string = null;
 
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
 
@@ -31,8 +37,8 @@ export class InfoGeneralComponent implements OnInit {
     private documentService: DocumentService,
     public authService: AuthService,
     public toast: ToastrService,
-    public translate: TranslateService, 
-
+    public translate: TranslateService,
+    private pipeDate: FormatDatePipe
   ) {
     this.actionFormGroup = new FormGroup({
       receiptNumber: new FormControl({ value: '', disabled: true }),
@@ -53,6 +59,7 @@ export class InfoGeneralComponent implements OnInit {
 
   ngOnInit(): void {
     this.getDocumentID(this.selectedDocumentId);
+    // this.getListBaseStep();
   }
   // get dateFinish() {
   //   return this.actionFormGroup.get('dateFinish');
@@ -93,8 +100,12 @@ export class InfoGeneralComponent implements OnInit {
           this.documentDetail = result.data;
           this.admstrProcedSectorId = this.documentDetail.admstrProced.admstrProcedSectorId;
           this.admstrProced = this.documentDetail.admstrProced.id;
-          console.log(result);
-
+          // console.log(result);
+          if (this.documentDetail.currProcStep) {
+            this.currentStep = this.documentDetail.currProcStep.name;
+            this.getListBaseStep();
+            // console.log(this.currentStep);
+          }
 
           // console.log(this.documentDetail)
           this.actionFormGroup.setValue({
@@ -105,20 +116,46 @@ export class InfoGeneralComponent implements OnInit {
             "address": this.documentDetail.address ? this.documentDetail.address : "",
             "status": this.documentDetail.status.name ? this.documentDetail.status.name : "",
             "otherContent": "",
-            "dateReceipt": this.documentDetail.receivedDate ? this.documentDetail.receivedDate : "",
-            "dateReturn": this.documentDetail.returnedDate ? this.documentDetail.returnedDate : "",
-            "dateFinish": this.documentDetail.completedDate ? this.documentDetail.completedDate : "",
+            "dateReceipt": this.documentDetail.receivedDate ? this.pipeDate.transform(this.documentDetail.receivedDate) : "",
+            "dateReturn": this.documentDetail.returnedDate ? this.pipeDate.transform(this.documentDetail.returnedDate) : "",
+            "dateFinish": this.documentDetail.completedDate ? this.pipeDate.transform(this.documentDetail.completedDate)  : "",
           });
           this.toast.success(result.message);
         } else {
           if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
         }
       }, error => {
-        if(error.statusText && error.statusText =="Unknown Error"){
+        if (error.statusText && error.statusText == "Unknown Error") {
           this.toast.error(this.translate.instant("globle_system_error"))
         }
         else this.toast.error(error.statusText);
-        
+
+      })
+    } catch (error) {
+      this.toast.error(error.statusText);
+    }
+  }
+  getListBaseStep() {
+    try {
+      this.documentService.listBaseSteps("").subscribe(rs => {
+        let result = rs as ApiReturnModel;
+        if (result.code == 0) {
+
+          // this.listBaseStepCode = result.data;
+          // console.log(result);
+
+          for (let step of result.data) {
+            if (step.name === this.currentStep) this.indexStep = step.seqNum;
+          }
+          this.listBaseStepCode = result.data.filter(item => item.seqNum <= this.indexStep);
+          console.log(this.listBaseStepCode);
+
+        } else {
+          if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
+        }
+      }, error => {
+        if (error.statusText && error.statusText == "Unknown Error") this.toast.error(this.translate.instant("global_system_error"));
+        else this.toast.error(error.statusText);
       })
     } catch (error) {
       this.toast.error(error.statusText);

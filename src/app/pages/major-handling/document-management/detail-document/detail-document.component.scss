@@ -9,6 +9,9 @@ p{
     font-size: 0.8rem;
     margin: 0;
 }
+.boxButton{
+    margin-top: 5%;
+}
 @mixin color($i) {
     @if $i == 0 {
         background-color: #49cc90;

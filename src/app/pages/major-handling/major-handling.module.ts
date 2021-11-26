@@ -12,6 +12,7 @@ import { SearchBoxDocumentComponent } from './reused/search-box/search-box.compo
 import { StatusDocumentComponent } from './reused/status-document/status-document.component';
 import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { FormatDatePipe } from './shared/services/format-date.pipe';
 
 @NgModule({
   declarations: [MajorHandlingComponent, 
@@ -21,6 +22,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     GraphDocComponent,
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
+    FormatDatePipe,
   ],
   imports: [
     CommonModule,
@@ -37,6 +39,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     GraphDocComponent,
     SearchBoxDocumentComponent,
     StatusDocumentComponent,
+    FormatDatePipe
   ]
 })
 export class MajorHandlingModule { }
