@@ -12,6 +12,7 @@ export class LgspService {
 
     mainApiUrl = environment.MAIN_API_URL;
     lgspApiMC_get = environment.API_DVCMC
+    apiNGSP = environment.API_NGSP;
     //auth
     token: string;
     userId: string;
@@ -50,4 +51,14 @@ export class LgspService {
         return this.http.post(url, body, {headers: headers})
     }
 
+    getListFromNGSP(apiName: string){
+        let urlNgsp = environment.API_NGSP.concat(apiName)
+        const url = this.mainApiUrl.concat(Constant.CONNECT_LGSP_NGSP).replace("{url}", urlNgsp)
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.token
+        });
+        
+        return this.http.get(url, {headers: headers})
+    }
 }

@@ -17,74 +17,33 @@ import { UserPermissionService } from '@app/core/services/permission/services/us
     styleUrls: ['./attached-file-type.component.scss']
 })
 export class AttachedFileTypeComponent implements OnInit {
-
-    loading: boolean;
-    treeNodes: TreeNode[] = [];
-    @ViewChild('tt') treeTable
-
     searchKey: string = "";
     sortBy: string = 'code';
     sortOrder: string = 'asc';
 
-    trees: TreeNode[] = []
     page: number = 1;
     pageSize: number = 10;
 
     listFiles: AttachedFileTypeModel[] = []
     constructor(public authService: AuthService, public attachedFileTypeService: AttachedFileTypeService, public toast: ToastrService,
-        private routerService: Router, public translate: TranslateService,
+        public translate: TranslateService,
         private treeService: TreeService, private userPermService: UserPermissionService) { }
 
     ngOnInit(): void {
-        this.loadTreeTable()
+        this.loadData()
     }
 
     isAdmin() {
         return this.userPermService.isAdmin()
     }
 
-    // json => tree
-    json2TreeNode(jsonNode: any): TreeNode {
-        let newNode: TreeNode = {
-            leaf: jsonNode.childCount,
-            data: {
-                id: jsonNode.id,
-                code: jsonNode.code,
-                name: jsonNode.name,
-                parentCode: jsonNode.parentCode,
-                show: jsonNode.show,
-                syncDate: jsonNode.syncDate,
-            },
-            children: []
-        }
-        return newNode;
-    }
-
     // tạo TreeTable (PrimeNG)
-    loadTreeTable() {
-        this.loading = true;
-        this.listFiles = []
+    loadData() {
         try {
             this.attachedFileTypeService.getList(this.sortBy, this.sortOrder, this.searchKey).subscribe(async rs => {
                 let result = rs as ApiReturnModel;
                 if (result.code == 0) {
                     this.listFiles = result.data;
-                    this.treeService.nodeArray = []
-                    this.treeService.treeNodes = []
-                    for (let i = 0; i < this.listFiles.length; i++) {
-                        const ecomValue = this.listFiles[i];
-                        let treeNode = this.json2TreeNode(ecomValue);
-                        let treeNodeItem = new TreeNodeItem(ecomValue.id, ecomValue.parentId, treeNode);
-                        this.treeService.nodeArray.push(treeNodeItem);
-                    }
-
-                    this.treeService.buildTree();
-                    // this.treeNodes = this.treeService.treeNodes;
-                    this.trees = this.treeService.treeNodes
-
-                    this.treeNodes = this.trees.slice(this.page - 1, this.page * this.pageSize)
-                    this.treeService.nodeArray = []
-
                 } else {
                     if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
                 }
@@ -95,16 +54,11 @@ export class AttachedFileTypeComponent implements OnInit {
         } catch (error) {
             this.toast.error(error.statusText);
         }
-        this.loading = false;
     }
 
     search($event) {
+        this.page = 1
         this.searchKey = $event['search_string'];
-        
-        this.loadTreeTable();
-    }
-
-    onPageChange() {
-        this.treeNodes = this.trees.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+        this.loadData()
     }
 }

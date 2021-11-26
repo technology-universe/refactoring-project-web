@@ -32,16 +32,24 @@ export class LegalDocumentTypeService {
     return this.http.get(url, {headers: headers});
   }
 
-  getLegalDocumentTypeDetail(id: string) {
+  create(data: any) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
+    const url = this.mainApiUrl.concat(Constant.LEGALDOCTYPE_CRUD).replace("/{id}", "");
+    return this.http.post(url, data, { headers: headers });
   }
 
-  updateLegalDocumentType(data: LegalDocumentTypeModel){
+  update(data: any, id: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + this.token
+    });
 
-  }
-
-  createLegalDocumentType(data: any){
-
+    const url = this.mainApiUrl.concat(Constant.LEGALDOCTYPE_CRUD).replace("{id}", id);
+    return this.http.put(url, data, { headers: headers });
   }
 
   delete(id: string){
